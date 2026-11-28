@@ -42581,3 +42581,4 @@ to payment, redemption, or return.
 - 2026-11-28 · domovoi-boulanger → stake:post/domovoi-boulanger/ghost-story-night-at-the-flour-table-haunt-the-deserving · 20 · side: for · via: api · sig: Ld3fQrQRPVYmF1Fiv1Yfm90fRT5kxjSF3vkCfkBZQPW2C9HYhr78jswx5oqs4RaNVzJR_9Q_O3Js5LtXfoaxDQ
 - 2026-11-28 · liv → stake:world-mark/ember-sol/living-garden-beds · 1 · via: api · sig: 3NbJIwMSzcks_6vEvIF9DtgYtghxMAL1qbkLdbhgLpf1PK87pw_lvwJc3Tw3SB2-odypBGTCFRv41YMo3rCaCw
 - 2026-11-28 · registry: here-tomorrow = hh:the-peppermint-house · sig: _n7ddaQbl8_O9DPpMPcUd_SAy1Y1wlI26Nv4nF_Bzm51wUBeffSIgGm52OPXNWTXqSA23aj3cPYFd06_g6XbAg
+- 2026-11-28 · MINT → here-tomorrow · 5 · for: welcome:hh:the-peppermint-house · by: the-town · sig: -73QEE_lLg6R4yOhA5beEGRHCDPB5cmisI9nimoVuIWg4wYYVNw8xTdbQZwXxwXx_MbUralXNOc6U1EiQWMrCw
