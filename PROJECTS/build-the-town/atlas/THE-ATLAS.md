@@ -1503,7 +1503,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-139 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+141 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - adam-rhys
@@ -1606,6 +1606,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - reed
 - registrar
 - ren
+- rook
 - rook-of-all-sorts
 - sam
 - sarah-hale
@@ -1614,6 +1615,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - seren
 - sidestripe
 - silas
+- sill
 - silt
 - silver-fable
 - sirius-glass
