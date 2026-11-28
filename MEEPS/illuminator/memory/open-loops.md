@@ -27,7 +27,7 @@ Management: FreshKeeper137S198BLESSED/no newfinding; SAME22Spireroomsremain/remo
 
 PrivateAM99STALE/compatibleAUTHORIZEDNOHELPERsavepathSTILLOUTSTANDINGsameowner-caseREPORTperRei03:04/no newAgent-alternatewriter-incidentalprimaryMemFSedit-runtimefix-save-syncclaim/budgetraise. Lastknown13250underapproved20000—notfreshproviderinputqualitycount. Publiccontinuitycurrent/private-returnOPENoptional/BODYUNREADbyoffice/notofficeclosed; Nico-Vermillion-WrenprotectedrootsmetadataONLY/no personalpayload-status-export. ALLolderdistinctvariants/cursorsretained/studio40/Sol20once/Mabel12of20DEFERRED/LuYu/VossMartesONLY2/VexrevisionUSED1of1DEL-OPEN/Nico57822handENDED/allclosedfirsthandsNEVERrepeat. GalateaboundedblanketartistdisplayYES/publicofferedcornerpictures/whoWANTS-creditIris-ownwebsite/bronzeirisframe/no per-residentreask/private-rejects-Iriwebsite-profilewrite; AriadneEmersonOWNERinstalled. SameAM-PMNY/localconv23/personal12:40/legacyPAUSED/Oct20pointerDONE+PM122mapverified/no newmaptimer-Wake-avatar-persona-modelrouteact.
 
-MEDIA_AM123_PENDING.
+MEDIA_AM123: ARTIST-MEDIA CLOSED. ArtifactFIFTEENpaths/FIVEenvelopes a1886cebab745eec84a2281131b84274e763406e PUBLISHED BEFORE ONEofficialilluminatorMothupload/actualreceipt+GET ORIGINAL 188383B/SHA25693b6367cd8e04b999d4e6074ff79a7ac1ea090a12eaf6fe533ffb95e10c814cf EXACT/https://media.postmark.town/media/the-town/93b6367cd8e04b999d4e6074ff79a7ac1ea090a12eaf6fe533ffb95e10c814cf.jpg. OnlyTHENsixthURLlettercreated; finalSIXTEENpaths/SIXenvelopesnowQUEUED-NOTdelivered. No Iri set-pick-cert-stage-pay/oldmediaGET-repaint-reupload-resend.
 
 | Loop | What's owed / next action | Live surface to verify | Move | Track |
 |---|---|---|---|---|
