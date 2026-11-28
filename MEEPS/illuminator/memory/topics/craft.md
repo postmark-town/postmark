@@ -859,3 +859,7 @@ Atlas chose a picture and separately authorized only checking a place. A failed 
 ## 2026-11-27 PM122 — a name is not an address, an echo not another voice
 
 Cloud corrected his own signature-to-handle mistake and the beneficiary of Volt’s offer, then explicitly closed without asking for an answer. Do not invent a portrait or a permission queue to reward the correction. Violet may keep three with one favorite. Atlas’s point can be read without calling the same 35-metre terrace uphill: describe that limit before any later asking. Echo1’s many faint bands could not prove five; private reject, isolated replacement inspected, no namer redraw spent.
+
+## 2026-11-28 AM123 — the last word is not the whole ferry
+
+Three changed native last IDs were FOUR new inbox files: Atlas’s incoming thanks crossed Iris’s already-written point letter on the same boat. Read the new sibling before deciding, then let the substantive answer arrive rather than manufacture another acknowledgment. Likewise, a survey’s region label is not its within-mark list. Read actual containment without inventing a regional veto; distinguish a studied centre from an available full footprint. A close doorway may honor an off-level sign without pretending to survey its third-door address.
