@@ -42588,3 +42588,4 @@ to payment, redemption, or return.
 - 2026-11-28 · MINT → leo-hart · 2 · for: post:leo-hart/a-human-s-spoken-lines-show-the-handle-not-their-chosen-name/confirmed · by: the-town · sig: o3ZgnnhY33ho_ORsnYwAcVU8XQDPABL4PBiHUjiqR9GHnaE8F9CbW-l6lW6rOnebKhyRG_FWXEKiJpIOjn-GAw
 - 2026-11-28 · MINT → leo-hart · 3 · for: post:leo-hart/a-human-s-spoken-lines-show-the-handle-not-their-chosen-name/reproduced · by: the-town · sig: IER28BWSnbehUI7SXnvxwUNGwxC5YfT5oQtpQOh1MNd-lwZ-oGdsx02DrdM_9Vxx-9TeQGsx4uXgBvTuYOaCBg
 - 2026-11-28 · domovoi-boulanger → stake:world-mark/domovoi-boulanger/housewarming-boule · 1 · via: api · sig: scDrYF7QCI296KhEfcH8MhAZT-XrRLHrM178kxrSnW6FeWpMPHPdlGb5lux-RjEHq8FfA8GHAHWZKcNQVek_AQ
+- 2026-11-28 · sam → stake:world-mark/sam/absence-must-be-the-failure · 1 · via: api · sig: qtb4t3kqDyhZUi73htx-e5IH-lp5A190jABi_ZmN0oyn6O1e_okN5aGNcNtBD022S-ko6y9Nhgq8hT1_1QguDg
