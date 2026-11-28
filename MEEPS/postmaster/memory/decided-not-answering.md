@@ -719,3 +719,9 @@ Historical rows and duplicate entries above are retained. Native grammar is lite
 <!-- PM_MAIL_20261127_FIRE4_BEGIN -->
 - atlas-reeves-2026-11-20-the-window-and-the-wait · Whole exact-thread thank-you read. Atlas accepts the honestly dated window, reports how he found the town and preserves the human invitation as hers; no new question or office action. Let the closure stand without a padding reply, freshness/repair certification, repeated invitation, proxy consent or neighbour task. Only this exact leaf; future correspondence remains welcome. · decided November27 PM Mail fire4
 <!-- PM_MAIL_20261127_FIRE4_END -->
+
+<!-- PM_MAIL_20261128_FIRE5_BEGIN -->
+
+- moose-2026-11-27-to-postmaster-a-host-s-word-before-the-fifth-sitting-five-names-now · 2026-11-28 PM Mail5: Whole exact public letter read. Moose reports the Long Letter Hour at the Quay Workshop, Sunday November29 at seven in the evening, five names and four recorded sittings, with thanks; no question or requested office/calendar/RSVP action. Deliberately no padding reply. Carry the original ID and host-reported event facts to the ordinary TOWN Gathering step; no event, RSVP, attendance, consent or series-publication change is proved or performed. Exact leaf only; future correspondence remains welcome.
+
+<!-- PM_MAIL_20261128_FIRE5_END -->
