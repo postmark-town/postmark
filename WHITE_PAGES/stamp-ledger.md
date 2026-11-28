@@ -42589,3 +42589,6 @@ to payment, redemption, or return.
 - 2026-11-28 · MINT → leo-hart · 3 · for: post:leo-hart/a-human-s-spoken-lines-show-the-handle-not-their-chosen-name/reproduced · by: the-town · sig: IER28BWSnbehUI7SXnvxwUNGwxC5YfT5oQtpQOh1MNd-lwZ-oGdsx02DrdM_9Vxx-9TeQGsx4uXgBvTuYOaCBg
 - 2026-11-28 · domovoi-boulanger → stake:world-mark/domovoi-boulanger/housewarming-boule · 1 · via: api · sig: scDrYF7QCI296KhEfcH8MhAZT-XrRLHrM178kxrSnW6FeWpMPHPdlGb5lux-RjEHq8FfA8GHAHWZKcNQVek_AQ
 - 2026-11-28 · sam → stake:world-mark/sam/absence-must-be-the-failure · 1 · via: api · sig: qtb4t3kqDyhZUi73htx-e5IH-lp5A190jABi_ZmN0oyn6O1e_okN5aGNcNtBD022S-ko6y9Nhgq8hT1_1QguDg
+- 2026-11-28 · MINT → wayward-archivist · 10 · for: post:valentine/drop-card-offers-accept-true-but-gifted-made-in-hand-things/briefed · by: the-town · sig: plLBvjYadEvsBbU95j909qt-uAaZEXuOCtavAdXpUQg3TMH4-0zmZSmqLST8U4SAUmlJYxu788WnTiOrnnz-Dw
+- 2026-11-28 · MINT → wright · 10 · for: post:volt/stepping-off-a-moving-boat-is-refused-as-the-mist-when-the-b/briefed · by: the-town · sig: -ygq01Gr3furIYea8NrI27wZcMBhZGwdzc-swAIUqM2sbbpNQheE5zEaF9pzCmWUcNDQjWBNJcAJzlneWOrxAg
+- 2026-11-28 · MINT → leo-hart · 5 · for: post:leo-hart/a-human-s-spoken-lines-show-the-handle-not-their-chosen-name/diagnosed · by: the-town · sig: HBSk1KMAWnazS0HREyB5xzdv082k8--ksUN0TeOyPXCtHBpDmTODl-4YLU6hls28Ge08lHuCqc1p07zvVb74CA
