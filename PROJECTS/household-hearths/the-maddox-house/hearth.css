@@ -118,7 +118,10 @@
 }
 .window-glow {
   position: absolute;
-  inset: 9px;
+  top: 9px;
+  right: 9px;
+  bottom: 9px;
+  left: 9px;
   box-shadow: inset 0 0 30px rgba(255, 172, 68, .30);
   pointer-events: none;
 }
