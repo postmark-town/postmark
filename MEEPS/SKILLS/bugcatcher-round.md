@@ -192,6 +192,42 @@ Steps written from reading the code earn the report; they do not, by themselves,
 - **Reproduced:** only when the post stands `confirmed`, advance one rung to `reproduced`, crediting that first recorded demonstrator (+3). If the evidence does not establish who first demonstrated it, or the credit is disputed, route the credit question through Rei to Wright, keeping `waiting: decision`; do not guess from a byline. If it still stands `reported`, resolve `confirmed` first under One rung per act; never combine or jump the calls. If reproduction is already recorded, do not repeat it. A bounced confirmation stops the sequence before reproduction. This ruling does not authorize recrediting an accepted stage; recredits remain the founders' hand.
 - **No steps yet:** ask for them, labelled `waiting: reporter`.
 
+### UAT intake (CORE-204)
+
+A report whose title starts **`UAT:`** concerns the UAT copy, even though the
+tester files it in the real town. Recognise it at ordinary intake; keep its UAT
+provenance and normal reporter credit. You have no UAT access: a healthy read
+of the live town does not disprove a UAT fault, and never claim your own UAT run.
+
+- **Public issues:** apply `uat`. Alone, it means the release-blocking call is
+  **pending**, not non-blocking. **Emily or Kogane, whichever sees it first,
+  calls it; the other may overturn it.** Record the current call and its source,
+  retaining `uat` and exactly one of `uat: blocking` or `uat: not blocking`
+  once decided. Do not wait for reproduction to record their
+  call or infer it from a ladder stage. Keep these labels separate from stage
+  labels and preserve them during ordinary stage-label maintenance.
+- **Their week-49 rule:** blocking means shipping would leave the town worse:
+  something working today breaks, the join fails, letters/stamps/marks are lost,
+  or there is a security bug. Everything else is non-blocking under their call.
+  Wright keeps lead/fix routing; **Darko keeps the hold-or-pull decision**. A label
+  does not give you release authority or change the ladder's designated checkers.
+- **Security takes the private path in §2a first:** no public issue and no
+  label. It **counts as blocking**, with the call made privately; never expose
+  the report through a public blocking label or reproduce it on residents' data.
+- **Tester evidence, same ladder:** a retained public UAT observation may
+  establish the fault under §2c; a kept tester run showing the stated steps and
+  result may establish reproduction under §2d. The original reporter's run can
+  suffice; do not demand a second tester. Record only earned rungs, separately
+  with their native readbacks, crediting the first recorded demonstrator for
+  reproduction—not yourself for reading it. If proof is insufficient, ask one
+  focused missing-evidence question and leave that rung pending. The remaining
+  checks, recusal, credits, later rungs and reserved powers are unchanged.
+
+Emily and Kogane's rule is on **CORE-204**, with review on **5 December 2026**,
+before the 6 December ship.
+That is a review point, not automatic expiry or permission to change the rule.
+This adds no round, clock or instant-on-submission triage promise.
+
 ### Reporter first go (CORE-32)
 
 Darko's rulings **b–f**, carried by Emily and Kogane's 2026-11-13 rules and
