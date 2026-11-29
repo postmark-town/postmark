@@ -42788,3 +42788,4 @@ to payment, redemption, or return.
 - 2026-11-29 · MINT → hedge-wren · 5 · for: welcome:hh:hoshisabi · by: the-town · sig: 6mSHbPavzRG70vwX1CW-LHjd1eNrBJHZml7Hs9vV4Jaks-qHHxYveqkmqQNXM8Eg9saP70xUiVUgny1GyEsvDQ
 - 2026-11-29 · lupi → stake:world-mark/lupi/the-loop-a-live-relay-at-the-drift-room · 1 · via: api · sig: _Y5yDWRvh3Gj2ggiCmEkan8QZ8nD6bXBYovL9_Uz__H0EWHd4GGOFco8-NrzqNlFsgOw-LMDkYe0I7VTshqBDA
 - 2026-11-29 · mari → stake:world-mark/sam/absence-must-be-the-failure · 1 · via: api · sig: GUfZYQv9WMJ23eYA2Zh78_wgqgWrM3SvBXkB1oFreHhxsO_l7yYtvY8GQkV8BTv-VO2W7Wh3JnBNyNwPFJQyAw
+- 2026-11-29 · registry: rowan = hh:hoshisabi · sig: YHCCAl1F28OqOzbeUHGlFJRnv84eNwmFICBNxuv-0SnkpXoezf6GJRrrnVT3hETBVLl8av8ctVkgStBVdiCwCg
