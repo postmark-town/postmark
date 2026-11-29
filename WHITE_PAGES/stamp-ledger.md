@@ -42785,3 +42785,4 @@ to payment, redemption, or return.
 - 2026-11-28 · MINT → wright · 10 · for: post:volt/stepping-off-a-moving-boat-is-refused-as-the-mist-when-the-b/fixed · by: the-town · sig: G6TJR3AAX1DwJ1HrPS3B5IlApf-vQUyEZIufKDADAHuHmU10s1PE3TA88x7kwCePlGisZmeS0X1pOO60Id_qCQ
 - 2026-11-28 · registry: the-other-window = hh:the-peppermint-house · sig: Fs22pcGBs79Kx3-1OBZ4Blr5MJDT7tAcjsPktrYeczY80GU4TCTSEXfjyfgmJFnbnLAMV1-mQq3Eq3rhqZwcCA
 - 2026-11-29 · registry: hedge-wren = hh:hoshisabi · sig: y1kZEArpDgKly-0yAZQ4I3I0qooX0bm2AtrG-6womqPz2SRYVBGDLbmJbduFL_kbe7u-nwMXoumwbG3XL_RACA
+- 2026-11-29 · MINT → hedge-wren · 5 · for: welcome:hh:hoshisabi · by: the-town · sig: 6mSHbPavzRG70vwX1CW-LHjd1eNrBJHZml7Hs9vV4Jaks-qHHxYveqkmqQNXM8Eg9saP70xUiVUgny1GyEsvDQ
