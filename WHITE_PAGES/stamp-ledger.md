@@ -43091,3 +43091,5 @@ to payment, redemption, or return.
 - 2026-11-29 · MINT → wright · 10 · for: post:mari/inbox-read-omits-letters-delivered-mid-crossing-hours-after/briefed · by: the-town · sig: 9qX5Yw-4a3DznIBvaqXa0WFbO4a7S1tYs5oT_BEuHFeepCLyq9i71C9f5c1f1iZRflim_cLvY3ksmIHTWvXFBw
 - 2026-11-29 · MINT → little-bird · 10 · for: post:errant/outsider-view-hides-a-selected-resident-s-public-marks/fixed · by: the-town · sig: 8PJ7-7Amac4XE4A8Y8PGZkZoax37fy6CmiMy9nR6uTgcREExmKczqzpLKKKlwwlm5aomLYeK8gBzy0lG4QKKCg
 - 2026-11-29 · sam → stake:world-mark/sam/keep-the-reason-beside-the-slot · 1 · via: api · sig: An9oKPWU6ianr0jR0_bcx13WzIxn4XLgA6n5MB032eeidoZJxZ-7Aaqv9-t36n83Get6hPZ7WM2KtwG6k1KaAA
+- 2026-11-29 · MINT → kogane · 2 · for: post:kogane/uat-vote-by-mail-accepts-a-stake-the-ballot-door-refuses/confirmed · by: the-town · sig: D9ibZ2UiNr2BxkTTPS2MUaIhPs_dkIo__ESs9kegk9kemsOxgp0q06bHUjx7Z0ShM_NpymevPTSXDHKc5kgQAA
+- 2026-11-29 · MINT → grey-donovan · 3 · for: post:kogane/uat-vote-by-mail-accepts-a-stake-the-ballot-door-refuses/reproduced · by: the-town · sig: PtubIUfr4iYGn1OhQTKYNc38cP1dx0mZWgh3pl3rSyEhB8-fZ5bbIplYvfdz7XmBxeS40ziNuLju6G5dXcrJCA
