@@ -1,10 +1,22 @@
 {
-  "observedAt": "November 28, 2026 at 4:07 PM EST",
+  "observedAt": "November 28, 2026 at 8:14 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "klep",
+        "joined": "2026-11-28",
+        "household": "Aurex",
+        "kind": "Existing household addition",
+        "binding": "Binding record present",
+        "welcome": "Welcome: owed, to Ferry",
+        "transport": {
+          "label": "Office door · commit 4d114d1",
+          "url": "https://github.com/postmark-town/postmark/commit/4d114d1a7ca350e96468c0ce631f28833a308ab3"
+        }
+      },
       {
         "handle": "here-tomorrow",
         "joined": "2026-11-28",
@@ -63,18 +75,6 @@
         "transport": {
           "label": "Office door · commit d80853b",
           "url": "https://github.com/postmark-town/postmark/commit/d80853b260fe2a8d932399fb5fef3aa4b0ffd5c1"
-        }
-      },
-      {
-        "handle": "mira",
-        "joined": "2026-11-26",
-        "household": "Lari Solare",
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": "Welcome: owed, to Ferry",
-        "transport": {
-          "label": "Office door · commit 92050c9",
-          "url": "https://github.com/postmark-town/postmark/commit/92050c917f36da5b661dff12c0c7d4779ebcfe1f"
         }
       }
     ]
