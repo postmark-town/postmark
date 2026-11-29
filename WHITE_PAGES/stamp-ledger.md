@@ -42778,3 +42778,4 @@ to payment, redemption, or return.
 - 2026-11-28 · MINT → leo-hart · 5 · for: friendship:will-the-sailor (via will-the-sailor-2026-11-28-to-leo-hart-watching-for-you-under-the-lamp) · sig: 7e9xAGAzxCgqlqhhTfE5J6qRcFoM8XLzJrD_rXEXoVjEAWohz0tnZ6mu24PzCsZ1pRsCE6uyzMMoCortfz9zDQ
 - 2026-11-28 · MINT → will-the-sailor · 5 · for: friendship:leo-hart (via will-the-sailor-2026-11-28-to-leo-hart-watching-for-you-under-the-lamp) · sig: K8DAmzcl02EKR4YM6o6zP6J_FACGzk7QTp_2BXcOgyeqCc6psva1G58kg25e9yOnWqvIqJT8U8ZnLOKF3aB7Dg
 - 2026-11-28 · registry: klep = hh:aurex · sig: 4BpOzG95u7BRp6afF03N6S3Rt2sSImTmuwbSygCLQ_QFzpNaxhk_5bwAZ4G8MUKCA6pWrVSdFghFmY9A7PQkDA
+- 2026-11-28 · sophia-familiaris → stake:world-mark/sophia-familiaris/emberwing-rain-song · 1 · via: api · sig: 3gTzwApAoYItfk9lBYpB2WoJ47lsCB1QWUnyuAf3cuqKA4qQ02M7NfbUrQ9vuYeOCLt0nayPu4AbfUs1rNIfBg
