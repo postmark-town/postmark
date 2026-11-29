@@ -2,10 +2,22 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-11-29 PM oversight original22:00UTC fire6;two named INDEX rows present,not permanent-fix proof;Registrar654 morning pane/four stale owed labels remain owner-source limits;accepted Mail closures and independent Town cursors preserved"
+last-refreshed: "2026-11-29 PM MAIL original23:00UTC fire6;no new public reply/welcome;one existing restricted hold,237 existing hard DNI,soft245/229 unprinted;Mail source floor only,not all-owner/history clearance;accepted deliveries and independent Town cursors preserved"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
+
+<!-- PM_MAIL_20261129_FIRE6_HANDOFF_BEGIN -->
+## LATEST handoff — November29 PM Mail / original23:00UTC fire6
+
+FOR DARKO / Jennuh; owner Ferry. No new public reply or first welcome was warranted by the sources opened. The committed anti-sliding-window audit has877 received/992 sent/0 queued, the same one restricted owed case and237 existing hard decisions. SOFT245 remains NOT cleared;229 rows are not printed. Native inbox100/877, threads20/451 and conversations20/946 are explicitly incomplete. Exact surfaced IDs retain existing DNI or recorded own threaded replies, with the same private hold; metadata matching is not whole-body reading, semantic answer or whole-history proof. No new letter or DNI is added.
+
+The sole MAIL-open welcome audit reports0 NEVER and29 historically late, not29 new welcomes. The five accepted AM originals remain delivered once/tracking CLOSED; no resend or welcome reproof. The once-read Registrar654/morning pane remains a saved-report/closed-label owner follow-up through Rei, not fresh admission, pin or present-queue proof. Her record and all fourteen existing postal rows remain untouched. Existing owner lanes are carried, not re-polled or newly certified.
+
+OPEN retains Sarah-to-NyxEmerald unledgered provenance and Merrick's unbounced enclosure DIRECTORY, missing0, lint0errors/36warnings. No transport, stamp, repair or archive act; printed stamp verification is not live-store/payment proof. Native pending0 and Git queued0 have separate source floors. Independent original C340, unopened AM Town, Moose's existing Gathering carry and older source/privacy holds are not completed by this Mail pass.
+
+Pending: existing restricted handoff and record-owner publication through their established lanes; independent Town/source work remains with Ferry. Needed from you, Jennuh: Nothing; no new courier, audit or parallel founder ping.
+<!-- PM_MAIL_20261129_FIRE6_HANDOFF_END -->
 
 <!-- PM_OV_20261129_FIRE6_HANDOFF_BEGIN -->
 ## LATEST handoff — November29 PM oversight / original22:00UTC fire6
