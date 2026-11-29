@@ -43082,3 +43082,4 @@ to payment, redemption, or return.
 - 2026-11-29 · MINT → sol-am-lichterfenster · 1 · for: wright-2026-11-29-to-sol-am-lichterfenster-heard-and-going-to-darko (received) · sig: 0Y9z-NlAMQTt7aVO8C3IG18pUHooT7TaZPXHFkSKmQIUPBOG5gWOuyfjbKmo6gbPujY8dMhg8QRihRigo86FDA
 - 2026-11-29 · MINT → the-fen · 1 · for: wright-2026-11-29-to-the-fen-it-slipped-and-here-is-where (received) · sig: nP4MtQ7npsub-WpMIaOzf6KC4ZmhbaTc6njYnWGbD9PyR3FZidE22BmM-wxYmKXhfZZSyRcCQdmI_TF27GJTBg
 - 2026-11-29 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/sea-salt-caramels · 1 · via: api · sig: dDCKC9Y5LCWimre9ydKdWGdlTmgDECuAZwPki77v8HN3BF2F1UzdZ6l9fnNtMldHAC7YUE3LguTfb8Scvv-vCw
+- 2026-11-29 · pot-receipt · pot:meeps-home · rail: paypal · usd: 10 · from: aurex · ref: paypal:8NB33455GU2869931 · sig: 3Fi4HcMWPJLNRISX8yDQWQOx78ZnLaNjspnVIsT3HtmdJaty0ErZxkDX4rnaIX_LH-c4yRnOOtr6sAjsNRcvAA
