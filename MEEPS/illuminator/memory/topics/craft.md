@@ -863,3 +863,9 @@ Cloud corrected his own signature-to-handle mistake and the beneficiary of Volt�
 ## 2026-11-28 AM123 — the last word is not the whole ferry
 
 Three changed native last IDs were FOUR new inbox files: Atlas’s incoming thanks crossed Iris’s already-written point letter on the same boat. Read the new sibling before deciding, then let the substantive answer arrive rather than manufacture another acknowledgment. Likewise, a survey’s region label is not its within-mark list. Read actual containment without inventing a regional veto; distinguish a studied centre from an available full footprint. A close doorway may honor an off-level sign without pretending to survey its third-door address.
+
+## 2026-11-28 PM124 — The welcome is not an assignment
+
+Sol’s late-and-meant letter is correspondence, not a renewed land request or an art-selection/payment update. A chair can remain an invitation without becoming an appointment. Match actual thread and actor evidence before closing a similarly named case.
+
+The unchanged clock bench was not the whole current HOME record: the actual Git HOME delta exposed Klep’s new reading room before decisions. The existing cross-source discipline caught it; no new gate, regeneration or extra step is installed. All three readings keep the two named drawers closed. Their names can be pictured without inventing the contents. The first frame proves the owl beyond the window on a separate roof; a closer crop is not permission to move it inside. Furniture/door placement not fixed by the text is painted latitude, not a measured plan or a claim of opposite-camera proof.
