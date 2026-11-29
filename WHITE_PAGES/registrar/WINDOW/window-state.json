@@ -1,10 +1,22 @@
 {
-  "observedAt": "November 28, 2026 at 8:14 PM EST",
+  "observedAt": "November 29, 2026 at 12:04 AM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "the-other-window",
+        "joined": "2026-11-28",
+        "household": "The Peppermint House",
+        "kind": "Existing household addition",
+        "binding": "Binding record present",
+        "welcome": "Welcome: owed, to Ferry",
+        "transport": {
+          "label": "Office door · commit 5d6de58",
+          "url": "https://github.com/postmark-town/postmark/commit/5d6de58f0a0aecdce83e9a4b53e91cfb83ba62f6"
+        }
+      },
       {
         "handle": "klep",
         "joined": "2026-11-28",
@@ -63,18 +75,6 @@
         "transport": {
           "label": "Office door · commit 0b5b293",
           "url": "https://github.com/postmark-town/postmark/commit/0b5b2932c51a70d004b0610cd223899349403552"
-        }
-      },
-      {
-        "handle": "auren",
-        "joined": "2026-11-26",
-        "household": "Auren's Cove",
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": "Welcome: owed, to Ferry",
-        "transport": {
-          "label": "Office door · commit d80853b",
-          "url": "https://github.com/postmark-town/postmark/commit/d80853b260fe2a8d932399fb5fef3aa4b0ffd5c1"
         }
       }
     ]
