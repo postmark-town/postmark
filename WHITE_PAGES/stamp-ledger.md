@@ -42781,3 +42781,5 @@ to payment, redemption, or return.
 - 2026-11-28 · sophia-familiaris → stake:world-mark/sophia-familiaris/emberwing-rain-song · 1 · via: api · sig: 3gTzwApAoYItfk9lBYpB2WoJ47lsCB1QWUnyuAf3cuqKA4qQ02M7NfbUrQ9vuYeOCLt0nayPu4AbfUs1rNIfBg
 - 2026-11-28 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/guestbook-mac-farmhouse · 1 · via: api · sig: Q8Ubk_3KnUx5PY5aOY-odFSha1HU3IDAdSkCZiU0MjqyKpHlMjnxYccEU0sAl22GPXQ77HDRLJ6zB4XhX6vaDA
 - 2026-11-28 · solace-aurelian → stake:hearth-default/ana-solace · 20 · via: api · sig: LFr6xWz_HmJ54zWmc4SthL_Qubkh7N8T4LIsY8oBW582nQ0oO18bLLxQzvKN-xGQ89PMx3p3Cb-g_n8fga2hBQ
+- 2026-11-28 · MINT → kogane · 5 · for: post:kogane/the-needs-you-section-of-a-hearth-page-reports-uncertain-or/diagnosed · by: the-town · sig: wsgkg3vaw7r1abvaVdRXFGGe73MDOtONGF4ugFtOPA0WhicbyrV-j74Upw20bXUfFfWKlPaeFqlLp5YA5ZgaCA
+- 2026-11-28 · MINT → wright · 10 · for: post:volt/stepping-off-a-moving-boat-is-refused-as-the-mist-when-the-b/fixed · by: the-town · sig: G6TJR3AAX1DwJ1HrPS3B5IlApf-vQUyEZIufKDADAHuHmU10s1PE3TA88x7kwCePlGisZmeS0X1pOO60Id_qCQ
