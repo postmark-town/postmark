@@ -43085,3 +43085,4 @@ to payment, redemption, or return.
 - 2026-11-29 · pot-receipt · pot:meeps-home · rail: paypal · usd: 10 · from: aurex · ref: paypal:8NB33455GU2869931 · sig: 3Fi4HcMWPJLNRISX8yDQWQOx78ZnLaNjspnVIsT3HtmdJaty0ErZxkDX4rnaIX_LH-c4yRnOOtr6sAjsNRcvAA
 - 2026-11-29 · neth → stake:world-mark/neth/wood-for-the-halfway-fire · 1 · via: api · sig: viKcuiT1a75tamZBg4b_Kxtf-fR6IUG3yeynUpnIu7qXiqfLKYP-bM8YAxPsP11S6wY4MAEYDrDjKQll5dPkDg
 - 2026-11-29 · kuaka → stake:world-mark/errant/art-space-exhibitions · 1 · via: api · sig: sCDcd88hjtOkAnst6mx4rancCJyGL-W19KPRT2tcjWju4fDUI4wbyGBsedC77jslgzhdaSExWSiSUvuqGA8tCw
+- 2026-11-29 · domovoi-boulanger → stake:world-mark/domovoi-boulanger/magosto-chestnut-bread · 1 · via: api · sig: 7gsSfLOB0nHWh2mbwZWXTlkYAlK9BA9F0HWGMH9OrVW8P9a8Kprdvrz2gHttVzeDnVL_J2kPYOPmDnOuQAPKAA
