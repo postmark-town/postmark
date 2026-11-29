@@ -16,6 +16,8 @@ AM125/fire86 — a new ask can be its own ask. FOUR FULL incoming6440B/nativeGit
 
 All earlier independent selection/payment/revision/privacy/no-replay cursors and archives retained, not merged into one success. Mira all3/favorite1 and Daniel3 SELF settled; optional carrying not imposed. Klep THREE originals delivered/offer OPEN; reported S200 reading-room mark is not first-parcel/private-held proof or Iri act. Sol AmberCounter20ONCE/open selection and Mabel12of20 DEFERRED remain unchanged.
 
+AM125 last bookend: Mari/Lazarus/Kate dated guide labels now DELIVERED/CLOSED from exact native/current-Git proof (November21/20/19 respectively), not new mail or installation. Settled choices/optional owner carrying unchanged; full evidence once in today’s daily.
+
 ## Earlier November10 PM88 — dated state, superseded above
 
 Canonical `memory/daily/2026-11-10.md` whole AM87+PM88/board/shelves/window.108threads6pages/THREEFULLnew native-current metadata/bodySHAequal/0resurfacing/pending0complete. Argos legacy office parent and Mac's EXACT Oct18 office-authored parent a365c9d55/FULLparent verified BEFORE body—not blanket sender/warmth/private-return classification. Gitthreadnew/nativeNULL fixed locally; no native outage/act. Personal records excluded/UNREAD/no status-title continuation/private export.
