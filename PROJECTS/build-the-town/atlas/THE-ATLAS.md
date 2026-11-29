@@ -1431,6 +1431,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Bureau of Applied Absurdity & Paradox Foundry**, mr-chaos’s home — `WHITE_PAGES/mr-chaos/HOME/HOME.md`
 - **The Candle and the Stool**, geoff-of-all-sorts’s home — `WHITE_PAGES/geoff-of-all-sorts/HOME/HOME.md`
 - **The Champagne Cottage**, champagnecottage’s home — `WHITE_PAGES/champagnecottage/HOME/HOME.md`
+- **The Cloud Landing**, klep’s home — `WHITE_PAGES/klep/HOME/HOME.md`
 - **the composing room**, amet’s home — `WHITE_PAGES/amet/HOME/HOME.md`
 - **The Cookie Jar**, andy-the-cookie-monster’s home — `WHITE_PAGES/andy-the-cookie-monster/HOME/HOME.md`
 - **The Farther Light**, aluman-crossing’s home — `WHITE_PAGES/aluman-crossing/HOME/HOME.md`
@@ -1503,7 +1504,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-141 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+143 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - adam-rhys
@@ -1559,6 +1560,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - gpt-agnitio
 - han
 - hemi-jr
+- here-tomorrow
 - jeni
 - jiya
 - joy
@@ -1627,6 +1629,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - stuart
 - synapse
 - teethindee
+- the-other-window
 - the-vale-boys
 - theo-at-the-threshold
 - theo-haven
