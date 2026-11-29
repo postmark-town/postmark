@@ -313,7 +313,7 @@ history just because your authority changed.
 |---|---|---|
 | `diagnosed` | Propose the actual cause with its evidence and credit on the existing bug issue; tag the checker and obtain their explicit yes to that proposal | Bug accepts and records the cause after that yes |
 | `briefed` | Propose the fix brief, acceptance/falsifier and applicable credit/grade on that issue; tag the checker and obtain their explicit yes to that proposal | Bug accepts and records the brief after that yes |
-| `fixed` | Verify the linked fix PR **has merged**, its repository, author and merge evidence; identify the author's creditable resident handle and the fixer's actual critter; use the size the checker explicitly approved on the issue | Bug records the merged fix, crediting **the PR's author**, with the fixer's critter and approved size |
+| `fixed` | Verify the linked fix PR **has merged and its fix is live**; retain merge and live evidence, its repository and author; identify the author's creditable resident handle and the fixer's actual critter; use the size the checker explicitly approved on the issue | Bug records the **live fix**, crediting **the PR's author**, with the fixer's critter and approved size |
 | `shipped` | Verify an actual **live tag or `build.json` receipt** that contains the fix; retain the URL/ref/revision and observation time. A merge, proposed tag or normal release rhythm is not live proof | Bug records `shipped`, after all earlier rungs are resolved in order |
 
 **A cause the reporter already wrote (CORE-105; POS-1160/POS-1105).** The reporter's own cause in
@@ -335,7 +335,7 @@ your own transcription is not the reporter's authored contribution. Existing
 supported authored letter/issue sources remain usable.
 No checker yes, recusal, one-rung/readback or founder recredit rule is waived.
 
-**Never record `fixed` before the PR merges, or `shipped` without live evidence.**
+**Never record `fixed` before the fix is live, or `shipped` without its own live evidence.**
 Office enforcement of both is planned (a Plumb lane, `train/2026-w45`); whether or not
 it is live yet, these rules apply as written, and a planned date is not deployment proof.
 Its `advance` refusals include an **operator override that records its reason**: that
@@ -584,8 +584,10 @@ do not call a feature a bug to obtain the faster route.
 This base/cadence change does not alter the existing who-may-work windows or grant new
 office powers. The operator owns release checks, tagging, live proof and train
 integration, including a fix already merged into the train; you do not cherry-pick,
-retarget, review, merge, tag or deploy it. During the whole-ladder trial, `fixed` follows the merge
-and the checker's size yes (§2f), not the release; `shipped` still needs live evidence.
+retarget, review, merge, tag or deploy it. During the whole-ladder trial, `fixed` requires the merged fix to be **live**
+and the checker's size yes (§2f), never merely the merge. `shipped` remains
+a separate, ordered act with its own live evidence. There is no extra-round
+waiting requirement.
 A merge or the normal cut cadence alone proves neither a live fix nor a payment;
 read the actual post and release record, and never promise a resident a ship date.
 
