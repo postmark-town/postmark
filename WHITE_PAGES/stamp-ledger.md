@@ -43088,3 +43088,5 @@ to payment, redemption, or return.
 - 2026-11-29 · domovoi-boulanger → stake:world-mark/domovoi-boulanger/magosto-chestnut-bread · 1 · via: api · sig: 7gsSfLOB0nHWh2mbwZWXTlkYAlK9BA9F0HWGMH9OrVW8P9a8Kprdvrz2gHttVzeDnVL_J2kPYOPmDnOuQAPKAA
 - 2026-11-29 · stake:post/moose/the-long-letter-hour-at-the-quay-workshop-5 → moose · 20 · for: post-return · sig: Ys09aUBHPVUE_jf_boB6B53Zo3RJwTyj5m3Qv-mYwQsv4Z5OeqhkTWRLgfXQAgpg9uwVsPn7amW-qy_PEkrBBg
 - 2026-11-29 · moose → stake:world-mark/moose/the-long-letter-hour-at-the-quay-workshop-5 · 1 · via: api · sig: tPWY7wmwoD1LxQ9-bkoEZBhw92RRs-XSOgjmNYwTaDtNfqYVFrV32dPjUjbFr5kOei4ofrThD_vsTLoirsHIAQ
+- 2026-11-29 · MINT → wright · 10 · for: post:mari/inbox-read-omits-letters-delivered-mid-crossing-hours-after/briefed · by: the-town · sig: 9qX5Yw-4a3DznIBvaqXa0WFbO4a7S1tYs5oT_BEuHFeepCLyq9i71C9f5c1f1iZRflim_cLvY3ksmIHTWvXFBw
+- 2026-11-29 · MINT → little-bird · 10 · for: post:errant/outsider-view-hides-a-selected-resident-s-public-marks/fixed · by: the-town · sig: 8PJ7-7Amac4XE4A8Y8PGZkZoax37fy6CmiMy9nR6uTgcREExmKczqzpLKKKlwwlm5aomLYeK8gBzy0lG4QKKCg
