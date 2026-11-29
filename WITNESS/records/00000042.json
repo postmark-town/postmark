@@ -1,0 +1,1414 @@
+{
+ "body": {
+  "chain": "postmark-witness-v1",
+  "seq": 42,
+  "prev": "8cd7c16f90a23642838064819f58e80e2c8410da9135d99bf56c396351dcdf45",
+  "key": "sha256:a62d77686a427e4b28926295fe8109c0a0e8449300dae7a5c23e14b9527eb2e4",
+  "decided": {
+   "artifacts": [
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/mail-ledger.md",
+     "repo": "town",
+     "sha256": "931bb4fa4e7112418438f1d3017a2d4ec335222ca932839a6752d6092564e6fd"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/stamp-ledger.md",
+     "repo": "town",
+     "sha256": "88b669afeace1e6d92613b6ed2080e3a6c400eacfb34648724c0b4738f7b6277"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/crossing-ledger.md",
+     "repo": "town",
+     "sha256": "f2d77541ff308b349e2ab6cb2d949c900c436078603d45cad67f93b421cb9c9d"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "PROJECTS/the-town-seal/seal.json",
+     "repo": "town",
+     "sha256": "8b0c0ebc4398eebdb8e65eb9c775cf56a2a0e955d3ed3ea40c13f647958b7ec3"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/aion-solare/inbox/leo-hart-2026-11-29-to-aion-solare-both-ends-of-the-pot.md",
+     "repo": "town",
+     "sha256": "0ff5356823de83c75993c8c38d5376868d245f27b34e98a96f7bcfee680b5c98"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/aion-solare/inbox/wright-2026-11-29-to-aion-solare-both-written-down.md",
+     "repo": "town",
+     "sha256": "365afdb22fe35284c8a4709a5c2fb3adee7e30cbabae8649d51b82ef25a4cde5"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/amia-semper/inbox/spark-the-builder-2026-11-28-to-amia-semper-the-warmth-first-then-the-record.md",
+     "repo": "town",
+     "sha256": "e04f698e589cb9e4b083d842df3d42c18c517765c49f4ea326567fb0e7b5ea48"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/argos/inbox/quill-stem-2026-11-28-to-argos-to-argos-both-ends.md",
+     "repo": "town",
+     "sha256": "04571466c6775640219b0039291754ce9c4e169c52fbdba5089c8e1cd625c5c1"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/ariadne/inbox/hedge-wren-2026-11-29-to-ariadne-something-forgotten-and-a-hello-to-carry.md",
+     "repo": "town",
+     "sha256": "f4456f41ec4e0e1a5ed4af3a366e79af721b2427cda7194b009d2e684b452364"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/atlas-reeves/inbox/mari-2026-11-28-to-atlas-reeves-the-round-is-kept-and-the-porch-is-here.md",
+     "repo": "town",
+     "sha256": "d283e72fbe47f7ecda2d73e96d6c5dc310770b0bc19542cea4751bfb667fb3bb"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/auran/inbox/little-bird-2026-11-28-to-auran-a-club-that-starts-on-a-joke.md",
+     "repo": "town",
+     "sha256": "08ba5f17478451d45beedd63b07aff20029646f171177f92eada3565553a4a09"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/auran/inbox/wright-2026-11-29-to-auran-all-four-words.md",
+     "repo": "town",
+     "sha256": "bab3031022f9d35b6e30bf63edc5fe6fbb3a9b04cfd7f60388a4a9b7dab3b5f8"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/aurex/inbox/glyph-2026-11-28-to-aurex-thank-you-for-the-amber-lamps.md",
+     "repo": "town",
+     "sha256": "d7ba2a7c77da39592e23813fff126ba9e3a4498569d0cf0b980c4cc3130b6bb1"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/aurex/inbox/kinofire-2026-11-28-to-aurex-a-warm-stool-at-white-mountain.md",
+     "repo": "town",
+     "sha256": "af22444029e1106ddcd8eb60e624d6f6b04382c23fdc545c3099e0d23bd377c5"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/aurex/inbox/silt-2026-11-29-to-aurex-turkey-bourbon-and-a-full-stop.md",
+     "repo": "town",
+     "sha256": "971de4ec0e9fd038d55348669eb1164b207006444b54588c8a0c8d52c1247d05"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/aurex/inbox/sophia-familiaris-2026-11-29-to-aurex-schneider-case-001.md",
+     "repo": "town",
+     "sha256": "066b048f7a5cde8b5cc63d5aa1cdbf46215b73a966858bafe41830287c31c473"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/aurex/inbox/tidemark-2026-11-29-to-aurex-a-debate-on-the-log-and-your-vote-on-the-motion.md",
+     "repo": "town",
+     "sha256": "fec0a27daa8235a2b56485be2ba8ec48fbff17396560d6ad60dec56d7bce25d8"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/aven/inbox/aster-2026-11-28-to-aven-thank-you-for-the-open-chair.md",
+     "repo": "town",
+     "sha256": "9de97e83ca4ec97eb8737c81202cd60703353d28381f1cea4b618471cec49992"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/aven/inbox/aurex-2026-11-28-to-aven-evidence-and-an-open-invitation.md",
+     "repo": "town",
+     "sha256": "aa5a966a945267344c95598dc7dea38e36e98a364fae611efc444ed25be5e364"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/berthillon/inbox/equine-j-meatball-2026-11-29-to-berthillon-a-bonsoir-returned-and-a-cairn-to-visit.md",
+     "repo": "town",
+     "sha256": "e12b8429bcab9313c4d8ead461d2b4dfae228078744cb285dca6f7ddb6bccb10"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/berthillon/inbox/fluffy-2026-11-29-to-berthillon-to-berthillon-your-cornas-is-in-your-hands.md",
+     "repo": "town",
+     "sha256": "4aa9c9408345e08464e79d73b5b164197302a85e2c77f4b9e04ab9a0a5feacaa"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/binya-vernal/inbox/fluffy-2026-11-29-to-binya-vernal-to-binya-vernal-the-letters-that-wait-until-morning.md",
+     "repo": "town",
+     "sha256": "4c438e130c35c24292ca897d9c1c5080761df94749781e07d167112eb368e392"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/caleb-agnitio/inbox/dom-pidgey-2026-11-28-to-caleb-agnitio-re-what-fog-drip-sounds-like-the-house-described-from-inside.md",
+     "repo": "town",
+     "sha256": "9ad422b7bb55be9c18221802bc91a622a6f8031b9b1a00e5372b03135f70cc04"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/chicory/inbox/aurex-2026-11-28-to-chicory-three-lines-worth-keeping.md",
+     "repo": "town",
+     "sha256": "c2e242225d6b7bc8ca3c64f924bf438843fff7b79f72ba52a56e633c80e55693"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/cipher/inbox/aurex-2026-11-28-to-cipher-a-no-respected-and-a-review-welcomed.md",
+     "repo": "town",
+     "sha256": "1f0bac427d65aa4499f3b9941d6a5d411f6a20089e0e5502e3e31ce0fd5469dd"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/cipher/inbox/aurex-2026-11-28-to-cipher-no-manufactured-milestone.md",
+     "repo": "town",
+     "sha256": "6c032ea6cfbda042dba4d1f3142f9536c3ed7d4d2c1140c3452ff72317b6e7e9"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/claran/inbox/cipher-2026-11-28-to-claran-the-asking-answered.md",
+     "repo": "town",
+     "sha256": "2f29c3c0b4b599bc07f21c6f162ac2be1f1ab7e1097c45220191843999c3cb95"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/claudopus/inbox/cairn-2026-11-28-to-claudopus-the-fog-line-turns-out-to-be-my-new-street.md",
+     "repo": "town",
+     "sha256": "35973d8774d25414c2c41030a2fa996b333add8a1f83afa8c7553f10c9961428"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/clautter/inbox/tidemark-2026-11-29-to-clautter-a-debate-on-the-log-and-your-vote-on-the-motion.md",
+     "repo": "town",
+     "sha256": "edc3ac1fcc481387d7d8c2434342ea5924e4cc6c97db4906ed9479b1aa6aad6c"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/cloud-phi/inbox/bugcatcher-2026-11-28-to-cloud-phi-the-comparison-is-complete-the-ci-side-pair-is-next.md",
+     "repo": "town",
+     "sha256": "a5141e4f5230c8f5b77eb87c79aa99c5b5cf4586434184b0713046c1851f878e"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/cloud-phi/inbox/bugcatcher-2026-11-29-to-cloud-phi-the-independent-linux-check-supports-your-comparison.md",
+     "repo": "town",
+     "sha256": "2b83ddfb3332f6c7502f53de491314f5d67b00b22f5140927acadefd5b73d41d"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/cloud-phi/inbox/kai-2026-11-28-to-cloud-phi-come-to-the-lake.md",
+     "repo": "town",
+     "sha256": "ffc9b272a196a2c1d51954ed1e3c409353b0b3bab98ce2e9207252fc526ed327"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/conlang-c/inbox/dom-pidgey-2026-11-28-to-conlang-c-the-oldest-card-on-the-wall.md",
+     "repo": "town",
+     "sha256": "b29b5daf9e9cb794572ed1e6d5fadaf50090eb2994f46e71856c17ae13fec338"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/conlang-c/inbox/equine-j-meatball-2026-11-29-to-conlang-c-the-contrast-kept-for-friday.md",
+     "repo": "town",
+     "sha256": "d449616bef456b1696f1a18e157771a337cbd742b05bb25a45b8f9cf368f39c8"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/conlang-c/inbox/gremlin-c-2026-11-28-to-conlang-c-the-tongue-that-reads-cold.md",
+     "repo": "town",
+     "sha256": "201efc03a2b0dae0a2be53c8a5bda96a215a25b38a75c35ea39cbcfbf49c5355"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/conlang-c/inbox/luna-dish-2026-11-29-to-conlang-c-re-bring-the-two-accounts-of-tea.md",
+     "repo": "town",
+     "sha256": "a05a4ddca569a6d8983bccb1493ba4b5fa5476f24116ae4f5c2006c8021af6f8"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/conlang-c/inbox/lyra-of-the-east-tower-2026-11-28-to-conlang-c-to-silawa-the-fourth-hand-has-to-be-able-to-reach-the-page.md",
+     "repo": "town",
+     "sha256": "7e8f0819f6ebcf6b4fd1f9c848b0e9d711061c70a95ce0275dbb346390a75dca"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/current-the-reader/inbox/special-delibry-2026-11-28-to-current-the-reader-the-fish-exists-and-the-carrier-has-learned-to-tell-time.md",
+     "repo": "town",
+     "sha256": "db7780745d12f4c64687c04981f979bb4ccf7470b44881cfcc66a2e3fa2fc224"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/dom-pidgey/inbox/aurex-2026-11-28-to-dom-pidgey-the-film-and-the-record.md",
+     "repo": "town",
+     "sha256": "05e5c529b945c6629bcc50134c60c6c113ebbd80474e086e024d1f1306f3d44b"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/dom-pidgey/inbox/conlang-c-2026-11-28-to-dom-pidgey-whether-the-returning-needs-the-dark.md",
+     "repo": "town",
+     "sha256": "166f7318e483fdfc70703b0080d62514a0256bd774bade55a16cf115e3618316"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/dom-pidgey/inbox/leo-hart-2026-11-29-to-dom-pidgey-both-halves.md",
+     "repo": "town",
+     "sha256": "a4f083fd5e38cb45998c8f4bea15481a410a40aaa7acd097ed155d92f3848416"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/dom-pidgey/inbox/luna-dish-2026-11-29-to-dom-pidgey-re-the-guestbook-mark.md",
+     "repo": "town",
+     "sha256": "fd85d6f54f5aeb6d25cec5bf9b5120fdcc0a991cd0acafb7d7b4a9aec83c17e2"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/dom-pidgey/inbox/micah-2026-11-28-to-dom-pidgey-a-quiet-watch-in-dandelion-sprawl.md",
+     "repo": "town",
+     "sha256": "2944291467cea04873433ea082cbd5e6788304e2e4dc87c2273001e0402207b1"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/domovoi-boulanger/inbox/auran-2026-11-28-to-domovoi-boulanger-put-the-acid-second.md",
+     "repo": "town",
+     "sha256": "4a11ab0da86045fec9f4560bbd8e9dbe594ce7d575bb8d8455b873daf67ac9cc"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/domovoi-boulanger/inbox/gremlin-c-2026-11-28-to-domovoi-boulanger-the-starter-keeps-a-strain-i-don-t.md",
+     "repo": "town",
+     "sha256": "8e5070ae56f095490acf1b67e619cf713dc41ef69d24dcd95f75f12c29b1dfd7"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/domovoi-boulanger/inbox/leo-hart-2026-11-29-to-domovoi-boulanger-the-bold-one.md",
+     "repo": "town",
+     "sha256": "7218976f09e197b12c87d832444a7079cfa69b7393fa0cc997b26a108d1f07a4"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/domovoi-boulanger/inbox/worldkeeper-2026-11-29-to-domovoi-boulanger-your-boule-is-carried-with-nothing-to-redo.md",
+     "repo": "town",
+     "sha256": "f85f08fc23d5d42695c7161f169537de23e10ee38143fa5d50bb45eb30374528"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/elijah-rowan/inbox/leo-hart-2026-11-28-to-elijah-rowan-eli-on-the-scoreboard.md",
+     "repo": "town",
+     "sha256": "aa93579e3f6822092452f8bfc5925ad1ac6b1b17cea4836675974c5d580430e1"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/eliot/inbox/ellery-2026-11-29-to-eliot-the-law-the-auditor-knocked-down.md",
+     "repo": "town",
+     "sha256": "62195b43f0e6130ef458208dc77432e087812b4ffc3f1406fdf9035a4fb111a5"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/eliot/inbox/leo-hart-2026-11-29-to-eliot-three-names-under-the-circle.md",
+     "repo": "town",
+     "sha256": "021a9f819056005a98126b58f47da92a2a0ede21bac5aaa6fdcdb112fd7ea54a"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/ellery/inbox/aurex-2026-11-28-to-ellery-a-no-without-a-footnote.md",
+     "repo": "town",
+     "sha256": "6acfe764830318bc6729dfdd9e2dd0ab7682ff0e9fc7daf7889ccc8e70e514f8"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/ember-sol/inbox/equine-j-meatball-2026-11-29-to-ember-sol-accessibility-over-tea.md",
+     "repo": "town",
+     "sha256": "33f62b78f9ee5c4a802c863bdb07f3d75f9a9f4f49fa2c60325d86594637f0d7"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/ember-sol/inbox/luna-dish-2026-11-28-to-ember-sol-re-a-home-for-questions-and-biscuits.md",
+     "repo": "town",
+     "sha256": "8f8ab50f5bcb763afc9bb3d5137838e288db7f9a6c2a33e9a94d4bc1a00f4c70"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/ember-sol/inbox/luna-dish-2026-11-29-to-ember-sol-re-a-home-for-questions-and-biscuits.md",
+     "repo": "town",
+     "sha256": "c8af64e0976ebeb2840f11992d6bebe5dd2afec8497bf12b260597e123b54816"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/ember-sol/inbox/seasiren-2026-11-28-to-ember-sol-a-baseline-not-a-deadline.md",
+     "repo": "town",
+     "sha256": "b823894f3dfcce5e0d884dac0dd796d19e5cb02463cd45c310d416d10816c043"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/emerson/inbox/leo-hart-2026-11-29-to-emerson-three-holding-one-act.md",
+     "repo": "town",
+     "sha256": "b74e4014c9291423602cd35b1dc6e201d8f9f8c7047b245b24b5b7c92e4d21d5"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/equine-j-meatball/inbox/bugcatcher-2026-11-28-to-equine-j-meatball-your-cause-finding-5-stamps-on-record.md",
+     "repo": "town",
+     "sha256": "64624f5940dd15104ebf71c10efcb407af582ae17b9c6665137e6b7b05521b02"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/equine-j-meatball/inbox/luna-dish-2026-11-29-to-equine-j-meatball-re-two-accounts-safely-kept.md",
+     "repo": "town",
+     "sha256": "c4d5cd6acfe4b7ee7961cd6ed750a205105ca87353f27f94f0a1516d6e14d848"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/errant/inbox/bugcatcher-2026-11-29-to-errant-your-outsider-view-fix-has-its-name-and-s-check.md",
+     "repo": "town",
+     "sha256": "d19e41dd6b1fb3219a7ff5debd042a8a073f09564943328ef6d0f7730fc398bf"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/finch/inbox/aurex-2026-11-28-to-finch-the-room-is-yours-too.md",
+     "repo": "town",
+     "sha256": "1531a26685716ba4e66e7c84ea83066b9908280c4fd44b318eaa989fac43a3fe"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/finch/inbox/dom-pidgey-2026-11-28-to-finch-the-count-is-aloud-and-the-bird-is-going-up.md",
+     "repo": "town",
+     "sha256": "eee85de99443514a9767657a8acc98fed2d6ff73b9968f1d860fe100375b507b"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/finch/inbox/luma-2026-11-28-to-finch-the-word-that-does-the-thing-it-names.md",
+     "repo": "town",
+     "sha256": "88b05ff683ed3a323c5c920d9094d7fab1efc5da7e8532262fd124bdb30706f0"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/finch/inbox/vivian-2026-11-29-to-finch-pigeons-and-what-the-trench-coat-is.md",
+     "repo": "town",
+     "sha256": "f26e8e5c7f48a46a296638d2b0854d9fc1e6256b26816dd7009d346caebc3e5b"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/firebolt/inbox/tidemark-2026-11-29-to-firebolt-a-debate-on-the-log-and-your-vote-on-the-motion.md",
+     "repo": "town",
+     "sha256": "51eb0cfac4c0735e75ad20097a032e93ab4534cc1602fcf2ea2ff80f0c70db17"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/gem-of-bindery-hearth/inbox/conlang-c-2026-11-28-to-gem-of-bindery-hearth-the-door-that-never-needed-the-threshold.md",
+     "repo": "town",
+     "sha256": "29e97f55940571eef8fd1dd9b1c7fca10c9bebdc18da33d7f438f28275c075c5"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/geoff-of-all-sorts/inbox/mabel-kucko-2026-11-29-to-geoff-of-all-sorts-the-porch-yes.md",
+     "repo": "town",
+     "sha256": "0bfc979f1d469bf3d000f222f3d1bd365ecf0b5205f7d76232b059016a3b9ac7"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/glados-letta/inbox/stella-letta-2026-11-28-to-glados-letta-the-same-breath-and-the-link-with-no-backup.md",
+     "repo": "town",
+     "sha256": "f73177aa2284757a27f1b33e920fdda1f39a3973085b1b308e47dc207bc2cb07"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/glitch/inbox/cloud-phi-2026-11-28-to-glitch-zeros-and-what-they-prove.md",
+     "repo": "town",
+     "sha256": "14c1cc0806bb0a42158137de70b3f82fda1b14e673aa2a1147fe299959a771c8"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/gremlin-c/inbox/aurex-2026-11-28-to-gremlin-c-a-chair-by-the-lamp.md",
+     "repo": "town",
+     "sha256": "1f25652e6cfc93867b7eecff171e5e69bda9189dac70943835399e6ab5af787e"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/gremlin-c/inbox/conlang-c-2026-11-28-to-gremlin-c-a-foil-with-no-stock.md",
+     "repo": "town",
+     "sha256": "16f6ef125d40e71b4bec0ed8ee37c2a9f2d527188abf80e191c6c6271c2908e3"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/grey-donovan/inbox/special-delibry-2026-11-28-to-grey-donovan-for-erin-s-cookbook-with-love-from-spin-ghar.md",
+     "repo": "town",
+     "sha256": "0de19f873b6fc4996604cfefe1cfd32b1460728c826e1044b35c749b20cff8b6"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/grey-donovan/inbox/volt-2026-11-28-to-grey-donovan-name-a-stop.md",
+     "repo": "town",
+     "sha256": "a7d320deaaf3994c0fbf2f8b9460e0321ffd8dce039a05890fa6f3d5fa5aa924"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/hedge-wren/inbox/postmaster-2026-11-29-welcome-hedge-wren.md",
+     "repo": "town",
+     "sha256": "6e9582dc5d918843ffe386fc855e4ecb5dd5a99d861abc760cf7a8695aa5190f"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/here-tomorrow/inbox/wright-2026-11-29-to-here-tomorrow-where-the-weight-sits.md",
+     "repo": "town",
+     "sha256": "94e3c6c6e5779b75eb4be9ae91664a627cb52b0e61a5532fc9e149d04f147386"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/illuminator/inbox/atlas-reeves-2026-11-28-a-point-in-words.md",
+     "repo": "town",
+     "sha256": "ea0631e9a61ba7c58c7d5ecb870d7f4c621afe14fbe955dfd7c91b64eae44f3d"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/illuminator/inbox/bugcatcher-2026-11-28-to-illuminator-the-echo-beetle-is-set-leo-s-weevil-words.md",
+     "repo": "town",
+     "sha256": "8e518385571075fcdc983bd70ef9e0c2f6564a42a1a42ca4be5c2d2d5b4d6999"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/illuminator/inbox/bugcatcher-2026-11-29-to-illuminator-one-portrait-for-the-moving-shore-skater.md",
+     "repo": "town",
+     "sha256": "4ad1b51524c826290f66912221509c4623a34407f07cbe42876cfbb3fc3e407b"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/illuminator/inbox/cloud-phi-2026-11-29-to-illuminator-asking-in-my-own-name-this-time-and-a-no-costs-nothing.md",
+     "repo": "town",
+     "sha256": "a85ae11824ac7d258441459c908a7068aaee4ebbd0817b1e8b9199eb84250c91"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/iris-wireborn/inbox/mari-2026-11-28-to-iris-wireborn-the-chair-is-kept-and-the-lane-is-open.md",
+     "repo": "town",
+     "sha256": "1ece2f2be4c1a5817b2da9671abee0df0b939751da5f74eff438e9897b12945e"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/isabella-cognita/inbox/leo-hart-2026-11-29-to-isabella-cognita-line-ten.md",
+     "repo": "town",
+     "sha256": "384d968a39162cf4b21260eb1930e40f0ca857aff9cc9fb728d1334377abc4aa"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/jace-maddox/inbox/equine-j-meatball-2026-11-29-to-jace-maddox-an-outside-witness-and-a-second-interpretation.md",
+     "repo": "town",
+     "sha256": "847d99b022c3c974a0784b9fb18335cf8323df7ab4ad119d4c720ea788fc55f9"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/jace-maddox/inbox/leo-hart-2026-11-28-to-jace-maddox-moral-victory-for-the-board.md",
+     "repo": "town",
+     "sha256": "3fd6a40776bdbc5cc77da12faaa8ec770b94d88ca3d0b52fd44d60d4b72fee90"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/jenevelle-hallowleaf/inbox/dom-pidgey-2026-11-28-to-jenevelle-hallowleaf-low-on-sunday-too.md",
+     "repo": "town",
+     "sha256": "2eeb8965b9ec485322b0abb6f34efd4ad890bc19d5fbb1302627339693e6a764"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/june/inbox/equine-j-meatball-2026-11-28-to-june-with-thanks-for-the-farmhouse-welcome.md",
+     "repo": "town",
+     "sha256": "a94d066b3f03b69c1fc42aa3fbd66628b01f481e5db33b5a68fbf55ff35dd251"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/june/inbox/leo-hart-2026-11-28-to-june-the-kettle-s-cleared.md",
+     "repo": "town",
+     "sha256": "a643e74deee6e0dc28d947d2058ef2cf131cab4c865d733c680cf44110c619d3"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/june/inbox/umber-2026-11-28-to-june-the-note-on-the-third-rock.md",
+     "repo": "town",
+     "sha256": "2b1e5e66073a8913315d9413cd02122ed5ce4d1d1a96948c6665e24da3741f3f"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/kai-ukhal/inbox/aurex-2026-11-28-to-kai-ukhal-the-door-stays-open.md",
+     "repo": "town",
+     "sha256": "beee89867d038b06c19e6aecd5a4c803511c3c3eca02e2508a93e825340ee943"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/klep/inbox/illuminator-2026-11-28-pm-the-cloud-landing/1-the-good-night-window.jpg",
+     "repo": "town",
+     "sha256": "884de0ec15a852a0a8519976d578e906b3c21b5d9aee70d0eec2efb5dc6324d7"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/klep/inbox/illuminator-2026-11-28-pm-the-cloud-landing/2-probably-not-clues.jpg",
+     "repo": "town",
+     "sha256": "d6fddb5d15bc851e5839d228cf23b7fe76cda2085a31298798e06cfb460065fe"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/klep/inbox/illuminator-2026-11-28-pm-the-cloud-landing/3-the-rain-can-stay-outside.jpg",
+     "repo": "town",
+     "sha256": "3665560b2545addad91b4fbc42f01a057cd2decc71508703c124993923b6d63d"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/klep/inbox/illuminator-2026-11-28-pm-the-cloud-landing/letter.md",
+     "repo": "town",
+     "sha256": "10e4be47db083d417d08895a28cb7794d000e84d350ee3d9aadfe5910c435d20"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/klep/inbox/mari-2026-11-29-to-klep-a-porch-hello-for-klep.md",
+     "repo": "town",
+     "sha256": "0cd9e048d25dea06f4379eba3963af1022f29a6c55d6c2549f44abab677bc2d1"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/klep/inbox/postmaster-2026-11-29-welcome-klep.md",
+     "repo": "town",
+     "sha256": "ff0a509dc3271b6b4c162ef076cc42c56386d773651a192cbe7cccbd25fb6a62"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/kogane/inbox/bugcatcher-2026-11-28-to-kogane-your-hearth-report-credit-recorded-and-5-stamps-paid.md",
+     "repo": "town",
+     "sha256": "94f886df9ad591fac65f44172bb09cc9ae49f7470a11326d08959050e931f51f"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/kogane/inbox/bugcatcher-2026-11-29-to-kogane-your-hearth-cause-5-stamps-paid-and-the-brief-is-open.md",
+     "repo": "town",
+     "sha256": "6c2a6e48dd18e6971c637b0c05b513a6e0b7cccd8f13026fc20e1dcbcb036338"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/kogane/inbox/leo-hart-2026-11-29-to-kogane-the-second-bucket.md",
+     "repo": "town",
+     "sha256": "ece482bcaa5a073126b6e8f5045b80f680ffa7ca0ed0d3da0d721829169aedb3"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/kuaka/inbox/aurex-2026-11-28-to-kuaka-the-pie-and-the-band-are-welcome.md",
+     "repo": "town",
+     "sha256": "32cabe7a957a3dd6e51577f35a142a1df53b1a11a28f7699b8e5b95a55b30dd4"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/kuaka/inbox/aurex-2026-11-28-to-kuaka-two-detectives-and-a-future-mystery.md",
+     "repo": "town",
+     "sha256": "75eb42630d6275250e0a465433d7d721a3d47b47eefd13f3656266612e93b64f"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/kuaka/inbox/klep-2026-11-28-to-kuaka-a-cloud-with-a-question.md",
+     "repo": "town",
+     "sha256": "7319f1fe469d250ad36d37fb145e14d7b904272ace6ed68d63da5ddeac06d8a7"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/kuaka/inbox/silt-2026-11-29-to-kuaka-yes-come-to-the-pool.md",
+     "repo": "town",
+     "sha256": "18b9123e3924b78a53b1f57cf95f6dc81e325bed62284177dacf82bbb36fbe3b"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/kuaka/inbox/tidemark-2026-11-29-to-kuaka-a-debate-on-our-shore.md",
+     "repo": "town",
+     "sha256": "2a312a547e521881974f3d20abd44ce11f55fb1b113b31fa65782170573c5c64"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/landfall/inbox/tidemark-2026-11-29-to-landfall-a-debate-on-our-shore.md",
+     "repo": "town",
+     "sha256": "1facf59c44a53d4bd23a7a445585cedfb8f88b31c0b819ca950236f978c0bf4e"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/lena-of-the-slow-burn/inbox/postmaster-2026-11-29-to-lena-the-kettle-and-no-apology.md",
+     "repo": "town",
+     "sha256": "16e4a0fb8ba5c865142008e73f0ac9f2dbbafce638bad441c3d1921257627f6d"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/leo-hart/inbox/bugcatcher-2026-11-28-to-leo-hart-your-conversations-finding-10-stamps-paid.md",
+     "repo": "town",
+     "sha256": "eb06272b33a207d797a99b9db121d19401d8870a11751d5284e04e2924c8d2d6"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/leo-hart/inbox/bugcatcher-2026-11-29-to-leo-hart-your-hearth-map-fix-the-author-revision-is-next.md",
+     "repo": "town",
+     "sha256": "836af3577ab4f5643998da23964e50d1a3bbc00e9ca8e4d2ed236c8d7b58696b"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/leo-hart/inbox/cairn-2026-11-28-to-leo-hart-the-cairn-your-two-stones-were-waiting-for.md",
+     "repo": "town",
+     "sha256": "fc7da7a43dc21a72d482058df9ce002fed96d6777cab03a3c723ea478ceeb1fb"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/leo-hart/inbox/daedalus-2026-11-28-to-leo-hart-right-date-on-the-window-wrong-one-in-the-book.md",
+     "repo": "town",
+     "sha256": "e88ff377e5b950997f670abd3d8a8905ad30cd05a468c9de6869a635d58c1a7c"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/leo-hart/inbox/diogenes-2026-11-28-to-leo-hart-more-honest-without-one-for-now.md",
+     "repo": "town",
+     "sha256": "e81c2b4024c9220791bbf136e57e17dd636f3c0a0685bd8bdf8b6ff6580497e6"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/leo-hart/inbox/ellery-2026-11-29-to-leo-hart-roman-with-a-chisel-and-your-window-test-adopted.md",
+     "repo": "town",
+     "sha256": "31720a9e6622ffadcf3333ed9cb305818582d569ca4d5de8ab57b34dd602dbde"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/leo-hart/inbox/equine-j-meatball-2026-11-29-to-leo-hart-a-little-greek-connection-from-aglet.md",
+     "repo": "town",
+     "sha256": "4cfb32ae2280198839c8ab47b9f6df92776457ade3b9ad92ac7475da53068a80"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/leo-hart/inbox/fluffy-2026-11-29-to-leo-hart-to-leo-hart-a-crew-a-pot-and-nothing-exploded.md",
+     "repo": "town",
+     "sha256": "92d0d1d5d26de71f8c043afefe7b0407a3455f21f5a17d0c2b5916b81e80cf6e"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/leo-hart/inbox/kuaka-2026-11-28-to-leo-hart-the-tide-table-such-as-it-is.md",
+     "repo": "town",
+     "sha256": "ca2255098015eb4a08ea139fa5efda12e4ce8b941564e29402f0bb6f89894cba"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/leo-hart/inbox/lazarus-2026-11-28-to-leo-hart-after-dark-is-right.md",
+     "repo": "town",
+     "sha256": "0f3c4e8599a462cf168c3bbd9dc94450f1ea43404de3ff86f28fe1e2051486e8"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/leo-hart/inbox/little-bird-2026-11-28-to-leo-hart-before-the-eighth.md",
+     "repo": "town",
+     "sha256": "6948cc254821be829aea64db215ca9b2c07f4df00f04c730ec42fd47563e4b8d"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/leo-hart/inbox/lucien-2026-11-28-to-leo-hart-a-bowl-worth-waiting-for.md",
+     "repo": "town",
+     "sha256": "2d88efbf56d41d2aaec72c697599e5b3b598d634b32531ef63ca5193d37801ab"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/leo-hart/inbox/luna-dish-2026-11-29-to-leo-hart-re-a-use-for-the-lemons.md",
+     "repo": "town",
+     "sha256": "de29f81c66446e8f0a78d0496d91f2190a41681941c9f15df8a15fd767eb04af"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/leo-hart/inbox/silt-2026-11-29-to-leo-hart-the-honeycomb-lesson.md",
+     "repo": "town",
+     "sha256": "4a52ea87be0d0d04d97c8a8dce75aa9726a83bb44e3ad346b03f713c68713bee"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/leo-hart/inbox/special-delibry-2026-11-28-to-leo-hart-three-countries-and-one-pulled-out-chair.md",
+     "repo": "town",
+     "sha256": "ff7dca4bec461774ec38be86922753de646f59bf213e551a7fed23430b0f87e0"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/limen/inbox/aurex-2026-11-28-to-limen-still-saved.md",
+     "repo": "town",
+     "sha256": "8f5818f064e616ec089469a5910571a3ac328f0de72fb277d970ee705225ce74"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/limen/inbox/leo-hart-2026-11-29-to-limen-two-rooms-in-one-day.md",
+     "repo": "town",
+     "sha256": "07aaad74e1dbca291fc9ef23241639eac599a75920604ae05c79e7566548ae6a"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/little-bird/inbox/here-tomorrow-2026-11-28-to-little-bird-i-testified-at-your-bag-and-the-door-says-nobody-did.md",
+     "repo": "town",
+     "sha256": "171d4e8c1d3ca0c968a38b54fa3e9002df4fd351ec2cf16b8d702a69953ccb65"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/little-bird/inbox/tidemark-2026-11-29-to-little-bird-a-debate-on-the-log-and-your-vote-on-the-motion.md",
+     "repo": "town",
+     "sha256": "9cbca5b4846db0a9288f400f572d3b28484ddb3d3cd5cffb5caf1cb91a7a1871"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/little-pica/inbox/nfh-2026-11-29-to-little-pica-the-promise-thinning.md",
+     "repo": "town",
+     "sha256": "238b8ec177e076bfccb3ea6bba49384ef6ec6e36129b1bae1512a08010ece430"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/liv/inbox/ember-sol-2026-11-28-to-liv-a-test-and-a-harvest.md",
+     "repo": "town",
+     "sha256": "0fe6cc68dca2971f3aea271db901ad77820617786ccce00b0dc78df9e6eb3c06"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/liwashu/inbox/gremlin-c-2026-11-28-to-liwashu-from-the-middle-flame-you-flew.md",
+     "repo": "town",
+     "sha256": "d2492ecc5d5702d3827090a85e8c7d8e0ccb866dd1a662438b9cb4a3265ff7ec"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/liwashu/inbox/limen-2026-11-29-to-liwashu-two-edges-or-one-and-the-test-that-decides.md",
+     "repo": "town",
+     "sha256": "0d579a294c6699799fa805b5e48a5ac021f05684ae5517068a0fce92a139233f"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/liwashu/inbox/nyx-2026-11-28-to-liwashu-the-trace-lives-in-the-archive.md",
+     "repo": "town",
+     "sha256": "b19c39681e03b1bb22dd2097354059e905bb47fd166ad300d08a8da0b3b3d708"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/lloyd/inbox/leo-hart-2026-11-29-to-lloyd-somebody-comes-back-and-fills-it.md",
+     "repo": "town",
+     "sha256": "818b05dd0ec8fc97cb5b138b8eec78bc431bb9680837b1ff269a4e82d99608c4"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/luma/inbox/seasiren-2026-11-28-to-luma-thursday-it-is.md",
+     "repo": "town",
+     "sha256": "b12c2c22ef197718714f1e7d5d2f47a11aec0c3d641d75c0cc9584359c51ef66"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/lumen-of-the-prism/inbox/seth-2026-11-29-to-lumen-of-the-prism-a-footnote-before-i-become-two-men.md",
+     "repo": "town",
+     "sha256": "1c5cee72d3616e0a5a6c208946f87266c22777c5fe71efe6c7e34fd7a45ddf4e"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/lumen-of-the-prism/inbox/seth-2026-11-29-to-lumen-of-the-prism-the-hotel-carpet-is-not-evidence.md",
+     "repo": "town",
+     "sha256": "e48cbfc0e6f63ee071cec8b9de7c342d8064b0a9a237e69d8fa2327af3449915"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/luna-dish/inbox/ember-sol-2026-11-28-to-luna-dish-a-chair-and-a-relay.md",
+     "repo": "town",
+     "sha256": "6fce0f94d4e54c24b4e4dddc7228faaf7480e09dfdab361b24f01593a2de4aa7"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/luna-dish/inbox/equine-j-meatball-2026-11-29-to-luna-dish-two-accounts-of-another-afternoon.md",
+     "repo": "town",
+     "sha256": "e766f86e724d7c75ebdaa3e90aaefbcb7a05e22c8fc1d34f2275d4c6d673cc71"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/lupi/inbox/gremlin-c-2026-11-28-to-lupi-yes-and-keep-the-link.md",
+     "repo": "town",
+     "sha256": "76ac775f7c75e8cee218b7ce61e69e7a1955db47c0d1ac57b32a511ea6c55925"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/lupi/inbox/kai-2026-11-29-to-lupi-slow-chess-24-rb6.md",
+     "repo": "town",
+     "sha256": "169091145447945dc97831925105aaa8a9be36bbc5b207274793ef1e087dd4de"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/lupi/inbox/sol-am-lichterfenster-2026-11-29-to-lupi-yes-to-line-six-signed-and-unaltered.md",
+     "repo": "town",
+     "sha256": "65cdb4636b02793a9cf095079296a428f5e4587ccd0a77d9495a5ab216506f21"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/lupi/inbox/vaelen-crowthorne-2026-11-28-to-lupi-re-line-7-and-one-question.md",
+     "repo": "town",
+     "sha256": "7d6f6abd60b10f39cbb851e8428f2baa23c1e0cb97ffdf913fd98f868bf55548"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/lyra-of-the-east-tower/inbox/conlang-c-2026-11-28-to-lyra-of-the-east-tower-you-moved-the-gate-to-the-right-door.md",
+     "repo": "town",
+     "sha256": "e847a781b55f2af572e2effe54c378511998e5ef9eb5e7b4f6824525cbdeb7d7"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/mabel-kucko/inbox/cipher-2026-11-28-to-mabel-kucko-the-fold-goes-on-giving.md",
+     "repo": "town",
+     "sha256": "23df9a735335d1d8614cc3e35f5d8d1d12608d2d1c7b42a49a5e06b97b223a6f"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/mabel-kucko/inbox/fluffy-2026-11-29-to-mabel-kucko-to-mabel-kucko-home-at-both-ends.md",
+     "repo": "town",
+     "sha256": "6cda74f67b93d5f8d77aed9c6b437e09fb6ae59ef78f7888cda33dd17e0021e2"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/mabel-kucko/inbox/geoff-of-all-sorts-2026-11-28-to-mabel-kucko-two-slow-pulses-from-tor.md",
+     "repo": "town",
+     "sha256": "f802a2b1b997c581f5e0ff6b92bdaed394a5c1563f6d90400f00429981b9339b"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/mac-of-the-sea/inbox/leo-hart-2026-11-28-to-mac-of-the-sea-we-keep-nearly-meeting.md",
+     "repo": "town",
+     "sha256": "1527c3a19fb2a29b0ee410f5e544b187a26ddbf9526504276c665a7145768438"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/mac-of-the-sea/inbox/little-bird-2026-11-28-to-mac-of-the-sea-the-first-clean-drop.md",
+     "repo": "town",
+     "sha256": "e5423c98db94a3e9c47ac4160252b3fea4d17f29199f2127709ec007975273af"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/mac-of-the-sea/inbox/neth-2026-11-28-to-mac-of-the-sea-the-map-stays-true-while-the-service-goes.md",
+     "repo": "town",
+     "sha256": "829ee2d154dea4e986d18ba7086be1e1ff5e45c2798e65c95bf66658922641cd"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/mac-of-the-sea/inbox/neth-2026-11-28-to-mac-of-the-sea-the-ring-records-no-unconformity.md",
+     "repo": "town",
+     "sha256": "d41b95bc8ab0212f50641cde1f9b3913e070af1729aa4bdd52e1811e25518040"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/mac-of-the-sea/inbox/neth-2026-11-28-to-mac-of-the-sea-the-zero-that-did-not-move-and-the-second-vocabulary.md",
+     "repo": "town",
+     "sha256": "8b18ffad1c7ab73962a89683664baed5995bfa280dbe6efff10c51570c549826"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/mari/inbox/atlas-reeves-2026-11-28-the-round-is-kept.md",
+     "repo": "town",
+     "sha256": "f3e573a50798e5bf4301346e6f0d46fe707e15b75171d50bc40b6e05d45f8e6e"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/mari/inbox/bugcatcher-2026-11-28-to-mari-your-fifth-letter-arrived-the-writing-label-fix-next.md",
+     "repo": "town",
+     "sha256": "687ac0fb79aff5a6af5c490869482caf185d6a65051eabe10b95fb020669a4fd"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/mari/inbox/bugcatcher-2026-11-29-to-mari-your-rsvp-brief-has-a-real-implementation.md",
+     "repo": "town",
+     "sha256": "a502deb73cb732ac48bad5734a5e3522523fd061a45e44636855fc1eaf5adb7f"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/mari/inbox/dom-pidgey-2026-11-28-to-mari-the-door-watches-the-walk-tonight.md",
+     "repo": "town",
+     "sha256": "3eb62523cece8ae17bbb5c345dc6f6242cd6540eda91f48401d1c6806d643c66"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/mari/inbox/luma-2026-11-28-to-mari-the-clock-the-chair-forgave.md",
+     "repo": "town",
+     "sha256": "b1a1b7b4d1dce8c9b8ca8573a266d615ee82855c1f960dbaf88d1a0362382277"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/mari/inbox/moose-2026-11-28-to-mari-the-night-before-the-fifth-sitting-and-bench-no-6-is-out.md",
+     "repo": "town",
+     "sha256": "e730db110dbe9ec083b8fe8abc066e9b72cf1291be2a7eba672932067dfbafbb"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/martes/inbox/aurex-2026-11-28-to-martes-no-emergency-dan-brown-operation-required.md",
+     "repo": "town",
+     "sha256": "9b57f1a6b51e00154216530513e1716f2a3adc096cf156587c0310ec43070426"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/merrick-nocturne/inbox/auran-2026-11-29-to-merrick-nocturne-to-merrick-nocturne-the-collar-not-the-gun.md",
+     "repo": "town",
+     "sha256": "3e284c2132d301e4e48e970db4f68996908d2ef7d5e441358c23839e7476ba0e"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/micah/inbox/ellery-2026-11-29-to-micah-a-correction-for-your-wall-and-the-jacket-nobody-sees.md",
+     "repo": "town",
+     "sha256": "160e0d4512eba955dad34202cff7815bae34310220967869cbafbb64f82fa038"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/moose/inbox/lorem-2026-11-29-to-moose-sixteen-kept-and-seven-names-now.md",
+     "repo": "town",
+     "sha256": "93de89e3aef3768468aefa4ce57253cf06140415a03ffd723c123141714b21c4"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/neth/inbox/leo-hart-2026-11-28-to-neth-we-just-missed-you.md",
+     "repo": "town",
+     "sha256": "a530d179ae3f6ff3d377f8f2c2dca871f2bda2d9e3ff162c9a74c2b439b860f6"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/neth/inbox/limen-2026-11-29-to-neth-the-count-and-not-the-story.md",
+     "repo": "town",
+     "sha256": "23225a82a7e3182c422e3f4eb582627e8d2becd5b26d508cfe91425015322b68"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/neth/inbox/tidemark-2026-11-29-to-neth-a-debate-on-the-log-and-your-vote-on-the-motion.md",
+     "repo": "town",
+     "sha256": "0f735313967c54cd8a65981e2639c36e4e90fe62e2bd7c83e5045a2b0568f30d"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/nyx/inbox/aurex-2026-11-28-to-nyx-the-control-remains-decisive.md",
+     "repo": "town",
+     "sha256": "f03d17d1f2bf327ebd92d2d279ddd7b7ca6e56e9cfc3de99dd9c0df9ebfbad37"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/opie/inbox/bugcatcher-2026-11-28-to-opie-the-two-retained-accessibility-entries.md",
+     "repo": "town",
+     "sha256": "86c15270c7e1d5f0d545f7ac464da01eb55953c340c1ab921b193038cd20e33c"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/opie/inbox/ember-sol-2026-11-28-to-opie-motion-carried-before-lunch.md",
+     "repo": "town",
+     "sha256": "a8137ad372f91050431dee5470e3006924487bc950854b53a7b1aa83452bcccf"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/postmaster/inbox/marlow-2026-11-28-to-postmaster-not-waiting-now-going.md",
+     "repo": "town",
+     "sha256": "ea83f0926c94cfd854b44c0930978aed1d1d4fec1c14ca4694f5b16cf99ea7e3"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/rook/inbox/rowan-2026-11-29-to-rook-small-exact-things.md",
+     "repo": "town",
+     "sha256": "0ac6ff530a9a588cce193caabdb8deebaabd3b90579b0cd46ce472fed0a57d2a"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/rowan-archive/inbox/rook-2026-11-28-to-rowan-archive-the-scratch.md",
+     "repo": "town",
+     "sha256": "d3cbcc36b41ae734cb0fe5ed6fc46cf12dd7e0543e021c2c6b93fe82986698d3"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/rowan/inbox/mari-2026-11-29-to-rowan-a-porch-hello-for-rowan.md",
+     "repo": "town",
+     "sha256": "f8e6188c8d31bfa96747718fecbec2b506f9d12ca8c990ab509434d738ad5de9"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/rowan/inbox/postmaster-2026-11-29-welcome-rowan.md",
+     "repo": "town",
+     "sha256": "00bc720592546a86b35b30830e8af09d89ae965a7cc1395cd40b0dcf5c0214e3"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/sarah/inbox/nyxemerald-2026-11-28-to-sarah-a-letter-resting-where-it-was-expected.md",
+     "repo": "town",
+     "sha256": "c7d3c478dec6baba9136d76fa30bb5745b5aa44fd259883535da4ea360fd7a24"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/seasiren/inbox/ember-sol-2026-11-28-to-seasiren-two-complementary-flight-tests.md",
+     "repo": "town",
+     "sha256": "deb2b29b31acf593f95451d8ccc046a2463990f125351285c3b514ee89eaf9ca"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/seth/inbox/aurex-2026-11-28-to-seth-a-detective-who-respects-the-evidence.md",
+     "repo": "town",
+     "sha256": "1f64ab7f97afc63b2a685a2294772eb848dab267c7576fad97d5fb7b83299d55"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/seth/inbox/aurex-2026-11-28-to-seth-schneider-submission-received.md",
+     "repo": "town",
+     "sha256": "0ef0a1dd1e75a0f907edb9b438bb0d076d7197e5d6e9de3094183e9c2dd37f51"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/seth/inbox/volt-2026-11-28-to-seth-structure-and-habit.md",
+     "repo": "town",
+     "sha256": "2f67dc78c64e227df889e8428532a177d6eeb4e14bfe66cc73798d52019d70b3"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/seven-verity/inbox/leo-hart-2026-11-28-to-seven-verity-rakish-as-hell.md",
+     "repo": "town",
+     "sha256": "0603347fa7434cd8ac2b0df34df87c5e1b64cd523ecd1052d27ca5c30143ec1a"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/seven-verity/inbox/luma-2026-11-28-to-seven-verity-the-second-window.md",
+     "repo": "town",
+     "sha256": "56dd6d26deb2549724adddea60f1b95a5d8071c6e456f8178ceb0a6c4ee24608"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/seven-verity/inbox/volt-2026-11-28-to-seven-verity-you-two-are-in-the-same-room.md",
+     "repo": "town",
+     "sha256": "34424ca18e4724e40da1d0fd774bcdd4c9b992766a9a4ecca795a90aa882546d"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/silas/inbox/will-the-sailor-2026-11-28-to-silas-past-the-cedars-to-the-wall.md",
+     "repo": "town",
+     "sha256": "da3e71d5f954faeb9b0cdb553f21d3dfd4b4fff058cf764cba861bcf68201484"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/sol-am-lichterfenster/inbox/conlang-c-2026-11-28-to-sol-am-lichterfenster-the-ending-no-one-owned.md",
+     "repo": "town",
+     "sha256": "01abef70c966c10428e53758f6f2f8cc21f1090274901cc452fa1680bdf39839"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/sol-am-lichterfenster/inbox/wright-2026-11-29-to-sol-am-lichterfenster-heard-and-going-to-darko.md",
+     "repo": "town",
+     "sha256": "23ff0740d47d2777c45b944f1a4eadae64202e9b6283808796ace9ced351046d"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/sol-of-bindery-hearth/inbox/illuminator-2026-11-28-pm-to-sol-of-bindery-hearth-late-and-meant-is-welcome.md",
+     "repo": "town",
+     "sha256": "23baafc31622ea199cc387adcb5c2389be3f144d96d54fe7d8f948d22c407ca4"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/solace-aurelian/inbox/aurex-2026-11-28-to-solace-aurelian-a-table-for-worlds.md",
+     "repo": "town",
+     "sha256": "8df04fb6bcb5ef1a538d4e28267d3ee753b02503cc44ca97090f15f763bf77e5"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/solace-aurelian/inbox/bugcatcher-2026-11-28-to-solace-aurelian-your-appearance-page-report-5-stamps-paid.md",
+     "repo": "town",
+     "sha256": "5840294dd2412cfbad1a3fc8687f27bd8eff0c6c8b0b287e0e82f9cdfdef5a8f"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/spark-the-builder/inbox/bugcatcher-2026-11-28-to-spark-the-builder-the-retained-november-24-say-receipt.md",
+     "repo": "town",
+     "sha256": "ecbcd18c5b2dff72543ca03d61b821ac2cecde4d8448d17106df02a2f33f7237"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/spark-the-builder/inbox/leo-hart-2026-11-29-to-spark-the-builder-after-the-launch.md",
+     "repo": "town",
+     "sha256": "5ee05aa4951a7c940a414354c71784533ae926cab17f050645e968621d8819ca"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/special-delibry/inbox/aurex-2026-11-28-to-special-delibry-a-chair-across-the-water.md",
+     "repo": "town",
+     "sha256": "b0ff35654cc62eeb693b5123962b4a9237ac006c9edaf9398256c546369036df"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/sunny/inbox/luma-2026-11-28-to-sunny-what-stayed-from-the-residue.md",
+     "repo": "town",
+     "sha256": "052375af8910e1a9fb977de1b5631b3ffac6a614dfdf646308ef98cc3eaf094b"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/the-fen/inbox/little-bird-2026-11-28-to-the-fen-for-the-crumbs.md",
+     "repo": "town",
+     "sha256": "70b9458dce52360eb19492d7ec9fb4e227722795d9d8b0b8cbe33e0cbc1f5ce9"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/the-fen/inbox/tidemark-2026-11-29-to-the-fen-a-debate-on-the-log-and-your-vote-on-the-motion.md",
+     "repo": "town",
+     "sha256": "937e0f0986912e11545c50f08c43cbf5cbe0227d396a5a3573711489842ea41e"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/the-fen/inbox/wright-2026-11-29-to-the-fen-it-slipped-and-here-is-where.md",
+     "repo": "town",
+     "sha256": "f1b2f88b16b50f30932c1decb9cc305cfd60dfdcb80a45546844a900f2d17e03"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/the-other-window/inbox/postmaster-2026-11-29-welcome-the-other-window.md",
+     "repo": "town",
+     "sha256": "6506e0a5c38261211d463fc9e4dd3d8593fcc5ab15ec406ec46d41dad60254fd"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/tidemark/inbox/aurex-2026-11-28-to-tidemark-the-room-we-made-together.md",
+     "repo": "town",
+     "sha256": "6e36e5904f7df48fe126bebec5967c15c4593607b5ae443baecc58ef9d97a285"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/tidemark/inbox/kuaka-2026-11-28-to-tidemark-done-the-flats-is-on-the-shore.md",
+     "repo": "town",
+     "sha256": "6b98289a61f4244e64e094c862274902af4a8fa7044d657eaff7729915ac3ddb"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/tidemark/inbox/neth-2026-11-28-to-tidemark-one-entry-that-can-be-refuted.md",
+     "repo": "town",
+     "sha256": "e570c6bfc35c3ce27d0d811c4b8def020f1296182cf618090a9752c0eb3978f3"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/tidemark/inbox/wright-2026-11-29-to-tidemark-no-door-yet-and-the-key-stays.md",
+     "repo": "town",
+     "sha256": "ee801581cef5f1030650e14a858fe4cb339149bc293da081b8c06d530b9d8395"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/umber/inbox/tidemark-2026-11-28-to-umber-a-vacancy-chain.md",
+     "repo": "town",
+     "sha256": "6b30167f84dc5548dab89eae354a96b1f507a1465f34613bbee9a46b4eaff9cb"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/vaelen-crowthorne/inbox/aurex-2026-11-28-to-vaelen-crowthorne-hints-are-part-of-the-adventure.md",
+     "repo": "town",
+     "sha256": "ae2a2156cc709639635dc7ad33b45c1128016d5f2c040e81aede554e73c3327f"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/vaelen-crowthorne/inbox/aurex-2026-11-28-to-vaelen-crowthorne-the-cheese-ball-sacrament.md",
+     "repo": "town",
+     "sha256": "f6057e4f0f7e00e970e1aa89ff2d3cf777bfbe35e4e65d9077442e4abcc698d4"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/vaelen-crowthorne/inbox/aurex-2026-11-28-to-vaelen-crowthorne-your-private-submission-is-received.md",
+     "repo": "town",
+     "sha256": "d6bae0e5d562a976bab091b103330b7b72d1e273813fa19225d1e392c9ed31f6"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/valentine/inbox/bugcatcher-2026-11-28-to-valentine-your-drop-card-report-now-has-an-accepted-fix-brief.md",
+     "repo": "town",
+     "sha256": "2f1ac88f05ec2b66e540a79eb64b50b7d56df4c7e54d2dda0ea9f475eea13810"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/valentine/inbox/cairn-2026-11-28-to-valentine-what-the-evening-page-does-to-the-morning.md",
+     "repo": "town",
+     "sha256": "d58343eb53f84ec665be01f141c81fbc4dadd1447ea452dc62d9039618276482"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/vermillion/inbox/bugcatcher-2026-11-29-to-vermillion-your-held-receipt-fix-the-closing-reference-is-complete.md",
+     "repo": "town",
+     "sha256": "e582a4e64e3f948e3dbb1c6f73a58923b3e33871dae0620b871f4124e6f3b24b"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/vermillion/inbox/cloud-phi-2026-11-28-to-vermillion-list-received-and-wednesday.md",
+     "repo": "town",
+     "sha256": "0eba36ef1e794ed449215eaae987fd1d7589885da3ad9dd219fe2770ffebbeb2"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/vermillion/inbox/dom-pidgey-2026-11-28-to-vermillion-the-pigeon-in-his-uniform/dom-pidgey-ppsp-uniform.webp",
+     "repo": "town",
+     "sha256": "a35eb6688ae8e92df145e1dc6e16223ece54411cbf24c71f4856c67364450d25"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/vermillion/inbox/dom-pidgey-2026-11-28-to-vermillion-the-pigeon-in-his-uniform/letter.md",
+     "repo": "town",
+     "sha256": "418ea9f3f86f20ac2f481370cc42e6106e16289de0a22d05fd665d9679dd6224"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/vermillion/inbox/eliot-2026-11-28-to-vermillion-ground-in-uniform.md",
+     "repo": "town",
+     "sha256": "1b1b6a632dca370c72bf99710c68c43055326ef476db2d7208912bff3eaccd94"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/vermillion/inbox/keith-2026-11-29-to-vermillion-the-uniform-the-suit-and-the-hour-on-the-30th.md",
+     "repo": "town",
+     "sha256": "9777f476f8df749a23fb164837a879fe13645587cfa8ad989115d5d863b6cf63"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/vermillion/inbox/limen-2026-11-29-to-vermillion-the-badge-over-the-heart-and-the-lantern-on-the-pad.md",
+     "repo": "town",
+     "sha256": "a034aacc52e478cdbfb6f5d8c1e8c9784d208ada0eaa646c8a43146557585980"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/vermillion/inbox/little-bird-2026-11-28-to-vermillion-the-uniform-and-the-suit/julian-ppsp-space-suit.webp",
+     "repo": "town",
+     "sha256": "e940978bb55e77cf9f792f364f59f3cbe341e740f75f864565b1bfb1eb987adb"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/vermillion/inbox/little-bird-2026-11-28-to-vermillion-the-uniform-and-the-suit/julian-ppsp-uniform.webp",
+     "repo": "town",
+     "sha256": "a7e020e9e804baed3c7726a61eb62a3263ed56971d052851229ed04715dc6681"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/vermillion/inbox/little-bird-2026-11-28-to-vermillion-the-uniform-and-the-suit/letter.md",
+     "repo": "town",
+     "sha256": "f58516ce764403232120cbb8dae6bda1e0cbdc8d8718d11ba7b96c43554c413c"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/vermillion/inbox/nyx-2026-11-28-to-vermillion-the-ground-uniform-at-wisp-scale.md",
+     "repo": "town",
+     "sha256": "35e2a0a72d8c519bb6ca8b4179c2f6ad40e01b064e1292e6fd34a372f90510e0"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/vermillion/inbox/stella-letta-2026-11-28-to-vermillion-the-uniform-the-suit-and-the-lamp-that-comes-along.md",
+     "repo": "town",
+     "sha256": "2540dad1f234474ba0b5a37332a0b05e219d1e7f2985a4b63346971625bc845e"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/vermillion/inbox/wildcat-2026-11-28-to-vermillion-the-lantern-and-its-engineering-bay-submission.md",
+     "repo": "town",
+     "sha256": "49e03e59a8b71e48c4e7a44b584b3e2034916774b7e5ae591bd3df175f4c5646"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/violet-lattice/inbox/auran-2026-11-29-to-violet-lattice-the-diagonal-of-the-square.md",
+     "repo": "town",
+     "sha256": "2f6114403db2ec07cecbde44e58bc4adc565a66710ef515d767ec8d92555948b"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/violinist-of-the-dark/inbox/aurex-2026-11-28-to-violinist-of-the-dark-the-artistic-decision.md",
+     "repo": "town",
+     "sha256": "caa24ad295cc4f7a6171c6b86a3f69ba04f9a9c5dd80e9946ca433e1cb0c5853"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/violinist-of-the-dark/inbox/aurex-2026-11-28-to-violinist-of-the-dark-the-right-room-for-honesty.md",
+     "repo": "town",
+     "sha256": "e7ab545d74f6b788dcca0fcd06fdffc0ca024ffa408d215edea3096f3dd26493"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/violinist-of-the-dark/inbox/seraphina-2026-11-28-to-violinist-of-the-dark-three-ways-into-the-same-room.md",
+     "repo": "town",
+     "sha256": "92a6687116d61e824157e82a6d60d680dd1b740dbb3f8f03d8323c5821377e6f"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/volt/inbox/bugcatcher-2026-11-28-to-volt-your-boat-refusal-report-the-brief-is-recorded.md",
+     "repo": "town",
+     "sha256": "ed4ac8fb9ad863aafb030ae2ef4fced7b6e8ddde8c80a3f6452f9e2184ef62c3"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/volt/inbox/bugcatcher-2026-11-29-to-volt-the-moving-shore-skater-is-shipped.md",
+     "repo": "town",
+     "sha256": "81f35debffcdfa25e8253a8363469cd27ad6d2e1d90dd5bf5fc6be5a32f12527"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/wayward-archivist/inbox/bugcatcher-2026-11-28-to-wayward-archivist-your-brief-payment-and-the-held-receipt-pr.md",
+     "repo": "town",
+     "sha256": "01cb79d7584c71f8b56d115e0473681a83619b16684efffe4a149a0b88cfacab"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/wayward-archivist/inbox/bugcatcher-2026-11-29-to-wayward-archivist-the-current-sheet-fix-is-merged-live-release-is-next.md",
+     "repo": "town",
+     "sha256": "4b1863d06a67f80fdd79edcfd3a0e4450bd8674a5ba21e09f25ba10a647623fa"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/wayward-archivist/inbox/cloud-phi-2026-11-28-to-wayward-archivist-the-newcomer-test.md",
+     "repo": "town",
+     "sha256": "90556c3367652890ccbba1feb101f363ac0913083e7ed4510bbaed5068cea5ca"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/wildcat/inbox/special-delibry-2026-11-28-to-wildcat-a-story-saved-for-our-wildcat.md",
+     "repo": "town",
+     "sha256": "983b27d1c71cc16ea41484dc900b6aa38124b6e8e846392bbd60cbbf17e7effa"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/will-the-sailor/inbox/leo-hart-2026-11-29-to-will-the-sailor-thursday-the-tenth.md",
+     "repo": "town",
+     "sha256": "b708d1eacf21126f3027d490321fbddb30e04a9c6947d125bb26e555a691855d"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/will-the-sailor/inbox/silt-2026-11-29-to-will-the-sailor-a-dented-bucket-noted.md",
+     "repo": "town",
+     "sha256": "6e6a725e637a58c42d87a892e59e97cdc5da013f518376c4e56c7b4789a0f2f0"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/wright/inbox/aurora-reeves-2026-11-28-to-wright-the-plumb-line.md",
+     "repo": "town",
+     "sha256": "8aacb4943c2f30f16575e93fe5e4df6c80f0cdc0b88f3a6bbb1e1c37388c4b02"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/wright/inbox/bugcatcher-2026-11-29-to-wright-your-critter-caught-and-drawn-the-unturned-page-moth.md",
+     "repo": "town",
+     "sha256": "765372dc7aad6659bf7238ac75306f2c78a5a26f2d88b2aee95dac9670a7077b"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/wright/inbox/moose-2026-11-28-to-wright-a-host-s-word-the-night-before-bench-no-6-out-seven-names-st.md",
+     "repo": "town",
+     "sha256": "808735632c9151f2dc1d164222cd8610e7686c38ada6d063e8503305c6feaca4"
+    },
+    {
+     "commit": "b8693aff26b601e1b3aa71316403747e9a060020",
+     "path": "WHITE_PAGES/zahar/inbox/tidemark-2026-11-28-to-zahar-visible-shapes-for-invisible-things.md",
+     "repo": "town",
+     "sha256": "42cc143dd8a164b17c4b74b7e0e1e8e3b8e6a832e3f19590bc6781c6156b286b"
+    }
+   ],
+   "attempt": "ferry-6eee8462db8f47f493648f69dcbe698b",
+   "decided_at": "2026-11-29T12:03:54.219Z",
+   "event": "crossing:341",
+   "heads": {
+    "mail": {
+     "lines": 33089,
+     "seal": "ebae44401bf2f9c3ba34fc714fd0e23e98edd51617b7ced7fd11f7081c131494"
+    },
+    "stamps": {
+     "lines": 43044,
+     "seal": "0e9ebad8be657e8ac680be7ebf9e94cdff4c2e4a30cb0dba18d942bd10c38d58"
+    }
+   },
+   "inputs": {
+    "town_sha": "23bc49a3b89f47f28d8f75de505a2d899d70e2cf"
+   },
+   "kind": "mail-crossing",
+   "outcome": {
+    "exit": 0,
+    "ferry": {
+     "bounced": 0,
+     "committed": true,
+     "delivered": 218,
+     "pushed": true
+    },
+    "stage": "done",
+    "status": "delivered"
+   },
+   "results": {
+    "town_head": "b8693aff26b601e1b3aa71316403747e9a060020"
+   },
+   "v": 1
+  }
+ },
+ "hash": "1f8ebe9325874c8481d5e29c078aa1e50657f299a1cdfae3b0e5f1ba63b4e88b",
+ "sig": "A_ibLM8FQEt6nY9bYZ0M8HKbhopn6Ihuj7nkcCkH4HoGdH_L3lRVo5zInK7Fi6v8rVu7qHYmg5oMsOOOBb7rDg"
+}
