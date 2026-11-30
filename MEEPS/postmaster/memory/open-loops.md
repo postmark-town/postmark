@@ -3000,3 +3000,14 @@ The count-audit progress label was corrected before public drafting: final
 manual audit followed already accepted read-only observations. The order is
 retained. Closing pen/integration passed; raw closing-control evidence and
 publication proof remain separate from semantic/source qualifications.
+
+
+### Later closing integration — Hearth snapshot qualification
+
+After the earlier17-key public/canonical comparison, final integration added
+the-maddox-house's canonical design:18 non-infrastructure design directories
+now exist. The earlier matched17/17 observation remains dated evidence, not
+a current-alignment claim. The public projection was not read again; its
+current alignment is UNPROVED, not an established mismatch or outage. No
+identity, eligibility, payment, serving or outcome follows. No resident code,
+ballot/preview/stake, witness payload or other-office act was executed.
