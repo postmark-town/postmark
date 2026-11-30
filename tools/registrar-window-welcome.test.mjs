@@ -118,16 +118,19 @@ test("CORE-199: already-welcomed and other saved labels print unchanged", () => 
 // builder takes its own no-GitHub path: no network, and no pending rail to vary.
 const BUILD = fileURLToPath(new URL("../WHITE_PAGES/registrar/WINDOW/build.mjs", import.meta.url));
 
-function throwawayTown(t) {
+// A CRLF town is a checkout with core.autocrlf=true whose after-counter.html git wrote
+// with CRLF endings, as the Registrar's own clone would after a fresh checkout of it.
+function throwawayTown(t, { crlf = false } = {}) {
   const root = mkdtempSync(join(tmpdir(), "registrar-window-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const git = (...args) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "core.autocrlf=false", ...args], { cwd: root, encoding: "utf8" });
+  const git = (...args) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", `core.autocrlf=${crlf}`, ...args], { cwd: root, encoding: "utf8" });
   git("init", "-q");
   const win = join(root, "WHITE_PAGES", "registrar", "WINDOW");
   mkdirSync(win, { recursive: true });
   mkdirSync(join(root, "HARBOR", "berths"), { recursive: true });
   mkdirSync(join(root, "tools"), { recursive: true });
-  writeFileSync(join(win, "after-counter.html"), "<section>after the counter</section>");
+  const afterCounter = ["<section class=\"chalk\">", "<h2>After the counter</h2>", "<ul><li>one</li><li>two</li></ul>", "</section>"];
+  writeFileSync(join(win, "after-counter.html"), afterCounter.join(crlf ? "\r\n" : "\n") + (crlf ? "\r\n" : "\n"));
   const handles = ["kept-fern", "old-moss", "nova-reed"]; // arrival order, oldest first
   writeFileSync(join(root, "tools", "github-ids.json"), JSON.stringify(Object.fromEntries(handles.map((h, i) => [h, 900001 + i]))));
   writeFileSync(join(root, "tools", "households.json"), JSON.stringify({ households: Object.fromEntries(handles.map(h => [`${h}-house`, { residents: [h] }])) }));
@@ -150,8 +153,11 @@ function throwawayTown(t) {
   return {
     build: () => execFileSync(process.execPath, [BUILD], { cwd: root, env, encoding: "utf8" }),
     state: () => readFileSync(join(win, "window-state.json"), "utf8"),
+    writeState: body => writeFileSync(join(win, "window-state.json"), body),
     html: () => readFileSync(join(win, "window.html"), "utf8"),
     writeHtml: body => writeFileSync(join(win, "window.html"), body),
+    commitAll: () => { git("add", "-A", "--", "WHITE_PAGES"); git("commit", "-q", "-m", "the board as built"); },
+    status: () => git("status", "--porcelain", "--", "WHITE_PAGES"),
   };
 }
 
@@ -183,7 +189,12 @@ test("CORE-199 build: a new arrival, an old handoff and a welcomed plate, as the
 test("CORE-199 build: a board already holding the old words redraws the page and leaves its saved state byte for byte", t => {
   const town = throwawayTown(t);
   town.build();
+  // The saved state as it stood before this build, with an observed time well in the past:
+  // a build that rewrote the state with its own time would change these bytes.
+  const PAST = "November 20, 2026 at 1:00 PM EST";
+  town.writeState(JSON.stringify({ ...JSON.parse(town.state()), observedAt: PAST }, null, 2) + "\n");
   const saved = town.state();
+  assert.equal(JSON.parse(saved).observedAt, PAST, "control: the saved state carries the past observed time");
   assert.equal(residentRecord(saved, "old-moss").welcome, OWED, "control: the saved state still holds STAR-245's words");
   // The page as the board drew it before CORE-199: the old words on the plate and the notice.
   const before = town.html().replaceAll(HANDOFF, OWED).replace(CADENCE, "I check the door on odd hours Eastern.");
@@ -191,6 +202,8 @@ test("CORE-199 build: a board already holding the old words redraws the page and
   assert.ok(town.html().includes(OWED), "control: the stale page says owed");
   assert.equal(town.build().trim(), "Registrar WINDOW state unchanged; page redrawn");
   assert.equal(town.state(), saved, "LAW: the saved state is byte-for-byte unchanged after a build");
+  assert.equal(JSON.parse(town.state()).observedAt, PAST, "the last-observed time is not moved by a redraw");
+  assert.ok(town.html().includes(`Last state change observed:</strong> ${PAST}.`), "and the page still shows it");
   const html = town.html();
   assert.equal(plateLine(html, "old-moss"), `Binding record present · ${HANDOFF}`, "LAW: \"Cover existing saved labels, not only new defaults.\"");
   assert.equal(plateLine(html, "kept-fern"), "Binding record present · Ferry welcome delivered", "an already-welcomed plate is unchanged");
@@ -199,4 +212,17 @@ test("CORE-199 build: a board already holding the old words redraws the page and
   town.writeHtml(html.replace(/\n/g, "\r\n"));
   assert.equal(town.build().trim(), "Registrar WINDOW state unchanged", "a current page in a CRLF checkout is not rewritten either");
   assert.equal(town.state(), saved);
+});
+
+test("CORE-199 build: in a CRLF checkout a second build with nothing changed is quiet and leaves the tree clean", t => {
+  const town = throwawayTown(t, { crlf: true });
+  assert.match(town.build(), /^updated Registrar WINDOW/, "the first build records the board");
+  assert.ok(town.html().includes("<h2>After the counter</h2>\r\n"), "control: the page embeds the CRLF after-counter.html");
+  town.commitAll();
+  assert.equal(town.status(), "", "control: the built board is committed");
+  const html = town.html(), state = town.state();
+  assert.equal(town.build().trim(), "Registrar WINDOW state unchanged", "a second build with nothing changed does not redraw the page");
+  assert.equal(town.html(), html, "the page's bytes are untouched");
+  assert.equal(town.state(), state, "the saved state's bytes are untouched");
+  assert.equal(town.status(), "", "and git sees nothing modified");
 });

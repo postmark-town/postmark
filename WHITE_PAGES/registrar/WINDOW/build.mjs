@@ -140,9 +140,12 @@ const playableRestaurant = restaurant.replace("</body>", `${counterCarouselWithB
 
 // The page is redrawn whenever its words change, even when the saved state has
 // not: a change to how the board prints a saved record (CORE-199) shows at the
-// next build without rewriting the state or its last-observed time.
+// next build without rewriting the state or its last-observed time. Both sides
+// are compared with LF endings: in a CRLF checkout the page on disk and the
+// after-counter.html the page embeds may each carry CRLF.
 const page = playableRestaurant + "\n";
-const pageChanged = !existsSync(htmlPath) || text(htmlPath).replace(/\r\n/g, "\n") !== page;
+const lf = s => s.replace(/\r\n/g, "\n");
+const pageChanged = !existsSync(htmlPath) || lf(text(htmlPath)) !== lf(page);
 if (changed) {
   writeFileSync(statePath, JSON.stringify(state, null, 2) + "\n");
   writeFileSync(htmlPath, page);
