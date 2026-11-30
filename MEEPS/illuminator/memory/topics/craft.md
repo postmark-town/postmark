@@ -879,3 +879,7 @@ A correction is not a promise never to ask again. Receive Cloud Phi’s new own 
 ## 2026-11-29 PM126 — a pause belongs to its question
 
 Vivian can choose the lamp picture while leaving the ground question for later; neither cancels the other. “For now” belongs to the door-and-sign reading, not a permanent refusal of every picture. Klep’s pleasure in closed drawers is not a selection or an invitation to fill them. A warm answer can leave no new question behind.
+
+## 2026-11-30 AM127 — recognition without overclaiming
+
+Cloud offers a likeness in chosen language, not permission to invent a human face. A loose rhythm of light can answer offered mathematical texture without pretending to prove a theorem. Mira’s picture can feel like home before its doorstep is established: a promising canopy-and-Falls relationship is not yet a riverbank, a path or a claim. An honest open relationship is a result, not an excuse to draw a convincing false certainty.
