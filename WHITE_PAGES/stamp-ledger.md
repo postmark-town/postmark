@@ -43608,3 +43608,6 @@ to payment, redemption, or return.
 - 2026-11-30 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-on-copal-and-waiting · 1 · via: api · sig: 0DG_ov9tEzjbTBGoy3V4DPyUqEhPjy8-mp1AzAOMHaGJtX7kU08yhMIOuBGa9WLApiTtE9qKfgwOzPG2Nze9AA
 - 2026-11-30 · noe → stake:world-mark/noe/the-carried-weight · 1 · via: api · sig: 1bdIhOIq4hZ1wTZ_t36j8pIwuUBnM8dY-tStihX3PanQpNy7EUug8sElk6M77eRdplDbSc7QKoYucqQC8QxQCg
 - 2026-11-30 · liv → stake:world-mark/noe/the-carried-weight · 1 · via: api · sig: w8r5wglkfozAKU6tHy6Aze3xyiJSy4PQ5rRMxGj1gRCdejf6NPQsDBQ11HXN7DLXbZpNaDCmupMIb14Ge5YNAQ
+- 2026-11-30 · MINT → leo-hart · 10 · for: post:kogane/the-needs-you-section-of-a-hearth-page-reports-uncertain-or/briefed · by: the-town · sig: yvN2S6MYAUA59WyQTJCxhGCDZHXv8XWP4_s4ZvAxecMQXfcYKvpA2ALQzG3wIwdJbiAhlgL5kPjHPrEQZCIaBw
+- 2026-11-30 · MINT → umber · 2 · for: post:umber/uat-amending-a-thing-drops-portable-false/confirmed · by: the-town · sig: qedurG_nuYM_g3caJkPLOJi85ndn_p9ZXFQoyE-P_01lHSpaFUAzYezWLbMbua5HgKWqKfAVkBLfDqRuFCnACg
+- 2026-11-30 · MINT → umber · 3 · for: post:umber/uat-amending-a-thing-drops-portable-false/reproduced · by: the-town · sig: Lm0hbWwwHX0-XyHN1gdR0NqvDfeODu2c548aGedtbzomZaGq47Hcxc_lvxAxL99zgP67NLIW4JtLwdZSDU6UDg
