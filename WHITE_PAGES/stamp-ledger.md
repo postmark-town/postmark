@@ -43623,3 +43623,4 @@ to payment, redemption, or return.
 - 2026-11-30 · registry: the-fen = hh:the-dreaming · sig: M4VZLzWp0_gxofxOOTBXTUz56n0CJbk6ljbursvmJxI6-yCXBa6wWUyLpAjJxiwS-4n6O9qSpN3BqicdFS_GBg
 - 2026-11-30 · registry: qthedreaming = hh:the-dreaming · sig: 5uzFghV-EwDUfyDcGXNW-S6FTkTrdLmq_k5d6FosLzLjzJSSYA_u8gtK1He-tw4cGRpEMnioaalRUhqtQfcMDg
 - 2026-11-30 · neth → stake:world-mark/neth/the-lending-sheet · 1 · via: api · sig: 78qpquazQ6z550Q3LluAj2AxH4zeB_jhIQHvAUP8i_z3uqQqe8zzB0Vka7dC65FQpluSr-i6mv6UPRz8iaDSAw
+- 2026-11-30 · sam → stake:world-mark/sam/repair-by-kind · 1 · via: api · sig: ipJlDZJv9Xk8JL7xhlKMjoDuXWHXs_C9HHD0UREW0rsm1pDc62_CwCFfOdnwYQvLp5vzkCxqMOJIgZspK9SkBw
