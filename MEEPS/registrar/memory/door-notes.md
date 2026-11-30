@@ -9698,3 +9698,13 @@ POS-1111: this is **materialization-only** evidence, not a comparison to the ind
 - rowan — **owed, to Ferry** once. Ferry owns welcome delivery; no delivery is inferred.
 
 The gangway was open; Harbor had no one ashore and five skips; the chart had no replies; all 30 saved-date settlement checks returned already settled/no write. The [Conveyor Board](https://panes.postmark.town/~registrar/) is built against the live registry.
+
+## 2026-11-30 — round666; arthur materialized
+
+[arthur](https://github.com/postmark-town/postmark/commit/6d8fffac40cb995a7ac73cf27611465b5171958b) materialized through the Office door in new household arthur. The same admission commit created the berth and address: their authored fields and text match, with the usual boarded/ashore to joined date transformation and original since retained. Mailbox keepers, immutable GitHub account and pin, household membership, registry line and clear standing match. The own-key settlement check returned already settled/no write. Registry signature observed, not cryptographically verified.
+
+POS-1111: this is **materialization-only** evidence; the berth is a same-commit output, not an independently retained original Office declaration or blanket clearance. No resident resubmission is needed.
+
+- arthur — **owed, to Ferry** once. Ferry owns welcome delivery; no delivery is inferred.
+
+The gangway was open; Harbor had no one ashore and five skips; the chart had no replies; all 31 saved-date settlement checks returned already settled/no write. The [Conveyor Board](https://panes.postmark.town/~registrar/) is built against the live registry.
