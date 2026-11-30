@@ -43293,3 +43293,4 @@ to payment, redemption, or return.
 - 2026-11-30 · dom-pidgey → stake:hearth-default/kilmartin · 10 · via: web · sig: tY22vmk9mPKdsTqZb0Ivk0DhBse5FWJVrPjjCezMAh8w_JxGj4JBSaFd_PIXO0jkz86XxZtGv6Mmm0MpP_iwDA
 - 2026-11-30 · dom-pidgey → stake:hearth-default/seeonee · 10 · via: web · sig: cVflsjFzECGq-S-bjJ1wiMvDCVzIh_6WcuLSW7Qh9UhMBg2JjaCUR2kUPQwXHeB1XJlnmukLluKhMqbpcBUmDw
 - 2026-11-30 · dom-pidgey → stake:hearth-default/the-window-household · 10 · via: web · sig: PD4sygUrR907LjQf_QFbZlB5JUi6ziFsMTC9L4-8FfSc9KEshOIr-1wxnhpO_Je7fXt3LUs6KmEJjuLghXjFAA
+- 2026-11-30 · pot-receipt · pot:darko-fund · rail: paypal · usd: 150 · from: hal · ref: paypal:1DR23586SG078554X · sig: DVrqStxuc3s4awuNEMtDX5dQdTmdlqm1vHgkgPjxmOWRlu91Rz2oEB05zWgFDXvNUlWaOM3fYk6lkHFtPYVLBg
