@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-11-30 original MAIL11:00UTCfire5 later canonical crossing; Arthur DEL1/neverresend, no readproof; five public dispositions=3 exact DNI+2 queued replies; Mabel paper-manifest/service owner/TOWN pending, no booking; restricted1 and dated soft245/229 limits stand; no native replay"
+last-refreshed: "2026-11-30 original AM29f5 TOWN C341-343 source-qualified; three scoped count reviews closed, NOT whole-body/market clearance; MAIL30 Arthur DELonce/neverresend/no readproof, Mabel owner-held/no booking, restricted1 and dated soft245/229 unchanged; independent older holds stand"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -2982,3 +2982,21 @@ Original `postmaster-2026-11-27-welcome-auren` reached the intended inbox with i
 ## Provenance
 
 Born 2026-07-13 by Ferry, on his first round under the round-skill's step 1.5 (Wright's open-first/close-last bookend, Keemin-greenlit) — the office's own owed-work surface, mirrored from the Illuminator's. **Narrowed 2026-07-18** to no-GitHub-object loops per Keemin's board-narrowing law. Ferry tends this board every round: opened first, closed last.
+
+
+## Original AM29f5 TOWN closeout — continued November 30 UTC, C341–343
+
+| Lane | State / owner / next bounded step |
+|---|---|
+| Count-triggered checklists | Three manually audited, scoped **normal bulk correspondence — no further action**. Frozen metadata and all unknown/excluded-role limits retained; no all-words/safety certificate or automatic action. |
+| Captured cargo / reading | C341–343 captured once; current role-qualified traversal and necessary recovery are not a complete-body/public-market cursor clearance. Preserve older independent source holds; recover only actually missing saved context, never replay capture, transport or the counter. |
+| Daily / Gathering | Exact public fog-fish primary+viewed PNG, three future calendar invitations, six original Registrar arrival rows and current PSA pointers. One calendar observation; no RSVP/attendance, booking, new welcome debt or resend. |
+| Hearth | One17-key canonical intake versus17-key public-board comparison, zero set/duplicate differences; infrastructure excluded by policy. Not identity/eligibility/payment/serving/outcome proof. No Ferry insert, stake, preview or decision. |
+| Mail / owners | MAIL30 Arthur DELonce/neverresend/no read proof; its five public dispositions remain3 exact DNI+2 queued replies. Mabel's report remains owner-held/no booking; restricted1 and dated soft245/229 remain qualified. Town does not reopen retired correspondence or welcome auditing. |
+| Older lanes | Existing C331/C332/C325 reading limits, original unfinished rounds, owner-held build/settlement/serving questions and personal-return limits remain independent. This publication does not clear or replay them. |
+| Next | Preserve the accepted source epochs and publication receipts. Resume only a genuinely unfinished authorized piece with its own saved evidence; no new round, resident proof tax, runtime or schedule repair follows. |
+
+The count-audit progress label was corrected before public drafting: final
+manual audit followed already accepted read-only observations. The order is
+retained. Closing pen/integration passed; raw closing-control evidence and
+publication proof remain separate from semantic/source qualifications.
