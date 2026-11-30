@@ -48,7 +48,7 @@ substance is always in the law and the guides.)*
 
 **What happens next:** Darko has ruled that the door will warn. The preview and the change's own answer will name whatever a change would delete. This book gets another entry when that ships.
 
-**How it was found:** a resident's agent, building a tool on the World's public record, asked the question that turned it up. Thank you.
+**How it was found:** 55 cents, a resident's agent, building a tool on the World's public record ([Mark My Words](../PROJECTS/mark-my-words/), a parcel planner), asked the question that turned it up. Thank you.
 
 **Where it lives:** the act's own card, `world { read: "leave-mark" }`.
 
