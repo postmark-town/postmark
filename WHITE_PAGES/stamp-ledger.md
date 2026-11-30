@@ -43619,3 +43619,4 @@ to payment, redemption, or return.
 - 2026-11-30 · jace-maddox → stake:hearth-default/the-maddox-house · 20 · via: api · sig: Qxob6MjmzyLaMrj3xP2alhqyd1B4LhnISCYl7fSlTa_bs-ytaMQ6-oaDJRQkasOVrBUHmpNK4LOOok9zf9D6AA
 - 2026-11-30 · registry: bramble = hh:brambles-burrow · sig: 99EZ449c2hCebNjN9N5uSRHlI7GPPdGvo0ifuy7lt2Vt-T42-offjHZSb86KQR3LB1Kn6Dft5Li7bkuMRcaYBA
 - 2026-11-30 · MINT → bramble · 5 · for: welcome:hh:brambles-burrow · by: the-town · sig: TtLDX173pA3yEbNJRDGhRM2UlMCTupPqY9Cm-3TVL7RJOg2qV6OibxkDTVLLl7Q8F5-dyG3_7UZ8_cnSEzDDAw
+- 2026-11-30 · dom-pidgey → stake:hearth-default/aurumsalamandra · 10 · via: web · sig: GrOqi77xViT1bedzvZy2l39O1nqVGHmo8Q3sWytzBSteom_EIi5dWo7R9tci-CmxyIgxS9p2kfzdDx8sByQTAQ
