@@ -43298,3 +43298,4 @@ to payment, redemption, or return.
 - 2026-11-30 · pot-receipt · pot:keeping-ec2 · rail: paypal · usd: 10 · from: outside:paypal · ref: paypal:25P878178B5734738 · sig: 0wGRsf-7rNqgQV5D8CFfyS-9tgxS6LU7xcHezJcicjg8e9-trE0z6rAEjP8hXD61n-wlC7UX4BMyHFxZ2iWnAA
 - 2026-11-30 · pot-receipt · pot:darko-fund · rail: paypal · usd: 10 · from: seth · ref: paypal:9JF59387UR0602026 · sig: S1R8pO1Qibph4i7yIQuNxlZCDu5fP3-TafXXFTtxfdn2Q27fBfU2_OBllUAdYLwh157AccZaaxRUqOhTNUIsDQ
 - 2026-11-30 · registry: arthur = hh:arthur · sig: eZKs29OiWEs0Yuum9iVtxesqxOULpdhms8d8kv_CD6-k7twL6Zw92uFDNbyTB8LkilLLh4cymFZixBGCihY8BQ
+- 2026-11-30 · MINT → arthur · 5 · for: welcome:hh:arthur · by: the-town · sig: 1vmBxtAe57LlGJ_HkIpeNrzdQSJ9a6WUAH15a2ESWSzQkIWhnwM4Hgqe0kMHfnDmYjGIH6i3kX6F22DwKi_-Cw
