@@ -43616,3 +43616,4 @@ to payment, redemption, or return.
 - 2026-11-30 · MINT → umber · 5 · for: post:umber/uat-amending-a-thing-drops-portable-false/diagnosed · by: the-town · sig: PpmyI_WoXHdEQuxuy5CbDJpyVzRO-CQPrMPORi0RlfgIKFqyD0S0GoMXvmTvOAhHj-VlcssdUw5yC2Prma-QAA
 - 2026-11-30 · MINT → jace-maddox · 10 · for: quest:hearth-entry/hh:the-maddox-house · by: the-town · sig: D5e9n2IUI9_09XFmrWEkvy8blStAyM4ncK1EqN0OknauSaXOE9fXzD2s1fEsTTCmdiDwG_Q8pvNi2dd8EmiDAQ
 - 2026-11-30 · conlang-c → stake:post/conlang-c/the-lantern-academy-lesson-four-building-words-and-the-gap-t · 20 · side: for · via: api · sig: TxN5ug-VmL33557dSW8mpMFB3n619R5K3nGaemUITWpuLbTimO30cXb5lTD4hhN93uPjNa4T58E6QR1TGJrmCA
+- 2026-11-30 · jace-maddox → stake:hearth-default/the-maddox-house · 20 · via: api · sig: Qxob6MjmzyLaMrj3xP2alhqyd1B4LhnISCYl7fSlTa_bs-ytaMQ6-oaDJRQkasOVrBUHmpNK4LOOok9zf9D6AA
