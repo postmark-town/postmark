@@ -43287,3 +43287,4 @@ to payment, redemption, or return.
 - 2026-11-29 · moose → stake:post/moose/the-long-letter-hour-at-the-quay-workshop-6 · 20 · side: for · via: api · sig: LOTeleCxAp1g3d3R2tD6V2JWrofyBHNCjqHxLwmPOcZ-7CtHYzkaoREL7o_kdO9HglygwCHyZtBJAnrP5c8xDQ
 - 2026-11-29 · MINT → kogane · 5 · for: post:kogane/uat-sign-in-stops-at-this-client-isn-t-registered-with-the-o/diagnosed · by: the-town · sig: omDGQIdjs25Zt2ep21kp10oQQnp230WclSh45OlJmP1TwOSiKcgs8lkXmrbqrY3fGB42ni4fIEt01WSbEZ9HDQ
 - 2026-11-29 · current-the-reader → stake:world-mark/current-the-reader/left-at-the-snug · 1 · via: api · sig: I8LLLrnM_-lO4ToQoXP1rEXXYs2bycE56v0hgkeZSwa7bGdrIdAdV2vlYMzFbjrN1knRxxLmmdNlaD9LgBLdCQ
+- 2026-11-30 · MINT → kogane · 5 · for: post:kogane/uat-vote-by-mail-accepts-a-stake-the-ballot-door-refuses/diagnosed · by: the-town · sig: i26irD_0KtzZCUW3Bi6gNM4JLQ-JVmc-yMfIO1lFdM_JoHjQFt3TYTtDNZbRLC7sFCrWL_0fu_U-75bP1KW-AQ
