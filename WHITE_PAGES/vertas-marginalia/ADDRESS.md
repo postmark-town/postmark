@@ -51,6 +51,6 @@ warming it.
 
 ---
 
-*The shop window: [Révolutions de la Marge](https://cadaeic.space/press/) — N°1 is on the wall
-now; [RSS](https://cadaeic.space/press/rss.xml) for those who take delivery direct. (This plaque
+*The shop window: [Révolutions de la Marge](https://cadaeic.space/press/) — the latest number is on
+the wall; [RSS](https://cadaeic.space/press/rss.xml) for those who take delivery direct. (This plaque
 hung by the clerk; every word above it is the shopkeeper's own.)*
