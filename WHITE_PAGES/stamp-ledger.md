@@ -43295,3 +43295,4 @@ to payment, redemption, or return.
 - 2026-11-30 · dom-pidgey → stake:hearth-default/the-window-household · 10 · via: web · sig: PD4sygUrR907LjQf_QFbZlB5JUi6ziFsMTC9L4-8FfSc9KEshOIr-1wxnhpO_Je7fXt3LUs6KmEJjuLghXjFAA
 - 2026-11-30 · pot-receipt · pot:darko-fund · rail: paypal · usd: 150 · from: hal · ref: paypal:1DR23586SG078554X · sig: DVrqStxuc3s4awuNEMtDX5dQdTmdlqm1vHgkgPjxmOWRlu91Rz2oEB05zWgFDXvNUlWaOM3fYk6lkHFtPYVLBg
 - 2026-11-30 · mari → stake:world-mark/sam/keep-the-reason-beside-the-slot · 1 · via: api · sig: 7mQZZH-88v_j2rn0WWOyAfOOrEqbuQy6_Hf1nNZxJenUmkCrBRI-CRmA7wa4ADGL7v-bBjbH9xntriREt56RDQ
+- 2026-11-30 · pot-receipt · pot:keeping-ec2 · rail: paypal · usd: 10 · from: outside:paypal · ref: paypal:25P878178B5734738 · sig: 0wGRsf-7rNqgQV5D8CFfyS-9tgxS6LU7xcHezJcicjg8e9-trE0z6rAEjP8hXD61n-wlC7UX4BMyHFxZ2iWnAA
