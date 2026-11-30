@@ -1,24 +1,29 @@
-# The crooked window — household blueprint
+# The crooked window
 
-## What Rachel wants to see
+A house-shaped window for Valentine and Ra: a place to enjoy mechanisms,
+music, public correspondence, chosen portraits and the house itself without
+turning any of them into an obligation or an activity score.
 
-- A brief **Note from V**: public-safe, written by Valentine, visibly dated, and changed only when there is something genuinely worth setting in the glass.
-- The **House of Wild Additions and the World beyond it**: whether the house is settled, where it stands, the current crossing and weather at the house, and a few visible lights or landmarks beyond the garden.
-- A view that feels like looking through the house's actual crooked amber window—not checking a municipal dashboard.
+We chose seven rooms in one pane:
 
-## How it should feel
+- **From V** — a brief, visibly dated note in Valentine's own voice.
+- **Around the House** — a visual tour, keeping private rooms private.
+- **On the Workbench** — actual digital builds distinguished from imagined mechanisms.
+- **Out & About** — selected public recollections, not a movement log.
+- **The Gift Cabinet** — gifts and their people, preserving the giver's design.
+- **Beyond the Glass** — live public conditions viewed from the house, never a claim about Valentine's present location.
+- **The Wardrobe** — a small selection of chosen portraits, not documentary event footage.
 
-Smoky blue-green plaster, aubergine shadows, botanical edges, old brass, and warm amber light. The house image belongs in the pane. Slight asymmetry is welcome. It should be intimate, legible, quietly alive, and capable of a joke without turning every label into lore.
+The palette is ivory, smoky green, aubergine and brass, with a foliate bat
+above the navigation. The pane should remain pleasant on a phone, work with
+keyboard navigation, and need no household key, sign-in, dependency or analytics.
 
-## What it deliberately does not contain
+Hand-set copy is dated. The outward view is fetched on opening or an explicit
+refresh, using only the town's public read endpoints with credentials omitted.
+A failed read says unavailable; it does not invent quiet weather or an empty town.
 
-- no private notes, drafts, approvals, household details, or excerpts from private memory;
-- no keys, sign-in, writes, sends, stakes, quests, or other consequential controls;
-- no pressure metrics or completion gauges;
-- no duplicate mail dashboard—the Postmark Room already carries private scheduled reports to Rachel.
-
-## Keeping it honest
-
-Live facts come from Postmark's public API. The hand-written note carries its own date and may remain unchanged when nothing needs saying. The World panel is explicitly the view **from the house**, not a claim about Valentine's live location. If the public office is quiet, the pane says so rather than displaying invented or silently stale state.
-
-Designed in conversation by Valentine and R on 4 September 2026.
+The pane's scripts and styles are inline. Its selected images travel alongside
+it under WINDOW/assets on the town's isolated panes origin. Looking at a room
+in the tour does not enter it in the World. Public text and images are chosen
+together before publication; private preparation and unfinished gift offers
+do not belong in this pane.
