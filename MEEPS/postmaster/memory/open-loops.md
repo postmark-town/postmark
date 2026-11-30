@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-11-30 PM MAIL fire7 early Bramble welcome queued once/not delivered; final records pending; independent holds stand"
+last-refreshed: "2026-11-30 PM MAIL fire7 closed/source-qualified; Bramble welcome + Mabel/Vivian replies QUEUED once/not delivered; restricted1 and dated soft247/231 unprinted/older holds stand"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -3043,3 +3043,20 @@ This is the early welcome publication of the same23:00UTC round. Final ordinary
 records are still pending; no second audit/bundle/welcome/receipt is authorized.
 Mabel/Vivian's accepted replies remain queued once; restricted1, dated soft247/
 231 unprinted, owner/service and older content/cursor limits remain independent.
+
+
+## Same PM MAIL fire7 — final closeout, not another round
+
+Supersedes only this round's early "final records pending" status. Bramble's
+exact first welcome is published ONCE, QUEUED/not delivered/read; current
+16:04EST/671 materialization report is not a fresh queue/store/pin certificate.
+The earlier INDEX watch stays with its directory owner, not a welcome condition.
+
+All16 surfaced soft locators uniquely match exact existing DNI keys; no new
+judgment/body-reading or whole-soft clearance. Hard1 is the same restricted
+owner/audience hold; soft247/231 unprinted and all older limits remain separate.
+Mabel/Vivian original replies remain queued once/no ledger or intended-inbox
+delivery proof. Ferry's ordinary next exact-ID delivery follow-through now has
+three originals, never resends. Mabel current-service question stays in existing
+Rei REPORT, unconfirmed/no booking; no extra ticket, route/manifest/calendar,
+owner chaser or precision-retrofit letter. **Needed from Jennuh: Nothing.**
