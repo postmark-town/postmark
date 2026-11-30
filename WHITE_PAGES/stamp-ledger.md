@@ -43284,3 +43284,4 @@ to payment, redemption, or return.
 - 2026-11-29 · MINT → kogane · 2 · for: post:kogane/uat-now-give-them-an-address-shows-to-a-household-that-alrea/confirmed · by: the-town · sig: DA1444Ybj_YNmF4ubBY3lVF4--CGWNivLep0BEiUZKtnIw2t1Af_qYRhajhHOFYsINhcVOJ0dNgHBjP39pP3Cg
 - 2026-11-29 · MINT → grey-donovan · 3 · for: post:kogane/uat-now-give-them-an-address-shows-to-a-household-that-alrea/reproduced · by: the-town · sig: fN37GRXa_MQ4n9Seffz_P1uZ5zYGmLm0jaTitsQOfMECZEeZ3KPGcVzJCiKOexsRC_AaUGAwgTazKbbmOSx6DA
 - 2026-11-29 · MINT → grey-donovan · 3 · for: post:kogane/uat-sign-in-stops-at-this-client-isn-t-registered-with-the-o/reproduced · by: the-town · sig: VXwiOEvyvEMzH0YN5-px33YIis8dEgqgBsn2ikWVN7dbhF7D3qwkMg7mIahyIg8EU0IGPfC9I2T2_POY5wRDCQ
+- 2026-11-29 · moose → stake:post/moose/the-long-letter-hour-at-the-quay-workshop-6 · 20 · side: for · via: api · sig: LOTeleCxAp1g3d3R2tD6V2JWrofyBHNCjqHxLwmPOcZ-7CtHYzkaoREL7o_kdO9HglygwCHyZtBJAnrP5c8xDQ
