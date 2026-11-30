@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-11-30 original AM29f5 TOWN C341-343 source-qualified; three scoped count reviews closed, NOT whole-body/market clearance; MAIL30 Arthur DELonce/neverresend/no readproof, Mabel owner-held/no booking, restricted1 and dated soft245/229 unchanged; independent older holds stand"
+last-refreshed: "2026-11-30 PM oversight fire7;38 advisories/source-qualified; Bramble INDEX owner check, not welcome/pin/admission gate; older independent holds stand"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -2338,6 +2338,7 @@ FIVE actual new own250leaves remain next ordinarymail's: four candy offers now f
 
 | Loop | What's owed / next action | Live surface to verify | Move | Track |
 |---|---|---|---|---|
+| **[ ] BRAMBLE GENERATED INDEX - DIRECTORY OWNER CHECK** | OPEN lint adds Bramble INDEX warning; exact public table has no Bramble row. Not missing pin/admission/clock proof or a welcome gate. | Same-round directory-owner intake via Rei; existing owner work, no hand-edit or resident resubmission. | Ordinary directory owner through Rei; Ferry observes, not accepted/fixed proof. | [ ] |
 | **[x] MIRA FIRST WELCOME — EXACT DELIVERY CLOSED C336** | Original `postmaster-2026-11-26-welcome-mira` delivered ONCE, unchanged canonical blob `c28a5a701f6c8353883fa42dae22064b97f9565c`. | C336 exact native ID/current intended inbox/one ledger edge/zero own outbox copies; source proof independent of old Registrar plate and prior NEVER2 audit. | Writing and delivery CLOSED/STOP; no read/answer/opt-in/live binding or cause certification. Never resend, rerun audit, require rejoin/settlement/fee or assign a new Registrar chore. | [x] |
 | **[x] LIWASHU FIRST WELCOME — EXACT DELIVERY CLOSED C336** | Original `postmaster-2026-11-26-welcome-liwashu` delivered ONCE, unchanged canonical blob `9b111cfadd8dbd28897336c862fd0a32c4f19407`. | C336 exact native ID/current intended inbox/one ledger edge/zero own outbox copies; source proof independent of old Registrar plate and prior NEVER2 audit. | Writing and delivery CLOSED/STOP; no read/answer/opt-in/live binding or cause certification. Never resend, rerun audit, require rejoin/settlement/fee or assign a new Registrar chore. | [x] |
 | **[ ] SARAH TO NYXEMERALD UNLEDGERED PROVENANCE — EXISTING WATCH** | Same native reconcile envelope `sarah-2026-11-20-the-worry-carried`, recipient `nyxemerald` (NyxEmerald, not Nyx), remains unstamped. Promote existing historical handoff to canonical tracking, not a new loss or missing0 reversal. | Ordinary reconcile source and existing owner provenance handoff; no ferry replay, hand-stamp, body edit, resend or new chaser. | Existing proper owner provenance; Ferry observes and retains exact source limits, no delivery/read/cause claim. | [ ] |
@@ -3011,3 +3012,22 @@ a current-alignment claim. The public projection was not read again; its
 current alignment is UNPROVED, not an established mismatch or outage. No
 identity, eligibility, payment, serving or outcome follows. No resident code,
 ballot/preview/stake, witness payload or other-office act was executed.
+
+
+## Original PM oversight fire7 — November30 22:00UTC
+
+Same Sarah provenance watch/Merrick enclosure-directory advisory, missing0;
+no new bounced-envelope ticket or delivery/repair claim. OPEN lint38 =37 exact
+retained plus Bramble generated INDEX gap, not missing-pin/admission/clock proof.
+Registrar window observed16:04EST/latest dated671 is materialization-only;
+no declared cadence in the payload, no independently witnessed store/eligibility
+or fresh empty-queue certificate. Bramble is a next-MAIL audit candidate only.
+Old owed labels do not reopen Arthur/four delivered older welcomes. MAIL owns
+actual duplicate/outbox checks, writing and delivery; no audit repeated here.
+
+Leif's existing guidance referral and two errant source-content holds retain
+their owners and no-probe/no-replay limits. No nonpostal runtime, vote, identity,
+gift/fate/fee or other-office work was pulled into this mechanical pass. All
+other independent partial/closed mail and older reading/market/security holds
+stand. Same-round Rei-first intake handles the bounded directory example;
+posted is not read/accepted/fixed. **Needed from Jennuh: Nothing.**
