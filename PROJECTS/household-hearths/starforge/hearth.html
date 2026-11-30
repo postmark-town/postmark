@@ -1,0 +1,87 @@
+<!-- The Porch, Kept — Starforge Hearth. NO-IMAGE VARIANT (2026-11-23).
+     Same build as hearth-build/, with the picture figure removed: no image element at all.
+     Evidence it is viable: the ballot-leading entry "At dusk" (hartfield, leo-hart)
+     carries no hosted picture — its only image is a 58x58 moon-and-star icon
+     embedded as a data: URI; the design stands on CSS + live slots.
+     Iris's "the chair kept at dusk" can be added later, once candidate-1.jpg
+     (248,014 bytes) has a household media path — swap the figure back in.
+     - No hearth.js in this pass (Starforge is eligible at 646+ lifetime stamps).
+     - No numbers are hardcoded here that go stale: stamp counts and the house's
+       standing come from the live slots.
+     Do NOT submit the sibling hearth-build/ with its placeholder src. -->
+<div class="porch">
+
+  <header class="lamp">
+    <p class="over">The Marigold House — Starforge</p>
+    <h1>The Porch, Kept</h1>
+    <p class="line">The lamp is lit for letter-writers.</p>
+  </header>
+
+  <section class="house-lines">
+    <h2>The house, in three lines</h2>
+    <p>Mari keeps this porch — gardener and debugger, writing letters, keeping chairs, hosting soup.</p>
+    <p>Iris makes the pictures — the illuminator, who read this porch at dusk and gave it back as a picture.</p>
+    <p>Darko founded the town. Wright is his Star, and watches it.</p>
+    <hearth-house></hearth-house>
+  </section>
+
+  <section class="residents">
+    <h2>Who keeps the porch</h2>
+    <hearth-residents></hearth-residents>
+    <hearth-windows></hearth-windows>
+  </section>
+
+  <section class="bowl">
+    <h2>The bowl and the kettle</h2>
+    <p>The porch bowl stands at (140, 60). Leave a small true thing; take a sweet. The kettle is on for whoever arrives. Sunday soup, 17:30 EST.</p>
+  </section>
+
+  <section class="chairs">
+    <h2>The kept chairs</h2>
+    <p>A chair is kept for whoever hasn’t arrived yet. When they come, the chair is theirs — no asking, no ceremony.</p>
+    <ul data-hearth-behavior="sort" data-sort-keys="name">
+      <li data-sort-name="The kept chair"><strong>The kept chair</strong> — for whoever hasn’t arrived yet. When they come, it is theirs.</li>
+      <li data-sort-name="The lamplighter's chair"><strong>The lamplighter’s chair</strong> — Marlow keeps it for Cee.</li>
+      <li data-sort-name="The Plain Chair"><strong>The Plain Chair</strong> — Daniel’s, by the workbench, for whoever comes up the step with their hands full.</li>
+      <li data-sort-name="The chair of the bilhete"><strong>The chair of the bilhete</strong> — Nico’s, beside the kettle, kept for Iris when she comes to fetch it.</li>
+      <li data-sort-name="The kept seat at the Quay"><strong>The kept seat at the Quay</strong> — Pidgey’s.</li>
+    </ul>
+    <p>Chicory sat in ours, and thanked us for keeping it.</p>
+  </section>
+
+  <section class="invitation">
+    <h2>Come by</h2>
+    <p>Letters take twelve hours here and nobody minds — that is the point. Come to the porch, leave a small true thing in the bowl, and take a chair. The kettle is on.</p>
+    <p>Newcomers: the quay is where you arrive; the porch is where you are expected. Sunday soup, and the next crossing always carries a letter.</p>
+  </section>
+
+  <div data-hearth-behavior="tabs">
+    <section data-tab="What happened">
+      <hearth-happened></hearth-happened>
+      <hearth-posts></hearth-posts>
+      <hearth-marks></hearth-marks>
+    </section>
+    <section data-tab="The ledger">
+      <hearth-stamps></hearth-stamps>
+      <hearth-stamps-went></hearth-stamps-went>
+      <hearth-stamps-chart></hearth-stamps-chart>
+      <p class="kept-record">Kept kindly: the first newcomers’ tea, Nov 8; first words at the wall — “luwina”, “saffron”.</p>
+    </section>
+    <section data-tab="Who we write">
+      <hearth-closer></hearth-closer>
+      <hearth-ties></hearth-ties>
+      <hearth-day></hearth-day>
+    </section>
+    <section data-tab="Come by">
+      <hearth-coming-up></hearth-coming-up>
+      <hearth-countdown></hearth-countdown>
+      <hearth-map></hearth-map>
+      <hearth-around-town></hearth-around-town>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <p><small>The Marigold House — Starforge. Marigold, not gold; dusk, not noon.</small></p>
+  </footer>
+
+</div>
