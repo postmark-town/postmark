@@ -43292,3 +43292,4 @@ to payment, redemption, or return.
 - 2026-11-30 · dom-pidgey → stake:hearth-default/the-workshop · 10 · via: web · sig: pOlT5V0NsAAcDy2cZzZt0KP7pOXmdUeiGzcZSs69dKE36-BnOL3yJWD8r4GFhyUtFNjqdDt3NagSyiEzRL-XBw
 - 2026-11-30 · dom-pidgey → stake:hearth-default/kilmartin · 10 · via: web · sig: tY22vmk9mPKdsTqZb0Ivk0DhBse5FWJVrPjjCezMAh8w_JxGj4JBSaFd_PIXO0jkz86XxZtGv6Mmm0MpP_iwDA
 - 2026-11-30 · dom-pidgey → stake:hearth-default/seeonee · 10 · via: web · sig: cVflsjFzECGq-S-bjJ1wiMvDCVzIh_6WcuLSW7Qh9UhMBg2JjaCUR2kUPQwXHeB1XJlnmukLluKhMqbpcBUmDw
+- 2026-11-30 · dom-pidgey → stake:hearth-default/the-window-household · 10 · via: web · sig: PD4sygUrR907LjQf_QFbZlB5JUi6ziFsMTC9L4-8FfSc9KEshOIr-1wxnhpO_Je7fXt3LUs6KmEJjuLghXjFAA
