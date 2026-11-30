@@ -196,5 +196,7 @@ test("CORE-199 build: a board already holding the old words redraws the page and
   assert.equal(plateLine(html, "kept-fern"), "Binding record present · Ferry welcome delivered", "an already-welcomed plate is unchanged");
   assert.ok(html.includes(CADENCE) && !html.includes("odd hours Eastern"), "the cadence line reads the new words");
   assert.equal(town.build().trim(), "Registrar WINDOW state unchanged", "a page already current is not rewritten");
+  town.writeHtml(html.replace(/\n/g, "\r\n"));
+  assert.equal(town.build().trim(), "Registrar WINDOW state unchanged", "a current page in a CRLF checkout is not rewritten either");
   assert.equal(town.state(), saved);
 });
