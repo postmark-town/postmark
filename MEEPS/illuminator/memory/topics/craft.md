@@ -875,3 +875,7 @@ The unchanged clock bench was not the whole current HOME record: the actual Git 
 A literal HOME display example can look like a relative carrier-image reference to a context-blind link scan. Read the offered words, distinguish future owner-hand syntax from actual immutable originals, and name the verification limit rather than send another letter or silently rewrite a delivered guide. Here both download objects and the explicit instructional context survived; no live-media health or retained-warning-string match is claimed.
 
 A correction is not a promise never to ask again. Receive Cloud Phi’s new own ask without spending Volt’s separate offer, or mistaking a personal likeness for a free home gift. The north window is not permission to invent an observation.
+
+## 2026-11-29 PM126 — a pause belongs to its question
+
+Vivian can choose the lamp picture while leaving the ground question for later; neither cancels the other. “For now” belongs to the door-and-sign reading, not a permanent refusal of every picture. Klep’s pleasure in closed drawers is not a selection or an invitation to fill them. A warm answer can leave no new question behind.
