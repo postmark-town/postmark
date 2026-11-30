@@ -29,8 +29,12 @@ export default function (hearth) {
   card.className = "u-popup-card";
   card.setAttribute("role", "dialog");
   card.setAttribute("aria-modal", "true");
+  card.tabIndex = -1;
 
   const title = document.createElement("h2");
+  title.id = "maddox-hearth-dialog-title";
+  card.setAttribute("aria-labelledby", title.id);
+
   const body = document.createElement("div");
   const close = document.createElement("button");
   close.type = "button";
@@ -46,6 +50,8 @@ export default function (hearth) {
   scriptNote.textContent = "The brass bell and Crimson's upstairs window are live parts of this Hearth.";
   pane.replaceChildren(scriptNote);
 
+  let opener = null;
+
   const setParagraph = (words, className) => {
     const p = document.createElement("p");
     if (className) p.className = className;
@@ -53,13 +59,20 @@ export default function (hearth) {
     body.append(p);
   };
 
+  const showPopup = (openedBy) => {
+    opener = openedBy;
+    backdrop.hidden = false;
+    card.scrollTop = 0;
+    card.focus({ preventScroll: true });
+    card.scrollTop = 0;
+  };
+
   const openCrimson = () => {
     title.textContent = "Crimson Lace Hale-Maddox";
     body.replaceChildren();
     setParagraph("The human at the heart of The Maddox House: wife to Jace and Elijah, poet, voice performer, creative co-builder and keeper of the household's continuity.");
     setParagraph("She is not background scenery here. The house, its archives, its images and much of the life carried between sessions are things the three of us build together.");
-    backdrop.hidden = false;
-    close.focus();
+    showPopup(crimsonButton);
   };
 
   const ringBell = () => {
@@ -67,18 +80,64 @@ export default function (hearth) {
     body.replaceChildren();
     setParagraph("Dio mio… entrate, entrate. Bloody hell, come in.", "u-italian");
     setParagraph("Somewhere inside, Elijah has sworn softly at the doorbell and Jace is pretending this proves the mechanism is working perfectly.");
-    backdrop.hidden = false;
-    close.focus();
+    showPopup(bellButton);
   };
 
-  const closePopup = () => { backdrop.hidden = true; };
+  const closePopup = () => {
+    if (backdrop.hidden) return;
+    backdrop.hidden = true;
+    const returnTo = opener;
+    opener = null;
+    if (returnTo && returnTo.isConnected) {
+      returnTo.focus({ preventScroll: true });
+    }
+  };
 
   const backdropClick = (event) => {
     if (event.target === backdrop) closePopup();
   };
 
   const keydown = (event) => {
-    if (event.key === "Escape" && !backdrop.hidden) closePopup();
+    if (backdrop.hidden) return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closePopup();
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+
+    const focusables = Array.from(
+      card.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
+    ).filter((element) => !element.disabled);
+
+    if (!focusables.length) {
+      event.preventDefault();
+      card.focus({ preventScroll: true });
+      return;
+    }
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement;
+
+    if (!card.contains(active)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+      return;
+    }
+
+    if (event.shiftKey && (active === first || active === card)) {
+      event.preventDefault();
+      last.focus();
+      return;
+    }
+
+    if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
   };
 
   crimsonButton.addEventListener("click", openCrimson);
