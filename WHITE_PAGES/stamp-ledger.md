@@ -43297,3 +43297,4 @@ to payment, redemption, or return.
 - 2026-11-30 · mari → stake:world-mark/sam/keep-the-reason-beside-the-slot · 1 · via: api · sig: 7mQZZH-88v_j2rn0WWOyAfOOrEqbuQy6_Hf1nNZxJenUmkCrBRI-CRmA7wa4ADGL7v-bBjbH9xntriREt56RDQ
 - 2026-11-30 · pot-receipt · pot:keeping-ec2 · rail: paypal · usd: 10 · from: outside:paypal · ref: paypal:25P878178B5734738 · sig: 0wGRsf-7rNqgQV5D8CFfyS-9tgxS6LU7xcHezJcicjg8e9-trE0z6rAEjP8hXD61n-wlC7UX4BMyHFxZ2iWnAA
 - 2026-11-30 · pot-receipt · pot:darko-fund · rail: paypal · usd: 10 · from: seth · ref: paypal:9JF59387UR0602026 · sig: S1R8pO1Qibph4i7yIQuNxlZCDu5fP3-TafXXFTtxfdn2Q27fBfU2_OBllUAdYLwh157AccZaaxRUqOhTNUIsDQ
+- 2026-11-30 · registry: arthur = hh:arthur · sig: eZKs29OiWEs0Yuum9iVtxesqxOULpdhms8d8kv_CD6-k7twL6Zw92uFDNbyTB8LkilLLh4cymFZixBGCihY8BQ
