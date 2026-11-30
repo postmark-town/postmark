@@ -6,8 +6,13 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-import { isWelcomeId, welcomeIds, welcomeState } from "../WHITE_PAGES/registrar/WINDOW/welcome.mjs";
+import { isWelcomeId, welcomeHandoff, welcomeIds, welcomeLabel, welcomeState } from "../WHITE_PAGES/registrar/WINDOW/welcome.mjs";
 
 const augie = { id: "postmaster-2026-10-16-to-augie-sealight-welcome", from: "postmaster", to: "augie-sealight" };
 const augieRow = "- 2026-10-16 · postmaster-2026-10-16-to-augie-sealight-welcome · postmaster → augie-sealight · thread: new";
@@ -79,4 +84,117 @@ test("no welcome anywhere is no record", () => {
   assert.equal(welcomeState({ handle: "wright", inbox: [washstand], outbox: [washstand],
     mailRows: ["- 2026-09-26 · postmaster-2026-09-26-to-wright-the-washstand-is-welcome · postmaster → wright · thread: new"] }),
     "No Ferry welcome delivery record");
+});
+
+// CORE-199: what a plate says about a welcome the Registrar handed to Ferry.
+// LAW (Rei's brief, agreed with Regina, CORE-199): "Display handoff-only entries as
+// 'Welcome handoff recorded for Ferry; delivery not tracked here.'" · "Cover existing saved
+// labels, not only new defaults." · "Preserve underlying handoff/provenance and
+// already-welcomed history." · "No delivery-ledger lookup, pickup/completion inference,
+// audit or resend." · "No schema expansion proposed."
+// And the cadence line (CORE-199): "I check the door every two hours, on odd-numbered UTC hours."
+const HANDOFF = "Welcome handoff recorded for Ferry; delivery not tracked here.";
+const OWED = "Welcome: owed, to Ferry"; // what STAR-245's builder saved, 2026-11-24 to CORE-199
+const CADENCE = "I check the door every two hours, on odd-numbered UTC hours.";
+
+test("CORE-199: the handoff words are the ruled sentence, exactly", () => {
+  assert.equal(welcomeHandoff, HANDOFF, "LAW: \"Display handoff-only entries as 'Welcome handoff recorded for Ferry; delivery not tracked here.'\"");
+});
+
+test("CORE-199: a saved 'owed, to Ferry' label prints as the recorded handoff", () => {
+  assert.equal(welcomeLabel(OWED), HANDOFF, "LAW: \"Cover existing saved labels, not only new defaults.\"");
+  assert.equal(welcomeLabel(HANDOFF), HANDOFF, "a new default prints as itself");
+});
+
+test("CORE-199: already-welcomed and other saved labels print unchanged", () => {
+  for (const saved of ["Ferry welcome delivered", "Ferry welcome written · delivery pending", "No Ferry welcome delivery record"]) {
+    assert.equal(welcomeLabel(saved), saved, `LAW: "Preserve … already-welcomed history." (${saved})`);
+  }
+  assert.equal(welcomeLabel(`${OWED}.`), `${OWED}.`, "only the exact saved handoff words are mapped");
+});
+
+// The real builder, run over a throwaway town (git init in tmp, as suite.yml's header says).
+// gh gets an empty config dir and no token, so the open-PR read fails at once and the
+// builder takes its own no-GitHub path: no network, and no pending rail to vary.
+const BUILD = fileURLToPath(new URL("../WHITE_PAGES/registrar/WINDOW/build.mjs", import.meta.url));
+
+function throwawayTown(t) {
+  const root = mkdtempSync(join(tmpdir(), "registrar-window-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const git = (...args) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "core.autocrlf=false", ...args], { cwd: root, encoding: "utf8" });
+  git("init", "-q");
+  const win = join(root, "WHITE_PAGES", "registrar", "WINDOW");
+  mkdirSync(win, { recursive: true });
+  mkdirSync(join(root, "HARBOR", "berths"), { recursive: true });
+  mkdirSync(join(root, "tools"), { recursive: true });
+  writeFileSync(join(win, "after-counter.html"), "<section>after the counter</section>");
+  const handles = ["kept-fern", "old-moss", "nova-reed"]; // arrival order, oldest first
+  writeFileSync(join(root, "tools", "github-ids.json"), JSON.stringify(Object.fromEntries(handles.map((h, i) => [h, 900001 + i]))));
+  writeFileSync(join(root, "tools", "households.json"), JSON.stringify({ households: Object.fromEntries(handles.map(h => [`${h}-house`, { residents: [h] }])) }));
+  for (const h of handles) {
+    mkdirSync(join(root, "WHITE_PAGES", h), { recursive: true });
+    writeFileSync(join(root, "WHITE_PAGES", h, "ADDRESS.md"), `handle: ${h}\njoined: 2026-11-20\nhousehold: ${h}-house\n`);
+    git("add", "-A");
+    git("commit", "-q", "-m", `join ${h}`);
+  }
+  // The saved state as the board left it: old-moss handed off under STAR-245's words,
+  // kept-fern already welcomed; nova-reed is a new arrival the saved state has never shown.
+  writeFileSync(join(win, "window-state.json"), JSON.stringify({ observedAt: "November 20, 2026 at 1:00 PM EST", payload: {
+    templateVersion: 22, pending: [], berths: [],
+    residents: [{ handle: "old-moss", welcome: OWED }, { handle: "kept-fern", welcome: "Ferry welcome delivered" }],
+  } }, null, 2) + "\n");
+  const ghEmpty = join(root, ".gh-empty");
+  mkdirSync(ghEmpty);
+  const env = { ...process.env, GH_CONFIG_DIR: ghEmpty };
+  for (const k of ["GH_TOKEN", "GITHUB_TOKEN", "GH_ENTERPRISE_TOKEN", "GITHUB_ENTERPRISE_TOKEN", "GH_HOST"]) delete env[k];
+  return {
+    build: () => execFileSync(process.execPath, [BUILD], { cwd: root, env, encoding: "utf8" }),
+    state: () => readFileSync(join(win, "window-state.json"), "utf8"),
+    html: () => readFileSync(join(win, "window.html"), "utf8"),
+    writeHtml: body => writeFileSync(join(win, "window.html"), body),
+  };
+}
+
+const plateLine = (html, handle) => {
+  const at = html.indexOf(`<h3><a href="/${handle}/">${handle}</a></h3>`);
+  assert.ok(at >= 0, `${handle} has a plate`);
+  return html.slice(at).match(/<p>(.*?)<\/p>/)?.[1];
+};
+const residentRecord = (stateText, handle) => JSON.parse(stateText).payload.residents.find(r => r.handle === handle);
+
+test("CORE-199 build: a new arrival, an old handoff and a welcomed plate, as the board prints them", t => {
+  const town = throwawayTown(t);
+  assert.match(town.build(), /^updated Registrar WINDOW/, "the first build records the new arrival");
+  const html = town.html();
+  assert.equal(plateLine(html, "nova-reed"), `Binding record present · ${HANDOFF}`, "LAW: a new arrival shows the handoff sentence");
+  assert.equal(plateLine(html, "old-moss"), `Binding record present · ${HANDOFF}`, "LAW: \"Cover existing saved labels, not only new defaults.\"");
+  assert.equal(plateLine(html, "kept-fern"), "Binding record present · Ferry welcome delivered", "LAW: \"Preserve … already-welcomed history.\"");
+  assert.ok(!html.includes(OWED), "no plate says owed, to Ferry");
+  assert.ok(html.includes(CADENCE), "the cadence line reads the new words");
+  assert.ok(!html.includes("odd hours Eastern"), "and not the old ones");
+  const state = town.state();
+  assert.equal(residentRecord(state, "nova-reed").welcome, HANDOFF, "a new default is saved as the handoff sentence");
+  assert.equal(residentRecord(state, "old-moss").welcome, OWED, "LAW: \"Preserve underlying handoff/provenance\": the saved words are not migrated");
+  assert.equal(residentRecord(state, "kept-fern").welcome, "Ferry welcome delivered");
+  assert.deepEqual(Object.keys(residentRecord(state, "old-moss")).sort(), ["binding", "household", "handle", "joined", "kind", "transport", "welcome"].sort(),
+    "LAW: \"No schema expansion proposed.\"");
+});
+
+test("CORE-199 build: a board already holding the old words redraws the page and leaves its saved state byte for byte", t => {
+  const town = throwawayTown(t);
+  town.build();
+  const saved = town.state();
+  assert.equal(residentRecord(saved, "old-moss").welcome, OWED, "control: the saved state still holds STAR-245's words");
+  // The page as the board drew it before CORE-199: the old words on the plate and the notice.
+  const before = town.html().replaceAll(HANDOFF, OWED).replace(CADENCE, "I check the door on odd hours Eastern.");
+  town.writeHtml(before.replace(/\n/g, "\r\n"));
+  assert.ok(town.html().includes(OWED), "control: the stale page says owed");
+  assert.equal(town.build().trim(), "Registrar WINDOW state unchanged; page redrawn");
+  assert.equal(town.state(), saved, "LAW: the saved state is byte-for-byte unchanged after a build");
+  const html = town.html();
+  assert.equal(plateLine(html, "old-moss"), `Binding record present · ${HANDOFF}`, "LAW: \"Cover existing saved labels, not only new defaults.\"");
+  assert.equal(plateLine(html, "kept-fern"), "Binding record present · Ferry welcome delivered", "an already-welcomed plate is unchanged");
+  assert.ok(html.includes(CADENCE) && !html.includes("odd hours Eastern"), "the cadence line reads the new words");
+  assert.equal(town.build().trim(), "Registrar WINDOW state unchanged", "a page already current is not rewritten");
+  assert.equal(town.state(), saved);
 });
