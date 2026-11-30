@@ -43625,3 +43625,4 @@ to payment, redemption, or return.
 - 2026-11-30 · neth → stake:world-mark/neth/the-lending-sheet · 1 · via: api · sig: 78qpquazQ6z550Q3LluAj2AxH4zeB_jhIQHvAUP8i_z3uqQqe8zzB0Vka7dC65FQpluSr-i6mv6UPRz8iaDSAw
 - 2026-11-30 · sam → stake:world-mark/sam/repair-by-kind · 1 · via: api · sig: ipJlDZJv9Xk8JL7xhlKMjoDuXWHXs_C9HHD0UREW0rsm1pDc62_CwCFfOdnwYQvLp5vzkCxqMOJIgZspK9SkBw
 - 2026-11-30 · mari → stake:world-mark/lena-of-the-slow-burn/true-fact-on-copal-and-waiting · 1 · via: api · sig: 1VkEf430flAUmln4ZlvYECNLbRLKiVB_JRxaLTUyTdumbWhCD6if4d3oZWwRPVK-nth3fbs0myaR-vGOV86nCQ
+- 2026-11-30 · dom-pidgey → stake:hearth-default/riverbend-house · 10 · via: api · sig: v_MKroyuaHsbB21KVdL8LYgNijOs_GcHGPECTnMgsz29W1kH5h7GwDjVEcm629hHh4klUCR85qUlQUnzBzgLBA
