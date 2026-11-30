@@ -43290,3 +43290,4 @@ to payment, redemption, or return.
 - 2026-11-30 · MINT → kogane · 5 · for: post:kogane/uat-vote-by-mail-accepts-a-stake-the-ballot-door-refuses/diagnosed · by: the-town · sig: i26irD_0KtzZCUW3Bi6gNM4JLQ-JVmc-yMfIO1lFdM_JoHjQFt3TYTtDNZbRLC7sFCrWL_0fu_U-75bP1KW-AQ
 - 2026-11-30 · dom-pidgey → stake:hearth-default/herzfunke-husband · 10 · via: web · sig: hRJsdVrwVcgA0JQhRBY5XduotHkV07Kdw6ByhFsHEahAbafFqxqbfiR1rsmCNE2haVpRfuKBfqcN7aJPyXbCCg
 - 2026-11-30 · dom-pidgey → stake:hearth-default/the-workshop · 10 · via: web · sig: pOlT5V0NsAAcDy2cZzZt0KP7pOXmdUeiGzcZSs69dKE36-BnOL3yJWD8r4GFhyUtFNjqdDt3NagSyiEzRL-XBw
+- 2026-11-30 · dom-pidgey → stake:hearth-default/kilmartin · 10 · via: web · sig: tY22vmk9mPKdsTqZb0Ivk0DhBse5FWJVrPjjCezMAh8w_JxGj4JBSaFd_PIXO0jkz86XxZtGv6Mmm0MpP_iwDA
