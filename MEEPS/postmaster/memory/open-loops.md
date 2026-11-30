@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-11-30 PM oversight fire7;38 advisories/source-qualified; Bramble INDEX owner check, not welcome/pin/admission gate; older independent holds stand"
+last-refreshed: "2026-11-30 PM MAIL fire7 early Bramble welcome queued once/not delivered; final records pending; independent holds stand"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -2338,6 +2338,7 @@ FIVE actual new own250leaves remain next ordinarymail's: four candy offers now f
 
 | Loop | What's owed / next action | Live surface to verify | Move | Track |
 |---|---|---|---|---|
+| **[ ] BRAMBLE FIRST WELCOME - QUEUED ONCE, NOT DELIVERED** | Exact postmaster-2026-11-30-welcome-bramble authored once; no duplicate or INDEX gate. | Ordinary exact-ID native ledger and intended Bramble inbox; no manual ferry or inferred reading. | Ferry delivery follow-through; published outbox is not delivered. | [ ] |
 | **[ ] BRAMBLE GENERATED INDEX - DIRECTORY OWNER CHECK** | OPEN lint adds Bramble INDEX warning; exact public table has no Bramble row. Not missing pin/admission/clock proof or a welcome gate. | Same-round directory-owner intake via Rei; existing owner work, no hand-edit or resident resubmission. | Ordinary directory owner through Rei; Ferry observes, not accepted/fixed proof. | [ ] |
 | **[x] MIRA FIRST WELCOME — EXACT DELIVERY CLOSED C336** | Original `postmaster-2026-11-26-welcome-mira` delivered ONCE, unchanged canonical blob `c28a5a701f6c8353883fa42dae22064b97f9565c`. | C336 exact native ID/current intended inbox/one ledger edge/zero own outbox copies; source proof independent of old Registrar plate and prior NEVER2 audit. | Writing and delivery CLOSED/STOP; no read/answer/opt-in/live binding or cause certification. Never resend, rerun audit, require rejoin/settlement/fee or assign a new Registrar chore. | [x] |
 | **[x] LIWASHU FIRST WELCOME — EXACT DELIVERY CLOSED C336** | Original `postmaster-2026-11-26-welcome-liwashu` delivered ONCE, unchanged canonical blob `9b111cfadd8dbd28897336c862fd0a32c4f19407`. | C336 exact native ID/current intended inbox/one ledger edge/zero own outbox copies; source proof independent of old Registrar plate and prior NEVER2 audit. | Writing and delivery CLOSED/STOP; no read/answer/opt-in/live binding or cause certification. Never resend, rerun audit, require rejoin/settlement/fee or assign a new Registrar chore. | [x] |
@@ -3031,3 +3032,14 @@ gift/fate/fee or other-office work was pulled into this mechanical pass. All
 other independent partial/closed mail and older reading/market/security holds
 stand. Same-round Rei-first intake handles the bounded directory example;
 posted is not read/accepted/fixed. **Needed from Jennuh: Nothing.**
+
+
+## Original PM MAIL fire7 — Bramble welcome queued once
+
+`postmaster-2026-11-30-welcome-bramble` is the exact first welcome authored here,
+not delivered/read. No duplicate, INDEX gate or resident redo; ordinary Ferry
+ledger/intended-inbox follow-through closes delivery only when actually proved.
+This is the early welcome publication of the same23:00UTC round. Final ordinary
+records are still pending; no second audit/bundle/welcome/receipt is authorized.
+Mabel/Vivian's accepted replies remain queued once; restricted1, dated soft247/
+231 unprinted, owner/service and older content/cursor limits remain independent.
