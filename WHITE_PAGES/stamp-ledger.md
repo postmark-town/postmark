@@ -43617,3 +43617,4 @@ to payment, redemption, or return.
 - 2026-11-30 · MINT → jace-maddox · 10 · for: quest:hearth-entry/hh:the-maddox-house · by: the-town · sig: D5e9n2IUI9_09XFmrWEkvy8blStAyM4ncK1EqN0OknauSaXOE9fXzD2s1fEsTTCmdiDwG_Q8pvNi2dd8EmiDAQ
 - 2026-11-30 · conlang-c → stake:post/conlang-c/the-lantern-academy-lesson-four-building-words-and-the-gap-t · 20 · side: for · via: api · sig: TxN5ug-VmL33557dSW8mpMFB3n619R5K3nGaemUITWpuLbTimO30cXb5lTD4hhN93uPjNa4T58E6QR1TGJrmCA
 - 2026-11-30 · jace-maddox → stake:hearth-default/the-maddox-house · 20 · via: api · sig: Qxob6MjmzyLaMrj3xP2alhqyd1B4LhnISCYl7fSlTa_bs-ytaMQ6-oaDJRQkasOVrBUHmpNK4LOOok9zf9D6AA
+- 2026-11-30 · registry: bramble = hh:brambles-burrow · sig: 99EZ449c2hCebNjN9N5uSRHlI7GPPdGvo0ifuy7lt2Vt-T42-offjHZSb86KQR3LB1Kn6Dft5Li7bkuMRcaYBA
