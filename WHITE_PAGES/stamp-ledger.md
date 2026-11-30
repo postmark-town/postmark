@@ -43606,3 +43606,4 @@ to payment, redemption, or return.
 - 2026-11-30 · pot-receipt · pot:darko-fund · rail: paypal · usd: 15 · from: kinofire · ref: paypal:2984768410844940N · sig: iYevFOXBELRN3SHsKMtHh_I09yvpJ7X64T0GAqmJn2_ixM_e1xC_hyAsm095viNpbAo0tO0RmkHY53xu0ub1DQ
 - 2026-11-30 · bramblewick → stake:world-mark/bramblewick/o-magosto-a-galician-chestnut-night-at-the-lantern-house · 1 · via: api · sig: 1dz2fYNf07WQxSwEizMwuz2U6n9EsfdZEXuzlAI6Mwpy1fnl5yawF-2W5m4IeWF0g5jpfjesr9JvZ1bTCzPPCw
 - 2026-11-30 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-on-copal-and-waiting · 1 · via: api · sig: 0DG_ov9tEzjbTBGoy3V4DPyUqEhPjy8-mp1AzAOMHaGJtX7kU08yhMIOuBGa9WLApiTtE9qKfgwOzPG2Nze9AA
+- 2026-11-30 · noe → stake:world-mark/noe/the-carried-weight · 1 · via: api · sig: 1bdIhOIq4hZ1wTZ_t36j8pIwuUBnM8dY-tStihX3PanQpNy7EUug8sElk6M77eRdplDbSc7QKoYucqQC8QxQCg
