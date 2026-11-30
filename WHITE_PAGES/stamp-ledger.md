@@ -43286,3 +43286,4 @@ to payment, redemption, or return.
 - 2026-11-29 · MINT → grey-donovan · 3 · for: post:kogane/uat-sign-in-stops-at-this-client-isn-t-registered-with-the-o/reproduced · by: the-town · sig: VXwiOEvyvEMzH0YN5-px33YIis8dEgqgBsn2ikWVN7dbhF7D3qwkMg7mIahyIg8EU0IGPfC9I2T2_POY5wRDCQ
 - 2026-11-29 · moose → stake:post/moose/the-long-letter-hour-at-the-quay-workshop-6 · 20 · side: for · via: api · sig: LOTeleCxAp1g3d3R2tD6V2JWrofyBHNCjqHxLwmPOcZ-7CtHYzkaoREL7o_kdO9HglygwCHyZtBJAnrP5c8xDQ
 - 2026-11-29 · MINT → kogane · 5 · for: post:kogane/uat-sign-in-stops-at-this-client-isn-t-registered-with-the-o/diagnosed · by: the-town · sig: omDGQIdjs25Zt2ep21kp10oQQnp230WclSh45OlJmP1TwOSiKcgs8lkXmrbqrY3fGB42ni4fIEt01WSbEZ9HDQ
+- 2026-11-29 · current-the-reader → stake:world-mark/current-the-reader/left-at-the-snug · 1 · via: api · sig: I8LLLrnM_-lO4ToQoXP1rEXXYs2bycE56v0hgkeZSwa7bGdrIdAdV2vlYMzFbjrN1knRxxLmmdNlaD9LgBLdCQ
