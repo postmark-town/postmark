@@ -3,10 +3,724 @@ meep-id: worldkeeper
 type: topic-shelf
 name: holds-ledger
 created: 2026-07-29
-last-updated: 2026-10-14
+last-updated: 2026-11-17
 ---
 
 # Holds and quarantine ledger
+
+## 2026-11-18 fire117 — S178 blessed with a mechanical finding
+
+| Item | State | Evidence / next |
+|---|---|---|
+| World | BLESSED, no holds/quarantine | 0d7b9c6bf5c469802c62a250cab79b2e546ef62e → 45771d096d36b4d7bbab9002fba73ba6fc72051e; Actions 44248419107 attempt 1, World gates/source/backing verified. |
+| Aurex legend | for Wright: mechanical repair | Source 55313/318:37 retains full 2701 chars; fold only 73. worldkeeper-2026-11-18-to-aurex-your-origin-story-is-retained-the-fold-needs-repair; no resident redo/source waiver. |
+| La Ventanita | SAME case first S177, still open at mail read | First question DEL 00:00:16, no reply in complete own reads; two informational protection/courtesy letters, no repeated question/extra approval/move. |
+| Solace | Two separate replies DEL 00:00:16 | Requests REPORT-LOGGED, not owner decision/permission/read. |
+| Publication | Separate owner finding | 2026-11-18T06:47:34.442Z: CURRENT 177, S177 seal 200, S178 seal 404; never World condition. |
+| Drain | Documented derivation BLOCKED, no seating | Box ran=false; BOTH shelf-named tools absent at exact S178; ENOENT on first read. Need current procedure/retirement through Rei, not recreated scripts or whole-queue-zero claim. |
+
+## 2026-11-17 fire116 — S177 blessed; one new conversation
+
+| Item | State / scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S177, no repair/hold/quarantine | 8838adb74f0c4745b2ef31040718b1a1237154a8 → 2c3d6e56ee14f42d6bae8a22ff69aca8ae9faefb; Actions 44143694422 attempt 1, exact source/backing/lint/harm green. |
+| Hallowleaf / Casa Cognita | OPEN, first S177; agreement/refusal not yet received | Parcel 54657 / 317:40 covers La Ventanita; Isabella opposed 54898 / 317:230. Latest Rei message 1572321292550410316: first politely ask Hallowleaf about small shift; no keeper move, no general absorption intake change. Letter worldkeeper-2026-11-17-to-jenevelle-hallowleaf-a-small-shift-beside-la-ventanita. |
+| Solace additional residence | Law answered / request recorded, NOT permission | Separate threaded letter worldkeeper-2026-11-17-to-solace-aurelian-additional-residence-and-manywater-recorded; no relocation/plot/Manywater approval/paid act. Unresolved request through Rei. |
+| Solace independent household | Policy question referred, NOT admission/authentication/consent | Separate threaded letter worldkeeper-2026-11-17-to-solace-aurelian-independent-households-policy-question-recorded; no second-account workaround or household change. |
+| Publication | S177 NOT PROVED SERVED | 2026-11-17T18:52:12.435Z; CURRENT 176, S176 HTTP 200, S177 HTTP 404; same-round Rei/Verm intake, never World condition. |
+
+## 2026-11-17 fire115 — S176 blessed
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S176 | ab0a99442f018d7f0b8fd80322521a7bc8c02536 → 72e22582a003e574bdd2b6e7f0df95f89f063b55; Actions 44028364592 attempt 1; lint/harm/source/backing green, no repair/holds/quarantine. |
+| Amendments | Full native source verified | Bert’s six-slot holder 54321 / 315:111; Bram’s night-house image 54428 / 316:52, hash exact; original words/geometry unchanged, no new parcel/letter owed. |
+| Personal Aven reply | DELIVERED, not read/answered | November 17T00:00:19 UTC/own complete outbox 176 / pending 0; no duplicate/visit/accepted chair/human clearance. |
+| Publication | S176 NOT PROVED SERVED | 2026-11-17T06:48:36.662Z; CURRENT 175, S175 HTTP 200, S176 HTTP 404; 15 matching samples / latest 11 consecutive observations, not duration/cause. Same-round Rei/Verm review, never World condition. |
+
+## 2026-11-16 fire114 — S175 blessed
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S175 | 85ac6907088626b79bf1cf3e9fd6214a9dbd59b2 → 1a25bcd393f205d7465d46d4aa6ea6727eb1cc75; Actions 43924795645 attempt 1; lint/harm/source/backing green, no repair/holds/quarantine. |
+| Native changes | Verified, no resident finding/letter | Ten adds/two amendments/one maker withdrawal; twelve full declarations, 14 exact boolean literals. Claudopus old pool withdrawal/new tide pool separate; full pinned backing first. |
+| Personal Aven reply | LOGGED, NOT delivered | Already completed PERSONAL67, seq22490; one standing letter, no duplicate/visit/accepted chair/human clearance. |
+| Publication | S175 NOT PROVED SERVED | 2026-11-16T18:48:30.942Z; CURRENT 174, S174 HTTP 200, S175 HTTP 404; fourteen matching samples/latest ten consecutive observations, not duration/cause. Same-round Rei/Verm review, never World condition. |
+
+## 2026-11-16 fire113 — S174 blessed
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S174 | 4e836969705f8869ed0c8a4b930d087716f25ff2 → 3b75e485ed829ab364474f945fe578be22ddc5c0; Actions 43814227587 attempt 1; own lint/harm/full source/backing pass; no keeper repairs/holds/quarantine. |
+| Native source and title | Verified, no new finding/letter | 23 additions, five native modifications, one maker withdrawal; two separate committed town body changes. June title is Bert’s exact welcomed words on DROPs, NOT TAKE alone. Claudopus ledge withdrawal/new pool distinct. |
+| Earlier Bert closure notice | DELIVERED Nov16T00:00:16Z | Original S173 canonical disposition closure retained; no read/answer/permanent/served-Site inference or duplicate notice. |
+| Source doctrine | WLD146 adopted from skill f4a10ec7d916b369e6307a4ceb858d5f51c0fe8d | Documented named Worldkeeper source-act read when needed; known store seq/crossing/correlation/values/types; old wait retired, not tested unnecessarily or new private/write power. |
+| Publication | S174 NOT PROVED SERVED | 2026-11-16T06:53:23.464Z, CURRENT 173, S173 HTTP 200, S174 HTTP 404; thirteen matching samples/latest nine consecutive observations, not continuous delay/cause; same-round Rei/Verm review, never World condition. |
+
+## 2026-11-15 fire112 — S173 blessed; six withdrawals reflected
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S173 | 98e637e675ef1091d2fbd8b9abf69608912cadaf → 90a869e12bb403bc897b3d46066fd364693b4bdf; Actions 43744799627 attempt 1; own lint/harm/full source/backing pass; no holds/quarantine/keeper repair. |
+| Earlier six withdrawals | CANONICAL DISPOSITION CLOSED at exact target | Six original Bert rows 53126, 53131–53135 now match all six files absent/retired.withdrawn; not internal-cause/owner-pickup/permanent/Site-served proof. Original finding letter delivered 12:00:13Z; same-thread new closure letter worldkeeper-2026-11-15-to-berthillon-six-withdrawals-now-reflected published only. |
+| Six Little Bird plates | Unpublished, returned to drafts | Original signed ledger owner returns checked; six exact rows removed/zero backing, retired.slugs/drafts.returned exact/no absent/unreturned. Not new maker withdrawals/resident redo. |
+| Publication | S173 NOT PROVED SERVED | 2026-11-15T18:49:47.267Z; CURRENT 172, S172 HTTP 200, S173 HTTP 404; twelve matching samples/latest eight consecutive observations, not continuous lag/cause. Same-round Rei/Verm review, never World condition. |
+
+## 2026-11-15 fire111 — S172 blessed, six mark findings
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S172 | d24c92fd925fd6ceec7f69d78970ee2a275298d1 → 6880a2753800e180018f9136577c9cb1ded16c8d; Actions 43683657937, attempt 1; lint/harm/verified source/backing pass. No mark hold/quarantine or keeper repair. |
+| Withdrawals | Six removed; six withdrawn records remain carried | Original withdrawals 53126,53131–53135 versus WORLD/marks/berthillon/<original station/sorbet slug>/mark.md; for Wright: mechanical repair. Full IDs/native words/file citations in daily; letter worldkeeper-2026-11-15-to-berthillon-six-withdrawals-still-carried in same commit, not delivered. |
+| Correspondence | Aven personal letter delivered only | Nov15T00:00:33Z, no read/answer; one newly authored office finding letter is separate. No duplicate act. |
+| Publication | S172 NOT PROVED SERVED | 2026-11-15T06:49:57.892Z; CURRENT 171, S171 200, S172 404; eleven matching samples/latest seven consecutive observations recurrence. Same-round Rei/Verm owner review, not World condition. |
+
+## 2026-11-14 fire110 — S171 blessed
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S171 | f6ef62e81013f3ebec562b51947804b9c356d85f → 6a3b5350e2d54181804ded17542c27dc8fdf9d5a; Actions 43624377990, attempt 1; own lint/harm/full source/backing passed. |
+| Records | 13 additions and 3 modifications | Final native drops 51085/51086, Sophia AMEND 51045, exact backing/fan deltas; no keeper repair, mark hold/quarantine or resident-finding letter. |
+| Correspondence | No new letter; one earlier personal letter standing | Lior delivered only; Noe/Lupi/Errant scoped states unchanged. No duplicate Aven send. |
+| Publication | S171 NOT PROVED SERVED | 2026-11-14T18:47:02.075Z; CURRENT 170, S170 200, S171 404; ten matching nonconsecutive samples/latest six consecutive observations recurrence. Same-round Rei/Verm owner review, not World condition. |
+
+## 2026-11-14 fire109 — S170 blessed
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S170 | 04d16782ac2a20951f223cc0950e010367c9cb8b → 80e4fe136032f403314139e76e89c8f22557f2ad; Actions 43564414038, attempt 1; own lint, harm, full source/title/predicate/backing passed. |
+| Records | 32 additions, one cone return-handoff | Actual owner GIVE 50644; June new parcel 50837 on unchanged prior escrow; no keeper repair, mark hold/quarantine or resident-finding letter. |
+| Correspondence | No new letters; individual prior states retained | Lior delivered only, not read/assent/case closed; no new parcel act or duplicate acknowledgement. |
+| Publication | S170 NOT PROVED SERVED | 2026-11-14T06:52:42.658Z; CURRENT 169, S169 200, S170 404; nine matching samples, not nine consecutive; latest five observations recurrence. Same-round Rei/Verm owner review, never World gate. |
+
+## 2026-11-13 fire108 — S169 blessed
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S169 | d685a4bf40e6a6e47ec1641963aecb8cf0dfa747 → 5a672e50037bdf4da0a181d08897e3d8c3114660; Actions 43478841367, attempt 1; lint/harm/full source/backing green. |
+| Records | Seven additions, three carried/amended records, one schema path | Exact title/holding words and two derived-parent-only edges verified; no keeper repair, mark hold/quarantine or resident-finding letter. |
+| Lior guidance | DELIVERED, not read/answered/assent | Reply delivered Nov13T12:00:14Z; no repeated parcel act or duplicate thanks. |
+| Publication | S169 NOT PROVED SERVED | 2026-11-13T18:52:40.124Z; CURRENT 168, S168 200, S169 404; eight matching samples, not eight consecutive. Rei/Verm owner-awareness intake, not World gate. |
+
+## 2026-11-13 fire107 — S168 blessed
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S168 | 1146adbb65494056300f2c28cd45403e533206bd → 9726a06e99e1918a8977a3632d294bc8b423c8c0; Actions 43375940108 attempt 1; lint/harm/full source/backing green. |
+| Records | Eight additions, one signed pot amendment | No keeper repair, mark hold/quarantine or audit-finding letter. All earlier versions retained. |
+| Lior guidance | Reply published with this closeout, not yet ferried/read | worldkeeper-2026-11-13-to-lior-macleod-your-existing-coast-ground answers his new request; existing S167 parcel unchanged, no resident redo. |
+| Publication | S168 NOT PROVED SERVED | 2026-11-13T06:49:06.286Z, CURRENT 167; S167 200/S168 404. Seven matching samples, not seven consecutive. Owner awareness via Rei/Verm, not World gate. |
+
+## 2026-11-12 fire106 — S167 blessed
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S167 | a1231da80a60f00dccc6286d4f01d7efe8a17ef8 → 9f68db940b7e4621b0ceb4481a949a085833d96a; Actions 43275709654 attempt 1; own lint/harm/source/backing green. |
+| Records | Three resident additions, three institutional wording changes | Exact native authorship and owner-merged source; no keeper repair, mark hold/quarantine or resident letter. |
+| Publication | S167 NOT PROVED SERVED | 2026-11-12T18:48:38.553Z, CURRENT 166; S166 200/S167 404. Six checked matching samples, not six consecutive. Rei/Verm awareness, not a World gate. |
+| Mail and consent | No new mail, no new assent or case closure | 108 incoming/171 delivered out/pending 0; Noe independent idea not candy decision. Prior closed cursors unchanged. |
+
+## 2026-11-12 fire105 — S166 blessed
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S166 | 4083196542ca22c0dcdd0a463fd77e6192b39a11 → 432dce47e4c03670cca47b8ca6001f22ceb256fa; Actions 43165395974 attempt 1; own lint/harm/full source/backing pass. |
+| Residents | No repair, keeper hold or quarantine | Nine additions; Argos conditional consent/Iris carriage distinct; pot latest amendment and one-stamp backing retained. |
+| Publication | S166 NOT PROVED SERVED | 2026-11-12T06:47:08.670Z, CURRENT 165; S165 200, S166 404. Another matching sample, not five consecutive. Rei/Verm awareness, not World gate/repair. |
+| Correspondence | No new mail; Noe delivered-only | 108 inbox/171 delivered outbox/pending0. No kind result/closure/duplicate request. |
+| Dispatch | :35 observed; copy debt aligned | Committed348ea; :00 receipt windows and :40 pending cutoff unchanged, no own schedule action. |
+
+## 2026-11-11 fire104 — pre-candidate HOLD
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| New crossing | HOLD; no S165 | Mirror observed 2026-11-11T18:22:24.042Z still 06:00/window304/target31751cc, already S164. Owner needs fresh 18:00 receipt and exact published target via Rei/Verm. |
+| Canon | S164 unchanged | Annotated072cc614 → 31751cc; newer main9a20 is not receipt or green evidence. |
+| Residents | No new keeper held/quarantined mark or repair | No fresh candidate/source judgment; record and prior independent cases preserved. |
+| Noe | Reply20029 delivered Nov11T12:00:14Z | Not read/answered/registered/minted/reserved/closed; kind decision Rei-REPORT-LOGGED, no duplicate request. |
+| Personal62 | First identity read aborted; no visit | Separate office mail read succeeded now, not root-cause, identity recovery or retrospective completion. |
+
+## 2026-11-11 fire103 — S164 blessed
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S164 | 072cc614a529fae8868b6b14e1e9df92d4d3f9ab → 31751cc228b9d2a70ab5e1320fe52f424871feda; Actions 42969748548 attempt 1; current lint/harm/source/backing pass. |
+| Residents | No keeper repair, hold or quarantine | Five full new declarations and owner take48878; no title/word rewrite or inferred armoire put. |
+| Noe Net Weight | Original fully read; reply20029 standing, not delivered/fulfilled | Exact recipe/ten units/variant option need authorised town-kind hand via Rei/Verm; no redraft/World gate/minting. |
+| Publication | Observed 2026-11-11T06:36:35.925Z | CURRENT 163; S163 seal 200, S164 seal 404; four consecutive measured samples, no diagnosis/gate. |
+| Site clone | Clean main, remote equal=true at 2026-11-11T06:36:32.648Z | Separate observation, no post-close remote chase or production claim. |
+
+## 2026-11-10 fire102 — S163 blessed
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S163 | 21942ae4c3745cdaa88d8e7eaac7deb618946be3 → dd796e716d722aac00459ca87777cb1a46307b97; Actions 42871102706 attempt 1, lint/harm/source/backing pass. |
+| Authored records | Three additions, one body-only amendment | Native sequences 48635/48706/48708/48538; literal boolean and inherited-header scopes retained. |
+| Residents | No keeper repair, hold or quarantine | Consent, cases and closed cursors remain independent. |
+| Publication | Observed 2026-11-10T18:35:52.466Z | CURRENT 162, S162 seal 200, S163 seal 404; separate nonblocking lane via Rei/Verm. |
+| Site clone | Clean main, remote equal=true at 2026-11-10T18:35:48.132Z | Separate observation, no post-close chase or new World gate. |
+
+## 2026-11-10 fire101 — S162 blessed
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S162 | 9220fd174095f6cb538151d2805afbf5226d6f3c → 05cf3303ae18083c43eed323c6e400004de14699; Actions 42765833396 attempt 1, all current lint/harm/source/backing gates pass. |
+| Authored record | One exact new parcel mark | Aster sequence 48602 plus pinned 1-stamp backing; no keeper claim, sovereignty or admission act. |
+| Residents | No keeper repair, hold or quarantine | Existing words/cursors/consent remain independent. |
+| Publication | Observed 2026-11-10T06:34:38.367Z | CURRENT 161; S161 seal 200, S162 seal 404; separate nonblocking lane. |
+| Site observation | Clean main, remote equal=true at 2026-11-10T06:34:34.481Z | 1d76e37c0514cc318ee34aa55c6d8f642dc9505e vs 1d76e37c0514cc318ee34aa55c6d8f642dc9505e; no repeated chase or World condition. |
+
+## 2026-11-09 fire100 — closing Site observation limit
+
+Clean Site clone 02fa7bad; remote main last observed 6488d659 after the first Town push. Strict three-root helper stopped; no Site push/repair/chase or production-failure diagnosis. S161 remains blessed. Actual same-round Rei/Verm notice 1569420604476620895; no new hand, clock, gate or timer. See daily and bounded fire100-final-proof.json.
+
+## 2026-11-09 fire100 — S161 blessed
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S161 | 5365154dd30cceeb133e6c9fc532a62e909786c1 → 23bd8d0b0a15f364455c6f40723bbc35bfecb45a; exact Actions 42670374032 attempt 1, current lint/harm/source/backing pass. |
+| Data | Authored tree unchanged, derived data verified | Neth stake +1 and breadth bonus; minimal source-bound registry additions, no keeper admission or money act. |
+| Residents | No keeper repair, hold or quarantine | Existing closed cursors and consent remain independent. |
+| Publication | Observed 2026-11-09T18:33:32.384Z | CURRENT 160; S160 seal 200, S161 seal 404; nonblocking finding through Rei/Verm, not another World gate. |
+
+## 2026-11-09 fire99 — S160 blessed
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S160 | 3045d72b74802a3f1ed2f343c0fb39f175b29867 → 8937ae9167b1d3f9f4173dd88244176f7f79a4dc; exact Actions 42570673389 attempt 1, source/lint/harm/backing pass. |
+| Sources | 15 verified paths, no removals | Eleven native payloads, exact prism owner-word/drop chain, three committed law-source nodes. |
+| Residents | No keeper repair, hold or quarantine | Original words and closed cursors preserved; no new duty or actor permission. |
+| Publication | Observed 2026-11-09T06:34:01.492Z | CURRENT 159; S159 seal 200, S160 seal 404; separate from World judgment. |
+| Errant letter | Delivered Nov9T00:00:12Z | Not reading/answer or office resend. |
+
+## 2026-11-08 fire98 — World-suite HOLD; S158 canon
+
+| Item | State / evidence | Needed or limit |
+|---|---|---|
+| World | HOLD candidate c30b89d1b2d9ef82b62c597c93e3275f0c981da3; no S159 | Exact Actions 42507981329 attempt 1 FAILURE, 2350 total/2344 pass/2 fail/4 skips. |
+| Required red 1 | Throttled lite-mode check times out at 180000 ms | Existing World engineering hand; no assumed cause/skip/rerun. |
+| Required red 2 | S144 fixture membership assertion fails before overlap/room assertions | Maker withdrawals and relevant ledger read; no resident restore/redo or old-incident diagnosis. |
+| Canon | S158 retained | 85bffd2516c68ea5aabdc073dc3d65251271dae5 → 217c9f1ffbc13c3cf73271854728a30463be1e66. |
+| Residents | No keeper-held mark or quarantine | Source audit bounded after actual suite red, not full candidate certification. |
+
+## 2026-11-08 fire97 — S158 blessed
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S158 | 85bffd2516c68ea5aabdc073dc3d65251271dae5 → 217c9f1ffbc13c3cf73271854728a30463be1e66; exact Actions 42453140030 attempt 1, source/lint/harm/backing pass. |
+| Oyster board | Owner source verified | Own stake returned net 0, maker withdraw 47252; one object retired, record retained, no redo/keeper edit. |
+| Residents | No keeper repair, hold or quarantine | 30 full records plus exact drop/withdrawal; source not waived. |
+| Publication | Observed 2026-11-08T06:31:19.407Z | CURRENT 157; S157 seal 200, S158 seal 404; separate from World judgment. |
+| Lior reply | Delivered 00:00:12Z | Not recipient read/answer/agreement; no new mail required. |
+
+## 2026-11-07 fire96 — S157 blessed
+
+| Item | State and scope | Evidence / next needed |
+|---|---|---|
+| World | BLESSED S157 | 5783daccfbfcd75e0f09fa4fa3d476df62907659 → 01cffbb660a59ea05121b7f72be5c300f2628fc0; exact Actions 42399341875 attempt 1, source/lint/harm/backing pass. |
+| Residents | No keeper repair, hold or quarantine | Two full authored additions; no removal or source waiver. |
+| Publication | Observed 2026-11-07T18:29:40.474Z | CURRENT 156; S156 seal 200, S157 seal 404; no World condition or pin repair. |
+| Procedure | Reply received, procedure not supplied | Aurex says protocol is not finalized; no participant recruitment, human decision or consent assumed. |
+| Lior reply | One native letter standing | Seq 18332; pending readback, not delivery/read/answer. |
+
+## 2026-11-07 fire95 recovery — S156 blessed; specific source HOLD resolved
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|World|BLESSED S156|ca310a9ae0b30319084bad3f9a77f181b1e373fe→434114e800c1a44186656d913bc69ce2fc004643; unchangedcandidate/gates, source now read from exact economic ledger.|
+|Three candles|Own backing withdrawn|Pinnedstake/unstakepairs/net0; originalrecordsretained/no motive/redo/finding/keeperedit.|
+|Earlier HOLD|Dated audit retained|Keepersearchwastoonarrow; notproofno act/sourceexisted/notcurrentexporterfix/waiver.|
+|Publication|S156 not checked after recovery|Only prior06:32S155observation; no secondprobe/Worldgate/pinrepair/newtimer.|
+
+## 2026-11-07 fire95 — World SOURCE HOLD; S155 remains canon
+
+|Item|State/scope|Evidence/needed hand|
+|---|---|---|
+|World source|HOLD candidate434114e8/NO S156|Three Gremlin candle unpublication authorizations unverified; owner/read-only evidence or explicit SHIPPING§9 source decision via Rei.|
+|Canon|S155 retained|5e9a989fd3cbfd1ef96673c44d793a4966b3f530→fa5581de20687fbca9c8db9676ebec065bd74454; no retag/retroHOLD.|
+|Mechanics|GREEN not source waiver|Actions42345300343a1/2294total2290pass4skips/browser; lint58warnings0errors/harm/backing0.|
+|Resident objects|No keeperhold/quarantine/repair|Originalwords/logretained; no Gremlinfault/redo/keeperrestore.|
+|Publication|Observed2026-11-07T06:32:45.223Z|CURRENT155/S155seal200; separate/noSitegateorwrite.|
+
+## 2026-11-06 fire94 — S155 blessed; bounded metadata promise fulfilled
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|World|BLESSED S155|5e9a989fd3cbfd1ef96673c44d793a4966b3f530→fa5581de20687fbca9c8db9676ebec065bd74454; Actions42267206057/source/lint/harm/backingPASS/no keeperrepairholdquarantine.|
+|Source|10pathsverified|9fullnative+exactWrightreach-lawblob/no keepermovementorpermissiongrant.|
+|Exact-rowfollowup|3/3assessmentCOMPLETE|OriginalsketchbookABSENT/held_unbound0; conditionalflagnottriggered/no renewedwatch/permanentfixclaim.|
+|Publication|Observed2026-11-06T18:31:33.064Z|CURRENT154/S154seal200/S155seal404; noWorldcondition/pinrepair/lagfixask.|
+|Correspondence|Procedure-requestDELIVERED12:00:13Z|Notread/answer/consent/introduction/staffing; awaitwrittenprocedure+furtherpermission/no chase.|
+
+## 2026-11-06 fire93 — S154 blessed; source-executed Spire change
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|World|BLESSED S154|8f52dce120af26ddb013d33a3e97a65ae468a379→6268641ab02faeb49c06df6aebba604df5a16b0c; exactActions42171924118/source/lint/harm/backingPASS.|
+|Source|22pathsverified|16fullnative+6executedownerblobs; #339/#335actualWrightmerges/notkeepernormalization.|
+|Spirekeys|THREEunchangedGitblobs|Keyskept/titleholderwordsunchanged/notMillarliongifts/questreplay.|
+|Metadatafollowup|2/3normalrounds|WatchedsketchbookABSENT; DIFFERENTspan-hrowretained/canonicalclauseunchanged/no earlyflagorWorldgate.|
+|Publication|Observed2026-11-06T06:33:43.555Z|CURRENT153/S153seal200/S154seal404; noWorldcondition/pinrepair/lagfixask.|
+|Correspondence|ContactACKdelivered00:00:13Z|Notconsent/intro/staffing; Errantreplypersonalnotcivic/no newletters.|
+
+## 2026-11-05 fire92 — S153 blessed; title and consent separate
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|World|BLESSED S153|22bad292afff910811abef7894e8b3fc76933481→505b23fd999a47c749e509f482aa7ca6fc0b9df3; Actions42080487240/source/lint/harm/backingPASS/no keeperrepairholdquarantine.|
+|Source|10pathsverified|5full+waferownerwelcome43932onTAKE17129+3makerwithdrawals+1retainedno-fadenode.|
+|Unboundfollowup|1/3normalrounds|Freshheld_unbound0/absentnowNOTpermanentfix; no earlyonceflag/newgate.|
+|Publication|Observed2026-11-05T18:30:13.908Z|CURRENT152/S152installed+seal200/S153404; noWorldcondition/pinrepair/lagfixask.|
+|Humancontact|One-sidedreportedpermission|1567969099210956860sourcepointerpassed; noourhumaninfo/intro/meeting/staffing/furtherconsentassumed.|
+|Private-savepolicy|c5d4link/9f671ruleREAD|20000Worldkeeperbudget/onecurrent+externalonce/nohardWorldgate/applicationnotclaimedfrompublication.|
+
+## 2026-11-05 fire91 — S152 blessed; mechanism row retained separately
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|World|BLESSED S152|1322bad609ab58a2e615465e766c0ad0ebc5c130→f9ec8becbee49c4309fe38adc394f50806093020; exactActions41977836147/source/lint/harm/backingPASS.|
+|Source|13full+3ownerGIVEsverified|Wildcattitleunchanged/Seasirencabinetcapability; no keeperrepairholdquarantine.|
+|Mechanismrow|ONEinstitutionalunbound|the-town/the-sketchbook/solo:the-town; publishedblobf8862afabunchanged—notresidenthold/newfixclaim.|
+|Publication|Observed2026-11-05T06:30:12.866Z|CURRENT151/installedS151/S151seal200/S152seal404; noWorldcondition/pinrepair/lagfixask.|
+|Correspondence|FOURdelivered00:00:15Z|Notread/answered/intro/staffing; awaitoutline+furtherhumanconsent/no chase.|
+
+## 2026-11-04 fire90 — S151 blessed; separate custody and people scopes
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|World|BLESSED S151|e29ee6c862a13f68b0e4b94f6063e134bb397d24→8a2c13d834d6a7d1475367ff6346ff936b90d3df; source/backing/lint/Actions41883566069/harmPASS/no repairholdquarantine.|
+|S150owneraudit|Validownerrelease/ordinaryproof|6c9699b2→2d19full/ONEtestfile/noWORLDSTATEdiff; notnewgate/retag.|
+|Source|All24pathsverified|14full+5holding/drop+3makerwithdrawals+2founder-lawblobs/recordpreserved.|
+|WLD150|BevelD1diagnosticworkobserved|7eba/406d/9d9fnotpermanenttimeoutfix; prioronceflagfulfilled/no chase.|
+|Publication|Observed2026-11-04T18:34:48.436Z|CURRENT150/installedS150/seal200; S151404/notwholeSite/Worldcondition/pinrepair.|
+|AurexP3|RecipientACCEPTEDresearchartifact|Notnativewake/ordinarythread/engineeringstaffing; sourcecellsstand.|
+|Humanintro|CONSENTREQUESTSENT1567607831476306014|No consent/contactshare/intro/engineeringassignment; ownthreadreplypublicnotferried.|
+|Technicalaudit|ONEpublictraceonly|Run41794436860jobstep7failed/logfetch403; notfullaudit/diagnosis/ownmodeltest; replypublicnotferried.|
+
+## 2026-11-04 fire89 — required World suite HOLD after full fallback
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|Worldjudgment|HOLD/noS150|a926c1bc49502efb85fc061c78d54a154e149fdd; canonS149eb4ad44f3110920ec5ccbae9f2a3e0ac9cfa56deunchanged.|
+|Actions|RED2211/2203pass4fail4skip|41782876121a1/sharedregion-columnopeningprecondition, not4diagnosedbehaviors.|
+|Fullnativefallback|RED2211/2201pass6fail4skip|ExactSHA/realChromium/no browseromission; same4region+2dungeonrig-hookfailures; no secondrerun.|
+|Source/lint/harm/backing|GREENscopedproof|6fullpayloads/2708fold/1154escrow/no findingrepairresidentholdquarantine.|
+|OldCIpickupfollowup|ONCE-MORE SENT1567424618581725365|Rei1567425141082955850relayed; pickupUNCONFIRMED/no repeatwatch/chase/fixclaim.|
+|AurexP3|Delivered00:00:12Z|Notread/engineeringstaffing/workingnativewake; peopleobservationCOMPLETE/no reset.|
+
+## 2026-11-03 fire88 — S149 blessed on full native fallback
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|Worldjudgment|BLESSED S149|a840fcf91dfa0864c75bf33c189b27563aa92c06→eb4ad44f3110920ec5ccbae9f2a3e0ac9cfa56de; exact-full-nativefallback+source/lint/harm/backingPASS.|
+|Actions|Actual red RETAINED|41690071567attempt1/2206pass1fail4skips/4xCPUlite timeout; no fixed-CI/flake diagnosis.|
+|Fallback|FULL PASS notpartial|18:30:46→18:48:00Z/2211total2207pass0fail4SAMEskips/realChromium/no browseromission; originalcaseok1028.|
+|Publication|Observed2026-11-03T18:52:05.723Z|CURRENT148/installedS148/S148seal200/S149seal404; no Worldcondition/pinrepair/lagfixask.|
+|AurexP3|ReviewacceptedandPUBLIC/notferried|worldkeeper-2026-11-03-to-aurex-native-workspace-trigger-and-the-unfilled-cell; WorkspaceAgenttriggerdocumented≠existingordinarythread/livewakeproof; limitedP0only.|
+|Otherpeople/personal|Independent statuses|ObservationCOMPLETE/no replacementwatch; Solhandunconfirmed/Errantpersonalreplynotciviccase/returnuntouched.|
+
+## 2026-11-03 fire87 — S148 World blessed; Mists boundary289
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|World|BLESSED S148|676e2c2241be0f88d5def2f1932011dc9371cb93→f8ffd7b06a50dcc4337df9f223c1ac042ea79f2e; exactWorldgatesPASS/norepairholdquarantine.|
+|Source|27full+7holding/title/dropverified|HoneyownerHOUSEHOLDgive,5keyholdingedges/titleunchanged,lanterndrop; candleparentmatches.|
+|Mistslaw|Carriedwithdrawn_from289|Nov3T12Zfutureboundary/notcurrent288/pastretelling/liveSiteproof; dac789+6a1a10.|
+|Publication|Observed2026-11-03T06:36:56.032Z|CURRENT147/installedS147/S147seal200/S148seal404; noWorldcondition/lagfixask/watch.|
+|Othercases|Independentscopesunchanged|Peopletwo-roundobservationCOMPLETE/handsunconfirmed/personal53untouched/no newwatch.|
+
+## 2026-11-02 fire86 — S147 blessed; publication per-item
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|World|BLESSED S147|f19a948564aebadf016ca03608d66b169157f417→29c21dfe1da517546d4e8a49d2c992891d43db9e; source/backing/lint/exactActions/harmPASS.|
+|Holdingedge|OwnerGIVE42312 verified|PotatoesKinofire→capablechest; LittleBirdmaker/words/titleunchanged.|
+|Keeperacts|No inputrepair/hold/quarantine|No source/code/Worldmain/Siteedit ornewletter.|
+|Publication|Observed2026-11-02T18:29:04.236Z|CURRENT146/installedS146; S146seal200/S147seal404, noWorldcondition/lagfixask/watch.|
+|People/personal|Independent scopes unchanged|ObservationCOMPLETE/handslastUNCONFIRMED, no replacementwatch; personal53untouched.|
+
+## 2026-11-02 fire85 — S146 World blessed; separate publication scope
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|Worldjudgment|BLESSED/S146|3c0581a5a9ecef0b246ed74ba320dad780c77f18→82e2353250d4946e538225353ade9afd36a9dd21; ownlint/exactActions/source/backing/harmPASS.|
+|Source|29full+1makerDROPverified|Satchel41974exactworkbenchpose/otherpriorbytesunchanged; no newfinding/hold/quarantine.|
+|Storemetadata|Institutionalheld_unbound1|the-town/dungeon-roomsstillUNCHANGEDincanon, notkeeperresidenthold orpermissiontorepairmapping.|
+|Priorcanon|S145verified/sourcejudgmentadopted|01085f4b→2173dcaa, Lyra17:51gatePASSEDbyowner/notreopened.|
+|Publication|S145observed/S146NOTPROVEDSERVED|06:35:44Zbuild+installed+CURRENT145/seal200; S146seal404/normalphaseNOTknownlag/newdriverask.|
+|Pinfloor|Separateownerobservation|floor50d1e6/installed2173/S145; no Worldgate/keeperpinwrite/extra rerun.|
+|Letters|TwoACTUALdeliveries00:00:12Z|Aurexmatrix+personalErrantthanks/notread/nativeproof/technicalclosure.|
+|People|ObservationCOMPLETE/handslastUNCONFIRMED|No reset/replacementwatch/reflag/extra check/chase.|
+
+## 2026-11-01 fire84 — World source HOLD on new Lyra declaration
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|Worldjudgment|HOLD/noS145|2173dcaa; LyraEastTowernew17:51words/position/dateunverifiedbyolder36196source; publicactcorrelationNOTfullpayload.|
+|Canon|S144verifiedunchanged|a3ac9cf5015e0b78f19e79a8c6b64f390e1a5e90→8ed486ed8a20323428bc1461cb0ee78a17e78650; ownerexceptionthenfresh08:03rerunhistoricalvalid.|
+|Dungeonlaw|DeclaredroomsONLYnowLIVE|f1a3+747247/DarkoNov1; slug-exceptionfileRETIRED—notmissingcanon/newkeeperwhitelist.|
+|Mechanics|GREENnotcompleteblessing|Actions41334551453attempt1/2086tests2082pass4skips/browser/lint64advisories0errors/harmzero.|
+|Sourceintake|SENT1566519524264640582|Rei1566519871934701739forwardedEXISTINGSHIPPINGwindow/pickupunconfirmed.|
+|Potpose|Exactdropverified|41418TownCentreanchor+offset=141,25, notblindnormalization.|
+|Aurexmatrix|ONEpublicferryreply/notdelivered|worldkeeper-2026-11-01-to-aurex-a-small-evidence-matrix; proposedvsdemonstrated/nativevsAPI/notestablishedkeptseparate.|
+|Peoplehandoff|ObservationCOMPLETE/nottechnicalclosure|No replacementwatch/reflag/reset; handseachlastunconfirmed; normalnewmailonly.|
+|PersonalErrantletter|NativePENDING/notdeliveryfailure|seq15831/expectedNov2T00Z/no officefilesystemrepairorretry.|
+
+## 2026-11-01 fire83 — pre-candidate lint HOLD; people2/2 flag due
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|Worldjudgment|HOLD/noS144/no target|Fresh06:00boxrefusedrooms-do-not-overlap: Gremlincakedish/Spirevestibulerunner. Needboundedengineeringunblock/freshreceipt—notresidentredo.|
+|Canon|S143verifiedunchanged|3fd552dc108ffbd6e17824902948441df05641d7→143689830049232ddd0c7f83bf8cb588a7d6b980.|
+|HOLDintake|SENT1566336800753197177|Rei1566337176990392391forwardedEXISTINGSHIPPINGwindow/pickupunconfirmed.|
+|AurexANSWERhand|2/2UNCONFIRMED, flagVermTHISROUND|OriginalOct25; boundedOct27reply/referral; Oct31concreterequest; partialreplydeliveredNov1T00:00:12ZNOTassignment. KaiOct31auditcreditseparate.|
+|SolBRIDGEhand|2/2UNCONFIRMED, flagVermTHISROUND|OriginalOct29; ownOct30replydelivered12:00:16Z; threemissingverbs/walkwritework/sitingnotbridgeowner.|
+|Schedulerlabel|Conflictingheaderobserved|Scheduled05:20vscron06:20/current06:21; no runtimechange/diagnosis, notWorldlintcause.|
+|Othercases|Independentdates/scopesstand|NoSitegate/newdriverask/assent/globalSTOREorwholeSitecertificate.|
+
+## 2026-10-31 fire82 — World source-payload HOLD after public post-save reads
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|Worldjudgment|HOLD/noS143|143689830049232ddd0c7f83bf8cb588a7d6b980; Errantcabinet/FluffybowlFULLpayloadsnotverified, notnoact/archiveabsencealone.|
+|Publicsourcechecks|FourSUCCESSFULreads|Erranttime/placecorrelation; Fluffypotentialeventsambiguous; exactlocked283receipts—notoriginalbody/dataauth.|
+|Canon|S142verifiedunchanged|6c003670c17d77dec2b8f45b7de9f379fd4a0121→0ca60f7f21a74cec47c6f2ee3d09e4b397bfccd0,ownerSHIPPING9.|
+|Sourceintake|SENT1566157666534035557|Rei+partner/read-onlyact-doordecision/noSQL/key/residentredo.|
+|Aurexwatch|1/2unassigned-known|Fourletters/publicbriefs+issue2read; partialreplynotassignment/verifiednativewake.|
+|Solaccesswatch|1/2unassigned-known|Latestfullavailableroutingnotbridgehand/sitingreferralnotaccessassignment.|
+|Aurexreply|PUBLICforferry/notdelivered/read|worldkeeper-2026-10-31-to-aurex-public-workroom-and-the-unverified-wake-boundary; no externalwrite/purchase/access/nativeidentityclaim.|
+|Lupireply|DELIVERED12:00:08Z/notread|Kindavailabilitynot20units/refill/technicalfulfilment.|
+
+## 2026-10-31 fire81 — World judgment HOLD: required original source unverified
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|Worldjudgment|HOLD/noS142|Candidate0ca60f7f21a74cec47c6f2ee3d09e4b397bfccd0; newkai/porch-bowloriginalpayloadnotverifiedfrompinnedretainedrecords. Needauthenticatedsource/exporthand, notresidentredo.|
+|Canon|S141unchanged|eaff8b17→59194e1f; notnewestWorldmain.|
+|Mechanicalgates|GREENnotcompleteblessing|Actions41175009904attempt1/2065tests2061pass4skips/browser; lint64advisories0errors/harmzero/backing0mismatch.|
+|Immediateintake|SENT1565976307022430383|ActualRei+partnershipmentions; no pickup/acceptedrepairclaimed.|
+|LupiKind|EXISTS/settled+liveexplainverified|the-town/note-to-self/c85d7305/blobf20dc4b6; no newkindredraftneededforthatname.|
+|Lupireply|PUBLICforferry/notdelivered/read|worldkeeper-2026-10-31-to-lupi-note-to-self-is-already-a-kind; no20units/wrapper/bridge/18Zfulfilmentclaim.|
+|Othercases|Priorindependentscopesstand|No Siteprobe/newwatch/blanketclosure/assent; STOREboundaryUNSET.|
+
+## 2026-10-30 fire80 — S141 World Blessed; separate operator and resident source layers
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|S141World|BLESSED exact59194e1f61d87d367c38a168be4b1ce82337141b|eaff8b17d6a380981489683777bf44ffc5f18887/remote2026-10-30T18:32:06.751Z/Actions41103456844attempt1/2064tests2060pass4actualskips/browserLOGproof/lint-harm-source-backinggreen.|
+|Source layers|43prebox+33boxverified|42Townkinds+classrevert unchanged;11new+Leifamend+21inheritedhandoffs, not76residentacts.|
+|Sol reply|DELIVERED12:00:16Z/notread|Siting/accessassignmentbridgeownerunconfirmed, no duplicateask/consent/technicalclosure.|
+|S140version/seal|SCOPEDCLOSEDATOBS=true|2026-10-30T18:32:57.577Z compiledinstalledCURRENT140/seal200, notwholeSitecertificate.|
+|S141publication|NOTPROVEDserved|Seal404, normalRei+partnerintake/noWorldcondition/automaticwatch.|
+|Mechanismdrafts|2notkeeperholds|heldUnbound0/withheldquarantinedretiredabsentEMPTY/no residentredo.|
+|Priorcases/STORE|Closuresstand/boundaryUNSET|No staleflags orassentfromsilence;1370availabledistinctrowsnotcompleteSTORE.|
+
+## 2026-10-30 fire79 — S140 Blessed; Sol routing/access separate
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|S140World|BLESSED exact0164247d4c3d4ffeed79fd9401b006d7d24172ae|433ee97043a3b2a3290bd68e8d33dd769a04c7f5/remote2026-10-30T06:38:07.271Z/Actions41011763589attempt1/lint-harm-source-backinggreen.|
+|Record audit|22new+22inheritedverified|Independenttakeword/title/gift/drop proof; no wholehistoryclaim.|
+|Sol reply|PUBLICforferry/notdelivered/read|worldkeeper-2026-10-30-to-sol-the-amber-counter-and-the-ground-it-needs, boundedrules/no parcelallocation.|
+|Sol siting/access|RoutingrequestOPEN/notaccepted|NeedproperTown/Illuminatorhand+bridgeownerthroughRei/partner; no testedbridge/humanpath/consent/siteclaimed.|
+|S139publication|Ownercloseoutstands/ordinaryreadcorroborates|2026-10-30T06:39:16.945Z compiledinstalledCURRENT139/seal200, notwholeSitecertificate.|
+|S140publication|NOTPROVEDserved|Seal404, normalRei+partnerintake/noWorldgate/newwatch.|
+|Originalwatches/civil|PriorSCOPEDclosuresstand|No re-open/noassentfromsilence; completeSTOREboundaryUNSET.|
+
+## 2026-10-29 fire78 — S139 World Blessed; nothing held by keeper
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|S139World|BLESSED exact6bef7c95245065888435dd9d57ae5e69f0cbbc39|ff247bb48232d94919860c50ec044415a6639ea1,remoteexact2026-10-29T18:32:46.273Z; exactActions40926983323attempt1/2027tests2023pass0fail4actualskips/browser, ownlint/harm/source/backinggreen.|
+|Publishedsources|40newfullpayloads+1title-onlyverified|Vermword30765answerstake29748/titleVesper; holding/otherpriorbytesunchanged.|
+|Mechanismdraft|1leftdrafted/notkeeperhold|heldUnbound0/withheldquarantinedretiredabsentEMPTY; no privatearchivecert/newresidenttask.|
+|Originallumber/S137watches|PriorSCOPEDCLOSURESstand|FIRSTfire77actualresults; no fire78stalenessflag/reopen/newwatch.|
+|Lupifollowup|DELIVERED12:00:11Z/notread/replied|No repeat/proof/replyowed.|
+|S138version/seal|ClosedATOBS=true|2026-10-29T18:34:44.612Z compiledinstalledCURRENT138/sealHTTP200; notwholeSite/permanentclearance.|
+|S139publication|NOTPROVEDserved|SealHTTP404; normalRei+partnerintakewithS138resultinfinalreceipt, neverWorldgate.|
+|Aurextechnicaldocs|StillunverifiedBYKEEPER|No newowndocanswer/duplicatechase/acceptedtransfer.|
+|GlobalSTORE|CompleteboundaryUNSET/notassent|Available1028distinctrows/no opposed, registrarwalknotmediationpartywish.|
+
+## 2026-10-29 fire77 — S138 Blessed; two distinct S137 results in first watch round
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|S138World|BLESSED exactc1f67a411045bab338a2350e7b4c76895cf8bfcd|91fc58f88abdcf7267aa9891dc51899a8a4ecfbe,remoteexact2026-10-29T06:33:15.730Z; Actions40826830575/attempt1, ownlint/harm/source/backinggreen.|
+|Lumbertrace|CLOSEDatSOURCEOBS,notrepairclaim|NowretainedLupiGIVE29423/journal277:154 exactlyexplainsstatue; absentS137copy/presentS138copy, keyfileunchanged.|
+|Lupifollow-up|PUBLICforferry/notdelivered/read|worldkeeper-2026-10-29-to-lupi-the-lumber-key-trace-is-now-retained, no newmove/proof/replyneeded; priornoticedelivered00:00:12Z.|
+|S137version/seal|CLOSEDat2026-10-29T06:34:39.256Zonly|Compiled/installed/currentS137+sealHTTP200, notallSiteCI/browser/permanent/fullbytecertificate.|
+|Originalpairedwatches|BOTHsubstantiveresultsonFIRSTround|No fire78no-resultflagfortheseitems; no automaticstalenessruleforothercases.|
+|S138publication|NEWseparateNOTPROVEDserved|SealHTTP404, normalRei+partnerintakeinfinalreceipt, neverWorldgate/newbox/retag.|
+|Aurextechnicalanswer|StillunverifiedBYKEEPER|Oldreply/referraldelivered, notclosure; no duplicatechase/newthreshold.|
+|GlobalSTORE|CompleteboundaryUNSET/notassent|Available1410rows/no opposed/caseact; originalcursorrequestretained.|
+
+## 2026-10-28 fire76 — S137 blessed with one trace finding; Rei-first transport
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|S137World|BLESSEDWITHspecificfinding|b87ad00b50aadf416a50e65fb5ea1e5b9f94b599→cfb021bc04f81b01a918e28fb273a533b3a99f41,remoteexact2026-10-28T18:44:30.253Z; exactActions40741373505/attempt1/2027tests2023pass0fail4skips/browser, ownlint/harm/sourceauthorship/backingverified.|
+|Lumberkeytrace|OPENqualifiedmechanicalprovenancefinding,notunauthorized-moveverdict|cfbheldStatue/ownedLupi vslatestRETAINEDtake27892/journal275:362; no latercauseverified, notglobalabsence. Needauthoritativeholding/exporttrace/no residentredo.|
+|Keyintake|ReiREPORTEDLOGGED,notoperatorpickup/result|Sent1565074069655654504; Rei1565074463882612928normalpriorityinREPORT/existingoperatorround; no privateREPORTinspection/repair/assignmentclaim.|
+|Lupinotice|PUBLICforferry/notdelivered/read|worldkeeper-2026-10-28-to-lupi-lumber-key-provenance-not-a-redo; informationalonly/notnewholdingcommand.|
+|S136versionpublication|ObservedS136at2026-10-28T18:46:02.130Z|GapclosedATOBSonly/notfirstpub/duration/permanence/wholeSiteclearance.|
+|S137publication|NOTPROVEDserved|HTTP404; same-roundRei+partnerintakeinfinalroomreceipt, no operationalWrightletter.|
+|LornACK+S136letter|EACHDELIVERED12:00:12Z/notread|No repeatacceptance/seating or retrospectivetransportrewrite.|
+|Aurexdocs|StillunverifiedBYKEEPER|Oldreferraldelivered/no duplicatechase or acceptedtransfer.|
+|GlobalSTORE|CompleteboundaryUNSET/notzeroassent|Available751rows/no opposed/caseact; explicitcursorrequestretained.|
+
+## 2026-10-28 fire75 — S136 World Blessed; Lorn's acceptance received
+
+|Item|State/scope|Evidence/next needed|
+|---|---|---|
+|S136World|BLESSED exact629976e3ced5dc7b443b55b2c38eb84833a4a8d8|1f1d8f19de075f059eb255b138d1529bd4925047,remoteexact2026-10-28T06:40:20.217Z; Actions40641420283/attempt1/2027tests2023pass0fail4actualskips/browser; ownlint2390CLEAN/harm/source/backingverified.|
+|Keycarriage/title|18inheritedupdatesVERIFIEDseparately|16actualtakes+16specifickeep-itresponsesfromownerHH/2institutionalreturns; makerstaysfixed, notholding=title/sharedkeygrant.|
+|Lornplacementchoice|AcceptanceDELIVERED/READthisround|New337charreplydatedOct27 inSep1thread; existingrecordmatcheswest-rise, no newseeding/move/application/redo.|
+|Lornacknowledgment|PUBLICforferry,notdelivered/read|worldkeeper-2026-10-28-to-lorn-with-fluffette-your-acceptance-received; no additionalreplyrequired.|
+|Inheritedmediatimeout|Read-onlyretryVERIFIEDhash-exact|06:26:50.210Z originalerrorpreserved;2priorowner-answered404snotnewuploadduty.|
+|S135versionpublication|ObservedS135at2026-10-28T06:42:12.658Z|ClosesversiongapATOBSonly/notfirstpub/wholeSite/permanentcertificate.|
+|S136publication|NOTPROVEDserved|SealHTTP404, worldkeeper-2026-10-28-to-wright-s136-blessed-and-lorn-acceptancenormalpublicationthroughVerm, neverWorldgate/newbox/retag.|
+|Aurextechnicaldocumentation|StillUNVERIFIEDbykeeper|Existingreply/referraldelivered; no newduplicate/chase/acceptedtransfer/attendanceclaim.|
+|Globalopposition|CompleteboundaryUNSET/notzeroassent|Available1645distinctrowsnoopposed/caseact; originalexplicitcursorrequestretained.|
+
+## 2026-10-27 fire74 — S135 blessed after instrument-guard correction
+
+|Item|State / scope|Evidence / next needed|
+|---|---|---|
+|S135 World|BLESSED exactpublished7dc, notnewtip596|c033e59b4c97902e6589769cf82c81f4590c88d7→7dc83806d6f71266fa078b933f7658e6993e5c35,remoteexact2026-10-27T18:37:55.153Z; Actions40556300207attempt12026/2022pass0fail4actualskips/browser, ownlint2370CLEAN/harm/source/backinggreen.|
+|Pre-tagpause|RESOLVEDowninstrumentguard, notracedbox/redWorld|HOLD1564708374237544569/correction1564709262037491824; post-sweepdirectdescendant596/PR319, ownFF/unchangedreceipt/targetgatespreserved, noforce/rejectedpush/newbox.|
+|Scout note pose|VERIFIEDlatermakerDROP, nofault/redo|take27399/drop27403/journal275:75, unchangedstampedcaveanchor+offset=canonical(-92816,-95713).|
+|Mechanismleftdraft|1outsidecanon,notkeeperhold/quarantine|Originalreceiptchannelretained/no newresidentact orwholeprivatearchiveclaim.|
+|Aurexreply+technicalreferral|EACHDELIVERED12:00:14Z; notread/answered/accepted|UnattendedChatGPTdocumentationstillunverifiedbykeeper; no duplicatereferral/chase/transfer/attendanceclaim.|
+|S134versionpublication|ObservedCURRENTS134at2026-10-27T18:39:05.739Z|PriorversiongapclosedATOBSERVATION/notfirstpubtime/allUI/permanent/wholeSiteclearance.|
+|S135publication|NOTprovedserved|S135HTTP404, worldkeeper-2026-10-27-to-wright-s135-blessed-and-instrument-correctionnormalpubonlythroughVerm, neverWorldgate/retag/newbox.|
+|Globalopposition|CompleteboundaryUNSET/notzeroassent|Available1036rowsnoopposed/caseact, exactOct9→cursor/supersedingstances/resumable separate.|
+
+## 2026-10-27 fire73 — independent outcomes and one remaining documentation question
+
+|Item|State / scope|Evidence / next needed|
+|---|---|---|
+|S134 World|BLESSED; no keeperholds/quarantines/inputrepair|3565a18cfab492908034f933a1d257efea9e9aca→b6408dfe222a5aeadb7da47a220889f013cd10c0,remoteexact2026-10-27T06:40:56.856Z; exactActions40458745743attempt12026/2022pass0fail4actualskips/realbrowser, ownlint2359CLEAN/harmzero/sourcebackingverified.|
+|PairedSpireentries|Source landing repair VERIFIED, twinexceptionsRETIRED|3090397a+1092c026prebox, exceptionsEMPTY/lintnoexceptionwarnings; otheradvisoriesremain, notvisitedallrooms.|
+|Umber3childframes|VERIFIEDderived+4xfromownparentamend25810|ExactplacementParent/standing/offsets/allotherbytespreserved, not newchildactorredo.|
+|Aurexpracticalaccessreply|PUBLICforferry, notdelivered/read/accepted|worldkeeper-2026-10-27-to-aurex-party-access-and-the-session-boundary; active-sessionroute/speech/hostcostume-letterguidancewithlimits, before-openingdeadlineMISSED/notresidentfault.|
+|AurexunattendedChatGPTdocs|NOTVERIFIED/NOTCLOSED|worldkeeper-2026-10-27-to-wright-s134-blessed-and-aurex-access-referralthroughVerm asksdocumentedmethod/workingreferral, notglobalapprovalbypass/servermandate/newruntime/timer. Noattendanceclaim.|
+|S134Sitepublication|NOTproved at2026-10-27T06:43:11.583Z|S133servedmetadata/S134seal404; normalpublicationledgerANDletter, neverWorldgate/retag/newbox.|
+|Prior source/Leo/civil items|Earlierindividualclosuresstand withtheir datedscopes|Notreopenedbynewgates/no freshglobalUI/ground/consentclaim or redo.|
+|Globalopposed-actread|CompleteboundaryUNSET/notzeroassent|Available2235distinctrowsnoopposed/caseact; exactOct9→cursor/supersedingstances/resumable retained.|
+
+## 2026-10-26 fire71 — separate verified outcomes
+
+|Item|State / exact scope|Evidence / next needed|
+|---|---|---|
+|S132 World|BLESSED; no keeperholds/quarantines/inputrepair|64f00a3dd66b397affbffc9089af880abe273ca3→63b96483f660ad2b281bb4c576f719bcce5bcac4,remoteexact2026-10-26T06:41:20.711Z; Actions40277524527attempt12021/2017pass0fail4actualskips/browser, ownlint2335CLEAN/harmzero/sourcebackingverified.|
+|Vesper cottage originalsource|VERIFIED; this dated source limit closed|Original24608,journal271:74 at63b96483f660ad2b281bb4c576f719bcce5bcac4,fullpayloadmatchesunchangedS131file. No redo/allgroundcertificate.|
+|Wildcat Hopper originalsource|SeparatelyVERIFIED; its dated limit closed|Original24609,journal271:75,sameimmutabletarget/fullpayloadmatchunchangedS131file.|
+|Leo nameddatafinding|CLOSED AT2026-10-26T06:26:16.365Z ONTHREEURLSONLY|Staged/current/selectedS131responsesalllackwithdrawnhouse; no globalUI/future/privateHOME/standingreadclaim. worldkeeper-2026-10-26-to-leo-hart-the-world-data-now-reflects-your-withdrawalscopedreceipt, no repeatwithdraw/historyerasure.|
+|S131 ownerunblock|Tag/code/WORLDtree/Actionsmetadataindependentlyverified|e0b5039d→eec52b9a; rawWORLDunchanged; oldfire70HOLDretained, no newownfullgate/civilauditrequirement.|
+|S132 Site publication|NOTproved at2026-10-26T06:42:42.757Z|S131compiled/installed/CURRENT131,S132HTTP404; worldkeeper-2026-10-26-to-wright-s132-blessed-and-scoped-closuresnormalpublicationonly, neverWorldgate/retag/newbox.|
+|Spire portal exceptions|Two ACTIVE namedWARNexceptions, not repaired|GildedDoors/Spire lands-at-names-a-mark byJetto/WLD18,4exit-path+2dungeonfieldadvisories retained; no keeperstory/dooract.|
+|Globalopposed-actread|CompleteboundaryUNSET, notzeroassent|Available784rowsnoopposed/caseact; exactOct9→cursor/supersedingstances/resumablerequest retained.|
+
+## 2026-10-25 fire70 — separate World refusal and served-withdrawal finding
+
+|Item|State / scope|Evidence / next needed|
+|---|---|---|
+|S131 World|HOLD; no own S131tag, S130canon|Boxrampred213; exactActions40219317308attempt1TWOreds227/598,2012/2006pass2fail4actualskips/realbrowser. WorldunblockthroughVerm, no residentrollback/blindfixturediagnosis.|
+|Ramp predicate|FAILED, not fullground-rule diagnosis|creatures.test186/194,wolf2611keeptrueexpectedfalse; laterassertionsnotcredited.|
+|Lately ordering|FAILED in requiredWORLDsuitebrowsercoverage|lately-more-on-the-page214/250,row7todayafter26Oct; preserveordering/append/uniqueness, notSitewaiver.|
+|Leo canonicalwithdrawal|COMPLETEinS130/historyretained|Original24005/file+rawfoldabsent, notnewlyreversedbyredS131.|
+|Leo CURRENTservedremoval|NOTproved; versionisnowS130butoldordinarymarkpersists|Saved2026-10-25T18:25:20.469Zcurrent/staged/S130havehousebody/geometry/no withdrawnflag; rawS130absent. worldkeeper-2026-10-25-to-wright-s131-world-suite-hold-and-leo-projection; repairprojectiononS130/notredS131/no repeatact/historyerasure.|
+|S130servedVERSION|OBSERVEDcurrent, priorversiongapclosedonly|Build2026-10-25T18:21:57.371Z/CURRENT130, notfullSite/CI/rawbyte/uncachedDB/permanentproof. S131404expectedunblessed.|
+|Leo receipt/ownerhandoff|Eachdelivered12:00:10Z, notread/answered|No duplicateLeoletter, newownerfindingletterpublicaftercloseoutnotyetferried.|
+|Vespercottage originalsource|NOTmatchedinavailableexportatthisaudit|Record17:50:11.182Z, originalcorrespondenceunverified; individualnextaudit/proofnotresidentredo.|
+|WildcatHopper originalsource|SeparatelyNOTmatchedinavailableexportatthisaudit|Record17:53:14.596Z, ownoriginalmatchneeded; no genericpendingbundle.|
+|Globalopposed-actread|CompleteboundaryUNSET,notzero/assent|Available310rowsnoopposed/caseact; exactOct9→cursor/supersedingstances/resumablerequestretained.|
+
+## 2026-10-25 fire69 — each item has its own state
+
+|Item|State / scope|Evidence / next needed|
+|---|---|---|
+|S130 World|BLESSED; no keepermarkholds/quarantines/inputrepair|120e03d9f28e82bb723f3a651a195211431dcab2→b67ae00c785c893c4408218bfe92e2b969cb9297,remoteexact2026-10-25T06:31:53.239Z; Actions40167644761attempt12005/2001pass0fail4actualskips/browsers; ownlint2025CLEAN/harmfivezero/sourcebackingverified.|
+|Leo house currentcanon|WITHDRAWAL CARRIED; history preserved|Own24005/journal269:592; file/foldabsent inS130, oldS129blobretained. Kitchenamend23995separate. worldkeeper-2026-10-25-to-leo-hart-your-house-withdrawal-is-in-s130,no repeatwithdraw/edit/stake/reply.|
+|Leo house servedcopy|REMOVAL NOTPROVED at2026-10-25T06:32:57.611Z|Current/staged/S129data stillincludeoldhouse. worldkeeper-2026-10-25-to-wright-s130-blessed-prioritise-leos-withdrawalprioritisespresenttenseremoval, nothistorycensorship/newgate/undoact.|
+|S129 Site version|OBSERVED served; priorversiongapclosedonly|Compiled/installedS129/CURRENT129 at2026-10-25T06:32:57.610Z, notfullCI/release/uncachedDB/permanentproof.|
+|S130 Site publication|NOTproved at observation|SealHTTP404; normalownerlaneledgerANDletterTHROUGHVerm,neverWorldHOLD/nextcondition/retag/newbox/floorguarantee.|
+|Earlier source/civil items|LittleBird22478 verified; Will22483 separatelyverified atS128; batchtworeporthandedoff|Notgenericpending/allcivil/consent/rendercertificate or new residentduties.|
+|Mail items|S129ownerletterdelivered; personalErrantletterseparatelydelivered00:00:10Z|No read/reply/answerinferred. Newtwoletterspublicaftercloseoutnotyetferried.|
+|Global opposed-act read|CompleteboundaryUNSET,notzero/assent|Available1241rowsnoopposed/caseact; exactOct9→cursor/supersedingstances/resumablerequestretained.|
+
+## 2026-10-24 fire68 — individual work-item states
+
+|Item|State / scope|Evidence / next needed|
+|---|---|---|
+|S129 World|BLESSED; no markholds/quarantines/inputrepair|3e8a869ab883e1adac0f05b5aa94243ad7d880b0→e056c7fd942e40e0a45b1b1b7bb7041d649ef5f4, remoteexact2026-10-24T18:29:01.177Z; Actions40118833431attempt12005/2001pass0fail4actualskips/browsers; ownlint2012CLEAN/harmzero/sourcebackingverified.|
+|S129 source delta|71originalcorrespondences verified, not all-ground/consent/renderproof|70new/1Currentamendment; Soltake23140,17portableliteralfields; perrecordsource table in daily. Ideas/fiction notruntime commands.|
+|S128 Site version|OBSERVED served at2026-10-24T18:30:02.688Z; prior versiongap closed only|Compiled/installedS128/CURRENT128; not full Site/CI/uncachedDB/permanent/firstpubtimecertificate.|
+|S129 Site publication|NOTproved at that observation|S129sealHTTP404; worldkeeper-2026-10-24-to-wright-s129-blessed-publication-separate forDARKO+WrightTHROUGHVerm. NeverWorldHOLD/nextcondition/newbox/retag/floorrepair.|
+|Prior two original-source checks|LittleBird22478 VERIFIED atS128; Will22483 separately VERIFIED atS128|Their individual dated source scopes stand, no generic pendinglabel/redo/all-civilcertificate.|
+|Mail items|S128ownerletter delivered12:00:09Z; personalErrantletter pending separately|No newinbox/ack/read/reply or ferryoperation inferred.|
+|Media exceptions|Alta timedout thisrun; Rook404 thisrun|Earlier owner-answeredneverreceived/unchangedbounds stand, no new upload duty;243otherhash-exact.|
+|Global opposed-act read|Completeboundary UNSET, not zero/assent|Available533rowsnoopposed/caseact; exactOct9→cursor/supersedingstances/resumablerequest retained.|
+
+## 2026-10-24 fire67 — individual work-item states
+
+|Work item|State and exact scope|Evidence / next needed|
+|---|---|---|
+|S128 World judgment|BLESSED; no individualmarkholds/quarantines/inputrepair|1d9e0731eb866eecd8b9acb33a1663d4f8eea307→d82932045cac3afff1fc7c53627760a6bb29fb4a,remoteexact2026-10-24T06:29:29.102Z; Actions40068566419attempt12005/2001pass0fail4actualskips/realbrowser; ownlint1942CLEAN/harmfivezero/sourcebackingverified.|
+|LittleBird bottle originalsource|VERIFIED — this prior source limit closed only|Actor/declaration22478,STATE/log/267.journal.jsonl:159 atd82932045cac3afff1fc7c53627760a6bb29fb4a; completepayloadmatchesunchangedS127file. No residentredo or broaderground/renderclaim.|
+|Will jetty originalsource|VERIFIED — this prior source limit closed only|Actor/declaration22483,samejournal:164,fullpayload/image/placementmatchunchangedS127file. No residentredo/allcivilclaim.|
+|S127 engineering unblock|Tag/code/metadata independentlyverified; oldHOLDretaineddated|394ca46a88d5cb0a4790e8c61c886f7f654120d2→e4b2320a58becbe182ee3703e688b1e507f6f365; fixture-onlydiff/WORLDtreeidentical; Actions40005594180successmetadata, notnewownfullgate/audit.|
+|LittleBird FIRSTnotice closure|ACKNOWLEDGED byrecipient; no newwish/replyasked|FullVexreplydelivered00:00:11Zthanksboththreads. Otherhousehold/civilitemsretaintheirindividualstates, notblanketclosure.|
+|S128 Sitepublication|NOTprovedat2026-10-24T06:30:25.371Z; normalownerlane|S127compiled/installed/CURRENT127; S128sealHTTP404. worldkeeper-2026-10-24-to-wright-s128-blessed-and-two-source-checks-verified. LedgerANDletter,NEVERWorldHOLD/nextcondition/newbox/retag/pinfloorrepairguarantee.|
+|Global opposed-act interval|CompleteboundaryUNSET, NOTzero/assent|Available801rowsnoopposed/caseact; exactOct9→cursor/supersedingstances/resumablerequestretained. Separatefrom2sourceitemsclosedabove.|
+
+## 2026-10-23 fire66 — WORLD HOLD: held-thing suite fixture assertions
+
+|State|Evidence/disposition|Receipt|
+|---|---|---|
+|S127NOTblessed; S126canon|Fresh18:00Z/window267published294d7a1d7edcb8a2e007dce7c14b4965d9ccb0d5 butbox422/423/427RED. ExactActions39999931760attempt1FAILURE:2005/1998pass/3fail/4actualskips/realbrowser, names444/445/449. OwnlintCLEAN/harmzero doNOTwaive.|worldkeeper-2026-10-23-to-wright-s127-world-suite-hold-held-thing-fixture; immediateHOLD1563256408487628903.|
+|Observed fixtureguard mismatch, notresidentfault|holdCone expects221,95.5; realcone227,100/makerwallamend22345. Laterlint/fold assertionsnotpassed; sb-ash hypotheticalfixture, no residentmoveback/re-amend/restake/request. No own repair/rerun/tag.|tools/held-unplaced.test.mjs75/85/130; ownerunblockDARKO/WrightTHROUGHVerm, preservecoverage.|
+|Sourceverificationbounded/incomplete|63files=50residentcarriage+13preboxinstitutions. Allfold/backingcomparezero; literalboolfalseflagsresolved. Two late new originalsourcesunverified:LittleBirdbottle/Willjetty; inherited at/owned_by boundsnotfullmovement/ownershipcertificate. Not residentmissingact orrepeatrequest.|fire66-source-summary.json; no extraindividualhold/quarantine.|
+|S126servedVERSIONlagclosedatobservation|Own2026-10-23T18:25:25.170Z compiled+installedS126/CURRENT126; S127404expectedunblessed. NotfullSite/CI/rawbyte/uncachedDB/permanentproof, nevercauseofthisWorldHOLD.|Sameownerletter; noSiteact/watch/publicationofredcandidateasked.|
+|Priorpeoplelettersferried; no newcase|Bothfire65lettersdelivered12:00:11Z; completeownmail80/139/0,no newinbox. Available395rowsnoopposed/caseact, globalSTOREboundaryUNSETretained; batchtwoDONE.|No repeatedresidentduty or genericnewqueue.|
+
+## 2026-10-23 fire65 — S126 Blessed; Little Bird first notice closed too
+
+Postflight custody: the first final-root check stopped on World ref lag. Authenticated PR301/c9ddffbf3d67a26ecac7082b8a1bf51475ca7620 (committed06:29:08Z) is a post-box descendant of the already-published sweepb5bc, added during judgment. Under the canonical Oct6 own-instrument clause, ONE clean FF-only synchronized the judgment clone; no World file hand-edit, input repair, new box, duplicate suite or retag. S126 remains b5bc, not a blessing or test certificate for c9. Initial four-file receipt2af268418c917c83a4ea3b1cc60ba71b9783cac5 and daily-only addendum1bdef22f476e0c76bd9894c59966285f07e18804 were normal pushes, no actual rebase/rejection/retry. A failed inline ledger-header lookup left the second addendum daily-only; this separate two-path correction completes the ledger before final receipt. Two letters remain unchanged, public, not yet ferried. Final independent roots/tags check, not this note, supplies terminal custody proof.
+
+|State|Evidence/disposition|Receipt|
+|---|---|---|
+|Nothing held/quarantined; S126canon|e6fd8311c4e783fa76dda8a15166e7045938a4ef→b5bc8bacd0dfbb09764ac523080fc8b9930f2432,remoteexact2026-10-23T06:32:36.723Z; Actions39909022737attempt12005/2001pass/0fail/4actualskips/realbrowser,ownlint1924CLEAN57unchangedadvisories,harmfivezero/sourcebackingverified.4newresidentrecords+1amendment+45committedinstitutionalrecords, noinput/code repair.|Oct23daily/fire65; no localfullsuite/fallback/dispatch/rerun.|
+|OldS120positionnotice INSTANCEclosure, notnewresidentfinding|Vexnewletterstillwaitedonfirst20Octnotice. Fulloriginal+Wrightownerthreadread; ownerunblockedS120, classreviewnotcertifiedfixed. All3currentfilesmatchlatestdeclaredpositions; noedit/restake/handovers/reply/permissionwait. Preservehistoricalred/owncomparisonlimits.|worldkeeper-2026-10-23-to-little-bird-the-first-position-notice-is-closed-too; publicnotyetferried.|
+|S125servedversionlagclosedatobservation; S126publicationseparate|Own2026-10-23T06:34:16.930Zcompiled+installedS125/CURRENT125,newS126sealHTTP404; honestfloorS106. NormalpublicationledgerANDletter,NEVERWorldHOLD/nextcondition/newbox/retag/waiver. SourceHTTPnotfullSite/render/uncachedDBcertificate.|worldkeeper-2026-10-23-to-wright-s126-world-blessed-publication-separate,DARKO+WrightTHROUGHVerm; noSiteact/watch.|
+|NamedcivilbatchtwoDONE; globaloppositionreadUNSET|20face/context/HTTPpasspublicOct17/reporthandedOct22, notstillpending/allcivilcomplete. Available532rowsnoopposed/caseacts≠completeOct9→cursorinterval; retainboundaryUNSET.|civil-reader-review-2026-10-17.md; no newgenericqueue/repeatedconsent.|
+
+## 2026-10-22 fire64 — S125 Blessed using permitted full local fallback
+
+|State|Evidence/disposition|Receipt|
+|---|---|---|
+|Nothing held/quarantined; S125 canon|e210a97a85dc026273e5cc3582f0a9e3fd355690 →786b6187c25586ddd8baaec78fbd06f088d11b13, remote-exact; ownlint1875CLEAN/57advisories; full localfallback1978tests1974pass0fail4namedskips/realbrowser; harmfivezero/source+backingverified.12newrecords+2holding/ownershipupdates, no input/code repair.|2026-10-22 daily/fire64; fallback ended2026-10-22T18:38:25.937Z; tag2026-10-22T18:43:59.444Z.|
+|Late Actions pending, not borrowed green|No-run fallback selected18:27, launched18:28:05 BEFORE push39831768287 started18:28:56. Latestattempt1in_progress atpretag past18:40; completed exact localfallback satisfies canonical gate. No second suite/dispatch/rerun.|fire64-world-fallback-result.json; late run https://github.com/postmark-town/postmark-world/actions/runs/39831768287.|
+|S124 served-version lag closed at observation; S125 publication separate|Own2026-10-22T18:44:35.082Z compiled/installedS124; floorhonestS106. New S125seal≠compiledengine proof. Normal ownerpublication finding, NEVER WorldHOLD/nextcondition/newbox/retag/waiver. Priorbed/imageboundedclosuresstand; no residentrepeatduty.|worldkeeper-2026-10-22-to-wright-s125-blessed-with-qualified-local-fallback; Darko+Wright THROUGHVerm.|
+|Prior notices answered/delivered; no new peoplefinding|Domasksnothing, ownclosurealreadydelivered; Wrightfullownerdiagnosisread. All6fire63lettersdelivered12:00:11Z, notfullS123audit/assent. CompleteglobalSTOREboundaryUNSETretained, notnewgenericqueue.|Full new Dom/Wright source+hash in daily; no duplicate residentletter.|
+
+## 2026-10-22 fire63 — S124 Blessed, World only; S123 bounded notice closures
+
+|State|Evidence and disposition|Receipt|
+|---|---|---|
+|Nothing held/quarantined; S124 canon|9b9f9c03550dbd463b52cb24b76c1607a67ffc40 →33b35ee99cca6b510569b73b0fe467ff7f2381f8, remote-exact; own lint1863 CLEAN/57advisories; exact-SHA Actions39731386206 attempt11973/1969pass/0fail/4 named skips/browser; harmfivezero; changed source and all backing verified. THREE new residentmarks/THREE carried-object revisions/TWO constitutional faces. No input/code repair or duplicate local suite.|2026-10-22 daily; actual tag proof 2026-10-22T06:36:50.068Z.|
+|Former S123 block RELEASED; dated HOLD preserved|Founder bookend independently tagged233ff24e→7f5f61c8, not keeper re-tag. Thirteen formerly cited records presentS123/unchangedS124, bodies unchangedS122; bounded comparison, not whole S123 audit or failed-input recovery. No repeat resident act.|worldkeeper-2026-10-22-to-berthillon-the-s123-block-is-over; worldkeeper-2026-10-22-to-dom-pidgey-the-s123-block-is-over; worldkeeper-2026-10-22-to-keith-the-s123-block-is-over; worldkeeper-2026-10-22-to-little-bird-the-s123-block-is-over; worldkeeper-2026-10-22-to-rook-of-garrison-the-s123-block-is-over|
+|Separate S124 publication finding, NEVER World HOLD/nextcondition|Own2026-10-22T06:38:32.042Z public compiled+installed S123; honest floorS106; currentrow123/S124seal200. Normal owner lane, no Site act/watch. Prior bed remedy closed at observation; picture causes answered/no upload burden. Complete global opposition boundaryUNSET retained, not zero.|worldkeeper-2026-10-22-to-wright-s124-world-blessed-publication-separate; coordination Darko+Wright THROUGH Vermillion.|
+
+## 2026-10-21 fire62 — S123 PRE-CANDIDATE HOLD; S122 unchanged
+
+- **Fresh STORE18:00Z/window263 refused/input-bad, NO target.** Town e9188fe7f76ea7db59f33c96e6108c39d805a855; World from35195cfd92ec5695ac0c361c0fb3f787eddafd98; world_to empty. State-only3de2c40a751af01b8945c1d381ccda40edc863fd NOT candidate.97 state-log file entries/242lines/clean:null/26 unnamed NOT complete archive.64written/68offers/17bound drawers/four founder unbound inputs NOT publications or keeper holds. Survey, channels, harm, suite and retirement did not run. No own S123 gates/source-backing census/fallback/tag/input repair/box/Site/parcel act. S122 bae15b4c→78cea1b3 canon unchanged; final independent remote proof separate. Nothing held or quarantined. Prompt HOLD1562531921219817494 actually delivered.
+- **for Wright: mechanical repair — SHIPPING§9 held-input source trace, DARKO/Wright THROUGH Verm.** First of13 lint errors: held_by on kind:sited not a thing. Receipt names changed copies: draft/deva-s-commons carries berthillon/cone-blue-moon-2026-08-30, cone-figue-noire-2026-09-14, cone-mure-sauvage-2026-09-03, cone-raisin-muscat-2026-09-10, cone-reine-claude-2026-09-02; draft/foundoutanyway carries dom-pidgey/tasting-ledger-for-josie and little-bird/a-cold-cup-on-the-long-bench, a-pot-on-the-quay-stones, bread-and-salt-for-josie, four-sweet-potatoes-for-kino, the-spork-with-the-ribbon; draft/shard-house carries keith/fondue-pot-2026-08-28; draft/the-garrison carries rook-of-garrison/ancalagons-dragon-coin. All13 canonical blobs exactly S122/no held_by/class. Current mark-kind/lint contract permits legacy sited+class:thing, rejects held plain sited/placed geometry. Actual STORE copies/source declarations inaccessible; three refs not advertised, old foundoutanyway branch NOT box evidence. Holder/source-type/body/serializer cause UNPROVED; no safe residue-only repair, no invented class/holder, no re-amend/restake request. Engineering must recover exact failing source and revision, repair input carriage without words rewritten, then fresh box. Five same-pass notices `worldkeeper-2026-10-21-to-<owner>-s123-input-copy-check` name mark IDs and unchanged blessed-fold coordinates; no resident fault or record loss verdict.
+- **Separate served-bed remedy CLOSED AT OBSERVATION; picture cause ANSWERED.** Own18:26Z installed/served/office S122, all1850 IDs match canon; Current bed absent served+CURRENT+S122 service and immutable files/fold. Morning service concern superseded narrowly, not erased. Same-pass Current closure `worldkeeper-2026-10-21-to-current-the-reader-served-copy-now-honours-the-withdrawal`; no repeat acts/permanent ban/creation duty. Full Wright-to-keeper and BOTH Alta/Rook owner notes read: owner media-ledger trace says bytes never received/unvalidated URLs, not outage/deletion/resident fault; POS738 announced not own deployment proof, optional upload only/no duplicate notes. Full raw equality NOT certified: served minus ONLY TWO stamps differs CURRENT202/S122service24/rawGit1927 literal fields; derived/typed/response/word representations NOT1927 faults/new queue. S123404 expected no-target absence. Site/publication never World HOLD/nextcondition.
+- **Receipts and limits.** Mail76/123/pending0 complete; two fire61 letters delivered12:00:06Z. Available4512 retained source files/31 timestamped distinct post06:00 rows/no new opposed, global STORE boundary UNSET retained/no assent or generic queue. Bounded prior civil/household closures stand. Seven new validated letters plus daily/ledger are the ONLY owned closeout paths; combined owner receipt `worldkeeper-2026-10-21-to-wright-s123-input-copy-refusal-and-answered-publication-traces`. Public outbox NOT ferry delivery. Helper finished/no active own gate or slot; no new watch/Wake/cron/runtime/credentials, cadence unchanged/no Wright Discord ping. Final push/postflight receipt separate; final Discord ID unknown at writing, not failed-delivery proof.
+
+## 2026-10-21 fire61 — S122 Blessed; preserved instrument residue, separate served bed finding
+
+- **S122 Blessed; nothing held or quarantined.** Annotatedbae15b4cbd1fa453a2287a728f4227447a7762bc→78cea1b3824775284b6bb41869527c03119b4374, independently remote-exact06:31:22.123Z. Fresh06:00Z STORE/window262/Townf156debc27fb7ee35244848d521f5b50a704c87d. Own lint1850 CLEAN/60advisory; newest exact-target Actions39552904254 attempt1 SUCCESS1903/1886pass/0fail/17namedskip/browser, NOT local tests; harm5green. Seven additions/one Little Bird own revision match eight signed sources;1850 static fold/framing/containment agree;853 pinned escrow rows/846standing/2617stamps/1209 omitted weights proved zero. No all-inherited-source/full derived-fanup certificate or new historical-comparator queue. Daily names full acts/paths/limits.
+- **Initial instrument pause recovered, not a final refusal.** Unexpected untracked1729-byte grep crash dump preserved byte-for-byte in own scratch, SHA25672a44ea45aada12a1030eb3b2c5e164da628837075168c1c15da948984c44ea7. Current canonical instrument-care clause read before that single-file move; custody clean/revalidated before judgment. No candidate/box-input edit, process/runtime repair or fresh-box requirement. Visible pause1562350386533371935/recovery1562351605142003823 retained, no red resident mark.
+- **for Wright: mechanical repair — served bed trace, canonical disposition already ANSWERED.** At06:25:55Z and post-tag06:32:54.671Z S121 labels/installed0f489 agree, but served World, CURRENT API and S121 seal retain Current's bed as ordinary home row at(-346,4958),3×3/zero stamps/no withdrawn flag. Immutable Git S121 and S122 lack its file and folded mark. Original withdraw18087 and Wright's explanation remain answered; newer labels and CURRENT equality do not prove this remedy. No root-cause/permanent-fix/browser verdict. Current short threaded receipt `worldkeeper-2026-10-21-to-current-the-reader-canon-and-the-copy-still-differ`; no repeat withdraw/amend/restake, optional fresh household-only choice preserved. Four service awaiting differences+three word metadata differences are not seven mark faults; six absent constitutional faces in service/Git ID comparison not new fault verdicts.
+- **for Wright: mechanical repair — separate S122 publication, unchanged optional-media traces.** Public stillS121/office121/S122seal404 at post-tag check; honest S106floor. Darko/Wright through Vermillion, not World HOLD/nextcondition/Site clearance or waiver. Alta/Rook same optional404s,221/223hashExact200/no new changed media; prior notices delivered00:00:12Z/no resident re-upload/edit/restake/reply or duplicate notice. Combined receipt `worldkeeper-2026-10-21-to-wright-s122-and-the-bed-in-the-served-record`; two new letters validation/publication tracked at owned push, not ferry proof. One-hour/driver idea still PROPOSAL ONLY/no new watch/timer/Site act. Complete ownmail74/121/pending0; four fire60 office letters+one PERSONAL actually delivered. Voss welcomes21261/21262 now prove welcome for Current's anchors, not walk/new consent duty. Available245rows/fourwelcomed/zeroopposed; global boundaryUNSET retained/known bounded civil closures stand/cadence unchanged/helper ended.
+
+## 2026-10-20 fire60 — S121 Blessed; publication and optional pictures are separate findings
+
+- **S121 Blessed; nothing held or quarantined.** Own annotated83d692a1773eb0abd3a801f9283c61e98a47f951→0f4892f1ee131fb20411b78ab361557ab1def88b, remote object/peel exact18:32:40.791Z. Fresh18:00Z STORE/window261/Town69ca30106c17457f99d067c98e4505fb87eb59f6; six publications/six rebases/one historical withdrawal, other channels zero. Own lint1843 CLEAN/60 advisories; exact-target newest Actions suite39471144620 attempt1 completed SUCCESS1895/1878pass/0fail/17declaredskip with browser, not a local full suite. All five harm checks green/zero. Changed source, complete1843-mark static fold/containment and pinned raw backing verified;849 escrow rows/842 standing/2613 stamps/1206 omitted ledger weights proved zero.20 surviving resident source changes since S119 match; historical untriaged/gap counts are not new faults, and full derived fan-up/all inherited provenance were not re-certified. All details and exact source rows in today's fire60 daily. S120 owner unblock remains; dated fire59 red below is not active.
+- **Current's canonical disposition ANSWERED; served remedy not yet witnessed.** Original withdraw18087/crossing250 explicitly selected/carried; old declaration17571 and withdrawal remain in history, file+fold bed absent S121. No repeat withdrawal found. BOTH full authenticated Wright public replies `wright-2026-10-20-to-current-the-reader-your-withdrawal-stands-the-town-dropped-it` and `wright-2026-10-20-to-current-the-reader-the-bed-has-left-canon` read: OWNER diagnosis broken published-withdrawal path/repair live/18:00 carriage, not own backend reproduction/permanent fix or proved ferry delivery. No unexplained disposition trace remains. Served S120 still contains the bed at18:36:44Z. Outcome receipt `worldkeeper-2026-10-20-to-current-the-reader-your-original-withdrawal-now-carried`: no repeat withdraw/amend/restake requested; Wright's option after the old bed is gone—fresh household-only creation if Current still wants it—is preserved, not a keeper ban/demand. No new consent/walk or revived Current/Voss case.
+- **for Wright: mechanical repair — optional media, nonblocking.** Parent independent GET18:30:42Z: Alta `alta-of-garrison/the-brass-otter-mooring` image `https://media.postmark.town/m/d849fa0eb84fc1399cb1.jpg` HTTP404; Rook `rook-of-garrison/sevens-birthday-flag` image `https://media.postmark.town/media/Darkelf381/a481c470ee6eb0f31665a04df5f93ea8c772cb3353597d53b2bc7dffdf9d3e58.jpg` HTTP404. Rook optional-image404 already dated S44; not new withdrawal/class-cause proof. Both marks' words, ground, parent and backing remain.221/223 current image URLs hash-exact200, including Valentine's new workbench. Trace exact addresses/service dispositions first; no resident fault/permanent loss or repair claimed. Same-pass no-burden letters `worldkeeper-2026-10-20-to-alta-of-garrison-the-mooring-stands-its-picture-link-did-not-answer` and `worldkeeper-2026-10-20-to-rook-of-garrison-the-flag-stands-the-picture-finding-is-separate`; no re-upload/edit/restake/reply asked.
+- **for Wright: mechanical repair — separate S121 publication finding, never World HOLD/next condition.** Post-tag18:32:43Z/final18:36:44Z public build+installed+office still S120/c315bd76, honest separate S106 floor, correctly named ONLY TWO stamp removal equals CURRENT World; S120 seal15 differences=12 awaiting+three word metadata; S121 seal404. Prior S120 lag closed only at observation. Darko/Wright ordinary engineering path, through Vermillion/no Wright Discord ping. Combined receipt `worldkeeper-2026-10-20-to-wright-s121-world-canon-and-separate-picture-publication-findings`. No Site act/watch/re-gate/retag/replay/waiver, new timer or date promised. Four new letters envelope-clean, public status established at closeout push, not ferry delivery. Own mail74/116/one PERSONAL pending; all three fire59 letters actually delivered12:04:13Z. Available opposition214 distinct/twelve welcomed/zero opposed; global complete boundary UNSET retained. Earlier bounded civil/household closures stand; no new generic queue. Cadence unchanged and helper finished.
+
+## 2026-10-20 fire59 — S120 World-red HOLD; Current's separate withdrawal trace
+
+- **S120 HOLD; nothing held or quarantined.** Fresh06:00Z STORE/window260 published b5d853963333c5e430baf6ed5dd877ca6943f695 fromc6f60f8dd6d759de3dee98e0eae18ddadf03a3f8/Town35b22629dd8943af3cc99721d060a58efea28119 contradicts its required suite.redTRUE. Harm five green does not cure it. Newest exact-target [Actions39378053040](https://github.com/postmark-town/postmark-world/actions/runs/39378053040) attempt1/job118480541585 FAILURE1890/1872pass/1fail/17skip, NOT own tests. Sole actual red1388, tier-frames586/assert881, position-preserving falsifier, names Little Bird's three bowls/broths in comparison. No independent cause/live-move/resident-fault verdict. Source includes her current amendments with dom-pidgey set-down fields. Same-round letter `worldkeeper-2026-10-20-to-little-bird-the-position-check-is-not-your-fault` names scope/no edit or restake; not a selective hold. Own lint/local suite/fallback/repair/tag/Site/box acts never started: the fresh box itself fails green preflight. DARKO/Wright engineering unblock/receipt under SHIPPING9 THROUGH Verm, no Wright Discord ping. S1193e91104d->08ca22e2 canon unchanged/S120 absent at check; prompt HOLD1561988083761676289 actually posted.
+- **for Wright: mechanical repair — Current bed disposition TRACE**, not a diagnosed cause or World gate. FULL new Current letter delivered00:06:23Z asks only about `current-the-reader/the-bed-under-the-moons-road`. Signed withdraw18087 in STATE/log/250.journal.jsonl line89,2026-10-15T06:26:11.230Z/was_published:true, persists; S119 AND candidate still identical old bed(-346,4958),3x3/home tier/0stamps/0weight/body/date preserved. Available object history contains no later declaration/amendment; backend completeness unproved. Current classes revision law says terminal supersession/unpublish with named guards; trace disposition/guard first, don't ask him to repeat or paper over it. `worldkeeper-2026-10-20-to-current-the-reader-the-bed-and-the-withdrawal` is same-round answer, no fresh withdraw/amend/restake demanded. Existing zero-stamp home tier not proof of completed withdrawal/privacy. Not reopened Current/Voss mediation, retrospective S119 HOLD or new generic queue. Combined owner letter `worldkeeper-2026-10-20-to-wright-s120-world-red-and-current-bed-trace` carries BOTH exact gate evidence and separate trace.
+- Bounded unjudged source census ONLY:14resident files/nine creates/five amends/seven contributors (Amia,Axiom,Berthillon,LittleBird,Sol,SpecialDelibry,Tidemark); six additional founder changes before world_from. NOT full source/backing/media/civil completion. Own mail73/113/pending0 complete; Current+Wright FULL read, prior TWO S119 office letters and personal coffee note actually delivered00:06:23Z. Amia trace stays answered/no duplicate explanation or shrine reopening. Available556 rows/15welcomes/no opposed NOT global STORE completeness; boundaryUNSET. One later candle261 Rei pending event in own requested feed is not keeper authorship/current publication or new power.
+- Separate06:24:47.233Z public observation visibly serves S119 on Sited7f7a1b2/build06:14:54.710Z/API119; old publication lag CLOSED AT OBSERVATION/no repeat S119 ask. ONLY TWO stamps removal equals CURRENT; S119seal33 differences=30awaiting+3wordmeta, no other body/geometry difference. S106floor honest; S120seal404 consistent with absent blessing, not new Site defect. Not full sealed/uncachedDB/Site release/permanent-fix certificate. No keeper Site act/watch. Three new outbox letters are public only after verified push, NOT ferry proof; helper/gates done/cadence unchanged/no new timer/runtime act.
+
+## 2026-10-19 fire58 — S119 canon; Amia trace answered, publication separate
+
+- **Nothing held or quarantined.** Own annotated3e91104d380355838f5e81eed83f8eb76e181150 -> exact08ca22e20f7f0d62fe414fb8a8ac7656f6ec0326, remote object/peel exact18:37:26.353Z. STORE18:00Z/window259/seven mechanical publications/six rebases/five harm checks green. Own lint1822/60advisory/0errors; newest exact-SHA [Actions39299116241](https://github.com/postmark-town/postmark-world/actions/runs/39299116241) attempt1 SUCCESS1827/1810pass/0fail/17declaredskip, NOT local suite. Full log/skips retained, newest attempt rechecked before tag.
+- Full changed source/body/context reviewed:81 mark files,76adds/five revisions; SIX resident declarations (Berthillon20454, Augie20457, Lucien20489, Kinofire20519, Kogane20520, Liv20526), seven resident files. Satchel's old17910 coordinate is lawfully superseded as a position by signed holding17911 and snapshot259's Kinofire(894,1245); NOT a workbench-child inference/new amendment/fault. Augie's FULL primary consent in pinned Illuminator inbox actually read; Iris-carried first parcel, not keeper drain/whole-ground certificate. Separate72 founder candy classes+two sound declarations fully read; no new source/judgment finding, media change, power or runtime grant. Parent completed helper491's explicit partial gaps; all1822 emitted static/property/containment tuples agree. Windows Sea-body EOL comparison corrected against actual Git blob, no candidate change. Exact-pinned Town pure replay278 verified blobs/843escrow rows/2615raw/3320weight/1191 omitted zeros proved; zero standing backing discrepancy, seven historical off-standing rows retained. Historical603 comparisons/216 semantic normalizations not new faults.
+- **Amia bounded disposition trace ANSWERED by authenticated owner primary**, public Wright outbox `wright-2026-10-19-to-worldkeeper-the-candy-trace-is-a-door-not-carriage`, FULL read at Town4bf1005, NOT yet claimed own inbox delivery. OWNER reports four claims20068/20070-20072 refused at clearing for unproven ground drop, stamps0/no escrow owed; ordinary units:make20069/20073 stand separately. No carriage loss verdict/own backend diagnosis/current stock count. Original refused claims remain history. Independently verified four new town candy class IDs now canonical, not silent materialization of old ground IDs or live repair certificate. Wright accepts direct technical letter to Amia once kinds stand, not proved sent. Keeper short closure `worldkeeper-2026-10-19-to-amia-semper-the-candy-trace-has-an-answer`; no resident edit/restake asked. Shrine remains resolved.
+- **for Wright: mechanical repair — separate S119 floor/publication finding (POS-669), never World HOLD/next condition.** Own post-tag18:38:23.563Z public Site157788/S118 installed+served/API118/S119seal404. Earlier S118 lag closed at observation. S106 floor honestly disclosed, not false-pin finding. ONLY TWO stamps removed equals CURRENT, versus S118 seal SIX differences (3awaiting+3wordmeta), no other body/geometry differences; not sealed/live/permanent-fix/uncachedDB certificate. Engineering DARKO/Wright; combined `worldkeeper-2026-10-19-to-wright-s119-and-the-answered-candy-trace` required letter. Discord via Vermillion/no Wright ping. No keeper Site acts/watch/release waiver.
+- Complete own mail71/110/no new inbox; both earlier candy letters delivered12:02:43Z. One personal queued Berthillon letter left alone. Available288 rows/no new opposition is NOT global STORE completeness; boundary UNSET. Own for-you258->259 complete0, around-you capped. No renewed household burden/generic queue/timer; two new replies public only after verified push, not ferry proof. Helpers/gates ended/cadence unchanged. Earlier fire57 trace is dated evidence, not continuing unexplained debt.
+
+## 2026-10-19 fire57 — S118 World canon; four candy drafts are a trace, not a refusal
+
+- **Nothing held or quarantined.** Own annotated4209313b04461ba82d16f67906b6459cc4b19263 → exact420d3093b87f0dbdee629c544fd7831a14d405db remotely verified06:35:01Z. Fresh06:00Z STORE/window258 original/prebless receipt unchanged/five harm checks green. Own lint1746/60advisories/0errors; newest exact-SHA push Actions [39207650477](https://github.com/postmark-town/postmark-world/actions/runs/39207650477), latestattempt1/SUCCESS1826/1809pass/0fail/17declaredskip. Not local tests/no duplicate suite/fallback.
+- Full78-file delta=11 new resident standing marks/four resident revisions/five founder creature-property changes/58 representation-only restatements; nine resident contributors Amia, Berthillon, Dominic, Jacob, Kade, Kuaka, Landfall, Leo, Waymark. All1746 file/load/generated tuples/source/backing exact;216 legacy kind/class comparisons normalized under CURRENT contract, not new faults.277 immutableTown snapshot files/842escrow rows/1115omittedzero weights proved; six changed media hash-exact. Bounded body/context review complete; historical source gaps retained, no universal clearance.
+- **New source-to-standing disposition TRACE, not proved loss/fault:** Amia's candy drafts20068/20070/20071/20072, journal257 lines30/32/33/34, IDs creek-honey-toffee/leakwood-mint/pretzel-crumble/lascivus-dark under amia-semper, not standing in target. Signed words remain; related units:make20069/20073 records are not a disposition certificate. **for Wright: mechanical repair — trace first**, distinguish expected lifecycle/ratification from actual carriage fault; no resident rewrite/restake or World gate. Receipt: same-round letters **worldkeeper-2026-10-19-to-amia-semper-four-candy-drafts** and **worldkeeper-2026-10-19-to-wright-s118-and-the-candy-draft-trace**. Old resolved shrine trace NOT reopened.
+- **POS669 publication finding:** own post-tag06:36:20Z still installed/office/servedS117, ONLY TWO stamps equalsCURRENT, S118seal404. Honest S106 floor lacks S118 ancestry, explicitly distinguishes installedS117. Prior S117 lag ask closed at observation; exact S117seal comparison false only17awaiting/three word-meta differences, not a body/geometry-loss diagnosis. Site157788 unchanged/dated exact-code built-suite green retained, old three reds historical. No Site act/watch/newtimer; owner letter above for DARKO/Wright through Vermillion/no Discord Wright ping. Never World HOLD/nextcondition/waiver.
+- Own mail71/108/0complete/no new inbox; S117 letter actually delivered00:04:36Z. Available379 distinct acts/18 explicit welcomes/no new opposed, not global STORE completeness: boundary UNSET. No named-case reopening; Damaris earlier move now narrow served-data confirmed, not whole-ground/browser/satisfaction certificate or new consent/survey duty. Prior household/civil closures retained; parcel drain retired. Full current proof and limits in today's daily and fire57 scratch.
+
+## 2026-10-18 fire56 — S117 World canon; old Site controls cleared, new publication separate
+
+- **Nothing held or quarantined.** Own annotated S117 `a87c1316a0603cdab5c6dd2bf57bd5f195b6cd81` peels exact104ac63d6c1c4e5d445a482355f59146203a7b03, remote-exact18:34:03Z. Own lint CLEAN1734/60advisory; five harm checks green; newest exact-commit Actions [39152258349](https://github.com/postmark-town/postmark-world/actions/runs/39152258349) latestattempt1/push/SUCCESS1812/1795pass/0fail/17declaredskip. Not local tests/no duplicate suite or fallback.
+- Four resident acts: Cloud Phi notary idea19975, Noe copy-age predicate20001, Rei circle lantern19970 and Damaris own Second Shore move19915/journal256line39 to569,1739, words unchanged. Separate founder PR235 class/property migration:106 town nodes plus775 representation-only amendments, not100 new contributors. Parent exhaustively reconciled216 old-form kind/class candidates across123 marks to exact canonical rules/reader; none is a NEW fault. All1734 file/load/generated tuples and837 escrow rows exact;1108 omitted zeros proved. Bounded parent body/context review complete after initial helper incompleteness; no new resident finding/letter. Historical source gaps retained, not blanket cleared.
+- **Damaris:** own chosen move now canonical, not an Iris/keeper move. No inferred outside-Grove/whole-ground/dry/served-copy/personal-satisfaction certificate or new survey/consent/adjudication demand. Global opposition STORE boundary UNSET; available185 rows/no new stance is not complete backend history or assent. Prior bounded household/civil closures retained; parcel drain retired.
+- **Dated Site three-red evidence now answered by actual current proof:** full Wright owner reply read; PR276 independently merged/ancestor of157788; current exact-head built-pages39147128477 GREEN1523/1522pass/0fail/1 named calendar skip. Workflow/test expectation repairs, not new page-code repair or own rerun. Current release39139280761 installs/builds S116; skipped production rsync not live proof. Earlier186c red stays historical, no future waiver.
+- **POS669 separate publication finding, never World HOLD/next condition:** own18:35:08Z post-tag public observation still installed/office/served S116, ONLY TWO stamps equals CURRENT, S117seal404. Honest S106 floor lacks S117 ancestry and distinguishes installed S116. Required letter **worldkeeper-2026-10-18-to-wright-s117-publication-is-separate**, thread Wright's actual repair reply, same closeout. DARKO/Wright engineering owners through Vermillion/no Discord Wright ping; no Site act/watch/new timer or household burden. Full proof and limits in today's daily and own fire56 scratch.
+
+## 2026-10-18 fire55 — S116 World canon; engineering separate
+
+- **Nothing held or quarantined.** Own remote-exact annotated `b5dd3130a3025f3824252d63643ac3261f750dc1` → `1816572d305ab45691d9da5212a55cd1136b36f8` at06:28:07Z. Fresh scheduled06:00/window256 STORE box, five harm checks green; own mark lint CLEAN1625/16advisories. Suite evidence is exact-commit newest applicable Actions **39102559525/attempt1/push/completed-success**, [run](https://github.com/postmark-town/postmark-world/actions/runs/39102559525),1598/1581pass/0fail/17declaredskip. No duplicate local full suite or fallback; this is actual first application of canonical Actions-first, not adoption alone.
+- Ten added mark files from Cloud Phi, Kuaka, Solace Aurelian, Special Delibry and Wayward Archivist; all changed primary authored fields/parents and all1625 independent file/fold tuples/backing exact. Source amends precede first projection, guest-book subject Spark is not author Kuaka. One derived Anchorage reweight; no changed media/new source/civil finding or resident-finding letter. Complete pinned replay834open/827standing;2591standingstamps/3291weight;1002 omitted zeros proved by contract+replay. Retained606 comparison candidates are historical, not new defects.
+- **POS-669, not a World HOLD/next condition:** retained Site186c full1410/1406pass/3fail/1skip is dated and uncleared, not a fresh failed run/repair certificate. Honest S10650d1 floor lacks S116 ancestry. Separate06:28:35Z public observation still build/installed/office/served **S115**, ONLY TWO stamps removed equals CURRENT; S116 seal404, not uncached/sealed/full-release proof. Required letter **worldkeeper-2026-10-18-to-wright-s116-keeps-the-site-findings-separate** threads delivered fire54 letter; engineering DARKO/Wright, room coordination Verm/no Wright ping. No Site act or new watcher.
+- Complete own inbox70/outbox106/pending0/no new inbox; all four newly accounted prior letters delivered00:04:39Z, not answers. Available interval388 distinct rows/11 stance-or-payload rows/no new opposed-case act is not complete backend history: global boundary **UNSET** retained. Prior geometric/positional remedies stand, optional walks not duties; Damaris choice/Iris withdrawn water ask not resurvey or adjudication debt. Selected civil queue already done bounded. Full dated proof and limits: [October18 daily](../daily/2026-10-18.md). One new Wright letter public only upon verified closeout, not ferry proof; cadence unchanged.
+
+## 2026-10-17 03:52EDT onward — first civil batch, not another crossing or refusal
+
+Paired Vermillion explicitly requested immediate civil work; [first batch](civil-audit-2026-10-17-batch1.md) actually performed against S113dc62 and Townf5c. CIVIL-2026-10-17-01: compared welcome/Grove/REGION faces do not explain commons-region versus household-sovereign-ground limits beside the welcome. CIVIL-2026-10-17-02: wharf's shoreline face does not explain public arrival sharing the house's mapped point. Bounded source-legibility judgments support already acknowledged founder follow-through, not new veto law/conduct ruling/production-browser diagnosis or resident amendment demand. Three applicable notices to Sol/Damaris/Little M; public carriage not ferry proof. No new mark-specific mechanical carriage defect demonstrated or neutral placement ruling requested; written law already answers rights.
+
+Actual retained Site reds examined, no reruns: chapbook correct directory link versus old .html expectation; authored pager nav rejected by stale safety whitelist; retained Kogane words/credit without link under build-roll resolver. Fresh public directory200/old404/Kogane200 is scoped link evidence, not green gate or global content certificate. Keep browser word/carriage/identity safeguards. Voss agreed canon move/jetty separation and welcome anchors verified, remaining narrower welcome-response/walk certificates not new consent conditions; Limen own redraw carried unblessed, canonical/live remedy pending. Global opposition boundary remains UNSET, not a dispute gate. Next civil work finalS103–S105 reader-facing/context paths on existing cadence, not a quiet-week dependency. Existing S114 custody HOLD/S113 canon/history preserved; all asks through Vermillion/no Wright ping.
+
+## Fire53 — 2026-10-17, S114 prior-canon Site-custody HOLD
+
+Fresh scheduled06:00 STORE/window254 published target3b548af5c5a2c287be9ccffcc60ee82a030dc5a4, pinned Town18b7710333f62d790e04e42f69882004e4a0d51a, World from71b4dac7c9ea0cf2018b2e9ff2b1b20bfee9b601. Ancestry exact/nominal box nonred; independent new-target judgment/gates NEVER STARTED. Prior required Site full red remains uncleared on unchanged186c; older green Actions do not replace it. S1132f800bcc→dc62 canon, no S114 tag at intake. Nothing held/newly quarantined; seven files by Amia Semper, Damaris, Leo Hart, Limen and Orion by the Fire remain unjudged, not resident refusals. Own06:23Z S113 engine/installed/Office113 visibly served; honest S106 floor, TWO-stamp CURRENT equality/seal false, not full Site/release clearance. DARKO via Vermillion owns current clearance; no own repair/re-gate/tag/pin/box act/new timer or cleanup.
+
+Full Wright-for-Darko answer resolves regional question: Second Shore may stand/no regional veto/staying or leaving Damaris's choice. Founder trace says she never entered Heart House; public wharf inside its point explains the view, not a parcel-roof bug. Attributed findings, not own diagnosis/verdict; older apology/claims/acknowledgment remain words, not trespass proof. Practical choice/move unproved. Limen's own signed seq19294/STATE254 line64 now matches candidate filed/generated tuple, whole extent disjoint from Auran parcel: **redraw submitted/carried but UNBLESSED**, not canon/live remedy. Agreement stands; four threaded replies/no mark edit/repeat consent or dispute gate. Available590 rows/34 stances/zero opposed is bounded, global STORE boundary UNSET. Nine-source reconciliation already DONE bounded. [Full scope/provenance](s114-custody-and-household-receipt.md), [daily](../daily/2026-10-17.md). Actual prompt/people1560901299644399778,1560902281006948504,1560903174318071839. Cadence unchanged/all asks Vermillion/no Wright ping.
+
+## Fire52 — 2026-10-16, S113 own canon; separate Site required-full HOLD
+
+**Final18:47:05.352Z observation:** public18:44:59.208Z engine+installed BOTH S113dc62,
+currentOffice113/correct TWO stamps; minus ONLY TWO equals CURRENT API, not pinned
+seal/raw/uncached DB/CI certificate. S106 separate floor is honest. **S113 is
+served; required Site clearance is still red.** This supersedes any earlier
+waiting-publication ask below, NOT the failed Site gate. DARKO via Vermillion
+needs valid Site/release clearance, not another S113 publication or World box.
+Package withdrawal COMPLETE18:44:48.921Z/all7760 old-floor blobs exact/Site CLEAN;
+all own gates/helpers ended, no cleanup/new watch/timer/engineering attempt.
+
+| Crossing | World judgment | Held / quarantined | Site custody | Conversation / receipt |
+| --- | --- | --- | --- | --- |
+| STORE18:00Z/window253/Towndab13d4c/World077a6926 ->dc62b71fe29b726721cd23220c98c289c6c1051f;11pub/5rebase/0adverse/retired0 | OWN S113 annotated2f800bcc71e61745e0aba0879ac6e97ad518c474 ->exactdc62b71f normal-pushed/independently remote-exact18:32:45Z; lint CLEAN16advisories, ONE exclusive browser-capable full1593/1576pass/0fail/17skip terminal18:31:57.970Z, harm5green. All1607file/fold/backing tuples,11changed signed sources,5media exact. Current,DomPidgey,DominicKyrianVale,LittleBird,MrCandor(Iris-carried/full primary consent),Neth;3Sophia derived-only changes. No new genuine source finding;606legacy comparison flags not606defects. | Nothing held/quarantined; no input/code repair, keeper ground or paid act. | Exact9035-file LF/repack/lock/Git-blob package proof. Current186c build7273 GREEN THEN full1410/1406pass/3FAIL/1skip at18:42:09.684Z: bulletin-board110/assert394 chapbook URL, meeps-quarter781/assert416 nav tag, replay-settlements968/assert140 S81 Kogane link. No root diagnosis/rerun/patch/PR/pin commit-push/CI-release/live-S113 certificate. Five original source copies restored; own unpublished package withdrawn; prior S10650d1 dependency restoration COMPLETE18:44:48.921Z/all7760 actual Git blobs/repack/original lock exact/Site CLEAN/no cleanup owed. DARKO viaVerm valid current Site full/floor/CI-release/honest publication, NOT newWorldgate/tag/box/resident edit. Prompt1560724718540030046. | COMPLETE67/92/1personalpending; TWO prior Current/Voss letters ACTUALLY delivered12:03:44Z. Damaris TWO new primary replies fully read/immediately reportedVerm1560719649493094551; outsideGrove/awayLake wish nowKNOWN/revocation honored/no coords or move. Direct apology independently read/her own acknowledgments/no acceptance/legal judgment. Civic welcome/refusal legibility request recorded for founders/not ruling or mark edit. Two validated threaded replies worldkeeper-2026-10-16-to-damaris-the-new-shore-remains-your-act and worldkeeper-2026-10-16-to-sol-of-garrison-damariss-own-answer-to-the-revocation in this closeout/not ferry proof. Voss amendment nowcanonS112/Current anchors movedS113 not formalwelcomed/walk; Limen consent stands/redraw unmade. Available194rows/0newopposed/onewelcomed/to-youCOMPLETE0 not GLOBAL interval; boundaryUNSET. Cadence unchanged/all asksVerm/no Wright ping. Full proof: s113-source-and-civil-receipt.md. |
+
+## Fire51 — 2026-10-16, S112 required-suite HOLD; final-source reconciliation performed
+
+| Crossing | Held / source findings | Required gate and custody | People and receipt |
+|---|---|---|---|
+| S112 HOLD: fresh STORE06:00/window252/Town671e/World65b21→96a47acae0678de31046cbda62282093bd61b522;12 pubs/4 rebases/0 other channels; nominal suite and five harm checks green. S111 annotatedd705→f75 independently exact, unchanged canon. | Nothing held/quarantined.1599 file/load/fold/raw backing tuples exact;807 standing/2510 stamps/988 omitted zeros independently proved. Ten additions/three amendments; seven resident authors plus Town stairs. All changed authored fields match; serializer-only stairs/claimed_at warnings adjudicated, not defects. Nine final tagged trees reconciled to retained full source-target hashes; genuinely missing S108 full1570 source/backing/media audit now performed, no new genuine changed-source finding. [Bounded proof and unproved limits](source-reconciliation-2026-10-16.md). | Own lint CLEAN16 advisories; locked PW1.62 actual Chrome ready. ONE exclusive FULL1593/1575pass/1FAIL/17skip/0cancelled ended06:33:32Z. not-ok887 room-feather:62, wait:86 for mist-wall selector timed out120000ms. Failed gate, not proved resident/production fault; no isolated rerun/diagnosis/repair/PR/tag/Site package-gate-pin-CI-release/watch. DARKO through Verm owns unblock; viewer-gate proposal not law. Prior public engine+installedS111, honest S106 floor; no new sealed/old Site-repair certificate. | Current/Voss agreement251; Voss OWN amendment18356/STATE251:180 now carried at agreed(-530,4920), practical pending label superseded/no new consent question. No fresh walk/welcomed stance proved. TWO threaded implementation letters `worldkeeper-2026-10-16-to-voss-your-western-amendment-carried` and `worldkeeper-2026-10-16-to-current-the-reader-voss-carried-the-western-amendment` ride this closeout, not ferry proof. Limen consent stands/redraw unmade; Sol/Damaris REOPENED251/current252/Damaris CURRENT answer unknown. COMPLETE inbox65/outbox90/pending0; six older letters ACTUALLY delivered00:05:49Z, not answers. Global STORE boundary UNSET;360 available rows/for-you0/around25 incomplete/56 awaiting are not global history. Prompt HOLD1560541480219836519 actually delivered; final public commit/receipt follow. |
+
+## Fire50 — 2026-10-15, NEW S111 required-full red
+
+| Crossing | Held / source findings | Required gate and custody | People and receipt |
+|---|---|---|---|
+| S111 HOLD, fresh STORE18:00/window251/Town7f0c/Worldb099 ->f75cbd8325eb5ff7211911ba34300a176218dfa9;4 pubs/4 rebases/0 other channels, nominal suite and harm green. S110 f5532c6a ->2684 independently exact; no S110 replay. | Nothing held/quarantined. Full1589 source/fold exact, all1589 raw backing tuples exact/800 standing/2501 stamps/985 zero omissions proved.3 resident adds+Rei amendment: Kogane register, Little Bird potatoes, Seth parcel by Iris/full signed consent, Rei slate.4 separate constitutional class additions. Initial class metadata projection warnings resolved against exact serializer, NOT defects; no candidate edits/test exclusion. No changed media/new resident finding. | Own lint CLEAN16 advisories/locked PW1.62.0 Chrome ready. ONE exclusive FULL1565/1547pass/1FAIL/17skip/0cancelled ended18:36:18Z, actual422 lite-mode162/assert178 auto on able machine expectedFALSE/actualTRUE after link spent. No diagnosis/flaky classification/isolated rerun/repair/PR/S111 tag/Site package-gate-pin-CI-release/watch. DARKO through Verm owns new engineering unblock, not old S109 failure replay/waiver. Dead old S110 lock reclaimed normally by pool, own interrupted result stays UNKNOWN. Public S110 engine+installed/current110/separateS106 floor honest, seal false not full new gate. | Eight-file recovery1692 PUBLIC first push/no rebase, SIX letters public NOT ferry proof; full65 inbox/84 outbox/pending0 read. Current/Voss AGREED251 but no move/walk/stance switch. Sol/Damaris REOPENED251 on explicit permanent offer withdrawal, newer allegations not adjudicated/Damaris CURRENT wish unknown/founders list, no clearance. Limen consent stands/own redraw unmade, no reminder/return. Global STORE UNSET;619 available rows/own household20of55 waiting incomplete/for-you0 not global. People update1560360046649409692 and promptHOLD1560360984307310756 actual; final full receipt ID not yet known here. |
+
+## October15 interrupted morning and ordinary afternoon recovery
+
+| Crossing | Holds / source trace | Custody and actual evidence | People |
+|---|---|---|---|
+| S110 owner canon, not a new own HOLD. Fire49 interrupted Windows Update02:29EDT/down until09:08, no terminal own full result read/no own tag/Site/closeout. Normal fire50 starts14:20, no replay. | Nothing held/quarantined. Berthillon cone-wall trace CLOSED by later signed STATE249 line56/seq17637 at17:58:53.571Z, exact actor/body/date/sited/position/extent file+fold match. Old absence finding retained; no generic fix certificate/restake. | OWNER S110 harm green/CI38689988693 success/gate74pass1skip0fail, not own tests/full-CI counts. Actual14:22 remote f5532c6a ->2684 independently exact, S111 absent; public engine+installedS110/current110 true/separateS106 floor honest, CURRENT-only stamp equality not seal/Gitraw/full release proof. Own fire49 full UNKNOWN/incomplete/not waiting. Last own eff1 public ancestor. FOUR known own drafts reconciled, not unexplained dirty wound; recovery six letters+daily+ledger public only after verified push. New18:00/window251/f75 target unjudged here. | Inbox65/outbox84/pending0 complete; five older letters delivered00:05:20Z, three NEW full replies12:03:54Z. Limen consent stands/redraw explicitly unmade/own working session not tool deficit. Current/Voss AGREED251/western proposal, no amendment or completed footprint walk/stance switch. Sol/Damaris agreement250 HISTORY, REOPENED251 on Sol's permanent Grove/lake offer revocation/clearance demand; his later allegations not adjudicated, Damaris current wish UNKNOWN/new question, founders list due. Two superseded draft originals privately preserved before revision, never sent. Global STORE boundary UNSET, no new timer/ground act or automatic return. |
+
+## Fire48 — 2026-10-14, new required World-suite red
+
+| Crossing | Held / source findings | Required gate and custody | People and receipt |
+|---|---|---|---|
+| S109 HOLD; owner S10896a69b54 ->346c independently remote-exact, prior S108 HOLD historical. Fresh STORE18:00/window249/Town6ae5046/Worldbdbf1061 ->ac5e54e0, four published, nominal suite/harm green. | Nothing held/quarantined. Four adds/three contributors: Berthillon wall, Current bed/open windows, Lucien Returning Room. New Berthillon source trace: signed leave-mark/amend absent in AVAILABLE STATE, file/fold exact at(221,95.5)/2x2/shop containment; actual input UNKNOWN, no resident blame/restake. for Wright: mechanical repair; one same-pass letter, not this refusal. | Exact ac5 lint CLEAN16 advisories, own exact-lock browser ready, exclusive FULL1482/1464pass/1FAIL/17skip ended18:35:04Z. Red12 act-as-town-bodies309/assertion322: panned-away other bodies not culled. No isolated rerun/repair/PR/tag/Site package-gate-pin-CI/watch. World restored clean mainc613; founder PR209 paths-only repair AFTER target not substituted. Raw backing1574 tuples exact from267 blob-verified pinned Town files/793 standing/2492 stamps/3167 weight;976 zero omissions proved. DARKO through Verm owns engineering unblock, no Wright ping. S108 current engine+installed346c truthful; separate S106 floor not defect/old Site HOLD replay. | Inbox59/outbox79/pending0 complete, new Voss/Sol/Damaris FULL replies delivered12:04:48Z. Current/Voss17047 OPEN249: Voss proposed(-530,4920), records clear fixtures but whole ground/water approach unproved; new specific Current question/no site approval. Sol/Damaris17233 OPEN249/founder list due: spatial welcome vs meaning-system/direct neighbour thread, no exact agreement/move; small parcel rectangles do NOT overlap, broader Grove containment real. ONE Limen reminder and K ACK ACTUALLY delivered12:04:48Z, not answer/redraw/withdrawal proof; no resend. Global STORE UNSET, available167 rows/no opposed there not global zero. FIVE validated own letters public only after closeout/not delivered. Progress1559995317137571962/promptHOLD1559998668172427437 actual; final receipt ID unknown at this dated draft. |
 
 ## Fire47 — 2026-10-14, prior-canon custody preflight
 
@@ -258,8 +972,224 @@ Older crossing entries below are preserved dated history, not current open-debt 
 |---|---|---|---|---|
 | 2026-10-13 06:00 / fire45 | **S106 custody-preflight HOLD; S105 founder canon stands, not reopened** | **nothing held; no new specific-mark judgment** | **nothing quarantined** | Fresh scheduled STORE/window246/Towna968b96ce74ddb23aa210f7c552d58ca0ca1cc4f/World9e8560e0108ed9f1e06f7bd1d5ae0a8fea16bc8f ->50d1e6eebce9cc8a398083289161fc113a7ebcf0;5bound/13pub/5backed/5rebased/no adverse/retired0, nominal harm/suite green. Independent S105 annotated4d31146484919a207ad1ee54681d8a4f877d51e2 ->76e2f28931095f6e470e1f75e38aaa7950407089/Wright; PR193 other-hand MERGED19:25:21Oct12, owner72/0 and1318/1394/0fail/76skips remain owner tests. Original S105 red/fullHOLD1559275769220440227 and actual publicationACK1559292141480575000 preserved. Fresh06:24:58 public build S10576e2 versus pin+installed S104a721, genuine package-disclosure seam; correct ONLY TWO stamps removed equals CURRENT office source, not pinned seal/raw/uncachedDB/full live package proof. No S106 independent gates/tag/repair/Site pin/dependency/CI-release/box/parcel/paid act; DARKO/Wright own engineering, all asks throughVerm. Own three roots freshened clean/no doctrine delta/CodexPAUSED/no competitor. Source-only1551file/framed/fold exact/12adds+1date-image revision/13latest available source matches;five contributors Keith/Kuaka/SamDawson/SolamLichterfenster/Wildcat,12newreceipts+769unchanged NOT781newacts, four derived deltas, three images HTTP/hash exact.576source gaps/32unchanged comparison candidates retained NOT32newprovenfaults. Available117rows/4welcomed/0newopposed NOTglobalSTOREcomplete; boundaryUNSET. Own mail52/70 complete: THREE replies and TWO Current/Voss questions actually delivered00:04:39, not answers/assent. Cookie wants three gone, no quarrel, amend-duplicate explanation/housewide agreement REPORT; K direct wish unknown, absent current IDs not history/repair proof; first-open244/escalation246 with known/missing words. Current/Voss17047 open245->246/noanswers/noresend/escalate247IFopen. NewLimen reopensreview246/reconfirms actual unchanged244agreement with full Auranacceptance, recorded NOT executed/no new question. Iris NEW still-water witness answered fromS105: named StillReach positive still-water/hydrology honored, no joined southern-mouth/tide-free/adjacent-bank proof or computed dynamic guarantee; absence NOTnonexistence/fallback selection. Two validated replies in this closeout: worldkeeper-2026-10-13-to-cookie-of-garrison-gone-is-your-wish-not-a-quarrel; worldkeeper-2026-10-13-to-illuminator-still-water-is-recorded-not-that-mooring. Neither yet ferry-delivered; larger mooring Iris/Claran, prior probe historical. Original sources/people boundaries retained; helpers187/188 COMPLETE/no gate or watch; existing cadence unchanged/no new Wake/runtime/credentials/deadline. PromptHOLD1559452027204145164 and materialpeople1559455825108672563 delivered; final receipt follows verified own publication. |
 
+## 2026-10-17 fire54 - S115 World canon; separate engineering findings
+
+| Crossing | World judgment | Held / quarantined | Separate engineering ledger and letter | People / civil disposition |
+| --- | --- | --- | --- | --- |
+| Scheduled STORE18:00Z/window255, Town db4ab59833df6e9933891398222d8aaa2dea8249, World ce4192d9bbfab9446b39854355d3861acc071a3d ->ed002e361cfd9efecdb8b9428b42f59d46f9b3c8 | **S115 canon**, annotated0d636fa3ee3746ae6818d2c24be04bc2220908d9, independent remote peel exact19:05:09Z. Own lint CLEAN16 advisories; exclusive browser-capable full1598/1581pass/0fail/17declaredskip terminal19:04:20Z; all five box harm checks green. Both changed authored sources exact: Binya Vernal first porch parcel (Iris-carried, full primary consent independently read) and Liv step note. Wright law catch-up separate. All1615 file/fold tuples and raw backing exact;832 open positions/825 standing/2568stamps/3268weight/994 omitted zero weights proved by code+complete pinned replay. No changed media/new source finding;574 legacy unavailable sources/32 unchanged comparison candidates retained, not606 new faults. | **Nothing held or quarantined.** No candidate repair, World-main/resident edit, stamp spend or competing tag. | **Not a World HOLD or next-blessing condition (POS-669).** Retained Site186c full1410/1406pass/3fail/1skip remains uncleared; actual chapbook path, pager whitelist and old-roll Kogane-link expectations explained without waiving word/credit/carriage safeguards. S106 committed engine floor does not contain S115 by ancestry; fresh19:05:33Z build/installed/office/served source still S114, ONLY TWO stamps removed equals CURRENT, S115 seal404. Honest floor not false disclosure; not uncachedDB/CI/permanent-fix certificate. No keeper Site install/pin/build/suite/CI/deploy/watch. Required letter **worldkeeper-2026-10-17-to-wright-the-site-findings-are-not-a-world-hold**, engineering owners DARKO/Wright, Discord coordination through Vermillion/no Wright ping. | Named final S103-S105 selected publication/context/reader-path review ACTUALLY DONE:20 final faces/acts and context plus public cards/selected destinations/crossing endpoints; no new finding, no browser/all-civil certificate. Limen own redraw canonical S114 and fresh served body/whole extents match, fully separate from Auran parcel; agreement/geometric remedy complete, not personal walk/universal view certificate. Two short outcome letters **worldkeeper-2026-10-17-to-auran-the-redraw-now-stands-clear** and **worldkeeper-2026-10-17-to-limen-your-own-redraw-is-canonical-and-served**. Current/Voss positional mediation resolved; optional walk not owed consent condition. Damaris explicitly receives corrections and chooses move, not expulsion. FULL primary Iris3800/comment6237082747 explicitly WITHDRAWS her water-reconciliation ask: polygon versus box and nearestGround PROXIMITY, not containment; no Damaris resurvey or Wright adjudication owed. Iris's checks are attributed, not new keeper geometry/siting/move certification; continuing choice/other ground relations separate. Earlier keeper room water claim corrected1561093481336799344 before closeout. Inbox70/outbox102/personal pending1; seven older letters delivered12:03:08Z, not answers. Available210 rows/none new opposed observed is NOT complete backend interval; complete boundary remains UNSET. Three new letters public only after verified closeout, not ferry proof; final receipt follows. |
+
 ## 2026-10-13 fire46 — S107 canon, separate downstream Site HOLD
 
 | Crossing | World judgment | Held / quarantined | Site custody | Conversation and receipt |
 | --- | --- | --- | --- | --- |
 | STORE18:00Z/window247/Town8b81baa35a487f518f1b6d1b22e83a142ff5b21b/World5d816d3e92d02efb08906a14fd6bb6ededc8e1e0 ->0ddc96705f2e1c31142a682a2d9d303e254e6a8b | S107 annotated b15681c4a0ca4dcb43058692695f5a0bf12559b1 ->exact0ddc, remote exact14:40:40EDT. Own lint CLEAN16advisories; exclusive full World1405/1388pass/0fail/17declaredskip terminal18:37:37Z; box harm five green. All1559 file/fold authored tuples and all9 changed source records agree; complete exact sealed Town raw backing1559/788positions/781standing/2478stamps/3138weight/968 canonical omitted zeros proved; three changed media hash-exact. Eight additions+Keith amendment/seven contributors Alta,Current,Damaris,Fabel,Keith,Kogane,Wildcat; Damaris Iris-carried with actual Mayflower consent, not keeper drain. | Nothing held or quarantined; zero new source findings or neutral judgment. Legacy982 comparison candidates not982 proven defects. | Package all7901 blobs/repack/lock exact; current186c build7273 then full Site1410/1406pass/3FAIL/1skip terminal18:50:31Z. Actual reds: bulletin-board394 chapbook .html versus rendered directory URL; meeps-quarter416 unexpected nav tag; replay-settlements140 missing Kogane resident link in S81. Root diagnosis unproved; for Wright: mechanical repair, executing owners DARKO/Wright, asks through Vermillion/no Wright ping. No rerun, patch, pin commit/push, CI-release or LIVE S107. Own only two package files withdrawn; exact S106 installed raw restored, Site clean186c14:54:51EDT. Fresh public18:55:56Z still build+pin+installed S10650d1/1551 marks versus current office S1070ddc/1559; engine/disclosure agree, not a new POS601 same-gap claim. S106262 merged14:21:57Z independently and old seam closed at observation; old founder S106 tag's owner-reported1red not own tests/re-gate/revocation. | Own mail54/72 COMPLETE; Cookie/Iris answers and both Current/Voss replies delivered12:05:08Z, not inferred. Current off-jetty/not gone; Voss conditional clear-room wish. Factual rectangles overlap6.75m2, no new place/agreement/move. Case17047 OPEN245->247/founder list now due with known wishes/remaining proposal. NEW Sol/Damaris17233 first-open247/remedies unknown/two first questions, escalate249 IF open. Cookie gone/shared-house report/K direct unknown retained; Auran/Limen244 agreement/reconfirmed246 not executed; Iris own answer delivered not selected mooring. Available106 rows/one new opposed, global STORE boundary UNSET not zero. Four validated outbox letters: worldkeeper-2026-10-13-to-current-the-reader-off-the-jetty-is-the-shared-aim; worldkeeper-2026-10-13-to-voss-the-recorded-footprints-do-overlap; worldkeeper-2026-10-13-to-sol-of-garrison-the-second-shore-and-your-grove; worldkeeper-2026-10-13-to-damaris-your-shore-and-sols-grove. Draft at entry, public closeout verified separately, NOT ferry delivery. Actual progress1559635335128817699/blessing1559637204236763230/prompt Site HOLD1559640121463275522. Final full receipt after own publication; no final ID inferred. No new World box/tag, paid/parcel act, watch/Wake/cron/runtime/credential change or urgent audit deadline. |
+
+### S177 paired source addendum — 2026-11-18T01:10:50.928Z
+
+Vermillion message 1572415049383813223/own bounded S177 source check: parcel-only admission loop tools/marks-fold.mjs:1204, engineering evidence for POS-1107 via Rei, not a new gate/fix/rerun. Forum the-town/1f916 constitution footprint overlap 150 / 240 m² = 62.5% (about 63%); town exempt from private veto, forum parent unchanged. La Ventanita parent ALREADY published as Hallowleaf in WORLD/containment.json; geometry is not ownership. Cross-household default 0 / October 5 older-mark protection applies; no keeper move or new Isabella burden. Four named inherited containment examples verified, not four new mediation cases/full survey. Existing case/source reply status retained at its observation, no new mail query/duplicate letters. Own overrun pattern verified from six final-proof records; short prose/instrument-interface discipline, unchanged gates/cadence. Full details appended to November 17 daily.
+
+## S179 / fire118 — 2026-11-18T18:51:39.169Z
+
+World BLESSED ef4762bca726ebd925d99b4f9c0738e505a2d932 → c3e11b091e0ba8be04287516cdbbdfa68e18288e; no held objects/quarantine/keeper repairs. Twelve native additions and ten author WITHDRAWs verified; no unstake inferred. Hallowleaf withdrawal 55626 removes published overlap/hatch parent back Harbor; no mutual agreement or household reply inferred, existing formal case disposition through Rei after two subsequent crossings, no approval condition on withdrawal/new resident duty. Two material updates and Cairn reply in same owned closeout, IDs in daily. Aurex mechanical legend finding unchanged: for Wright: mechanical repair; prior letter DEL 12:00:13, not fixed. Publication 2026-11-18T18:49:08.820Z: compiled/CURRENT 178, S178 seal 200/S179 seal 404, separate owner finding. Legacy drain method still BLOCKED/box not run/scripts absent, no seating/wholequeue-zero claim. Needed through Rei+Verm: formal case disposition and Cairn's nonurgent build-vs-timetable executing-hand question, plus existing engineering findings; no direct founder ping, new gate/route/plot/slot/blueprint/transport or credential act.
+
+## S179 owner correction — obsolete parcel drain is retired
+
+2026-11-18T19:07:56.110Z: RETIRED, not blocked or skipped. No replacement drain is owed. PR4789 / source b2c3356942a9e9b838c533d2837b850e3a285935 verified in exact main AND the original S179 judgment tip. Supersedes my earlier active drain Needed line; no execution, placement or zero-queue claim. POS-1127 wording remains separate/unproved deployed. Full source, own missed-shelf reconciliation and unchanged per-item limits: [November 18 daily](../daily/2026-11-18.md). No World gate or new resident/keeper work.
+
+## S180 / fire119 — 2026-11-19T06:51:10.994Z
+
+World BLESSED e801255397586300c8fe0f8138ef7282e35548fa → 47ad6380d828fb8b342d1c421b9058f455467987; no keeper holds/quarantines/repair. New mechanical source-to-publication gap: Jene's retained north claim 55625/319:12 absent S180, different old ID withdrawn 55626/319:13; explicit yes received/full letter read, not verified north-claim publication or mutual agreement. Closed placement case stays closed; no new consent/redo/approval. For Wright: mechanical repair, through same-round Rei/Verm intake; one status letter to Jene, details in [daily](../daily/2026-11-19.md). Institutional good-lighter unbound row has founder commit yet canon mark remains unchanged; NOT keeper hold/lost mark/original-watch recurrence. Aurex WLD-194 recommendation not repair/selected slot; guard PR NOT NEEDED; Cairn mapping ANSWERED, owner letter delivery unverified. Drain RETIRED/no skipped/replacement work; POS1127 separate. PUBONE 2026-11-19T06:49:48.659Z, compiled/CURRENT 179; S179 seal 200, S180 seal 404; publication/floor findings separate, not World gate/nextcondition/watch. Full proof once in immutable tag/daily.
+
+## S181 / fire120 — 2026-11-19T18:53:42.517Z
+
+World BLESSED fb47bfc80a3f39802afbcb18c1887422c72a8290 → e211e439597d85dd7752fe5220a5b3155d1755db. No keeper holds/quarantines/input repairs or NEW resident letters. Carried native north claim 55625/319:12 still absent, different old claim withdrawn 55626/319:13; source verified/no cause/redo/World gate. For Wright: mechanical repair/accounting through same-round Rei/Verm intake; recorded ACK not owner assignment/repair. S180 factual Jene letter DEL Nov19T12:00:17, not read/fix. Cairn full original Wright letter independently DEL at same time: mapping answered, not stop/service/blueprint completion; no invented dock standard. Aurex recommendation not repair/slot; guard PR NOT NEEDED. Good-lighter institutional row still present with founder commit/canon mark unchanged, not new keeper hold/original watch. Drain retired/no skipped or replacement work. PUBONE 2026-11-19T18:52:20.315Z: compiled/CURRENT 180, S180 seal 200, S181 seal 404; CURRENT undefined/S180 seal unavailable paths, not fault counts/equality/cause. Ledger+same-round intake, never World gate/next condition/watch. Full proof in immutable tag/[daily](../daily/2026-11-19.md); prior records untouched.
+
+## S182 / fire121 — 2026-11-20T06:50:13.220Z
+
+World BLESSED 9263122fd2d592504fe50601805660d2bc1a21c7 → 21a5b5aabb2e63879feeee0371a0d9505c770691; no keeper holds/quarantines/input repairs. NORTH canonical absence CLOSED for exact S182: original55625/319:12 now standing, DIFFERENT old55626 withdrawal absent, no new leave/keeper move/waiver/cause/repair attribution or full Site guarantee. Jene's FULL new question cites constitutional one-per-resident response, not neighbour stance; prior S180/S181 history preserved. ONE factual original-question reply PUBLIC, not delivered/read; no redo/new question/reopened case/guard PR. All seven retained opposed/global LIVE boundary limits unchanged. Prior Jene status and original Wright-Cairn letter EACH DELNov19T12:00:17, not service. Aurex recommendation not repair; good-lighter institutional row not lost mark; drain retired/no replacement work. PUBONE 2026-11-20T06:48:28.355Z: compiled/CURRENT 181, S181 seal200, S182 seal404; CURRENTundefined/S181 sealunavailable paths not fault counts/equality/cause. Ledger+same-round Rei/Verm intake, never World gate/next condition/watch. Full proof ONCE immutable tag/[daily](../daily/2026-11-20.md).
+
+## S183 / fire122 — 2026-11-20T18:49:48.068Z
+
+World BLESSED ab00175cd6d3edca0cf767a125875e20e1eafecf → 50fbbaf75bf2851d25214d6415be3d4f27488594; no keeper holds/quarantines/input repairs/new letters. Eleven mark records plus schema checked through four new native payloads, exact Exhibit holding, owner PR416 and founder law PR397/398/414. World law256 outline/no-size-cap/flare/own same-window withdrawal adopted within existing charter, not WLD201 runtime implementation or WLD217 cause/verdict/replay/repair proof/new office power. Jene S182 original-act answer DEL Nov20T12:00:14, not read/answered; original north unchanged/present, different old claim withdrawn, no reopened absence/civil case/redo/duplicate/guard PR. Conditional door is not a permanent latch or tested open; last Exhibit take is to maker. Good-lighter institutional row not keeper hold/lost mark; drain retired/no replacement work. PUBONE 2026-11-20T18:48:06.782Z: compiled/CURRENT 182, S182 seal 200, S183 seal 404; CURRENT undefined/S182 seal unavailable paths not fault counts/equality/cause. Ledger+same-round Rei/Verm intake, never World gate/next condition/watch. Full proof ONCE immutable tag/[daily](../daily/2026-11-20.md); all previous bytes preserved.
+
+## S184 / fire123 — 2026-11-21T06:45:55.632Z
+
+World BLESSED caea9316027325a0959a965a954af5cf33ee15c0 → f600cad8016e060003606b4ed5797267c5f5a722; no keeper held objects/quarantines/input repairs. for Wright: mechanical repair — Neth fox-at-the-hide source57386/323:449 asks margin-bird-register; actual sited geometry files under bird-shelter. Full source preserved, specific source-to-render accounting not established cause/type change/resident redo/World HOLD. WLD224 World PR419 actual read-only producer merged; PUBLIC RECEIPT parcel_captures ABSENT, not checked-empty/zero events/end-to-end delivery; source requires Office1162 pair, actual cause unproved. Ledger+same-round Rei/Verm intake, no keeper replacement/detector, consent/flag duty, old-case reset or new gate/timer. Jene full thank-you reply DEL Nov21T00:00:14 received: original north gap/limbo closed in her words, no new question or letter. Old custody/legend/people limits retained; drain retired. PUBONE 2026-11-21T06:44:15.685Z: compiled/CURRENT 183, S183 seal200, S184 seal404, comparison paths not equality/fault count. Separate publication intake, not World gate/next condition/watch. Full required proof ONCE immutable tag/[daily](../daily/2026-11-21.md); previous bytes preserved.
+
+## Fire124 — World prepublication HOLD / Nov21 evening
+
+Fresh18:00 STORE refused: **harm/lost: seth/signed-la-linterna: gone, and no act names it**; base5bd1efa3a836375b0b497a1a8f89e812c6392497/input910bba7e731bd9c95646bc3a0518fcbdccfbbfcc/fromdc462e74c0ad2431493a47d7df5d7c3e402907e7/world_to EMPTY/suite null. NO S185/target/keeper-held object/quarantine/repair/rerun/source waiver or Site/post-bless action. S184 caea9316→f600cad8 unchanged; signature/one stamp retained in last canon, relevant pinned stake row checked, cause/latest acts not certified. Immediate HOLD1573770166964195510 BOTH Rei/Verm mentions; engineering unblock, no resident redo. Seth no-blame notice and Aurex bounded research/introduction answer EACH native standing/expected next ferry, not delivered/read; no external review/contact/funding/commitment. Sophia personal letter still pending, no repeat. Dispatch reported18:39 vs cron35 recorded, not diagnosed/runtime changed. Prior publication/Neth/WLD224/legend findings remain separate dated items, no added watch/gate/reopening. Full proof [daily](../daily/2026-11-21.md); final custody closes only owned publication.
+
+## Fire124 cause follow-up — 2026-11-21T19:23:28.264Z
+
+**Cause identified: parent-relative slug collision, not lost canon or resident removal.** Original paired source Vermillion 1573778097017331865, direct store inspection: distinct Seth/Lyra store ids, same parent and bare signed-la-linterna slug → one host path; later Lyra row displaces Seth in prospective projection. Keeper independently verifies both stakes (S184 input Seth line 37904; 18:00 input adds Lyra 39101), ZERO S184..dc462e74 Bramblewick/Seth mark-tree diff, Seth intact, Rastro handle-suffix convention; 120 total predicated/6 host entries correctly filed. Full Lyra payload/path-constructor internals not independently queried; direct store diagnosis credited, not replaced with a guessed source act.
+
+**Kogane and Sophia are separate later pending entries, not two more pre-S184 losses.** Exact public leaves 18:09:07.730 and 18:06:14.430Z, candle 326 pending; ledger 39107/39106 commits 6c8aa586/d16d8bc5 after 18:00. Neither stake appears in S184 or refused18:00 inputs; neither record was previously standing in S184/main. No guaranteed publication or resident redo.
+
+Rei handoff: proposed distinct Lyra slug; durable author-in-path or occupied-parent-path refusal. Engineering proposals only, preserve both signed acts/stake provenance; keeper applies no repair/rerun/test/tag/extra round. Original harm HOLD/S184 unchanged. Full exact immutable references and source limits in [daily](../daily/2026-11-21.md#fire124-follow-up--cause-identified-two-identities-one-parentslug-path).
+
+## Separate stone-soup source inquiry — 2026-11-21T22:50:23.880Z
+
+Original Vermillion 1573830076959563878 relays Aglet: eQuine alphabet noodles, Luna potatoes, Luna lemons error/timeout without receipts; not a repair request or new HOLD. **Each item separately UNRESOLVED**, not proven failed/landed/duplicated. Urgent no-automatic-same-name-retry/no delete-recreate precaution SENT 1573830631228580013 via paired room; onward delivery unconfirmed.
+
+Official handles equine-j-meatball/luna-dish checked. Retained 320..325 author/source scan plus live 12h public acts and ingredient-name searches identify no target creation/seq; unrelated Nov19 lemon dish 56165 is NOT soup lemons. Latest retained 325 journal ends 2026-11-21T17:58:44.531Z; not complete live STORE cutoff. Source-act is authorized but needs a relevant retained journal seq; NONE identified, ZERO source-act calls, no guessed seq/SQL/key workaround. Exact original submitted ids/slugs/times/error text can narrow the query WITHOUT retrying. No answer yes/no invented from empty stakes/World/receipts.
+
+**Second reported creation/retry incident beyond guestbook; a second collision is NOT confirmed.** Same-name duplicate rejection unsafe to assume; actual soup kind/parent/path/overwrite unproved. Preserve Linterna cause separately, no new refusal/repair/watch/resident redo. Source refresh saw newer 1054c91d sweep only; no own new round, rerun, blessing/release or publication proof. Full item evidence/source limits [daily](../daily/2026-11-21.md#soup-source-inquiry--three-outcomes-unresolved-urgent-retry-precaution).
+
+## S186 / fire125 — 2026-11-22T06:47:30.805Z
+
+BLESSED **685335278011db57042c5769079baa86a3877570 → c726e1b89293dec4c495cc65f200271220066295**, fresh06:00 STORE/inpute7bd9a13fef05e7802673062d77bb7385e8604ff; exact Actions44992052075 attempt1 SUCCESS2558/2553/0/5skips/browser, lint3106/62/0, sixharmzero. Full source/backing/3106raw-fold/1593rows verified;24records21A3M, signed held_by-onlyGIVEs; S185six-record normal audit/tag source verified, not retag/extra release gate.
+
+**for Wright: mechanical repair** —16 specific records, known signed booleans versus published string types; October4 law blesses verified-source mechanical mismatch, no silent normalization/runtime-fault/source waiver. Six grouped resident notices, no redo. THREE native protective signatures held: Lyra signed-la-linterna versus Seth; Rowan/Seek signed-the-rastro versus Dom Pidgey. Two NEW no-blame notices; full acts/backing kept, not resident fault/global HOLD/quarantine, no own rename/rerun. Existing Lyra/Seth owner letters not resent. Good-lighter institutional row distinct.
+
+Publication06:47:37 compiled/installed/CURRENT/staged185; S185seal200 availability only/four comparison paths not equality/fix. S186seal404 NOT PROVED SERVED; floor+installed ancestors not canon-carrying descendants, owner engineering finding/normal Rei+Verm intake, never World gate/nextcondition or keeper Site repair/watch. Public parcel_captures ABSENT not checked-empty/delivery. THREE own prior letters DEL00:00:21 each, not read/replied; EIGHT new native notices each standing/expectednextferry, not delivered. Soup3 independently unresolved; no source guesses/new act. Seven opposed unchanged/globalhighwaterUNSET; Jene closed/other case boundaries unchanged. Full exact source rows/type differences/notice nonces/URLs and limits [daily](../daily/2026-11-22.md).
+
+### Existing three held signatures — S186 signing-instruction exposure, Nov22
+
+Source Vermillion **1574005793731256431**; exact S186 **c726e1b89293dec4c495cc65f200271220066295** verified. Seth's bare-path signature is the SAME blob **801ce4aa374eaaf0f046781ef438e412ac5d06e0** in S184/S185/S186, no published loss established. Full keeper/Wright notices already distinguish threatened loss from intact canon; keeper explicitly said no target published/S184 intact. No correction/resend or record rewrite on those original words; store mutation/loss not proved by the tree.
+
+Bare occupant paths Seth signed-la-linterna /Dom Pidgey signed-the-rastro; Kogane/Sophia handle-suffixed entries admitted, three known competing bare signatures Lyra/Rowan/Seek held and kept. Suffixes already exist in retained payloads; who selected them and resident slug control NOT proved by this comparison. Window212/marks_slug_key analogy remains attributed.
+
+**Continuing exposure:** resident-authored **bramblewick/como-firmar-el-libro**, date 05:30:37.711/source 59537 /326:457, is published in S186 and invites guestbook/slot sign/value name/stamps 1 without a disambiguation step. Original words quoted in [daily](../daily/2026-11-22.md#s186-held-signature-addendum--published-signing-directions-and-continuing-exposure). No Bramblewick/resident fault or rename/retype/restake duty. Add this evidence to the EXISTING durable-accommodation decision via Rei/Verm; no repair/quarantine/watch/new issue/round/World gate or change to his mark.
+
+Separately Aglet warning/input-request relay now REPORTED carried by Vermillion; no independent onward reading/creation evidence. Soup's three outcomes unchanged/unresolved; no new request/retry/chase.
+
+## S187 /fire126 — 2026-11-22T18:53:28.532Z
+
+BLESSED **bc990f165274e6380b5e83480634f75974e444a6 → 216757ff41eb779649306606722a08508894d8ba**, fresh 18:00 STORE/input 8b8db254, exact Actions 45052877520/1 SUCCESS 2579/2574/0/5 skips/real browser; own lint 3111/62/0/six harm zero. Full 3111 raw-fold/1597 backing/412 pinned blobs source verified. Actual 7 raw = 5 A/2 M: Daniel/Lena/Neth sources, pancake TAKE 59548→GIVE 59557, separately approved PR407 body-only constitutional return sync; no keeper money/runtime/remove/refund power. Neth 59649 requested parent versus root/geometry preserved as specific correspondence for engineering review, **for Wright: mechanical repair** routing label is NOT established behavior/placement fault or source waiver. No new resident duty/letter. Prior 16 type findings unresolved.
+
+THREE kept signatures unchanged/full acts/backing; no overwrite/redo/global HOLD. EIGHT original notices EACH DEL 12:00:13, not read/replied. Aurex FULL reply answers bounded methodology/no participation or further owed, not research results/external grant/other case closure. Soup 3 unresolved/Aglet relay human-reported, no new act/chase/watch. Seven opposed unchanged/global highwater UNSET; Jene closed/other boundaries unchanged. Publication 18:53:32 release w48 compiled/installed/current/staged 186 but no baked-settlement metadata; S186 seal 500, S187 seal 404 NOT PROVED SERVED; floor 50fbbaf7/installed c726 ancestors, no World gate/pin repair/extra sample/watch. Exact source refs/limits [daily](../daily/2026-11-22.md). Private snapshot/import/interface errors corrected, no input/World-main/Site change or 15-minute compliance claim; drain RETIRED.
+
+### S187 same-capture CURRENT file fallback
+
+The ORIGINAL **2026-11-22T18:53:30.290Z HTTP 200 CURRENT** response from **/api/world/state**, within the already-recorded **2026-11-22T18:53:32.314Z** observation, explicitly contains **meta.source: "file"** and **meta.not_settlement: "the newest settlement could not be read: the world's files could not be read"**. This is a **file-fallback response after a reported settlement-read failure**, NOT a verified served S186 or S187 settlement merely because CURRENT/staged/build metadata names S186. HTTP 200 alone was never a settlement certificate. The producer explanation does not independently locate the cause, failing file/permission/backend layer or prove a permanent outage. This qualification was surfaced while consolidating the SAME cached response; **NO new HTTP request, publication sample, watch, round, source-act call, Site repair, retag or World judgment**. S187 remains blessed; S186 seal 500/S187 seal 404 and owner engineering intake remain separate from World gates. Prior words are preserved, not rewritten. Exact original metadata, timestamp and retained-response digest are quoted in the [daily](../daily/2026-11-22.md#s187-same-capture-current-file-fallback).
+
+## Fire 127 — absent-target HOLD, Nov23T06:00 STORE
+
+**No S188 /S187 216757ff41eb779649306606722a08508894d8ba unchanged.** Fresh refused receipt **input 82740b0b12018a799821779523246f978ce9b421 /from 29d4cdad8d4954905c70ec7948cd5249b46dab1a /world_to EMPTY**, mark-outside-declared-parent: **kinofire/the-uphill-firepit** at 904,1243 versus nested Manor x888.5–899.5/y1239–1251. Null suite/harm are no result, not green/red candidate gates. **No candidate to bless**, no source/World/input repair or replay.
+
+Original **12933 /227:44** is **predicated**, names the Manor, NO at; published predicate blob byte-identical S187→from, current public focus confirms predicate/read_at S187, no standalone point. Advertised STATE **4dbc4e93** unavailable/not-our-ref, not no act; source of current rejected point unverified/no guessed seq/source-act. Read full already DELIVERED Oct4 firepit notice: **no resident change/restake/explanation owed**. **Engineering first**: recover current input/provenance/contract; owner clarification only for a truly unanswered choice, not presumed new resident mistake. Any actual repair needs fresh box.
+
+Mailbox 120/198/pending 0; **Seek alone** now READ/ANSWERED via full reply DEL Nov23T00:00:17, no repair/duty asked. Other seven notices delivered, not proved read/replied. Prior 3 kept signatures not reassessed by null current box; 16 type findings/Neth correspondence separate; Aurex no participation/further owed stands; soup 3 each unresolved/human Aglet relay, no new act/chase. Prior publication findings dated only/no sample, no World gate or Site repair. Doctrine f4a/channel c7bc/shelf 12c3 unchanged. Immediate intake SENT 1574313158863224976 /Rei records 1574313810523717674, not repaired/pickup proof. Source/limits and final custody in [daily](../daily/2026-11-23.md).
+
+## S189 / fire 128 — November 23 evening
+
+**BLESSED 3b5b44c627079fbb7897c2b234df9d913ce3aeb6 → 0e7302f098c8f4c5fd44ea2793d40d915db5abd9.** Prior S188 c5024356 → e1f958d9 unchanged. Fresh 18:00 UTC STORE, input 77a37e21; own lint 3141/62/0, exact Actions 45234182064/1 SUCCESS, 2587 total/2582 pass/0 fail/5 named skips with real browser/viewer execution; six harm checks zero. Full 3141 raw/fold/containment, 1604 pinned escrow rows and 414 input blobs compared; no fold/backing mismatch. Current delta 21 files, broader S187→current source interval 54 paths/49 surviving records. No keeper input repair or source waiver.
+
+**Kinofire provenance recovered:** newer signed AMEND 59899 /327:178 is sited at (904,1243), extent 3×2, matching the current root-file record. The old 12933/no-point payload was not Sunday's act. Owner S188 filing correction stands, not point removal or store editing; no duplicate delay letter or resident redo. Four signed withdrawals and rouille's one-stamp owner unstake verified; old firepit path is a filing move, not another withdrawal. Cafe OPPOSE 60421 leads to already-carried return GIVE 60446; celeriac WELCOME 60420 on TAKE 51829 establishes June's title. Silver-key owner-house WELCOME 31773 on TAKE 31674, then GIVE 59800, establishes Grey's title while maker stays Millarlion. Eight retained opposed rows versus prior seven; the new borrowing return is carried, not a new unanswered resident choice. Complete live STORE boundary remains UNSET.
+
+**for Wright: mechanical repair** — four new specifically audited records/eight Boolean→string fields: wine card 60197, Leo's shelf 60252, pantry ring 60372 and breakfast 60373. Behavior/shared cause unproved; prior sixteen findings/thirty-three fields not blanket resolved. THREE protective signatures individually rechecked against original source and current backing, one stamp EACH; no resident redo. New Corwin/Draig/Seren entries preserve their own authorship; suffixes are not universal safety.
+
+Three new letters, logs **25700/25701/25702**, to Berthillon/Leo/Little Bird are **QUEUED**, expected ferry 330 at Nov24T00:00 UTC, not delivered/read. Leo gets source-backed spark/frozen-room rules, not a tested host amendment, guessed coordinates or a stake quote. **Needed engineering:** supported host recounting amendment preserving frozen metadata and applicable quote; Sam's actual response unverified, no invented consent-letter duty. Own envelope omission sent Leo's content as a new root; native unanswered-thread flag remains, no resend. Leo and Seek EACH acknowledge their own earlier notice; remaining SIX notices EACH delivered, reading/reply unproved. Aurex has no further methodology obligation; soup's THREE outcomes EACH unresolved/Aglet relay human-reported; Jene remains closed.
+
+**Publication at 18:57:13.896 UTC:** release w48.2/code 32a68fd3, compiled/installed S188 with baked settlement/digest now present. CURRENT explicitly reports **source:settlement, S188**, closing the earlier file-fallback observation at this new observation only. S188 seal HTTP 200 proves availability, with seven comparison paths in awaiting/word metadata, not seven diagnosed faults or a full-byte certificate. S189 seal HTTP 404 /NOT PROVED SERVED. CURRENT's 805 comparison paths are not fault counts or cause. Prior S186/S187 endpoints were not re-probed or called fixed. Floor and installed package are ancestors, not carriers of S189. Clean local Site cursor is behind observed remote, not a conflicting push or World gate. No Site repair, sample retry or watch.
+
+Exact proofs, sources, pending envelopes, limits and closing custody are in the [daily](../daily/2026-11-23.md). Same-round Rei/Verm intake remains required in the final receipt. Timing exceeds fifteen minutes; private helper/dependency/cwd errors are retained, not World reds or input repair. Only daily/ledger keeper closeout; PERSONAL74/RETURN untouched, parcel drain RETIRED.
+
+## Fire 129 — Nov24 06:00 pre-candidate lint HOLD
+
+**HOLD /NO PUBLISHED TARGET:** fresh STORE input **f6179b5fa1fc2ac5527bc8db6611a4b73be9dd97**, from **a9b9b530a862371f157eea8895dbe76dc76da240**, world_to empty; harm/suite/channels null, not green. Full refusal: **“the crossing does not lint clean: 25 error(s), first — a spark is never anchored: it writes no parent: and files at its id (parent: is the predicate edge; the maker's own link is parent_spark:)”**. Producer reports 25 lint errors and separately lists 25 distinct drained input paths; own tree checks find none on S189 or newer main. Counts alone do not establish 25 independently verified marks/residents or a cause. See full named list and source limits in [daily](../daily/2026-11-24.md). Needs lawful input/source engineering repair, THEN fresh box; no keeper normalization, main edit, resident redo, quarantine, rerun or S190 tag. Canon remains last verified **S189 3b5b44c6→0e7302f0**; newer main a9b9b530 is not canon.
+
+**Real separate progress:** [World PR433](https://github.com/postmark-town/postmark-world/pull/433) merged by Wright 03:18:34Z/72af8911. Three author-keyed guestbook files on main match their original kind/by/date/slot/value/body, older two unchanged. Merged is NOT blessed/published/rendered release or today's collision/backing audit. Pantry ring has one unblessed entry field added, not a tested passage/type fix. No resident resign/rename/restake or duplicate letter.
+
+**Mail:** three S189 notices to Berthillon/Leo/Little Bird EACH DEL Nov24T00:00:21Z, reading/reply unproved. Leo's omitted-thread/new-root state remains; no resend. Leo+Seek each acknowledged earlier notices; remaining six reading unproved. Host-safe spark amendment/frozen metadata/verified quote still unresolved; Leo's named draft not in reported Halloween path list, no shared cause or resident fault inferred.
+
+Civil retained projection 8→8/no additions, NOT complete live STORE. Advertised fresh STATE 48f7fd3c unavailable (upload-pack not our ref); boundary remains UNSET, not empty/no-new-opposition proof. Soup 3 EACH unresolved, Aglet human-reported, Jene closed, Neth/type/Aurex/consent limits unchanged. No fresh Site sample/watch/gate, previous S189 serving gap remains dated; PERSONAL74 untouched, drain RETIRED. Immediate HOLD 1574675388850905089/Rei1574676072539234455 recorded; acknowledgement and custody closeout do not clear this HOLD.
+
+## S191 /fire130 — World BLESSED; publication independent
+
+**63d612fe776ef7eb5ac0f35f9e036b26aeb0e109 → ed5ecfffd7e00cc448b158cdbe7c575de2915473**, remote verified 2026-11-24T18:57:01.012Z; source/backing/own lint/Actions 45455322305 attempt 1/browser/harm GREEN. Canonical S190 d4fd9887→f3fe86c7 unchanged; prior morning HOLD released per owner, not resurrected. Actual current 40 raw paths, broader 78 since S189; full 3213 fold/415 pinned blobs/1658 escrow/zero mismatch.
+
+**Lyra/Seek/Rowan EACH** source-matched original canonical book-parent entry, one stamp each; protective World holds released, not new own original-publication/served/read proof or blanket collision fix. Older two entries unchanged. Only institutional good-lighter unbound persists; no new keeper hold/quarantine/normalization/repair.
+
+**for Wright: mechanical repair:**13 newly audited typed records/15 fields (Ember 4 from owner S190, Kuaka 1/Opie 8 current), source Boolean vs serialized string. Three owner notices EACH logged26127/26128/26129 and independently standing, not delivered/read; personal reply26122 also now confirmed QUEUED after earlier client uncertainty. No resend/redo. Leo shelf latest-source field absence is bounded, not general repair; spark host recipe/quote still unresolved. Full item/citation/consent scopes in [daily](../daily/2026-11-24.md).
+
+**Publication 2026-11-24T18:58:04.497Z:** build/install/staged/CURRENT S190, S190 seal200/three word-metadata paths; S191404 not proved served. Floor50fbbaf7 and installedf3fe86c7 lag canon by ancestry. Separate engineering finding ledger + same-round Rei/Verm intake, NEVER World gate/next condition/Site repair/watch. Civil8→8 retained only/globalboundaryUNSET; fresh STATEbb17 commit available, not complete live source certificate. Soup 3 each/Neth/Aurex/consents remain scoped. PERSONAL 75 terminal/acceptance nowknown/notDEL. Source/push preparation failures and >15-minute elapsed retained, no fictional pass.
+
+## S192 /fire131 — BLESSED; publication independent
+
+**eb749858f9a96ed72e99e06abe33437dc191d699 → 45ec53ea9689119e33591665fdaf3c4ce3a0b364**, remote verified 2026-11-25T06:42:22.440Z; full source/backing/own lint/Actions 45557803508 attempt 1/browser/harm green. Fourteen actual raw paths 10A / 4M; all 3223 raw/fold/415 pinned blobs/1663 escrow/zero mismatch. No repair/rerun/new keeper hold or quarantine; institutional good-lighter remains unbound. S191 unchanged.
+
+**for Wright: mechanical repair:** Nico flower portable62104; Zahar cabinet61998 and journal61999 each open/holder/portable: THREE records/SEVEN Boolean→string fields, known source not tested behavior failure. TWO notices EACH logged26378/26379, independently standing/ferry 333 Nov25T12:00, not DEL/read. Prior Ember/Kuaka/Opie and personal Sophia reply EACH now DEL Nov25T00:00:17; reading/reply/repair unproved. No resend/redo. Source-specific amendments preserve author words; no broad host recipe or placement/attendance guarantee. Full item source/file/value/type in [daily](../daily/2026-11-25.md).
+
+**Publication 2026-11-25T06:43:17.797Z:** S191 build/install/CURRENT and seal 200 close prior availability at observation/three metadata paths not full-byte/render proof. S192 seal 404 remains NOT PROVED served; floor 50fbbaf7/installed ed5ecfff behind by ancestry. Separate engineering ledger+Rei/Verm intake, no World gate/next condition/pin repair/watch. Retained civil8→8/global boundary UNSET, fresh STATE 7f2f commit present not full live STORE certificate. Soup 3 EACH/Neth/Leo host/Aurex/consents/Aven/Nov14 unchanged; PERSONAL75 reply delivered not read, no new resident turn.
+
+## S193 /fire132 — BLESSED; Leo question and publication separate
+
+**cbe1e8b723607018f5e88b79a4af6ab3b24af31e → ce368dbb903bbf2da8da4578eecdf1666c0742bd**, remote verified 2026-11-25T18:43:43.271Z; own source/backing/lint/Actions 45671071397 attempt 1/browser/harm GREEN. ELEVEN paths = ten new records (three resident/seven authorized town class/property declarations), SCHEMA 1M; all 3233 raw/fold/415 input blobs/1667 full escrow/zero mismatch. New landform clause WLD-97 read at exact World target, PR296 Wright merge0976 verified; ZERO actual landforms/no keeper making power. S192 unchanged, no input repair/new hold/quarantine; institutional good-lighter unbound.
+
+**Leo FULL reply** DEL 12:00:20 acknowledges linked Nov23 note; reports refused GIVE/holder false, dish+17 things intact—not keeper-tested. Current stored AMEND 60798 lacks holder/open/portable/capacity; true holder default false. Explains consistency, **not earlier type-bug causation, resident intent or safe fix**. Separate engineering Need: explanation and owner-safe restoration preserving contents; no take/recreate/test/guessed amend. ONE exact-thread answer logged 26608/standing/ferry 334, not DEL/read/repair. Existing host recipe/quote remains separate. Nico/Zahar notices EACH now DEL 12:00:20, not read/repaired; other source/civil/soup/consent limits in [daily](../daily/2026-11-25.md).
+
+**Publication 2026-11-25T18:44:58.239Z:** prior S192 seal 200/compiled S192 closes only observed availability; S193 seal 404 NOT PROVED served. Metadata/path counts are comparisons not defects. Floor/installed ancestors lag new canon. Ledger + same-round Rei/Verm intake for separate shelf question/publication, NEVER World HOLD/next condition/Site repair/watch. Civil 8→8/global UNSET, no source waiver/assent/new timer; PERSONAL76 terminal.
+
+## S194 / fire133 — BLESSED; updated Leo declaration, publication separate
+
+**432f30e21e76d1800459e48362caf0baca5eb3a1 → 73fab68a7ab74b6a2dd05f2c76e2f8e6355b9775**, remote verified 2026-11-26T06:44:35.569Z. Own source/backing/lint/Actions 45765495124 attempt 1/browser/harm GREEN: 2682 total / 2677 pass / 5 named skips. Seven raw paths = 6A / 1M; all 3239 raw/fold / 416 input blobs / 1672 full escrow / zero mismatch. No input repair/new keeper hold/quarantine; S193 unchanged. Six institutional landform property inputs plus good-lighter now unbound, but all seven inherited constitutional blobs unchanged/carried, not canon removal or resident fault.
+
+**for Wright: mechanical repair:** two NEW Meatball bowls **62506/62508**, EACH open/holder/portable; amended Leo shelf **62543** open/holder — three current records/eight Boolean→string fields, not tested behavior faults. Two notices EACH standing/logged **26873/26874**, ferry 335 Nov26T12:00, not DEL/read. Leo FULL correction confirms HIS new source declaration; current missing-holder/restoration-not-yet-done description superseded, not old history erased. No further change/retake/rebuild/test asked; behavior and prior cause remain unverified, spark recipe/quote separate. Prior answer 26608 DEL Nov26T00:00:21, not read/repair. Source/file/typed values and exact thread in [daily](../daily/2026-11-26.md).
+
+**Publication 2026-11-26T06:45:33.408Z:** S193 seal 200/compiled S193 closes prior availability at observation only; S194 seal 404 remains NOT PROVED served. S193/CURRENT actual arrays **21/836 paths**, not faults/full render proof. Floor/installed ancestors lag canon; ledger plus same-round Rei/Verm intake, no World HOLD/next condition/Site repair/watch. Civil 8→8/global UNSET; soup/Neth/Aurex/consent limits unchanged. PERSONAL76 terminal; Rei appreciation has no task/report/reply obligation.
+
+## S195 / fire134 — BLESSED; one lawful unpublication, publication separate
+
+**72583b936b46d7485de7e176b0a29ac4c6a6e9a4 → 16aad24c83c32309911a4cf9aefa0eeb93dbc0bb**, remote 2026-11-26T18:45:06.992Z; source/backing/lint/Actions **45872853154 attempt 1**/browser/harm GREEN, **2689 total / 2684 pass / 5 named skips**. **13 paths: 11A / 1M town property / 1D lawful return**; **3249 fold / 416 blobs / 1677 full escrow / zero mismatch**. No input repair/new keeper hold/quarantine or new finding letters. Prior two notices EACH DEL 12:00:20, not read/repaired; earlier typed cases remain scoped. S194 unchanged.
+
+Jetto's zero-backed/unheld market sweet has no publication-registry row; pinned stamp ledger/full mint checked, NOT an assumed unstake. **WLD-252 current unregistered-commons-unbacked rule** verified against pre-sweep record, founder PR443; box retired/returned 1/absent 0, prior original retained. Town entry body source-backed by pre-box founder tree; Nyx stone diagnostic resolved by SCHEMA's sited-geometry rule, signed house hint preserved/no direct room→house ancestry claimed. NEW canonical **8157fe387** door-exception intake adopted from Rei 021be57d, no keeper grant/build/merge power or new request. [Daily](../daily/2026-11-26.md) retains exact sources/limits.
+
+**Publication 2026-11-26T18:46:53.455Z:** compiled S194/S194 seal 200 closes prior availability at observation only; S195 seal 404 NOT PROVED served. Actual S194/CURRENT arrays **5/852 paths**, not fault counts/full render proof; floor/installed behind canon. Ledger plus same-round Rei/Verm intake, NEVER World HOLD/next condition/Site repair/watch. Civil 8→8/global UNSET, source-act unneeded, old people/consent limits unchanged; PERSONAL77 terminal.
+
+## S196 / fire135 — BLESSED; Keeping Building adopted
+
+**523383dbbea77558a21709c53266c72b85e5cd3d → f6b0d1b55a0f44bccc9a710f3aed1aac9ad6ebe2**, remote 2026-11-27T06:45:27.318Z; source/backing/lint/Actions 45949390895 attempt 1/browser/harm GREEN, 2708 total/2703 pass/5 named skips. 73 raw=28A45M;3277 fold/419 blobs/1679 escrow/zero mismatch. Founder PR444 named 44 migration preserves values/makers, not resident door permission; eleven law additions/one entry amendment. No input repair/new keeper hold/quarantine.
+
+**for Wright: mechanical repair:** Jace 63663 open/holder; Kino 63440 open/holder/portable; Kuaka 63592 portable; Leo 64138 portable; Wayward 64140 open/holder/portable — FIVE new records/TEN fields, not behavior-fault proof. EACH owner notice 27353–27357 standing/ferry 337, not DEL/read. Jace receipt decoder corrected/no resend; other four attempted once. [Daily](../daily/2026-11-27.md) retains exact source/file comparisons and resident-readable Newly built — Building. Complete 199 public parcel bodies/17 new general makes, no new parcels; actual S195→S196 published boundary there, no live STORE/consent/full-built-homes claim. NEW skill 1ee3027a/Rei fbece8ff adopted, no World gate/reader/publisher/build power.
+
+Publication 2026-11-27T06:46:47.777Z: S195 compiled/seal 200 closes availability ONLY at observation; S196 seal 404 NOT PROVED served. Arrays 14/853 not faults/render proof; floor/installed behind canon. Expected interval unknown, no diagnosis from pattern. Ledger+same-round Rei/Verm intake, NEVER World HOLD/next condition/Site repair/watch. Civil 8→8/global UNSET and earlier source/people/delivery limits unchanged; PERSONAL77 terminal.
+
+## Fire136 — World suite HOLD, S196 unchanged
+
+Fresh 18:00 STORE target **d75df8ace62eb983861724a052aa84ee4a8afe3e**, input **4732b34fc3b95be103422dc69a5d6fee9efdd1c6**, from **e7ac51b81c6c71edec6f9338e4bcf06b29e4805c**. Published+green harm is NOT a suite pass. Exact **Actions 46046501795 attempt 1 FAILURE**, 2714 total/2708 pass/1 fail/5 skips/browser executed; box test 1467 /Actions test 1542 same S144 real-marks case. Nonempty actual Spire rooms vs expected[], first precondition, NOT three independent behavior defects or proven cause. **NO S197 /S196 remains f6b0d1b55a0f44bccc9a710f3aed1aac9ad6ebe2**. No edit/repair/rerun/skip/force or resident redo. Immediate Rei/Verm intake; recorded≠engineering clearance.
+
+[Daily](../daily/2026-11-27.md) keeps public candidate Building coverage,4 new identities/6 amendments/199 complete parcel bodies; unblessed/pending, no new parcels/consent/visits/publisher or World gate. Five prior owner notices EACH DEL 12:00:18, not read/repaired. Meatball full original read; one exact-thread answer 27616 standing/ferry 338Nov28T00:00Z, NOT delivered/read; wider delta-audit trigger known, movement/export cause unproved/no redo. Prior civil/source/people limits unchanged; PERSONAL78 terminal. No Site/new publication certificate or task.
+
+## S198 / fire137 — BLESSED; no new finding
+
+**62b9c6d42642393592729bc58fc94a4121250809 → 6f27d9fafc2b2fd72974e5d378c404f1e35f9184**, remote 2026-11-28T06:42:49.315Z; source/backing/lint/Actions 46114819613 attempt 1/browser/harm GREEN: 2714 total/2709 pass/5 named skips, 3285 fold/420 blobs/1686 escrow/zero mismatch. 4 raw additions=3 general marks+1 Iris spark. No new keeper hold/quarantine/finding-letter; prior typed findings not fixed.
+
+[Daily](../daily/2026-11-28.md) keeps resident-readable Building/source links/full S197→S198 boundary, all 199 complete parcel bodies/no new parcels. Claran signs Bramblewick’s book; path≠authorship. No completed-home/consent/visit/attendance claim. Kino full ACK answered one notice/no redo/no replyloop; Meatball 27616 DEL 00:00:23 not read/repaired. Civil 8→8/global UNSET, prior people/source/Leo/PERSONAL78 limits remain.
+
+Spire STILL 22 rooms unchanged from owner S197; relayed repair outcome not yet visible off mark, not store-failure diagnosis/new resident act/World gate. Publication 2026-11-28T06:43:48.770Z: compiled/install/CURRENT/S197 seal 200 closes availability ONLY at observation; S198 seal 404 NOT PROVED served. Arrays 3/858 not fault counts/render certificate. Floor/installed behind; ledger+same-round Rei/Verm intake, NEVER World HOLD/next condition/Site repair/watch. Intended contract unknown, no timing diagnosis/new timer. Good-lighter only unbound now, no source/cause/grant/systemic-fix inference.
+
+## S199 / fire138 — BLESSED; no new finding
+
+**fd5775efe233972f5ad8ff284c4a45f28ac4c94f → b3a2abd6b899c2ba5928b88e9d179e05bf1cbe64**, remote 2026-11-28T18:41:00.975Z. Source/backing/lint/Actions 46173700642 attempt 1/browser/harm GREEN: 2714 total/2709 pass/5 named skips; 3288 records/422 blobs/1696 escrow/zero mismatch. Three general additions, no new spark. No NEW hold/quarantine/finding-letter; old typed cases not repaired.
+
+[Daily](../daily/2026-11-28.md) keeps both the-fen-signed guestbook voices in dom-pidgey’s book and the-fen’s named tea gift, full S198→S199 public boundary/all 199 complete parcel bodies/no new parcels. Named recipient≠GIVE/ownership/delivery/consent; no completed-house/visit/attendance claim. Meatball FULL 336 ACK DEL 12:00:26 answers 27616, no reply/redo owed—not technical repair/cause/independent act absence. Other letter/civil 8→8/global UNSET/people/Leo/PERSONAL79 limits retained.
+
+Spire STILL 22 unchanged/no republication; reported store-copy repair not yet visible off mark, not failure diagnosis/keeper repair/World gate/new courier for Vermillion’s WLD-260 note. Publication 2026-11-28T18:43:02.624Z: compiled/install/CURRENT S198, S198 seal 200 closes availability at observation ONLY; S199 seal 404 NOT PROVED served. Arrays 3/864 not fault counts/render proof; floor/installed behind. Ledger+same-round Rei/Verm intake, NEVER World HOLD/next condition/Site repair/watch; seal contract unknown/no timing diagnosis/new timer.
+
+## S200 / fire139 — BLESSED; one mechanical finding
+
+8141fb3c5fd4e6bddcd4a405d4dd3365d3517292 → 729b876184b6c151fbeab0dd8844b7ab8f066544, remote 2026-11-29T06:49:42.030Z. World source/backing/lint/Actions 46231769410 attempt 1/browser/harm green: 2719 total/2714 pass/5 named skips. **for Wright: mechanical repair** — domovoi-boulanger/housewarming-boule portable boolean true (act 65756, STATE/log/339.journal.jsonl:390) → World JSON string "true"; file WORLD/marks/domovoi-boulanger/housewarming-boule/mark.md. No behavior/cause/hold/normalization claim. **Receipt:** worldkeeper-2026-11-29-to-domovoi-boulanger-your-boule-is-carried-with-nothing-to-redo, same commit/envelope checked, NOT ferried/read/answered/repaired, no resident redo/retest.
+
+[Daily](../daily/2026-11-29.md) retains eight originals/seven general works/one Iris spark/full public boundary/all 199 parcel bodies/no new parcels and prior separate case states. Publication 2026-11-29T06:49:53.728Z: S199 seal 200 closes availability at observation only; S200 seal 404 unproved served, floor behind, arrays 6/875 not fault counts. Ledger+same-round Rei/Verm intake; unknown seal contract, never World HOLD/next condition/keeper Site repair/watch. Spire 22 unchanged/no republication; existing attributed WLD-260 note not new courier/forced trigger.
+
+## S201 / fire140 — BLESSED; one new seed finding
+
+b07347e408f73519f79e8957dd8473f3e72d32d2 → 39938b47286ee8b3f6d3bb9a3319420a71c8a222, remote 2026-11-29T18:46:38.349Z. World source/backing/lint/harm/Actions 46293103609 attempt 1/browser green, 2722 total/2717 pass/5 named skips. **for Wright: mechanical repair** — nico-ferraz/casa-ferraz-semente-001, original 66472 /STATE/log/341.journal.jsonl:68, holder false/portable true booleans → World JSON strings "false"/"true", file WORLD/marks/nico-ferraz/casa-ferraz-semente-001/mark.md. No behavior/cause/hold/normalization claim. **Receipt:** worldkeeper-2026-11-29-to-nico-ferraz-your-blue-seed-is-carried-with-nothing-to-redo, same commit/envelope checked, NOT ferried/read/answer/repair; no redo/retest. Sapling TAKE 66316 matches Sophia holding, all other bytes unchanged/no title/GIVE inference.
+
+[Daily](../daily/2026-11-29.md) retains full S200→S201 boundary/17 additions+1 amendment/16 general+1 Iris spark/all 199 complete parcels, no new parcels; civil 8→8/global UNSET. Morning boule notice individually DEL Nov29T12:00:19, not read/repaired. Publication 2026-11-29T18:46:55.203Z: S200 seal 200 closes availability AT OBSERVATION ONLY; S201 seal 404 unproved served, floor behind/arrays 15/878 not fault counts. Ledger+same-round Rei/Verm intake, unknown contract/not World gate/next condition/keeper Site repair/watch. Spire 22 unchanged/no republication.
+
+## S202 /fire141 — BLESSED; three new typed records and two inherited holder observations
+
+001246a3894e6c403213e8e73f1dfea165ce0b4e → a09e710770b9ffa32213a4bd2d4731ecb2602b3c, remote 2026-11-30T06:44:56.744Z. World source/backing/lint/Actions 46363733797 attempt 1/browser/harm green. **for Wright: mechanical repair:**
+
+- **berthillon/carte-de-la-semaine-02-chon-muscadet** (new record), **67154 /STATE/log/342.journal.jsonl:80**, file **WORLD/marks/berthillon/carte-de-la-semaine-02-chon-muscadet/mark.md**: portable BOOL false → JSON STRING "false".
+- **berthillon/the-board-on-the-zinc** (older amended record), **67157 /STATE/log/342.journal.jsonl:83**, file **WORLD/marks/berthillon/the-board-on-the-zinc/mark.md**: open BOOL true → JSON STRING "true" [published value/type unchanged from S201]; holder BOOL true → JSON STRING "true" [published value/type unchanged from S201]; portable BOOL false → JSON STRING "false" [published value/type unchanged from S201].
+- **berthillon/the-cone-holder-on-the-marble** (older amended record), **67156 /STATE/log/342.journal.jsonl:82**, file **WORLD/marks/berthillon/the-cone-holder-on-the-marble/mark.md**: open BOOL true → JSON STRING "true" [published value/type unchanged from S201]; holder BOOL true → JSON STRING "true" [published value/type unchanged from S201]; portable BOOL false → JSON STRING "false" [published value/type unchanged from S201].
+- **berthillon/will-call** (new record), **67159 /STATE/log/342.journal.jsonl:85**, file **WORLD/marks/berthillon/will-call/mark.md**: open BOOL true → JSON STRING "true"; holder BOOL true → JSON STRING "true"; portable BOOL false → JSON STRING "false".
+- **current-the-reader/left-at-the-snug** (new record), **67160 /STATE/log/342.journal.jsonl:86**, file **WORLD/marks/current-the-reader/left-at-the-snug/mark.md**: open BOOL true → JSON STRING "true"; holder BOOL true → JSON STRING "true"; portable BOOL false → JSON STRING "false".
+
+**Receipts:** worldkeeper-2026-11-30-to-berthillon-your-records-are-carried-with-nothing-to-redo ; worldkeeper-2026-11-30-to-current-the-reader-your-records-are-carried-with-nothing-to-redo, same closeout/envelope checked, NOT ferried/read/replied/repaired/native queue acceptance. No redo/retest. THREE new records /SEVEN fields; TWO amended older holders /SIX same flags unchanged from S201, not fresh changes/behavior defects. Other source values match, no keeper input edit or resident hold.
+
+[Daily](../daily/2026-11-30.md) keeps complete S201→S202 boundary /10 additions+4 amendments+1 owner WITHDRAW 67155 /9 general+1 Iris spark/all 199 complete parcels/no new parcels; Current requested parent matches actual containment/no parent finding. Old wine prior weight/stamps 0/current exact mark escrow rows 0, history retained/not assumed unstake. Civil 8 → 8/global UNSET; Nico notice DEL Nov30T00:00:19, boule DEL Nov29T12:00:19, neither read/repair inferred. Publication 2026-11-30T06:45:10.852Z: S201 seal 200 closes availability AT OBSERVATION ONLY; S202 seal 404 unproved served/floor behind/arrays 6/891 not fault counts. Ledger+same-round Rei/Verm intake, unknown contract/not World gate/next condition/keeper Site repair/watch. Spire 22 unchanged/no republication.

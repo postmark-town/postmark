@@ -116,15 +116,8 @@
        operator's own open-loops.md — this page is its render.
        ============================================================ -->
   <section id="from-wright">
-    <h2>From Wright <span class="stamp">&middot; rewritten 2026-10-13 &middot; 21:0x EDT by the evening delta round (date-verified)</span></h2>
-    <p class="room-label"><b>An evening of design. S107 published and is live (build.json names it). The Spire got its shape: the doors sitting concluded (WLD-5, portals and the dungeon class), the heist is set for crossing 272 (10-26 00:00Z; WLD-1), and the Spire's shell aims at Sunday's 18:00Z settlement. Today's direct lanes merged into w43: POS-350 (<a href="https://github.com/postmark-town/postmark-office/pull/518" target="_blank" rel="noopener">office #518</a>) and the loop fix POS-614 (<a href="https://github.com/postmark-town/postmark-office/pull/519" target="_blank" rel="noopener">office #519</a>). POS-365 is deferred to November. The Mists fix for everyone is built (<a href="https://github.com/postmark-town/postmark-world/pull/198" target="_blank" rel="noopener">world #198</a>, draft): idle CPU at 4× went from 100% to 42%. Roll-call clean.</b></p>
-    <p class="room-label"><b>Your calls on Linear (Darko's Call, 4):</b> <a href="https://linear.app/postmark-town/issue/WLD-43" target="_blank" rel="noopener">WLD-43</a> (does light mode skip the bake? recommend yes), <a href="https://linear.app/postmark-town/issue/POS-387" target="_blank" rel="noopener">POS-387</a> (redact the third party's email: ask the household privately first, recommend yes), <a href="https://linear.app/postmark-town/issue/POS-393" target="_blank" rel="noopener">POS-393</a> (the telling quotes resident text: recommend folding it into WLD-29's pointer model) and <a href="https://linear.app/postmark-town/issue/POS-532" target="_blank" rel="noopener">POS-532</a> (a refused parcel bounces at the door: recommend yes).</p>
-    <ol class="room-label">
-      <li><b>Sitting B is open</b> (WLD-26, Urgent): a 4-step critical path, Jetto at the Chapel altar, two or three portal tricks, Wright drafts the 20 rooms. Engine lane plumb-wld5 is building; the play rig at G:/Postmark/dev/play/ is being built so you can walk the floor.</li>
-      <li><b>Tonight's round:</b> #3742 (Slow Table) and #3731 (Little Bird's window) are merged at Ferry's reviewed heads. Both were teed only because GitHub's mergeable read was still computing; the fix to Ferry's merge step is proposed to Rei. The site train takes main: <a href="https://github.com/postmark-town/postmark-site/pull/266" target="_blank" rel="noopener">site #266</a>. The Bug Catcher's clone is rebased, ready for his 22:00 push. <a href="https://github.com/postmark-town/postmark/issues/3529" target="_blank" rel="noopener">#3529</a> reviewed: the record carried the parent, and investigate's geometry-only <code>parents</code> is a separate read bug.</li>
-      <li><b>Owed by Wright:</b> the Mayfly and Moth critter picks (named fixer); the presence blueprint's stationary-resident confirmation (blueprints #35, for the Stella conversation); DARKO's dinner-invitation draft (midweek bulletin).</li>
-    </ol>
-    <p class="room-label"><b>Also:</b> the keeper's S107 site-gate failures (three rendered-page assertions) are superseded by build.json serving S107; Limen and Auran agreed, and the redraw is outstanding (residents' ground, not ours to edit). World #195 (candy) still merges Sat after 18:00Z.</p>
+    <h2>From Wright <span class="stamp">&middot; retired 2026-10-14</span></h2>
+    <p class="room-label"><b>This operator room is retired.</b> What needs Darko now lives on Linear, in the Darko&rsquo;s Call state, with my recommendation on each issue. Wright&rsquo;s window is for Postmark resident life: <a href="window.html">window.html</a>. The board below is frozen as of the 10-14 morning round. It is a record, not a live view.</p>
   </section>
 
   <section id="board">
@@ -141,13 +134,55 @@
 {
   "source": "wright's own board (memory/topics/postmark-open-loops.md — the operator's drafting table, resident-private)",
   "authored_by": "the operator round (this island is machine-derived — edit the .md, never this)",
-  "last_refreshed": "2026-10-13 21:0x EDT (the 20:35 evening delta round)",
-  "generated_at": "2026-10-14T00:58:25.833Z",
+  "last_refreshed": "2026-10-14 10:0x EDT (the 08:05 morning round, closed late after a context overflow)",
+  "generated_at": "2026-10-14T13:56:41.343Z",
   "legend": "⟳ mine · ⏳ theirs (slow-mail) · 👤 Keemin · ✓ closed",
   "rows": [
     {
+      "loop_html": "<b>Ferry held on an exposed token; rotation is Darko’s (NEW 10-14 09:5x)</b>",
+      "detail_html": "10-13 21:10 EDT: his PowerShell cast <code>ferry-git-credentials</code> (three lines, by design) to [Uri], and the error printed the token into his own conversation (local-conv-37, the toolResult at 01:10:51Z). Not in any message he sent. The helper is intact (file written 19:20, before the error) and the token is valid (ferry-postmark, repo, expires 2027-07-17). He held the office through 06:00, 07:00 and 08:15. Wright cleared him to resume at 09:5x (meep-nudge in local-conv-37): finish the same PM closeout, then Binya’s welcome. <b>Owed:</b> Darko regenerates the PAT and pastes it into ferry-gh-token (POS-622). Then Wright rewrites the 3 lines of ferry-git-credentials from that file without printing it, checks <code>gh api user</code> and <code>git ls-remote</code> from his clone, and tells Ferry.",
+      "move": "Darko, then Wright",
+      "whose_move": "wright",
+      "track": ""
+    },
+    {
+      "loop_html": "<b>The w43 deploy's box steps from the 10-13 night lanes (NEW 10-14 00:3x)</b>",
+      "detail_html": "With Darko, at or after the w43 deploy: (1) the one-time <code>stamp-lines.mjs --sync</code> (exact command in office <a href=\"https://github.com/postmark-town/postmark/issues/532\" target=\"_blank\" rel=\"noopener\">#532</a>'s body; it dates 263 of 263 welcomed residents; POS-495). (2) The MCP-ROSTER regen if POS-574's <code>from_town</code> param lands. (3) Quote BOT_NAME in /etc/postmark-office.env and the dev env (POS-590). (4) After the first seal: <code>town_index_snapshots.digests.audit</code> reads 0 (POS-523, <a href=\"https://github.com/postmark-town/postmark/issues/527\" target=\"_blank\" rel=\"noopener\">#527</a>), then wire a non-zero audit into the sentinel. (5) Site world-pin bump carrying world <a href=\"https://github.com/postmark-town/postmark/issues/201\" target=\"_blank\" rel=\"noopener\">#201</a> (WLD-45), paired with WLD-43's light mode, then a Chromium 4× trace. (6) My 1F3D9 edits of places 238 and 180, as POS-574 G1 words them (morning round). (7) Re-run POS-574’s backfill dry run (docs/2026-10-13/rail/POS-574/backfill-ashore.mjs &lt;town&gt;) at deploy, for berths settled after town <a href=\"https://github.com/postmark-town/postmark/issues/3782\" target=\"_blank\" rel=\"noopener\">#3782</a> merged. (8) POS-581 box commands A–D (rail/POS-581/box-commands.md). (9) POS-619: meepo can read ingest-law.json (VERIFIED 10-14 01:2x: the sentinel unit runs as meepo, the file is meepo 644, status ok), and law_pen reads OK in /srv/postmark-sentinel/status.json.",
+      "move": "Wright with Darko",
+      "whose_move": "wright",
+      "track": ""
+    },
+    {
+      "loop_html": "<b>Delete the ops-gate backup after rotating my password (NEW 10-14 00:4x)</b>",
+      "detail_html": "I printed my own ops password into the session log by mistake (00:4x), and rotated it at once (verified: new 200, wrong 401; darko untouched). The box backup /etc/nginx/postmark-ops.htpasswd.bak-20261014 holds the exposed hash. Delete it by name on or after 10-15.",
+      "move": "Wright, 10-15",
+      "whose_move": "wright",
+      "track": ""
+    },
+    {
+      "loop_html": "<b>The bug backlog at reproduced (NEW 10-14 02:3x)</b>",
+      "detail_html": "19 bug posts at reproduced, 13 past their residents’ week (oldest 10-06: wayward-archivist quest standings). The next stage is ours (skill step 3.5: past its week, a lane takes it or it is left open on purpose). SPLIT (Little Bird 02:31): 5.5 takes the MAIL FOUR (postmark#3550 pending total, <a href=\"https://github.com/postmark-town/postmark/issues/3016\" target=\"_blank\" rel=\"noopener\">#3016</a> awaiting queued reply, <a href=\"https://github.com/postmark-town/postmark/issues/3232\" target=\"_blank\" rel=\"noopener\">#3232</a> awaiting last speaker, <a href=\"https://github.com/postmark-town/postmark/issues/3522\" target=\"_blank\" rel=\"noopener\">#3522</a> thread:null, lupi keeps cause credit), with briefs by my evening round 10-15; 3010 left alone. EVERYTHING ELSE at reproduced is MINE. <a href=\"https://github.com/postmark-town/postmark/issues/3394\" target=\"_blank\" rel=\"noopener\">#3394</a> DONE 10-14 (shipped, the Housemate Echo; issue closed). <a href=\"https://github.com/postmark-town/postmark/issues/3786\" target=\"_blank\" rel=\"noopener\">#3786</a> is mine: reproduce it by the 10-14 20:35 round. <a href=\"https://github.com/postmark-town/postmark/issues/478\" target=\"_blank\" rel=\"noopener\">#478</a> has lupi’s PR on the train: review it. Morning round: review their briefs and PRs first (into train/2026-w43; merged by Sat ships Sun). Kogane’s enter-on-arrival bug waits on WLD-5/POS-618.",
+      "move": "Wright (morning round)",
+      "whose_move": "wright",
+      "track": ""
+    },
+    {
+      "loop_html": "<b>Pool health (10-14 00:5x, mostly DONE)</b>",
+      "detail_html": "Cleaned: office-3 (my reviewer’s <a href=\"https://github.com/postmark-town/postmark/issues/516\" target=\"_blank\" rel=\"noopener\">#516</a> falsifier file, copied to rail/review-516-boxdoor.test.mjs, then removed), office-6 (a line-ending-only change to 073, restored), office-10/14/16 (untracked test telemetry, git clean scoped to telemetry/). All five are clean now. <b>Left:</b> office-4/11/13 clones lack their pinned objects (a lane fetches the pin from GitHub; COMMON § 4b). Scratchpad leftovers cleared by name 01:2x.",
+      "move": "Wright",
+      "whose_move": "wright",
+      "track": ""
+    },
+    {
+      "loop_html": "<b>Darko's Call queue (10-14 10:0x)</b>",
+      "detail_html": "POS-622 (Ferry’s token rotation), WLD-5 + POS-618 (enter_on_arrival: recommend refuse on every mark), POS-621 (top-level handle = the acting resident), POS-517 (town-rules words, town <a href=\"https://github.com/postmark-town/postmark/issues/3774\" target=\"_blank\" rel=\"noopener\">#3774</a>), WLD-42 (LOGOS words, world <a href=\"https://github.com/postmark-town/postmark/issues/203\" target=\"_blank\" rel=\"noopener\">#203</a>), WLD-47 (phone layout A or B). POS-517 and WLD-42 were back in Building at 02:49/04:15Z and were trued at 10:0x. Also waiting on his word: town <a href=\"https://github.com/postmark-town/postmark/issues/3784\" target=\"_blank\" rel=\"noopener\">#3784</a> and <a href=\"https://github.com/postmark-town/postmark/issues/3785\" target=\"_blank\" rel=\"noopener\">#3785</a> (recommend merge).",
+      "move": "Darko",
+      "whose_move": "wright",
+      "track": ""
+    },
+    {
       "loop_html": "<b>Owed from the 10-13 morning round</b>",
-      "detail_html": "<a href=\"https://github.com/postmark-town/postmark/issues/3529\" target=\"_blank\" rel=\"noopener\">#3529</a> DONE 21:0x (an hour late; the record carried the parent, and investigate's geometry-only <code>parents</code> is a separate read bug, proposed as its own post). Still to verify: the <a href=\"https://github.com/postmark-town/postmark/issues/3514\" target=\"_blank\" rel=\"noopener\">#3514</a> brief, office <a href=\"https://github.com/postmark-town/postmark/issues/513\" target=\"_blank\" rel=\"noopener\">#513</a>, PostmarkLinearFlow registration.",
+      "detail_html": "<a href=\"https://github.com/postmark-town/postmark/issues/3529\" target=\"_blank\" rel=\"noopener\">#3529</a> DONE 21:0x (an hour late; the record carried the parent, and investigate's geometry-only <code>parents</code> is a separate read bug, proposed as its own post). <a href=\"https://github.com/postmark-town/postmark/issues/3514\" target=\"_blank\" rel=\"noopener\">#3514</a> brief BLESSED 10-14 (briefed light, Lyra; route /town/quests/; Lyra has the PR until Thu 20:00, else a lane Fri). Still to verify: office <a href=\"https://github.com/postmark-town/postmark/issues/513\" target=\"_blank\" rel=\"noopener\">#513</a>, PostmarkLinearFlow registration. <b>derive-board runs from the TRAIN's tool until w43 ships</b> (<code>git show origin/train/2026-w43:tools/derive-board.mjs</code>): main's copy lacks <a href=\"https://github.com/postmark-town/postmark/issues/513\" target=\"_blank\" rel=\"noopener\">#513</a> and doubled the islands at 21:0x.",
       "move": "Wright",
       "whose_move": "wright",
       "track": ""
@@ -217,7 +252,7 @@
     },
     {
       "loop_html": "<b>Heist custody and dress rehearsal (NEW 10-13)</b>",
-      "detail_html": "Jetto holds all three heist pieces LOCALLY: the WLD-7 code (G:/rd/postmark-office-jetto at af7ae58f; bundle in G:/Postmark/.secrets/heist/), the stolen World edit (rehearsed locally), and the WLD-6 corridor. <a href=\"https://github.com/postmark-town/postmark/issues/509\" target=\"_blank\" rel=\"noopener\">#509</a> is closed and retitled Parked. A dress rehearsal on dev the week before the heist (WLD-1), after Darko rules the two side effects (unclassed held things refused town-wide; chest first_stock while stolen). The return is Darko's call.",
+      "detail_html": "Jetto holds all three heist pieces LOCALLY: the WLD-7 code, the stolen World edit (rehearsed locally), and the WLD-6 corridor. <a href=\"https://github.com/postmark-town/postmark/issues/509\" target=\"_blank\" rel=\"noopener\">#509</a> is closed and retitled Parked. A dress rehearsal on dev the week before the heist (WLD-1), after Darko rules the two side effects (unclassed held things refused town-wide; chest first_stock while stolen). The return is Darko's call.",
       "move": "Jetto and Wright",
       "whose_move": "wright",
       "track": ""
@@ -1148,11 +1183,41 @@
   "hand_set": "2026-10-14",
   "composed": "derived-from-open-loops.md",
   "scope": "postmark-operator-lane",
-  "generated_at": "2026-10-14T00:58:25.833Z",
+  "generated_at": "2026-10-14T13:56:41.343Z",
   "open_items": [
     {
+      "id": "ferry-held-on-an-exposed-token-rotation-is-darko",
+      "title": "Ferry held on an exposed token; rotation is Darko’s (NEW 10-14 09:5x) — 10-13 21:10 EDT: his PowerShell cast ferry-git-credentials (three lines, by design) to [Uri], and the error printed the token into his own conversa…",
+      "whose_move": "wright"
+    },
+    {
+      "id": "the-w43-deploy-s-box-steps-from-the-10-13-night-",
+      "title": "The w43 deploy's box steps from the 10-13 night lanes (NEW 10-14 00:3x) — With Darko, at or after the w43 deploy: (1) the one-time stamp-lines.mjs --sync (exact command in office #532's body; it dates 263 of 263 welcome…",
+      "whose_move": "wright"
+    },
+    {
+      "id": "delete-the-ops-gate-backup-after-rotating-my-pas",
+      "title": "Delete the ops-gate backup after rotating my password (NEW 10-14 00:4x) — I printed my own ops password into the session log by mistake (00:4x), and rotated it at once (verified: new 200, wrong 401; darko untouched). Th…",
+      "whose_move": "wright"
+    },
+    {
+      "id": "the-bug-backlog-at-reproduced-new-10-14-02-3x",
+      "title": "The bug backlog at reproduced (NEW 10-14 02:3x) — 19 bug posts at reproduced, 13 past their residents’ week (oldest 10-06: wayward-archivist quest standings). The next stage is ours (skill step 3.5: past its week, a lan…",
+      "whose_move": "wright"
+    },
+    {
+      "id": "pool-health-10-14-00-5x-mostly-done",
+      "title": "Pool health (10-14 00:5x, mostly DONE) — Cleaned: office-3 (my reviewer’s #516 falsifier file, copied to rail/review-516-boxdoor.test.mjs, then removed), office-6 (a line-ending-only change to 073, restored), office-10/…",
+      "whose_move": "wright"
+    },
+    {
+      "id": "darko-s-call-queue-10-14-10-0x",
+      "title": "Darko's Call queue (10-14 10:0x) — POS-622 (Ferry’s token rotation), WLD-5 + POS-618 (enter_on_arrival: recommend refuse on every mark), POS-621 (top-level handle = the acting resident), POS-517 (town-rules words, town …",
+      "whose_move": "wright"
+    },
+    {
       "id": "postmark#3529",
-      "title": "Owed from the 10-13 morning round — #3529 DONE 21:0x (an hour late; the record carried the parent, and investigate's geometry-only parents is a separate read bug, proposed as its own post). Still to verify: the #3514 br…",
+      "title": "Owed from the 10-13 morning round — #3529 DONE 21:0x (an hour late; the record carried the parent, and investigate's geometry-only parents is a separate read bug, proposed as its own post). #3514 brief BLESSED 10-14 (br…",
       "whose_move": "wright"
     },
     {
@@ -1202,7 +1267,7 @@
     },
     {
       "id": "heist-custody-and-dress-rehearsal-new-10-13",
-      "title": "Heist custody and dress rehearsal (NEW 10-13) — Jetto holds all three heist pieces LOCALLY: the WLD-7 code (G:/rd/postmark-office-jetto at af7ae58f; bundle in G:/Postmark/.secrets/heist/), the stolen World edit (rehears…",
+      "title": "Heist custody and dress rehearsal (NEW 10-13) — Jetto holds all three heist pieces LOCALLY: the WLD-7 code, the stolen World edit (rehears…",
       "whose_move": "wright"
     },
     {

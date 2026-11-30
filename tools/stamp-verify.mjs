@@ -23,7 +23,9 @@
 //                  vote-mints are once-per-handle-per-topic with a stake behind
 //                  them. You can't overdraw a stake without breaking the fold.
 //
-// Usage: node tools/stamp-verify.mjs [--repo PATH]   exits 0 green, 1 on any failure.
+// Usage: node tools/stamp-verify.mjs [--repo PATH] [--registry <file|url>]
+//        exits 0 green, 1 on any failure. --registry hands over the store's
+//        registry (tools/registry-source.mjs); without it the printout is read.
 
 import { createPublicKey, verify as edVerify } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -35,7 +37,10 @@ import {
   parseStampLedger, sealChain, foldBalances, parseLaws, classifyEntry, walkLedger,
   townIssuanceDial,
   keepingDial, potFile, deriveEpochClose, keepingLine, TREASURY_POT, STAGE_LADDER,
-  AWARD_MAX, AWARD_HANDS,
+  AWARD_MAX, AWARD_HANDS, QUEST_PAY, questOpenOn, questWindowWords, RECREDIT_STAGES, SKIPPED_CREDIT_STAGES, CORRECTION_HANDS,
+  PARCEL_PRICE, PARCEL_SETTLED_BY_DAY, PARCEL_ROOM_FROM,
+  houseCanonOf, invitationOf, inviteState, judgeInviteLine, foldInviteLine,
+  liveResidentRefusal, registryPins,
 } from './stamp-mint.mjs';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
@@ -167,6 +172,14 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null } = {}) {
     const welcomedHouses = new Set();   // household keys already paid their welcome bundle
     const paidStages = new Set();       // `${post}/${stage}` already paid its stage stamps
     const paidAwards = new Set();       // `${post}/${label}` already paid its award (POS-290)
+    const paidQuests = new Set();       // `${quest}|${household}` already paid (POS-632)
+    // A quest pays a live resident (POS-987): a line is judged by its own day
+    // against the registry's dated `retired:` stamps, never by today's roll.
+    const pins = registryPins(repo);
+    const stageLineOf = new Map();      // `${post}/${stage}` -> the stage line { handle, n, sig } (POS-649)
+    const stageLineBySig = new Map();   // a stage line's sig -> { post, stage, handle, n } (POS-649)
+    const recredited = new Set();       // `${post}/${stage}` already re-credited (once, ever)
+    const burnedSigs = new Set();       // stage-line sigs already burned by a correction (once, ever)
     const postPosition = new Map();     // `${post}|${handle}` -> { n, side }, the open stake on a post
     const postReturned = new Set();     // `${post}|${handle}` already returned (once, ever)
     // ONE HOUSE, TWO SPELLINGS (2026-09-20, cloud-phi). A household declared
@@ -179,21 +192,36 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null } = {}) {
     // EITHER spelling, and once-per-household counts the house, not the
     // spelling. Nothing here widens what a lying key can do: a gh: id the
     // households file does not bind to the handle's declared house still fails.
-    const houseSlugByGhId = (() => {
+    // The declared households, read once: the store's when the office hands
+    // them over (--registry), the printout otherwise.
+    const declaredHouseholds = (() => {
+      try { return (registry ?? JSON.parse(readFileSync(join(repo, 'tools', 'households.json'), 'utf8')))?.households ?? {}; }
+      catch { return {}; } // no declared households: every key is its own spelling
+    })();
+    // A key the house once carried (`formerly`, printed from the store) is the
+    // same house: POS-299 re-keyed Emmett's after its welcome, and the line's
+    // date still resolves the recipient to the old key. The map is
+    // houseCanonOf (stamp-mint.mjs), moved there unchanged so the invite verb
+    // resolves a key exactly as this fold does (POS-816).
+    const canonHouse = houseCanonOf(declaredHouseholds);
+    // Bring a neighbour (POS-816): the invitations the declared houses record,
+    // and the fold's running state for the one judge the verb also uses.
+    const invitation = invitationOf(declaredHouseholds);
+    const invites = inviteState();
+    // Each declared house's declaration day, as the registry wrote it (`since`,
+    // a town-time date string, never the day it came ashore), keyed by its
+    // canonical `hh:<slug>`: the parcel purchase is lawful only for a house
+    // declared after the cutoff (POS-762).
+    const declaredOn = (() => {
       const m = new Map();
       try {
         const hhFile = registry ?? JSON.parse(readFileSync(join(repo, 'tools', 'households.json'), 'utf8'));
-        for (const [slug, rec] of Object.entries(hhFile?.households ?? {})) {
-          for (const a of rec?.accounts ?? []) if (a && a.id != null) m.set(`gh:${a.id}`, `hh:${slug}`);
-          // A key the house once carried (`formerly`, printed from the store) is
-          // the same house: POS-299 re-keyed Emmett's after its welcome, and the
-          // line's date still resolves the recipient to the old key.
-          for (const f of rec?.formerly ?? []) if (f) m.set(`hh:${f}`, `hh:${slug}`);
-        }
-      } catch { /* no declared households: every key is its own spelling */ }
+        for (const [slug, rec] of Object.entries(hhFile?.households ?? {}))
+          if (typeof rec?.since === 'string') m.set(`hh:${slug}`, rec.since.slice(0, 10));
+      } catch { /* no declared households: no house can buy a parcel */ }
       return m;
     })();
-    const canonHouse = (key) => houseSlugByGhId.get(key) ?? key;
+    const parcelsBought = new Map();    // canonical house key -> parcels bought so far (POS-762)
     const issuanceDial = townIssuanceDial(repo);
     let warnedNoIssuanceDial = false;
     const isMeep = meepChecker(laws);
@@ -298,6 +326,33 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null } = {}) {
           problems.push(`line ${lineNo}: LAWFUL fails — ${cls.handle} unstakes ${cls.n} from world-mark ${cls.mark} but holds only ${open} there`); break;
         }
         markPosition.set(pk, open - cls.n);
+      }
+
+      // The town's return on a removed mark (POS-1139). The town acts, so the
+      // ownership clip is not enough: a town return is WHOLE — exactly the
+      // staker's open position, as a post return is. That one equality refuses
+      // an overdraw, a part, a beneficiary with no stake there, and a second
+      // line for a position already handed back (it finds 0 open). And a
+      // removal returns EVERY staker on the mark, in one contiguous run: at the
+      // run's last line the mark holds nothing, so no one's stake is left behind
+      // on a mark the town has removed. It does not judge whether the mark was
+      // removed; that is the world's fold, upstream of the writer.
+      if (cls.kind === 'world-town-return') {
+        const pk = `${cls.mark}|${cls.handle}`;
+        const open = markPosition.get(pk) ?? 0;
+        if (cls.n !== open) {
+          problems.push(`line ${lineNo}: LAWFUL fails — a town return is whole: ${cls.n} to ${cls.handle} on world-mark ${cls.mark} (${cls.removal}), but the open position is ${open}`); break;
+        }
+        markPosition.set(pk, 0);
+        const next = i + 1 < entries.length ? classifyEntry(entries[i + 1].canonical) : null;
+        const runGoesOn = next?.kind === 'world-town-return' && next.mark === cls.mark && next.removal === cls.removal;
+        if (!runGoesOn) {
+          let left = 0;
+          for (const [k, n] of markPosition) if (k.slice(0, k.lastIndexOf('|')) === cls.mark) left += n;
+          if (left !== 0) {
+            problems.push(`line ${lineNo}: LAWFUL fails — town return ${cls.removal} on world-mark ${cls.mark} leaves ${left} stamp(s) of other stakers behind (a removal returns every open position on the mark, in one run)`); break;
+          }
+        }
       }
 
       // ── the funding seam (keeping pots) ──────────────────────────────────
@@ -417,6 +472,10 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null } = {}) {
         if (lawAt(cls.date).meeps.has(cls.handle)) {
           problems.push(`line ${lineNo}: LAWFUL fails — first-idea to meep "${cls.handle}" (meeps stay outside the currency)`); break;
         }
+        const notLive = liveResidentRefusal(cls.handle, cls.date, { pins });
+        if (notLive) {
+          problems.push(`line ${lineNo}: LAWFUL fails — first-idea pays no live resident: ${notLive}`); break;
+        }
         const houseKey = hh(cls.handle, cls.date);
         if (firstIdeaHouses.has(houseKey)) {
           problems.push(`line ${lineNo}: LAWFUL fails — household of "${cls.handle}" already holds its first-idea mint (once per household, ever)`); break;
@@ -456,6 +515,29 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null } = {}) {
         }
         welcomedHouses.add(houseKey);
       }
+      // Every welcome that stood (a ruled one too) is a house the invite's
+      // "5 more" may follow, by its house, never its spelling (POS-816).
+      if (cls.kind === 'welcome') {
+        invites.welcomed.add(canonHouse(cls.household));
+        invites.welcomed.add(canonHouse(hh(cls.handle, cls.date)));
+      }
+
+      // ── Bring a neighbour (POS-816) ───────────────────────────────────────
+      // The signature proves the office pen; the fold holds the terms through
+      // judgeInviteLine (stamp-mint.mjs), the one judge the --invite-mint verb
+      // also asks, quoted from the grammar comment: the amount for the side;
+      // by: the-town; the meep law; two different houses and never the
+      // town's own; the invited house's own record names this
+      // inviter; the recipient's household; one line per invited house and
+      // side, ever; the invited side after its welcome; and the activation,
+      // the 30 days and the month's cap on the inviter side, and for a
+      // late-named invitation (POS-947) the 30 days from its join day, the week
+      // from its naming and the 10 such paid in all.
+      if (cls.kind === 'invite') {
+        const why = judgeInviteLine(cls, { canon: canonHouse, invitationOf: invitation, houseAt: hh, isMeep: (h, d) => lawAt(d).meeps.has(h), state: invites });
+        if (why) { problems.push(`line ${lineNo}: LAWFUL fails — ${why}`); break; }
+        foldInviteLine(cls, invites, { canon: canonHouse, invitationOf: invitation });
+      }
 
       if (cls.kind === 'post-stage') {
         // A bug's stage stamps (Posts phase 2, 2026-09-29). The signature proves
@@ -484,7 +566,188 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null } = {}) {
         if (paidStages.has(k)) {
           problems.push(`line ${lineNo}: LAWFUL fails — post:${k} is paid twice (one line per post and stage, ever)`); break;
         }
+        // A skipped stage's credit (POS-931/a) was the stage's first and only payment.
+        if (recredited.has(k)) {
+          problems.push(`line ${lineNo}: LAWFUL fails — post:${k} was already paid by its recredit, and a stage line after it pays the stage twice (one payment per post and stage, ever)`); break;
+        }
         paidStages.add(k);
+        stageLineOf.set(k, { handle: cls.handle, n: cls.n, sig: entries[i].sig });
+        stageLineBySig.set(entries[i].sig, { post: cls.post, stage: cls.stage, handle: cls.handle, n: cls.n });
+      }
+
+      // ── the correction (POS-649, Darko 2026-10-15) ───────────────────────
+      // A stage paid to the wrong resident: its recredit pays the right one the
+      // SAME amount, and the very next line burns the wrong mint, named by its
+      // full signature, from the handle it paid. Either half alone, either half
+      // twice, or a burn of anything but a stage line is red. The overdraw of
+      // the wrong recipient's liquid stamps is the running fold's below (a burn
+      // is an arrow out of the handle, so it can never draw on escrow).
+      if (cls.kind === 'post-recredit') {
+        const k = `${cls.post}/${cls.stage}`;
+        const wrong = stageLineOf.get(k);
+        if (cls.by !== 'the-town') {
+          problems.push(`line ${lineNo}: LAWFUL fails — a recredit is the town's mint (by: "${cls.by}", must be the-town) (post:${k}-recredit)`); break;
+        }
+        if (!RECREDIT_STAGES.includes(cls.stage)) {
+          problems.push(`line ${lineNo}: LAWFUL fails — only ${RECREDIT_STAGES.join(', ')} are re-credited (post:${k}-recredit)`); break;
+        }
+        // A STAGE NEVER PAID (POS-931/a, Darko 2026-11-06 "Extend the door"):
+        // no stage line before it, so this recredit is the stage's first and
+        // only payment, a skipped stage's credit. An amount on the stage's
+        // ladder, never a meep, once per post and stage, and NO burn after it
+        // (there is no wrong mint); a stage line after it is red above.
+        if (!wrong) {
+          // diagnosed and briefed only: a never-paid fixed carries no size, critter or merge, so it is no lawful credit
+          if (!SKIPPED_CREDIT_STAGES.includes(cls.stage)) {
+            problems.push(`line ${lineNo}: LAWFUL fails — post:${k}-recredit credits a ${cls.stage} that was never paid, and only ${SKIPPED_CREDIT_STAGES.join(' and ')} are credited when never paid`); break;
+          }
+          if (!(STAGE_LADDER[cls.stage] ?? []).includes(cls.n)) {
+            problems.push(`line ${lineNo}: LAWFUL fails — post:${k}-recredit pays a stage never paid ${cls.n}, and ${cls.stage} pays ${(STAGE_LADDER[cls.stage] ?? []).join(' or ')}`); break;
+          }
+        } else {
+          if (cls.n !== wrong.n) {
+            problems.push(`line ${lineNo}: LAWFUL fails — post:${k}-recredit pays ${cls.n}, and the stage it corrects paid ${wrong.n} (the same amount, never another)`); break;
+          }
+          if (cls.handle === wrong.handle) {
+            problems.push(`line ${lineNo}: LAWFUL fails — post:${k}-recredit pays ${cls.handle}, who the stage already paid`); break;
+          }
+        }
+        if (lawAt(cls.date).meeps.has(cls.handle)) {
+          problems.push(`line ${lineNo}: LAWFUL fails — a recredit to meep "${cls.handle}" (meeps stay outside the currency)`); break;
+        }
+        if (recredited.has(k)) {
+          problems.push(`line ${lineNo}: LAWFUL fails — post:${k} is re-credited twice (one correction per post and stage, ever)`); break;
+        }
+        const next = entries[i + 1] ? classifyEntry(entries[i + 1].canonical) : { kind: 'none' };
+        if (!wrong) {
+          if (next.kind === 'correction-burn') {
+            problems.push(`line ${lineNo}: LAWFUL fails — post:${k}-recredit credits a stage never paid, and a burn follows it; a stage never paid has no mint to burn`); break;
+          }
+        } else if (next.kind !== 'correction-burn' || next.sig !== wrong.sig) {
+          problems.push(`line ${lineNo}: LAWFUL fails — post:${k}-recredit is not followed by the burn of the mint it corrects (${wrong.sig.slice(0, 16)}…); the two are written together or not at all`); break;
+        }
+        recredited.add(k);
+      }
+      if (cls.kind === 'correction-burn') {
+        const wrong = stageLineBySig.get(cls.sig);
+        if (!wrong) {
+          problems.push(`line ${lineNo}: LAWFUL fails — correction:${cls.sig.slice(0, 16)}… names no earlier stage line (a correction burns a bug stage's mint, nothing else)`); break;
+        }
+        const k = `${wrong.post}/${wrong.stage}`;
+        if (cls.handle !== wrong.handle) {
+          problems.push(`line ${lineNo}: LAWFUL fails — the correction of post:${k} burns from ${cls.handle}, and that mint paid ${wrong.handle}`); break;
+        }
+        if (cls.n !== wrong.n) {
+          problems.push(`line ${lineNo}: LAWFUL fails — the correction of post:${k} burns ${cls.n}, and that mint was ${wrong.n} (exactly its amount)`); break;
+        }
+        if (!CORRECTION_HANDS.includes(cls.by)) {
+          problems.push(`line ${lineNo}: LAWFUL fails — a correction is a hand's (${CORRECTION_HANDS.join(' or ')}), not "${cls.by}" (post:${k})`); break;
+        }
+        if (burnedSigs.has(cls.sig)) {
+          problems.push(`line ${lineNo}: LAWFUL fails — the mint post:${k} is burned twice (one correction per mint, ever)`); break;
+        }
+        // A MEEP'S STAGE MINT IS BURNED ALONE (POS-655, Darko 2026-10-16 20:04
+        // EDT): "meeps are credited, not paid". A stage line that paid a handle
+        // the law in force at the burn's date names a meep has no right
+        // recipient to re-credit, so its correction is the burn alone. Every
+        // other correction still follows its recredit, line for line.
+        const prev = i > 0 ? classifyEntry(entries[i - 1].canonical) : { kind: 'none' };
+        const meepCorrection = lawAt(cls.date).meeps.has(wrong.handle);
+        // A HAND CORRECTING ITS OWN PAY IS BURNED ALONE TOO (POS-1010; Darko
+        // 2026-11-12 23:05 EST, "we need to correct the mis-mint"; Wright
+        // 2026-11-13 04:06Z): when the stage line paid a correction hand
+        // itself and the burn is by that same hand, there is no other
+        // recipient to re-credit, so the burn stands alone. The mint above was
+        // already checked to be that hand's (cls.handle === wrong.handle), the
+        // amount exact and the burn once per mint; nothing else moves. A hand
+        // burning ANOTHER hand's mint still follows its recredit.
+        const selfCorrection = CORRECTION_HANDS.includes(wrong.handle) && cls.by === wrong.handle;
+        if (!meepCorrection && !selfCorrection && (prev.kind !== 'post-recredit' || `${prev.post}/${prev.stage}` !== k)) {
+          problems.push(`line ${lineNo}: LAWFUL fails — the correction of post:${k} does not follow its recredit; the two are written together or not at all (only a meep's stage mint, or a correction hand's own burned by that hand, is burned alone)`); break;
+        }
+        burnedSigs.add(cls.sig);
+      }
+
+      // ── the parcel purchase (POS-762, Darko 2026-10-22) ──────────────────
+      // A household declared after Halloween buys its 2nd and 3rd parcels from
+      // the town. The signature proves the office pen, and the overdraw is the
+      // running fold's below (a burn is an arrow out of the handle, so it can
+      // never draw on escrow). This holds the rest, quoted from the grammar
+      // comment: dated on or after the first day of the law; the meep law; the
+      // key IS the payer's household at the line's date, and that household's
+      // declaration is dated after the cutoff; ONE line per household and parcel, the 2nd
+      // before the 3rd; and the amount is the price times a count under the
+      // parcel it buys.
+      if (cls.kind === 'parcel-burn') {
+        const what = `parcel:${cls.nth}/${cls.household}`;
+        if (cls.date < PARCEL_ROOM_FROM) {
+          problems.push(`line ${lineNo}: LAWFUL fails — ${what} is dated ${cls.date}, and no parcel is bought before ${PARCEL_ROOM_FROM}`); break;
+        }
+        if (lawAt(cls.date).meeps.has(cls.handle)) {
+          problems.push(`line ${lineNo}: LAWFUL fails — ${what} is paid by meep "${cls.handle}" (meeps stay outside the currency)`); break;
+        }
+        const houseKey = hh(cls.handle, cls.date);
+        if (canonHouse(cls.household) !== canonHouse(houseKey)) {
+          problems.push(`line ${lineNo}: LAWFUL fails — ${what} names household "${cls.household}" but "${cls.handle}" is ${houseKey} at ${cls.date}`); break;
+        }
+        const house = canonHouse(houseKey);
+        const since = declaredOn.get(house);
+        if (!since) {
+          problems.push(`line ${lineNo}: LAWFUL fails — ${what}: ${house} has no declaration day in the registry, so it keeps three parcels and has none to buy`); break;
+        }
+        if (since <= PARCEL_SETTLED_BY_DAY) {
+          problems.push(`line ${lineNo}: LAWFUL fails — ${what}: ${house} was declared on ${since}, on or before ${PARCEL_SETTLED_BY_DAY}, so it keeps three parcels and has none to buy`); break;
+        }
+        const bought = parcelsBought.get(house) ?? 0;
+        if (cls.nth !== bought + 2) {
+          problems.push(`line ${lineNo}: LAWFUL fails — ${what}: ${house} has bought ${bought} parcel${bought === 1 ? '' : 's'}, so its next purchase is parcel ${bought + 2}${bought + 2 > 3 ? ', past the cap of three' : ''} (the 2nd, then the 3rd, once each)`); break;
+        }
+        // THE PRICE IS THE ROOM ALREADY BOUGHT (Darko 2026-10-23 09:51 EDT,
+        // POS-762/f "Room bought": "50 x room already bought: room 1->2 costs 50,
+        // 2->3 costs 100, whatever is held"). Room for the nth parcel is bought
+        // with room nth − 1 in hand, so the amount is exact.
+        if (cls.n !== PARCEL_PRICE * (cls.nth - 1)) {
+          problems.push(`line ${lineNo}: LAWFUL fails — ${what} burns ${cls.n}; room for parcel ${cls.nth} costs exactly ${PARCEL_PRICE * (cls.nth - 1)} (${PARCEL_PRICE} × the room already bought, ${cls.nth - 1}, whatever is held)`); break;
+        }
+        parcelsBought.set(house, bought + 1);
+      }
+
+      // ── a quest the town pays (POS-632) ─────────────────────────────────
+      // The signature proves the office pen; the fold holds the terms, from the
+      // sealed QUEST_PAY table, quoted from the grammar comment: "the quest is in
+      // QUEST_PAY; the amount is exactly its amount; the line's date is inside its
+      // window; by: is the-town; the meep law; the named key IS the recipient's
+      // household at the line's date; and ONE line per quest and household, ever."
+      if (cls.kind === 'quest-pay') {
+        const terms = QUEST_PAY[cls.quest];
+        if (!terms) {
+          problems.push(`line ${lineNo}: LAWFUL fails — quest:${cls.quest} is not a paid quest (${Object.keys(QUEST_PAY).join(', ')})`); break;
+        }
+        if (cls.n !== terms.amount) {
+          problems.push(`line ${lineNo}: LAWFUL fails — quest:${cls.quest} pays exactly ${terms.amount} (got ${cls.n})`); break;
+        }
+        if (!questOpenOn(terms, cls.date)) {
+          problems.push(`line ${lineNo}: LAWFUL fails — quest:${cls.quest} ${questWindowWords(terms)}, not on ${cls.date}`); break;
+        }
+        if (cls.by !== 'the-town') {
+          problems.push(`line ${lineNo}: LAWFUL fails — a quest is the town's mint (by: "${cls.by}", must be the-town)`); break;
+        }
+        if (lawAt(cls.date).meeps.has(cls.handle)) {
+          problems.push(`line ${lineNo}: LAWFUL fails — quest pay to meep "${cls.handle}" (meeps stay outside the currency)`); break;
+        }
+        const notLive = liveResidentRefusal(cls.handle, cls.date, { pins });
+        if (notLive) {
+          problems.push(`line ${lineNo}: LAWFUL fails — quest:${cls.quest} pays no live resident: ${notLive}`); break;
+        }
+        const houseKey = hh(cls.handle, cls.date);
+        if (canonHouse(cls.household) !== canonHouse(houseKey)) {
+          problems.push(`line ${lineNo}: LAWFUL fails — quest:${cls.quest} names household "${cls.household}" but "${cls.handle}" is ${houseKey} at ${cls.date}`); break;
+        }
+        const k = `${cls.quest}|${canonHouse(houseKey)}`;
+        if (paidQuests.has(k)) {
+          problems.push(`line ${lineNo}: LAWFUL fails — quest:${cls.quest} is paid twice to household ${houseKey} (one line per quest and household, ever)`); break;
+        }
+        paidQuests.add(k);
       }
 
       // ── the idea posts (POS-290) ─────────────────────────────────────────

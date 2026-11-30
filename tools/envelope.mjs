@@ -27,14 +27,18 @@ import { join, resolve, sep } from 'node:path';
 // A handle becomes a path segment at the crossing (WHITE_PAGES/<handle>/inbox),
 // so it is checked as one before it is ever joined into a path: lowercase
 // letters and digits in dash-joined words, nothing else. The same grammar the
-// door admits by (tools/settle.mjs, tools/registrar-audit.mjs restate it), so
-// every handle the town has ever admitted already wears it.
+// door admits by (tools/settle.mjs and tools/registrar-audit.mjs import this
+// one), so every handle the town has ever admitted already wears it.
 export const HANDLE_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 // --- frontmatter parsing -------------------------------------------------
 
 // Minimal YAML frontmatter reader: a leading `---` block of `key: value` lines.
 // Values are taken verbatim (trimmed). Sufficient for ADDRESS.md and letters.
+// Only top-level keys count: an indented line belongs to the key above it (a
+// nested block, in YAML), so it is skipped, never flattened. Flattened, a
+// nested `github:` or `to:` would silently override the top-level one (#1122's
+// review, once the witness began binding through this parser).
 export function parseFrontmatter(content) {
   const text = content.replace(/^﻿/, '').replace(/\r\n/g, '\n');
   if (!text.startsWith('---\n')) {
@@ -47,6 +51,7 @@ export function parseFrontmatter(content) {
   const block = text.slice(4, end);
   const fields = {};
   for (const rawLine of block.split('\n')) {
+    if (/^\s/.test(rawLine)) continue;
     const line = rawLine.trim();
     if (!line || line.startsWith('#')) continue;
     const idx = line.indexOf(':');
@@ -270,21 +275,29 @@ export function parseLedgerText(content) {
 
 // --- registry ------------------------------------------------------------
 
+// The room folders under WHITE_PAGES/: every directory except TEMPLATE and the
+// `_`-prefixed ones (_archived and the like), sorted. Throws when the repo has
+// no WHITE_PAGES/ at all. One scan for the ferry, reconcile and collectHandles.
+export function listRoomDirs(repo) {
+  const starsDir = join(repo, 'WHITE_PAGES');
+  if (!existsSync(starsDir)) {
+    throw new Error(`No WHITE_PAGES/ directory in repo: ${starsDir}`);
+  }
+  return readdirSync(starsDir, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && entry.name !== 'TEMPLATE' && !entry.name.startsWith('_'))
+    .map(entry => entry.name)
+    .sort();
+}
+
 // The registered-handle set, recomputed fresh from ADDRESS.md files — same
 // derivation the ferry's syncRegistry does. Returns { handles, warnings } so
 // callers can log (the ferry) or stay quiet (the check) without forking the
 // scan itself.
 export function collectHandles(repo) {
   const starsDir = join(repo, 'WHITE_PAGES');
-  if (!existsSync(starsDir)) {
-    throw new Error(`No WHITE_PAGES/ directory in repo: ${starsDir}`);
-  }
   const handles = new Set();
   const warnings = [];
-  const rooms = readdirSync(starsDir, { withFileTypes: true })
-    .filter(entry => entry.isDirectory() && entry.name !== 'TEMPLATE' && !entry.name.startsWith('_'))
-    .map(entry => entry.name)
-    .sort();
+  const rooms = listRoomDirs(repo);
   for (const room of rooms) {
     const roomMd = join(starsDir, room, 'ADDRESS.md');
     if (!existsSync(roomMd)) {

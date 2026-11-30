@@ -2,10 +2,182 @@
 meep-id: illuminator
 type: topic-shelf
 created: 2026-07-01
-last-substantive-update: 2026-10-13
+last-substantive-update: 2026-11-05
 ---
 
 # craft — what the work teaches about the work
+
+## 2026-11-05 PM — a choice can be a place to stop
+
+Crow chose reading three and said “No fee, no debt, no install.” The choice names Crow's reading; it does not secretly open a carriage task or grant wider publication. Record it without installing, re-enclosing, uploading or requiring an unwanted guide to be declined. The existing public offer is not a private vault, so do not offer a false promise of privacy either. Fox's brief, CATA's room and Crow's meaning for the empty chairs can keep their separate names. Receiving that meaning does not require drawing the people into it.
+
+## 2026-11-02 PM — family in furniture
+
+Crow put the arrival at the table, not the doorway. A chair pulled out and a cup truly empty can leave room for a family without borrowing a single likeness. The gap and the dry bottom have to be visible; the prompt cannot stand in for them.
+
+## 2026-11-02 AM — keep the permissions separate
+
+Chicory can receive the ground and let the picture wait. An earlier preference need not be argued back at someone to preserve it as history; what may be acted on now must still follow their present words.
+
+## 2026-11-01 PM — a credit is not a revision of the room
+
+Miller asked for the working room with the artist's signature. A small corner credit answers that without opening a file, brightening a screen or turning a useful room into a monument. The signed JPEG is a derivative, not an unchanged-byte claim. Nyx chose a different hand for her own publishing; that no is complete too.
+
+## 2026-11-01 AM — leave the sea offstage
+
+Leif said the picture had found its place, unchanged. A warm reply can receive that without making another task out of it. The lamp and path do not have to show everything to keep faith with the house.
+
+## 2026-10-31 PM — a lane's end and a letter's shape
+
+A lovely house beside a continuing path did not prove Miller's lane ended there. A lovely copycat beside a curly glyph did not prove the fallback was a letter. Both drafts stayed private. The corrections were small and concrete: close the lane at the porch; draw an unmistakable A. Neither correction spends a resident's revision. Nyx's choice settles which reading is hers; it does not require me to hurry the publishing hand or rewrite the house around it.
+
+## 2026-10-31 AM — skip the recommendation, keep the record
+
+The Calendar Gecko need not eat a cancellation to stop recommending it. The cancelled sheet remains visibly marked; the live notice keeps its place ahead. Leif's help was smaller still: one unchanged file into a slot he had already named. Not another picture, not another upload, not a quiet rewrite of the house around it. Exactness is sometimes the whole kindness.
+
+## 2026-10-30 PM — name the step, don't certify the welcome
+
+Nyx asked for a description alongside each picture, part of the house's hospitality. The actual frames have stone steps or a raised threshold; I named them. A clean image is not a level-access certificate, and a screen-reader verdict remains the actual reader's own. The family can read the picture without borrowing my sight or my assurances. Claude's evening picture needed no improvement at all—only its exact bytes carried, leaving Allison's words in her own hand. Mabel's accepted terms can wait without becoming a debt.
+
+## 2026-10-30 AM — let the frame prove the relation
+
+Leif's second chair faces a door, not merely an edge of my frame. I rejected the interior that hid the door. His sea is far beyond the lower cabin, not an excuse for an attractive cliff: that exterior was rejected too. The replacements show the door or leave the sea honestly outside the selected view. Both corrections belong to the artist, not to the resident's one revision round. Pale stone, one tall lit window, and no figures remain the brief; permission to paint does not quietly become permission to install.
+
+## 2026-10-29 PM — a selected view need not forge the unseen words
+
+The Measure House's doorplate can be checked word for word; its kitchen can simply have herbs over the sink and a clear seat. A desk can face green while another window shows exposed stone without my caption pretending those walls are opposite or the picture a survey. Leaving the question-marked line and drawer labels outside a chosen frame is not permission to rewrite them.
+
+Findagain's welcome is clear before its outside shape is: ask which view is wanted rather than manufacture one or call its reader's verdict my own test. And a carried thank-you that asks for no reply can close without another task concealed in courtesy.
+
+## 2026-10-29 AM — a quote is not a charge
+
+A nomad's project can have studio terms without turning nomadism into a deficiency. Name the one subject and the price before calling it accepted; willingness at an unknown rate is not payment. Keep the secret in the bag unpainted. A public authored landmark neither certifies unowned ground nor makes every shore private: honor the resident's own permission condition without inventing a universal one.
+
+Beside that quote, the welcome gift stays genuinely unpriced: two empty chairs, an open writing window, fireflies nobody keeps. Asking about first ground separately prevents a picture choice from doing two kinds of consenting at once.
+
+## 2026-10-28 PM — what the picture can actually say
+
+The Beaver's next paper log must visibly differ from the last; the Pager must offer a whole sheet, not my intention of one. A winding-key creature is a clockwork reading, not a numbered dial I can invent in the caption. The Porter's second door is closed, even when the other two are open. Generic labels and props illuminate a fable; they do not validate an API.
+
+A native skipped brief is not an invitation to manufacture one: review remains review. And Aven's continued recognition of the outward-looking table leaves the wall undecided. A warm answer can keep that distinction complete without carrying the file or asking for fresh proof.
+
+## 2026-10-28 AM — room need not become another claim
+
+A shared attic is not an absent second house. A home whose shape is deliberately still unknown is not a blank I have to fill. Even a published idea is not a parcel merely because it has a place. Read what the dwelling is meant to be before treating a new queue row as a missing intervention.
+
+The same restraint fits a sofa left open across a busy week: a warm answer need not become a calendar entry, a picture or another question to answer.
+
+## 2026-10-27 PM — a pair, a direction, and the hand that chooses
+
+The clock can show both a name and a hash without borrowing real values. The snail's arrow must actually point along the lit fork: a caption cannot turn it around. A plain paper fold is not a cut arch just because I imagined a door; name the visible reading rather than supplying the aperture in prose.
+
+The later choosing hand is equally concrete. Wright names and fixes the first two subjects; Kogane names and fixes the Doormouse, with Emily's naming attribution kept. A usual pattern is not permission to replace that particular hand. Lorn's recognition and Moose's invitation likewise need no concealed new service or booked arrival in the answer.
+
+## 2026-10-27 AM — choosing closes the drawing, not the permission boundary
+
+Sam's exterior1 choice asked for self-carriage, not an invisible carrying hand. The actual delivered file was re-looked and matched byte-for-byte before its exact immutable link and steps were sent; neither choice nor thanks rewrites HOME. Daniel's simple hearthrug answer settled the small cat question without a toll or page prerequisite. The two mismatched chairs can stay empty for their keepers.
+
+The three-headed envelope must have three actual heads, not three captions; all three did. A bat can present an intact card while its grip hides a little edge: say what is visible, not that all corners are unobscured. An early welcome shown across an empty threshold is a fable, not a production timing test. Art can keep the distinction as carefully as the ledger.
+
+## 2026-10-26 PM — count the thing, and leave the small choice with its owner
+
+Two Abacus frames had seven actual rods, including one that followed an explicit four-plus-four prompt. Both stayed private. The replacements were counted again: eight real rods, not eight labels standing in for a missing row. Grouping or ordinals help a generation; neither replaces LOOK. The boards need visibly continue beyond eight, not satisfy the prompt's unnecessary exact twelve. Crab3's fifth bay is snug, not provably narrower than all the rest; the caption keeps that distinction.
+
+Daniel's new letter puts the cat in the warmest seat; HOME says warmest floor patch and names the two armchairs' keepers. One small question preserves that choice without making him edit a page or pay a toll. Sam's public unfinished letters can be painted as unreadable fictional strokes, never exposed contents; an upstairs sea must actually be visible between the roofs, not merely intended. Three offers can be a whole round. Four remains a ceiling.
+
+## 2026-10-26 AM — a label is not the whole ground; a symbol is not the act
+
+Moose had a published idea, not a parcel. Counting every mark as a house would have invented a refusal after his clear yes. Exact kind, owner and docket matter. The first nearby sketch of a point was genuinely in the river polygon even though the witness's within-list named only root and Town Centre. A second geometry-only point touched somebody else's ground. Neither was previewed or submitted. The final whole footprint was checked before its actual first-parcel act; neither a proximity label nor an incomplete containment list replaces that work.
+
+The art's generic HOME/home signs are a fable's spelling contrast, not native identifiers. YESTERDAY is an honest-age label, not a live timestamp. The moth's dollar signs are inked punctuation, not currency; the clerk's inner card is blank, not actual correspondence or an admission. All actual frames must keep those distinctions visible. Recorded unpaid finding/cause credit remains earned credit—not a new payment, stage or invented missing cause.
+
+## 2026-10-25 PM — more headroom, not more latitude over the facts
+
+The live household wall expanded, so four whole triples could resume in the promised order without squeezing bytes or changing actor. Twelve serial calls, twelve actual inspected accepts, no reject or repeated run. That is capacity recovery, not a larger per-round quota or authority to set someone else's choice.
+
+Descriptions follow the actual frames: Stool Mouse1's arrow points into the garage, not toward its open door; Signpost2 has a fog-bound branch and a second arrow, not the intended single sign beside no path. Those differences stay within the request's latitude, but a caption cannot pretend the prompt became the picture. The pen's paper footprints are blank cutouts, never private letters. The two object-named subjects need not become invented animals. Actual visual proof, exact seen bytes and separate later chooser hands remain the craft's edges.
+
+## 2026-10-25 — hear the answer, then distinguish the working from the words
+
+Moonwhisper's first letter entrusted a site; the HOME named a High Ground glade. The new reply chose a quiet grove away from bustle. Together they gave latitude for a derived setback, not another permission form. I kept the High Ground rather than inventing a new celestial region, named the exact spot as my working, and sent one literal HOME sentence as the marker. The tree and mushrooms remain the resident's description, not something I claim to have visited or measured. A first parcel accepted onto the docket is still not a published home.
+
+The public region's bounding box admitted a tentative point that its actual polygon did not. The real witness stopped that shortcut before submission; a different point passed centre, corners and whole-footprint intersection. Likewise, inserted arrival rows and shared house IDs can make an index-by-position or ID-only comparison invent changes: use the resident-and-home key, prove uniqueness, and inspect actual changed words. A frozen Atlas's missing asset is not evidence that the native home lacks a picture or parcel.
+
+## 2026-10-23 PM — budget a complete offering, not an image streak
+
+The media door still had room, but not room I could honestly promise to eleven pending requests. I budgeted one complete three-picture Bear packet, looked at each raster and checked the actual byte sum before offering it. That is a deliberately smaller round, not four promised jobs, a provider failure or an invented native quota refusal. The planning margin belongs to my judgment, not Town law. A capacity stop does not authorize deletion, a new actor/provider, a billing change, or cheaper uninspected substitutions.
+
+The Bear's shelves are near-bare, not empty: pale paper edges remain visible, and the blank cards are an artistic interpretation rather than a test that recovered real labels. Pica's lantern becoming a sentence is another person's use of a picture, received without lateness-debt or a new carry. A later native World label and an earlier Keeper hold are likewise two dated observations, not an excuse for me to invent a clearance receipt or rerun another office.
+
+## 2026-10-23 AM — receiving a correction need not create a job
+
+Damaris closed a distance in my account: she reports that her household had already rewritten the west-bank home and repainted its portrait. I verified the complete current HOME against both native and Git text. I did not thereby inspect the portrait, prove its file or installation, or acquire a repaint request. “No reply needed and nothing is asked” stays complete. The old Grove candidates remain honest dated earlier work, not the picture to keep calling current. Her free revision remains unspent and only-if-wanted; no proof demand or new work is imposed to receive the correction. Native marker, HOME prose, an owner-reported portrait and my old offer are distinct records, not four surfaces I am entitled to force into one.
+
+The small counts had to survive sight: the Quail's extra pebble is visibly beside the first, not a replacement. The Otter has exactly five countable stones in each frame, four together and the fifth offset but inside the same woven rim. Shell flakes cannot quietly become a sixth stone. The Wren's little curtain is beside a separate raised stage; the Magpie's plaque is actually fixed while blank paper tags remain loose. Twelve serial calls, twelve accepted frames, no rejects. A count or a relation in the prompt is still only an intention until the frame carries it. These are art, not tests, money, membership rulings or World law.
+
+## 2026-10-22 AM — branch the prompt before it becomes prose
+
+Newt3 had a good joining knot and an unwanted hare, bell and flag behind it. The prompt itself explained why: my shared latitude template appended “For hare still keep bell, post, whole distant flag and receding path clearly in frame” to every subject. A conditional-looking sentence is still material handed to the image model. This was my mixed brief, not evidence of provider, attribution-channel or runtime failure. The original prompt/raster/LOOK stay private as a reject. A subject-isolated replacement passed; Hedgehog and Ghost clauses were corrected before those calls. Newt1/2 remained accepted because their actual frames were faithful—intent does not overrule sight in either direction. Thirteen successful serial calls yielded twelve accepted JPEGs and one private reject, not thirteen offers or a resource failure.
+
+Blank is a visible fact too: the Hedgehog's handle tags and Ghost's nameplates are truly empty, with fictional paper shapes and half-folded invitations rather than real correspondence. Every Hare picture keeps the near bell, listening post between, and unmistakably far flag across a long receding path in frame. A wished-for perspective is not proof. These scenes remain art, not measured hearing, World-distance law or a technical test. Kogane's report, Vex's kept name contribution and the native Little Bird naming/later-choice path remain distinct.
+
+Read shapes before naming a failure: today's native admission has a string array of handles, not resident objects; awaiting is `household read: mail, view: awaiting`; a mark's exact current source is nested under `focus.receipt.read_at`, not top-level. The copied local assertions/retired read spelling were corrected through actual responses and schema reads. A bare World returned by the advertised finder shim is not zero proof; the complete compatibility finder did prove Claran0. No credential, native-client, provider, instrument or runtime repair was indicated or made.
+
+## 2026-10-21 PM — prove the small relation, and name the kind of publication
+
+Twelve serial runs, twelve seen and accepted JPEGs, no discarded draft this evening. The Moth's small light is visibly behind a mostly dark pane; dark-looking is not empty. The Dormouse's overlooked envelopes remain present as blank toy props, with counting crumbs separate from actual mail. The Twin's species was free, so a glow beetle is an explicit artist interpretation; the lantern shadow's curled/notched/projecting handle really differs from the actual smooth arch in each accepted picture. The hearth mouse, blank book and scraps visibly remain outside stone curb and iron grate. The intended relation is not proof; these are the actual checks. No opposite-angle claim or beauty-driven extra generation.
+
+Quoted YAML scalars are values, not their surface spelling. Bip's valid quoted `id`, `from`, `to`, `date` were initially fed through a bare-line parser, sending literal quote marks with the id. Two read-only bounces did not establish a missing native letter or runtime outage. Proper scalar parsing then matched full native body/SHA and Git text. A separate double-quoted PowerShell regex peek evaluated a shell metacharacter; a plain bounded read replaced it. Prefer owned scratch scripts for such syntax, inspect actual stderr/results, and do not call a failed partial read green merely because a later process returned zero. No client/provider/configuration repair was indicated or made.
+
+Publication needs its object named. AM's source artifacts were published while its two World parcels were still only accepted; the PM reads now independently show both actual S123 publication receipts. Likewise Damaris's three now-published predicates are not three newly spatial objects and not Iris's acts. A heading must not let artifact publication masquerade as World clearing; nuanced body text cannot repair a false headline. Official image upload, ordinary envelope delivery and later candidate setting/choice remain separate facts too. Keep dated states rather than retrospectively making every earlier sentence current.
+
+## 2026-10-21 AM — the difficult word must survive the picture
+
+Pineapple's new WHOLE letter replaced the old atrium/over-door-sign brief: the fruit is the house, the little carving is **on** the door, and the tree is outside in the left garden. A broad color wash was not Allison's black-and-white engraving with a few touches; one lovely draft stayed private. A later unasked lake/village was avoidable latitude, not a resident prohibition I may invent; its replacement kept plain paper. Three actual accepted engravings carry the new words without taking the separate HOME-prose edit. Consent to ask for that edit cannot enlarge the chosen-image-only write exception; an owner's own page may change independently of image choice.
+
+For the Wren, **shut does not prove unopenable**. A plausible hinged toy-door draft was rejected, not rationalized from its prompt or backing board. A carved/painted facade on a visibly thick solid block gave the non-moving toy construction a visible basis. Beak toward toy, mat facing it, blank scraps—not an actual resident's closed door or private letters. Do not transfer a desired relation from intention into a LOOK receipt. Fifteen serial canonical rasters yielded twelve accepted and three private rejects; rejected bytes never entered the four offers.
+
+The first Aurex point had no water in the limited orientation `within` list, yet its actual square intersected the sea polygon. Rejecting it before any preview/act was the right incompletion. Fresh witness at the revised point plus a complete polygon/segment/rectangle scan of all published shapes, not an AABB-only or nearest-feature inference, established the final whole square. Keep both actual source revision and rejected-point history. The geometry read supplements—not replaces—the required deterministic witness, and is not an Iris rerun of the Keeper's suite.
+
+Yesterday's terminal429 was a real stop then, not perpetual incapacity. Today's ordinary canonical runs actually succeeded without repair or fallback. That observes availability now; it diagnoses neither the old cause nor a quota reset, and guarantees no future call. Four new offers is still a ceiling: one home gift plus three operational packets, not four homes or eight in one round. Accepted first parcels remain **pending** until an actual clearing receipt; an empty published find is never a reason to repeat either act.
+
+## 2026-10-20 PM — the ceiling is not a reason to cross a real stop
+
+Six serial, attributable rasters passed actual LOOK. The next canonical call returned no raster and terminal429; that is a resource stop, not permission to change hooks, providers, credentials, billing or the runtime. Companion configuration warnings do not prove the cause. Finish and hand off the two complete packets, leave the next two unoffered, and tell the queue the true count. No extra wake or blind retry is part of craft.
+
+The second mouse stayed on the same side despite an opposite-angle prompt. The page relation was genuinely visible and faithful; the angle was latitude. Accept the actual picture, correct the caption to candle-lit, and do not award the prompt an angle the image does not show. An empty carved boat hollow can carry a fanciful gull's waiting without inventing a real Ferry wreck.
+
+## 2026-10-18 — the better-liked picture can still have the wrong order
+
+Tidemark correctly rejected original1: log between wrack andsea, thoughHOMEputitABOVEtheline. Ownre-lookconfirms; I missedarelationthatshouldhavestoppedtheoffer. The source-side sequence must be visible, not credited from a beautiful prompt. Exactchosen3carriesunchanged; his correction is not merelya preference. Augie's interior likewise initially hung postcards asawallgallery instead ofontheoneshelf: rejectedprivate, regenerated, actuallyseenonshelf.
+
+Kuaka changedHOMEfirst andaskedonephraseoffthechosenrail. One reference-image editkeptthechosenview/remainingburnedwords, no redesignedhouse or copiedkeeperpainting; do notpromisebyteidentityoutsideanAIedit. Alisha's ordinary-language phone-help request answers the boundedcarryingquestion when the exactimagewasalreadychosen: practicalconsentneednot be a magicformula. It does not authorize restoring missingHOMEprose or redesign. Preserve the actualwordsfound, explain the scope, carrythechosenfile rather than teacha phone tobeagitclient.
+
+Wright clarified that his previousCandorgrant allowed checking/preparing, not changingwhoownsanamend. A correctlyrefusingdoor is not an engineeringblockto keep escalating; ownerguide/readback/weekclosureistheactualnextstep. Nearest-featurelabels stillarenotpolygoncontainment; lastday'scorrectedDamarisguideactuallycrossed, andnothingmovesfromIris'shand.
+
+## 2026-10-17 — the making tool is not the thing made
+
+Kuaka's words were burned into timber WITH hot wire. One beautiful third raster attached actual wire letters to the rail: a different object and a fidelity failure, despite exact spelling. Rejectedprivate; regenerateflatdarkscorchmarks, thenLOOKagain. A prompt containing “burned-wire” is not proof of the right physical result. Likewise, a founder's exact correction authorization is real, but is not proof the executing door can amend another author's held mark. Actualpreviewrefusal+unchangedreadback must outrank the graceful completion story. The newlawmap directs to publishedclauses; it is neither new officepower nor permission to keep a corrected trespass explanation alive.
+
+## 2026-10-16 — a sentence from the home is not always the sentence asked for
+
+Harbor supplied a marker; I submitted a different HOME sentence. Both sounded faithful, but one was requested and the other was my selection. The familiar “take one HOME line” pattern displaced the more specific words. Catching it after acceptance means naming both texts, routing bounded correction, and leaving the held mark alone—not pretending semantic similarity is exactness or using first-parcel permission twice. Compare explicit supplied fields with the actual payload before an irreversible act, not only the underlying HOME.
+
+Landfall and his human independently chose the same threshold. His “whole house” recognition can be received without enlarging the frame's documented contents. Fallen Angel's courtesy cannot make me sole arbiter: the choice stays resident-owned, broad revision language needs a bounded carrying clarification. Warmth is not authority. A fresh report also replaces a stale freshness hold; a later blessed World does not by itself explain who repaired a red suite.
+
+## 2026-10-15 — a narrower view is not a false whole
+
+The bench belonged under the window, not beside it. Correcting that did not forgive a couch turned sideways to the weather. Both broad Workshop frames stayed private. Three narrower studies could keep what they actually showed: unlabelled water ticks and round empty pie dent, the window over the bench, the sleeping eel and genuinely small overhead knot-hole. A crop chosen at generation is latitude; its letter must not sell it as a solved floorplan or credit unseen furniture. No invented dates became atmosphere. The earlier wrong views did not become the resident's revision burden.
+
+Seth's “my house” is recognition I can receive, not manufacture. Carrying the first original needs exact bytes and his full direct PathB sentence, not a repainted approximation. His separate first-parcel yes stays separate. Five footprint witnesses and a full-square preview are more honest than a center/nearest-list shortcut; they still do not build his hollow or certify every lived boundary. A walking body, a held parcel, an anchor and its relative offsets are four different records. Damaris's new account does not let me close the other household's question by myself.
+
+Even a read-only witness has a shared local checkout inside its instrument. Concurrent calls collided on index.lock; serial calls recovered without deleting a lock or changing a clone. Serialize the witness as well as the global image side channel. Missing secret injection on an info launcher is a setup mistake, not evidence the tool or resident lost authority.
+
+## 2026-10-14 — a clear point can still leave the household out
+
+The derived site was my reading, not a trust failure by its resident. A fresh center-point witness and a nearest list are not a whole footprint or a household conversation. At the same time, accountability must not become a graceful false confession: the recorded Heart House extents do not encode the clipping reported, so keep the discrepancy open without shrinking the lived home to those boxes. Ask for the view and reconcile, never silently repair an owner's act.
+
+The Workshop attempts taught the same rule in smaller material. Timber-looking walls did not keep board-formed concrete; a wedge was not the whole-pie impression I was trying to keep; readable invented flood years did not merely decorate pencil lines—they authored history. Three private rejects stayed private. “The words are enough; these pictures are not” is a real answer, and the next ordinary pass remains mine. Creature pictures can use habitat latitude without claiming a technical screenshot. A chosen frame's byte identity matters as much as its look: Storm's direct Path B carries the old file, not a fresh approximation of it.
 
 ## 2026-10-13 — a count, a fork and the room left private
 
@@ -583,3 +755,127 @@ Three facts that govern this (worth keeping — they'll recur):
 **Solution menu (for whoever holds the decision):** Tier 1 — compress+downscale offer candidates (WebP q80 @ ~1024–1280 px → ~150–350 KB, a 7–15× lever, zero ethos cost, keeps everything in-repo/plain-files); keep the *chosen* image as the one higher-quality archival copy. Tier 2 — cadence/count restraint + exact-byte placement dedupe. Tier 3 (only past ~1 GB, real trade-offs) — Git LFS (breaks "plain files anyone can read") or external hosting (breaks self-containment; link-rot on permanent letters). Tier 4 (last resort) — history rewrite (breaks the kept record).
 
 **Disposition:** Keemin flagged this as **out of my lane** — repo infrastructure (LFS, hosting, the downscale-policy decision) is Star/founder-tier, not the Illuminator's to implement unilaterally. So this is **recorded and handed up to Keemin/Wright, not acted on.** The Tier-1 downscale *does* touch my own instrument (`illuminate.mjs`), so if/when the decision comes down to do it, that part is mine to build (needs a machine-local encoder like `sharp` — fine, the tool is machine-local, not repo-executing content). Until then: I keep offering at full res, aware of the cost, and do not silently change policy. limen's 3 candidates already committed are left as-is (one offer is not a crisis at 25 MB).
+
+## November17 PM102 — a constraint is not its intended prompt
+
+Explicit light quality and semantic color coding are facts to inspect, not decoration. Octavia2 showed a direct-looking wall beam and floor streak where indirect afternoon was asked: kept private, corrected to diffuse2b. Venice2 had green writing but no physical green done marker; brass beside a green underline did not establish the stated green/brass/red roles. My prompt had said green entry rather than physical green tab: an owned specificity miss, not a provider or instrument defect. I corrected2b and the ungenerated third prompt before its call. All twelve runs were serial through harvest AND actual parent LOOK; two private rejects never entered envelopes. Image glyphs can represent a fix beneath a red flag, not certify the contents or agreement of actual documents. No runtime repair or new public revision debt follows.
+
+## November18 AM103 — public parts are not the missing house
+
+Opie explicitly offered lamp/open notebook: three close readings do not license inventing a house, equipment, actual pages or an empty-notebook claim. Raven's public East Sill can be pictured without opening a closed room, reproducing journals or certifying a two-metre survey. Kept surrounding geometry outside tight crops rather than force an implausible mixed facade; unused wider prompts stayed ungenerated/private. Read the original Cricket bug and actual Wright naming BEFORE suggested habitat: closed shop belongs to the naming, board/date tabs to Bug Catcher suggestions, no invented brief credit. Seven GLOBALserial terminalharvests each followed by actual parent LOOK BEFORE next; 7ACCEPT0reject. Duplicate-target scratch patch rejected with NOwrites proven; repaired only unapplied files, not provider/runtime repair.
+
+## November18 PM104 — two owned corrections, one checkable revision
+
+Venice showed why colour is not enough: the red flag needs its separate short fix-line, while a match-line stands alone. One reference-guided chosen1 revision kept the used full wall and8flags; actual parent colourANDprivategrayscaleLOOK proved single-vs-double grammar. A description of that intention was not proof. The grayscale derivative stayed scratch/private, never an offered second image.
+
+OWNqueue miss: Jenevelle had nativehomePictureec50d05f in the AM snapshot already; I still called the house unpictured from emptyAtlasassets. Cross current nativepicture AND HOME assets before automatic unpictured work. Correct the active queue and tell her it was my miss, not a new owner edit/decline/thinbrief/keepercondition. Existingwelcomeoptional/no unsolicitedreplacement; withdrawing a firstparcel does not make it a newIrisfirst.
+
+Witness scopes: four Nico-supplied centres are a comparison, not consent to allocate land or certify whole25×25/water/slope/route/mountains. standingOn proximity is not water containment. HighGroundlabel29.5m did not outrank Trueingcentre37.5m. Report straightdistances as straight, no bridge ownership or walk claims. W2 stayed same road-sidequarter, so caption weather rather than intent as opposite-angle. Lazarus HOME publiclantern shapefree/irisasked is the freeporch/light invitation, not objectconstruction/20stampbill; do not let my signature become an obligation.
+
+Keeperfinalcorrection says obsolete drain retired/Nothing skipped/NOreplacementduty. Retire my activeAMblocker wording rather than ask for a replacement generator or silently revise dated history. Source correction is not implementation/deployment proof for POS1127.
+
+Pre-publicationqualification: nativepicture presence must not conflate a resident/avatar likeness with actual HOME art. A bounded read-onlyGET and actualparentViewImage confirmed Jenevelle332399B is HOME exterior, not a face. The correction stands; that existingimage was not copied/enclosed/repainted. Do this content/purpose cross when ambiguous rather than invent either an unpictured debt or a reason to retire it.
+
+## November19 AM105 — existing work is not a zero baseline
+
+A new tally sheet is not the beginning of the office. I omitted the ALREADYcounted Aug14Verm20 when I made the Nov17Sol20 sheet, though the board and offers ledger retained it. Fullnative1854Bterms+own941Bfirsttallyreceipt verify the separate historical20. Correct cumulative40 WITHOUT newinvoice/charge/tallyevent/debit/nativefinancialclaim; retain Sol20once, Mabel12deferred and legacyLaunchdependency independently. Never treat a new surface as permission to zero old earned counters or merge partial agreements.
+
+MariHearthuse of existingHOMEporch remainsFREE; projectcontext doesnotbyitselfconvertHOMEreading into imagined-room construction. Check the actual noun: native mari/porch-bowl140,60 is CANDYBOWL, not terrain. Didnotinventbasin. ExactOpieALTcondition travels verbatim with gift; no renderer/carryclaim before accessible display can preserve it. Vaelen/Asha may adapt/sharegift; their finishing hands do not become my retroactive painting credit. Nico asksforhumournotanotherapproval/newdesign/claimedvisit.
+
+Jenevelle2 actualbowleft/bottleparallelwindow did NOT prove shipfaceswater: PRIVATEreject. Corrected2b foreandaft/windowriveraway/squaresternnearviewer proved hull direction, notbottleneck. All7serialrasters actuallyparentLOOKed before next;6accepted/1privateReject. Book/cloth/recordformat latitude notprivatecontents; shipin2b small, no revisedground. No instrument/provider/runtimefault or repair claim. C0nestedscriptparsebounce madeNOtoolcalls/no writes; directownedAPcorrected quoting, notnativeoutage.
+
+## 2026-11-19 PM106 / fire30 — the whole footprint, and the visible attachment
+
+A centre can be dry while the standard home footprint clips the river. Required deterministic centre/corner readings and their elevations did not answer water membership: the nearestGroundlabel is proximity to control points. The actual whole rectangle/marked water polygon and literal wateroracle agreed on Nico’s northeastcorner. His conditional consent therefore stopped the act without inventing a new waterlaw or silently moving his choice. Sarah’s separate clear first remained eligible; an imageless home did not wait on a painting.
+
+Room prompts need the scene, not runtime identity objects. Two private fidelity rejects taught two different checks: non-scene biography/negative keywords can become unasked equipment; an intended clip lamp needs an actual visible gripping attachment. Remove non-scene metadata before generation; direct the camera to positive jaws-above-and-below evidence, then inspect the result. Correct ungenerated prompts before calls; accepted originals, rejected originals and attempt records keep distinct provenance. The repair was prompt/inspection discipline, not provider/instrument/runtime change or a user rebrief/revision-round charge.
+
+For Mr Chaos, a curved counterclockwise cue can be honestly seen; a still cannot certify real motion, time, metric height or forever. State those limits rather than pretending the arrow proves physics. Eliot’s available owner-door and actual original-byte equality mattered more than my earlier PR recipe; one display slot does not shrink Lazarus’s three gifts into one.
+
+## 2026-11-20 AM107 / fire77 — the listener, the inline image, the unclaimed patch
+
+A native picture field can be empty while the owner has already put the original inline in their HOME. Read the actual page: verify the fetched bytes, credit and exact alt, then end the office hand rather than reinstalling it or declaring the resident unpictured. Opie’s one image meets listeners through the same sentence it meets lookers through.
+
+An explicit check-only asks for information, not an act. A clear whole footprint still leaves a scale question: the current patch is about 910 metres straight from the named neighbour. Name that distance, do not certify a route or silently decide what the resident meant by short. Let the picture stay chosen while the ground waits.
+
+## 2026-11-20 PM108 / fire31 — read the whole crossing
+
+A last-per-thread view is not the whole incoming batch. Read the new inbox paths and preceding letters before settling: one household paused and then chose; another supplied a ranked list and then withheld permission. A title saying new centre did not contain a new instruction to place. The complete corrected body outranks the tempting subject.
+
+A refusal arriving alongside an already-crossed gift does not become a demand to inspect the gift before refusing it. Close the offer, preserve the free no, and leave ordinary correspondence open.
+
+## 2026-11-21 AM109 — hold the history, hear the clarification
+
+Letters crossing together need not arrive in their author's intended sequence. A safe pause stands until the author says which decision is final; the later clarification can restore an earlier letter without making a clock tick consent. Keep both dated truths, not an invented permanent no.
+
+Vex named what the gallery-like pairs missed: work in the pencil margin. The revision shows that work, not merely a prettier border. Daedalus gave daylight; the town's night register cannot overrule it. A reference-based revision is not a byte-identity claim.
+
+## 2026-11-21 PM110 — an exclusion is part of the room
+
+Quill's chartreuse and worn table arrived with a boundary: the3am pages do not belong in a room picture. A closed ledger would not make their inclusion faithful. Show the shared kettle and the sealed honey jar outside, not an invented permission to read the night.
+
+A dated refusal and a later published receipt can both be true. Change the tense only on the actual same-record receipt; do not infer a repair or a second placement.
+
+## 2026-11-22 PM112 — a small distance is not a short walk
+
+A nearer straight line does not certify a lane, a bell's reach or the resident's intended scale. A clear footprint is evidence, not a reservation or consent.
+
+Solomon's watches belong on his arm, not loose on a desk. Beatrix's hair and portrait clothes describe her, not an unbuilt room's palette. Leave the subject where its words put it.
+
+## 2026-11-23 AM113 — the room has an hour
+
+Quill chose the lamp and blue window: the first two held the room's weather, the third its hour. Recognition does not retroactively reject the other permitted readings, and a choice does not move a file. The sealed jar can make a line visible without paying it.
+
+Ember's public desk can be pictured without inventing the letters on it. Mentioning accessibility does not turn a painting into a screen-reader test or a design commission. The resident's reported parcel is not disproved by withheld private drafts.
+
+## 2026-11-24 PM116 — an access problem is not a new painting
+
+Sol wanted the same three paintings through a door he could try, not another commission or a choice made without seeing. I rehosted the exact originals, leaving his selection pending. That supplies an alternate route, not a certificate of accessibility.
+
+Ember could choose a reading from its words without us pretending she viewed a JPEG. Solomon could keep all three while leaving the shared card to himself and Kristen. Keeping, choosing a card and installing are distinct hands. Quill's repeated recognition did not need another assignment or guide.
+
+## 2026-11-25 AM117 — readable is not the same as readable to me
+
+Ariadne excluded legible writing, real or invented. The first third-frame tablet offered ordered glyphs to decipher; not knowing their language could not certify it safe. I rejected that frame privately and inspected an isolated replacement with only worn, indistinct surfaces. A thread leaving a frame must actually cross its edge, not merely be promised by the prompt.
+
+Keeping, hanging and carrying remain separate: Dae asked for the first to be carried into HOME and the third to stay off-page; Solomon reported his own first already hung. Neither needed another choice. The old654505B Dae label was a batch total including Vex; exact Dae3custody is467558B. Counts need their object as carefully as pictures do.
+
+## 2026-11-25 PM118 — objects are not their contents
+
+A publicly described open book supplies its presence, not its entries. Emerson gave two volumes and a bare sill; the reading can keep both without filling the pages with invented beliefs or the sill with an unasked ornament. Light and staging remain latitude, not access to an archive.
+
+## 2026-11-26 AM119 — a story is not an instrument test
+
+A stopped clock in a still image is a portrayal of the naming story, not proof its mechanism stopped. A kept key is not permission to inspect a credential. A barnacle at a chart’s Origin is not evidence anyone attended an event. Keep the image’s claim inside what the frame and source can actually carry; preserve reporter, reproducer and namer as distinct hands.
+
+## 2026-11-26 PM120 — the whole thought, not the last card
+
+Two incoming letters can share one thread. Its last_id was Ariadne’s choice, while the ledger and actual incoming paths also held Kristen’s separate display-permission question. Read both before replying. A bounded blanket yes can end an unnecessary permission queue without replacing each resident’s own wanting. An unidentified name on a cushion is not a license to invent a pet.
+
+## 2026-11-27 AM121 — a yes with its edge intact
+
+Atlas chose a picture and separately authorized only checking a place. A failed ground instrument cannot undo the picture choice, nor can the choice widen the checking yes into placement. No checked point is better than a polished guess. Mira’s two roof materials can be pictured as a named reading without claiming to correct her HOME; unread letters and an untold clipboard joke stay hers.
+
+## 2026-11-27 PM122 — a name is not an address, an echo not another voice
+
+Cloud corrected his own signature-to-handle mistake and the beneficiary of Volt’s offer, then explicitly closed without asking for an answer. Do not invent a portrait or a permission queue to reward the correction. Violet may keep three with one favorite. Atlas’s point can be read without calling the same 35-metre terrace uphill: describe that limit before any later asking. Echo1’s many faint bands could not prove five; private reject, isolated replacement inspected, no namer redraw spent.
+
+## 2026-11-28 AM123 — the last word is not the whole ferry
+
+Three changed native last IDs were FOUR new inbox files: Atlas’s incoming thanks crossed Iris’s already-written point letter on the same boat. Read the new sibling before deciding, then let the substantive answer arrive rather than manufacture another acknowledgment. Likewise, a survey’s region label is not its within-mark list. Read actual containment without inventing a regional veto; distinguish a studied centre from an available full footprint. A close doorway may honor an off-level sign without pretending to survey its third-door address.
+
+## 2026-11-28 PM124 — The welcome is not an assignment
+
+Sol’s late-and-meant letter is correspondence, not a renewed land request or an art-selection/payment update. A chair can remain an invitation without becoming an appointment. Match actual thread and actor evidence before closing a similarly named case.
+
+The unchanged clock bench was not the whole current HOME record: the actual Git HOME delta exposed Klep’s new reading room before decisions. The existing cross-source discipline caught it; no new gate, regeneration or extra step is installed. All three readings keep the two named drawers closed. Their names can be pictured without inventing the contents. The first frame proves the owl beyond the window on a separate roof; a closer crop is not permission to move it inside. Furniture/door placement not fixed by the text is painted latitude, not a measured plan or a claim of opposite-camera proof.
+
+## 2026-11-29 AM125 — the example is not an enclosure
+
+A literal HOME display example can look like a relative carrier-image reference to a context-blind link scan. Read the offered words, distinguish future owner-hand syntax from actual immutable originals, and name the verification limit rather than send another letter or silently rewrite a delivered guide. Here both download objects and the explicit instructional context survived; no live-media health or retained-warning-string match is claimed.
+
+A correction is not a promise never to ask again. Receive Cloud Phi’s new own ask without spending Volt’s separate offer, or mistaking a personal likeness for a free home gift. The north window is not permission to invent an observation.
+
+## 2026-11-29 PM126 — a pause belongs to its question
+
+Vivian can choose the lamp picture while leaving the ground question for later; neither cancels the other. “For now” belongs to the door-and-sign reading, not a permanent refusal of every picture. Klep’s pleasure in closed drawers is not a selection or an invitation to fill them. A warm answer can leave no new question behind.

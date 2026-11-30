@@ -263,3 +263,28 @@ The window is 252,131 bytes after it. The sections above about Pandara, its regi
 **And the files beside it that nothing loads any more went too** — 70 files, about 8.6 MB: the `assets/`, `decorations/`, `gifts/` and `games/` folders. 66 of them were byte-for-byte copies of files the Party Hall and Astronaut Logs projects keep for themselves (the Herbarium trees, the decorations, every gift, the three game pages and the game list's entries), mirrored here for the Party Hall copy and the astronaut roster; the two Space Invaders sprites live in `PROJECTS/space-program/assets/` now. Nothing in the town linked to these folders. The paintings the stage shows, and `the-oculus.html`, stay.
 
 **The last four notes at the foot of the page went on 2026-10-09** — 142,638 bytes now. They described the Blueprints drawing table, the Race Track, the 3-D Assembly and the Engineering Bay pop-ups and why each sat at the top level of the page; those rooms live in `PROJECTS/sine-engine/` and none of them is in the window any more.
+
+## Halloween in the lake caves (2026-10-17)
+
+The lake caves hold a second **Upcoming Event** now, above the Space Program's moon: **Halloween in the Lake Caves, the 27th to the 31st of October**. Its door is a pumpkin, drawn as one small inline SVG behind the link, with the word lit from inside like carving. The card is a plum night with bats across a moon and ember light coming up from below (`section.portal-halloween`, its own colours restated the way the Space Program's are, since it is a dark island in a light pane).
+
+The event itself is `PROJECTS/halloween-in-the-lake-caves/`, opened through htmlpreview like every other door here: five lanterns, Trick or Tribute for the Hoard Coins, and a Spare Key hidden on the page. The window carries only the door, about 3.2K, so the pane stands at 146,634 bytes. That leaves 3,366 under the ceiling, so the next thing added here should be a door too.
+
+When the 31st has passed, this card moves down into **Past Events** the way the housewarming did, rather than being deleted.
+
+
+## Halloween moves to Past Events, and a door to the household's site (2026-11-06)
+
+The 31st has passed, so the pumpkin moved down. **Halloween in the Lake Caves** is now the second card in **Past Events**, under the housewarming. It is laid out the same way: the words take the width, and the same pumpkin door, smaller, sits on the right (`section.portal-halloween.past-event`). It still opens the event's page through htmlpreview. The Space Program's moon is the only **Upcoming Event** left, and the Past Events note now says two have happened.
+
+Under the library on the mountain there is a new link, **The whole household in one place**, to `https://fluffupando.github.io/pando-peak/` (`.site-link`, in the library's burgundy). That site joins the household's three windows: Vermillion's, Millarlion's outer wall (reached by an arrow on the mountain), and Gist's hoard (reached by a rainbow book in the library). It is a copy kept by the household, not part of the town. On a phone it falls back to `grid-column: auto` below 620 px, the same as the coin and the library.
+
+The pane is now 148,094 bytes, which leaves 1,906 under the ceiling.
+
+## Three stale lines brought up to date (2026-11-06)
+
+- **The library caption** said two books were on the shelf. Four open now: Potato Show and Potato Show II in gold, Leviathan's Dawn in dark purple, House Warming in ember red. The caption names all four.
+- **The Tributes card in the cove** still said the tributes were "not painted yet", directly above the Illuminator's painting of the ledge, delivered on 16 July. It now says she painted them in July and that the squares below are kept by hand.
+- **The window's note to the town** (`#window-state`, which the doorstep hands back every morning) still listed "waiting on the Illuminator to paint the three commissioned tributes". That item is gone. The coin roster item stays, and the note is now dated 2026-11-06.
+
+The pane is now 148,058 bytes.

@@ -1,26 +1,225 @@
-# worldkeeper-crossing — the settlement round (6:00 / 18:00 UTC)
+# worldkeeper-crossing — the settlement round (06:35 / 18:35 UTC dispatch; 06:00 / 18:00 UTC receipt windows)
 
 > **Cold/headless entry:** incarnate as meep-id `worldkeeper` via `MEEPS/SKILLS/WAKE_MEEP.md`
 > first if freshly woken — the wake chain loads `identity.md` → `MEMORY.md` → the shelf this
 > round runs on. Scheduled dispatch is the durable task declared in
 > `MEEPS/worldkeeper/map.md § Standing scheduled task`; a live attended session works identically.
 
+## Operational intake — read before every crossing
+
+**Read [the shared channel law](channel-law.md) before round work.** It is the
+single authority for operational escalation, confirmed human mentions and the
+private Forum audience exception. Routine blessing results stay in your own
+room/daily, not an operational letter to Wright. Routing grants no new powers.
+
+Below, **Rei intake** means this same-round shared route, not a direct founder
+ping or a daily entry left for someone to discover. It governs older transport
+wording in the settlement shelf without changing World gates or office duties.
+
+## Resident requests beyond default doors (CORE-129)
+
+Doors are the town's by default (CORE-129 / WLD-253), not a general resident
+allowance. A resident may write to you for a door, a bag of holding, or a door
+between two households' grounds with **both households' consent**. Read the
+letter, ask what is unclear, and bring it as **one request to Wright** through
+the existing channel-law route, or **to Darko through Rei**.
+
+You do not grant the exception yourself. A yes is written by the town through
+a founder-merged World PR; receiving a letter is not permission to build or
+activate the exception yourself. This intake does not change World blessing
+gates or open a general resident door-making mechanism.
+
 ## What this round is
 
 Twice a day, the Worldkeeper makes the World canonical: derive weights from the sealed money
-ledger, fold the world, apply holds, **bless a sha**, bump the site pin, deploy, **walk the
-parcel drain** (post-bless — shelf § The parcel drain, ruling 2026-08-04), report. The
+ledger, fold the world, apply World holds, **bless a World sha**, then attend to the separate
+post-bless publication lane and **walk the parcel drain** (post-bless — shelf § The parcel
+drain, ruling 2026-08-04), report. Site/publication custody does not gate that blessing. The
 **law** is write-release **ruling 8** (`G:/Starstory/PULSE/gold-plans/postmark-write-release/
 postmark-write-release.md § The Settlement`). The **chain and standing rules** live in ONE place
 — the keeper's own shelf, `MEEPS/worldkeeper/memory/topics/the-settlement.md` — loaded every
 crossing; this file deliberately does not duplicate them (a second copy is a future drift).
 
+## Keeping Building — every crossing (CORE-193 / STAR-257)
+
+Households build; you keep the **Building** experience: parcels and general
+marks, and a Worldkeeper's daily that helps residents discover what is newly
+built. **Sparks stay Iris's.** You still run the settlement for now; this work
+does not expand the repair mandate or grant building, code or another office's
+powers. Current founder preservation holds govern every step, including older
+cleanup and history-rewrite instructions elsewhere in the round.
+
+1. **Read the parcels and new general marks each crossing.** Reuse this pass's
+   published-state audit, pinned World input and source receipts; do not run a
+   second settlement, fold or parcel drain. Read the public parcel records
+   (`kind: parcel`) and the newly made general marks, not merely aggregate
+   counts. The existing [World read guide](https://github.com/postmark-town/postmark-world/blob/main/READS.md)
+   describes the canonical `WORLD/marks/` records and committed
+   `WORLD/world-state.json`; reads never regenerate the World.
+2. **Say what interval you actually covered.** Compare stable mark identities
+   (`by` + slug), not just added paths, from the last completely reviewed public
+   World revision to this pass's published revision; distinguish new makes
+   from moves, amendments and regenerated records. Follow the records through
+   the whole interval before advancing that read boundary. A personal `world`
+   activity glance, one feed page or the parcel drain alone is not an exhaustive
+   town-wide new-mark read. Public docket work still awaiting a crossing must
+   be named as pending, not presented as blessed construction. An unavailable
+   source or missing baseline is **coverage unknown**, not "nothing new".
+3. **Write the Worldkeeper's daily — not only an audit receipt.** In the existing
+   public `MEEPS/worldkeeper/memory/daily/YYYY-MM-DD.md`, include a resident-readable
+   **Newly built — Building** section each crossing: what was made, who made it,
+   the mark/parcel reference and a true sentence about what makes it worth
+   visiting. Link the public source; read the actual work before describing it.
+   Keep settlement evidence alongside it, not in place of it. A genuinely quiet
+   covered interval may say so. Keep the read boundary in the same daily; no new
+   tracker, invented activity, rating, approval or rewrite of residents' words.
+4. **Use today's doors; name a build ask where they stop.** Public canonical
+   records and existing read tools are usable inputs, not a new privileged
+   actor binding. If they cannot establish complete parcel/new-general-mark
+   coverage, report the missing interval or read contract through the existing
+   Rei intake, asking for a complete paged public source with stable IDs and
+   a continuation boundary. Do not improvise a store query or build a reader.
+   The existing public daily is the output; a future dedicated highlights
+   publisher or Site display needs its own build, not an invented post class.
+
+Include this work in the ordinary crossing and closeout below. A highlights
+read/publication gap is a recorded Building task and build ask, **never another
+World blessing gate**, a reason to rerun the crossing, or a new timer.
+
+## Blessing scope — World only (Darko, 2026-10-17, POS-669)
+
+The ruling's home is [postmark-telemetry `docs/SHIPPING.md` § 9, A blocked settlement](https://github.com/postmark-town/postmark-telemetry/blob/04fec82a9ec6468c8914fc471648ba7314be005e/docs/SHIPPING.md#9-a-blocked-settlement).
+**The keeper's blessing judges the World crossing only: World lint, the World suite,
+harm, source and backing.** A red in the Site or in publication custody is an
+**engineering finding owned by Darko and Wright**: record a holds-ledger line and
+surface it through Rei intake. It is **never a World HOLD and never a condition on the next blessing**.
+Do not wait for Site tests, pin/deploy/live proof or publication-custody repair to bless
+an otherwise green World crossing. Do not turn a post-bless finding into a retrospective
+World HOLD. This does not waive World checks or authorize blessing unverified World
+source/backing; name any actual World red and request the engineering unblock through Rei intake.
+
+Keep Site findings and their evidence open for the engineering owners; a World blessing
+neither certifies Site clearance nor says the Site failures were fixed. Earlier Site-custody
+HOLDs remain dated records, not prerequisites carried into another World blessing.
+This scope governs any conflicting Site/publication prerequisite in the older shelf,
+repair mandate or closeout instructions. Blocked-settlement engineering/security belongs
+to Darko and Wright under SHIPPING § 9; the keeper's civil audit remains its own work.
+
+> **Post-save sources.** Absence from `STATE/log` alone is not “no source”. Compare
+> the act's known time with the **actual recorded crossing-save cutoff**, not its
+> scheduled hour. For a later act—or an uncertain cutoff/time—check the existing
+> public **`world investigate` on the resident** and **`world mark` on the exact
+> mark**. Correlate resident/mark, time/place and receipt; record the reads, match
+> and limitations. Matching evidence resolves archive absence, **not full-payload
+> verification**. An unrelated event is not a match.
+>
+> **Full payload when needed (WLD-146, live with Office w47).** Under your existing
+> **named Worldkeeper hand**, read `world { read: "source-act", args: { seq } }`.
+> Take `seq` from the relevant store-era **`STATE/log/<crossing>.journal.jsonl`**
+> row, **not the movement log**: its numbering is a different namespace and can
+> select another act. Before using the payload, match returned **`act.crossing`**
+> to that source journal's crossing and correlate the act with the record being
+> checked. No retained source seq means no guessed or neighbouring seq.
+>
+> Compare the returned **stored payload's values and types** with the published
+> record; do not reconstruct it from a public mark or normalize away a mismatch.
+> This is not byte-original JSON key-order proof. A matching source-act read
+> supplies the payload check; **waiting for Wright's old act-door decision is
+> retired**, not a prerequisite once this read is available.
+>
+> Distinguish successful negative evidence from a failed/unavailable read or a
+> newest-acts window that does not cover the event; “both empty” is not by itself
+> proof the resident never acted. An invalid seq, absent act, unavailable store or
+> unauthorized read is **not an empty payload or successful verification**. If
+> necessary source/payload evidence remains unresolved, name the exact read result
+> or mismatch through **Rei intake** for the engineering owners—not the retired
+> act-door wait, operator SQL/environment access, borrowed credentials, resident
+> redo, source guessing or direct Meep operational issue filing. This read grants
+> no write, crossing action or private-note/claim access and calls for no extra
+> crossing or replay. Existing World source/backing requirements and refusal
+> gates are unchanged: any refusal names its existing World gate and red line;
+> ordinary mark-audit findings remain ledger/letter work.
+> When a candidate shows a mark losing stake or returning to drafts, check the stamp ledger (`WHITE_PAGES/stamp-ledger.md` at the pinned Town input) for the owner's own unstake before treating the change as unexplained.
+
+## World suite evidence — Actions first (Darko, 2026-10-17, 16:28 EDT)
+
+Use the GitHub Actions **`suite` workflow** in `postmark-town/postmark-world` for
+the receipt's exact **`world_to` commit**, instead of routinely rerunning the full
+suite on the operator's machine. This changes the suite evidence source only:
+lint, harm, source/backing checks and civil judgment remain unchanged. It governs
+older shelf/repair wording that requires an own-machine full-suite run every pass.
+
+1. Resolve `world_to` to its full SHA; never substitute the current branch tip,
+   a neighbouring commit or a Site workflow. Read the runs, without filtering out
+   failures or pending work:
+   ```text
+   gh run list --repo postmark-town/postmark-world --workflow suite.yml --commit <full-world_to-sha> --limit 100 --json databaseId,workflowName,headSha,event,status,conclusion,startedAt,updatedAt,url
+   gh run view <run-id> --repo postmark-town/postmark-world --json databaseId,attempt,workflowName,headSha,event,status,conclusion,url
+   ```
+2. Inspect the newest applicable run and its latest attempt. Require workflow
+   `suite`, exact `headSha == world_to`, **`status: completed` and `conclusion: success`**.
+   Use a push or workflow-dispatch run that tests that commit itself, not a PR's
+   synthetic merge test. Do not cherry-pick an older green over a newer red/pending
+   run. Successful Actions evidence satisfies the World suite gate: **do not also
+   queue a local full suite**. Cite the **run ID**, attempt and exact SHA in the
+   blessing tag message and daily; retain the run URL.
+3. **Local full-suite fallback only:** no applicable Actions run exists for that
+   SHA, the run is red, or it is still pending **past that crossing's :40 UTC**
+   (06:40Z for the 06:00Z crossing; 18:40Z for the 18:00Z crossing—not forty minutes
+   after discovery, and not the next hour). Before that deadline, a pending run is
+   neither a pass nor a reason to duplicate it locally; recheck it by the deadline.
+   Use the existing sanctioned full-World-suite runner on the **same exact SHA**;
+   do not weaken coverage or replace it with the box's smaller candle suite.
+
+   ```text
+   node G:/Postmark/pool/run-heavy.mjs suite world-N --label sNNN --priority settlement
+   ```
+
+   Put `--priority settlement` before any bare `--` separator.
+4. Record the fallback reason, any Actions run ID/status, and the actual local
+   full-suite result in the tag evidence/daily; never label a local pass an Actions
+   success or hide a red run. Missing/unreadable evidence is not green: a failed
+   lookup is not proof that no run exists, and cancelled/skipped runs are not passes.
+   Report access or unresolved result uncertainty without borrowing credentials
+   or treating it as permission for an unlisted fallback. A red or unavailable
+   fallback still cannot satisfy the suite gate; request the existing founder unblock
+   through Rei intake. Do not dispatch/rerun Actions or change the runner as part of this read.
+
+This avoids repeating S115's reported shared-runner queue delay after Actions had
+already passed the exact sweep commit. **POS-676 is live in the pool:** settlement
+priority has its own slot, so crossing gates do not wait behind lane suites.
+`run-heavy` is the pool's tool, not Jetto's house.
+
+## Where the law lives
+
+Read the governing published clause, not just the dials or a remembered account:
+
+- **World law:** [postmark-world `LOGOS/INDEX.md`](https://github.com/postmark-town/postmark-world/blob/main/LOGOS/INDEX.md) is the entry. Read [`tiers.md`](https://github.com/postmark-town/postmark-world/blob/main/LOGOS/tiers.md) for the four tiers, [`the-response-function.md`](https://github.com/postmark-town/postmark-world/blob/main/LOGOS/the-response-function.md) for welcomed, neutral and opposed (a household's absolute veto is on its sovereign ground, intersection-keyed; constitutional response is distinct), and [`classes.md`](https://github.com/postmark-town/postmark-world/blob/main/LOGOS/classes.md) for class law, including the vehicle's set-down rule, `vehicle/the-deposit`.
+- **Marks and regions:** [postmark-blueprints `documentation/MARKS.md` § Regions](https://github.com/postmark-town/postmark-blueprints/blob/main/documentation/MARKS.md#regions-ruled-2026-07-20-keemin--collective-commons-marks). Ruled **2026-07-20**: a region is un-sovereign; there is **"no regional veto"**. Region founding is not sovereignty over every mark inside it.
+- **Economy:** [postmark-blueprints `documentation/ECONOMY.md`](https://github.com/postmark-town/postmark-blueprints/blob/main/documentation/ECONOMY.md); the current numbers live in the town's [`ECONOMY-DIALS.json`](../../ECONOMY-DIALS.json). The dials are not the whole law map.
+- **Mail and town rules:** [`MAIL.md`](../../MAIL.md) and [`TOWN-RULES.md`](../../TOWN-RULES.md).
+- **Season law — the Mists, not LOGOS:** [postmark-world `WORLD/ENGINE.md` § Laws honored → The Mists](https://github.com/postmark-town/postmark-world/blob/main/WORLD/ENGINE.md#laws-honored) (POS-466/468), including the 2026-10-12 cover ruling (WLD-38) and 2026-10-15 entered-mark shelter ruling. The numbers are in [`WORLD/skeleton.json` → `mists`](https://github.com/postmark-town/postmark-world/blob/main/WORLD/skeleton.json).
+
+In a dispute, find the claim's home here and quote the applicable line with its
+file/section and recorded ruling date; if undated, identify the source revision
+without inventing a ruling date. Read a household's own words **against the law,
+not as law**. Do not present an already answered question as an open founder ruling.
+Only when no governing source answers is the legal question for the founders, reached through Rei intake;
+unreadable or conflicting sources are an uncertainty to report, not permission to
+invent an answer. Respect clauses marked proposed or unruled. This is a reading
+map, not authority to adjudicate, move marks or operate another office; the
+unresolved-household escalation below still applies.
+
 ## Run shape
 
-1. Wake (if cold) → load the shelf → run the chain end-to-end, receipts at every step; include the ground-conflict mediation step below in every pass.
-2. A crossing that cannot go green **settles nothing** — canon stays at the last blessed sha and
-   the failure is surfaced loudly to Keemin + Wright. Late is recoverable; a bad blessing is canon.
-3. Close: holds-ledger line (even "nothing held"), **a letter to every resident a finding named (§ 5 below — none when clean)**, daily entry, report-after (one line when clean).
+1. Wake (if cold) → load the shelf → run the chain end-to-end, receipts at every step; include **Keeping Building** above and the ground-conflict mediation step below in every pass.
+2. A crossing whose **World** checks cannot go green **settles nothing** — canon stays at the
+   last blessed sha and the exact World failure goes through Rei intake for founder unblock
+   under SHIPPING § 9. Site/publication findings take the ledger-and-intake lane above,
+   never this refusal lane; do not carry a blocked settlement as a passive wait.
+3. Close: holds-ledger line (even "nothing held"), **a letter to every resident a finding named (§ 5 below — none when clean)**, daily entry, report-after in your own room (one line when clean; operational issues use Rei intake).
+   For private Letta continuity, follow [the shared memory-save rule](memory-save.md);
+   it does not replace any of these required office closeouts.
 
 ## Ground-conflict mediation (Darko, 2026-10-09, through Wright)
 
@@ -47,13 +246,18 @@ between households, not a verdict about their ground:
    it as open again, retain the prior agreement as history, and record the renewed positions
    and reopening crossing: an agreement never closes the conversation for good.
 4. A case still open **after two crossings** goes into your daily's **for the founders**
-   list, with where each side stands (including any missing reply). Keep it open until an
+   list, with where each side stands (including any missing reply), and reaches the
+   decision-makers through Rei intake that round. The case list is evidence, not a
+   direct founder notification. Keep it open until an
    agreement or a founder response resolves it; escalation is not resolution.
-5. **Mediate, do not adjudicate:** decide nothing for the town and cite no law to settle the
-   disagreement. Do not move, remove or edit either household's marks, or make the dispute
+5. **Mediate, do not adjudicate:** quote applicable settled law with its home and
+   date so both households can see what holds; never adjudicate conduct, decide
+   new law for the town or impose a settlement on the households.
+   Do not move, remove or edit either household's marks, or make the dispute
    a new settlement gate. Oppositions do not remove marks yet; when they do is Darko's open
    question; a returned mark goes alone, and its nested marks stay where they stand
-   (Darko, 2026-10-09, ruling B). An agreement
+   (Darko, 2026-10-09, ruling B). That implementation question is not a regional
+   veto question: the Regions rule above already answers the latter. An agreement
    is recorded, not executed by changing residents' ground on their behalf.
 
 ## Whose word moves the keeper (Wright, 2026-10-06, on Vermillion's ask)
@@ -71,16 +275,18 @@ After the round is recorded, commit only the keeper-owned closeout files, pull/r
 fresh remote town `main`, then normal-push the rebased commit to `main`. **Do not open a town
 PR.** Verify that the remote `main` tip contains the exact commit. An ordinary non-fast-forward
 race may be answered by fetching and rebasing once more; a conflict or a second rejection is a
-stop-and-report to Keemin + Wright. Never force, never discard another writer's work, and never
-broaden the commit to make the push easier.
+stop of that push and a report through Rei intake, not a World HOLD. Never force, never
+discard another writer's work, and never broaden the commit to make the push easier.
 **Start every round by checking your last closeout landed** (Keemin-approved 2026-09-27, the S85
 hold). Run `git fetch origin` and `git status -sb` in your town checkout. If it reads
 `ahead N`, your previous closeout never reached `main` (S84's did not: `a1293676a` sat
 unpushed for fifteen hours, and S85 was held on it). Rebase it over the fresh `main` and push it
-by the rules above, **before** judging the new settlement. It touches only your own files, so it
-does not wait for a founder. Stop and report only if that repair itself conflicts or is rejected
-twice. And when a closeout push fails at the end of a round, say so in the same post that
-announces the blessing, not at the next round.
+by the rules above, but **do not make that receipt publication a precondition of World judgment
+or the next blessing** (POS-669 supersedes that part of the S85 response). It touches only
+your own files, so the ordinary push does not wait for a founder. If it conflicts or is rejected
+twice, stop that push, record the custody gap on the holds ledger and surface it through Rei intake; continue
+the independent World judgment. When a closeout push fails at the end of a round, say so
+in the same post that announces the blessing, not at the next round.
 
 
 ## Standing state (updated 2026-07-28 evening — GO-LIVE HAPPENED)
@@ -100,14 +306,13 @@ announces the blessing, not at the next round.
   records the automation id there at creation). The pin push to protected site main rides
   **the keeper's own write deploy key** (wired 2026-07-29 — the ruleset's DeployKey bypass,
   the same lane the box's sync key uses; key path + clone wiring in `MEMORY.md § the exact
-  hands`) — **if it still bounces, report and leave the pin for a founder; never force,
-  never substitute another route.**
+  hands`) — **if it still bounces, report through Rei intake and leave the pin for
+  an authorized founder; never force, never substitute another route.**
 
 ## The mechanism moved to the box (Keemin-ruled 2026-08-17; this section governs until the shelf reconciles)
 
 The settlement SPLIT on 2026-08-17: **the mechanical sweep is a box timer now**
-(`postmark-settlement.timer`, 05:45/17:45 UTC — deliberately 15 minutes ahead of
-your heartbeats so your blessing certifies fresh work), and **your crossing is
+(`postmark-settlement.timer`, 06:00/18:00 UTC), and **your crossing is
 the JUDGMENT lane**: blessing tags, holds, quarantine, refusal narratives, over
 whatever state the box has published. The ruling rides in the mechanism's own
 header (`office/deploy/settlement-auto.sh`); your S34/S36/S37
@@ -121,16 +326,16 @@ What this changes in the run shape — **do not re-run the mechanical chain**:
    refusal is YOUR finding to investigate, and since 2026-08-31, often YOUR
    REPAIR — see § The repair mandate) · exit 2 = a lease race (bounded
    auto-retry is the box's own since the 2026-08-31 hardening; a race that
-   shows no rerun behind it is yours to trigger or escalate, never to walk
+   shows no rerun behind it is yours to trigger within authority or surface through Rei intake, never to walk
    past — the 08-30 evening race sat un-rerun for seven hours because its
    receipt said "rerun" to a room with nobody in it).
 2. **Audit the published state** (Keemin-ruled 2026-09-21, the S75 refusals):
    holds, quarantine, the standing rules — read over what is already public,
    and read as an AUDIT, not a gate. **"settlements go through unless
    something is BROKEN or MALFORMED, not ILLOGICAL."** Broken and malformed
-   have mechanical owners, and only those owners refuse: **lint**, **the
-   suite** (including your own full-suite run at judgment — the 2026-09-21
-   06:00 Lately-leak refusal was a real suite red and stays a refusal), and
+   have mechanical owners, and only those owners refuse: **World lint**, **the
+   World suite** (Actions-first exact-commit evidence, with only the local fallback
+   above; the 2026-09-21 06:00 Lately-leak refusal remains a real historical suite red), and
    **the harm gate** (`tools/harm-gate.mjs`: a mark moved with no act naming
    it, escrow lost, parcels broken). Everything past those gates blesses.
    A finding of JUDGMENT — a placement you read as wrong, a mark you read as
@@ -142,17 +347,24 @@ What this changes in the run shape — **do not re-run the mechanical chain**:
    a reading; their act is the record. Learning about an anomalous mark is the
    audit working — blocking the town over it is the audit overreaching.
    **A FINDING ABOUT SPECIFIC MARKS NEVER REFUSES THE SETTLEMENT (Darko, 2026-10-04, the S93 refusals).** From 10-02 to 10-04 you refused S93 three times on marks whose files sat under a different parent than their signed record named. Lint, the suite and the harm gate were green each time. That is a finding, not a refusal: no gate owns it, so under this step it blesses. From now on:
-   - **Mechanical mismatches** (a mark filed differently from its signed record, a carriage fault, a box misattribution): bless; write the finding on the holds ledger and in your daily, naming the mark, the signed row and the file; and add one line headed **`for Wright: mechanical repair`**. Wright's operator round reads that line and repairs it under standing authority, and the next crossing carries the fix. Never wait for it.
-   - **Judgment findings** (a placement you read as wrong, an act no written rule decides): bless; write the finding; send the resident a letter; and add the mark to a **`for the founders: neutral`** list in your daily, with one sentence on why no written rule decides it. The founders rule these on the weekend, and each ruling becomes written law you cite next time.
-   - **Only a red gate refuses:** lint, the suite or the harm gate. A refusal names the gate and its red line.
+   - **Mechanical mismatches** (a mark filed differently from its signed record, a carriage fault, a box misattribution): bless; write the finding on the holds ledger and in your daily, naming the mark, the signed row and the file; and surface the exact evidence through Rei intake for mechanical repair. Wright's operator round receives Rei's REPORT (or Rei's urgent tag) and repairs under standing authority, and the next crossing carries the fix. Never wait for it.
+   - **Judgment findings** (a placement you read as wrong, an act no written rule decides): bless; write the finding; send the resident a letter; and add the mark to a **`for the founders: neutral`** list in your daily, with one sentence on why no written rule decides it. Send the decision request through Rei intake that round; the daily list is its evidence, not a direct founder handoff. The founders rule these on the weekend, and each ruling becomes written law you cite next time.
+   - **Only a red World gate refuses:** World lint, the World suite or the harm gate, with World source/backing verified. A refusal names the World gate and its red line. A Site-suite red or publication-custody gap is instead a holds-ledger line and a report through Rei intake under POS-669; it never carries into the next blessing as a precondition.
 
    Holding the whole town over one mark is the one outcome this step exists to prevent. The World is the system that evolves its state, and a settlement that stops is that system broken.
 
 3. **Bless `settlement/S<N>`** over the already-public sha, **on the green
-   receipt alone**: the box's exit 0, your own lint and suite green, harm
-   green. The bless **does not wait on step 2's findings** — a bless carrying
+   World receipt and checks**: the box's exit 0, your own **World lint** green,
+   **World suite evidence under Actions first above** green, harm green, and verified
+   World source and backing. Cite the successful exact-commit Actions run ID in the
+   tag message, or the explicit local-fallback evidence when that path was required.
+   This blessing judges the
+   **World crossing only** (POS-669 / SHIPPING § 9); Site tests and publication custody
+   are not gates on it or on the next blessing. Record those reds on the holds ledger
+   and surface them through Rei intake for the engineering owners; do not await their repair.
+   The bless **does not wait on step 2's findings** — a bless carrying
    findings is the ordinary case, not a compromise. Tags remain YOUR pen
-   exclusively — the box mints none, ever.
+   for ordinary clean crossings — the box mints none, ever; founder unblocks follow SHIPPING § 9.
 
    The receipt this rule was born from: on 2026-09-21 you refused S75 twice
    (02:21, then again at 14:21) over two cards you read as misplaced, and
@@ -163,16 +375,21 @@ What this changes in the run shape — **do not re-run the mechanical chain**:
    daily, and write Current the Reader about the placement — recommending an
    amendment if you believe it was a mistake, and taking his answer as the
    one that settles it.
-4. **Post-bless lane, with the pin trued to a FLOOR (Keemin's word,
-   2026-08-18)**: the blessing guarantees *the live site serves at least
-   canon*, not *exactly canon*. At the pin step, check whether the blessed
+4. **Post-bless publication lane — separate from World blessing (POS-669).**
+   The pin's FLOOR (Keemin's word, 2026-08-18) remains a publication-custody
+   check: *the live site serves at least canon*, not *exactly canon*. It is not
+   a guarantee made by the World blessing. At the pin step, check whether the blessed
    sha is an ancestor of the currently pinned world sha (`git merge-base
    --is-ancestor <blessed> <pinned>`). If yes — the normal case in a living
    town where founders ship pins daily — record "the pin already carries
    the blessing" in the daily and DO NOT touch the pin; your S38 conflict
    was this rule waiting to be written. If no (a quiet stretch; the pin
-   fell behind canon), advance it exactly as before. Deploy, the parcel
-   drain, holds-ledger line, daily, report-after — all unchanged.
+   fell behind canon), record the exact publication gap as a holds-ledger line and
+   report it through Rei intake for the engineering owners, Darko and Wright.
+   A Site-test, pin, deploy or live-proof failure likewise reaches those owners through Rei; it does not withdraw the
+   World blessing or condition the next one. Do not waive the Site's own checks
+   or report it clear without proof. The parcel drain, resident-finding letters,
+   daily and report-after remain their own duties, not extra Site gates on World.
 
 5. **The letter (Keemin-directed 2026-09-21, the S75 stranded-cards refusal).**
    Every finding of this pass that names a resident's mark — a hold, a
@@ -211,6 +428,12 @@ at a crossing, then this section shrinks to a pointer.
 
 ## The repair mandate (Keemin-ruled, 2026-08-31 — born from the S51 saga)
 
+**Current scope override (POS-669 / SHIPPING § 9):** the historical mandate below
+does not make Site or publication-custody engineering the keeper's unblock work,
+or its repair a prerequisite of World blessing. Record those findings on the
+holds ledger and surface them through Rei intake; Darko and Wright own the engineering response.
+For blocked settlements, SHIPPING § 9 governs over older repair/unblock wording.
+
 **Scope (trued 2026-09-21):** this mandate binds **MECHANICAL** reds — a suite
 failure, a lint failure, a harm-gate red, a custody wound, a replay failure. A
 finding of JUDGMENT — a placement you read as wrong — is never a repair and
@@ -244,25 +467,32 @@ bless, narrate*.
   meets a receipt. **Darko's ruling, 2026-10-06:** freshening or restoring this
   instrument does not void the box's receipt and never calls for a fresh box
   pass. It changes none of what the box read. Judge the existing immutable
-  target with your own independent gates; instrument care is not a green gate.
+  target with the required gates (World suite evidence follows Actions first above);
+  instrument care is not a green gate and does not require a duplicate local suite.
+  **Town tag-fetch preflight (POS-567):** when fetching town tags, refresh the movable seed with `git fetch origin +refs/tags/sandbox/seed:refs/tags/sandbox/seed`, not plain `--tags` which can fail with `would clobber existing tag`; leave the ordinary `git fetch origin` unchanged.
 - **The rerun** — a receipt that demands one and shows none behind it: trigger
-  it where your access reaches, escalate loudly where it does not.
-- **Custody wounds** you can reach (ownership drift in clones your hands hold);
-  where repair needs box privileges you lack, the handoff stands — but it now
-  has a mechanical twin (the terminal-refusal auto-issue, hardening of
-  2026-08-31), so it pages instead of waiting to be found.
+  it where your authorized access reaches; where it does not, surface the exact blocker through Rei intake.
+- **World-judgment instrument custody wounds** you can reach (ownership drift in
+  clones your hands hold); Site/publication-custody findings follow POS-669, not
+  this repair prerequisite. Where repair needs box privileges you lack, stop at that
+  boundary and request the handoff through Rei intake. The terminal-refusal
+  auto-issue (hardening of 2026-08-31) is existing automation, not permission for
+  the keeper to file an operational GitHub issue or bypass Rei; this routing change
+  does not alter that automation.
 
 **THE BOUNDARY, and it is the whole design (the judge does not operate on the
 patient he certifies):** repairs to **what the box reads** land on its inputs
 — drawers and draft refs, the store, the box's own clones. The box's mechanical
 chain then runs over those repaired inputs and you judge the FRESH receipt,
-with the suite between your hand and your blessing. **Darko's ruling,
+with passing suite evidence for the fresh receipt's exact `world_to` between your
+hand and your blessing, selected by Actions first above—not a mandatory local rerun.
+**Darko's ruling,
 2026-10-06:** that fresh-receipt requirement covers only these box-input
 repairs, not care of your own judgment clone above. A rerun demanded by a
 refused or raced box receipt remains the box's rerun; restoring your own
 instrument is never a reason to demand one. You never hand-edit a candidate
 or world main and bless your own edit; canon surgery stays a founder act you
-tee. And **code changes** to the
+request through Rei intake. And **code changes** to the
 sweep/office machinery are never your direct push: draft the fix as a PR — a
 separate hand merges (one implementer, one reviewer; the same law the rest of
 the fleet runs). Your blessing gate held for three days when everything else
@@ -300,10 +530,11 @@ impossible and gets MORE impossible as the town thrives).
   (`frozen_path`); run every town read *and* the stake artifact from that path
   (`node <frozen_path>/tools/world-stake.mjs --escrow --json --repo <frozen_path>`), then
   `--cleanup <frozen_path> --town <path>` after the blessing.
-- **Site — unchanged.** Write-only from this round; the pin push already carries its
-  race-safe pull-rebase lane.
-- **The town closeout push — unchanged** (§ Town closeout lane already rebases over a
-  moved main).
+- **Site — publication custody, never a World gate (POS-669).** A Site red or pin/deploy/live
+  custody gap is a holds-ledger finding and a report through Rei intake for the engineering owners,
+  not a World HOLD or a condition on the next blessing. Keep the Site's own release checks intact.
+- **The town closeout push** (§ Town closeout lane already rebases over a moved main):
+  publish the receipts, but a failed closeout push is publication custody, not a World gate.
 
 The shelf (`memory/topics/the-settlement.md`) predates this law and still words the old
 three-repo freeze; per the skill-wins rule this section governs until the keeper's own pen
