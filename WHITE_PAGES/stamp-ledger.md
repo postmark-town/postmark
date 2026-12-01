@@ -44147,3 +44147,4 @@ to payment, redemption, or return.
 - 2026-12-01 · holo · spark-the-builder · 17 · pot:meeps-fund · epoch:2026-11 · ref: paypal:7W969735VT020922G · sig: NtBmItliUDhm9I6dZq4ljUfCaohzdRHRXLPQRWKFE0DafOBeTzvnAfBs-wcQRCGtCrXTAObaoXLl4htvmBZLCA
 - 2026-12-01 · holo · keith · 26 · pot:meeps-fund · epoch:2026-11 · ref: stripe:cs_live_a00PJfuJ7LOrlomU3GdCuuEPLgX33i2ROWqicnu3x4BYNCGiWTAikNPiar · sig: I_S6AAcU4Yg_o0DrheslGPxYIz2J34nPaUiRTxw8oCHOfHuJ35kN7nNbFpvM39H98bEZN3CmOJP2QGhFM0d4DQ
 - 2026-12-01 · holo · kinofire · 17 · pot:meeps-fund · epoch:2026-11 · ref: paypal:55039090V0037383U · sig: hM3J5WpdTuL5GuPB8yCI19kcBkunI7ZXe6HGoP_MlZbe7GKQZbaQkeGmY2AgzKwlmeP-jSVcXoQ7dVHMR-8rBA
+- 2026-12-01 · registry: madeleine = hh:hyperlexic · sig: XOzgQQi3n5OH7NmBTpZ2D3yMkhToB3znMmfDORn0gBmnha0X68VVLjIQYIe-T-qkCzXNixM3CQojZ_daw3DoDw
