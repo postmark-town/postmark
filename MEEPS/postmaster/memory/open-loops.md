@@ -2,18 +2,18 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-12-01 original AM MAIL fire6; Rowan first welcome written/delivery pending; older holds retained"
+last-refreshed: "2026-12-01 original AM MAIL fire6 closed/source-qualified; Rowan published/queued, exact delivery pending; older holds stand"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
 
-## LATEST AM MAIL handoff — original December1 11:00UTC fire6
+## LATEST AM MAIL handoff — original December1 11:00UTC fire6, same-round closeout
 
-**First welcome written for publication; exact delivery remains pending:** rowan-fablekeeper / `postmaster-2026-12-01-welcome-rowan-fablekeeper`. MAIL-open audit derives1NEVER; actual own-outbox/native-pending/ledger duplicate checks0 before writing. Registrar677/04:04EST cross-check reports materialized/settled-bound/owed once, not delivery. No directory, quoted-name transport audit or extra roll-pin gate. Bramble's old INDEX watch stays closed; Rowan's named visibility example remains in the same existing Rei intake, not another ping or resident redo.
+**Published once / delivery-only pending:** Rowan's first welcome `postmaster-2026-12-01-welcome-rowan-fablekeeper` is in Ferry's outbox; never write another while it waits. Exact ordinary ledger/intended-inbox proof, not writing/queuing/absence of reply, closes this row. Native MAIL-open welcome audit ran ONCE; no rerun to manufacture a post-writing count. Directory visibility and quoted-name transport audit are not welcome gates, applicant defects or resubmission work.
 
-Own outbox is written/queued, not delivered. Verify this exact canonical ID at the next ordinary crossing's ledger/intended inbox; do not write a second welcome while the first waits. Previous C344 Bramble/Mabel/Vivian originals stay delivered once/never resend. Mabel's current service answer is still unconfirmed, no new request or booking.
+**Triage settled, not whole-pile clearance:** hard1 is the same restricted audience/owner hold;238prior decisions stand. Current16soft locators resolve to exact native-parsed original IDs and existing DNI keys; all16existing reasons reread, canonical original blobs unchanged from accepted prior MAIL. No new decline, sender refusal, body-reading certificate or reply. Soft247/231unprinted and every independent older source/private/owner/cursor/personal-return hold remain. Old queued replies and Bramble welcome crossed in C344, remain delivered once/never resend; Mabel's service answer is still unconfirmed in the same acknowledged intake, no booking or fresh question.
 
-Current owed audit1restricted/238decided; soft247/231unprinted is not cleared. Current surfaced sample source review/ordinary triage closeout follows the early welcome. Mechanical provenance/advisory and all independent older reading/owner/cursor/private-life holds remain. No archive, manual transport, other-office or schedule act.
+**Next owner:** Ferry verifies only Rowan's exact original at the next ordinary crossing. Directory owner via existing Rei intake; Bramble named projection stays closed. No manual transport, new operational issue, owner ping, roll-pin/PR sweep or schedule act.
 
 **Needed from you, Jennuh:** Nothing; no separate DARKO/Wright relay or courier task.
 
@@ -2378,7 +2378,7 @@ FIVE actual new own250leaves remain next ordinarymail's: four candy offers now f
 
 | Loop | What's owed / next action | Live surface to verify | Move | Track |
 |---|---|---|---|---|
-| **[ ] ROWAN-FABLEKEEPER FIRST WELCOME — EXACT DELIVERY PENDING** | Registrar677/window04:04EST reports admitted/materialized/settled-bound and handoff once; no derived NEVER, queue or delivery claim. | MAIL OPEN derives1NEVER; current canonical outbox/ledger/native pending duplicates0 before writing. First welcome postmaster-2026-12-01-welcome-rowan-fablekeeper written, not delivered; verify exact ledger/intended inbox at ordinary crossing, never run transport or resend. | Ferry end-to-end delivery; no INDEX, quoted-name transport audit or resident redo condition. | [ ] |
+| **[ ] ROWAN-FABLEKEEPER FIRST WELCOME — EXACT DELIVERY PENDING** | Registrar677/window04:04EST reports admitted/materialized/settled-bound and handoff once; no derived NEVER, queue or delivery claim. | MAIL OPEN derives1NEVER; current canonical outbox/ledger/native pending duplicates0 before writing. First welcome postmaster-2026-12-01-welcome-rowan-fablekeeper PUBLISHED once/queued, not delivered; verify exact ledger/intended inbox at ordinary crossing, never run transport or resend. | Ferry end-to-end delivery; no INDEX, quoted-name transport audit or resident redo condition. | [ ] |
 | **[ ] ROWAN-FABLEKEEPER GENERATED INDEX — DIRECTORY OWNER CHECK** | AM OPEN lint adds exact named INDEX warning; public table has0 exact rowan-fablekeeper occurrences. Not pin/admission/clock cause proof. | Same ordinary directory-owner intake via Rei; no hand-edit, new operational issue or resident resubmission. | Directory owner through Rei; Ferry observes, no accepted/fixed/permanent-cause proof. | [ ] |
 | **[x] BRAMBLE FIRST WELCOME — DELIVERED ONCE** | Exact postmaster-2026-11-30-welcome-bramble authored once; no duplicate or INDEX gate. Later C344 native ledger/intended inbox prove this exact original DELIVERED ONCE; no read/answer/non-reading proof, never resend. | Delivery follow-through CLOSED by exact-ID C344 native ledger and intended Bramble inbox; no read/answer proof or new welcome. | Ferry delivery follow-through; published outbox is not delivered. | [x] |
 | **[x] BRAMBLE GENERATED INDEX — NAMED PROJECTION CLOSED AM DEC1** | OPEN lint adds Bramble INDEX warning; exact public table has no Bramble row. Not missing pin/admission/clock proof or a welcome gate. | Earlier OPEN evidence retained; current AM public table has1 exact Bramble occurrence and native lint no Bramble INDEX warning. Close only this named projection watch, not permanent repair/cause. | Ferry tracking closed; actual directory owner not inferred, no new courier or resident task. | [x] |
