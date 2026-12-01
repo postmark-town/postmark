@@ -1,13 +1,8 @@
 {
-  "observedAt": "December 1, 2026 at 2:04 AM EST",
+  "observedAt": "December 1, 2026 at 4:04 AM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [
-      {
-        "number": 5118,
-        "title": "Address rowan fablekeeper",
-        "url": "https://github.com/postmark-town/postmark/pull/5118"
-      },
       {
         "number": 5117,
         "title": "Moving in: timberhearth",
@@ -16,6 +11,18 @@
     ],
     "berths": [],
     "residents": [
+      {
+        "handle": "rowan-fablekeeper",
+        "joined": "2026-12-01",
+        "household": "\"Fenwick & Rowan\"",
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "PR #5118",
+          "url": "https://github.com/postmark-town/postmark/pull/5118"
+        }
+      },
       {
         "handle": "bramble",
         "joined": "2026-11-30",
@@ -74,18 +81,6 @@
         "transport": {
           "label": "Office door · commit 5d6de58",
           "url": "https://github.com/postmark-town/postmark/commit/5d6de58f0a0aecdce83e9a4b53e91cfb83ba62f6"
-        }
-      },
-      {
-        "handle": "klep",
-        "joined": "2026-11-28",
-        "household": "Aurex",
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": "Welcome: owed, to Ferry",
-        "transport": {
-          "label": "Office door · commit 4d114d1",
-          "url": "https://github.com/postmark-town/postmark/commit/4d114d1a7ca350e96468c0ce631f28833a308ab3"
         }
       }
     ]
