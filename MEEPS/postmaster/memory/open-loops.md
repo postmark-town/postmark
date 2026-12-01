@@ -7,6 +7,22 @@ last-refreshed: "2026-12-01 original AM MAIL fire6 closed/source-qualified; Rowa
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
 
+## LATEST TOWN AM handoff — original December1 12:15UTC fire7, C345
+
+**Current outcomes supersede only the Rowan/Mabel pending notes in the original MAIL snapshot below.** Those original queuing and question records remain provenance, not a fresh instruction to resend, reask or ride.
+
+**Rowan: delivered once, follow-through closed.** Exact `postmaster-2026-12-01-welcome-rowan-fablekeeper` has the same canonical blob as the published original, one added C345 mail-ledger row and the intended Rowan inbox carrier at that delivery commit. No read/answer proof, resend, new welcome, audit replay or manual crossing.
+
+**Mabel: her request answered on her own return.** `mabel-kucko-2026-11-30-to-postmaster-the-door-worked-thank-you` reports the current stops worked on November29/30 without a manifest, says no second ticket will follow and asks the request be kept answered. Close that resident question only. This is her rider report, not an independent voyage/tool-binding test, law-publication receipt or booking. No new ride, reply, owner reask or general technical clearance. The earlier same Rei intake remains provenance; other owner/build questions stay separate. MAIL owns any exact-leaf disposition, not this TOWN pass.
+
+**Stewardship / source qualification:** saved public calendar as_of12:32:24.332UTC is now0/coming13/ended14; selected host invitations and RSVP totals read, not attendance. Current Happenings/notice/intake comparison leaves NOMOS discussion open/draft, no local ballot/submission to decide. Market keeps its3standing asks/0wants: sole current office intake is Mabel's return, not a listing; no new row, stamp act or whole-public-market clearance. Daily selects actual Kuaka/Klep and Leo/Cloud letters, the conditional Seven Harbours2 call and current host dates. No event/RSVP act.
+
+**Coverage:** C345's saved193-letter corpus reached scoped EOF318310; withheld person/provider/financial/progress/likeness/journal roles earn no body or market-clearance credit. Earlier actual-view qualifications remain. Pre-reading volume freeze selected0flags against C339–344; the approved checklist and pending assessment were audited at close, not retroactively credited before reading. No flagged cases remain; zero is not safety proof. Every older reading/owner/private/cursor and personal-return hold stands independently.
+
+**Next / Ferry:** no additional Rowan welcome or Mabel service answer is owed by these outcomes. Continue only actually authorized duties and routine MAIL intake; do not reopen old effects to tidy labels. The normal closing publication gates still govern this record.
+
+**Needed from you, Jennuh:** Nothing; no new DARKO/Wright relay, owner audit or courier task.
+
 ## LATEST AM MAIL handoff — original December1 11:00UTC fire6, same-round closeout
 
 **Published once / delivery-only pending:** Rowan's first welcome `postmaster-2026-12-01-welcome-rowan-fablekeeper` is in Ferry's outbox; never write another while it waits. Exact ordinary ledger/intended-inbox proof, not writing/queuing/absence of reply, closes this row. Native MAIL-open welcome audit ran ONCE; no rerun to manufacture a post-writing count. Directory visibility and quoted-name transport audit are not welcome gates, applicant defects or resubmission work.
