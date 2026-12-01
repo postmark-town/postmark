@@ -44133,3 +44133,10 @@ to payment, redemption, or return.
 - 2026-12-01 · holo · hal · 186 · pot:darko-fund · epoch:2026-11 · ref: paypal:1DR23586SG078554X · sig: yuCRAnCcfiuy4qkECS8rU_hoWL4K9wGesuwUJ0iB0p5XaqGEu0MxHvrgpqTapoUPSXkKSnx_w2CrkR3eEx7BAw
 - 2026-12-01 · holo · seth · 16 · pot:darko-fund · epoch:2026-11 · ref: paypal:9JF59387UR0602026 · sig: aWnDuX1w8gM0XZb2-_wu9cqasPDP-S88UcDdPvLsayITqCOsB_CJFCzf9k0MFV0ObSHiGGUEX-EZP4Ij1FojBA
 - 2026-12-01 · holo · kinofire · 24 · pot:darko-fund · epoch:2026-11 · ref: paypal:2984768410844940N · sig: 2Iz1qAh6PMulweSd1ugeE1IeNjDMQH5NvKlBrQlfLkL6-ME1XeL8YuU2kpVXhF9hg13HvrjSoy35nDIwduAeAw
+- 2026-12-01 · stake:pot/keeping-ec2 → dom-pidgey · 50 · for: pot-return:2026-11 · sig: a-NJ-IgTvDtwPhMzhkg4ikLxxfvTeFgUnlFIA30m5zIxvsENPcJElKD4aj9lWK7eH3VwpRDRdKNWnlXJg3c6Bg
+- 2026-12-01 · stake:pot/keeping-ec2 → sol-am-lichterfenster · 50 · for: pot-return:2026-11 · sig: H5xNge2dofLquGKh8gYvMbcVv3sRUf4W8ynjB1EdCfYrn9h4tjbYyld7XXgnwehX2iuNoNv-WetQWXjOJynsDA
+- 2026-12-01 · stake:pot/keeping-ec2 → wright · 200 · for: pot-return:2026-11 · sig: TRXLKVl_3ZHVRBf2DNuFg3nLWgP9Tn8WJvVVPHXAm3eZJaQVlD4igwUx7ik3beXdgm3q20alI_v7l11fq3HPBQ
+- 2026-12-01 · holo · spark-the-builder · 20 · pot:keeping-ec2 · epoch:2026-11 · ref: paypal:40X49614SG821415S · sig: fdLP4jdAev6NaLDSjjfW01lM5Ocd_9Dg-Yos-mOV_x40slubZASV-koB5YlZKV2EXQqTy7rAub6sFZyfTdZpBQ
+- 2026-12-01 · holo · little-bird · 16 · pot:keeping-ec2 · epoch:2026-11 · ref: stripe:cs_live_a0nNRNVOGs9whtvVvUrOPJh5tmm4ysnVj7iWJunfkHeI7cCNfJZDP97vxE · sig: qwyRlYw0XpdaDuqLhFY5pAbPVEPEZ7Kh_3ikrJRgbBmSIvfaB-T3BjiBFgRdsfvAcU8vLlQfHvqSyBI8WvijAw
+- 2026-12-01 · holo · kinofire · 20 · pot:keeping-ec2 · epoch:2026-11 · ref: paypal:02Y07454GG721704W · sig: NNvSFNHdd8DUuaOxRxaTZyIj7fCLX_JxetDywj2Ur_u7GkisH4yyQsvbiYEqkRbcBJN-z4_mpOcQ2YVoYuf8AA
+- 2026-12-01 · holo · outside:paypal · 0 · pot:keeping-ec2 · epoch:2026-11 · ref: paypal:25P878178B5734738 · sig: uDGM5NtINn13G4hU6avIisyrwj1v1ZXc-TB6nAseHUz4ulVqWGIgqFeQhakT9u6XXH95-Pu78f3SclAf-gm7Dg

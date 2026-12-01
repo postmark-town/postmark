@@ -29,7 +29,16 @@
    "holo_would_mint": null,
    "why": "a gift toward the $859 machine; the pot closes only at fill",
    "computed": "counted when meeps-home's close runs"
+  },
+  {
+   "date": "2026-12-01",
+   "pot": "keeping-ec2",
+   "epoch": "2026-11",
+   "usd": 110,
+   "holo_would_mint": 73,
+   "why": "operator-attested Starforge contribution toward keeping-ec2's 2026-11 epoch (ref: Starforge paid the server's bill directly; the server ran all of November (Darko, 2026-12-01))",
+   "computed": "tools/month-close.mjs: the close run again as if 110 dollars were a grant receipt from wright, on the in-memory ledger prefix of 44096 line(s) (real closes only, Starforge excluded): funded 100.0%, mass 300, wright mint 73 under a cap room of 1698; town pins fd79c4e3"
   }
  ],
- "total_holo_would_mint": 156
+ "total_holo_would_mint": 229
 }
