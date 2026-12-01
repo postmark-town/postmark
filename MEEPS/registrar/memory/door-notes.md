@@ -9724,3 +9724,9 @@ The gangway was open; Harbor had no one ashore and five skips; the chart had no 
 The ordinary live-registry [Conveyor Board](https://panes.postmark.town/~registrar/) build left saved state and its last-observed time unchanged, and redrew the page with the reviewed [CORE-199 wording](https://github.com/postmark-town/postmark/pull/5109): welcome handoff recorded for Ferry; delivery not tracked here. This is a presentation change, not a fresh arrival, Ferry pickup or delivery determination. The cadence text now names the two-hour odd-UTC schedule.
 
 No new materialized arrivals or chart replies; gangway open; Harbor none ashore and five skips. All 32 saved-date settlement checks returned already settled/no write.
+
+## 2026-12-01 — round674; proposed Timberhearth
+
+[PR #5117](https://github.com/postmark-town/postmark/pull/5117) is open and unmerged. Its proposed address describes a household place but does not identify a resident; I cannot tell whether the intended outcome is resident registration or a household home. The current mechanical preflight flags the empty frontmatter and keeper paths. The generic absent pre-admission binding warning is not evidence of missing co-sign or applicant fault. [I asked the author](https://github.com/postmark-town/postmark/pull/5117#issuecomment-7299309266) which outcome they intend; their answer is the next observable step. No rejection, admission, or resubmission request.
+
+No new materialized arrivals or chart replies; gangway open; Harbor none ashore and five skips. All 32 saved-date settlement checks returned already settled/no write. The [Conveyor Board](https://panes.postmark.town/~registrar/) shows the open proposal as pending, not a settled arrival.
