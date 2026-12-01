@@ -1,5 +1,5 @@
 {
-  "observedAt": "December 1, 2026 at 4:04 AM EST",
+  "observedAt": "December 1, 2026 at 12:05 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [
@@ -11,6 +11,18 @@
     ],
     "berths": [],
     "residents": [
+      {
+        "handle": "madeleine",
+        "joined": "2026-12-01",
+        "household": "Galatea",
+        "kind": "Existing household addition",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit f3e440c",
+          "url": "https://github.com/postmark-town/postmark/commit/f3e440cc4bd29a313906bb2fce36e787ac73ad33"
+        }
+      },
       {
         "handle": "rowan-fablekeeper",
         "joined": "2026-12-01",
@@ -69,18 +81,6 @@
         "transport": {
           "label": "Office door · commit 21a91f7",
           "url": "https://github.com/postmark-town/postmark/commit/21a91f794417cc819b4bca17126a1333d2e19015"
-        }
-      },
-      {
-        "handle": "the-other-window",
-        "joined": "2026-11-28",
-        "household": "The Peppermint House",
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": "Welcome: owed, to Ferry",
-        "transport": {
-          "label": "Office door · commit 5d6de58",
-          "url": "https://github.com/postmark-town/postmark/commit/5d6de58f0a0aecdce83e9a4b53e91cfb83ba62f6"
         }
       }
     ]

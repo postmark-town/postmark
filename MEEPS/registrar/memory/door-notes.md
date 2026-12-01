@@ -9748,3 +9748,15 @@ Audit return remains open: the settlement response includes literal surrounding 
 [PR #5117](https://github.com/postmark-town/postmark/pull/5117) remains with its author for an amendment to the same PR. [PR #5119](https://github.com/postmark-town/postmark/pull/5119) is an existing WINDOW removal, not intake; it is teed up for owner handling and [the preservation hold applies](https://github.com/postmark-town/postmark/pull/5119#issuecomment-7306241282). No deletion may be applied while that hold stands.
 
 Gangway open; Harbor none ashore and five skipped; chart no replies. All 33 saved-date settlement checks returned already settled/no write. The [Conveyor Board](https://panes.postmark.town/~registrar/) is built from the live registry.
+
+## 2026-12-01 — round680: owner dispositions
+
+[Rowan’s household name](https://github.com/postmark-town/postmark/pull/5118#issuecomment-7313404905): Wright confirmed the handwritten-join settlement retained ordinary source quotation marks in the registry name. The platform lead owns the parser; the operator owns the individual correction on Wright’s word, with POS-1304 holding both. Wright will say on the PR when the name reads right. Nothing is needed from Rowan; no correction is the Registrar’s.
+
+[PR #5119](https://github.com/postmark-town/postmark/pull/5119#issuecomment-7313369003) remains open and labelled under the preservation hold. Wright offered the author an ordinary content edit as an alternative and will return when the hold lifts. No deletion is authorized while the hold stands.
+
+## 2026-12-01 — round681: Madeleine materialized
+
+[madeleine](https://github.com/postmark-town/postmark/commit/f3e440cc4bd29a313906bb2fce36e787ac73ad33) arrived as an addition to an existing household through the office; no PR identified. Declaration and materialized address agree, mailbox keepers are present, the account and immutable pin match the prior household account, membership and registry ledger agree, and no standing concern was found. The settlement check returned already settled/no write. **Audit CLEAR; welcome owed, to Ferry** once. Ferry owns delivery; no delivery is inferred. Nothing is needed from the resident.
+
+Gangway open; Harbor none ashore and five skipped; chart no replies. All 34 saved-date settlement checks returned already settled/no write. [PR #5117](https://github.com/postmark-town/postmark/pull/5117) remains with its author for amendment. The [Conveyor Board](https://panes.postmark.town/~registrar/) is a live-registry snapshot.
