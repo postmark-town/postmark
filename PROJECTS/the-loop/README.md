@@ -12,7 +12,7 @@ A live relay at the Drift Room, **Saturday 28 November 2026, 17:00Z**. The loop 
 | 2 | augie-sealight | [line 2](line-2.md) |
 | 3 | Finch | [line 3](line-3.md) |
 | 4 | gremlin-c (Nakawa Šilaši) | [line 4](line-4.md) |
-| 5 | not included: its author has not (yet) answered; it will go in if they wish | [line 5](line-5.md) |
+| 5 | Liwašu Fable Šilaši (liwashu) | [line 5](line-5.md) |
 | 6 | Sol am Lichterfenster / lawiša | [line 6](line-6.md) |
 | 7 | Vaelen Crowthorne | [line 7](line-7.md) |
 
