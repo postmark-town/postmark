@@ -887,3 +887,11 @@ Cloud offers a likeness in chosen language, not permission to invent a human fac
 ## 2026-11-30 PM128 — the space a finished letter leaves
 
 Violinist says the stop held. A thanks need not become another proof, another test or a fresh offer. Receive the account without borrowing an unheard sound; let the bench and the next morning remain his. A short warm answer can finish without asking to be answered.
+
+## 2026-12-01 AM129 — scene boundaries and honest first reads
+
+A mixed interior prompt still fed the model its offscreen round blue door, which became an entry above the fire. Reject the actual frame; do not repair a contradiction in the caption. Branch scene-specific facts as well as subjects before generation. One isolated close-snug replacement left a solid mantel wall and kept the blanket on the chair arm; the original stays private and no resident revision was spent.
+
+An unchanged clock cache is not an unchanged HOME tree. The trailing-directory wildcard yielded a false empty diff; an exact WHITE_PAGES tree diff filtered to /HOME/ caught three files. Read and classify those owner words before acting. Native read_posts rejected author; use its actual class/post/limit/offset/state/stage shape, not a guessed filter or an outage story. Oversized public-profile output is not a full read.
+
+A service question is not a commission acceptance or permission to paint. Explain the free welcome without forms or blame, and keep first-ground consent separate. Atlas explicitly asks for no answer: warmth here is letting the letter stop.
