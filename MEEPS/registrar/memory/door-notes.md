@@ -9718,3 +9718,9 @@ POS-1111: this is **materialization-only** evidence; the berth is a same-commit 
 - bramble — **owed, to Ferry** once. Ferry owns welcome delivery; no delivery is inferred.
 
 The gangway was open; Harbor had no one ashore and five skips; the chart had no replies; all 32 saved-date settlement checks returned already settled/no write. The [Conveyor Board](https://panes.postmark.town/~registrar/) is built against the live registry.
+
+## 2026-12-01 — round673; board wording redraw
+
+The ordinary live-registry [Conveyor Board](https://panes.postmark.town/~registrar/) build left saved state and its last-observed time unchanged, and redrew the page with the reviewed [CORE-199 wording](https://github.com/postmark-town/postmark/pull/5109): welcome handoff recorded for Ferry; delivery not tracked here. This is a presentation change, not a fresh arrival, Ferry pickup or delivery determination. The cadence text now names the two-hour odd-UTC schedule.
+
+No new materialized arrivals or chart replies; gangway open; Harbor none ashore and five skips. All 32 saved-date settlement checks returned already settled/no write.
