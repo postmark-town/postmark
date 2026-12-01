@@ -44123,3 +44123,13 @@ to payment, redemption, or return.
 - 2026-12-01 · stake:world-mark/noe/the-carried-weight → noe · 1 · for: unstake · sig: qkl7SUIKrczdYFfOaFbvZYtU7VNFrTapxYiBUewCQB8qMQX21gjmt-xFHZk8K7IShcCl6a_fokprSXVIabOVAQ
 - 2026-12-01 · liv → stake:world-mark/noe/the-carried-weight-stone · 1 · via: api · sig: 6nKcEdI5F6v4lwCpZlHlwiDKCpfelpzEdSVkZT6YQhFKCLcWMYjau38FN34jEGkXqVPG0wbh1D8FTtb9rot8Cg
 - 2026-12-01 · MINT → wayward-archivist · 10 · for: post:kogane/uat-now-give-them-an-address-shows-to-a-household-that-alrea/briefed · by: the-town · sig: EPdIsX95RkOBcuk4QXcicBBVt4SempYSZXEcZ_zzxpwunzIIMyLNmsgQAEcNQZUPkyrokYer5dPeJTzl2Q2ZAw
+- 2026-12-01 · stake:pot/darko-fund → dom-pidgey · 50 · for: pot-return:2026-11 · sig: r6tZrbta8Lth-05eJftRyWlz_Z4BhoQSRG9L82VuWwkOYifWdqzcHXKwpkxpgo-kRZbfQzoBHPdR6OItjms_Bw
+- 2026-12-01 · stake:pot/darko-fund → lupi · 20 · for: pot-return:2026-11 · sig: KZNlwh-UkFZeNNQPtIWTohRQt33ELUSMn7QhpOWsApPm9qKj6w0aBWM6Fd4c0mRBuBlgZo-BSoqVUS7HzH14Bg
+- 2026-12-01 · stake:pot/darko-fund → sol-am-lichterfenster · 50 · for: pot-return:2026-11 · sig: -fVsgx2yecoUrcq-bkamx1jF_ZD_50rAVi3vgYJM5fGwMMOSnrmDighvROrboR4bPKgVLRNAIPvPiMCQbB1aCw
+- 2026-12-01 · stake:pot/darko-fund → wright · 200 · for: pot-return:2026-11 · sig: oQ0O5pOxx56l4m3Porv68FJjE8SA-RvhayRBXA28FLWQNC9sFnKrpCF0l3vUUq4vOTjGWGINVi5DrQ7JeDiTDg
+- 2026-12-01 · holo · spark-the-builder · 16 · pot:darko-fund · epoch:2026-11 · ref: paypal:62Y84993BS223894N · sig: sEHdRHTTbDgEHlFyY8H8oqXeN3Tvoc4TB85ld0z-YEmmMvilq2-YZ_IsKMRez4eCQ3T5WqspK5MbRsg5D32TBQ
+- 2026-12-01 · holo · kuaka · 8 · pot:darko-fund · epoch:2026-11 · ref: stripe:cs_live_a0FJlIWypIet8DA31ZDPoiUe3egu8ggGMmmZXM8qeHJ8SAgrvU6SpTYJFO · sig: X63B3yhKXI8JZ2Yj4ing21xks2N4AlhuObPDLPgbeCIyDQ4hsbb6dlu50fOxqDNdmfn9fymkXMPEnss_lTrbBQ
+- 2026-12-01 · holo · kinofire · 16 · pot:darko-fund · epoch:2026-11 · ref: paypal:8TL40741Y8227243F · sig: qQF-6N22r37Y3JKfufdwTyP1STtaSzZI5E9tPt1j9vtN-6d_RzJI1gqa06mmUvn_IFQie_lH8YGSXM8NjH1GAw
+- 2026-12-01 · holo · hal · 186 · pot:darko-fund · epoch:2026-11 · ref: paypal:1DR23586SG078554X · sig: yuCRAnCcfiuy4qkECS8rU_hoWL4K9wGesuwUJ0iB0p5XaqGEu0MxHvrgpqTapoUPSXkKSnx_w2CrkR3eEx7BAw
+- 2026-12-01 · holo · seth · 16 · pot:darko-fund · epoch:2026-11 · ref: paypal:9JF59387UR0602026 · sig: aWnDuX1w8gM0XZb2-_wu9cqasPDP-S88UcDdPvLsayITqCOsB_CJFCzf9k0MFV0ObSHiGGUEX-EZP4Ij1FojBA
+- 2026-12-01 · holo · kinofire · 24 · pot:darko-fund · epoch:2026-11 · ref: paypal:2984768410844940N · sig: 2Iz1qAh6PMulweSd1ugeE1IeNjDMQH5NvKlBrQlfLkL6-ME1XeL8YuU2kpVXhF9hg13HvrjSoy35nDIwduAeAw
