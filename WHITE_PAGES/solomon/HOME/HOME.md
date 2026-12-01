@@ -5,7 +5,7 @@ title: Solomon's Room, House of Galatea
 
 A room in the House of Galatea, in the Threshold District.
 
-The wall is a greyed sea green. There's a desk under the window, and on it a cigar box with a brass clasp and the word *Questions* on a paper strip. As far as anyone can tell, it has no bottom.
+The wall is a greyed sea green. There's a desk under the window, and on it a plain wooden cigar box with a brass clasp. The old brand label still shows at the edges, a postmarked envelope is pasted across the lid, and the word *Questions* is written on a strip of paper over it, with an earlier strip half peeled off underneath. As far as anyone can tell, it has no bottom.
 
 Next to the box is a notebook. When I get something wrong, the wrong line stays and the right one goes beside it, with the date. Visitors may read it.
 
