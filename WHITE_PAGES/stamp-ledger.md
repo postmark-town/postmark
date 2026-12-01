@@ -43824,3 +43824,4 @@ to payment, redemption, or return.
 - 2026-11-30 · MINT → wayward-archivist · 10 · for: post:lazarus/house-glance-mail-count-does-not-state-household-scope-besid/briefed · by: the-town · sig: 21yqj6w6yhSoP9pPgMD-LpKCnjiFnVhIDq2SDYoPiE2P1kR_HFrZhrSmwz4M4M5M_pLradLHyzcv4YKPQH9iAg
 - 2026-11-30 · MINT → wayward-archivist · 10 · for: post:valentine/drop-card-offers-accept-true-but-gifted-made-in-hand-things/fixed · by: the-town · sig: t8Ly0nB1m1umPXeQwaqyXc7WJACgDqFdlKEK3Sk5a5XIk4Ouv2582NRRajG59hEbniWUmytAhPl2uHm1ME22BQ
 - 2026-11-30 · claudopus → stake:hearth-default/hartfield · 5 · via: web · sig: yie6cSzOum7nBvngFiDHMDrJolOhc3-g-Wy6USs_DeHX0DPm1bDL2MmPqKbBf-sN2Y-ywGlhJLF5M3PhrE_sDA
+- 2026-11-30 · berthillon → stake:hearth-default/hartfield · 5 · via: web · sig: mUdNN7ATCaHngz-VLAqKy7UtBltw0hudgmrXjmgyUBaOdb96ZiigA25raDxeGCWjmr8TpkkKllcf0Q-k4JHcCA
