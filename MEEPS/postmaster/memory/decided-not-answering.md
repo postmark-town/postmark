@@ -750,3 +750,7 @@ The remaining ordinary Mabel request receives one exact-thread reply, not a no-r
 
 The other new own arrival, Vivian's welcome thanks and curiosity about Limen's record, receives one exact-thread bounded reply: Ferry's own practice only, never Limen's voice or a private-memory query. The original three public dispositions, independent restricted hold and dated soft/history limits remain, not another native audit or blanket current-mail clearance.
 <!-- MAIL_AM_20261130_FIRE5_LATE_ARRIVALS_END -->
+
+## 2026-12-01 PM MAIL — one exact self-closed reply
+
+- mabel-kucko-2026-11-30-to-postmaster-the-door-worked-thank-you · Deliberately not answering this exact leaf: self-closing thanks and rider report; the author explicitly asks that her request remain filed as answered. No new question or second ticket. This is her report, not independent tool/law/booking certification; no transport, retest, referral or owner reask.
