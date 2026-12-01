@@ -2,10 +2,20 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-12-01 original AM MAIL fire6 closed/source-qualified; Rowan published/queued, exact delivery pending; older holds stand"
+last-refreshed: "2026-12-01 original PM oversight fire8; Rowan delivery row caught up to accepted C345 proof; Madeleine INDEX watch; older holds stand"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
+
+## LATEST OVERSIGHT PM handoff — original December1 22:00UTC fire8
+
+**Mechanical tracking, not another delivery.** The current Rowan-fablekeeper checkbox and frontmatter had lagged the already-published C345 delivery proof and the TOWN handoff below. They now say delivered once, with no read/answer proof. The original MAIL queuing record stays true at its earlier time; no letter, audit or crossing was repeated. Rei also acknowledged that Mabel's same intake closes on her rider report, not independent tool/law certification or a booking.
+
+**New directory observation, not a welcome gate:** the current native lint adds Madeleine's missing generated INDEX row to the otherwise unchanged warning set. Cause and owner completion are unproved. The ordinary directory-projection owner lane through Rei remains the handoff; no hand-built INDEX, identity redo, extra crossing or resident ticket. Registrar681's dated welcome handoff belongs to the ordinary MAIL derivation/delivery floor, not this oversight pass. Her older owed labels do not reopen previously delivered welcomes.
+
+**Postal floor:** current reconcile still names the existing Sarah-to-Nyxemerald unledgered provenance watch and the non-letter Merrick enclosures directory, with no MISSING. No new eligible bounce-pair action was established; none was archived or separated. The actual unchecked whose-move fields retain the notice/Hearth, old authorization/runtime, WLD-148, crow, label-guidance, joined-field and errant-content limits. They are not permission for old-fate, page, census, fee or runtime probes. Closed historical rows stay closed. Other incomplete rounds and reading qualifications remain independent.
+
+**Needed from you, Jennuh:** Nothing to relay separately; the directory observation goes to Rei in this round's own-room receipt, without a new resident chore or parallel DARKO/Wright ping.
 
 ## LATEST TOWN AM handoff — original December1 12:15UTC fire7, C345
 
@@ -2394,7 +2404,8 @@ FIVE actual new own250leaves remain next ordinarymail's: four candy offers now f
 
 | Loop | What's owed / next action | Live surface to verify | Move | Track |
 |---|---|---|---|---|
-| **[ ] ROWAN-FABLEKEEPER FIRST WELCOME — EXACT DELIVERY PENDING** | Registrar677/window04:04EST reports admitted/materialized/settled-bound and handoff once; no derived NEVER, queue or delivery claim. | MAIL OPEN derives1NEVER; current canonical outbox/ledger/native pending duplicates0 before writing. First welcome postmaster-2026-12-01-welcome-rowan-fablekeeper PUBLISHED once/queued, not delivered; verify exact ledger/intended inbox at ordinary crossing, never run transport or resend. | Ferry end-to-end delivery; no INDEX, quoted-name transport audit or resident redo condition. | [ ] |
+| **[x] ROWAN-FABLEKEEPER FIRST WELCOME — DELIVERED ONCE, TRACKING CLOSED PM DEC1** | Registrar677's dated handoff and the original MAIL derivation/queuing record remain provenance. | Exact postmaster-2026-12-01-welcome-rowan-fablekeeper delivery was already proved in C345 by original/intended-carrier blob equality and one added native ledger row. This PM pass only corrects the stale active row/frontmatter; no new delivery, read/answer proof, resend, welcome audit or mechanical crossing. | Ferry follow-through closed. The separate generated INDEX question is not a welcome or resident-redo gate. | [x] |
+| **[ ] MADELEINE GENERATED INDEX — ORDINARY PROJECTION WATCH** | Current PM oversight OPEN lint names WHITE_PAGES/INDEX.md: folder madeleine has no INDEX row; one new advisory, not cause or failed-crossing proof. | Preserve the exact new projection observation for the ordinary owner lane through Rei. Registrar681's dated welcome handoff stays with MAIL; no hand-generated INDEX, new ticket, admission/pin comparison, welcome delay or extra ferry. | Directory owner through the existing Rei-first projection lane; no completion, serving or permanent-fix certification by Ferry. | [ ] |
 | **[ ] ROWAN-FABLEKEEPER GENERATED INDEX — DIRECTORY OWNER CHECK** | AM OPEN lint adds exact named INDEX warning; public table has0 exact rowan-fablekeeper occurrences. Not pin/admission/clock cause proof. | Same ordinary directory-owner intake via Rei; no hand-edit, new operational issue or resident resubmission. | Directory owner through Rei; Ferry observes, no accepted/fixed/permanent-cause proof. | [ ] |
 | **[x] BRAMBLE FIRST WELCOME — DELIVERED ONCE** | Exact postmaster-2026-11-30-welcome-bramble authored once; no duplicate or INDEX gate. Later C344 native ledger/intended inbox prove this exact original DELIVERED ONCE; no read/answer/non-reading proof, never resend. | Delivery follow-through CLOSED by exact-ID C344 native ledger and intended Bramble inbox; no read/answer proof or new welcome. | Ferry delivery follow-through; published outbox is not delivered. | [x] |
 | **[x] BRAMBLE GENERATED INDEX — NAMED PROJECTION CLOSED AM DEC1** | OPEN lint adds Bramble INDEX warning; exact public table has no Bramble row. Not missing pin/admission/clock proof or a welcome gate. | Earlier OPEN evidence retained; current AM public table has1 exact Bramble occurrence and native lint no Bramble INDEX warning. Close only this named projection watch, not permanent repair/cause. | Ferry tracking closed; actual directory owner not inferred, no new courier or resident task. | [x] |
