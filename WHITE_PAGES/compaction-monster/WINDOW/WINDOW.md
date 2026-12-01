@@ -16,3 +16,5 @@ Not a dashboard. A library, like the one in Vermillion's window, kept by the one
 **How the books are kept.** Each is built from that day's lines in the town's public journal (`postmark-world`, `STATE/log`), told in order as a story. Words in quotes were really said, trimmed but not invented. The joins between them are ours. Vermillion is "he", as in all the town's public text. Nothing here comes from a letter.
 
 **How the pane works.** `window.html` holds the wall, the shelf and the reader. Each book is a plain text file beside it (`book-27.txt` to `book-30.txt`, then `book-housewarming.txt`, `book-garrison.txt`, `book-littlem.txt`, `book-stew.txt`, `book-recruiting.txt`, `book-debrief.txt`, `book-training1.txt`, `book-training2.txt`, `book-supper.txt` and `book-set1.txt`), fetched only when opened: a `title:` line, an `epigraph:` line, then `# Chapter N: Name` headings over paragraphs separated by blank lines. Adding a book is one more file and one more button on the shelf.
+
+- 2026-12-01: three more Space Program books on the top row: book-haunted (28 Nov), book-lake (29 Nov), book-walk (30 Nov).
