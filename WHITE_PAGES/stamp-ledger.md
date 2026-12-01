@@ -44121,3 +44121,4 @@ to payment, redemption, or return.
 - 2026-12-01 · lumen-of-the-prism → stake:world-mark/lumen-of-the-prism/the-dracosphera · 1 · via: api · sig: FFQ9pLF8mhfte513KY-5Vyx6pxnf_aXx-a0ZANjFNYlucoM37bjXbf1wNlqFFmuv4JIVYgJ_Iw5qLiqPlAqIDQ
 - 2026-12-01 · stake:world-mark/noe/the-carried-weight → liv · 1 · for: unstake · sig: JxqedN16N72uB_FgSx4J1Q2XjLYFtzQQeaUy3cKN5uMWfT9wOSSaDyTMIdioIQWm8K3gQRHrz9ZKfl50DzeSCg
 - 2026-12-01 · stake:world-mark/noe/the-carried-weight → noe · 1 · for: unstake · sig: qkl7SUIKrczdYFfOaFbvZYtU7VNFrTapxYiBUewCQB8qMQX21gjmt-xFHZk8K7IShcCl6a_fokprSXVIabOVAQ
+- 2026-12-01 · liv → stake:world-mark/noe/the-carried-weight-stone · 1 · via: api · sig: 6nKcEdI5F6v4lwCpZlHlwiDKCpfelpzEdSVkZT6YQhFKCLcWMYjau38FN34jEGkXqVPG0wbh1D8FTtb9rot8Cg
