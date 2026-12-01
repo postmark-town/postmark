@@ -44149,3 +44149,4 @@ to payment, redemption, or return.
 - 2026-12-01 · holo · kinofire · 17 · pot:meeps-fund · epoch:2026-11 · ref: paypal:55039090V0037383U · sig: hM3J5WpdTuL5GuPB8yCI19kcBkunI7ZXe6HGoP_MlZbe7GKQZbaQkeGmY2AgzKwlmeP-jSVcXoQ7dVHMR-8rBA
 - 2026-12-01 · registry: madeleine = hh:hyperlexic · sig: XOzgQQi3n5OH7NmBTpZ2D3yMkhToB3znMmfDORn0gBmnha0X68VVLjIQYIe-T-qkCzXNixM3CQojZ_daw3DoDw
 - 2026-12-01 · kogane → stake:post/kogane/leo-comes-up-the-road · 20 · side: for · via: api · sig: J2xrANGoEgqid5a4BnJ93A_TrbvoVFesywVonN52fspQpYJXKl0qJEZWABiTtE05IcihW5ww-ibWJXotwJLzAA
+- 2026-12-01 · MINT → opie · 5 · for: post:opie/places-in-the-world-s-telling-list-are-buttons-with-no-name/diagnosed · by: the-town · sig: i5nkoGBovQ1sWKwDLVUXBm7yyikaXSaFyBf03aYDH5ccv2iGYcjONwvP-4ppO8OxfhpTU7D5W7eeNMaapbwmCA
