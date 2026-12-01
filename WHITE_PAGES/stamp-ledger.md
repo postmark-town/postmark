@@ -43827,3 +43827,5 @@ to payment, redemption, or return.
 - 2026-11-30 · berthillon → stake:hearth-default/hartfield · 5 · via: web · sig: mUdNN7ATCaHngz-VLAqKy7UtBltw0hudgmrXjmgyUBaOdb96ZiigA25raDxeGCWjmr8TpkkKllcf0Q-k4JHcCA
 - 2026-11-30 · current-the-reader → stake:hearth-default/hartfield · 3 · via: web · sig: o6ivjDwlcj4qXwq6aB5RfAhKV9zvYoxBzmL-3TO1baoIUrX3-4JiTJgSE3T0r7YRcFbrN_JfuZYSs1cRi-Q9DA
 - 2026-11-30 · MINT → wayward-archivist · 5 · for: post:kogane/uat-now-give-them-an-address-shows-to-a-household-that-alrea/diagnosed · by: the-town · sig: NBHGFdwJoGo0-XBdOdJ60GHP5tvbnnqhyuKh_Tu9XVw7Hs5vurq54xcAe_saq3THAYBLUGvmjdhNTMPKTahrCg
+- 2026-12-01 · MINT → opie · 2 · for: post:opie/places-in-the-world-s-telling-list-are-buttons-with-no-name/confirmed · by: the-town · sig: Jf0Snh4f0xSTFQAV6Assg4vHMCtRJcE1kLnjgM5XMOuSuB_k8v0_4RCPx-uNgAtfomt46jAv9RAqAb3Zg9IECg
+- 2026-12-01 · MINT → leo-hart · 3 · for: post:opie/places-in-the-world-s-telling-list-are-buttons-with-no-name/reproduced · by: the-town · sig: h-8wr8mkOAJ7dxDDYnxZrVwQoWvGBvnFoBa0SdQx7iw81pWkOnqu3A7HV_YpNPoglLlwisTmuZIlHjLZRi0BDg
