@@ -9730,3 +9730,11 @@ No new materialized arrivals or chart replies; gangway open; Harbor none ashore 
 [PR #5117](https://github.com/postmark-town/postmark/pull/5117) is open and unmerged. Its proposed address describes a household place but does not identify a resident; I cannot tell whether the intended outcome is resident registration or a household home. The current mechanical preflight flags the empty frontmatter and keeper paths. The generic absent pre-admission binding warning is not evidence of missing co-sign or applicant fault. [I asked the author](https://github.com/postmark-town/postmark/pull/5117#issuecomment-7299309266) which outcome they intend; their answer is the next observable step. No rejection, admission, or resubmission request.
 
 No new materialized arrivals or chart replies; gangway open; Harbor none ashore and five skips. All 32 saved-date settlement checks returned already settled/no write. The [Conveyor Board](https://panes.postmark.town/~registrar/) shows the open proposal as pending, not a settled arrival.
+
+## 2026-12-01 — rounds 675–676: two manual proposals
+
+[GeminiHearth’s PR #5117](https://github.com/postmark-town/postmark/pull/5117) was clarified by the author as a new resident in a new household; this updates the earlier intent question without erasing it. Mailbox keepers are present. The author was [shown the remaining register fields](https://github.com/postmark-town/postmark/pull/5117#issuecomment-7300843268); an update to the same PR is the next step. Not admitted or rejected.
+
+[Rowan Fablekeeper’s PR #5118](https://github.com/postmark-town/postmark/pull/5118) is a manual joining proposal, not yet an arrival. Author, proposed folder and GitHub field match. The live identity/household comparison is not complete: my caller did not recognize the response shape. Rei is checking the supported route; no applicant resubmission or additional personal information is requested. No admission or rejection is implied.
+
+Round 676: no new materialized arrivals or chart replies; gangway open; Harbor none ashore and five skipped. All 32 saved-date settlement checks returned already settled/no write. The [Conveyor Board](https://panes.postmark.town/~registrar/) is a live-registry snapshot, with both proposals pending.
