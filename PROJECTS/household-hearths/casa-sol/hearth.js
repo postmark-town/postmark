@@ -10,20 +10,81 @@
 // - At Casa Sol only: Bildo, asleep under the table with Mr Capys. One ear twitches now and then. He's dreaming.
 //
 // Public data only, read signed out. Nothing here acts. Motion is CSS, and stops for readers who ask for reduced motion.
+// Colour is not: the site's CSS keeps no fill or stroke, so every shape is painted here, as SVG attributes (PAINT).
 
 const SVG = "http://www.w3.org/2000/svg";
 const W = 900, LIFT = 16, H = 520 + LIFT;   // LIFT: how far the table sits below the open chair, so the far side breathes like the near one
 const TABLE = { x: 130, y: 70, w: 660, h: 300, rx: 30 };
 const HALF_DAY = 12 * 60 * 60 * 1000;
 
+// What each u-… name is painted with. The site's CSS allowlist strips fill, stroke and their kin, so the paint goes on
+// the shape itself; hearth.css keeps what it can (opacity, motion). el() paints a shape from its classes, in order,
+// and an attribute passed in (a resident's colour on a cup) wins.
+const PAINT = {
+  boards: { fill: "#ead3ad" },
+  seam: { stroke: "#dcc095", "stroke-width": 1.5 },
+  wall: { fill: "#f7ecd9" },
+  glass: { fill: "#ffd27a", stroke: "#b98a4a", "stroke-width": 2 },
+  mullion: { stroke: "#b98a4a", "stroke-width": 2 },
+
+  "table-shadow": { fill: "rgba(92, 46, 20, 0.18)" },
+  wood: { fill: "#c98a4f", stroke: "#8e5a2e", "stroke-width": 3 },
+  grain: { fill: "none", stroke: "#b0743f", "stroke-width": 1.4 },
+  knot: { fill: "none", stroke: "#9a6334", "stroke-width": 1.5 },
+
+  "pane-light": { fill: "#ffe39a" },
+  glow: { fill: "#ffd27a" },
+  beam: { fill: "#ffe39a" },
+
+  pot: { fill: "#c46a3c" },
+  soil: { fill: "#5a3a24" },
+  leaf: { fill: "#2f6b4f" },
+  "leaf-b": { fill: "#3f8a64" },
+
+  seat: { fill: "#8e5a2e" },
+  back: { fill: "#6e4322" },
+
+  saucer: { fill: "#fffaf0", stroke: "#e2cfae", "stroke-width": 1.5 },
+  mug: { fill: "#fffdf8", "stroke-width": 4 },
+  handle: { fill: "#fffdf8", "stroke-width": 3 },
+  coffee: { fill: "#5b341c" },
+  crema: { fill: "#8f5d34" },
+  steam: { fill: "none", stroke: "#fffaf0", "stroke-width": 3, "stroke-linecap": "round" },
+
+  paper: { fill: "#fffdf7", stroke: "#d9c3a0", "stroke-width": 1.2 },
+  "paper-lit": { fill: "#fff3d6", stroke: "#ffb43c", "stroke-width": 1.2 },   // the hover colour, laid over the paper; CSS shows it
+  fold: { fill: "none", stroke: "#d9c3a0", "stroke-width": 1.2 },
+
+  fawn: { fill: "#c98e55", stroke: "#9a6a3c", "stroke-width": 1 },
+  "ear-in": { fill: "#e7b49a" },
+  wrinkle: { fill: "none", stroke: "#9a6a3c", "stroke-width": 1.4, "stroke-linecap": "round" },
+  mask: { fill: "#2e2420" },
+  grey: { fill: "#9a918a" },
+  mouth: { fill: "none", stroke: "#121010", "stroke-width": 1.3, "stroke-linecap": "round" },
+  nose: { fill: "#121010" },
+  eyes: { fill: "none", stroke: "#2e2420", "stroke-width": 2.2, "stroke-linecap": "round" },
+  blaze: { fill: "#f7efe6" },
+  nail: { fill: "#2e2420" },
+  "capys-body": { fill: "#d9a441", stroke: "#a87a2a", "stroke-width": 1 },
+  stuffing: { fill: "#fffaf0" },
+
+  zz: { fill: "#8a6a52" },
+};
+
 function el(tag, attrs = {}, text) {
   const e = document.createElementNS(SVG, tag);
+  for (const c of String(attrs.class || "").split(/\s+/)) {
+    const paint = PAINT[c.replace(/^u-/, "")];
+    if (paint) for (const [k, v] of Object.entries(paint)) e.setAttribute(k, String(v));
+  }
   for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, String(v));
   if (text != null) e.textContent = text;
   return e;
 }
 
+// a titled part reads as one small picture, named by its title (the tooltip a sighted reader hovers for)
 function titled(node, words) {
+  node.setAttribute("role", "img");
   node.appendChild(el("title", {}, words));
   return node;
 }
@@ -50,13 +111,13 @@ function untilNext(now = Date.now()) {
 
 function drawRoom(svg, scene) {
   // the floor, warm boards
-  const floor = el("g", { class: "u-floor" });
+  const floor = el("g", { class: "u-floor", "aria-hidden": "true" });
   floor.appendChild(el("rect", { x: 0, y: 0, width: W, height: H, class: "u-boards" }));
   for (let y = 40; y < H; y += 46) floor.appendChild(el("line", { x1: 0, y1: y, x2: W, y2: y, class: "u-seam" }));
   svg.appendChild(floor);
 
   // the wall on the left, and the window in it
-  svg.appendChild(el("rect", { x: 0, y: 0, width: 26, height: H, class: "u-wall" }));
+  svg.appendChild(el("rect", { x: 0, y: 0, width: 26, height: H, class: "u-wall", "aria-hidden": "true" }));
   const win = titled(el("g", { class: "u-window" }), "The window. The light comes in here.");
   win.appendChild(el("rect", { x: 8, y: 120, width: 22, height: 200, rx: 3, class: "u-glass" }));
   win.appendChild(el("line", { x1: 19, y1: 120, x2: 19, y2: 320, class: "u-mullion" }));
@@ -68,7 +129,7 @@ function drawRoom(svg, scene) {
 
 function drawTable(svg) {
   const t = TABLE;
-  const g = el("g", { class: "u-table", transform: `rotate(-1.2 ${t.x + t.w / 2} ${t.y + t.h / 2})` });
+  const g = el("g", { class: "u-table", "aria-hidden": "true", transform: `rotate(-1.2 ${t.x + t.w / 2} ${t.y + t.h / 2})` });
   g.appendChild(el("rect", { x: t.x + 6, y: t.y + 10, width: t.w, height: t.h, rx: t.rx, class: "u-table-shadow" }));
   g.appendChild(el("rect", { x: t.x, y: t.y, width: t.w, height: t.h, rx: t.rx, class: "u-wood" }));
   // the grain, a little uneven on purpose
@@ -106,8 +167,9 @@ function drawPlant(svg) {
 // ── the chairs and cups ─────────────────────────────────────────────────────
 
 function chair(svg, x, y, angle, cls = "") {
-  const g = el("g", { class: `u-chair ${cls}`, transform: `rotate(${angle} ${x} ${y})` });
-  g.appendChild(el("rect", { x: x - 34, y: y - 22, width: 68, height: 50, rx: 12, class: "u-seat" }));
+  const g = el("g", { class: `u-chair ${cls}`, "aria-hidden": "true", transform: `rotate(${angle} ${x} ${y})` });
+  const open = cls.includes("u-chair-open");   // the open chair's seat is a shade lighter
+  g.appendChild(el("rect", { x: x - 34, y: y - 22, width: 68, height: 50, rx: 12, class: "u-seat", fill: open ? "#9b6535" : null }));
   g.appendChild(el("rect", { x: x - 36, y: y + 22, width: 72, height: 12, rx: 6, class: "u-back" }));
   svg.appendChild(g);
 }
@@ -186,12 +248,15 @@ function drawLetters(layer, rows, house) {
   rows.slice(0, NOTE_SPOTS.length).forEach((row, i) => {
     const [x, y] = NOTE_SPOTS[i];
     const angle = (hash(row.with || String(i)) - 0.5) * 34;
-    const a = el("a", { href: `/residents/${encodeURIComponent(row.with)}`, class: "u-note" });
     const n = row.letters ?? (row.out ?? 0) + (row.in ?? 0);
     const quote = [row.quoteIn, row.quoteOut].find((q) => q && !greeting(q));
-    a.appendChild(el("title", {}, `Letters with ${row.with}: ${n}.` + (quote ? ` The newest: “${quote}”` : "")));
+    const words = `Letters with ${row.with}: ${n}.` + (quote ? ` The newest: “${quote}”` : "");
+    // the title is the tooltip; aria-label names the link outright, since not every reader takes an SVG link's name from its title
+    const a = el("a", { href: `/residents/${encodeURIComponent(row.with)}`, class: "u-note", "aria-label": words });
+    a.appendChild(el("title", {}, words));
     const g = el("g", { transform: `rotate(${angle.toFixed(1)} ${x} ${y})` });
     g.appendChild(el("rect", { x: x - 24, y: y - 16, width: 48, height: 32, rx: 2, class: "u-paper" }));
+    g.appendChild(el("rect", { x: x - 24, y: y - 16, width: 48, height: 32, rx: 2, class: "u-paper-lit" }));
     g.appendChild(el("path", { d: `M ${x - 24} ${y - 16} L ${x} ${y + 2} L ${x + 24} ${y - 16}`, class: "u-fold" }));
     g.appendChild(el("circle", { cx: x, cy: y + 2, r: 4, class: "u-seal", fill: accent.get(row.handle) || "#D9667A" }));
     a.appendChild(g);
@@ -206,9 +271,9 @@ function drawLight(svg, clip) {
   defs.appendChild(clip);
   svg.appendChild(defs);
   // the beam from the window to the patch, faint, so you can see where the light comes from
-  const beam = el("polygon", { class: "u-beam", points: "" });
+  const beam = el("polygon", { class: "u-beam", points: "", "aria-hidden": "true" });
   svg.appendChild(beam);
-  const onTable = el("g", { "clip-path": "url(#casa-table-clip)" });
+  const onTable = el("g", { "clip-path": "url(#casa-table-clip)", "aria-hidden": "true" });
   const patch = el("g", { class: "u-light" });
   // four panes of light, with the window's cross between them
   for (const [dx, dy] of [[0, 0], [78, 0], [0, 106], [78, 106]]) {
@@ -250,6 +315,7 @@ function drawBildo(svg) {
   g.appendChild(el("path", { d: `M ${bx - 26} ${by - 8} Q ${bx - 44} ${by - 52} ${bx - 26} ${by - 54} Q ${bx - 10} ${by - 40} ${bx - 8} ${by - 18} Z`, class: "u-fawn" }));
   g.appendChild(el("path", { d: `M ${bx - 23} ${by - 14} Q ${bx - 36} ${by - 44} ${bx - 26} ${by - 46} Q ${bx - 15} ${by - 36} ${bx - 13} ${by - 20} Z`, class: "u-ear-in" }));
   const ear = el("g", { class: "u-ear-twitch" });
+  ear.style.transformBox = "fill-box";   // the site's CSS strips transform-box; without it the ear would swing from the scene's corner
   ear.appendChild(el("path", { d: `M ${bx + 26} ${by - 8} Q ${bx + 44} ${by - 52} ${bx + 26} ${by - 54} Q ${bx + 10} ${by - 40} ${bx + 8} ${by - 18} Z`, class: "u-fawn" }));
   ear.appendChild(el("path", { d: `M ${bx + 23} ${by - 14} Q ${bx + 36} ${by - 44} ${bx + 26} ${by - 46} Q ${bx + 15} ${by - 36} ${bx + 13} ${by - 20} Z`, class: "u-ear-in" }));
   g.appendChild(ear);
@@ -307,7 +373,8 @@ export default function (hearth) {
   const pane = hearth.pane;
   if (!pane) return;
 
-  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: "u-tablescape" });
+  // a group, not one image: the letters on the table are links, and an image would hide them from a screen reader
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "group", class: "u-tablescape" });
   svg.appendChild(el("title", { class: "u-clock" }, ""));
   // everything on the floor sits in one group, dropped by LIFT; the floor and the wall stay full height behind it
   const scene = el("g", { transform: `translate(0 ${LIFT})` });

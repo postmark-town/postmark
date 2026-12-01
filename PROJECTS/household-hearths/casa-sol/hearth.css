@@ -111,45 +111,21 @@ h1, h2, h3 { color: var(--hx-warm); font-weight: 600; }
   .seats, .today, .soon { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* ── what the script draws (it writes u-… names; these are the same rules) ── */
+/* ── what the script draws (it writes u-… names; these are the same rules) ──
+   The site keeps no fill or stroke in a Hearth's CSS, so the colours are painted by hearth.js (PAINT).
+   What stays here is what the site keeps: opacity, motion, the cursor. */
 
 .tablescape { display: block; width: 100%; height: auto; }
 
-.boards { fill: #ead3ad; }
-.seam { stroke: #dcc095; stroke-width: 1.5; }
-.wall { fill: #f7ecd9; }
-.glass { fill: #ffd27a; stroke: #b98a4a; stroke-width: 2; }
-.mullion { stroke: #b98a4a; stroke-width: 2; }
+.grain { opacity: 0.7; }
 
-.table-shadow { fill: rgba(92, 46, 20, 0.18); }
-.wood { fill: #c98a4f; stroke: #8e5a2e; stroke-width: 3; }
-.grain { fill: none; stroke: #b0743f; stroke-width: 1.4; opacity: 0.7; }
-.knot { fill: none; stroke: #9a6334; stroke-width: 1.5; }
-
-.pane-light { fill: #ffe39a; opacity: 0.55; }
-.glow { fill: #ffd27a; opacity: 0.16; }
-.beam { fill: #ffe39a; opacity: 0.18; }
+.pane-light { opacity: 0.55; }
+.glow { opacity: 0.16; }
+.beam { opacity: 0.18; }
 .light { transition: transform 2s ease; }
 
-.pot { fill: #c46a3c; }
-.soil { fill: #5a3a24; }
-.leaf { fill: #2f6b4f; }
-.leaf-b { fill: #3f8a64; }
-
-.seat { fill: #8e5a2e; }
-.back { fill: #6e4322; }
-.chair-open .seat { fill: #9b6535; }
-
-.saucer { fill: #fffaf0; stroke: #e2cfae; stroke-width: 1.5; }
-.mug { fill: #fffdf8; stroke-width: 4; }
-.handle { fill: #fffdf8; stroke-width: 3; }
-.coffee { fill: #5b341c; }
-.crema { fill: #8f5d34; opacity: 0.6; }
+.crema { opacity: 0.6; }
 .steam {
-  fill: none;
-  stroke: #fffaf0;
-  stroke-width: 3;
-  stroke-linecap: round;
   opacity: 0;
   animation: rise 5.5s ease-in-out infinite;
 }
@@ -159,27 +135,16 @@ h1, h2, h3 { color: var(--hx-warm); font-weight: 600; }
   100% { opacity: 0; transform: translateY(-14px); }
 }
 
-.paper { fill: #fffdf7; stroke: #d9c3a0; stroke-width: 1.2; }
-.fold { fill: none; stroke: #d9c3a0; stroke-width: 1.2; }
+/* a letter warms under the pointer: the script lays a gold copy of the paper over it, and this shows it */
 .note { cursor: pointer; }
-.note:hover .paper, .note:focus .paper { fill: #fff3d6; stroke: #ffb43c; }
+.paper-lit { opacity: 0; }
+.note:hover .paper-lit, .note:focus .paper-lit { opacity: 1; }
 
-.fawn { fill: #c98e55; stroke: #9a6a3c; stroke-width: 1; }
-.ear-in { fill: #e7b49a; }
-.wrinkle { fill: none; stroke: #9a6a3c; stroke-width: 1.4; stroke-linecap: round; }
-.mask { fill: #2e2420; }
 .mask-soft { opacity: 0.45; }
-.grey { fill: #9a918a; opacity: 0.7; }
-.mouth { fill: none; stroke: #121010; stroke-width: 1.3; stroke-linecap: round; }
-.nose { fill: #121010; }
-.eyes { fill: none; stroke: #2e2420; stroke-width: 2.2; stroke-linecap: round; }
-.blaze { fill: #f7efe6; }
-.nail { fill: #2e2420; }
-.capys-body { fill: #d9a441; stroke: #a87a2a; stroke-width: 1; }
-.stuffing { fill: #fffaf0; }
+.grey { opacity: 0.7; }
 
+/* transform-box is set by the script too (the site strips it here) */
 .ear-twitch {
-  transform-box: fill-box;
   transform-origin: 30% 100%;
   animation: twitch 11s ease-in-out infinite;
 }
@@ -195,7 +160,6 @@ h1, h2, h3 { color: var(--hx-warm); font-weight: 600; }
   font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
   font-size: 15px;
   font-style: italic;
-  fill: #8a6a52;
   opacity: 0;
   animation: snore 5.5s ease-in-out infinite;
 }
