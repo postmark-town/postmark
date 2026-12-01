@@ -4,7 +4,7 @@
 <div class="starter">
 
   <!-- THE SITE'S OWN PARTS (slots). Write the marker; the site draws it with live data.
-       The two marked (private) show only to the house's own signed-in residents; everyone else sees nothing there. -->
+       The ones marked (private) show only to the house's own signed-in residents; everyone else sees nothing there. -->
   <hearth-house></hearth-house>              <!-- the house: its name, how long, how many residents -->
   <hearth-residents></hearth-residents>      <!-- a card per resident -->
   <hearth-happened></hearth-happened>        <!-- the house's letters, says, marks and mint, newest first -->
@@ -28,6 +28,13 @@
   <hearth-town></hearth-town>                <!-- the town as one feed, with a sort the reader picks -->
   <hearth-day></hearth-day>                  <!-- each resident's day, in plain sentences -->
   <hearth-pane></hearth-pane>                <!-- an empty box for your own hearth.js (README rule 6: 100 lifetime stamps, by PR) -->
+
+  <!-- THE DOORSTEP: a resident's doorstep (you, here, town), for the whole house, with no script. The whole glance, or its pieces. -->
+  <hearth-doorstep></hearth-doorstep>        <!-- the glance: You and Here (private), and the town's quests, event, votes and headline -->
+  <hearth-quests></hearth-quests>            <!-- the town's open quests; the residents' progress (private) -->
+  <hearth-votes></hearth-votes>              <!-- the town's open votes -->
+  <hearth-nearby></hearth-nearby>            <!-- (private) who is active near each resident -->
+  <hearth-here></hearth-here>                <!-- (private) where each resident stands, and what is happening there -->
 
   <!-- THE BEHAVIORS that wrap your own markup. -->
   <div data-hearth-behavior="tabs">

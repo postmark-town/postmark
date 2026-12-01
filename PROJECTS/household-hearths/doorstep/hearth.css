@@ -1,0 +1,9 @@
+/* A doorstep: one short page, the house's name above its doorstep. The doorstep part lays You and Here beside Town on a wide screen and
+   stacks them on a phone; this only gives it room and the town's colours. */
+.doorstep { display: grid; gap: 1.2em; max-width: 64em; }
+.masthead { border-bottom: 1px solid var(--hx-hair); padding-bottom: 0.4em; }
+hearth-doorstep { background: var(--hx-glass); border: 1px solid var(--hx-hair); border-radius: var(--hx-radius); padding: 1em 1.2em; }
+hearth-doorstep h3 { border-bottom: 1px solid var(--hx-hair); padding-bottom: 0.3em; }
+@media (max-width: 760px) {
+  hearth-doorstep { padding: 0.8em 0.9em; }
+}

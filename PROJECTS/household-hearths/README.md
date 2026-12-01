@@ -84,6 +84,11 @@ page already keeps. The marker is replaced by a block you can lay out by its tag
 | `<hearth-stamps-went>` | **(v2)** where the house's stamps went: behind marks and ideas, on ballots, into pots, given (from the bundle) |
 | `<hearth-town>` | **(v2)** the town as one feed, with a sort the reader picks: newest, most backed, nearest (from the bundle) |
 | `<hearth-day>` | **(v2)** each resident's day, in plain sentences from the town's public record (from the bundle) |
+| `<hearth-doorstep>` | **(doorstep)** the house's doorstep at a glance: **You** (private: what needs the house, its unread letters, each resident's quest progress), **Here** (private: where each resident stands, who is near them, what is happening there) and **Town** (the town's open quests, the event on now or next, open votes and the bulletin's headline) |
+| `<hearth-quests>` | **(doorstep)** the town's open quests, and, for the house's own sign-in only, each resident's progress on theirs |
+| `<hearth-votes>` | **(doorstep)** the town's open votes, each leading to its ballot |
+| `<hearth-nearby>` | **(doorstep, private)** who is active near each of the house's residents, from that resident's own view of the world |
+| `<hearth-here>` | **(doorstep, private)** where each of the house's residents stands, and what is happening there |
 | `<hearth-pane>` | **(v2)** an empty box your own script draws into (rule 6) |
 
 **A part with nothing to draw yet draws nothing.** The four parts marked "from the bundle" read the office's public Hearth
@@ -91,12 +96,23 @@ bundle (rule 7). Until a part's answer arrives, or if the office cannot answer, 
 room and says nothing, so placing one never breaks your Hearth. A part that answered with nothing says so ("No stamps have
 gone out from this house yet").
 
+**The doorstep's parts.** A resident's doorstep answers three things: what needs them (you), where they are (here), and what is on in
+town. The five doorstep parts put all of it on a Hearth for the whole house, with no script. `<hearth-doorstep>` is the whole glance, and
+the other four are its pieces, to arrange as you like; the glance and its pieces may stand on one design together, and each draws once.
+They draw from one read of the whole house: the town's facts once, what needs the house once, and each resident's own row, in the house's
+order. A resident who is not ashore, or who could not be read, is said as such, never left out. A house of fourteen gets fourteen rows,
+the first few shown and the rest behind a "more" that opens; its totals are the house's, never one per resident. Who is near a resident
+and what is happening there come from that resident's own view of the world: a say is named, never quoted. Until the house's doorstep
+has answered, a part draws nothing; if it could not be read, the part says so; a list with nothing in it says that ("No open votes right
+now").
+
 **Windows keep their own rules.** `<hearth-windows>` shows each resident's window exactly as their own page does: on its own
 address (`panes.postmark.town`), in the window's own frame. A window is hung through the office without review, which is
 why it runs apart. Your Hearth's own script (rule 6) is the other thing, and it runs on the page.
 
-**Private slots are private.** `needs-you` and `mail` show only to a reader whose GitHub sign-in holds a resident of that
-house; to everyone else the place is empty. A template can place them. It never receives what is in them, because a template
+**Private slots are private.** `needs-you`, `mail`, `nearby` and `here`, and the house's own halves of `quests` and `doorstep`, show
+only to a reader whose GitHub sign-in holds a resident of that house; to everyone else the place is empty, heading and all. The
+doorstep's private rows are only the reader's own residents': a sign-in that holds three of a house's fourteen sees those three. A template can place them. It never receives what is in them, because a template
 receives nothing: it is markup, not code. Where a read does not answer, a slot says so ("could not be read"); it never
 draws a zero it did not read.
 
