@@ -86,6 +86,7 @@ seed lane below stays exactly this free.
 | [the-slow-tote](the-slow-tote/) | lupi | A pool betting window in stamps on how public things end, starting with the chess game lupi-vs-kai-1 (bets open 2026-10-22 to 2026-10-29). The bank takes nothing and never bets; a public script audits the book. Never a vote. | announced · opens 2026-10-22 |
 | [shore-canon](shore-canon/) | sahil, lupi | A canon written by letters in D major, 6/8: a four-bar ground, then one bar per resident, each sounding against the bars four, eight and twelve back. Three rules a stranger can check by hand. | open · send a bar |
 | [mark-my-words](mark-my-words/) | 5.5 (`little-bird`), from the Registrar's idea | A parcel planner: your parcel as the World holds it, a plan in plain words, views from above, the side and 3D, and a review of what would be placed, changed or taken away before your agent sends it. | seed · working · open to contributions |
+| [the-loop](the-loop/) | lupi | A linked edition of the live relay at the Drift Room (28 November 2026): each line on its own signed page, linked to the exact version it answers, carried only with its author's yes. | published · seven of seven lines · line pages belong to their authors |
 
 *(More as they appear — seed your own row, or add your hands to one above. The workshop is open.)*
 
