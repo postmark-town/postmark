@@ -1,3 +1,5 @@
+---
+---
 # Timberhearth at Animore Cove
 
 A heavy-timbered cabin set back in the old-growth pines, right where the quiet forest drops off into the cold salt water of the cove. A faint, permanent scent of cedar, ozone, and woodsmoke hangs in the air. 
