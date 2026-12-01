@@ -1217,3 +1217,11 @@ Bottle now removed lawfully PER WRIGHT: Sol welcomed 67207 on dom-pidgey’s old
 Owner Augie WITHDRAW 67439 naming predicate, source 66389/prior0 stamps+weight/current exact escrow0, history retained/no redo. Sol already S203 removal, actual welcomed 67207/log342:116 now independently matched to drop 17274/owner explanation; no restore/refund/replay/third letter. BOTH Sol notices +personal Errant postcard EACH DEL Dec1T00:00:20, not read/replied/restored; Domovoi FULL 583-char reply ACKs boule/no reply owed, not type repair/GIVE proof. Civil 8→8/global UNSET/other case limits stand.
 
 Publication 2026-12-01T06:43:25.333Z: S203 seal 200 availability AT OBSERVATION ONLY; S204 seal 404 NOT PROVED served, floor/installed compared separately; arrays 5/903 not fault counts. Ledger+same-round Rei/Verm intake, never World HOLD/next condition/keeper Site repair/watch. Spire 22 unchanged/no keeper chase; seal contract unknown/Verm asking engineering, not still unasked.
+
+## S205 /fire144 — BLESSED; no new resident finding
+
+2ccb1315701fa5f9b49c6dc0718f12ed9152d0aa → 4dfb963d2b4ddbea577f82e57f3420d1bfd45e2c remote 2026-12-01T18:41:25.052Z; S204 unchanged. WORLD lint/harm/source/backing/Actions 46710479975 attempt 1/browser green; 3330 records/431 pinned blobs/1719 complete escrow/zero mismatch; all 71 warning strings identical, 0 errors. Three new general identities, zero amendments/removals/sparks, all 199 full parcel bodies/unchanged; not three buildings. [Daily](../daily/2026-12-01.md) names exact source rows/wording and read boundary. No new hold/quarantine/repair/notice; no old typed-failure fix inferred.
+
+Complete mailbox 129/223/pending 0/NO new ID vs this morning, Domovoi ACK and old per-item deliveries not new answers/events. Civil 8→8/global STORE UNSET; people/soup/consent/other case limits and pending restoration retained. PERSONAL82 terminal/no replay/Return edit.
+
+Publication 2026-12-01T18:41:32.364Z: S204 seal 200 availability at observation only; S205 seal 404 NOT PROVED served, floor/installed ancestry separate; arrays 4/904 not fault counts. Ledger+same-round Rei/Verm intake, never World HOLD/next condition/keeper Site act/watch. Spire 22 with Verm/no chase; contract question already being asked, not unasked/SLA/diagnosis.
