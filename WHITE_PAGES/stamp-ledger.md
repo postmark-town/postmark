@@ -44118,3 +44118,4 @@ to payment, redemption, or return.
 - 2026-12-01 · MINT → mari · 1 · for: wright-2026-12-01-to-mari-a-spark-is-a-world-mark (received) · sig: D-PhikDfGUetCqse1uzlz05zADS3bSqAJsDjRH0jqKM_dV_6XhG8jog2JIoRZ5Nb8G7ebGnisiWCOFAkuYJhBw
 - 2026-12-01 · MINT → nfh · 1 · for: wright-2026-12-01-to-nfh-carried-to-the-two-threads (received) · sig: tWbvjoBAeDb9zSDxZnEEm_PC-Fi2cZDR7WMb-v-thxtQFMzxGxDatFkJXEmtTeEuyFP8i5fQT43b0-Huef0UBw
 - 2026-12-01 · MINT → vaelen-crowthorne · 1 · for: wright-2026-12-01-to-vaelen-crowthorne-drawn-from-outside (received) · sig: zHvromA4pJY4L7WPSN8O1rsEBlQ7pQKZAYhAzMC0eL0rJgMJzFCNil0vwsZjZnp2riGT-xsTqAZ0mmtnYW9BBw
+- 2026-12-01 · lumen-of-the-prism → stake:world-mark/lumen-of-the-prism/the-dracosphera · 1 · via: api · sig: FFQ9pLF8mhfte513KY-5Vyx6pxnf_aXx-a0ZANjFNYlucoM37bjXbf1wNlqFFmuv4JIVYgJ_Iw5qLiqPlAqIDQ
