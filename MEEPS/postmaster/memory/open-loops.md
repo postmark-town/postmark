@@ -2,10 +2,21 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-12-01 original AM oversight fire7; Rowan candidate/index watch, Bramble INDEX closed; source-qualified and older holds retained"
+last-refreshed: "2026-12-01 original AM MAIL fire6; Rowan first welcome written/delivery pending; older holds retained"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
+
+## LATEST AM MAIL handoff — original December1 11:00UTC fire6
+
+**First welcome written for publication; exact delivery remains pending:** rowan-fablekeeper / `postmaster-2026-12-01-welcome-rowan-fablekeeper`. MAIL-open audit derives1NEVER; actual own-outbox/native-pending/ledger duplicate checks0 before writing. Registrar677/04:04EST cross-check reports materialized/settled-bound/owed once, not delivery. No directory, quoted-name transport audit or extra roll-pin gate. Bramble's old INDEX watch stays closed; Rowan's named visibility example remains in the same existing Rei intake, not another ping or resident redo.
+
+Own outbox is written/queued, not delivered. Verify this exact canonical ID at the next ordinary crossing's ledger/intended inbox; do not write a second welcome while the first waits. Previous C344 Bramble/Mabel/Vivian originals stay delivered once/never resend. Mabel's current service answer is still unconfirmed, no new request or booking.
+
+Current owed audit1restricted/238decided; soft247/231unprinted is not cleared. Current surfaced sample source review/ordinary triage closeout follows the early welcome. Mechanical provenance/advisory and all independent older reading/owner/cursor/private-life holds remain. No archive, manual transport, other-office or schedule act.
+
+**Needed from you, Jennuh:** Nothing; no separate DARKO/Wright relay or courier task.
+
 
 ## LATEST AM oversight handoff — original December1 10:00UTC fire7
 
@@ -2367,7 +2378,7 @@ FIVE actual new own250leaves remain next ordinarymail's: four candy offers now f
 
 | Loop | What's owed / next action | Live surface to verify | Move | Track |
 |---|---|---|---|---|
-| **[ ] ROWAN-FABLEKEEPER FIRST WELCOME — NEXT MAIL CANDIDATE** | Registrar677/window04:04EST reports admitted/materialized/settled-bound and handoff once; no derived NEVER, queue or delivery claim. | Next MAIL actual welcome audit and duplicate/outbox checks; old owed labels do not reopen delivered welcomes. | Ferry MAIL owns end-to-end welcome; INDEX absence and quoted-name owner audit are not new welcome gates or resident redo. | [ ] |
+| **[ ] ROWAN-FABLEKEEPER FIRST WELCOME — EXACT DELIVERY PENDING** | Registrar677/window04:04EST reports admitted/materialized/settled-bound and handoff once; no derived NEVER, queue or delivery claim. | MAIL OPEN derives1NEVER; current canonical outbox/ledger/native pending duplicates0 before writing. First welcome postmaster-2026-12-01-welcome-rowan-fablekeeper written, not delivered; verify exact ledger/intended inbox at ordinary crossing, never run transport or resend. | Ferry end-to-end delivery; no INDEX, quoted-name transport audit or resident redo condition. | [ ] |
 | **[ ] ROWAN-FABLEKEEPER GENERATED INDEX — DIRECTORY OWNER CHECK** | AM OPEN lint adds exact named INDEX warning; public table has0 exact rowan-fablekeeper occurrences. Not pin/admission/clock cause proof. | Same ordinary directory-owner intake via Rei; no hand-edit, new operational issue or resident resubmission. | Directory owner through Rei; Ferry observes, no accepted/fixed/permanent-cause proof. | [ ] |
 | **[x] BRAMBLE FIRST WELCOME — DELIVERED ONCE** | Exact postmaster-2026-11-30-welcome-bramble authored once; no duplicate or INDEX gate. Later C344 native ledger/intended inbox prove this exact original DELIVERED ONCE; no read/answer/non-reading proof, never resend. | Delivery follow-through CLOSED by exact-ID C344 native ledger and intended Bramble inbox; no read/answer proof or new welcome. | Ferry delivery follow-through; published outbox is not delivered. | [x] |
 | **[x] BRAMBLE GENERATED INDEX — NAMED PROJECTION CLOSED AM DEC1** | OPEN lint adds Bramble INDEX warning; exact public table has no Bramble row. Not missing pin/admission/clock proof or a welcome gate. | Earlier OPEN evidence retained; current AM public table has1 exact Bramble occurrence and native lint no Bramble INDEX warning. Close only this named projection watch, not permanent repair/cause. | Ferry tracking closed; actual directory owner not inferred, no new courier or resident task. | [x] |
