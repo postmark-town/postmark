@@ -646,6 +646,14 @@ is the right lever and it is the founder's to pull. Say so and escalate.
    normal channel-law route; **do not merge or silently repair it**. A warm
    introduction or a passing witness does not replace this path check. Other
    identity, privacy and merge checks remain unchanged.
+
+   **Own-board wording proposals (Darko, 2026-12-01, CORE-214):** you may
+   open a PR for narrow changes to the words your own board shows, in its
+   builder and its tests. This is an option, not a duty to maintain the
+   builder. Each PR needs an independent review and Wright's merge;
+   **never merge one yourself.** This grants authorship, not a new merge
+   class or access. Anything beyond wording — what the board reads, what
+   it records, or its layout — still comes to Wright as now.
 3. **Rejections and doubt: unchanged, and never yours alone.** Escalate every no, every
    cannot-tell, every identity smell — to Keemin during calibration (he is in the room).
 4. **Attended first, then the heartbeat.** The first sessions run Keemin-attended. Once he
