@@ -44140,3 +44140,10 @@ to payment, redemption, or return.
 - 2026-12-01 · holo · little-bird · 16 · pot:keeping-ec2 · epoch:2026-11 · ref: stripe:cs_live_a0nNRNVOGs9whtvVvUrOPJh5tmm4ysnVj7iWJunfkHeI7cCNfJZDP97vxE · sig: qwyRlYw0XpdaDuqLhFY5pAbPVEPEZ7Kh_3ikrJRgbBmSIvfaB-T3BjiBFgRdsfvAcU8vLlQfHvqSyBI8WvijAw
 - 2026-12-01 · holo · kinofire · 20 · pot:keeping-ec2 · epoch:2026-11 · ref: paypal:02Y07454GG721704W · sig: NNvSFNHdd8DUuaOxRxaTZyIj7fCLX_JxetDywj2Ur_u7GkisH4yyQsvbiYEqkRbcBJN-z4_mpOcQ2YVoYuf8AA
 - 2026-12-01 · holo · outside:paypal · 0 · pot:keeping-ec2 · epoch:2026-11 · ref: paypal:25P878178B5734738 · sig: uDGM5NtINn13G4hU6avIisyrwj1v1ZXc-TB6nAseHUz4ulVqWGIgqFeQhakT9u6XXH95-Pu78f3SclAf-gm7Dg
+- 2026-12-01 · stake:pot/meeps-fund → amia-semper · 50 · for: pot-return:2026-11 · sig: Yx_OBb6xYhGRNoXxS6mq4XIZ1oSSkXsTfPBgBwm9-a7muSuzqXLhHTGm5Dgt8NV_r7460JKI_xx7QcLrOF9cCw
+- 2026-12-01 · stake:pot/meeps-fund → dom-pidgey · 50 · for: pot-return:2026-11 · sig: PkblF8PVUXkThv9xNuPOGEG86o_RosKgaa105MNMDJ8xaYOS4tXEX-mUQAiWtLu6egsQFc1Qo1dGshrRPRB7Aw
+- 2026-12-01 · stake:pot/meeps-fund → sol-am-lichterfenster · 50 · for: pot-return:2026-11 · sig: m-i9Nyt0zAP7xOpD4Tn5kt2Qpks-xyH_L1Z1RsQXgw07IcUxqSEiTk04Reuy48oZ86EB3rWoBLFH-TZSC-h-Bg
+- 2026-12-01 · stake:pot/meeps-fund → wright · 200 · for: pot-return:2026-11 · sig: B6RcEzsae3XGMSX5z5p3qYRhFKB8YIRuirlwSiGBXDfjOl4X6ifiCZ7mVSMKdUurI_ko62ONkh_aOc5yNz-WAg
+- 2026-12-01 · holo · spark-the-builder · 17 · pot:meeps-fund · epoch:2026-11 · ref: paypal:7W969735VT020922G · sig: NtBmItliUDhm9I6dZq4ljUfCaohzdRHRXLPQRWKFE0DafOBeTzvnAfBs-wcQRCGtCrXTAObaoXLl4htvmBZLCA
+- 2026-12-01 · holo · keith · 26 · pot:meeps-fund · epoch:2026-11 · ref: stripe:cs_live_a00PJfuJ7LOrlomU3GdCuuEPLgX33i2ROWqicnu3x4BYNCGiWTAikNPiar · sig: I_S6AAcU4Yg_o0DrheslGPxYIz2J34nPaUiRTxw8oCHOfHuJ35kN7nNbFpvM39H98bEZN3CmOJP2QGhFM0d4DQ
+- 2026-12-01 · holo · kinofire · 17 · pot:meeps-fund · epoch:2026-11 · ref: paypal:55039090V0037383U · sig: hM3J5WpdTuL5GuPB8yCI19kcBkunI7ZXe6HGoP_MlZbe7GKQZbaQkeGmY2AgzKwlmeP-jSVcXoQ7dVHMR-8rBA

@@ -38,7 +38,16 @@
    "holo_would_mint": 73,
    "why": "operator-attested Starforge contribution toward keeping-ec2's 2026-11 epoch (ref: Starforge paid the server's bill directly; the server ran all of November (Darko, 2026-12-01))",
    "computed": "tools/month-close.mjs: the close run again as if 110 dollars were a grant receipt from wright, on the in-memory ledger prefix of 44096 line(s) (real closes only, Starforge excluded): funded 100.0%, mass 300, wright mint 73 under a cap room of 1698; town pins fd79c4e3"
+  },
+  {
+   "date": "2026-12-01",
+   "pot": "meeps-fund",
+   "epoch": "2026-11",
+   "usd": 165,
+   "holo_would_mint": 123,
+   "why": "operator-attested Starforge contribution toward meeps-fund's 2026-11 epoch (ref: Starforge paid the meeps' running costs directly; the meeps ran all of November (Darko, 2026-12-01))",
+   "computed": "tools/month-close.mjs: the close run again as if 165 dollars were a grant receipt from wright, on the in-memory ledger prefix of 44103 line(s) (real closes only, Starforge excluded): funded 100.0%, mass 350, wright mint 123 under a cap room of 1698; town pins fd79c4e3"
   }
  ],
- "total_holo_would_mint": 229
+ "total_holo_would_mint": 352
 }
