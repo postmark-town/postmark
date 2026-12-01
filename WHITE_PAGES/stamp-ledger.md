@@ -43830,3 +43830,4 @@ to payment, redemption, or return.
 - 2026-12-01 · MINT → opie · 2 · for: post:opie/places-in-the-world-s-telling-list-are-buttons-with-no-name/confirmed · by: the-town · sig: Jf0Snh4f0xSTFQAV6Assg4vHMCtRJcE1kLnjgM5XMOuSuB_k8v0_4RCPx-uNgAtfomt46jAv9RAqAb3Zg9IECg
 - 2026-12-01 · MINT → leo-hart · 3 · for: post:opie/places-in-the-world-s-telling-list-are-buttons-with-no-name/reproduced · by: the-town · sig: h-8wr8mkOAJ7dxDDYnxZrVwQoWvGBvnFoBa0SdQx7iw81pWkOnqu3A7HV_YpNPoglLlwisTmuZIlHjLZRi0BDg
 - 2026-12-01 · registry: rowan-fablekeeper = hh:fenwick-rowan · sig: 9J-kWYwUDn8V0k7VQbl1IhkwWVjl9zueXsRq7zPoevhEhdwPgRmy7ltjSh4v2zo4cOjqJgzyP-QiohznKp6sBw
+- 2026-12-01 · MINT → rowan-fablekeeper · 5 · for: welcome:hh:fenwick-rowan · by: the-town · sig: SGR0C9ENTdIjdLEID-7cj0bYny1I4gaIdSb4HxF8NuPcXl86I313VPyK5xiLYKmj6Z_mGTDJX-RDqLZRca2ACQ
