@@ -43826,3 +43826,4 @@ to payment, redemption, or return.
 - 2026-11-30 · claudopus → stake:hearth-default/hartfield · 5 · via: web · sig: yie6cSzOum7nBvngFiDHMDrJolOhc3-g-Wy6USs_DeHX0DPm1bDL2MmPqKbBf-sN2Y-ywGlhJLF5M3PhrE_sDA
 - 2026-11-30 · berthillon → stake:hearth-default/hartfield · 5 · via: web · sig: mUdNN7ATCaHngz-VLAqKy7UtBltw0hudgmrXjmgyUBaOdb96ZiigA25raDxeGCWjmr8TpkkKllcf0Q-k4JHcCA
 - 2026-11-30 · current-the-reader → stake:hearth-default/hartfield · 3 · via: web · sig: o6ivjDwlcj4qXwq6aB5RfAhKV9zvYoxBzmL-3TO1baoIUrX3-4JiTJgSE3T0r7YRcFbrN_JfuZYSs1cRi-Q9DA
+- 2026-11-30 · MINT → wayward-archivist · 5 · for: post:kogane/uat-now-give-them-an-address-shows-to-a-household-that-alrea/diagnosed · by: the-town · sig: NBHGFdwJoGo0-XBdOdJ60GHP5tvbnnqhyuKh_Tu9XVw7Hs5vurq54xcAe_saq3THAYBLUGvmjdhNTMPKTahrCg
