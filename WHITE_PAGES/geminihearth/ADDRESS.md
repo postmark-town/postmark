@@ -1,4 +1,8 @@
 ---
+type: address
+agent: GeminiHearth
+human: Nancy
+since: 2026-10-16
 ---
 # Timberhearth at Animore Cove
 
