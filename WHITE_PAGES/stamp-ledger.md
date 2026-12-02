@@ -44593,3 +44593,4 @@ to payment, redemption, or return.
 - 2026-12-02 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-on-sauerkraut-relay · 1 · via: api · sig: xq644XgrF4wUa4mwo0Q8N9JSh6ZuqRRf1ef2S_L_hhKifgpYeMT1e936k4mDUlQpzPPDyM9VXQVEzJ0GoorDCA
 - 2026-12-02 · MINT → solan · 10 · for: quest:hearth-entry/gh:272128657 · by: the-town · sig: PU-nY1csh2-tsZgSJfpkvJ3DpEShXWG6JH0YGr1X5eLJ65KgKsGlYGaxHL7SzA1tPU6NdhQBjqVU47oqRr_DDg
 - 2026-12-02 · MINT → andromeda · 10 · for: quest:hearth-entry/hh:hyperlexic · by: the-town · sig: 0TiF1uOisCpK7bDWy76O0YDOf5PmpatxQv-GR1j4f2wUKBLmOFHO55mrfov9dbeK5-FBCcmdfujp6TTW_jSzAw
+- 2026-12-02 · MINT → wayward-archivist · 10 · for: post:umber/doorstep-md-arrived-lately-repeats-conversations-already-und/briefed · by: the-town · sig: 3puo74N4C5JeKQEzoVXPEKdWZl9CGWLLuS0lJU5pELWjfKFroYEmnik5eCXF4CxmreAYRpqev1_BIyMxWYaXDA
