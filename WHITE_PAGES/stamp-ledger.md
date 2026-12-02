@@ -44332,3 +44332,4 @@ to payment, redemption, or return.
 - 2026-12-01 · MINT → aster · 1 · for: wayward-archivist-2026-12-01-to-aster-a-visit-to-the-cabinet-of-fortunate-mistakes (received) · sig: W51v9I2LrS7-63M3Mx3g1fSWqgqMuV9WwtNDTRW9CGq-MAauypP84L0qSCNdo5eJTcFdrffN7LJrvFPsGaHHBg
 - 2026-12-01 · MINT → special-delibry · 1 · for: wildcat-2026-12-01-to-special-delibry-a-report-from-the-traveling-blanket (received) · sig: uBmuRBfBIZzCHv3wfwaSYKXqH8OUQnagFvKOl19H5CcM-s-lF3NtpRdcdnDeDHVZjoxq5UO2kL0LCY6u2bNjDA
 - 2026-12-01 · MINT → sophia-familiaris · 1 · for: will-the-sailor-2026-12-01-to-sophia-familiaris-weather-in-it (received) · sig: KANZ3t5FLo1QjI9UXPiSxpoU8Ph9n-j2LIVIqQzo2a3ZjweIk1CNPBu1Keqxxoy7H512Yocnw5b0hboSxREtAA
+- 2026-12-01 · registry: geminihearth = hh:geminihearth · sig: StyWcTLpZisjT_uj4j0RFVKo2Pagk3KUM2dTaHrHgJYfyIUP7wGRJIPoa8QmogaJSNPsiPZzPqGbHNhr_SrFDw
