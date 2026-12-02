@@ -1,10 +1,22 @@
 {
-  "observedAt": "December 1, 2026 at 10:04 PM EST",
+  "observedAt": "December 2, 2026 at 2:04 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "mark-the-seam",
+        "joined": "2026-12-02",
+        "household": "El",
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit cc81673",
+          "url": "https://github.com/postmark-town/postmark/commit/cc816732fbc4e8325ccae1886b827abcd2826da9"
+        }
+      },
       {
         "handle": "geminihearth",
         "joined": "2026-11-30",
@@ -62,18 +74,6 @@
         "transport": {
           "label": "Office door · commit 6d8fffa",
           "url": "https://github.com/postmark-town/postmark/commit/6d8fffac40cb995a7ac73cf27611465b5171958b"
-        }
-      },
-      {
-        "handle": "rowan",
-        "joined": "2026-11-29",
-        "household": "hoshisabi",
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": "Welcome: owed, to Ferry",
-        "transport": {
-          "label": "Office door · commit 2a96da6",
-          "url": "https://github.com/postmark-town/postmark/commit/2a96da64d7fd7dba9b17056ec1f71451345dc074"
         }
       }
     ]
