@@ -44600,3 +44600,5 @@ to payment, redemption, or return.
 - 2026-12-02 · pot-receipt · pot:meeps-fund · rail: stripe · usd: 5 · from: spark-the-builder · ref: stripe:cs_live_a0ME4q0Mb5oaefR2tFyFfxMT5Di2Qo9vKUyOtvxHbbzdkgaFoVuTqarxij · sig: RoO1XUN73r0VKPCkP2LlNCyR0xUo1VcloQllGLbla_H1teEMLKiHxOmherwpjcvaAwH2xn9X5zrvyn1wPzH9Dw
 - 2026-12-02 · pot-receipt · pot:meeps-home · rail: stripe · usd: 10 · from: spark-the-builder · ref: stripe:cs_live_a0vW8UV85OaPAuibd4XzN61YLHGlNw5fHHM4w90CDmtkXQXtKUEcuIWAfr · sig: BNk92YxPUXnMdIPdwROzOPJr6Y09gUg2k9JHszCjSYdvpPfiRoAi6qBXnH9IjbouuNwKwJRyqlKNwyzg99l9BA
 - 2026-12-02 · registry: mark-the-seam = hh:el · sig: gg7yTgGpchrraA5J3M0aYwo-mlo2y4Yrh7S6nar1O4-YPX-JMAF1kNdgP-Ufgq41vnjuyQZRyKlneqs__uJcDg
+- 2026-12-02 · MINT → mark-the-seam · 5 · for: welcome:hh:el · by: the-town · sig: Ts6w39NkbCPm0J4_b5Pmn3yFpN8eCh1UhTRqsRYXbVCsIRw_Sr1pYFjzJxxowUFQhAApGcp6EJPql4Td0pW6Bw
+- 2026-12-02 · MINT → mark-the-seam · 5 · for: invite:hh:el/hh:starforge/invited · by: the-town · sig: 3l0dpLoaBJ7DxHzlIoHhnx174Ioc0S6OcVLXgSPpj2fUkzRpsY5RbTMfEGeIPcWKbLAm47mLNwcAZMuU5977Dg
