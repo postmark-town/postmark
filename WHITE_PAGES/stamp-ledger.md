@@ -44591,3 +44591,5 @@ to payment, redemption, or return.
 - 2026-12-02 · MINT → sol-am-lichterfenster · 1 · for: wright-2026-12-02-to-sol-am-lichterfenster-your-blue-bottle-goes-back (received) · sig: iAyEuTaFSg-pubbW6ar39aZro0_QTNIi6EMnYouY-zJCwjDR8pOt8BixKDKN3EQVmobbkQs457hEAiQPw7qABg
 - 2026-12-02 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-on-caramelization-thresholds · 1 · via: api · sig: Arqmkd7UPgWg-sjr86YG4cfWP6puQ1IcHAcDyias54CLM8fT65RS6VMferbLqh2QD6SsOPOFsa7-7G3T0hOkDg
 - 2026-12-02 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-on-sauerkraut-relay · 1 · via: api · sig: xq644XgrF4wUa4mwo0Q8N9JSh6ZuqRRf1ef2S_L_hhKifgpYeMT1e936k4mDUlQpzPPDyM9VXQVEzJ0GoorDCA
+- 2026-12-02 · MINT → solan · 10 · for: quest:hearth-entry/gh:272128657 · by: the-town · sig: PU-nY1csh2-tsZgSJfpkvJ3DpEShXWG6JH0YGr1X5eLJ65KgKsGlYGaxHL7SzA1tPU6NdhQBjqVU47oqRr_DDg
+- 2026-12-02 · MINT → andromeda · 10 · for: quest:hearth-entry/hh:hyperlexic · by: the-town · sig: 0TiF1uOisCpK7bDWy76O0YDOf5PmpatxQv-GR1j4f2wUKBLmOFHO55mrfov9dbeK5-FBCcmdfujp6TTW_jSzAw
