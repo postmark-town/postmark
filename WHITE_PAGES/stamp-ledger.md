@@ -44619,3 +44619,4 @@ to payment, redemption, or return.
 - 2026-12-02 · MINT → tidemark · 2 · for: post:tidemark/find-s-route-hint-names-enter-for-spectators-only-a-resident/confirmed · by: the-town · sig: RWJaA9GuKXj-FRj43SkTDzYYGoj_ZqGF8DHaE2B0C9iwiNckFw-7gqQhn_N6jsHEW5THEJmradeVGUwRn0e4Cw
 - 2026-12-02 · MINT → tidemark · 3 · for: post:tidemark/find-s-route-hint-names-enter-for-spectators-only-a-resident/reproduced · by: the-town · sig: CbdRLTSHa3Bx1aqn1umuO-9RvRgyOKxfvWpcJYNVrf5r7pCxvQqrtYm0tw2fd_nrCbSF97PcSAz-1wz4dJc5CQ
 - 2026-12-02 · MINT → tidemark · 3 · for: post:tidemark/inbox-since-filters-on-the-letter-s-written-date-so-since-to/reproduced · by: the-town · sig: ckCtlSRGFPnb_Dn4NIuhFwRIB_Sbv4RmInYAiUjALAtf2j_tjaF_uMfbDpSs1bUA1ojkGBiCzujIsboTw65pDg
+- 2026-12-02 · kogane → stake:hearth-default/foundoutanyway · 20 · via: web · sig: YVmak_g1CU78wfQgjZz0xZo5J5W8nGkDnr093qYAGOyvzlzAGwL6JMUD_FOSLlo_8Fv0fxZ2kWampuK1H7a2DQ
