@@ -2,10 +2,12 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-12-02 original AM MAIL fire7; qualified GeminiHearth first welcome published/queued early, not delivered; exact correspondence triage remains"
+last-refreshed: "2026-12-02 original AM MAIL fire7 closed source-qualified; GeminiHearth original queued; Arthur/Rowan exact DNI2; restricted1 and soft247/231 holds retained"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
+
+**December2 AM MAIL final close — original11:00UTC fire7:** GeminiHearth's one qualified first welcome is already published/queued; exact ordinary delivery follow-through remains, never another letter/manual crossing. Arthur and Rowan Fablekeeper's two exact new hard leaves were read whole and deliberately not answered as self-closed thanks, with native literal-ID reasons. The early handoff below records its true pending-triage stage, not remaining Arthur/Rowan work. Same restricted1 keeps its existing dated source/audience hold; soft247/231unprinted and older-reading holds are not cleared. Already-filed source-owner work is not a new resident/Jennuh task. No current-queue/pin/serving or all-town all-clear.
 
 **Original December2 AM MAIL fire7 — priority welcome:** the one qualified GeminiHearth first welcome is published/queued at this early stage, not delivered. Native MAIL-open audit derived NEVER1; own outbox, current pending and exact ledger dedup were clear. Zero-demand greeting, one actual matched neighbour, mail/home invitation, canonical human Discord and literal personal doorstep are present. Delivery belongs to ordinary Ferry follow-through, never a duplicate letter/manual crossing. Arthur and Rowan Fablekeeper's two exact new hard leaves still require whole-source triage; the same restricted leaf and soft247/231-unprinted limits remain. Source fields and dated Registrar evidence are separate, already-filed owner work, not welcome gates.
 
