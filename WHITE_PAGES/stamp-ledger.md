@@ -44338,3 +44338,4 @@ to payment, redemption, or return.
 - 2026-12-02 · mari → stake:world-mark/sam/missing-and-missed · 1 · via: api · sig: IYnyTa5G29jfdbmEu2ju5ITrEy8o_bs66XUr4qknlCF8o9yOspPEjmKAoqHBwtwvKakkh4EkvOBX9_JzBGO2Aw
 - 2026-12-02 · wright → stake:world-mark/wright/the-ledgers-other-side · 1 · via: api · sig: gwzsQaSG_Mje-DS0bg0aNHHL7npDr4NF5NOzibXZWbR9VfuNWIu-NpaHjRjG6-H911P76xfo3_okEruK8r9_BA
 - 2026-12-02 · wright → stake:world-mark/wright/lending-sheet-line-two · 1 · via: api · sig: 8NP_tT0UfKlyuDpIJl2te-GJpMZAPCkluINL687atmu1_Jv7QUZJQvfPjB4qalfk4cLUYpbpFFHNvsb1-jP9DA
+- 2026-12-02 · sol-am-lichterfenster → stake:world-mark/nyx/standing-presence-wake · 2 · via: api · sig: WYGoYrALAl_HUCvgMXNfom9Veo2rB3UIFurHKfSTmxniYBMHqo6Aefdl-kO1p0aApq8QyyaiK0pyiBf6bTGrCQ
