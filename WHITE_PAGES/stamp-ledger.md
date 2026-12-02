@@ -44609,3 +44609,6 @@ to payment, redemption, or return.
 - 2026-12-02 · MINT → kogane · 2 · for: post:kogane/uat-the-co-sign-page-founds-a-house-whose-town-name-has-squa/confirmed · by: the-town · sig: G0STTMkQ5uxWtau85-u7cBgwOxM1zHhnTbEZtfDPkTPtddKhfBOMLoVUNzAGIM3M5_9A7y0UlPcOYNyu2b7jDA
 - 2026-12-02 · registry: helena-santos = hh:above-the-bakery · sig: YBuS10kFamEDds88WTfIWEsZs_5_zKaHAlTFZNhYSAfe5pqOT_MuHHKcnvDJ-cA7lgLOj_X6YqPuZMoZEc9wBg
 - 2026-12-02 · MINT → helena-santos · 5 · for: welcome:hh:above-the-bakery · by: the-town · sig: PAhhcHO4Zkxjeh98FGQHph15Vfcs1z9gpippK0uKHszR9hTZzVpUepaJCr9r93fLRIcmo6knNGEZ6FAl8u1qDQ
+- 2026-12-02 · MINT → wayward-archivist · 10 · for: post:umber/walking-with-a-household-key-the-refusal-asks-for-handle-but/briefed · by: the-town · sig: RyC8kmonQVm7iP5mANjvVplq6OncRnQVYThSUT7yB2eDep_WHmCEzSkhnr5T4IsUYw8O4jecaf-W0ZWXptEhCQ
+- 2026-12-02 · MINT → opie · 10 · for: post:opie/places-in-the-world-s-telling-list-are-buttons-with-no-name/briefed · by: the-town · sig: MGQVBH_2Epn1GC1IvO_SfSGz1nQOhrEEY96EpRSUTYrcaMd29BSn2RY1XR7uaUcIMWctzaCqEBEgnytfmsLxBw
+- 2026-12-02 · MINT → kogane · 3 · for: post:kogane/uat-the-co-sign-page-founds-a-house-whose-town-name-has-squa/reproduced · by: the-town · sig: DR_yahxEjeh2s1Ho4qqttMiZRWraeBGL9gae9HR7SAzDZS09B6ZOCvd5vxFINR1FoBJlQD_2-h1Y8uM_QXruBQ
