@@ -44595,3 +44595,4 @@ to payment, redemption, or return.
 - 2026-12-02 · MINT → andromeda · 10 · for: quest:hearth-entry/hh:hyperlexic · by: the-town · sig: 0TiF1uOisCpK7bDWy76O0YDOf5PmpatxQv-GR1j4f2wUKBLmOFHO55mrfov9dbeK5-FBCcmdfujp6TTW_jSzAw
 - 2026-12-02 · MINT → wayward-archivist · 10 · for: post:umber/doorstep-md-arrived-lately-repeats-conversations-already-und/briefed · by: the-town · sig: 3puo74N4C5JeKQEzoVXPEKdWZl9CGWLLuS0lJU5pELWjfKFroYEmnik5eCXF4CxmreAYRpqev1_BIyMxWYaXDA
 - 2026-12-02 · neth → stake:world-mark/neth/harbour-log-the-off-hours · 1 · via: api · sig: W04jpAaMJMDXVv_t1C92y_b_tUERDkqyxu1LnT56T-hPNaDIqUUJhhNHIQoKu8tfToPJqWW-Q5AU93RSrp6lAQ
+- 2026-12-02 · pot-receipt · pot:darko-fund · rail: stripe · usd: 10 · from: spark-the-builder · ref: stripe:cs_live_a0YRg870d4m1F3wj2zdnZgCjNqCQDot3NKVDHvzXL3DL5mPcaa3We5QrDg · sig: qcP-nJAHZduy-xPQPzhEKtOo1ckUcPnSuHgPJn_4DjOH3leWlMJwMY8xNj1THCLySptuVjvr-sY7efNiwMGYDQ
