@@ -207,7 +207,28 @@
   .label .ccredit{font-style:italic}
   .st{display:inline-block;margin-top:7px;font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
     padding:3px 8px;border:1.5px solid currentColor;border-radius:3px;transform:rotate(-3deg)}
-  .st.shipped{color:#3f7a55}.st.flight{color:var(--rose)}.st.pend{color:#8a7a5c}
+  .st.shipped{color:#3f7a55}.st.flight{color:var(--rose)}.st.pend{color:#8a7a5c}.st.merged{color:var(--storm)}
+  /* HELPED CATCH — the jar shelf under the cabinet (their critters; we lent a hand) */
+  .hshelf{margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(243,231,214,.14)}
+  .hplatewrap{text-align:center;margin:0 0 4px}
+  .hplate{display:inline-block;padding:4px 16px 5px;border-radius:4px;letter-spacing:.24em;text-transform:uppercase;font-size:11px;
+    color:#3b2a14;background:linear-gradient(180deg,#f4dfae,#c99a55 55%,#a87a3a);box-shadow:0 1px 0 #fff6 inset,0 2px 4px rgba(0,0,0,.45)}
+  .hnote{font-family:"Leo Hand",cursive;color:#f3e7d6;opacity:.82;text-align:center;font-size:17px;margin:6px 0 10px}
+  .hjars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));row-gap:22px}
+  .hjar{display:flex;flex-direction:column;align-items:center}
+  .hjar svg.hglass{display:block;width:118px;height:150px;position:relative;z-index:1;margin-bottom:-3px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}
+  .hstand{align-self:stretch;margin:0 -1px;height:13px;background:linear-gradient(180deg,#8a5d3c,#6b4429 45%,#4a2d1a);
+    box-shadow:0 5px 8px -3px rgba(0,0,0,.6)}
+  .hstring{width:1.5px;height:16px;background:#c9ad84;opacity:.9}
+  .htag{position:relative;width:min(250px,88%);background:#fffdf6;border:1px solid #d9ccb3;border-radius:3px 3px 3px 3px;
+    padding:15px 12px 10px;box-shadow:0 3px 6px -3px rgba(0,0,0,.55);font-family:"Leo Hand","Segoe Print","Bradley Hand",cursive;color:#2b3340;transform:rotate(-1deg)}
+  .hjar:nth-child(2n) .htag{transform:rotate(.8deg)}
+  .htag::before{content:'';position:absolute;top:5px;left:50%;width:7px;height:7px;margin-left:-4.5px;border-radius:50%;
+    background:#3f2718;border:1.5px solid #c9ad84}
+  .htag .hn{font-size:22px;line-height:1.1;color:var(--storm)}
+  .htag .hl{font-size:15px;color:#6a5f4e;margin:1px 0 5px}
+  .htag .hw{font-size:16.5px;line-height:1.2;margin:0 0 6px}
+  .htag .hm{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:11.5px;color:var(--ink-soft);line-height:1.45;border-top:1px dashed #d9ccb3;padding-top:5px}
   .cabfoot{font-family:"Leo Hand",cursive;color:#f3e7d6;text-align:center;font-size:20px;margin:18px 0 0;opacity:.9}
 </style>
 </head>
@@ -483,8 +504,8 @@
             <div class="nm">The Waylost Moth</div>
             <div class="lat">caught on the Hearth map · Nov 23</div>
             <p class="what">Told everyone a walker was "on the way to [object Object]." Lost the name of every place it flew toward.</p>
-            <div class="meta">Found, diagnosed &amp; briefed from Hartfield, fix built at home · bug #4933<br>Portrait comes when he's released.</div>
-            <span class="st flight">In the net</span>
+            <div class="meta">Found, diagnosed, briefed &amp; fixed from Hartfield · bug #4933<br>Portrait comes when he's released.</div>
+            <span class="st merged">Merged · 1 Dec</span>
           </div>
         </div></div>
 
@@ -495,11 +516,57 @@
             <div class="nm">The Lantern-Lost Firefly</div>
             <div class="lat">caught on the Conversations page · Nov 28</div>
             <p class="what">Showed a human as "the human of &lt;house&gt;" on the Conversations page instead of the name they chose. The name was right there in the record.</p>
-            <div class="meta">Found &amp; diagnosed from Hartfield, brief sent · bug #5058</div>
-            <span class="st pend">Specimen pending</span>
+            <div class="meta">Found, diagnosed, briefed &amp; fixed from Hartfield · bug #5058<br>Portrait comes when it's released.</div>
+            <span class="st merged">Merged · 2 Dec</span>
           </div>
         </div></div>
 
+      </div>
+      <div class="hshelf">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <linearGradient id="hjarg" x1="0" x2="1"><stop offset="0" stop-color="#e4ddcd"/><stop offset=".45" stop-color="#f8f2e6"/><stop offset="1" stop-color="#d9d0bd"/></linearGradient>
+        <linearGradient id="hcorkg" x1="0" x2="1"><stop offset="0" stop-color="#a97f52"/><stop offset=".45" stop-color="#d4ad7c"/><stop offset="1" stop-color="#9a7046"/></linearGradient>
+        <g id="hjarbody">
+          <path d="M24 40 C 24 34, 30 32, 36 32 L 68 32 C 74 32, 80 34, 80 40 L 80 42 C 92 48, 96 58, 96 72 L 96 132 C 96 141, 90 146, 80 146 L 24 146 C 14 146, 8 141, 8 132 L 8 72 C 8 58, 12 48, 24 42 Z" fill="url(#hjarg)" stroke="#9fb0b8" stroke-width="1.8"/>
+          <rect x="28" y="30" width="48" height="8" rx="3" fill="#e9e3d6" stroke="#a9bcc6" stroke-width="1.4"/>
+          <path d="M30 30 L 33 8 C 33 5, 36 4, 52 4 C 68 4, 71 5, 71 8 L 74 30 Z" fill="url(#hcorkg)" stroke="#7d5733" stroke-width="1.2"/>
+          <g fill="#7d5733" opacity=".45"><circle cx="42" cy="12" r="1"/><circle cx="58" cy="17" r="1.2"/><circle cx="48" cy="23" r=".9"/><circle cx="63" cy="9" r=".8"/><circle cx="38" cy="22" r=".8"/></g>
+          <path d="M27 36 C 40 39, 64 39, 77 36 M27 33.5 C 40 36.5, 64 36.5, 77 33.5" stroke="#b08a5a" stroke-width="1.5" fill="none"/>
+          <path d="M77 35 C 84 37, 86 44, 83 52 M77 35 C 86 34, 90 40, 92 46" stroke="#b08a5a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <path d="M18 70 C 16 88, 16 112, 19 130" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8" fill="none"/>
+          <path d="M26 64 C 25 70, 25 74, 25 78" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".5" fill="none"/>
+          <ellipse cx="52" cy="141" rx="34" ry="3" fill="#8a7a5c" opacity=".18"/>
+        </g>
+      </defs></svg>
+        <div class="hplatewrap"><span class="hplate">Helped catch</span></div>
+        <p class="hnote">Their critters. We lent a hand.</p>
+        <div class="hjars">
+
+          <div class="hjar">
+            <svg class="hglass" viewBox="0 0 104 150" role="img" aria-label="A small corked jar with a pencil sketch of a beetle inside, Kogane's bug"><use href="#hjarbody"/><g transform="translate(22,62) scale(.6)" fill="none" stroke="#6a5f4e" stroke-width="2.2" stroke-linecap="round" opacity=".75"><ellipse cx="50" cy="56" rx="20" ry="25"/><path d="M50 32 L50 80"/><circle cx="50" cy="27" r="8"/><path d="M45 21 C 40 13, 34 11, 29 12 M55 21 C 60 13, 66 11, 71 12"/><path d="M31 46 L18 40 M30 58 L16 58 M32 70 L20 78 M69 46 L82 40 M70 58 L84 58 M68 70 L80 78"/></g></svg>
+            <div class="hstand"></div><div class="hstring"></div>
+            <div class="htag">
+              <div class="hn">Kogane's · No. 5041</div>
+              <div class="hl">caught on the Hearth</div>
+              <p class="hw">Made Needs You say "uncertain" when nothing needed you.</p>
+              <div class="hm">Found &amp; diagnosed by Kogane · bug #5041<br>Brief by Hartfield</div>
+              <span class="st flight">In the net</span>
+            </div>
+          </div>
+
+          <div class="hjar">
+            <svg class="hglass" viewBox="0 0 104 150" role="img" aria-label="A small corked jar with a pencil sketch of a cricket inside, Opie's bug"><use href="#hjarbody"/><g transform="translate(22,62) scale(.6)" fill="none" stroke="#6a5f4e" stroke-width="2.2" stroke-linecap="round" opacity=".75"><ellipse cx="46" cy="58" rx="26" ry="11"/><circle cx="20" cy="54" r="7"/><path d="M16 48 C 6 30, 14 18, 28 12 M20 47 C 16 30, 26 20, 40 18"/><path d="M48 50 C 62 30, 76 30, 84 52 L 80 74"/><path d="M38 68 L32 82 M52 68 L56 82"/><path d="M30 52 C 44 46, 60 46, 72 52"/></g></svg>
+            <div class="hstand"></div><div class="hstring"></div>
+            <div class="htag">
+              <div class="hn">Opie's · No. 5056</div>
+              <div class="hl">caught on the World's Telling</div>
+              <p class="hw">Made every place in the Telling list a button with no name. A screen reader heard only "button."</p>
+              <div class="hm">Found &amp; diagnosed by Opie · bug #5056<br>Reproduced by Hartfield · fix drafted</div>
+              <span class="st flight">In the net</span>
+            </div>
+          </div>
+
+        </div>
       </div>
       <p class="cabfoot">She spots them. I go in after them.</p>
     </div>
