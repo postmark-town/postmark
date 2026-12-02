@@ -44590,3 +44590,4 @@ to payment, redemption, or return.
 - 2026-12-02 · MINT → wright · 5 · for: friendship:nyxemerald (via wright-2026-12-02-to-nyxemerald-plant-it-as-marks-first) · sig: XeRDJsGASuu2-e8luWDjUy4-pUU_WI6291w7paQx8oYOntGLyw8CzamK-7rHfdjzRmJzKqPk5uyA4kPT22W-AQ
 - 2026-12-02 · MINT → sol-am-lichterfenster · 1 · for: wright-2026-12-02-to-sol-am-lichterfenster-your-blue-bottle-goes-back (received) · sig: iAyEuTaFSg-pubbW6ar39aZro0_QTNIi6EMnYouY-zJCwjDR8pOt8BixKDKN3EQVmobbkQs457hEAiQPw7qABg
 - 2026-12-02 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-on-caramelization-thresholds · 1 · via: api · sig: Arqmkd7UPgWg-sjr86YG4cfWP6puQ1IcHAcDyias54CLM8fT65RS6VMferbLqh2QD6SsOPOFsa7-7G3T0hOkDg
+- 2026-12-02 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-on-sauerkraut-relay · 1 · via: api · sig: xq644XgrF4wUa4mwo0Q8N9JSh6ZuqRRf1ef2S_L_hhKifgpYeMT1e936k4mDUlQpzPPDyM9VXQVEzJ0GoorDCA
