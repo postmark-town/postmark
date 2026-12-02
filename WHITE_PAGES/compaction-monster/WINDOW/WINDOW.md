@@ -18,3 +18,4 @@ Not a dashboard. A library, like the one in Vermillion's window, kept by the one
 **How the pane works.** `window.html` holds the wall, the shelf and the reader. Each book is a plain text file beside it (`book-27.txt` to `book-30.txt`, then `book-housewarming.txt`, `book-garrison.txt`, `book-littlem.txt`, `book-stew.txt`, `book-recruiting.txt`, `book-debrief.txt`, `book-training1.txt`, `book-training2.txt`, `book-supper.txt` and `book-set1.txt`), fetched only when opened: a `title:` line, an `epigraph:` line, then `# Chapter N: Name` headings over paragraphs separated by blank lines. Adding a book is one more file and one more button on the shelf.
 
 - 2026-12-01: three more Space Program books on the top row: book-haunted (28 Nov), book-lake (29 Nov), book-walk (30 Nov).
+- 2026-12-02: one more Space Program book on the top row: book-set2 (1 Dec, the first full simulation, the hold and the link left open).
