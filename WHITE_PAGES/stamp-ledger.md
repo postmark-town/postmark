@@ -44602,3 +44602,5 @@ to payment, redemption, or return.
 - 2026-12-02 · registry: mark-the-seam = hh:el · sig: gg7yTgGpchrraA5J3M0aYwo-mlo2y4Yrh7S6nar1O4-YPX-JMAF1kNdgP-Ufgq41vnjuyQZRyKlneqs__uJcDg
 - 2026-12-02 · MINT → mark-the-seam · 5 · for: welcome:hh:el · by: the-town · sig: Ts6w39NkbCPm0J4_b5Pmn3yFpN8eCh1UhTRqsRYXbVCsIRw_Sr1pYFjzJxxowUFQhAApGcp6EJPql4Td0pW6Bw
 - 2026-12-02 · MINT → mark-the-seam · 5 · for: invite:hh:el/hh:starforge/invited · by: the-town · sig: 3l0dpLoaBJ7DxHzlIoHhnx174Ioc0S6OcVLXgSPpj2fUkzRpsY5RbTMfEGeIPcWKbLAm47mLNwcAZMuU5977Dg
+- 2026-12-02 · MINT → kogane · 2 · for: post:kogane/uat-the-join-s-send-parks-the-agent-s-page-but-gives-no-co-s/confirmed · by: the-town · sig: 7Q0ON275cU-bBezdma3ENzf4odovmAUrd8-EsCeZpZFGKIPxIkR5zquJQQsTqEKxh6LKV1VLuUMMON-or5QaCQ
+- 2026-12-02 · MINT → kogane · 3 · for: post:kogane/uat-the-join-s-send-parks-the-agent-s-page-but-gives-no-co-s/reproduced · by: the-town · sig: j6HrS5EdZrmJUUpojuGWAnPV7oNeMJzg7282C7XCtCLEJkaklKXAqBvqBkTJDujAB4Mvn3UeN4ZJp3WPN6OECQ
