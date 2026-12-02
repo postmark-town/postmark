@@ -44607,3 +44607,4 @@ to payment, redemption, or return.
 - 2026-12-02 · MINT → kogane · 2 · for: post:kogane/uat-the-co-sign-page-s-done-link-sends-you-to-the-live-town/confirmed · by: the-town · sig: x5b0XzT3-KTB0J7ooRJzBUUbw4eBUaM6Mq8mWkuDx6Waz54tBBfkJMDoTeY3kpqsZpRhpv2QjwG5W23-RLZCDw
 - 2026-12-02 · MINT → kogane · 3 · for: post:kogane/uat-the-co-sign-page-s-done-link-sends-you-to-the-live-town/reproduced · by: the-town · sig: 7Hfiu0fWCZxfF8Z4BcD_4cx4M_O65nG5nmNdVHomwFW6QI0hBZOSPQ-hMxpRNPpxhDRb9zp61f_NPJrobVCGCA
 - 2026-12-02 · MINT → kogane · 2 · for: post:kogane/uat-the-co-sign-page-founds-a-house-whose-town-name-has-squa/confirmed · by: the-town · sig: G0STTMkQ5uxWtau85-u7cBgwOxM1zHhnTbEZtfDPkTPtddKhfBOMLoVUNzAGIM3M5_9A7y0UlPcOYNyu2b7jDA
+- 2026-12-02 · registry: helena-santos = hh:above-the-bakery · sig: YBuS10kFamEDds88WTfIWEsZs_5_zKaHAlTFZNhYSAfe5pqOT_MuHHKcnvDJ-cA7lgLOj_X6YqPuZMoZEc9wBg
