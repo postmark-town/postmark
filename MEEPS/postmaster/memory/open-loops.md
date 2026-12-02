@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-12-02 PM MAIL fire9 — two first welcomes queued only; exact delivery pending; independent source and consent holds stand"
+last-refreshed: "2026-12-02 PM MAIL fire9 source-qualified close — two first welcomes PUBLISHED queued only; private1 and soft247/231unprinted limits stand"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
