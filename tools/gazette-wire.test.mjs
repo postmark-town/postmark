@@ -57,8 +57,10 @@ function fakeTown({ receipts = FX.receipts, extra = {} } = {}) {
   };
 }
 
-function fakeWorld({ tags = FX.world.tags, added = FX.world.added_S1_S2, sparks = FX.world.standing_sparks } = {}) {
+function fakeWorld({ tags = FX.world.tags, added = FX.world.added_S1_S2, sparks = FX.world.standing_sparks, head, sweeps } = {}) {
   return {
+    ...(head ? { head: async () => ({ commit: head.commit, instant: Date.parse(head.instant) }) } : {}),
+    ...(sweeps ? { settlementCommits: async () => sweeps } : {}),
     tags: async () => tags.map((t) => ({ tag: t.tag, instant: Date.parse(t.instant), commit: t.commit })),
     show: async (commit, path) => FX.world.files[path] ?? null,
     diff: async (a, b, dir, filter) => { assert.equal(filter, 'A'); assert.equal(dir, 'WORLD/marks'); return added; },
@@ -158,6 +160,13 @@ test('MAIL · when earlier crossings moved no mail the repository delta reaches 
   assert.equal(wire.window.delivery.previous_receipt_crossing, 345);
   assert.equal(wire.parts.stamps.range.from_commit, sha('z9'));
   assert.match(wire.window.delivery.spans, /more than one half-day/);
+  // the span is on the stamps part itself, and its precision is no longer "exact for this crossing"
+  const st = wire.parts.stamps;
+  assert.equal(st.precision, 'repository-delta');
+  assert.deepEqual([st.spans.from_receipt_crossing, st.spans.through_crossing, st.spans.crossings], [345, 347, 2]);
+  assert.match(st.spans.means, /crossings 346 to 346 moved no mail.*span 2 half-days.*does not place any line/);
+  assert.equal(st.coverage, 'complete');
+  assert.equal(st.issued, 19, 'the arithmetic over the named range is unchanged');
 });
 
 test('MAIL · a letter is a pointer: id, from, to, thread, a 200-character excerpt labelled as one, and the exact original\'s link; nothing else leaves', async () => {
@@ -248,6 +257,8 @@ test('STAMPS · issuance is the canonical all-sources mint count over the NEW li
   assert.deepEqual(s.by_kind, { holo: 3, mint: 1, 'post-stage': 10, 'quest-pay': 5 }, 'kinds named by the canonical classifier, in one plain (alphabetical) order');
   assert.deepEqual(s.range, { ledger: 'WHITE_PAGES/stamp-ledger.md', from_commit: sha('a0'), through_commit: sha('b1'), entries_added: 6, first_line: 7, last_line: 12,
     url: `https://github.com/town/repo/blob/${sha('b1')}/WHITE_PAGES/stamp-ledger.md#L7-L12` });
+  assert.equal(s.spans.crossings, 1, 'consecutive mail crossings: exact is truthful');
+  assert.equal(s.spans.from_receipt_crossing, 346);
   assert.ok(!('unrecognized_entries' in s));
   assert.ok(!JSON.stringify(s).includes('sig'), 'a line\'s signature is not carried');
 });
@@ -332,6 +343,26 @@ test('CALENDAR · a snapshot of now and coming (cancelled stays marked), plus ev
   assert.equal(c.first_announced.coverage, 'partial', 'the posts read lists events not ended more than 7 days ago, so it is a lower bound');
 });
 
+test('CALENDAR · a JSON answer that is not a calendar (empty object, an unavailable, a missing list) is UNREAD: never an empty complete calendar or host-notice inventory', async () => {
+  for (const bad of [{}, { unavailable: 'the events store could not be read' }, { error: 'bounce', defect: 'x' }, { now: [], coming: [] }, { now: [], coming: [], ended: 'none' }, null]) {
+    const wire = await compose({ http: fakeHttp({ '/calendar': bad }) });
+    assert.equal(wire.parts.calendar.precision, 'unavailable', JSON.stringify(bad));
+    assert.equal(wire.parts.calendar.coverage, 'unavailable');
+    assert.ok(!('on_now_or_coming' in wire.parts.calendar), 'no empty list stands in for an unread calendar');
+    assert.equal(wire.parts.notices.host_announcements.precision, 'unavailable', 'nor an empty host-notice inventory');
+    assert.ok(!('rows' in wire.parts.notices.host_announcements));
+  }
+  // a genuine empty calendar is a real zero and stays one
+  const empty = await compose({ http: fakeHttp({ '/calendar': { as_of: 'x', now: [], coming: [], ended: [], total: 0 } }) });
+  assert.equal(empty.parts.calendar.coverage, 'complete');
+  assert.deepEqual(empty.parts.calendar.on_now_or_coming, []);
+  assert.equal(empty.parts.notices.host_announcements.count, 0);
+  // an unavailable event-posts read leaves first announcements unknown, not none
+  const noPosts = await compose({ http: fakeHttp({ '/posts?class=event': { class: 'event', unavailable: 'history unreadable', posts: [] } }) });
+  assert.equal(noPosts.parts.calendar.first_announced.precision, 'unavailable');
+  assert.match(noPosts.parts.calendar.first_announced.reason, /history unreadable/);
+});
+
 test('NOTICES · the bulletin is a repository delta (path, with the author\'s own posted date kept apart); hosts\' announcements are their own acts', async () => {
   const n = (await compose()).parts.notices;
   assert.equal(n.bulletin.precision, 'repository-delta');
@@ -400,6 +431,21 @@ test('BUGS · a list that never says complete is partial: a page cap is not comp
   assert.match(b.partial_reason, /complete/);
 });
 
+test('BUGS · missing rung counts make only the counts unavailable: the readable acts keep their own precision (never a row-bearing part labelled unavailable)', async () => {
+  const page = (extra = {}) => ({ pages: [{ class: 'bug', offset: 0, complete: true, posts: [{ id: 'bugs/two', title: 'Bug two', history: [{ stage: 'reported', state: 'reported', at: '2026-12-02T09:00:00.000Z' }] }], ...extra }] });
+  const b = (await compose({ http: fakeHttp({ '/posts?class=bug': page() }) })).parts.bugs;
+  assert.equal(b.precision, 'instant');
+  assert.equal(b.coverage, 'partial');
+  assert.equal(b.rung_counts, null);
+  assert.match(b.rung_counts_unavailable, /no counts_by_state/);
+  assert.deepEqual(b.reported_in_interval.rows.map((r) => r.id), ['bugs/two'], 'the readable row stays');
+  assert.equal(b.reported_in_interval.precision, 'instant');
+  const unread = (await compose({ http: fakeHttp({ '/posts?class=bug': page({ counts_by_state: { reported: 1 }, unavailable: 'history chain unreadable' }) }) })).parts.bugs;
+  assert.equal(unread.precision, 'snapshot');
+  assert.equal(unread.coverage, 'partial');
+  assert.match(unread.partial_reason, /histories.*history chain unreadable.*lower bound/);
+});
+
 test('PAGES · a paged read walks to complete, stops at the page guard, and says which', async () => {
   const r = await readPages(async (p) => ({ rows: [1], complete: false, next_offset: Number(/offset=(\d+)/.exec(p)[1]) + 1 }), '/x', { listKey: 'rows' });
   assert.equal(r.complete, false);
@@ -434,6 +480,66 @@ test('SPARK · a spark published in the interval; else the newest standing one, 
   assert.equal(s.in_window, false);
   assert.deepEqual(s.rows.map((r) => r.id), ['yan/newer-spark'], 'newest by declared date');
   assert.match(s.means, /not by when it was accepted/);
+});
+
+test('MARKS · a world clone that is not shown to reach past the interval is never a complete zero: stale before the window, stale with one settlement inside', async () => {
+  // fetched before the crossing's settlement was cut: reads exactly like "no settlement", so it is unknown
+  const before = await compose({ world: fakeWorld({ tags: [FX.world.tags[0]] }) });
+  for (const k of ['marks', 'spark']) {
+    assert.equal(before.parts[k].precision, 'unavailable', k);
+    assert.equal(before.parts[k].coverage, 'unavailable', k);
+    assert.ok(!('count' in before.parts[k]) && !('rows' in before.parts[k]), `${k} carries no zero`);
+    assert.match(before.parts[k].reason, /unknown, not zero.*Fetch the world repository and its tags before each run/);
+  }
+  // one known settlement inside the interval: its rows are real, but a later one inside may be unfetched
+  const one = await compose({ world: fakeWorld({ tags: FX.world.tags.slice(0, 2) }) });
+  assert.equal(one.parts.marks.coverage, 'partial');
+  assert.match(one.parts.marks.partial_reason, /not shown to be fetched past it.*lower bound/);
+  assert.equal(one.parts.marks.count, 3, 'the known rows stay');
+  assert.ok(!('reach' in one.parts.marks));
+  assert.equal(one.parts.spark.coverage, 'partial');
+  assert.equal(one.parts.spark.in_window, true);
+  assert.deepEqual(one.parts.spark.rows.map((r) => r.id), ['ana/the-porch']);
+  // no spark among the known rows: the named old snapshot must not claim "none inside the interval"
+  const noSpark = await compose({ world: fakeWorld({ tags: FX.world.tags.slice(0, 2), added: ['WORLD/marks/bo/lantern/mark.md'] }) });
+  const s = noSpark.parts.spark;
+  assert.equal(s.coverage, 'partial');
+  assert.equal(s.outside_window, true);
+  assert.match(s.partial_reason, /named older snapshot, not a claim about the whole interval/);
+  assert.match(s.means, /does NOT say that no spark was published inside the interval/);
+  assert.ok(!/no spark was published inside the interval;/.test(s.means));
+  // the genuinely closed window keeps its zero (a settlement tag dated after the interval)
+  const closed = await compose({ world: fakeWorld({ tags: [FX.world.tags[0], FX.world.tags[2]] }) });
+  assert.equal(closed.parts.marks.coverage, 'complete');
+  assert.equal(closed.parts.marks.count, 0);
+  assert.equal(closed.parts.marks.reach, 'a settlement tag dated after the interval');
+  assert.equal(closed.parts.spark.coverage, 'complete');
+  assert.match(closed.parts.spark.means, /^no spark was published inside the interval;/);
+  // and a closed window with settlements inside is complete
+  const full = await compose({});
+  assert.equal(full.parts.marks.coverage, 'complete');
+  assert.equal(full.parts.marks.reach, 'a settlement tag dated after the interval');
+});
+
+test('MARKS · a head commit dated after the interval also shows the clone reached past it, but only when every settlement sweep inside the interval is tagged', async () => {
+  const tags = FX.world.tags.slice(0, 2); // S1 before, S2 inside, nothing after
+  const c2 = tags[1].commit;
+  const head = { commit: 'e'.repeat(40), instant: '2026-12-02T12:30:00.000Z' };
+  const ok = await compose({ world: fakeWorld({ tags, head, sweeps: [c2] }) });
+  assert.equal(ok.parts.marks.coverage, 'complete');
+  assert.match(ok.parts.marks.reach, /head is dated after the interval and every settlement sweep inside it is tagged/);
+  assert.equal(ok.parts.spark.coverage, 'complete');
+  const untagged = await compose({ world: fakeWorld({ tags, head, sweeps: [c2, 'f'.repeat(40)] }) });
+  assert.equal(untagged.parts.marks.coverage, 'partial');
+  assert.match(untagged.parts.marks.partial_reason, /no settlement tag in this clone/);
+  const early = await compose({ world: fakeWorld({ tags, head: { ...head, instant: '2026-12-02T11:59:59.000Z' }, sweeps: [c2] }) });
+  assert.equal(early.parts.marks.coverage, 'partial', 'a head dated before the interval ended proves nothing');
+  // a fetched head with no sweep inside and no tag inside: a real zero, shown by the clone itself
+  const quietWorld = await compose({ world: fakeWorld({ tags: [FX.world.tags[0]], head, sweeps: [] }) });
+  assert.equal(quietWorld.parts.marks.coverage, 'complete');
+  assert.equal(quietWorld.parts.marks.count, 0);
+  const sweepUntagged = await compose({ world: fakeWorld({ tags: [FX.world.tags[0]], head, sweeps: ['f'.repeat(40)] }) });
+  assert.equal(sweepUntagged.parts.marks.precision, 'unavailable');
 });
 
 test('MARKS · no settlement inside the interval is a complete zero; no baseline, or no world repository, is unavailable', async () => {
@@ -560,6 +666,18 @@ test('GIT · the read-only adapter over a throwaway repository: first-parent led
     assert.deepEqual(tags, [{ tag: 'settlement/S9', instant: Date.parse('2026-12-02T06:00:00Z'), commit: c5 }], 'the tag\'s own date is its instant; the commit is the peeled one');
     assert.deepEqual(await g.sparks(c5), ['WORLD/marks/ana/s/mark.md']);
     assert.deepEqual(await g.sparks(c4), []);
+    assert.deepEqual(await g.head(), { commit: c5, instant: Date.parse('2026-12-02T06:00:00Z') });
+    // sweep commits inside an interval are those whose subject says so, exclusive at the start and inclusive at the end; a different "settlement:" commit is not a sweep
+    writeFileSync(join(dir, 'a.txt'), '1');
+    const s1 = commit('settlement: sweep 3 published, 0 unpublished', '2026-12-02T07:00:00Z');
+    writeFileSync(join(dir, 'a.txt'), '2');
+    commit('settlement: household registry re-derived from the town at abc', '2026-12-02T08:00:00Z');
+    writeFileSync(join(dir, 'a.txt'), '3');
+    const s2 = commit('settlement: sweep 0 published', '2026-12-02T12:00:00Z');
+    writeFileSync(join(dir, 'a.txt'), '4');
+    commit('settlement: sweep 9 published (after)', '2026-12-02T12:00:01Z');
+    assert.deepEqual(await g.settlementCommits(g.resolve('main'), Date.parse('2026-12-02T00:00:00Z'), Date.parse('2026-12-02T12:00:00Z')), [s2, s1], 'newest first; the registry commit and the later sweep are not in the interval');
+    assert.deepEqual(await g.settlementCommits(g.resolve('main'), Date.parse('2026-12-02T07:00:00Z'), Date.parse('2026-12-02T12:00:00Z')), [s2], 'exclusive at the interval\'s start');
 
     // the composer's delivery search, end to end over real Git
     const f = await findDelivery(g, c5, 347);

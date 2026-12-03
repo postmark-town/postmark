@@ -16,7 +16,8 @@
 //   --town       a full-history Git clone of the public town repository, fetched up to the crossing's delivery commit; read-only here
 //   --reader     a checkout of the town AT the pinned commit READER_PIN, clean: the Postmaster's immutable reader (MEEPS/postmaster/tools/read-crossing.mjs) and the code it imports
 //   --town-ref   the ref in --town whose first-parent history is searched for the delivery commits (default origin/main); its resolved SHA is recorded in the file
-//   --world      (optional) a full clone of the public world repository with its settlement/S<n> tags; without it `marks` and `spark` say unavailable
+//   --world      (optional) a full clone of the public world repository with its settlement/S<n> tags, fetched (branch and tags) before EACH run; a window is complete only when
+//                the clone is shown to reach past the interval, else marks/spark are partial or unavailable, never zero; without it they say unavailable
 //
 // WHY --reader IS A CHECKOUT AND NOT A DOWNLOAD: the reader exists on town main only, and a mutable-main fetch would let the wire's mail change under it. The binding is explicit
 // instead: the checkout's HEAD must be the pinned commit and its tracked files unmodified, or the run stops before reading anything.
@@ -88,6 +89,10 @@ export function gitRepo(repo) {
     tags: async () => lines(must(repo, ['for-each-ref', '--format=%(refname:short)%09%(creatordate:unix)%09%(*objectname)%09%(objectname)', 'refs/tags/settlement/']))
       .map((l) => { const [tag, unix, peeled, own] = l.split('\t'); return { tag, instant: Number(unix) * 1000, commit: peeled || own }; })
       .filter((t) => Number.isFinite(t.instant) && /^[0-9a-f]{40}$/.test(t.commit)),
+    head: async () => { const [commit, ct] = must(repo, ['log', '-1', '--format=%H%x09%ct', 'HEAD']).trim().split('\t'); return { commit, instant: Number(ct) * 1000 }; },
+    settlementCommits: async (head, sinceMs, untilMs) => lines(must(repo, ['log', '--first-parent', '--format=%H%x09%ct%x09%s', head, '--since', String(Math.floor(sinceMs / 1000)), '--until', String(Math.ceil(untilMs / 1000))]))
+      .map((l) => { const [commit, ct, ...subject] = l.split('\t'); return { commit, instant: Number(ct) * 1000, subject: subject.join('\t') }; })
+      .filter((c) => c.instant > sinceMs && c.instant <= untilMs && /^settlement: sweep /.test(c.subject)).map((c) => c.commit),
     sparks: async (commit) => {
       const r = git(repo, ['grep', '-l', '-e', '^kind: spark', commit, '--', 'WORLD/marks']);
       if (r.status === 1) return [];
