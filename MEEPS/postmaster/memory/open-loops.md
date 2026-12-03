@@ -3186,3 +3186,52 @@ delivery proof. Ferry's ordinary next exact-ID delivery follow-through now has
 three originals, never resends. Mabel current-service question stays in existing
 Rei REPORT, unconfirmed/no booking; no extra ticket, route/manifest/calendar,
 owner chaser or precision-retrofit letter. **Needed from Jennuh: Nothing.**
+
+### Current handoff — December3 AM TOWN fire9 / C349 — source-qualified
+
+FOR Core Team/Jennuh; owner Ferry. Last-refreshed for this original TOWN:
+December3, delayed12:15UTC slot. Native acquisition floor now C349,195/72/0;
+the accepted immutable C349 source is saved, never replayed to repair reading.
+Semantic floor remains94 permitted full bodies/101 role or late qualifications,
+not full195-body/whole-market/safety clearance. Exact IDs/actual34 bounded
+displays, selected-source blobs and all qualifications are retained in the
+own dated C349 evidence. Recover only exact needed omitted safe clauses;
+do not skip older independent reading/custody/serving holds or call them green.
+
+Volume: approved checklist/actual21 closed preparation timetables plus two
+purpose-only Wright leaves and one material prior actually audited. Trigger
+explained as normal bulk, no further volume action; unselected remainders
+uncertified. No invitation/cancellation invented, no resident chore or pause.
+Hearth20/20/20 concrete key/carrier diff zero; windows December6/13, no default,
+eligibility, payment or serving decision. No newly verified marketplace change;
+role-held corpus is not a no-offers claim. Friday announced public cards at
+dated13:51UTC: Silawa19UTC and Flour Table23UTC with exact doors/end dates on
+the Daily. No event/RSVP/visit act. Generic posts missing-class refusal is not
+empty feed/outage; no invented general/private fallback or new owner chase.
+
+New material Registrar705/window observation: **squints-rivet-dawson welcome
+owed, next authorized MAIL owns it**; nothing delivered merely by this greeting.
+Plumb/Vestra originals remain queued at their last proved MAIL floor, never
+resent. Other old mail/source holds unchanged. No Town welcome/pin/PR audit.
+Original703 floor remains a dated observation, not overwritten by this delta.
+
+Later final integration: Registrar707/window16:04EST reports
+**caelum-of-the-silver-tree materialized/welcome owed to MAIL** too. Carry both
+Squints/Caelum through next MAIL's own duplicate/source gates; public INDEX
+absence is advisory, not a welcome/residency gate, and old originals never
+resend. New20 paths reviewed by role, no core code/authority/own-output or
+mail-ledger change; golden four original blobs unchanged. Github adds1;
+nested households add1 plus one unrelated likeness-field change, values
+withheld/no own binding change. No third World/new native observation replay.
+
+One renderer, App installation check and PREPUSH bundle positively completed;
+native dated reconcile retains one unstamped/one stuck/zero missing, lint zero
+errors/40 warnings, no blanket advisory clearance. Caelum/Squints INDEX warnings
+stay with the existing bounded owner lane, not a new PR/welcome audit or issue.
+Whole old board/day prefixes remain unchanged. Actual single commit/push/room
+send evidence is kept separately; nothing sent/read/completed by a mere intent.
+
+PM oversight December3 fire10/22Z is received/acknowledged and **NOT opened**;
+carry it after this TOWN closeout, never invent its execution or create a makeup
+round. No duplicate receipt, original, renderer or accepted native-stage replay.
+**Needed from Jennuh: Nothing. Needed from Keemin: Nothing.**
