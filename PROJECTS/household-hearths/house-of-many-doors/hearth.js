@@ -65,6 +65,8 @@ export default function mountVoyage(hearth) {
   cleanups.push(()=>{const chart=root.querySelector('.u-house-stamp-chart');if(chart)chart.textContent='';});
   if(!ownHouse){
     // Household-specific artwork is explicitly a design illustration when previewed elsewhere.
+    const heading=root.querySelector('.u-residents-chapter .u-eyebrow');
+    if(heading){const previous=heading.textContent;heading.textContent='The residents';cleanups.push(()=>{heading.textContent=previous;});}
     const note=el('p','quiet-note','This design illustrates the House of Many Doors. The town’s resident cards below belong to '+hearth.house.slug+'.');
     root.querySelector('.u-home-scene')?.append(note);made.push(note);
   }
@@ -92,7 +94,8 @@ export default function mountVoyage(hearth) {
   const displayName=h=>bio[h]?.[0]||String(h||'Unknown');
   const readableDate=at=>{const d=new Date(at);return Number.isFinite(+d)?new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:'America/New_York'}).format(d):'Date not read';};
   const letterTitle=l=>{
-    let title=String(l.subject||l.subjectSlug||'Letter');
+    if(!l.subject&&!l.subjectSlug)return 'Letter from '+displayName(l.from)+' · '+readableDate(l.delivered_at);
+    let title=String(l.subject||l.subjectSlug);
     for(const recipient of l.toList||[l.to])if(title.startsWith('to-'+recipient+'-'))title=title.slice(('to-'+recipient+'-').length);
     title=title.replace(/-/g,' ');return title.charAt(0).toUpperCase()+title.slice(1);
   };

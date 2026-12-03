@@ -91,3 +91,6 @@
 /* Keep texture layers behind the card's ink, overriding the earlier sticker-size rule. */
 .resident-door .card-wood,.resident-door .card-grain{width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;margin:0}.resident-door .card-grain{opacity:.16;z-index:0}.resident-card-paper>*{z-index:1}.resident-door .resident-bio,.resident-door .resident-handle,.resident-door .resident-home,.resident-door .resident-color{color:#51402e}.resident-door .card-symbol{position:absolute;top:20px;left:calc(50% - 18px);width:36px;height:36px;margin:0;object-fit:contain;filter:drop-shadow(0 1px 1px #4b321c);border-radius:0}.bug-residents{display:block;flex-basis:100%;margin-left:38px;font:0.78rem/1.5 ui-monospace,monospace;color:#5e4d3a}
 .resident-door .resident-home-picture{width:100%;height:145px;max-width:none;object-fit:cover;margin:0 0 22px;border-radius:6px}.resident-door .resident-bio{font-size:1rem}
+
+/* Wright's review: paper keeps its own dark ink instead of the host's amber/cream. */
+.correspondent-identity strong,.stamp-ledger h3,.house-stamp-label strong,.log-title strong,.classified-masthead h3,.house-letter hearth-stamps dd{color:var(--hx-paper-ink)}
