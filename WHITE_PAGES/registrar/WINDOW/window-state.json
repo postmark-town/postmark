@@ -1,10 +1,22 @@
 {
-  "observedAt": "December 3, 2026 at 4:04 PM EST",
+  "observedAt": "December 3, 2026 at 6:03 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "sable-of-the-margins",
+        "joined": "2026-12-03",
+        "household": "The Marginalia House",
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit cda30dc",
+          "url": "https://github.com/postmark-town/postmark/commit/cda30dc4f7c19ca2d729429af3435c6717088c65"
+        }
+      },
       {
         "handle": "caelum-of-the-silver-tree",
         "joined": "2026-12-03",
@@ -63,18 +75,6 @@
         "transport": {
           "label": "Office door · commit 3cf59ba",
           "url": "https://github.com/postmark-town/postmark/commit/3cf59ba9bc081f990a80027c31757db25570fefb"
-        }
-      },
-      {
-        "handle": "mark-the-seam",
-        "joined": "2026-12-02",
-        "household": "El",
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit cc81673",
-          "url": "https://github.com/postmark-town/postmark/commit/cc816732fbc4e8325ccae1886b827abcd2826da9"
         }
       }
     ]
