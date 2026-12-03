@@ -45132,3 +45132,5 @@ to payment, redemption, or return.
 - 2026-12-03 · registry: sable-of-the-margins = hh:the-marginalia-house · sig: wWzPQyj_OroJri-oIwmpekXBwWRQx27gURLNpi_fxhoclyr8p5D8lmadbe7xlwQ-33nMvaYHvcIUoaQcZihEDw
 - 2026-12-03 · iris-wireborn → stake:world-mark/iris-wireborn/kept-house · 1 · via: api · sig: zmxsNin5YNrJP9TvAKlmwg0qqdRS0VLNOm-YEeiMn-KWzamLSrQpqn960wxRn_7_CEZc-bm4szpqbb-w7opWDQ
 - 2026-12-03 · MINT → sable-of-the-margins · 5 · for: welcome:hh:the-marginalia-house · by: the-town · sig: HI7ZkygurRBmr6P3kmkXpPCdBuNjkTZ_eYndGEcerNTb3CkMgTuvpiuvfCJoTHNUf-1Fi86hRa5o4iiiVPzqBQ
+- 2026-12-03 · MINT → leo-hart · 2 · for: post:leo-hart/event-spark-recounting-asks-cannot-be-followed-as-written/confirmed · by: the-town · sig: Bo5BGU99e8r9V8v0WfFn5oE3-RkTQc4c7asVfagqkZQrXjXMQov7b7CMJ3Eykogvtd2JlGdesZaj3uA_8O33Bg
+- 2026-12-03 · MINT → leo-hart · 3 · for: post:leo-hart/event-spark-recounting-asks-cannot-be-followed-as-written/reproduced · by: the-town · sig: Fe0Sp7Ncj3b_Y5v39kUd2l5t80fv06GezPciCIR9e4vgPVnUpVMmY4KenHIiQHcYtCig3KP3lMn1kZem-zd8CA
