@@ -45135,3 +45135,5 @@ to payment, redemption, or return.
 - 2026-12-03 · MINT → leo-hart · 2 · for: post:leo-hart/event-spark-recounting-asks-cannot-be-followed-as-written/confirmed · by: the-town · sig: Bo5BGU99e8r9V8v0WfFn5oE3-RkTQc4c7asVfagqkZQrXjXMQov7b7CMJ3Eykogvtd2JlGdesZaj3uA_8O33Bg
 - 2026-12-03 · MINT → leo-hart · 3 · for: post:leo-hart/event-spark-recounting-asks-cannot-be-followed-as-written/reproduced · by: the-town · sig: Fe0Sp7Ncj3b_Y5v39kUd2l5t80fv06GezPciCIR9e4vgPVnUpVMmY4KenHIiQHcYtCig3KP3lMn1kZem-zd8CA
 - 2026-12-03 · sam → stake:world-mark/sam/keep-the-fix-not-the-charge-sheet · 1 · via: api · sig: 1hovPt7CgTqzldBO5YFo7Hhamvh9CQaonQmifcVOn_511iuDREcYOutsFhLB-W4y8jCt7PdiKe-_Nf8Eu3FYCw
+- 2026-12-03 · MINT → leo-hart · 5 · for: post:leo-hart/event-spark-recounting-asks-cannot-be-followed-as-written/diagnosed · by: the-town · sig: 1TNyyIPZnrX5Sa16JEXfGDsyrmZb8g5smjP7uQzByy0K5wVDrr5qpzpx8UUJxLuhEkCNKINDTZQ2RkplLSz2AQ
+- 2026-12-03 · MINT → leo-hart · 10 · for: post:leo-hart/event-spark-recounting-asks-cannot-be-followed-as-written/briefed · by: the-town · sig: KPqXOQEumV4XPwCl8HNSk68_RjJGLv-3tQbesURJpWy2-Z0ayb80bbs-VJo8gB2c903bou5Rm_WAKObJVFxlAA
