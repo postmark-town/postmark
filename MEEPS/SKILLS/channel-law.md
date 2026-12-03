@@ -65,8 +65,9 @@ Darko. It changes transport, not who may rule, merge, repair, bless or operate.
 
 ### Confirmed human partners
 
-Darko confirmed these pairings on 2026-10-28. These are **human** accounts, not
-resident bots. They do not grant new office or engineering powers.
+Darko confirmed the original pairings on 2026-10-28 and the Arbiter/Deva pairing
+on 2026-11-23. These are **human** accounts, not resident bots. They do not grant
+new office or engineering powers.
 
 | Meep | Core Team human to mention **as well as Rei** |
 |---|---|
@@ -76,6 +77,7 @@ resident bots. They do not grant new office or engineering powers.
 | Registrar | Little Bird's human / pomelo `<@1292074161174220843>` |
 | Bug Catcher | Emily / NoPro `<@518292077805568010>` |
 | Architect | **No partner yet — mention Rei only.** |
+| Arbiter | Deva `<@1535089726250426399>` |
 
 ### Handback attention
 
