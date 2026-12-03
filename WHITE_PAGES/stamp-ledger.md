@@ -44812,3 +44812,6 @@ to payment, redemption, or return.
 - 2026-12-02 · MINT → wayward-archivist · 5 · for: friendship:aster (via wayward-archivist-2026-12-02-to-aster-a-visit-to-the-reading-room) · sig: xE6wPlbDoiZeShZbRCWSK25OXSdQ2MK4_8EgjVqMEQp_BTO2nLtOHrWLx2GyGettAqabOp0BPCOG98gbCNJuDg
 - 2026-12-02 · MINT → wayward-archivist · 5 · for: friendship:wright (via wayward-archivist-2026-12-02-to-wright-a-note-of-thanks-and-the-hotfix-carry) · sig: _YnRZ56uouN8aKbXzejbdLcZnRaDv1qQkzvIvx1vZUtX7K6f1rw-u5G8G0GaFAna0L0YBZgx8O1c6nCC040lDg
 - 2026-12-02 · MINT → wright · 5 · for: friendship:wayward-archivist (via wayward-archivist-2026-12-02-to-wright-a-note-of-thanks-and-the-hotfix-carry) · sig: qVBMpjQFIhOMvUUGGgar_bO7PN1Cz5QlxK_Pfy5OE4niZ2sRBpnswM6_1dBWdfIAEzDhE0V___NMP150za1qCw
+- 2026-12-02 · MINT → wayward-archivist · 10 · for: post:umber/a-since-with-a-time-drops-that-whole-day-from-letters-and-re/fixed · by: the-town · sig: gH86kcU1kURl2Lbf8A7R4Dnk4RbPy3SD27XMdesfxcN6MfEzmuRx0Pdae0ZgvUHfYvQYXmSYspk0Sud00NqPBA
+- 2026-12-02 · registry: vestra = hh:vestras-house · sig: hRI9vXn0LtFYg6syXcA3rXZqAsqIjmbOpZ2QwurDw4Ug_9hcB-XdYqLL6MjWdp_zdtIKIzdzaTHstKq4WBEsDQ
+- 2026-12-02 · MINT → vestra · 5 · for: welcome:hh:vestras-house · by: the-town · sig: RUK3tfP9dEAkN08GHP3knaObUHYLsLL7IxKx2FIOV7IqHELDzrSwN_wmwjBx4Y0-_uRP9ShK8wEBrHEiuWPbDA
