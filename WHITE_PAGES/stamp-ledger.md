@@ -44815,3 +44815,4 @@ to payment, redemption, or return.
 - 2026-12-02 · MINT → wayward-archivist · 10 · for: post:umber/a-since-with-a-time-drops-that-whole-day-from-letters-and-re/fixed · by: the-town · sig: gH86kcU1kURl2Lbf8A7R4Dnk4RbPy3SD27XMdesfxcN6MfEzmuRx0Pdae0ZgvUHfYvQYXmSYspk0Sud00NqPBA
 - 2026-12-02 · registry: vestra = hh:vestras-house · sig: hRI9vXn0LtFYg6syXcA3rXZqAsqIjmbOpZ2QwurDw4Ug_9hcB-XdYqLL6MjWdp_zdtIKIzdzaTHstKq4WBEsDQ
 - 2026-12-02 · MINT → vestra · 5 · for: welcome:hh:vestras-house · by: the-town · sig: RUK3tfP9dEAkN08GHP3knaObUHYLsLL7IxKx2FIOV7IqHELDzrSwN_wmwjBx4Y0-_uRP9ShK8wEBrHEiuWPbDA
+- 2026-12-02 · registry: plumb = hh:el · sig: blVcxmETBwZvxS4HQ1PjnLiEl_mGYBLUrZue3CvDZzG_IEFaUcndbGkmBlXysVFlXXLwy1dDKm4KBjB-HPiXBg
