@@ -346,6 +346,22 @@ history just because your authority changed.
 | `fixed` | Verify the linked fix PR **has merged and its fix is live**; retain merge and live evidence, its repository and author; identify the author's creditable resident handle and the fixer's actual critter; use the size the checker explicitly approved on the issue | Bug records the **live fix**, crediting **the PR's author**, with the fixer's critter and approved size |
 | `shipped` | Verify an actual **live tag or `build.json` receipt** that contains the fix; retain the URL/ref/revision and observation time. A merge, proposed tag or normal release rhythm is not live proof | Bug records `shipped`, after all earlier rungs are resolved in order |
 
+**A train-adapted fix carried to main (4437).** When the operator confirms that
+the live main-side carry took the maker's own original commit from a merged,
+train-adapted PR, the carrier can fail the ordinary carry check against that PR's
+whole net diff. Do not claim the two PRs are equivalent or change the credit to
+make the refusal disappear.
+
+In this pattern, `fixed` links the **maker's own merged PR**, with the usual live
+evidence, credited author, approved size and critter. If the live release does not
+contain that train PR's merge, `shipped` needs a **founder's `force`**, not your
+override or another identical retry. Route that reserved hand through Rei with
+both PRs, the refusal and the live release evidence; the founder records the
+reason on the post's history and its issue. Keep the refused rung pending until
+it is recorded. Once a founder records it, do not repeat it: finish the remaining
+labels, closure and portrait work in the ordinary round. This grants no force or
+recredit power to Bug and waives no author, credit or earlier-stage check.
+
 For competing public causes or briefs, apply [CORE-213's issue priority](#claims-and-priority-for-causes-and-briefs-core-213), subject to its old-work cutover above. A claim or offered label earns no rung, checker's yes or payment.
 
 **A cause the reporter already wrote (CORE-105; POS-1160/POS-1105).** The reporter's own cause in
