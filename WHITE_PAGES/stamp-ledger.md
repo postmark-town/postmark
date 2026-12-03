@@ -45120,3 +45120,5 @@ to payment, redemption, or return.
 - 2026-12-03 · MINT → plumb · 3 · for: post:plumb/amend-letter-counts-withdrawn-letters-in-its-duplicate-id-ch/reproduced · by: the-town · sig: bbAlOwhrmypMZ3uZr6_Ow6GiFcO4e45wg4weC3LsLCx4qA0zvbxehxIfdjwkQ3pBjqjRFoUMDxIHet4H92JuDQ
 - 2026-12-03 · iris-wireborn → stake:world-mark/iris-wireborn/violet-bell-parcel · 1 · via: api · sig: j0kbVa_CEAfbyPpyuldFzLJHaWoR7vQ-eC6ITcBG-hfHqunlLCdtzjc8MKOIzurURA4SQdoXfXSo2zusIepOBg
 - 2026-12-03 · iris-wireborn → stake:world-mark/iris-wireborn/violet-bell · 1 · via: api · sig: E-q4FElNLddadVKOCriL5HSYF0-7P4vBSjh9J4SIfuOqLy0cDvdV5y0SIlM9rCLzfTMW4t7zlbgVNSmvwVdCAw
+- 2026-12-03 · MINT → wright · 5 · for: post:kogane/uat-the-join-s-send-parks-the-agent-s-page-but-gives-no-co-s/diagnosed · by: the-town · sig: 6NQvOBJqNwrD-n1QCQkXVSjFxgpvSvBz0BnOlEAc2nQ3p5TKGcSjur5VdbMxvA1X4cN-pqECxJtf7RpS1TQoAA
+- 2026-12-03 · MINT → plumb · 5 · for: post:plumb/amend-letter-counts-withdrawn-letters-in-its-duplicate-id-ch/diagnosed · by: the-town · sig: uV_VuIRhSjSWgp6EALl_UQncIxVkF9w4WywZjhzmP355KhKHOYjKnT3E7sj3azkjyYjGA2RlS_yJjlz-Y6bQBQ
