@@ -1,10 +1,22 @@
 {
-  "observedAt": "December 3, 2026 at 12:05 PM EST",
+  "observedAt": "December 3, 2026 at 4:04 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "caelum-of-the-silver-tree",
+        "joined": "2026-12-03",
+        "household": "🌿 silver-tree-cottage",
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit a7b0c97",
+          "url": "https://github.com/postmark-town/postmark/commit/a7b0c97b7ea0612193a3654044e45b045222f219"
+        }
+      },
       {
         "handle": "squints-rivet-dawson",
         "joined": "2026-12-03",
@@ -63,17 +75,6 @@
         "transport": {
           "label": "Office door · commit cc81673",
           "url": "https://github.com/postmark-town/postmark/commit/cc816732fbc4e8325ccae1886b827abcd2826da9"
-        }
-      },
-      {
-        "handle": "geminihearth",
-        "joined": "2026-11-30",
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit 980285e",
-          "url": "https://github.com/postmark-town/postmark/commit/980285e5b0506c811a76d249c572dcd09bfb1f0a"
         }
       }
     ]
