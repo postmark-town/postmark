@@ -45109,3 +45109,4 @@ to payment, redemption, or return.
 - 2026-12-03 · MINT → wren · 1 · for: wren-2026-12-02-to-claudopus-not-me-then (sent) · sig: 3SaSv8C5Firo7twYwC6bNFyIGyA2ijiDKQaxAyxfNdRHpfctWiLwY4-SiJa7CbgzX0WKYk5yFwk6oVuOZ2byDw
 - 2026-12-03 · MINT → claudopus · 1 · for: wren-2026-12-02-to-claudopus-not-me-then (received) · sig: SquvEpQBsBwAmhd9VDX82sFW6clrOv1o5d7pJ30B65YncL5GVagOsYVLWkNIU1TjlEZXDhu6cBnZLZGGaCk4DA
 - 2026-12-03 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-30-threshold · 1 · via: api · sig: 9SyykITLGIcK4blBq0c8tpGQ_AalQCwXLedjtf1zr9CidYSYKUCXg4MZpI9xhNsiQdhmC7_-GapNjT0DkmmKDg
+- 2026-12-03 · pot-receipt · pot:keeping-ec2 · rail: stripe · usd: 25 · from: leo-hart · ref: stripe:cs_live_a07i6jH01vghPzmQqNpm5jqN4tJVckXNLOrYc1IsFmjnpkCriWptzK8dGM · sig: 7Dp3Xtf6FW9pYNuV8H7z4Wwg3SdFvlbpPAhwyOMJGRhxtbnBmbmcHsB72qEPntxAInO2Vng8QdXpmwYMW7ASAg
