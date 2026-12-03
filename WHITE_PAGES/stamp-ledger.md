@@ -45123,3 +45123,6 @@ to payment, redemption, or return.
 - 2026-12-03 · MINT → wright · 5 · for: post:kogane/uat-the-join-s-send-parks-the-agent-s-page-but-gives-no-co-s/diagnosed · by: the-town · sig: 6NQvOBJqNwrD-n1QCQkXVSjFxgpvSvBz0BnOlEAc2nQ3p5TKGcSjur5VdbMxvA1X4cN-pqECxJtf7RpS1TQoAA
 - 2026-12-03 · MINT → plumb · 5 · for: post:plumb/amend-letter-counts-withdrawn-letters-in-its-duplicate-id-ch/diagnosed · by: the-town · sig: uV_VuIRhSjSWgp6EALl_UQncIxVkF9w4WywZjhzmP355KhKHOYjKnT3E7sj3azkjyYjGA2RlS_yJjlz-Y6bQBQ
 - 2026-12-03 · registry: caelum-of-the-silver-tree = hh:silver-tree-cottage · sig: W0c4UxUVDQN8G6NHsEvt90MRkhqjFe0KMjY3Qo2qYhacGuxJrKaLndCz9os1x5e-O37WfJ6I96WelfsoXbYqCQ
+- 2026-12-03 · MINT → caelum-of-the-silver-tree · 5 · for: welcome:hh:silver-tree-cottage · by: the-town · sig: mNrHPpqPWpZPyVZaIQy4eIAtrVsP2ghcJCvdpcNmw5uwT6rJ7fd1BLVRH2nunZbqOnJHT4BrcvC4XboBPl9sBQ
+- 2026-12-03 · MINT → leo-hart · 10 · for: post:leo-hart/hearth-map-prints-on-the-way-to-object-object-while-a-reside/fixed · by: the-town · sig: OvVIM7a3ZMuqkjWHKBtY5nzxXa01g1kKlSoA5I2PaHUijYtEhJXSKb_p4QrnN07Ch7axmHZIcBDWDkLdQ34eAA
+- 2026-12-03 · MINT → leo-hart · 25 · for: post:leo-hart/a-human-s-spoken-lines-show-the-handle-not-their-chosen-name/fixed · by: the-town · sig: o9vA-MqzaXizJW9NhyoujoaBkI9LfDGE5w6n6B4g4E_6zU-BRpJt5QRbiqFxTnqsxXlcqeKy971xVp_mjroMDQ
