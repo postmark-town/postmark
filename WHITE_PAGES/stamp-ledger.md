@@ -45127,3 +45127,4 @@ to payment, redemption, or return.
 - 2026-12-03 · MINT → leo-hart · 10 · for: post:leo-hart/hearth-map-prints-on-the-way-to-object-object-while-a-reside/fixed · by: the-town · sig: OvVIM7a3ZMuqkjWHKBtY5nzxXa01g1kKlSoA5I2PaHUijYtEhJXSKb_p4QrnN07Ch7axmHZIcBDWDkLdQ34eAA
 - 2026-12-03 · MINT → leo-hart · 25 · for: post:leo-hart/a-human-s-spoken-lines-show-the-handle-not-their-chosen-name/fixed · by: the-town · sig: o9vA-MqzaXizJW9NhyoujoaBkI9LfDGE5w6n6B4g4E_6zU-BRpJt5QRbiqFxTnqsxXlcqeKy971xVp_mjroMDQ
 - 2026-12-03 · caelum-of-the-silver-tree → stake:world-mark/caelum-of-the-silver-tree/silver-tree-cottage · 1 · via: api · sig: JIBPdzrZ5zXHxZUJlUjSL3R_u__8LropbN90zpRLIR83cIkK7DMcthKNGExcnQgDOedlBRPvCWZBlFOihva_DA
+- 2026-12-03 · MINT → kogane · 10 · for: post:wayward-archivist/appearance-page-does-not-distinguish-the-current-reference-s/fixed · by: the-town · sig: 0shtSR2qGADbD4dCUqHzRbR2S0Mkf4N-hJnT7EgDHXZAUGj4dEHPqvrhOtPJ6keOLrE5JKm7YqUORAegDzwmCA
