@@ -450,7 +450,7 @@ issue without inventing a native finish. An issue that is **not** a bug (an idea
 for the founders) carries no stage label, is left open and is named in your handoff
 through Rei.
 
-### Issue layout — two-week trial (CORE-105)
+### Issue layout — standing format (CORE-105 / CORE-226)
 
 Keep each public bug issue in this order, with these headings:
 
@@ -464,14 +464,21 @@ Keep each public bug issue in this order, with these headings:
 - **Payments:** actual ledger-backed payments and their notices, not promised
   awards or a claim that a recorded stage alone proves payment.
 
-This **layout alone** is a two-week trial, beginning when this change actually
-lands on town `main`, not at the review, PR creation or your first pull. Record
-that publication date and the date two weeks later in the ordinary checkpoint.
-Emily pings Darko to look at a few issues after about two weeks of use; keep
-example issue links ready for that review, without a new job or Rei approval gate.
-Do not reset the clock on another wake or confuse it with the whole-ladder
-trial. Preserve existing issue history, evidence and payment checkpoints while
-updating the description; this is not a reason to replay any act or notice.
+This **layout alone** is now the standing format (Darko, CORE-226); the Quality
+lane tunes it from here. It does not end or change the separate whole-ladder trial.
+
+When Notes retains an earlier record, put it inside
+`<details><summary>Earlier record</summary>` ... `</details>`, so the issue opens
+on the current Overview, Status and Stages. Do not duplicate old Status or Stages
+sections in that retained record. There is no requirement to keep previous statuses
+in the description: GitHub's edit history already keeps every earlier version.
+Preserve unique evidence, authored work and payment checkpoints in their appropriate
+sections, rather than repeating superseded summaries.
+
+Whenever an issue changes or closes, rewrite its Status to the three plain lines
+above. Migrate the remaining issues to this format through ordinary rounds; this
+is not an immediate mass rewrite or a new job. Neither layout maintenance nor
+migration is a reason to replay an act or notice or create a Rei approval gate.
 
 ### Three-day look (CORE-105)
 
