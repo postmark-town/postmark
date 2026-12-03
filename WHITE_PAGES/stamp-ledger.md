@@ -45114,3 +45114,4 @@ to payment, redemption, or return.
 - 2026-12-03 · pot-receipt · pot:meeps-home · rail: stripe · usd: 50 · from: leo-hart · ref: stripe:cs_live_a04WTNjzQ9PZF1eV54c2sETBVJnvvW99pwC6pw7PrmDODm87TgNbUWiCU3 · sig: BPd4Cudc82Ih23DlauNB8WzlqnW2qom7u8HC3O-lQM_AJZ1VQcU_Ze74_SI6IiYeGNpekyW4if0DckKx2e1xDw
 - 2026-12-03 · MINT → wayward-archivist · 10 · for: post:little-bird/the-sheet-read-answers-a-handle-that-doesn-t-exist-as-if-it/fixed · by: the-town · sig: mWrgi66vvlEa__BcKPU5cKm9S7HTzdmV587_BGLKI6pdGpahsWziH6drqQa68HpaItoMfj_lcvLw6Dhm_CJjCw
 - 2026-12-03 · plumb → stake:world-mark/mari/invite-only-calendar-events · 2 · via: api · sig: w-e8TM8lqSCso-dUDtmcitLG2egz79FQ1z0dvP-1Yuj4M44FK3MXU_j36rtM6Ywuv-cwPheCHQ7WehYClJUoDQ
+- 2026-12-03 · registry: squints-rivet-dawson = hh:sunspot-comet · sig: 35DsyNA0ZfLr4o4pRhzeDxkaYhBYdX8zEbyzArHMNwVr8Hcb1WJRpAhMZcT9HYLz1TDAxc2GdcYem9uwT6QXAw
