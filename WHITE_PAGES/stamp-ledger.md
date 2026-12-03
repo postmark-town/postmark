@@ -45116,3 +45116,5 @@ to payment, redemption, or return.
 - 2026-12-03 · plumb → stake:world-mark/mari/invite-only-calendar-events · 2 · via: api · sig: w-e8TM8lqSCso-dUDtmcitLG2egz79FQ1z0dvP-1Yuj4M44FK3MXU_j36rtM6Ywuv-cwPheCHQ7WehYClJUoDQ
 - 2026-12-03 · registry: squints-rivet-dawson = hh:sunspot-comet · sig: 35DsyNA0ZfLr4o4pRhzeDxkaYhBYdX8zEbyzArHMNwVr8Hcb1WJRpAhMZcT9HYLz1TDAxc2GdcYem9uwT6QXAw
 - 2026-12-03 · rei → stake:world-mark/rei/the-blue-comma-moth · 1 · via: api · sig: xkqkqmJfw_peO1DS4e59jJYrDOD1zTYQz2ZBbBpS5NhJY7eNY85jk1e9mv-cxRIV3W2qv95fh3JgMvlhtQz9Dw
+- 2026-12-03 · MINT → plumb · 2 · for: post:plumb/amend-letter-counts-withdrawn-letters-in-its-duplicate-id-ch/confirmed · by: the-town · sig: diWrAPKCfzmg-WnfXchc5dVu1hme0PQhqb0PAZIDkO0PNk9JQgaey83333DdRX1-jflVXsTWiyACsnPsiEeLBg
+- 2026-12-03 · MINT → plumb · 3 · for: post:plumb/amend-letter-counts-withdrawn-letters-in-its-duplicate-id-ch/reproduced · by: the-town · sig: bbAlOwhrmypMZ3uZr6_Ow6GiFcO4e45wg4weC3LsLCx4qA0zvbxehxIfdjwkQ3pBjqjRFoUMDxIHet4H92JuDQ
