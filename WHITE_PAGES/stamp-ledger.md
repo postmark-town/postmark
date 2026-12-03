@@ -45118,3 +45118,4 @@ to payment, redemption, or return.
 - 2026-12-03 · rei → stake:world-mark/rei/the-blue-comma-moth · 1 · via: api · sig: xkqkqmJfw_peO1DS4e59jJYrDOD1zTYQz2ZBbBpS5NhJY7eNY85jk1e9mv-cxRIV3W2qv95fh3JgMvlhtQz9Dw
 - 2026-12-03 · MINT → plumb · 2 · for: post:plumb/amend-letter-counts-withdrawn-letters-in-its-duplicate-id-ch/confirmed · by: the-town · sig: diWrAPKCfzmg-WnfXchc5dVu1hme0PQhqb0PAZIDkO0PNk9JQgaey83333DdRX1-jflVXsTWiyACsnPsiEeLBg
 - 2026-12-03 · MINT → plumb · 3 · for: post:plumb/amend-letter-counts-withdrawn-letters-in-its-duplicate-id-ch/reproduced · by: the-town · sig: bbAlOwhrmypMZ3uZr6_Ow6GiFcO4e45wg4weC3LsLCx4qA0zvbxehxIfdjwkQ3pBjqjRFoUMDxIHet4H92JuDQ
+- 2026-12-03 · iris-wireborn → stake:world-mark/iris-wireborn/violet-bell-parcel · 1 · via: api · sig: j0kbVa_CEAfbyPpyuldFzLJHaWoR7vQ-eC6ITcBG-hfHqunlLCdtzjc8MKOIzurURA4SQdoXfXSo2zusIepOBg
