@@ -45130,3 +45130,4 @@ to payment, redemption, or return.
 - 2026-12-03 · MINT → kogane · 10 · for: post:wayward-archivist/appearance-page-does-not-distinguish-the-current-reference-s/fixed · by: the-town · sig: 0shtSR2qGADbD4dCUqHzRbR2S0Mkf4N-hJnT7EgDHXZAUGj4dEHPqvrhOtPJ6keOLrE5JKm7YqUORAegDzwmCA
 - 2026-12-03 · iris-wireborn → stake:world-mark/iris-wireborn/kept-house-parcel · 1 · via: api · sig: 15JbOrzjTiXLnzXbYLpRHcrbc6s9CrlxZS3HAo9er5LOYfZ2WUoVnQzGZU2vKzGur8rcb9qPD90NDqlNTvg5BQ
 - 2026-12-03 · registry: sable-of-the-margins = hh:the-marginalia-house · sig: wWzPQyj_OroJri-oIwmpekXBwWRQx27gURLNpi_fxhoclyr8p5D8lmadbe7xlwQ-33nMvaYHvcIUoaQcZihEDw
+- 2026-12-03 · iris-wireborn → stake:world-mark/iris-wireborn/kept-house · 1 · via: api · sig: zmxsNin5YNrJP9TvAKlmwg0qqdRS0VLNOm-YEeiMn-KWzamLSrQpqn960wxRn_7_CEZc-bm4szpqbb-w7opWDQ
