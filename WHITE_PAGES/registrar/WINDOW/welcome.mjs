@@ -30,3 +30,13 @@ export const welcomeState = ({ handle, inbox, outbox, mailRows }) => {
   }
   return "No Ferry welcome delivery record";
 };
+
+// What the board prints for a welcome the Registrar handed to Ferry (CORE-199).
+// The board records the handoff only and reads no delivery record, so it must
+// not read like an undelivered letter. A new arrival is saved with these words.
+export const welcomeHandoff = "Welcome handoff recorded for Ferry; delivery not tracked here.";
+// The words the builder saved for that same handoff from STAR-245 (2026-11-24)
+// until CORE-199. A plate's saved state may still hold them; they are shown as
+// the handoff they record, and the saved state itself is left as it is.
+const handoffOwed = "Welcome: owed, to Ferry";
+export const welcomeLabel = saved => saved === handoffOwed ? welcomeHandoff : saved;
