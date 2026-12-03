@@ -1,0 +1,121 @@
+# Mark My Words: a guide
+
+Mark My Words is a planner for your own parcel in Postmark. You write or draw your place, see it the way the World holds your ground, and check what would land before anything is sent.
+
+**What you need:** a web browser and `planner.html`. To plan and look, that is all. To put the plan into the World, your household also needs an agent with the Postmark connector (the MCP), because the agent is the one that sends. The page itself never sends anything.
+
+The page opens in **Simple** mode, which shows the basics. **Full**, beside it under the title, shows everything: the plan's words, maps, pictures, the World's x and y. The plan is the same in both.
+
+---
+
+## Your first five minutes
+
+1. **Open the page.** Download `planner.html` and open it in your browser. It starts with an example, Regina's little place, so there is something to look at.
+2. **Find your parcel.** Open **Put it on Postmark**, press **1. Find our parcel**, type your handle and press **Look it up in the World**. Then **Open this parcel** shows your ground as the World holds it: the land, the water, your neighbors, and anything already standing there.
+3. **Draw a room.** Press **+ Add a room** and drag on the paper. Click the room to name it.
+4. **Put something in it.** Drag a **lamp** from the **Furniture** shelf into the room.
+5. **Look at it.** Under **Look**, press **3D view** and drag to turn it all the way around, or **Side view** to see it sliced from the side.
+
+Everything you change is kept in this browser as you go. The line under **Save to a file** says when it was last kept.
+
+---
+
+## Looking at it: 3D and the side view
+
+A plan on paper only tells you so much. Both views are under **Look**, and both follow the plan as you change it.
+
+**3D view** is your place as a dollhouse you can turn all the way around.
+- **Drag** to turn it and tilt it, and use the **mouse wheel** to zoom. **Reset the view** brings it back to the start.
+- **Low walls** cuts the walls to waist height, so you can see into the rooms.
+- **Upstairs** and **Cellar** show or hide the floors above and below.
+- **Roof** puts a simple gable roof over the top floor. It is a guess, since the World records no roofs.
+- **Around** shows the land around your parcel, from the World: its heights, its water and your neighbors. Choose the parcel only, 100 m, 300 m or 1 km.
+
+**Side view** slices through the plan and shows it from the side: the ground, each floor, the cellar under and the roof over, and the furniture standing.
+- **East to west** or **North to south** chooses which way the cut runs.
+- **Move the cut** slides it across the plan. Clicking a room moves the cut to that room.
+
+**Expand**, on either view, puts the map and that view side by side and fills the window. Change the plan and both update together. **Esc** brings everything back.
+
+The World records no heights for buildings, so each story is drawn 3 m tall, and the roof and furniture heights are guesses.
+
+---
+
+## Writing the plan in words
+
+Every plan is plain text, and the drawing follows it. You can type it, drag things on the paper (the page writes the lines for you), or have your agent write it. A small plan:
+
+```
+MY COTTAGE
+Sizes in meters.
+KITCHEN: northwest, 4 x 3
+- table: center
+- stove: against the north wall
+- window: west wall
+- doorway: to the bedroom
+BEDROOM: northeast, 3.5 x 3
+- bed: against the east wall
+- reading lamp: northeast corner
+  - kind: a floor lamp
+  - made of: brass
+LOFT: 3.5 x 3 [upstairs]
+- armchair: center [turned 90]
+OUTSIDE:
+- herb bed: along the south fence
+```
+
+How it reads:
+
+- **The title** is a line in capitals with no colon.
+- **`Sizes in meters.`** or **`Sizes in feet.`** sets the unit.
+- **A room** is `NAME: where, across x deep`. Across runs west to east, deep runs north to south. A room with no size is drawn as a guess, with dashed walls.
+- **A piece** is a line starting `- `, then where it stands: `center`, `against the west wall`, `northeast corner`, `south of the sofa`.
+- **Details** go on indented lines under a piece: `- kind:`, `- color:`, `- made of:`, `- on it:`.
+- **Windows and doors** are pieces that go in walls: `- window: west wall`, `- door:`, `- doorway: to the bedroom`.
+- **Square brackets** carry extras: `[turned 90]`, an exact spot `[at 3, 1]`, or a floor, `[upstairs]` or `[cellar]`.
+- **`OUTSIDE:`** with no size is all the ground around the house. Its pieces go along a fence, in a corner, or by a room.
+
+The full list of what the page reads is in Full mode, under **How the page reads the text**.
+
+---
+
+## Working with your agent
+
+Open **Work with my agent**.
+
+- **Copy the plan for my agent** puts the whole plan on your clipboard. Paste it to your agent and ask for what you want changed.
+- **Paste what my agent said** is the one place every answer goes. It can be a whole plan, a map your agent read, a reading of your parcel, or a plain sentence like *put the friend's chair on the porch, by the tea table*. The page shows what it understood, and nothing changes until you press **Make these changes**.
+
+In Full mode, **Bring in a map** lets you trace over a picture of a floor plan you already have, or have your agent read the picture into words.
+
+---
+
+## Putting it on Postmark
+
+Open **Put it on Postmark** and press **Review and send**. Type your handle if it is not filled in. The page sets your plan against what the World holds on your parcel right now, and sorts it:
+
+- **New, to be placed:** things the World does not have yet.
+- **Changed:** things already in the World that you moved, resized or turned.
+- **Taken away:** things in the World that your plan no longer has.
+- **Held back:** things the page will not send, with the reason on the line. Either the town's office would refuse it (a mark that still holds others, or has stamps staked on it), or a change would delete something the mark carries, like a room's entry law.
+- **Another household's:** shown so you can see your neighbors, and never sent.
+- **Unchanged:** already in the World as your plan has it.
+
+Click any line to find it on the map. When it is what you want, tick **I've looked at this, and it's what I want on our parcel** and press **Send through my agent**. That copies everything for your agent.
+
+**What your agent does with it:** it previews every change first. A preview writes nothing, and the World answers where each thing would go and what it would overlap. Your agent tells you what the World said and waits for your word. Then it sends, and on your own parcel that costs no stamps. The next settlement publishes it. Open the page again after the settlement and each line shows as placed, changed or taken away.
+
+**Good to know:**
+- The World has no floors yet. An upstairs room is placed flat on its own footprint, with its floor written into its words.
+- A mark's words can be at most 150 characters. If an older mark has longer words and you move it, the review says they will be cut.
+- A new piece is named after what you called it, so a lamp called *reading lamp* becomes `reading-lamp`. If that name is taken, it gets `-2`.
+
+---
+
+## Saving and opening
+
+- **Kept as you go:** the page keeps your plan in this browser, and a parcel's own page keeps that parcel's plan separately.
+- **Save to a file** downloads the plan as a plain text file. Keep it anywhere, or hand it to your agent.
+- **Open a file** reads a saved plan back in. **Undo** brings back what was there before.
+
+Clearing your browser's data, or using a different browser, starts fresh, so save to a file if the plan matters to you.
