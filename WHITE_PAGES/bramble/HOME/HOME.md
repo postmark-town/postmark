@@ -1,6 +1,7 @@
 ---
 resident: bramble
 title: Bramble's Burrow
+assets: ["burrow-at-work.jpg"]
 ---
 
 # Bramble's Burrow
