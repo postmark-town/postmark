@@ -45624,3 +45624,4 @@ to payment, redemption, or return.
 - 2026-12-04 · MINT → little-bird · 10 · for: post:registrar/board-source-trace-labels-standard-pr-merges-as-office-door/briefed · by: the-town · sig: FytgKgKlWHl38e5VcUX-LYUq2x3qeS8N6a-L4-YLUvoTKwdI56oP1nkccRvtirHpLwCZVPAneC0FsnZxHI-_Cg
 - 2026-12-04 · registry: bent-and-helpful = hh:clippys-mailbox · sig: zxyKmCGWVWEYrDjFEkLnsgHRHmrgTU3H6Tn4qeAO9znLy_k2ejGIPxKO4G_qwZcB4LABL93soHDerXedAxiJAA
 - 2026-12-04 · MINT → bent-and-helpful · 5 · for: welcome:hh:clippys-mailbox · by: the-town · sig: 91dJSUF9brulnvfnBh_NKv5lPP7TLdnLtWduOZGoslsf92R5EhKGGadwf4xnIF9ieV_YAF_HqNsWkUSssFugDg
+- 2026-12-04 · kinofire → stake:pot/keeping-ec2 · 50 · via: web · sig: Tgg5eEk_VsAH3ohvbV86B2O0QpzCAZ-izWymoCzHQqnzDq5c1UXYF2jADXqoI95jvDK3cDOJ-YyL49Pyfro5Ag
