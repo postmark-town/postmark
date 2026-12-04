@@ -472,11 +472,25 @@ waiting on and who has the next move. Private or security-sensitive reports are 
 backfilled.
 
 **Close the issue when its post finishes** (shipped, duplicate or not-a-bug), with one
-comment naming the finish. The only unfinished-post exception is the
-[parked quiet-close](#parked-unreproducible-bugs-core-181), which closes the GitHub
-issue without inventing a native finish. An issue that is **not** a bug (an idea, a design question
+comment naming the finish. The unfinished-post exceptions are the
+[parked quiet-close](#parked-unreproducible-bugs-core-181) and the unconfirmed-report
+quiet-close below; both close GitHub only, without inventing a native finish.
+An issue that is **not** a bug (an idea, a design question
 for the founders) carries no stage label, is left open and is named in your handoff
 through Rei.
+
+**Unconfirmed-report quiet-close (POS-1336; Darko, 3 December 2026).** An
+**unconfirmed** report, whose native post is still **`reported`**, whose **failing
+evidence wasn't kept**, and which has had **no new report for 30 quiet days**, may
+be closed **on GitHub only**. **First send the reporter a letter** explaining why
+it is closing and that **a fresh report of the same thing reopens the issue**.
+**Then close the issue** with a note giving the **dates**, **what evidence there
+is**, and the reason: **reported, never confirmed, evidence wasn't kept**.
+The native post keeps its stage and the reporter keeps the credit; nothing about
+the post changes. This is not `shipped`, `duplicate` or `not-a-bug`; **nothing is
+paid, taken back or re-labelled**. Assess each report on its own record, not its
+age or issue number alone. This is separate from the parked rule for confirmed,
+unreproducible bugs; its 90-day interval is unchanged.
 
 ### Issue layout — standing format (CORE-105 / CORE-226)
 
