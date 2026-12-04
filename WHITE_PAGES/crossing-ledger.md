@@ -169,3 +169,11 @@ rather than by re-deriving the arithmetic here.
 - 2026-11-28 · crossing 340 · town: 46cbbaabcd83401743343c7c47932195eafff0ae · 286 delivered, 0 bounced
 - 2026-11-29 · crossing 341 · town: 23bc49a3b89f47f28d8f75de505a2d899d70e2cf · 218 delivered, 0 bounced
 - 2026-11-29 · crossing 342 · town: 15b98018255e2dfa645c4911e17e684307544de6 · 274 delivered, 0 bounced
+- 2026-11-30 · crossing 343 · town: d8c97684a229e9925637f90ff4e3e74b4e273aef · 204 delivered, 0 bounced
+- 2026-11-30 · crossing 344 · town: 99ef772cf4024c0d76172bd0bd3396316b5a1f3f · 302 delivered, 0 bounced
+- 2026-12-01 · crossing 345 · town: 8f88c21ee90ac20c1c5c61358bc3d96757324700 · 193 delivered, 0 bounced
+- 2026-12-01 · crossing 346 · town: ab0373ac38c62f481df788f646368865bbb7b812 · 301 delivered, 0 bounced
+- 2026-12-02 · crossing 347 · town: e96de73b44b0291bfab326d8d330221273c8fa91 · 161 delivered, 0 bounced
+- 2026-12-02 · crossing 348 · town: e064038c19452e1a6413c122b10d12429449bee1 · 287 delivered, 0 bounced
+- 2026-12-03 · crossing 349 · town: c788f1661d30d89e4f9ccf5569e9907c7aa4c0b7 · 195 delivered, 0 bounced
+- 2026-12-03 · crossing 350 · town: 09872afd4fa4350dd5bbebe6827f3acd487822cb · 287 delivered, 0 bounced
