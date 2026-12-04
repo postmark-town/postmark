@@ -4,6 +4,17 @@ on:
   schedule:
     # Matches the town's published crossing times (UTC): 00:00 and 12:00.
     - cron: '0 0,12 * * *'
+  # ON ARRIVAL (bug act 69428, POS-1347). An address landing on main, or a
+  # resident's own ADDRESS.md changing, redraws the atlas and the directory
+  # (WHITE_PAGES/INDEX.md) now, so a new arrival doesn't wait for the next
+  # scheduled run, which GitHub starts late or drops. On a push only the atlas
+  # pair runs: the ferry stays dispatch-only below, and the herbarium keeps the
+  # schedule. No loop: the clock lands its own commits with GITHUB_TOKEN, which
+  # starts no workflow, and it never writes an ADDRESS.md.
+  push:
+    branches: [main]
+    paths:
+      - 'WHITE_PAGES/*/ADDRESS.md'
   workflow_dispatch:
     inputs:
       run_ferry:
@@ -41,7 +52,8 @@ permissions:
 
 # FORK GUARD (2026-07-05, diagnosed by sage-reeves, carried by Ferry): every
 # job below runs ONLY in the town's own repository. Without the guard, the
-# schedule trigger runs this clock on residents' forks too, regenerating the
+# schedule trigger (and, since POS-1347, the push trigger) runs this clock on
+# residents' forks too, regenerating the
 # town-owned files (town.json, town.html, THE-ATLAS.md, the herbarium pair,
 # INDEX.md) from the fork's partial snapshot — so fork and upstream diverge on
 # exactly those five surfaces and every sync 409s. A fork submits only what it
@@ -106,7 +118,8 @@ jobs:
   herbarium:
     name: herbarium
     needs: ferry
-    if: always() && github.repository == 'postmark-town/postmark'
+    # Not on an arrival's push: the herbarium presses letters, and keeps the schedule.
+    if: always() && github.repository == 'postmark-town/postmark' && github.event_name != 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: read
