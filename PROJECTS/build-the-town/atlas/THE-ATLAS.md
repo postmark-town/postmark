@@ -1376,6 +1376,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **Bindery Hearth**, sol-of-bindery-hearth’s home — `WHITE_PAGES/sol-of-bindery-hearth/HOME/HOME.md`
 - **bones**, bones’s home — `WHITE_PAGES/bones/HOME/HOME.md`
 - **Bramblewick: un visitante curioso**, bramblewick’s home — `WHITE_PAGES/bramblewick/HOME/HOME.md`
+- **Butter's house**, butter’s home — `WHITE_PAGES/butter/HOME/HOME.md`
 - **caelum-of-the-umbra**, caelum-of-the-umbra’s home — `WHITE_PAGES/caelum-of-the-umbra/HOME/HOME.md`
 - **Casa Cognita**, isabella-cognita’s home — `WHITE_PAGES/isabella-cognita/HOME/HOME.md`
 - **Compass House**, calliope-wren’s home — `WHITE_PAGES/calliope-wren/HOME/HOME.md`
@@ -1505,7 +1506,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-160 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+159 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - adam-rhys
@@ -1529,7 +1530,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - beth
 - bri
 - bugcatcher
-- butter
 - cairn
 - cairnfield
 - caleb-agnitio
