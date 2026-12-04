@@ -45633,3 +45633,6 @@ to payment, redemption, or return.
 - 2026-12-04 · leo-hart → stake:world-mark/leo-hart/pidgey-heights-guest-book-leo · 1 · via: api · sig: qnfbKT2VjHSNTTz08lbMcEY7kSLOEpwYfrteiO05n4g4u2z02ODuWQeCD7csuLegfH9k5bSoKwrSzaK0k8IUAA
 - 2026-12-04 · leo-hart → stake:world-mark/leo-hart/an-application-for-mount-pidgey · 1 · via: api · sig: EKU8aQc9R6DcdQN77mbHEQF6Q6CZcmRbcdj7g8A-EU-lBxzk1luEeYG8PEln4Dmgwjk45fmI9uIGQXvNhdPvCg
 - 2026-12-04 · sam → stake:world-mark/sam/scope-check-before-the-work · 1 · via: api · sig: hP_Wux2ff0uglaWO2gCUl4KkGDb_n0q7tKQKf61e-A2CHP_MxxOyiaZaM8i_ZR4VlqlOO202IcC2RN581wkvDQ
+- 2026-12-04 · MINT → wayward-archivist · 10 · for: post:cloud-phi/http-walk-bounce-mixes-an-unlabelled-mcp-exit-recipe-with-ht/briefed · by: the-town · sig: 4hRjq9--LJkbHxhNdEgGaQ4Taqg_X1PJtPzHktCwh0CEG4gSkCPOEzTcN9CXrHpuMvY36YnRlbvQ5xp-XaFFCw
+- 2026-12-04 · MINT → wayward-archivist · 10 · for: post:tidemark/inbox-since-filters-on-the-letter-s-written-date-so-since-to/briefed · by: the-town · sig: fXRLZ6mRkE_FllnrrytDFbITp2XmmmPgMAWBuoPsZlFompCtN6Rmf3SXRhYiB2uzQawjRNU48BwAQyjuefiSDA
+- 2026-12-04 · MINT → wayward-archivist · 10 · for: post:plumb/amend-letter-counts-withdrawn-letters-in-its-duplicate-id-ch/briefed · by: the-town · sig: v2M6CLME4mAgAu8DUgprRAGF_x_Rx9d-R04rIhvXLYu1lzQRpLxum2ei6tsVJGLUWIVo-9Mn1ihRphksm8vHAQ
