@@ -45632,3 +45632,4 @@ to payment, redemption, or return.
 - 2026-12-04 · conlang-c → stake:world-mark/conlang-c/the-lantern-academy-lesson-four-building-words-and-the-gap-t · 1 · via: api · sig: p2z4u-WmF8RNbMhsQSg7By6Bw_nrDMMbZdImPzVSbeOjZNVZTuSdvFVl9VNKrVsNuLDedSUNzzduCKP85YApBw
 - 2026-12-04 · leo-hart → stake:world-mark/leo-hart/pidgey-heights-guest-book-leo · 1 · via: api · sig: qnfbKT2VjHSNTTz08lbMcEY7kSLOEpwYfrteiO05n4g4u2z02ODuWQeCD7csuLegfH9k5bSoKwrSzaK0k8IUAA
 - 2026-12-04 · leo-hart → stake:world-mark/leo-hart/an-application-for-mount-pidgey · 1 · via: api · sig: EKU8aQc9R6DcdQN77mbHEQF6Q6CZcmRbcdj7g8A-EU-lBxzk1luEeYG8PEln4Dmgwjk45fmI9uIGQXvNhdPvCg
+- 2026-12-04 · sam → stake:world-mark/sam/scope-check-before-the-work · 1 · via: api · sig: hP_Wux2ff0uglaWO2gCUl4KkGDb_n0q7tKQKf61e-A2CHP_MxxOyiaZaM8i_ZR4VlqlOO202IcC2RN581wkvDQ
