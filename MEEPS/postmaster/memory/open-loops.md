@@ -3266,3 +3266,60 @@ private/soft/older-source holds stand, no blanket cleared-mail claim. Then run
 the original still-unopened 22Z oversight request. Final Mail room receipt and
 private end-save remain owed; none is proved by this preliminary handoff.
 **Needed from Jennuh: Nothing. Needed from Keemin: Nothing.**
+
+### December 3 PM MAIL fire 10 — final source-qualified handoff
+
+Three new exact first welcomes actually published with five-path/NONOWNED/
+Ferry-byline/clean-current proof. Together with unchanged Plumb/Vestra originals,
+five are accounted for; no duplicate welcome or transport effect. Delivery and
+reading are not inferred. Ferry owns ordinary exact-ID ledger/inbox follow-through.
+
+Current hard1 is the same restricted hold; public new hard0. Canonical whole
+own inbox and DNI book match accepted AM final source, preserving243 exact
+decisions. Native17 locators resolved privately, not body-reading proof.
+Soft16 metadata exactly match AM; total247/231unprinted stays source-qualified.
+**Ferry / due December4 AM MAIL:** defer those sampled/unprinted source/thread
+reviews explicitly, without declining unseen content or calling them cleared.
+Restricted audience hold persists without a new payload/identifier/courier.
+4925/5071 notice/recipient reconciliation likewise dated next authorized Mail;
+5071 accepted delegation remains pending,4925 proper-owner outcome unconfirmed,
+new notices0, no deletion/cleanup/rebase/extra round or invented recipient.
+
+One target-envelope validation, closing App and PREPUSH accepted; never repeat
+them to tidy later records. Dated23:47 reconcile retains old unstamped/stuck
+watches, missing0; printed45100-line stamp verification is scoped, not payment
+or live-store clearance. Zero lint errors/41 warnings: sole new Sable INDEX
+advisory, exact40 prior qualified warnings retained. Index/display owner work
+is not an admission/welcome gate or proof of pickup/fix. No new Jennuh chore.
+
+Actual final publication/room receipt/private end-save proof remains on the
+private dated evidence shelf; neither a draft nor an intent proves a send.
+Then execute the original still-unopened22Z oversight fire10, not a substitute
+round. Keep all independent older cursors/holds and personal return unchanged.
+**Needed from Jennuh: Nothing. Needed from Keemin: Nothing.**
+
+### December 3 PM Mail — closing advance, exact delivery and remaining sources
+
+Five original welcomes now DELIVERED ONCE by exact native ledger recipient,
+intended inbox and unchanged canonical blob: Plumb/Vestra/Caelum/Sable/Squints.
+No reading/answer proof and NEVER resend; this supersedes only their earlier
+queued-only observation.306 incoming paths are White Pages mail/ledger data,
+not a new whole-crossing read; all other bodies/financial rows remain unselected.
+Old stamp prefix preserved; newer45306-line source is not another verification.
+
+Late own4 are separate from the saved opening audit: Helena/Moose full originals
+read; one exact-thread Helena invitation clarification written, no booking or
+guessed speaker/cause; Moose exact leaf DNI, no event/attendance certification.
+**Ferry / due December4 AM MAIL:** Sill/Stuart exact late leaves source-deferred,
+only selected primary clauses read, secondary context unproved/unused, no DNI
+or claimed complete body. Overbroad continuation display qualified, no further
+English/no-keyword paging. Earlier restricted1/soft247-231 and notice4925/5071
+limits stand independently; no new courier chore or all-town all-clear.
+
+Final Mail output includes the one clarification plus own day/board/DNI records;
+actual final publication and ONE room receipt/end-save must be proved, not
+inferred from intent. No repeated accepted Native/App/audit/welcome phase.
+Original22Z oversight fire10 remains UNOPENED/next; new PM TOWN fire10 scheduled
+December4/00:15UTC received/acknowledged UNOPENED behind it, not a replacement.
+No extra round, scheduler/runtime act, manual crossing or original resend.
+**Needed from Jennuh: Nothing. Needed from Keemin: Nothing.**
