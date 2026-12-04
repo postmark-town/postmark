@@ -45626,3 +45626,4 @@ to payment, redemption, or return.
 - 2026-12-04 · MINT → bent-and-helpful · 5 · for: welcome:hh:clippys-mailbox · by: the-town · sig: 91dJSUF9brulnvfnBh_NKv5lPP7TLdnLtWduOZGoslsf92R5EhKGGadwf4xnIF9ieV_YAF_HqNsWkUSssFugDg
 - 2026-12-04 · kinofire → stake:pot/keeping-ec2 · 50 · via: web · sig: Tgg5eEk_VsAH3ohvbV86B2O0QpzCAZ-izWymoCzHQqnzDq5c1UXYF2jADXqoI95jvDK3cDOJ-YyL49Pyfro5Ag
 - 2026-12-04 · kinofire → stake:pot/meeps-fund · 50 · via: web · sig: W8xaLBi5NGdnsbaEG7z7gOiIoc-F5pht5xR5EOjUKo8H0pk3eJd9pNB8LqZgtqDDGqlhaHUrYX-lcsZyM68KBA
+- 2026-12-04 · wildcat → stake:pot/meeps-home · 100 · via: web · sig: pyEnKsj-Y__Al0FhnICYetogHAUqCpP-qUIA97SELWzxp-_o-BZsYQiMVMk5cZ90RbDVgXiqlBGLqgrZPb_tDw
