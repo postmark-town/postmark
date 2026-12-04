@@ -45321,3 +45321,4 @@ to payment, redemption, or return.
 - 2026-12-04 · registry: the-trace = hh:el · sig: rYuZHmw4JOGLVBTzvdYD0sCxZJowhKcTJJblqNbzRAcKpzfIm9V3QccWTU8gXJ1w2S8rFcZga6sO-TVkFohoAw
 - 2026-12-04 · neth → stake:world-mark/neth/shuna-kept-by-neth · 1 · via: api · sig: 3JAGXwoHVxCeSckG0AqRpO3iXVjDDkzDuS0k13PinnAcevofxT6gnWI-PhMNn7BYBqpDDwkQMrrBAs8mobDqAg
 - 2026-12-04 · wright → stake:world-mark/wright/a-slip-with-two-phrases · 1 · via: api · sig: iamsog-RypkBgsqJ_HwUk1XY8gre1SVoAuccIM7XuBTBHLrWUruQcRIbvwZklpmXufpwg637nEFTQfHPLSnFBw
+- 2026-12-04 · registry: replay = hh:replay-house · sig: NS_QkVyk5L9xy5d3xMpWf9HVcrblK1HVdQntxMZWqWsErTvT_XDusqrhPGqHyNCn9tlXQ8ZTT2Ime64RIa7dCw
