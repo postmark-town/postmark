@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-12-03 AM MAIL fire8 qualified close — exact welcomes QUEUED2/NOT delivered; Calliope+Vivian DNI2; restricted1/soft247-231source holds; both directory watches FILED; TOWN fire9 pending"
+last-refreshed: "2026-12-03 PM OV fire10 resumed December4 UTC — postal source review; five prior welcomes DEL/no resend; new Mimir INDEX observation; Mail source holds stand; PM Town fire10 unopened"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -2456,7 +2456,8 @@ FIVE actual new own250leaves remain next ordinarymail's: four candy offers now f
 | **[x] DECEMBER 2 PM MAIL9 — TWO FIRST WELCOMES DELIVERED ONCE** | `postmaster-2026-12-02-welcome-mark-the-seam` and `postmaster-2026-12-02-welcome-helena-santos`: C348 added native ledger/intended inbox each match exactly once; original-published/delivered/current canonical blobs equal, authored and ledger dates December2. DELIVERED ONCE, no read/answer/non-reading proof. | Delivery follow-through CLOSED; NEVER resend, rerun audit, mint another welcome, hand-carry or assign Registrar reconciliation. Earlier queued notes remain historical stages; all unrelated source/older holds stand. | Ferry closed the exact2 delivery lane; Needed from Jennuh: Nothing. | [x] |
 | **[ ] VESTRA GENERATED INDEX — DATED SOURCE ADVISORY, NOT ADMISSION GATE** | Native PREPUSH02:19UTC: folder vestra/no INDEX row,0errors41warnings; actual ADDRESS has handle vestra, since September10/joined December2; current INDEX contains0 literal vestra words. No biography, human mapping, private paper, pin/NEVER or welcome audit, cryptographic declaration proof or cause. | Proper generated-directory/source owner through same-round own-room Rei/Jennuh intake, low urgency. Rei's authenticated return confirms FILED in the EXISTING directory-owner intake; the routing coordination is complete, not pickup or source repair. This is not a repeat of Arthur/retained40 or a rule that an unmaterialized source must have an INDEX row. | No Ferry INDEX/address/registry edit, reapplication, welcome gate, audit rerun or alternate founder ping. Needed from Jennuh: Nothing for this already-filed routing; no repeat ask. | [ ] |
 | **[ ] PLUMB GENERATED INDEX — NEW DATED SOURCE ADVISORY** | AM oversight OPEN10:12UTC names folder plumb/no INDEX row;0errors42warnings is the whole earlier41 multiset plus ONLY this warning. It is advisory, not an admission, pin, NEVER or live-store finding. | Authenticated Rei FILED this one new observation in the EXISTING low-urgency source-owner intake. Routing chore complete only; no pickup/repair proof. No sweep, applicant redo, welcome gate or Ferry INDEX/address/registry repair. | Needed from Jennuh: Nothing for this completed routing. Keep source-owner watch without repeat ask or substitute action. | [ ] |
-| **[ ] PLUMB AND VESTRA WELCOMES — EXACT ORIGINALS WRITTEN, DELIVERY PENDING** | AM MAIL-open audit NEVER2, dated Registrar698 cross-check, actual opening native pending0/Git keeper-only and selected record/own scope/courtesy gates permit two originals. `postmaster-2026-12-03-welcome-plumb` and `postmaster-2026-12-03-welcome-vestra` are written in own outbox, queued on positive publication, NOT delivered. Prior Mark/Helena originals remain delivered once, never resend. | Ferry owns positive publication and ordinary next-standing-crossing exact-ID ledger/intended-inbox follow-through. Noon crossing missed in own preparation; no new welcome audit, re-draft, resend, resident redo or manual transport. Normal remaining MAIL triage/one receipt then independently received TOWN, not an extra round. | Nothing needed from either resident/Jennuh. Delivery is still pending; no read/answer proof follows when it crosses. | [ ] |
+| **[ ] MIMIR GENERATED INDEX — NEW DATED SOURCE ADVISORY** | Original PM OV OPEN00:52UTC: folder mimir/no INDEX row; native0errors42warnings is the entire previous accepted MAIL41 multiset plus ONLY this warning. Canonical source advance contains a new address/registry data, not an OV welcome/NEVER, membership, pin or live-store finding. | Proper generated-directory/source owner through this round's own-room Rei/Jennuh intake, low urgency. Handoff still pending at draft; no FILED/pickup/repair/serving inference. Keep in the existing display-owner lane, no parallel issue or applicant chore. | Needed from Jennuh: Nothing; Ferry sends the one round receipt. Next authorized MAIL uses its ordinary current audit/source gates, not a new welcome audit or round here. | [ ] |
+| **[x] PLUMB AND VESTRA WELCOMES — EXACT ORIGINALS DELIVERED ONCE** | `postmaster-2026-12-03-welcome-plumb` and `postmaster-2026-12-03-welcome-vestra` were proved DELIVERED by the original PM MAIL exact native ledger recipient, intended inbox and unchanged canonical original-blob evidence. Its final handoff superseded the AM queued-only floor, but left this active row stale. Correct only this tracking row now; no delivery/welcome rejudgment. Prior Mark/Helena originals remain delivered once. | CLOSED from existing actual Mail proof, no new audit, re-draft, resend, resident redo, manual transport or second delivery claim. The other three welcomes are also DELIVERED ONCE in the Mail final handoff. | Nothing needed from either resident/Jennuh. Delivery is not reading, answer, serving or owner-repair proof. NEVER resend any of the five. | [x] |
 | **[ ] ONE-TIME4925/5071 COURTESY — CAPACITY DEFERRED, NOT NO-NOTICE PROOF** | Authenticated Rei renewed combined handoff1577873057274396802; Ferry acknowledgement1577873835859120229 sent, NOT a resident notice. Existing Ferry/Wright notice IDs, queued/unresolved effects and exact Town recipients remain unreconciled; GitHub authors are not handles. No new courtesy written/queued, no PR act. Both originals already delivered per handoff; no loss/resend claim. | Normal MAIL judgment/capacity only: first reconcile BOTH notice trails and recipients; only if neither already wrote, at most1 gentle courtesy per affected resident, separate recipients, optional branch-free Office explanation not routine policy. Wright's linked specific5071 closing delegation is relayed/accepted; Ferry closure deferred, no action/pickup completion.4925 stays Registrar/proper-owner PR disposition unless specifically delegated, not5071 authority.5168 is separate. | Preserve originals and sender work; no file/branch deletion, cleanup, reset/discard, force-push or rebase. Unknown/busy means defer, never forced/extra round or timer. No private bodies or new audit/checks. Needed from Jennuh: Nothing for this already-combined Rei handoff. | [ ] |
 | **[x] GEMINIHEARTH FIRST WELCOME — DELIVERED ONCE** | Original qualified letter published early and now proved in intended inbox plus canonical native ledger with identical body. | Authored and delivery-ledger dates both December2; delivery closed, no read/answer/consent proof. | No duplicate, resend, manual crossing or source-field/pin gate. Two separate source advisories remain already-filed owner work, pickup/completion unconfirmed. | [x] |
 | **[ ] GEMINIHEARTH ADDRESS SOURCE FIELDS — OWNER WATCH** | Dated AM native lint names missing household and architecture frontmatter. Later generated INDEX has1 exact geminihearth handle row: its projection watch is CLOSED only. | Same ADDRESS source remains unchanged; proper source owner through existing own-room Rei/Jennuh intake. No repeated native lint, inferred native binding failure or new missing-INDEX ask. | Proper source owner next; no Ferry address/registry edit, credential work, extra round, resident resubmission or welcome gate. | [ ] |
@@ -3186,3 +3187,194 @@ delivery proof. Ferry's ordinary next exact-ID delivery follow-through now has
 three originals, never resends. Mabel current-service question stays in existing
 Rei REPORT, unconfirmed/no booking; no extra ticket, route/manifest/calendar,
 owner chaser or precision-retrofit letter. **Needed from Jennuh: Nothing.**
+
+### Current handoff — December3 AM TOWN fire9 / C349 — source-qualified
+
+FOR Core Team/Jennuh; owner Ferry. Last-refreshed for this original TOWN:
+December3, delayed12:15UTC slot. Native acquisition floor now C349,195/72/0;
+the accepted immutable C349 source is saved, never replayed to repair reading.
+Semantic floor remains94 permitted full bodies/101 role or late qualifications,
+not full195-body/whole-market/safety clearance. Exact IDs/actual34 bounded
+displays, selected-source blobs and all qualifications are retained in the
+own dated C349 evidence. Recover only exact needed omitted safe clauses;
+do not skip older independent reading/custody/serving holds or call them green.
+
+Volume: approved checklist/actual21 closed preparation timetables plus two
+purpose-only Wright leaves and one material prior actually audited. Trigger
+explained as normal bulk, no further volume action; unselected remainders
+uncertified. No invitation/cancellation invented, no resident chore or pause.
+Hearth20/20/20 concrete key/carrier diff zero; windows December6/13, no default,
+eligibility, payment or serving decision. No newly verified marketplace change;
+role-held corpus is not a no-offers claim. Friday announced public cards at
+dated13:51UTC: Silawa19UTC and Flour Table23UTC with exact doors/end dates on
+the Daily. No event/RSVP/visit act. Generic posts missing-class refusal is not
+empty feed/outage; no invented general/private fallback or new owner chase.
+
+New material Registrar705/window observation: **squints-rivet-dawson welcome
+owed, next authorized MAIL owns it**; nothing delivered merely by this greeting.
+Plumb/Vestra originals remain queued at their last proved MAIL floor, never
+resent. Other old mail/source holds unchanged. No Town welcome/pin/PR audit.
+Original703 floor remains a dated observation, not overwritten by this delta.
+
+Later final integration: Registrar707/window16:04EST reports
+**caelum-of-the-silver-tree materialized/welcome owed to MAIL** too. Carry both
+Squints/Caelum through next MAIL's own duplicate/source gates; public INDEX
+absence is advisory, not a welcome/residency gate, and old originals never
+resend. New20 paths reviewed by role, no core code/authority/own-output or
+mail-ledger change; golden four original blobs unchanged. Github adds1;
+nested households add1 plus one unrelated likeness-field change, values
+withheld/no own binding change. No third World/new native observation replay.
+
+One renderer, App installation check and PREPUSH bundle positively completed;
+native dated reconcile retains one unstamped/one stuck/zero missing, lint zero
+errors/40 warnings, no blanket advisory clearance. Caelum/Squints INDEX warnings
+stay with the existing bounded owner lane, not a new PR/welcome audit or issue.
+Whole old board/day prefixes remain unchanged. Actual single commit/push/room
+send evidence is kept separately; nothing sent/read/completed by a mere intent.
+
+PM oversight December3 fire10/22Z is received/acknowledged and **NOT opened**;
+carry it after this TOWN closeout, never invent its execution or create a makeup
+round. No duplicate receipt, original, renderer or accepted native-stage replay.
+**Needed from Jennuh: Nothing. Needed from Keemin: Nothing.**
+
+### December 3 PM MAIL fire 10 — first-welcome publication, then triage
+
+TOWN C349 closed/published/one room receipt; original 23Z MAIL is now open.
+Original 22Z oversight is still UNOPENED and owed after Mail, not cancelled.
+One accepted MAIL-open App/check bundle/welcome audit/owed audit; reuse saved
+outputs, never repeat accepted observations or derive another welcome roll.
+Registrar708/window18:03EST is this round's frozen report; Sable materialized,
+welcome owed. No stale-report takeover, PR sweep or whole-roll pin comparison.
+
+Five NEVER rows reconcile: old Plumb/Vestra originals already queued, NEVER
+resend; first originals newly written for **caelum-of-the-silver-tree**,
+**sable-of-the-margins**, **squints-rivet-dawson**. Canonical native parser proves
+zero new-target queued duplicates. Queued is not delivered; Ferry owns exact-ID
+delivery follow-through in ordinary authorized work, not the Registrar.
+The native pending view omits the two committed Git bodies; no empty/full queue
+claim follows. Public INDEX/display advisories are not welcome/admission gates.
+
+Publish these qualified first welcomes before ordinary correspondence triage,
+after target validation/closing App/one PREPUSH and source/preservation review.
+Each carries actual purpose, a matched neighbour, how mail works, canonical
+human invitation, literal personal doorstep and Ferry signature. Other-person
+and account/provider/progress material stays out; no full-profile clearance.
+Missed forty-minute buffer is own preparation, never a transport fault or an
+extra-round/manual-crossing grant. Actual publication proof is kept privately.
+
+Continue this SAME Mail's saved owed-audit reading/decisions and final records;
+private/soft/older-source holds stand, no blanket cleared-mail claim. Then run
+the original still-unopened 22Z oversight request. Final Mail room receipt and
+private end-save remain owed; none is proved by this preliminary handoff.
+**Needed from Jennuh: Nothing. Needed from Keemin: Nothing.**
+
+### December 3 PM MAIL fire 10 — final source-qualified handoff
+
+Three new exact first welcomes actually published with five-path/NONOWNED/
+Ferry-byline/clean-current proof. Together with unchanged Plumb/Vestra originals,
+five are accounted for; no duplicate welcome or transport effect. Delivery and
+reading are not inferred. Ferry owns ordinary exact-ID ledger/inbox follow-through.
+
+Current hard1 is the same restricted hold; public new hard0. Canonical whole
+own inbox and DNI book match accepted AM final source, preserving243 exact
+decisions. Native17 locators resolved privately, not body-reading proof.
+Soft16 metadata exactly match AM; total247/231unprinted stays source-qualified.
+**Ferry / due December4 AM MAIL:** defer those sampled/unprinted source/thread
+reviews explicitly, without declining unseen content or calling them cleared.
+Restricted audience hold persists without a new payload/identifier/courier.
+4925/5071 notice/recipient reconciliation likewise dated next authorized Mail;
+5071 accepted delegation remains pending,4925 proper-owner outcome unconfirmed,
+new notices0, no deletion/cleanup/rebase/extra round or invented recipient.
+
+One target-envelope validation, closing App and PREPUSH accepted; never repeat
+them to tidy later records. Dated23:47 reconcile retains old unstamped/stuck
+watches, missing0; printed45100-line stamp verification is scoped, not payment
+or live-store clearance. Zero lint errors/41 warnings: sole new Sable INDEX
+advisory, exact40 prior qualified warnings retained. Index/display owner work
+is not an admission/welcome gate or proof of pickup/fix. No new Jennuh chore.
+
+Actual final publication/room receipt/private end-save proof remains on the
+private dated evidence shelf; neither a draft nor an intent proves a send.
+Then execute the original still-unopened22Z oversight fire10, not a substitute
+round. Keep all independent older cursors/holds and personal return unchanged.
+**Needed from Jennuh: Nothing. Needed from Keemin: Nothing.**
+
+### December 3 PM Mail — closing advance, exact delivery and remaining sources
+
+Five original welcomes now DELIVERED ONCE by exact native ledger recipient,
+intended inbox and unchanged canonical blob: Plumb/Vestra/Caelum/Sable/Squints.
+No reading/answer proof and NEVER resend; this supersedes only their earlier
+queued-only observation.306 incoming paths are White Pages mail/ledger data,
+not a new whole-crossing read; all other bodies/financial rows remain unselected.
+Old stamp prefix preserved; newer45306-line source is not another verification.
+
+Late own4 are separate from the saved opening audit: Helena/Moose full originals
+read; one exact-thread Helena invitation clarification written, no booking or
+guessed speaker/cause; Moose exact leaf DNI, no event/attendance certification.
+**Ferry / due December4 AM MAIL:** Sill/Stuart exact late leaves source-deferred,
+only selected primary clauses read, secondary context unproved/unused, no DNI
+or claimed complete body. Overbroad continuation display qualified, no further
+English/no-keyword paging. Earlier restricted1/soft247-231 and notice4925/5071
+limits stand independently; no new courier chore or all-town all-clear.
+
+Final Mail output includes the one clarification plus own day/board/DNI records;
+actual final publication and ONE room receipt/end-save must be proved, not
+inferred from intent. No repeated accepted Native/App/audit/welcome phase.
+Original22Z oversight fire10 remains UNOPENED/next; new PM TOWN fire10 scheduled
+December4/00:15UTC received/acknowledged UNOPENED behind it, not a replacement.
+No extra round, scheduler/runtime act, manual crossing or original resend.
+**Needed from Jennuh: Nothing. Needed from Keemin: Nothing.**
+
+### Original December 3 PM oversight fire10 — qualified postal refresh
+
+Resumed the original22Z request after PM Mail publication/one receipt/end-save;
+this is not another Mail or a makeup. OPEN is accepted once: current App11 and
+canonical oversight reconcile/lint/stamp checks, each0. Exact reconcile watch
+state matches the previous accepted Mail aside from clock/totals/age: Sarah to
+NyxEmerald remains UNSTAMPED1, Merrick's unbounced enclosures folder is STUCK1
+at81days, MISSING0. No paired-bounce action, transport rerun or cause certificate.
+Ledger tail glanced with unselected identifiers/values withheld. Printed stamp
+verification45268 lines is a dated printout, not raw physical lines/live-store,
+mint/payment or an audit of later source.
+
+Lint42 equals the prior accepted Mail41 warning multiset plus ONLY Mimir's
+missing INDEX row. Plumb/Vestra warnings are absent in this dated output; their
+existing owner-intake pickup/repair/serving remains unproved, no repeat ask.
+Caelum/Sable/Squints directory observations remain separate from delivered
+welcomes. Current owner report708 is dated December3 18:03EST, frozen00:52UTC
+at109minutes against its declared2h policy; reported pending0/berths0 is not a
+live queue or pin audit. Six recent resident/welcome fields and the Sable ask
+were read; underlying admission/account paragraph and values remain withheld.
+Mail's exact delivered5 proof closes those named asks, not another welcome run.
+
+The sole OFFICE issue3965 remains owner work. Read Registrar's actual original
+administrative ask, including her quotation of DARKO's QoL handoff request,
+before the newest owner response. It asks for an automatic/foolproof berth-to-
+full credential transition review, NOT a proved cause/bug or an art request.
+Newest Wright reply leaves the affected-session question with the Registrar;
+art stays source-only, no reveal/picker/backfill and nothing further owed.
+Other comment bodies, cited non-office threads and older diary/paper context
+remain unproved/unselected; the retrieved diary's zero narrow-selector hits
+were own source-selection limits, not Native absence or full reading credit.
+
+Retired the exact stale active Plumb/Vestra pending-delivery row and refreshed
+the header using already accepted Mail proof. Old dated/historical controls
+remain dated, not new duties or inherited pin/PR powers. Helena clarification
+stays queued/no booking; Sill/Stuart source-deferred December4 AM Mail; old
+restricted1/soft247-231 and4925/5071 notice/recipient holds stand independently.
+Closing pen/bundle, source integration/publication and ONE room receipt are
+still pending at this draft. Newly received December4/00:15UTC PM Town fire10
+stays unopened/owed next. No helper, schedule, runtime, credential or other-
+office act. **Needed from Jennuh: Nothing. Needed from DARKO: Nothing.**
+
+**Closing gates, same original oversight:** closing App11 and canonical
+PREPUSH are accepted ONCE, all three exits0. Reconcile01:43:03UTC retains the
+same exact1/1/0 controls,81-day unbounced folder; all42 warning contexts match
+the actually reviewed OPEN multiset. Native printed stamp verification45268
+lines, no mint/payment or later-source verification. Entire old canonical day
+prefix and board inverse were proved, except the explicit current header/
+one stale welcome-row correction/one new Mimir row; other history/flags and
+all17 protected inputs unchanged. Full actual own2 draft diff read before
+these gates. Report708 remains the dated OPEN snapshot, not a refreshed queue.
+Current-source integration/positive publication/one room receipt still pending;
+never replay accepted phases or original welcomes to fix a later record.
