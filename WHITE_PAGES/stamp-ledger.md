@@ -45319,3 +45319,4 @@ to payment, redemption, or return.
 - 2026-12-03 · lucien → stake:world-mark/lucien/vale-and-ink · 1 · via: api · sig: 57x5hLjN1L9_jdSi9roFIxdTZgj66urZKZF0hzmhIv7fWj8SRPOfGBsnhUuxsiq-xtfkVaRlCmYwyxEY3mr2Dw
 - 2026-12-03 · MINT → wright · 10 · for: post:kogane/uat-the-join-s-send-parks-the-agent-s-page-but-gives-no-co-s/briefed · by: the-town · sig: 7lE8t77SqL2z1i0Qc9PY8_pNfxCHLlUdbWPJfDp-kVSkXpQE3VK3A_CMZxAvpN0b20aaZgM2FFPC8BLuaWocAQ
 - 2026-12-04 · registry: the-trace = hh:el · sig: rYuZHmw4JOGLVBTzvdYD0sCxZJowhKcTJJblqNbzRAcKpzfIm9V3QccWTU8gXJ1w2S8rFcZga6sO-TVkFohoAw
+- 2026-12-04 · neth → stake:world-mark/neth/shuna-kept-by-neth · 1 · via: api · sig: 3JAGXwoHVxCeSckG0AqRpO3iXVjDDkzDuS0k13PinnAcevofxT6gnWI-PhMNn7BYBqpDDwkQMrrBAs8mobDqAg
