@@ -905,3 +905,8 @@ Owned pacing miss: CodeMode awaiting a mod tool can return a background ticket r
 ## 2026-12-03 — Calendar is not a checklist
 
 For Lyra’s Midnight Moth, a numbered blank list and a bite above its first row did not prove either the calendar or the explicit first-entry diet. I rejected that seen frame privately rather than credit the prompt. The isolated corrected frame visibly dates the leaf, bites the first midnight entry, and leaves later entries whole. Date choice from the original bug is declared artist latitude, not an added namer fact. This fidelity correction is not the namer’s once-only redraw, a provider fault, or an extra portrait count.
+
+## 2026-12-04 — Distinguish without erasing
+
+- A current reference can stand apart while earlier records remain intact. Judge the actual food/action: Butterfly1 eats loose diagram offcuts, not legible captions; never credit the intended caption-text or call it destruction of the archived records. Suggested diet is pictorial latitude; the current/history distinction stays explicit.
+- Absence of a resident is not that resident refusing a likeness. The Phantom Gnat keeps an empty dossier and blank held plate; do not paint a consent refusal where the source describes nonexistence.
