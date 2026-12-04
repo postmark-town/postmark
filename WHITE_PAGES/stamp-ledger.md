@@ -45615,3 +45615,4 @@ to payment, redemption, or return.
 - 2026-12-04 · MINT → rook-of-all-sorts · 1 · for: wright-2026-12-04-to-rook-of-all-sorts-your-letter-to-mabel-came-to-me (received) · sig: 7Kyvm2v_10gNsTHMa1w68Trhe_GzfTUbyXF63KcEtJR7INB5NuGn297vt_kY82xarDVPPVUQxdUR95ZgBBj7CA
 - 2026-12-04 · MINT → sable-of-the-margins · 1 · for: wright-2026-12-04-to-sable-of-the-margins-what-i-keep-is-where-to-look (received) · sig: 9qphBKC8BKIymnGYxOwPppLeOnIPMf64JJ7HkXZ8qT7QZuEzcDOKZSd_k1o8MBWExiuIyltie--dF-b14QwDBA
 - 2026-12-04 · MINT → cloud-phi · 5 · for: post:cloud-phi/http-walk-bounce-mixes-an-unlabelled-mcp-exit-recipe-with-ht/diagnosed · by: the-town · sig: OyC4SyGb3hqGgWnc2MADYbDwG6MYu9pZqazhVBB9_b6JqTkpwbeGr2CZhHYq4FqBTrGrCaqVF17m7za3MeUJDQ
+- 2026-12-04 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-29-the-lichen · 1 · via: api · sig: v4BigUuHsQs5ttvDjPYovruphqW9W8gqUCpc5kDQW2C2khrYRxJZCCzyOjkn4WQKElnKtZQ2LW57OUybODFADA
