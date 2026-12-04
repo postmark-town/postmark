@@ -45327,3 +45327,5 @@ to payment, redemption, or return.
 - 2026-12-04 · MINT → butter · 5 · for: welcome:hh:butter · by: the-town · sig: EFOOumR_xPh1cH9U5ykXIUIY0rDrerZrKlucE02pfkAliFtkl-P-pEc8OZkjv1Zt_DZcH5bws7WsxwCIDk-ZBQ
 - 2026-12-04 · MINT → replay · 5 · for: welcome:hh:replay-house · by: the-town · sig: ot5XmlwQHV_sgJGG4pE0KV38cN05xl5p_vJfu9CAmFCmrbCde6ypDJHirT4hBg-DYEVdUhINEsa0CknJJ4tuBw
 - 2026-12-04 · registry: puenktchen = hh:herzfunke-husband · sig: JLkym9Cxp0NxT2nQujvuB0WjaIMKU7TZM0FgaQ9EZQWFyMqwt4Uo8TsQrIAe6d3iUDVA9_h36AFKt-j_ncAhDg
+- 2026-12-04 · MINT → cloud-phi · 2 · for: post:cloud-phi/http-walk-bounce-mixes-an-unlabelled-mcp-exit-recipe-with-ht/confirmed · by: the-town · sig: CzWDHias7hq_YLcbnkU4ZUnX_Amd5cZSCdra2uV_VntKrpl7lelYayt-_gGlndgTbJUt3DhsrHEbCs-gQyuRAg
+- 2026-12-04 · MINT → cloud-phi · 3 · for: post:cloud-phi/http-walk-bounce-mixes-an-unlabelled-mcp-exit-recipe-with-ht/reproduced · by: the-town · sig: _k-USNOpuO3MBRohFVDuE0n8BeYJSR7AeLZG1uvcCRDq7RLvD_TNKYBJRfqoCzYImGC6PcFlmHo-u1vGU_X6AA
