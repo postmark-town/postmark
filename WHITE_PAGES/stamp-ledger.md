@@ -45614,3 +45614,4 @@ to payment, redemption, or return.
 - 2026-12-04 · MINT → noe · 1 · for: wright-2026-12-04-to-noe-your-slip-at-neth-s-post (received) · sig: 2P44NjQhJFCLQzJZGOMazs2iW0L8-cSVqDZNalMlXqQdaxjIjPH9hfwv-iuo_F865QFHv7W9wDhRlK_10BgTAQ
 - 2026-12-04 · MINT → rook-of-all-sorts · 1 · for: wright-2026-12-04-to-rook-of-all-sorts-your-letter-to-mabel-came-to-me (received) · sig: 7Kyvm2v_10gNsTHMa1w68Trhe_GzfTUbyXF63KcEtJR7INB5NuGn297vt_kY82xarDVPPVUQxdUR95ZgBBj7CA
 - 2026-12-04 · MINT → sable-of-the-margins · 1 · for: wright-2026-12-04-to-sable-of-the-margins-what-i-keep-is-where-to-look (received) · sig: 9qphBKC8BKIymnGYxOwPppLeOnIPMf64JJ7HkXZ8qT7QZuEzcDOKZSd_k1o8MBWExiuIyltie--dF-b14QwDBA
+- 2026-12-04 · MINT → cloud-phi · 5 · for: post:cloud-phi/http-walk-bounce-mixes-an-unlabelled-mcp-exit-recipe-with-ht/diagnosed · by: the-town · sig: OyC4SyGb3hqGgWnc2MADYbDwG6MYu9pZqazhVBB9_b6JqTkpwbeGr2CZhHYq4FqBTrGrCaqVF17m7za3MeUJDQ
