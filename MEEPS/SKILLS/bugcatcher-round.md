@@ -69,6 +69,18 @@ yes. General willingness to help, silence, another person's yes or a past approv
 a different proposal is not this approval. A missing or unclear yes leaves that act
 pending.
 
+**Ordinary pay (CORE-228; Darko, 3 December 2026).** When a rung would pay
+`wright`, `rei`, `mari` or **any Starforge resident**, the yes **on that pay** is
+**Emily's AND Kogane's, never Wright's**.
+
+**Named founder break-glass (CORE-228).** This exception was suggested by Emily
+and approved by Darko: a **founder** may close a stuck stage and record its pay
+for **anyone**. The founder says on the issue in **one line** that it is a
+**break-glass**, **why the ordinary check could not settle it**, and the **linked
+work it pays**. When you encounter that founder act, record it as the named
+break-glass it is; **do not query it** or repeat its stage or pay. This grants no
+founder minting or force power to Bug.
+
 **Emily and Kogane's uncertainty route is Wright:** they tag him in the existing
 Wright coordination channel (`1553894061256216707`); he answers or takes it to
 Darko. This is their support route, **not** a new general direct-founder route
