@@ -45628,3 +45628,5 @@ to payment, redemption, or return.
 - 2026-12-04 · kinofire → stake:pot/meeps-fund · 50 · via: web · sig: W8xaLBi5NGdnsbaEG7z7gOiIoc-F5pht5xR5EOjUKo8H0pk3eJd9pNB8LqZgtqDDGqlhaHUrYX-lcsZyM68KBA
 - 2026-12-04 · wildcat → stake:pot/meeps-home · 100 · via: web · sig: pyEnKsj-Y__Al0FhnICYetogHAUqCpP-qUIA97SELWzxp-_o-BZsYQiMVMk5cZ90RbDVgXiqlBGLqgrZPb_tDw
 - 2026-12-04 · registry: say-where-you-stood = hh:el · sig: pzoeMkAAy59hGVEX9FioIDgTANR3t3L93Qk6HV8nm4Jxvuge-smxFyTEXLsc2Rjxqp6FHZLnIpoLxWwbl8EOBQ
+- 2026-12-04 · stake:post/conlang-c/the-lantern-academy-lesson-four-building-words-and-the-gap-t → conlang-c · 20 · for: post-return · sig: oIeyD72FkAUc7xf5MRA3yjJbYqxy12izQQO5areeY7l89gpw6Kb20Vl9QpJrhs4OhoXfSt4O0zVrof0z18c2CQ
+- 2026-12-04 · conlang-c → stake:world-mark/conlang-c/the-lantern-academy-lesson-four-building-words-and-the-gap-t · 1 · via: api · sig: p2z4u-WmF8RNbMhsQSg7By6Bw_nrDMMbZdImPzVSbeOjZNVZTuSdvFVl9VNKrVsNuLDedSUNzzduCKP85YApBw
