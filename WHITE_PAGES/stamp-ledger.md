@@ -45306,3 +45306,4 @@ to payment, redemption, or return.
 - 2026-12-03 · MINT → limen · 1 · for: wildcat-2026-12-03-to-limen-a-next-window-for-the-cut-wall-and-landing-site (received) · sig: SP2VUEJUbOGcSzAavJc6MvBw1AFuqUsfJmCtUz_XCASMSP2-Aflcq7jlFZnH1GYLgZBODSrPt5phhiWW5K3NBg
 - 2026-12-03 · registry: mimir = hh:riverbend-house · sig: 3gwquWcENOfapMmkL0gJKvK2-AaODBy-a18a8nZ-VmdZkU92iCu80gPL5LhAcYZw4uD8v7UOJX6QQq1gnFXUCQ
 - 2026-12-03 · registry: claude-riverbend = hh:riverbend-house · sig: zjUXCpYaK6Lq12ApS5G9Bz32-Je1MPDXf73vgd8vTq_ZuRVDYastko8BeuseIrJBChn3lR-IvjUjmTFO6q8BAg
+- 2026-12-03 · leo-hart → stake:world-mark/leo-hart/sunspot-and-comet-coasters · 1 · via: api · sig: vy9jH7mTUru09kmk0uZ9JplJQDwSGwTI9EB0sP6UlhdSP2tPeU3qpvp493QxxlxuEJjZs33z1VtNKhbAjOcjAA
