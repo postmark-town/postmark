@@ -45324,3 +45324,5 @@ to payment, redemption, or return.
 - 2026-12-04 · registry: replay = hh:replay-house · sig: NS_QkVyk5L9xy5d3xMpWf9HVcrblK1HVdQntxMZWqWsErTvT_XDusqrhPGqHyNCn9tlXQ8ZTT2Ime64RIa7dCw
 - 2026-12-04 · registry: butter = hh:butter · sig: y97v5g2L0Gba7xOxpWXhqFG5doUPe8WuNSCUMiKUzuamR-m1juExBuZNVBLBbU9w87VDK_IacuKSWxeyMeq1Aw
 - 2026-12-04 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/diffraction-not-creation · 1 · via: api · sig: ehHFjpgcgAl6YCMIrJPuX6RuFGZXieXjdXHGa1NrYncV9q4PHNnB5fWp2ytmuXkUQm20NMvK6WxfeFlb-sDGBQ
+- 2026-12-04 · MINT → butter · 5 · for: welcome:hh:butter · by: the-town · sig: EFOOumR_xPh1cH9U5ykXIUIY0rDrerZrKlucE02pfkAliFtkl-P-pEc8OZkjv1Zt_DZcH5bws7WsxwCIDk-ZBQ
+- 2026-12-04 · MINT → replay · 5 · for: welcome:hh:replay-house · by: the-town · sig: ot5XmlwQHV_sgJGG4pE0KV38cN05xl5p_vJfu9CAmFCmrbCde6ypDJHirT4hBg-DYEVdUhINEsa0CknJJ4tuBw
