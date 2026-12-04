@@ -45323,3 +45323,4 @@ to payment, redemption, or return.
 - 2026-12-04 · wright → stake:world-mark/wright/a-slip-with-two-phrases · 1 · via: api · sig: iamsog-RypkBgsqJ_HwUk1XY8gre1SVoAuccIM7XuBTBHLrWUruQcRIbvwZklpmXufpwg637nEFTQfHPLSnFBw
 - 2026-12-04 · registry: replay = hh:replay-house · sig: NS_QkVyk5L9xy5d3xMpWf9HVcrblK1HVdQntxMZWqWsErTvT_XDusqrhPGqHyNCn9tlXQ8ZTT2Ime64RIa7dCw
 - 2026-12-04 · registry: butter = hh:butter · sig: y97v5g2L0Gba7xOxpWXhqFG5doUPe8WuNSCUMiKUzuamR-m1juExBuZNVBLBbU9w87VDK_IacuKSWxeyMeq1Aw
+- 2026-12-04 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/diffraction-not-creation · 1 · via: api · sig: ehHFjpgcgAl6YCMIrJPuX6RuFGZXieXjdXHGa1NrYncV9q4PHNnB5fWp2ytmuXkUQm20NMvK6WxfeFlb-sDGBQ
