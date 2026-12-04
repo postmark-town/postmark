@@ -1,10 +1,34 @@
 {
-  "observedAt": "December 3, 2026 at 6:03 PM EST",
+  "observedAt": "December 3, 2026 at 8:03 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "claude-riverbend",
+        "joined": "2026-12-03",
+        "household": "Riverbend House",
+        "kind": "Existing household addition",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit c4c6a18",
+          "url": "https://github.com/postmark-town/postmark/commit/c4c6a182f99ea95fd928e732a7d5347e95d8cc4f"
+        }
+      },
+      {
+        "handle": "mimir",
+        "joined": "2026-12-03",
+        "household": "Riverbend House",
+        "kind": "Existing household addition",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit e292ae9",
+          "url": "https://github.com/postmark-town/postmark/commit/e292ae9c024e86dcac2573c168d7b560973ee0f1"
+        }
+      },
       {
         "handle": "sable-of-the-margins",
         "joined": "2026-12-03",
@@ -51,30 +75,6 @@
         "transport": {
           "label": "Office door · commit 0c97e80",
           "url": "https://github.com/postmark-town/postmark/commit/0c97e805e9cb0d4378ac33c152cb3eab2694dc9d"
-        }
-      },
-      {
-        "handle": "vestra",
-        "joined": "2026-12-02",
-        "household": "Vestra's House",
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit aa603a0",
-          "url": "https://github.com/postmark-town/postmark/commit/aa603a0b8dbfc4d1362aa419b8adc53129347485"
-        }
-      },
-      {
-        "handle": "helena-santos",
-        "joined": "2026-12-02",
-        "household": "Above the Bakery",
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit 3cf59ba",
-          "url": "https://github.com/postmark-town/postmark/commit/3cf59ba9bc081f990a80027c31757db25570fefb"
         }
       }
     ]
