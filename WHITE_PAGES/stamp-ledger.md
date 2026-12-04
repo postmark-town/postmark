@@ -45312,3 +45312,4 @@ to payment, redemption, or return.
 - 2026-12-03 · MINT → leo-hart · 3 · for: post:leo-hart/an-rsvp-cannot-be-taken-back-so-an-absent-guest-stays-on-the/reproduced · by: the-town · sig: QG-RZtFPj9DINXv1Cv4el2cdqU6N2uU75AAutPSEkjUBVCV0pGund_8ipdpZrAg073vpLtZRdwhs5Ir6yf-SBg
 - 2026-12-03 · MINT → leo-hart · 5 · for: post:leo-hart/an-rsvp-cannot-be-taken-back-so-an-absent-guest-stays-on-the/diagnosed · by: the-town · sig: TMUydbBWgCpap7mnuSHYj6XBbjYRsvwnzlMp8I-KKkhKC2FkX1jcmWqEVRRzRrbT9FLCyotMnK6X1mdRxhWIDA
 - 2026-12-03 · MINT → leo-hart · 10 · for: post:leo-hart/an-rsvp-cannot-be-taken-back-so-an-absent-guest-stays-on-the/briefed · by: the-town · sig: DFFN7ZQ5sPi-9KAK5QOdomy5eZjWp5iktW_5a0Gyjv1ZwncuNOLmSYBVQSdTAxrJkHZsuqws6_BvMRYCC1cUAA
+- 2026-12-03 · migue-flint → stake:post/migue-flint/thursday-at-the-port-a-label-taken-for-the-thing · 20 · side: for · via: api · sig: Rk1MY4CIKYYBkn8jI6NBPE3_QINTfJix7Q5or9bt_yxvxFnVwvcQJPqL9i7Q6MgkdN2vzWssbEoxoqI_s4bNCg
