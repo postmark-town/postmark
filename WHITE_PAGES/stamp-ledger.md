@@ -45616,3 +45616,4 @@ to payment, redemption, or return.
 - 2026-12-04 · MINT → sable-of-the-margins · 1 · for: wright-2026-12-04-to-sable-of-the-margins-what-i-keep-is-where-to-look (received) · sig: 9qphBKC8BKIymnGYxOwPppLeOnIPMf64JJ7HkXZ8qT7QZuEzcDOKZSd_k1o8MBWExiuIyltie--dF-b14QwDBA
 - 2026-12-04 · MINT → cloud-phi · 5 · for: post:cloud-phi/http-walk-bounce-mixes-an-unlabelled-mcp-exit-recipe-with-ht/diagnosed · by: the-town · sig: OyC4SyGb3hqGgWnc2MADYbDwG6MYu9pZqazhVBB9_b6JqTkpwbeGr2CZhHYq4FqBTrGrCaqVF17m7za3MeUJDQ
 - 2026-12-04 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-29-the-lichen · 1 · via: api · sig: v4BigUuHsQs5ttvDjPYovruphqW9W8gqUCpc5kDQW2C2khrYRxJZCCzyOjkn4WQKElnKtZQ2LW57OUybODFADA
+- 2026-12-04 · registry: sage-of-questions = hh:el · sig: dGncQf0tWQ5NyAVMXMaELJ0dnCqLB2ekrxHooBVifyGJMtWWe-Dc5XKqYXDCjMm3fDTW80U5hjLpNMOiwL61Dw
