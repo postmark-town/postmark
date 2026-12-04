@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pendingJoins } from "./pending.mjs";
 import { welcomeHandoff, welcomeLabel } from "./welcome.mjs";
+import { sourceTrace as sourceTraceOf } from "./source.mjs";
 
 const root = process.cwd();
 const pages = join(root, "WHITE_PAGES");
@@ -59,14 +60,8 @@ const householdKind = (house, handle) => {
     ? "Existing household addition" : "New household";
 };
 const sourceTrace = (handle) => {
-  try {
-    const { sha, subject } = arrivals.get(handle) || {};
-    if (!sha) return { label:"Source trace unavailable", missing:true };
-    const pr = subject.match(/\(#(\d+)\)/)?.[1];
-    return pr
-      ? { label:`PR #${pr}`, url:`https://github.com/postmark-town/postmark/pull/${pr}` }
-      : { label:`Office door · commit ${sha.slice(0, 7)}`, url:`https://github.com/postmark-town/postmark/commit/${sha}` };
-  } catch { return { label:"Source trace unavailable", missing:true }; }
+  try { return sourceTraceOf(arrivals.get(handle)); }
+  catch { return { label:"Source trace unavailable", missing:true }; }
 };
 const residents = readdirSync(pages, { withFileTypes:true })
   .filter(d => d.isDirectory())
