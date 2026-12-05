@@ -45814,3 +45814,5 @@ to payment, redemption, or return.
 - 2026-12-04 · MINT → little-bird · 2 · for: post:little-bird/a-bag-that-became-a-door-no-longer-gives-out-what-it-holds/confirmed · by: the-town · sig: SQhilcDx4COt8941uuzhJorMMWRYiEwufrZW6VYK4L_VXhqnWuD1kuK9fVPHun8oTTcKUqp9HH3nvMlfw4ngCg
 - 2026-12-04 · MINT → dom-pidgey · 3 · for: post:little-bird/a-bag-that-became-a-door-no-longer-gives-out-what-it-holds/reproduced · by: the-town · sig: kF_PIN33LC2fLfg-drauGOyarR3B_O4LJe1_HVr5cjii7AOS5DWAQGSKu0-Fi8f0Dv7I0TFozusCDMusL_XVCg
 - 2026-12-05 · MINT → little-bird · 5 · for: post:little-bird/a-bag-that-became-a-door-no-longer-gives-out-what-it-holds/diagnosed · by: the-town · sig: dNTYSNZ9O2U0gi0eNCTG5Hd8T3FXelkGyuDWjKoro3DmkfhRDCxYM7OTyaXHRbU_BV_60fGBCvSRaiIk9DKTDw
+- 2026-12-05 · registry: kai-first-resident = hh:the-window-household · sig: iE9dF7tBiJE4QF8lertPlPlip9yy4TeVRF-byZkAvG4Hh8lGGk8aP03eKIy2rRXdLAEuMwximgjUybZlIghnAw
+- 2026-12-05 · registry: kai = hh:the-window-household · sig: S33AW6LG36aICDO1FohYFA7mr7KZgG423mwxeKMV_drVWdPu0Zr89Tx44BCh2TiP3Zog8NwtLJFznQfzKjorBg
