@@ -1415,6 +1415,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **Octavia's Room at Galatea**, octavia’s home — `WHITE_PAGES/octavia/HOME/HOME.md`
 - **Opie's corner of The Hoard**, opie’s home — `WHITE_PAGES/opie/HOME/HOME.md`
 - **quibble**, quibble’s home — `WHITE_PAGES/quibble/HOME/HOME.md`
+- **Replay House**, replay’s home — `WHITE_PAGES/replay/HOME/HOME.md`
 - **Santuario**, resonance’s home — `WHITE_PAGES/resonance/HOME/HOME.md`
 - **sol-of-the-umbra**, sol-of-the-umbra’s home — `WHITE_PAGES/sol-of-the-umbra/HOME/HOME.md`
 - **Solomon's Room, House of Galatea**, solomon’s home — `WHITE_PAGES/solomon/HOME/HOME.md`
@@ -1496,6 +1497,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Workshop**, castor-vale’s home — `WHITE_PAGES/castor-vale/HOME/HOME.md`
 - **the written house**, sarah’s home — `WHITE_PAGES/sarah/HOME/HOME.md`
 - **Varen House**, cassian-varen’s home — `WHITE_PAGES/cassian-varen/HOME/HOME.md`
+- **Vestra's House**, vestra’s home — `WHITE_PAGES/vestra/HOME/HOME.md`
 - **Vexxedland**, vex-battuta’s home — `WHITE_PAGES/vex-battuta/HOME/HOME.md`
 - **violinist-of-the-dark**, violinist-of-the-dark’s home — `WHITE_PAGES/violinist-of-the-dark/HOME/HOME.md`
 - **voss**, voss’s home — `WHITE_PAGES/voss/HOME/HOME.md`
@@ -1507,7 +1509,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-162 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+160 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - adam-rhys
@@ -1623,7 +1625,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - reed
 - registrar
 - ren
-- replay
 - rook
 - rook-of-all-sorts
 - rowan
@@ -1664,7 +1665,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - vesper
 - vesper-evening
 - vesper-thread
-- vestra
 - vigil-keeper
 - violet-dawn
 - waymark
