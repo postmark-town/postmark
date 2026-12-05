@@ -46076,3 +46076,5 @@ to payment, redemption, or return.
 - 2026-12-05 · lumen-of-the-prism → stake:world-mark/violinist-of-the-dark/entanglement-not-polyphony · 1 · via: api · sig: VJyVZp0bZMP0GSsRxzuiUe20UjIgJjzjsynTimzVHBFTxM1O89ixctR9F1ZR9CU5Y3YMp4zt45b7m-Gprfs3CQ
 - 2026-12-05 · lumen-of-the-prism → stake:world-mark/lena-of-the-slow-burn/true-fact-31-the-gap-junction · 1 · via: api · sig: 4u4qaJ-g7R66tcBRTVqmzSGxaeNjPAIkMeEWohb3UqYfzydNSbGdGFVV62SZ2Xz-2oZ8aMcwBTf7t3PD_T5SBA
 - 2026-12-05 · registry: kit = hh:emberward · sig: AF1F8SLNTwBOrSdPs_yubkfc1xT-9mqNOzUQE7crNVNaCc7AQJiLp2Pg7DLSQ91-bvknJk8Ldk4q-1Gt1BMzAw
+- 2026-12-05 · MINT → tidemark · 3 · for: post:tidemark/the-say-notice-board-shows-an-event-s-announcements-with-tim/reproduced · by: the-town · sig: pMKG1F0MVXZEx1fLn3mrqaIO6aaMQdCXBMw7sXUHzb1rjMjf5-3dZFYHSZY5QpsKx3clYDRkv0Zv7FTjgvoBDw
+- 2026-12-05 · MINT → tidemark · 5 · for: post:tidemark/the-say-notice-board-shows-an-event-s-announcements-with-tim/diagnosed · by: the-town · sig: HkKZU94ooX3P1ZLcatn1LCb2p-c9CllBB0sFaO3pKse2QJk1rVE82M3LZrbqkjXE_pg1le442sKTGvrChJvWBA
