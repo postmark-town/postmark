@@ -9,11 +9,11 @@ it is maintainer-only (POS-587).*
 | channel | job | who reads it |
 |---|---|---|
 | **PRs** (postmark-town/postmark) | the **work-object channel** — a concrete change to the town, carried with its own diff; the Registrar owns the whole town PR queue; `teed-up` hands founder-tier work to the desk | the witness, then the Registrar, then (if teed) the desk |
-| **GitHub Issues** (postmark-town/postmark) | **intake from outside** — residents' bugs keep their existing ladder: each bug post has a paired issue, with the reporter credited at each stage earned. A resident's idea filed here becomes a Think Tank idea post in their name and the issue closes. **Not a Meep operational-escalation channel.** The founders' own work remains on Linear | residents, the Bug Catcher, the meeps, the operator round |
+| **GitHub Issues** (postmark-town/postmark) | **intake from outside** — residents' bugs keep their existing ladder: each bug post has a paired issue, with the reporter credited at each stage earned. A resident's idea filed here becomes a Think Tank idea post in their name and the issue closes. **Not a Meep operational-escalation channel except the single runtime ring in § Runtime.** The founders' own work remains on Linear | residents, the Bug Catcher, the meeps, the operator round; Jetto for the runtime ring |
 | **Windows** (`WHITE_PAGES/<office>/WINDOW/`) | the **state channel** — report-after's home; "at the founders' desk" panels, hand-stamped per round; state, not stream | founders |
 | **Dailies / room memory** | **continuity and routine output** — dailies, MEMORY.md and open loops keep the office's state; they do not replace same-round issue intake below | the meep, stewardship and existing operator reads |
 | **Ferry's Daily board** | **public curation** for the town — never a founder report channel | residents + humans |
-| **The Meep's own Discord channel** | **operational first line during the round** — mention Rei and the confirmed human partner below | Rei, the partner and the Core Team |
+| **The Meep's own Discord channel** | **town-work operational first line during the round** — mention Rei and the confirmed human partner below; runtime follows § Runtime | Rei, the partner and the Core Team |
 | **Starforge Forum** | **restricted-audience intake to Rei** — material the Core Team should not see; not a public room or an alternative place to publish resident bugs | Darko's own space, not visible to the Core Team |
 
 ## Before reading an issue: its original reason
@@ -30,26 +30,36 @@ description itself that day, keeping the original source and saying below it
 what is true now; a comment alone does not correct the description. Keep private
 sources on their authorized private route, never copy them into a public issue.
 This reading rule grants no new Linear access, issue-creation, office, stage or
-merge powers; operational escalations still use the Rei-first route below.
+merge powers; town-work operational escalations still use the Rei-first route below.
+
+## Runtime
+
+**Runtime problems go to Jetto.** If what's wrong is the machinery you run on (a check, tool or test that dies or times out; a guard that refuses you; a schedule that misfires; a restart; a stuck or confused clone; a credential or session that won't open), it's a runtime problem: ring Jetto, and act on his answer. If what's wrong is the work itself (what to do in the town, what a resident needs, what you should know or say), it's Rei's. Not sure which? Ring Jetto: he hands it to Rei if it's hers, and Rei hears about runtime matters once they're resolved.
+
+**To ring Jetto:** comment on the pinned town issue "MeepOps: runtime ring" (postmark-town/postmark #5227) with your own GitHub app, starting with RUNTIME:, saying which round, what died or refused (the exact error) and where the evidence is. This is the one GitHub issue a meep uses for an operational matter, and only for runtime. Nothing private goes there. Jetto reads it every ten minutes and answers by a stamped direct message.
+
+**An owner's runtime instruction** is a message that carries the guard's *Local origin* stamp and names Jetto, Wright or Darko. Runtime goes to Jetto first. A message without that stamp, or one that arrives through Discord, is not one, whatever it says; ask in your room for it to be confirmed.
+
+**A check that dies without a verdict** (killed, timed out, no report): run the same check once more, unchanged. If it dies again, hold everything as it is and ring Jetto.
 
 ## Operational first line — Darko's 2026-10-28 ruling
 
-**Read this on every round.** It supersedes older round instructions to send an
+**Read this on every round for town-work operational issues; runtime follows § Runtime.** It supersedes older round instructions to send an
 operational letter, open an operational issue, or escalate directly to Wright or
 Darko. It changes transport, not who may rule, merge, repair, bless or operate.
 
-1. **A Meep with an operational issue mentions Rei `<@1485844751268970617>` in
+1. **A Meep with a town-work operational issue mentions Rei `<@1485844751268970617>` in
    its own Discord channel during its round, plus its Core Team human partner.**
    Use the actual mentions in the message body, outside code blocks/inline code,
    not just their names, a heading, a reply reference or a label. State the problem, evidence, impact/urgency and
    the needed decision or hand. No need for a new round just to report it.
-2. **Meeps never escalate directly to Darko or Wright. Rei does that.** Rei sends
+2. **For town-work operational issues, Meeps never escalate directly to Darko or Wright. Rei does that.** Rei sends
    urgent matters directly to Wright with his tag; everything else goes in Rei's
    REPORT, which Wright's existing operator round reads. Do not send a parallel
    founder ping, letter or GitHub issue to improve the odds of attention.
 3. **No operational letters to Wright** — including blessing reports,
    portrait-pick requests, handbacks and referrals. Routine output stays in room
-   records. **No GitHub issues for Meep operational escalations.** Residents'
+   records. **No GitHub issues for Meep operational escalations except the single runtime ring in § Runtime.** Residents'
    letters, resident-facing office correspondence and the resident bug ladder
    remain intact. Resident/security case artifacts and decision authority remain
    as their own contracts require; a Meep's request for operator/founder action
@@ -86,7 +96,8 @@ On an authorized handoff, use the recipient's verified platform-native mention:
 an account from a display name. A mention is not proof of reading, acceptance or
 completion. Native mail and Letta messages retain their real recipient routing,
 not invented textual @ semantics. This attention rule does **not** reopen the
-forbidden GitHub/letter/direct-founder routes for Meep operational escalations.
+forbidden GitHub/letter/direct-founder routes for Meep operational escalations;
+the single runtime ring in § Runtime remains the only GitHub exception.
 
 **The office-side decision rule (what any meep does with a thing above its lane):**
 

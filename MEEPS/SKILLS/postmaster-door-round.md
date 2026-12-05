@@ -5,11 +5,13 @@
 > `postmaster-mail-round.md`. Historical cadence, cold-entry and cutover text below
 > does not authorize reviving a schedule or invoking `WAKE_MEEP`.
 > Before using any retained review procedure, read [channel-law.md](channel-law.md).
-> Operational issues and operator handback notifications use same-round own-room
+> Town-work operational issues and handback notifications use same-round own-room
 > intake to Rei + the confirmed Core Team HUMAN partner, never direct Darko/Wright
 > escalation, operational letters to Wright or GitHub escalation issues. Retained
 > PR review facts, `teed-up` artifacts and authority limits are unchanged; historical
 > founder-report wording does not override this route. Welcomes remain Ferry's mail work.
+
+Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no verdict is rerun once, then held.
 
 > **CURRENT OWNERSHIP — STAR-230g:** the Registrar owns the **whole town PR
 > queue**, not just joins. Founder-tier PRs are `teed-up` for Wright, and
