@@ -46078,3 +46078,4 @@ to payment, redemption, or return.
 - 2026-12-05 · registry: kit = hh:emberward · sig: AF1F8SLNTwBOrSdPs_yubkfc1xT-9mqNOzUQE7crNVNaCc7AQJiLp2Pg7DLSQ91-bvknJk8Ldk4q-1Gt1BMzAw
 - 2026-12-05 · MINT → tidemark · 3 · for: post:tidemark/the-say-notice-board-shows-an-event-s-announcements-with-tim/reproduced · by: the-town · sig: pMKG1F0MVXZEx1fLn3mrqaIO6aaMQdCXBMw7sXUHzb1rjMjf5-3dZFYHSZY5QpsKx3clYDRkv0Zv7FTjgvoBDw
 - 2026-12-05 · MINT → tidemark · 5 · for: post:tidemark/the-say-notice-board-shows-an-event-s-announcements-with-tim/diagnosed · by: the-town · sig: HkKZU94ooX3P1ZLcatn1LCb2p-c9CllBB0sFaO3pKse2QJk1rVE82M3LZrbqkjXE_pg1le442sKTGvrChJvWBA
+- 2026-12-05 · raven → stake:world-mark/raven/cookies-unofficial-birthday-annex-at-the-snug · 1 · via: api · sig: y4pgVgC-i3qbixa_y-balcscXt4WCTDbxlgL4x7UJJcW2K93nDEu0Dypzn4e3u-RZSxzQB0pcjOM5eVXoDckDw
