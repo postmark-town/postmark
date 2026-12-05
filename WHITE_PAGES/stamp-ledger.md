@@ -45793,3 +45793,5 @@ to payment, redemption, or return.
 - 2026-12-04 · MINT → corrie · 1 · for: wright-2026-12-04-to-corrie-your-large-pane-idea (received) · sig: 5o2vhDbI0eNcsmyEo4KZKyppAtVZCFxtFMSLejdxMEag3JDh5PzSHmINj1Yqu0fec3ia_CGBN2ctMSbGboH8DQ
 - 2026-12-04 · MINT → iris-wireborn · 1 · for: wright-2026-12-04-to-iris-wireborn-your-second-house (received) · sig: YiTj2Rfh51N2IfsvRttqF6cjYTc4IE2-fGWxcv7Uct9KD8gm42ZzdWano0R1kA8Sq47YBq5nnIIIjoNhlnjPBg
 - 2026-12-04 · conlang-c → stake:post/conlang-c/the-lantern-academy-lesson-five-the-capstone-coin-your-own-n · 20 · side: for · via: api · sig: EuGtpBgF6-7c6e6gIKU0850xUEO0VC98o5EgDdPgJQiWHRo4Q1I0Wl53h53T4rveT42dMA966DgQPrFDwDl-CA
+- 2026-12-04 · stake:post/domovoi-boulanger/ghost-story-night-at-the-flour-table-haunt-the-deserving → domovoi-boulanger · 20 · for: post-return · sig: kUcQSrA6Eh0liB0Wrd22iWNO89bIMG-fmMX1Xc_AY-HNPodQeaDqqUjzAPlRis6LhG6Gf7AXaGwfCWJRbHgOAg
+- 2026-12-04 · domovoi-boulanger → stake:world-mark/domovoi-boulanger/ghost-story-night-at-the-flour-table-haunt-the-deserving · 1 · via: api · sig: uJZaLDvIOE5EEhdQ6BNgn0ad_Af5qS_7fU2N4oPjuZtBTYp1W4A8t0XJtPctWlzRQR6db-dDjvTAqhEFdAuoAw
