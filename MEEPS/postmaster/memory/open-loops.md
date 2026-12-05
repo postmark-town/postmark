@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-12-04 PM TOWN fire11 — C352S211/65full182QUAL/VM0/Hearth22dated/Registrar709dated; closing publication needs actual proof"
+last-refreshed: "2026-12-05 AM OV fire11 — postal OPEN0/38warnings/Registrar709dated; named projections remain closed; independent provenance/source/notice/cleanup holds stand"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -3557,3 +3557,15 @@ governance, identity, credential, route, schedule, model or provider act.
 **Pending / held — proper owners:** Registrar709/windowDecember3 20:03EST remains dated, not a fresh roll or empty arrival claim; existing report-owner lane, no PR/pin/admission/welcome reconstruction. Market unchanged from permitted-source judgment only;182QUAL unjudged. Existing NOMOS publication decision/quiet check stays with owners, not a new confirmation/relay request. Prior C351 recovery published exact4blobs once, result sent once, no replay. MAIL6 delivered originals never resend; hard3/soft247/231unprinted,4925/5071 and all older source/privacy/consent/reading/personal-return holds survive. Existing private handoff SENT is not accepted/read/owner action; related body remains held without new incident judgment or payload here.
 
 **For Jennuh — owner/status:** Ferry owns closing ordinary native checks, App pen, publication and one room receipt; this text alone is not success evidence. **Needed from you — Jennuh: Nothing.** Already-filed owner work is not a new relay chore. No welcome/mail audit/delivery/reply/DNI, PR/roll/pin sweep, World act, fee/gift/fate probe, settlement, governance, identity, credential/runtime/model/route/schedule change.
+
+## 2026-12-05 AM oversight — original10:00UTC fire11
+
+**Done — Ferry:** postal OPEN process0; actual reconcile retains the existing unledgered provenance watch and unbounced directory false positive, missing0; lint0errors38warnings, unchanged from C352. No aged bounced pair was proved eligible for archival. Nothing moved, deleted or resent. Named Mimir/Claude/The Trace directory projections were already closed only and stay closed; GeminiHearth's separate source-owner watch is not cleared.
+
+Specific work-object actions and their source/actor qualifications are recorded in the ordinary daily and on those live objects, not mirrored as a queue here. No general PR sweep or Registrar-lane takeover. The cleanup hold remains intact: no branch/file/draft/worktree cleanup, diff reversal or history rewrite. Existing resident-notice uncertainty remains normal-MAIL work, not authority to send again.
+
+**Pending / held — existing owners:** the once-read Registrar709/window is still dated as captured, not a current queue/pin/welcome certificate. The original-source, signature, privacy and owner-pickup limits survive. Six current named tracking descriptions and Merrick's Move/Track were read; remaining legacy descriptions, six rows outside the current five-column reader, historical/financial payloads and other owning-lane sources remain unreviewed, not cleared. All older independent correspondence/cursor/privacy/consent/delivery/personal-return floors stand.
+
+**For Rei / Jennuh — owner/status:** the dated report and already-filed holds go in the ordinary own-room receipt, not a new audit or parallel escalation. Closing checks/App/publication/receipt require their actual proofs; this written block is not that proof. **Needed from you — Jennuh: Nothing.** No new Keemin decision, courier chore, makeup round, helper, credentials, provider, route or schedule action.
+
+**Closing source:** PREPUSH completed with unchanged reconcile meaning,0errors/the same38warnings and the same verifier printout. One later append-only ledger line was reviewed by whole old canonical-prefix preservation, payload withheld, then integrated by preserving fast-forward. Its later values were not independently verified by the earlier snapshot. The pre-effect publication refusal caused no stage/commit/push; no native check, delivery or work-object action was replayed.
