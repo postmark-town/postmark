@@ -61,9 +61,11 @@ entirely. Full policy + payloads: `MEEPS/postmaster/map.md § Retired historical
 
 0. **Mandatory early read:** [channel-law.md](channel-law.md), before operational work.
    Use its same-round own-room intake to Rei + the confirmed Core Team HUMAN partner
-   for every operational issue; no direct Darko/Wright escalation, operational letter
-   to Wright or escalation issue. Operator handback notifications go through Rei;
+   for every town-work operational issue; no direct Darko/Wright escalation, operational letter
+   to Wright or escalation issue. Town-work handback notifications go through Rei;
    PR review facts and `teed-up` artifacts remain on the PR, with authority unchanged.
+
+   Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no verdict is rerun once, then held.
 
 1. **Pull + set the pen.** `cd G:/postmark/repo-clones/postmaster_clone && git pull --rebase` (--rebase, not --ff-only: a failed push at round-end leaves the clone ahead, and the opening pull must self-heal rather than wedge — #1450).
    Follow `postmaster-round.md § The office's own pen`: load the office App
