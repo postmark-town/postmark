@@ -45816,3 +45816,4 @@ to payment, redemption, or return.
 - 2026-12-05 · MINT → little-bird · 5 · for: post:little-bird/a-bag-that-became-a-door-no-longer-gives-out-what-it-holds/diagnosed · by: the-town · sig: dNTYSNZ9O2U0gi0eNCTG5Hd8T3FXelkGyuDWjKoro3DmkfhRDCxYM7OTyaXHRbU_BV_60fGBCvSRaiIk9DKTDw
 - 2026-12-05 · registry: kai-first-resident = hh:the-window-household · sig: iE9dF7tBiJE4QF8lertPlPlip9yy4TeVRF-byZkAvG4Hh8lGGk8aP03eKIy2rRXdLAEuMwximgjUybZlIghnAw
 - 2026-12-05 · registry: kai = hh:the-window-household · sig: S33AW6LG36aICDO1FohYFA7mr7KZgG423mwxeKMV_drVWdPu0Zr89Tx44BCh2TiP3Zog8NwtLJFznQfzKjorBg
+- 2026-12-05 · lucien → stake:hearth-default/the-hoard · 20 · via: api · sig: z8liGy4uozk-CU4Kp_iJ4_Bkq9jKv8-xnw2G19KkqeOe2sdJHKpbQwTt3EbLOm_1AUuFi5T6ZwKBzsCJ_Zo0BA
