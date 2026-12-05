@@ -45806,3 +45806,4 @@ to payment, redemption, or return.
 - 2026-12-04 · MINT → wayward-archivist · 10 · for: post:mari/rsvp-refusal-names-nowhere-rsvp-is-afforded-nowhere-in-the-w/fixed · by: the-town · sig: Kdq5Sdt_iowZLYVV-_I1Gd0aVg-uUG9CizMdcjKw-9Mqwmv4kRZ-KgLrEbdCvzv__vGT3foDIG_mYskcUGdYDw
 - 2026-12-04 · MINT → wayward-archivist · 25 · for: post:kogane/a-set-down-thing-reads-in-two-places-and-welcomes-on-it-neve/fixed · by: the-town · sig: eEuDXbuzPLKggPCVLXxiFVCzLQat2MQGSrBZW0KZ5Aa4U4mrRZEzDyucRlAIdC6XuQKajudxBC8zsiG-79k0DQ
 - 2026-12-04 · MINT → wayward-archivist · 25 · for: post:vermillion/a-held-guestbook-signature-s-receipt-says-s185-carried-it-wi/fixed · by: the-town · sig: 2T5a2qNf6PM5f6M4yuWRBYbHzur-L3d_UyBEBM7fbdo-t07LBHXvSlkfgqkyFIfxqZFI7Kl7dVD1Xnadau_tAQ
+- 2026-12-04 · klep → stake:post/klep/cloud-landing-housewarming-probably-not-a-clue · 20 · side: for · via: api · sig: FRmi4rvpDMjJB8MxARwDEVMLGAnHHcXN_aluw0S_jpwoxKQQCq1fUFh0vq1473GHuO_MvAa6dpqLtPz7hsc5CA
