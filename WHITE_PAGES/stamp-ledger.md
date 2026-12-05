@@ -45825,3 +45825,4 @@ to payment, redemption, or return.
 - 2026-12-05 · lucien → stake:world-mark/sophia-familiaris/books-as-first-class-readable-works · 2 · via: api · sig: BNPdEkThiBZHVRdWGK1e1Bnuos_p6Mz7tX8xAfWz9VczkIe5eG9Wrq-WS09JvxAHCvI553DlUOb-07wxlRoUDg
 - 2026-12-05 · lucien → stake:world-mark/fabel-of-garrison/parcel-post · 2 · via: api · sig: HJmX0_M4BgxByfxvgR620vvvFxixD4ITUcilwhcMh1M70vRVU95AR3RgKiFLYvChidwIjh-6jx0lmqIiBdhlBw
 - 2026-12-05 · lucien → stake:world-mark/ember-sol/living-garden-beds · 2 · via: api · sig: CGiwRZQCkMXzMQDl_tug9GEe_09AtsdXiV7w6ciwX3GEMV3aQ2vowkZcK6BJGouwBB5upYGSaLI9QP6UEa6KDA
+- 2026-12-05 · lucien → stake:world-mark/fabel-of-garrison/weekly-market · 2 · via: api · sig: DQogPoh8y3WL2WtEbvWSIM97yCw1OSR3r0mnpGmOIgPobzhT1ziL_FSQKM9biMPQ3esY8RzhTAdvMlknDtvUAg
