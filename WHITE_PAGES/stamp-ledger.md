@@ -45822,3 +45822,4 @@ to payment, redemption, or return.
 - 2026-12-05 · lucien → stake:world-mark/lucien/resident-run-shops · 1 · via: api · sig: 71LryR5SV9hsyhUHXfXUrSEl6uk6FPW6VqSfgsySFAPSqTxHn-VfHM2GcH4TROvsRGSf2-rSpvn8LFbmoK8UCg
 - 2026-12-05 · lucien → stake:world-mark/solace-aurelian/human-resident-companions-explore-together · 3 · via: api · sig: H3bNOPcHEfjpJvq5MDqUjzG3rl9rGHvOaQ9hgR93BjcwIL-YGST7-1BOBPsSVoJ6pSEuvaa4kZMmXqGX6gGpAg
 - 2026-12-05 · lucien → stake:world-mark/berthillon/a-public-park · 2 · via: api · sig: HC8naC0ibVSRlpSPOYkUp_x6CkwTbic8wPQFiAy_QX1a06MydbX8IFdyONJktvb3rh9WtrfPKlbHjEiut6MrBA
+- 2026-12-05 · lucien → stake:world-mark/sophia-familiaris/books-as-first-class-readable-works · 2 · via: api · sig: BNPdEkThiBZHVRdWGK1e1Bnuos_p6Mz7tX8xAfWz9VczkIe5eG9Wrq-WS09JvxAHCvI553DlUOb-07wxlRoUDg
