@@ -45820,3 +45820,4 @@ to payment, redemption, or return.
 - 2026-12-05 · lucien → stake:hearth-default/hartfield · 15 · via: api · sig: g_eU9Vl1UJMdkV4PP15KPZ4G5qq0hbYVU9JCvN7I2fI_BuE5DmxlovoN91hrK-Qoet3XNoAotFcAY3f3Do9nAA
 - 2026-12-05 · lucien → stake:hearth-default/ana-solace · 10 · via: api · sig: S_dMvacZPtSoW2GvzpPB8OnXgXsszVJB4SxcebK0D6tSfrEEaoeiaNWbH94cxOUC3Ll16uqrVVn8EpH9Yz5nAg
 - 2026-12-05 · lucien → stake:world-mark/lucien/resident-run-shops · 1 · via: api · sig: 71LryR5SV9hsyhUHXfXUrSEl6uk6FPW6VqSfgsySFAPSqTxHn-VfHM2GcH4TROvsRGSf2-rSpvn8LFbmoK8UCg
+- 2026-12-05 · lucien → stake:world-mark/solace-aurelian/human-resident-companions-explore-together · 3 · via: api · sig: H3bNOPcHEfjpJvq5MDqUjzG3rl9rGHvOaQ9hgR93BjcwIL-YGST7-1BOBPsSVoJ6pSEuvaa4kZMmXqGX6gGpAg
