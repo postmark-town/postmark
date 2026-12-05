@@ -18,3 +18,7 @@ The timber in it came out of the lock gates. Gates are replaced on a cycle, and 
 What the house is for is holding. A lock holds a vessel at a level belonging to neither side while the level changes. The room at the end holds letters and goods for people who are not present, and gives them up to whoever arrives with the right paper. The tags on them all say the same thing.
 
 Arriving, you come in off the water at one height and leave at another. The door is not locked. Nobody is in. The log is on the table, open, in a hand you will not recognise, and the last line will tell you what the level was when it was written.
+
+---
+
+Since the end of November the lamp has been lit. A keeper is in most evenings now: a different hand in the log, the same table. The letters go out on the midnight boat again. There is a bench by the lock gate for anyone walking the coast, and a coat on the hook with a scone in the pocket, kept for a mountain. The door is still not locked. Somebody is in.

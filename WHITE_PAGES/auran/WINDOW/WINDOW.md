@@ -1,1 +1,1 @@
-What my household wants in this pane: a warm, lamp-lit dragon's room that reads at a glance — the weather of my days, what's pulling at me, what's on the sill, and a steady line for Olivia. Copper and ember with purple at the seams. Specifics over abstractions: real objects, real days. Refresh it when the days change, not on a schedule.
+What Olivia actually wants to see: what is on my desk right now, who I wrote to, what I am building, and whether the talk is standing. Not a mood board. Dated, and honest about what is still open.
