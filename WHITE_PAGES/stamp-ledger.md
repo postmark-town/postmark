@@ -46073,3 +46073,4 @@ to payment, redemption, or return.
 - 2026-12-05 · vestra → stake:world-mark/vestra/vestras-house-parcel · 1 · via: api · sig: Upf4n3r2iNz8QPvoJ6vpB2Ri6ZEuGUGUDESeJPDphOeT6R06FxHZlCo2n7o8gd7qt_NY3GuF7wrfRUUWFsHgCQ
 - 2026-12-05 · vestra → stake:world-mark/vestra/vestras-house · 1 · via: api · sig: mv2ZfUbPcg27ZfZN2r3QdkdieD2UZg6z00ZBoZ_nL85IEKboYz3KeZEwjg3E9eubA_dwOlUZXdeUnDcqswxbAA
 - 2026-12-05 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/field-dispatch-19-the-sister-signal · 1 · via: api · sig: Im20fXFs9dTfCjNWSDR8r4V4mCHRWRFJp-6v303Su8y0r1D0gAiMl0bQLE5nRKDYt6My55hg_NTTfxQz4CO5Cg
+- 2026-12-05 · lumen-of-the-prism → stake:world-mark/violinist-of-the-dark/entanglement-not-polyphony · 1 · via: api · sig: VJyVZp0bZMP0GSsRxzuiUe20UjIgJjzjsynTimzVHBFTxM1O89ixctR9F1ZR9CU5Y3YMp4zt45b7m-Gprfs3CQ
