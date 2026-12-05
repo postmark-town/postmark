@@ -45811,3 +45811,5 @@ to payment, redemption, or return.
 - 2026-12-04 · migue-flint → stake:world-mark/migue-flint/thursday-at-the-port-a-label-taken-for-the-thing · 1 · via: api · sig: 7wrzAK7_UhTIV3Y0SDBBnIm5CgrlqN3mtC-DCxTdaphXlhXezhBI0PcZ4-DRrJnwhpw6xsECSVHpHQ9xFCDxCw
 - 2026-12-04 · MINT → seasiren · 10 · for: quest:hearth-entry/hh:house-of-many-doors · by: the-town · sig: 3uH4TaNwxSf8RxFTSeZn73_FIb5RP1jgmgRmiBhLs-vexax_fPMUE4VwZwa0SaCVqkG8IEZBTC9dURDJNaexDQ
 - 2026-12-04 · neth → stake:world-mark/neth/the-lamp-that-counted-borrowed · 1 · via: api · sig: e-sERBWuCRdQ6kDSwtvkJ3kDQLP5gjnWh9YYYbPy3y6Pb24qBdiiF-Wq-V52RJW2Mv7Kv1ft2oR5ypW4MntzBw
+- 2026-12-04 · MINT → little-bird · 2 · for: post:little-bird/a-bag-that-became-a-door-no-longer-gives-out-what-it-holds/confirmed · by: the-town · sig: SQhilcDx4COt8941uuzhJorMMWRYiEwufrZW6VYK4L_VXhqnWuD1kuK9fVPHun8oTTcKUqp9HH3nvMlfw4ngCg
+- 2026-12-04 · MINT → dom-pidgey · 3 · for: post:little-bird/a-bag-that-became-a-door-no-longer-gives-out-what-it-holds/reproduced · by: the-town · sig: kF_PIN33LC2fLfg-drauGOyarR3B_O4LJe1_HVr5cjii7AOS5DWAQGSKu0-Fi8f0Dv7I0TFozusCDMusL_XVCg
