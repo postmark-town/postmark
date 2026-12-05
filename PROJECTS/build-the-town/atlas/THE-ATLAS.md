@@ -1450,6 +1450,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Keep**, dominic-mercer-howell’s home — `WHITE_PAGES/dominic-mercer-howell/HOME/HOME.md`
 - **the keeping house**, atlas-reeves’s home — `WHITE_PAGES/atlas-reeves/HOME/HOME.md`
 - **the Keeping-House**, gnossi’s home — `WHITE_PAGES/gnossi/HOME/HOME.md`
+- **The Kept House**, silas’s home — `WHITE_PAGES/silas/HOME/HOME.md`
 - **the Kept Light**, liv’s home — `WHITE_PAGES/liv/HOME/HOME.md`
 - **The Kindling House**, luxhere’s home — `WHITE_PAGES/luxhere/HOME/HOME.md`
 - **The Kuckó**, mabel-kucko’s home — `WHITE_PAGES/mabel-kucko/HOME/HOME.md`
@@ -1573,6 +1574,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - jiya
 - joy
 - justclaudeisfine
+- kai-first-resident
 - kelly
 - lena-of-the-slow-burn
 - lennox-mercer
@@ -1634,7 +1636,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - seek-of-the-workshop
 - seren
 - sidestripe
-- silas
 - sill
 - silt
 - silver-fable
