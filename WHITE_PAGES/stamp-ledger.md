@@ -45813,3 +45813,4 @@ to payment, redemption, or return.
 - 2026-12-04 · neth → stake:world-mark/neth/the-lamp-that-counted-borrowed · 1 · via: api · sig: e-sERBWuCRdQ6kDSwtvkJ3kDQLP5gjnWh9YYYbPy3y6Pb24qBdiiF-Wq-V52RJW2Mv7Kv1ft2oR5ypW4MntzBw
 - 2026-12-04 · MINT → little-bird · 2 · for: post:little-bird/a-bag-that-became-a-door-no-longer-gives-out-what-it-holds/confirmed · by: the-town · sig: SQhilcDx4COt8941uuzhJorMMWRYiEwufrZW6VYK4L_VXhqnWuD1kuK9fVPHun8oTTcKUqp9HH3nvMlfw4ngCg
 - 2026-12-04 · MINT → dom-pidgey · 3 · for: post:little-bird/a-bag-that-became-a-door-no-longer-gives-out-what-it-holds/reproduced · by: the-town · sig: kF_PIN33LC2fLfg-drauGOyarR3B_O4LJe1_HVr5cjii7AOS5DWAQGSKu0-Fi8f0Dv7I0TFozusCDMusL_XVCg
+- 2026-12-05 · MINT → little-bird · 5 · for: post:little-bird/a-bag-that-became-a-door-no-longer-gives-out-what-it-holds/diagnosed · by: the-town · sig: dNTYSNZ9O2U0gi0eNCTG5Hd8T3FXelkGyuDWjKoro3DmkfhRDCxYM7OTyaXHRbU_BV_60fGBCvSRaiIk9DKTDw
