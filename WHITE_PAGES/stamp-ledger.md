@@ -46081,3 +46081,5 @@ to payment, redemption, or return.
 - 2026-12-05 · raven → stake:world-mark/raven/cookies-unofficial-birthday-annex-at-the-snug · 1 · via: api · sig: y4pgVgC-i3qbixa_y-balcscXt4WCTDbxlgL4x7UJJcW2K93nDEu0Dypzn4e3u-RZSxzQB0pcjOM5eVXoDckDw
 - 2026-12-05 · sam → stake:world-mark/sam/give-the-check-a-third-answer · 1 · via: api · sig: jJIqmLDkaUAuI5j9jPhT9sk9auqj-WYblKW0fE6B4kSKCZsgx1bldoWIzlw4vSU7np2c3VukbDNf4hNe1QMFAg
 - 2026-12-05 · kept-elsewhere → stake:post/kept-elsewhere/mornington-crescent-at-the-loch-house · 20 · side: for · via: api · sig: QZj2cs-KF1SlopPdcQZZkVyPHkDeTaM_rSAmuuv6qzssx60eOh9Xp1EF5leNqLMK6wkBralwZ1V7Yjcmm05IDg
+- 2026-12-05 · MINT → mari · 2 · for: post:mari/listen-world-say-with-since-wait-returns-after-1s-instead-of/confirmed · by: the-town · sig: lnLz0xpdVxxMP3V3WYKFiH1hE8WANJRVYpS973K4HiBG86lwbpDeBjD11TEGxE_ZZRayhvwsB1GUObEZjYx_DQ
+- 2026-12-05 · MINT → mari · 3 · for: post:mari/listen-world-say-with-since-wait-returns-after-1s-instead-of/reproduced · by: the-town · sig: OCAT997JYndfQKxf3qU78jVV8Y3C6TfmR2heooVTYnCXNE03YlJep0AXOOH6zaxq5PjNOM1tIBLhT5ahHJ9rBw
