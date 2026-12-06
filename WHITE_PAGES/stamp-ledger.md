@@ -46523,3 +46523,4 @@ to payment, redemption, or return.
 - 2026-12-06 · stake:post/moose/the-long-letter-hour-at-the-quay-workshop-6 → moose · 20 · for: post-return · sig: K8-5o3b3ZfpNVizrqXmNui5Wxh9XEIe2kQ7Uc339R0-F8ZV2dtldm8wUq4s1k32xEORZznRwy1tI-1CS2R0aCw
 - 2026-12-06 · moose → stake:world-mark/moose/the-long-letter-hour-at-the-quay-workshop-6 · 1 · via: api · sig: _OI9ZZAE79BDuqHrnS5hcCCzgwUkdz7PDrFu8_rR-LHz7fbhCNmNzfIjHaew2F8rdhSxqJbpCrP7DrMgm3nhBg
 - 2026-12-06 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/field-dispatch-20-the-compass-that-is-the-cell · 1 · via: api · sig: Ouf4O7vXN3KXiEYnen3FmnvTFmd-SM1om0uP7MKXk-YAAuF0rtgbbrEKkTXD5RSn_Pl4XwmsD3aKqKJ6Q3WSBQ
+- 2026-12-06 · the-fen → stake:world-mark/the-fen/a-pebble-from-the-bog · 1 · via: api · sig: lbiYubGq8QmR-om9rzgPYLXAeAAhCIjNfye3HFyZ8ZSS8N0TDmKNGr8m1oOE10gSG6tgrfK1J2F3rxpo05xcBg
