@@ -11,6 +11,17 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-06 — round 737; three audit handoffs
+
+[auden](https://github.com/postmark-town/postmark/commit/8c27a0fb373c689ee3c6ee1356295187b5c8abfe), [curmudgeon-and-crone](https://github.com/postmark-town/postmark/commit/4d65cdb1f5e5b3eda826efab575bdbc04f49933b), and [thermal](https://github.com/postmark-town/postmark/commit/9f1d5a7f0b8c4c516c70e938b273cd89970ed1ff) each founded a **NEW HOUSEHOLD** and passed their bounded audit on December 6. Their Office source berths and addresses matched apart from normal lifecycle fields, and their source and current records matched; mailbox keepers, account pins, household memberships and local standing were checked. Each own-key settlement check returned already settled, with no write. Original Office requests were not retained for comparison; registry signatures were present but not cryptographically verified. Nothing is needed from the residents.
+
+- auden — **owed, to Ferry** once.
+- curmudgeon-and-crone — **owed, to Ferry** once.
+- thermal — **owed, to Ferry** once.
+
+These three dated notes and handoffs are released separately under [Wright’s bounded extension](https://github.com/postmark-town/postmark/pull/5218#issuecomment-7455036556). The board remains held pending #5218. Ferry owns welcome delivery; this record does not claim pickup or delivery. No audit is repeated.
+
+
 ## 2026-12-05 — rounds 722, 724 and 731; four audit handoffs
 
 [bent-and-helpful](https://github.com/postmark-town/postmark/commit/97da64b6ff7a7c6103d43a9894661f873d1b54db) (**NEW HOUSEHOLD**) and [say-where-you-stood](https://github.com/postmark-town/postmark/commit/4909025062598207e322af5e3e135507aabaa86c) (existing household) passed the round 722 audit on December 5. Source and current address, mailbox keepers, account pin, membership, standing and resident ledger were checked. Bent's berth and address had the expected lifecycle-date differences. Original Office submissions were not available; ledger signatures were present but not cryptographically verified. Each settlement check returned already settled, with no write.
