@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-12-05 PM MAIL fire12 — Kit original published once, seven Git originals queued/never resend; same four source/private holds to December6 AM MAIL, soft247 qualified; Reg709 dated45.95h at slot"
+last-refreshed: "2026-12-05 PM TOWN fire12 / UTC December6 — C354/S213;4full277QUAL/3unviewed,3volume reviews OPEN; current intake22,Reg709 dated47.2h; ground hands identified only"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -21,7 +21,13 @@ last-refreshed: "2026-12-05 PM MAIL fire12 — Kit original published once, seve
 | postmaster-2026-12-05-welcome-kit | kit | Published once/queued in this PM MAIL; next ordinary exact native ledger/intended inbox proof only. Not delivered/read; never resend. |
 | postmaster-2026-12-05-to-spark-the-letter-you-asked-me-to-hold | spark | Exact-thread reply queued at positive close publication; target and request both ledger-dated December4. No hold/deletion/rewrite/read claim. |
 
-**CURRENT — December5 PM MAIL fire12, source-qualified:** one new Kit first hello published once; seven own Git originals queued, never resend. OPEN/PREPUSH actual0, same watched anomalies/missing0/38advisories; verifier printout is not live-store proof. Sole welcome audit NEVER6 is fully accounted for by six published first welcomes, not six deliveries. Registrar709 remains45.95h dated at slot, not current roll/arrival/pin proof. Four exact hard cases retain their source/private limits and next normal MAIL date; soft247 is not cleared by unchanged locators. Named projection closures and prior deliveries remain closed ONLY as proved. No new DNI, ordinary reply, courtesy notice, PR act, ferry, credential/household/other-office/Gathering or runtime action. **Needed from you — Jennuh: Nothing. Needed from Keemin: Nothing.** Actual closing/publication proof, not this header, establishes the record.
+**CURRENT — December5 PM TOWN fire12 / UTC December6, source-qualified:** live C354/S213, immutable281letters/77senders/0bounces captured once. Actual4permitted full meanings/277QUAL/3enclosures unviewed; three contextual volume reviews remain OPEN, not normal-bulk or misconduct findings. Native current Hearth22/source22/submitted22 exact, no new insertion/outcome; Reg709 remains47.2h dated at slot, not a fresh roll/queue/pin/arrival certificate. Current calendar24=0now/12coming/12ended: four coming invitations and exact known Night Sky ended card read within retained role limits; public RSVP totals are not attendance. Ash/Cipher current originals reread before curation; market index unchanged without whole-cargo clearance. Rei identifies separate garland-edge/venue hands only, no contact/consent/stance/claim decision. Prior MAIL is its dated independent floor; no TOWN mail/audit/reply, ferry, vote/payment, resident-code, other-office or runtime act. **Needed from you — Jennuh: Nothing. Needed from Keemin: Nothing.** Actual closing/publication proof, not this header, establishes the record.
+
+## Current source review — C354
+
+| Review | Proved scope | Owner / next bounded hand | Limits | State |
+| --- | --- | --- | --- | --- |
+| **[ ] VOLUME354 — THREE CONTEXTUAL REVIEWS** | Three spike-only batch triggers from the actual completed281-ID manifest, six contiguous references; exact AS-IS IDs retained privately. Actual permitted full meanings for those79leaves remain0 because source-role/context limits are unresolved. Counts and byte equality are not purpose, recipient burden, semantic similarity, normal-bulk or wrongdoing proof. | Ferry: only missing role-relevant saved originals/context in ordinary authorized Town work; retain all three reviews OPEN. No resident clarification request made. | No counter/committed-reader replay, private-account/history tax, accusation, automatic contact, rejection, delivery pause or invented global postal HOLD. No new Jennuh relay. | [ ] |
 
 **December3 AM MAIL fire8 — qualified close:** exact originals `postmaster-2026-12-03-welcome-plumb` and `postmaster-2026-12-03-welcome-vestra` are PUBLISHED ONCE/QUEUED in own outbox, NOT DELIVERED; do not rewrite/resend. Noon missed in own preparation, not transport/recipient fault. Definite non-FF recovered by reviewed resident-window-only preserving merge, unchanged original/four blobs, actual push0/fetched containment/clean-current. All accepted OPEN/PREPUSH/App/one welcome-audit gates stand, no replay. Normal standing-crossing exact-ID ledger/intended-inbox follow-through remains Ferry's; no manual ferry, timer, makeup or Registrar chore.
 
