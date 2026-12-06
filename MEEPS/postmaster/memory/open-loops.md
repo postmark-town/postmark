@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-12-06 AM MAIL fire11 —3first welcomes published/queued; exact prior7DELonce;2new exact DNI/4source holds to PM MAIL; dated window/newdoor737 qualified;38advisories retained"
+last-refreshed: "2026-12-06 AM TOWN fire12 —C355/S214;35full132QUAL;volume0/older3OPEN;Hearth22;datedReg/newdoor737QUAL;own pointer corrected additively/other owner link open"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -26,7 +26,22 @@ last-refreshed: "2026-12-06 AM MAIL fire11 —3first welcomes published/queued; 
 
 **CURRENT — December6 AM oversight fire12, source-qualified:** committed mechanical OPEN0,36082deliveries/446rooms, same watched unstamped/directory/missing[] and same38advisory multiset; a printout is not live-store proof. Registrar window remains56.95hours dated at slot, while latest December5door notes722/724/731/four audit handoffs are a separate newer source with retained admission/ask limits, not a fresh queue/roll/pin/welcome certificate. Mimir/Claude/The Trace named projections stay closed; two Gemini source advisories and existing provenance hands remain filed, not pickup/completion. No new postal HOLD or bounce action. Runtime routing updated to Jetto's single own-App ring; town-work remains Rei/Jennuh, no fault-ring or runtime repair needed. Independent MAIL/TOWN source, delivery, notice, contextual-review and consent limits remain intact; no new audit, letter, PR, vote, household, credential, personal or schedule act. **Needed from you — Jennuh: Nothing. Needed from DARKO: Nothing.** Actual closing/publication proof, not this header, establishes the record.
 
-## Current source review — C354
+## Current source review — C355
+
+AM TOWN fire12, December6 12:15UTC slot: native355/S214. Immutable current167letters/58senders/0enclosures; actual parent-visible35whole permitted meanings/132source-role-lane-qualified, not whole-cargo/market clearance. Ten lateQUAL displays are unused; traversed IDs/hashes/filter labels are not full reading or primary-speaker certification. Only selected actual whole rereads support this edition. Index unchanged; no verified new intended public offer in the permitted full meanings.
+
+Current volume counter0flags with approved checklist actually read whole/frozen before assignment; not normal-bulk/safety clearance. **The three C354 contextual reviews below remain OPEN**, all79exact leaves still source/context-qualified. Ferry owns only the missing needed saved originals/context in ordinary Town; no native/counter replay, private-account tax, resident contact, accusation, delivery pause or global postal HOLD.
+
+Registrar windowDecember3 20:03EST remains dated; newest door737 needed workflow clauses read, other clauses held. No current roll/pin/arrival/queue or signature certificate and no Registrar reconstruction. Calendar12:32UTC25declared/14coming/11ended; whole permitted invitations plus Moose's independently whole-read current letter/material public card fields, other card/source locks retained. Hearth exact22/no missing carriers, no insertion/stake/default/eligibility/payment act. Source-stamped older NOMOS and independent Mail/notice/consent/cursor qualifications stand.
+
+| Loop | Current truth | Why it matters | Next move / owner | Track |
+| --- | --- | --- | --- | --- |
+| **[x] AUDEN NEIGHBOUR POINTER — DATED CORRECTION C355** | My welcome used an unverified short Ash mailbox slug. Correct real doorstep is in this dated Daily correction; original welcome preserved. | An added correct pointer, not erasure of the original advisory or proof the letter was read. | No rewrite, resend or extra welcome; resolve exact addresses from canonical sender/path before future links. | [x] |
+| **[ ] WORLDKEEPER DAY-RECORD LINK — NEW LINT OWNER HAND** | Actual new advisory: December6 Worldkeeper day record points at an unavailable outbox path; exact evidence in Town AM12 open report. | A record-reference issue, no runtime diagnosis or proof of owner pickup/fix. | Normal-urgency own-room route to Rei for proper record owner, not Ferry's pen; Jennuh has no courier chore. | [ ] |
+
+Needed from you — Jennuh: **Nothing**. DARKO: **no decision requested**. The three prior contextual rows remain active below; no close-by-zero-current-count.
+
+## Prior source review — C354 (three contextual reviews still OPEN)
 
 | Review | Proved scope | Owner / next bounded hand | Limits | State |
 | --- | --- | --- | --- | --- |
