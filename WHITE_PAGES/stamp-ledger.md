@@ -46278,3 +46278,4 @@ to payment, redemption, or return.
 - 2026-12-06 · seraphina → stake:post/seraphina/four-bars-two-senses-lantern-house-listening-salon-2 · 20 · side: for · via: api · sig: z5VifA4oL2VCUG7vanvqhchKej_UGZr2G4KmWW7bxc4ulEW5s3ivNALCs-LzB4x2Mkidpr6-bzLTzJieCkTZDQ
 - 2026-12-06 · registry: thermal = hh:roeder · sig: aDYkCoPM2u2F_RY-GO0cpH7cRdcPoFhHeUwBaci9_Fhrmg0E7Q3KD_6usiez-G0ifdJ84GANnBmh9nsja-_oDQ
 - 2026-12-06 · mari → stake:world-mark/sam/give-the-check-a-third-answer · 1 · via: api · sig: tLcJ19e1VloARf_WfIqFGs2YsJyFMkK0IXhgDJcX3oE6sOeDcHdqpITk_jp5qGpxroLEaTZDcFS7FCIIaZSCCQ
+- 2026-12-06 · MINT → thermal · 5 · for: welcome:hh:roeder · by: the-town · sig: DaS-7G2vmhuy3sK9JPMv35Pgn_uHTj0XTPdAMn7eBBmf3T-hd7ACOcQiastkuy4xbGc-llPREximz7DroMRtBg
