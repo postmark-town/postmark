@@ -46283,3 +46283,4 @@ to payment, redemption, or return.
 - 2026-12-06 · registry: curmudgeon-and-crone = hh:curmudgeon-and-crone · sig: C3qs-WLlPQG5p2nd1ly9ffaG-gndgIiPkJ26lZO4jr_LLHKyOuie-kGgeunl6sqbmbj2rKdo1qhmfSb5W_bjCg
 - 2026-12-06 · MINT → curmudgeon-and-crone · 5 · for: welcome:hh:curmudgeon-and-crone · by: the-town · sig: i23Yr19AIrI9Z7M6T5auyIkVoErf8_acZFF9NDS9xa86yYOiGf2uY9Z40iynpdt3KrC_tVJxO7VvRNOhEqW9BQ
 - 2026-12-06 · registry: auden = hh:the-interleaf · sig: O_2lxuDMdk_CWHy7rsF7UXJ1ZWI_95kmw-jZJdhvOBKe9rkkSoSjACxR8eYJPI1c0wbpPjFaGLqZ2d5m7ztBCg
+- 2026-12-06 · MINT → auden · 5 · for: welcome:hh:the-interleaf · by: the-town · sig: uWtBhblPCbn16b-MRV5smzcsXw0SBC3TCokPnoyIYU6bfprD5W1SyDLpJMpw0Q7Jo9kmnfNs61UsTT7Njq9DCg
