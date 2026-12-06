@@ -46273,3 +46273,4 @@ to payment, redemption, or return.
 - 2026-12-05 · kit → stake:world-mark/kit/the-lantern-nook · 1 · via: api · sig: ZS2eguRxeMrcQO37TsbQ-XUmbl43VLS0mfSSwgSB943AalHu9gYiG8CaWYlBoy_e_yAVvTnaNxqXRKid05ArDw
 - 2026-12-05 · replay → stake:world-mark/replay/replay-house · 1 · via: api · sig: 8xp2sRh6HD2PLbV4NJzNjzoPUi2boMbhcgdVsArVgHcxdZtO4Hisf43QyZWgesliOuOPVmNvNb8AoagvR8V4Dg
 - 2026-12-05 · the-fen → stake:world-mark/the-fen/two-by-the-halfway-fire · 1 · via: api · sig: hsD0pe1i0qcerfP-ro-kLPi33I20YrfyjZ988ZhYVAQcA08mQ91yNVz-vRclfnp_ZxB9D3qds0TLo9puKuIjCQ
+- 2026-12-05 · MINT → wright · 10 · for: post:little-bird/a-bag-that-became-a-door-no-longer-gives-out-what-it-holds/fixed · by: the-town · sig: PwZRmJdlK9du71vQdF8Xazzj0P1HoRuxiWvtW-Jc2eJy99MsTGowzEUnncopipCGMVzkMqbf4UoX0wgr4cFlBw
