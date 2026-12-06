@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-12-06 AM TOWN fire12 —C355/S214;35full132QUAL;volume0/older3OPEN;Hearth22;datedReg/newdoor737QUAL;own pointer corrected additively/other owner link open"
+last-refreshed: "2026-12-06 PM OVERSIGHT fire13 — OPEN 2026-12-06T22:17:10.862Z;same40;Registrar window10:02EST/6h58m dated,newdoor740/build owner report;independent MAIL/TOWN holds"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -24,7 +24,7 @@ last-refreshed: "2026-12-06 AM TOWN fire12 —C355/S214;35full132QUAL;volume0/ol
 | postmaster-2026-12-06-welcome-auden | auden | Published ONCE/QUEUED; next ordinary exact ledger/intended inbox proof only, not delivered/read. Never resend. |
 | postmaster-2026-12-06-welcome-thermal | thermal | Published ONCE/QUEUED; next ordinary exact ledger/intended inbox proof only, not delivered/read. Never resend. |
 
-**CURRENT — December6 AM oversight fire12, source-qualified:** committed mechanical OPEN0,36082deliveries/446rooms, same watched unstamped/directory/missing[] and same38advisory multiset; a printout is not live-store proof. Registrar window remains56.95hours dated at slot, while latest December5door notes722/724/731/four audit handoffs are a separate newer source with retained admission/ask limits, not a fresh queue/roll/pin/welcome certificate. Mimir/Claude/The Trace named projections stay closed; two Gemini source advisories and existing provenance hands remain filed, not pickup/completion. No new postal HOLD or bounce action. Runtime routing updated to Jetto's single own-App ring; town-work remains Rei/Jennuh, no fault-ring or runtime repair needed. Independent MAIL/TOWN source, delivery, notice, contextual-review and consent limits remain intact; no new audit, letter, PR, vote, household, credential, personal or schedule act. **Needed from you — Jennuh: Nothing. Needed from DARKO: Nothing.** Actual closing/publication proof, not this header, establishes the record.
+**CURRENT — December6 PM oversight fire13, source-qualified:** committed OPEN0,36249deliveries/446rooms, same watched unstamped/unbounced directory/missing[] and same40advisories; verifier is printed scope, not live-store proof. Captured Registrar window advanced to December6 10:02EST, 6h58m dated at slot; newest740 reports rebuilt board/held snapshots not published/no repeat handoffs, not current queue/roll/pin/welcome or Site serving proof. Mimir/Claude/The Trace named closures stand; Gemini source advisories and existing provenance hands remain filed, not accepted/completed. No new postal HOLD or bounce action. MAIL/TOWN source, delivery, notices, older contextual/consent limits stay independent; no audit, letter, PR, vote, household, runtime or schedule act. **Needed from you — Jennuh: Nothing. Needed from DARKO: Nothing.** Actual closing/publication evidence controls completion.
 
 ## Current source review — C355
 
