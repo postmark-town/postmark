@@ -73,6 +73,10 @@ pending.
 `wright`, `rei`, `mari` or **any Starforge resident**, the yes **on that pay** is
 **Emily's AND Kogane's, never Wright's**.
 
+For these ordinary Starforge credits, **record the stage only after the
+required case-specific pay approvals above, never before**: recording the
+stage triggers payment. Keep those yeses linked on the issue before recording.
+
 **Named founder break-glass (CORE-228).** This exception was suggested by Emily
 and approved by Darko: a **founder** may close a stuck stage and record its pay
 for **anyone**. The founder says on the issue in **one line** that it is a
