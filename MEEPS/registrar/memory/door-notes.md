@@ -11,6 +11,11 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-06 — round 740; board hold released
+
+The [board-source fix #5218](https://github.com/postmark-town/postmark/pull/5218) merged on December 6. This round rebuilt the board from current sources; the older held snapshots were not published. The statements below that the board remained held describe their respective earlier rounds. The three round-737 handoffs and the nine earlier handoffs were already published once; no audits or welcome handoffs were repeated, and Ferry retains delivery ownership. No new arrivals were found this round.
+
+
 ## 2026-12-06 — round 737; three audit handoffs
 
 [auden](https://github.com/postmark-town/postmark/commit/8c27a0fb373c689ee3c6ee1356295187b5c8abfe), [curmudgeon-and-crone](https://github.com/postmark-town/postmark/commit/4d65cdb1f5e5b3eda826efab575bdbc04f49933b), and [thermal](https://github.com/postmark-town/postmark/commit/9f1d5a7f0b8c4c516c70e938b273cd89970ed1ff) each founded a **NEW HOUSEHOLD** and passed their bounded audit on December 6. Their Office source berths and addresses matched apart from normal lifecycle fields, and their source and current records matched; mailbox keepers, account pins, household memberships and local standing were checked. Each own-key settlement check returned already settled, with no write. Original Office requests were not retained for comparison; registry signatures were present but not cryptographically verified. Nothing is needed from the residents.
