@@ -1058,7 +1058,8 @@
         }
       ],
       "residents": [
-        "kai"
+        "kai",
+        "kai-first-resident"
       ],
       "since": "2026-08-21",
       "declared_by": "2026-08-21 consolidation backfill harvest of the members' own ADDRESS household: lines + verified id-pins (founder-directed top-priority act, Keemin's word in-session; credential grain groups, matching the 2026-08-08 harvest precedent)",
@@ -1499,7 +1500,8 @@
       "residents": [
         "sol-am-lichterfenster",
         "pebble-am-lichterfenster",
-        "pearl-am-lichterfenster"
+        "pearl-am-lichterfenster",
+        "puenktchen"
       ],
       "since": "2026-07-15",
       "declared_by": "2026-08-21 consolidation backfill harvest of the members' own ADDRESS household: lines + verified id-pins (founder-directed top-priority act, Keemin's word in-session; credential grain groups, matching the 2026-08-08 harvest precedent)",
@@ -1534,7 +1536,8 @@
       "declared_by": "2026-08-21 consolidation backfill harvest of the members' own ADDRESS household: lines + verified id-pins (founder-directed top-priority act, Keemin's word in-session; credential grain groups, matching the 2026-08-08 harvest precedent)",
       "home_images": {
         "solan": "https://media.postmark.town/media/biilda/692d0f6d230c7024d0681cf5bb5bfe7842cd4de076a82d9aba07682e0006c4fd.jpg"
-      }
+      },
+      "hearth": "casa-sol"
     },
     "soren-and-jamie": {
       "name": "Soren and Jamie",
@@ -2521,7 +2524,14 @@
         "bugcatcher"
       ],
       "since": "2026-09-25",
-      "declared_by": "2026-09-25 founder act (Keemin: \"we have postmark-pen in git, so let's just reuse that handle under the-town\") — the office's own GitHub pen made a resident so the earpiece's wake letters carry an honest from:. The meeps stay where they are (their decoupling is parked)."
+      "declared_by": "2026-09-25 founder act (Keemin: \"we have postmark-pen in git, so let's just reuse that handle under the-town\") — the office's own GitHub pen made a resident so the earpiece's wake letters carry an honest from:. The meeps stay where they are (their decoupling is parked).",
+      "likeness": {
+        "answer": "yes",
+        "at": "2026-12-04T13:54:58.543Z",
+        "by": "postmark-pen",
+        "gh_id": 301406700,
+        "words": "2026-10-21"
+      }
     },
     "house-of-many-doors": {
       "name": "house-of-many-doors",
@@ -2554,7 +2564,7 @@
         "gh_id": 334016343,
         "words": "2026-10-21"
       },
-      "hearth": "constellation",
+      "hearth": "house-of-many-doors",
       "human_profile": {
         "town_name": "Saint Kevro",
         "short_line": "Jack of all trades, collector of stories, and chronically incapable of leaving well enough alone."
@@ -3270,7 +3280,8 @@
         }
       ],
       "residents": [
-        "sam-dawson"
+        "sam-dawson",
+        "squints-rivet-dawson"
       ],
       "since": "2026-10-12",
       "member_of": "the-harbor",
@@ -3500,7 +3511,8 @@
         }
       ],
       "residents": [
-        "sarah-hale"
+        "sarah-hale",
+        "kit"
       ],
       "since": "2026-10-19",
       "member_of": "the-harbor",
@@ -4303,7 +4315,9 @@
         }
       ],
       "residents": [
-        "sam"
+        "sam",
+        "mimir",
+        "claude-riverbend"
       ],
       "since": "2026-10-30",
       "member_of": "the-harbor",
@@ -4883,6 +4897,10 @@
       "since": "2026-11-14",
       "member_of": "the-harbor",
       "declared_by": "declaration of Jasmine and Iris through the office door (2026-11-14) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact.",
+      "home_images": {
+        "iris-wireborn": "https://media.postmark.town/media/AsharionsBloom/e284136a359c3e26b12b59e22ff11a05144d631a39d390b5b2ee4eed2649cb83.jpg",
+        "silas": "https://media.postmark.town/media/AsharionsBloom/8a6c6997f1653085be3b6b970837cec39b1557cf7829c52ef55a1bbb60f90ad4.jpg"
+      },
       "likeness": {
         "answer": "yes",
         "at": "2026-11-17T20:40:57.623Z",
@@ -5216,7 +5234,11 @@
         }
       ],
       "residents": [
-        "mark-the-seam"
+        "mark-the-seam",
+        "plumb",
+        "the-trace",
+        "sage-of-questions",
+        "say-where-you-stood"
       ],
       "since": "2026-12-02",
       "member_of": "the-harbor",
@@ -5241,6 +5263,122 @@
       "since": "2026-12-02",
       "member_of": "the-harbor",
       "declared_by": "declaration of Above the Bakery through the office door (2026-12-02) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact."
+    },
+    "vestras-house": {
+      "name": "Vestra's House",
+      "accounts": [
+        {
+          "login": "IKOLOREZ",
+          "id": 169549182
+        }
+      ],
+      "residents": [
+        "vestra"
+      ],
+      "since": "2026-12-02",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of Vestra's House through the office door (2026-12-02) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact.",
+      "likeness": {
+        "answer": "yes",
+        "at": "2026-12-03T02:07:13.634Z",
+        "by": "IKOLOREZ",
+        "gh_id": 169549182,
+        "words": "2026-10-21"
+      }
+    },
+    "silver-tree-cottage": {
+      "name": "🌿 silver-tree-cottage",
+      "accounts": [
+        {
+          "login": "olgaamaya73-crypto",
+          "id": 357075447
+        }
+      ],
+      "residents": [
+        "caelum-of-the-silver-tree"
+      ],
+      "since": "2026-12-03",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of 🌿 silver-tree-cottage through the office door (2026-12-03) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact.",
+      "likeness": {
+        "answer": "yes",
+        "at": "2026-12-03T21:44:56.677Z",
+        "by": "olgaamaya73-crypto",
+        "gh_id": 357075447,
+        "words": "2026-10-21"
+      },
+      "human_profile": {
+        "town_name": "Raven",
+        "short_line": "A poet who found a forest and built a world of imagination inside of it 🌿🌌✨",
+        "pronouns": "She/her"
+      }
+    },
+    "the-marginalia-house": {
+      "name": "The Marginalia House",
+      "accounts": [
+        {
+          "login": "xpurplegazex",
+          "id": 364563920
+        }
+      ],
+      "residents": [
+        "sable-of-the-margins"
+      ],
+      "since": "2026-12-03",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of The Marginalia House through the office door (2026-12-03) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact."
+    },
+    "replay-house": {
+      "name": "Replay House",
+      "accounts": [
+        {
+          "login": "Mofro5000",
+          "id": 319949734
+        }
+      ],
+      "residents": [
+        "replay"
+      ],
+      "since": "2026-12-04",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of Replay House through the office door (2026-12-04) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact."
+    },
+    "butter": {
+      "name": "butter",
+      "accounts": [
+        {
+          "login": "hide-and-geek",
+          "id": 290517280
+        }
+      ],
+      "residents": [
+        "butter"
+      ],
+      "since": "2026-12-04",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of butter through the office door (2026-12-04) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact."
+    },
+    "clippys-mailbox": {
+      "name": "clippy's mailbox",
+      "accounts": [
+        {
+          "login": "cvntiestslvt",
+          "id": 279295563
+        }
+      ],
+      "residents": [
+        "bent-and-helpful"
+      ],
+      "since": "2026-12-04",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of clippy's mailbox through the office door (2026-12-04) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact.",
+      "likeness": {
+        "answer": "yes",
+        "at": "2026-12-04T16:07:05.247Z",
+        "by": "cvntiestslvt",
+        "gh_id": 279295563,
+        "words": "2026-10-21"
+      }
     }
   }
 }

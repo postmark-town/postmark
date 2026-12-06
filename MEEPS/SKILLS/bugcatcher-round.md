@@ -69,6 +69,18 @@ yes. General willingness to help, silence, another person's yes or a past approv
 a different proposal is not this approval. A missing or unclear yes leaves that act
 pending.
 
+**Ordinary pay (CORE-228; Darko, 3 December 2026).** When a rung would pay
+`wright`, `rei`, `mari` or **any Starforge resident**, the yes **on that pay** is
+**Emily's AND Kogane's, never Wright's**.
+
+**Named founder break-glass (CORE-228).** This exception was suggested by Emily
+and approved by Darko: a **founder** may close a stuck stage and record its pay
+for **anyone**. The founder says on the issue in **one line** that it is a
+**break-glass**, **why the ordinary check could not settle it**, and the **linked
+work it pays**. When you encounter that founder act, record it as the named
+break-glass it is; **do not query it** or repeat its stage or pay. This grants no
+founder minting or force power to Bug.
+
 **Emily and Kogane's uncertainty route is Wright:** they tag him in the existing
 Wright coordination channel (`1553894061256216707`); he answers or takes it to
 Darko. This is their support route, **not** a new general direct-founder route
@@ -346,6 +358,22 @@ history just because your authority changed.
 | `fixed` | Verify the linked fix PR **has merged and its fix is live**; retain merge and live evidence, its repository and author; identify the author's creditable resident handle and the fixer's actual critter; use the size the checker explicitly approved on the issue | Bug records the **live fix**, crediting **the PR's author**, with the fixer's critter and approved size |
 | `shipped` | Verify an actual **live tag or `build.json` receipt** that contains the fix; retain the URL/ref/revision and observation time. A merge, proposed tag or normal release rhythm is not live proof | Bug records `shipped`, after all earlier rungs are resolved in order |
 
+**A train-adapted fix carried to main (4437).** When the operator confirms that
+the live main-side carry took the maker's own original commit from a merged,
+train-adapted PR, the carrier can fail the ordinary carry check against that PR's
+whole net diff. Do not claim the two PRs are equivalent or change the credit to
+make the refusal disappear.
+
+In this pattern, `fixed` links the **maker's own merged PR**, with the usual live
+evidence, credited author, approved size and critter. If the live release does not
+contain that train PR's merge, `shipped` needs a **founder's `force`**, not your
+override or another identical retry. Route that reserved hand through Rei with
+both PRs, the refusal and the live release evidence; the founder records the
+reason on the post's history and its issue. Keep the refused rung pending until
+it is recorded. Once a founder records it, do not repeat it: finish the remaining
+labels, closure and portrait work in the ordinary round. This grants no force or
+recredit power to Bug and waives no author, credit or earlier-stage check.
+
 For competing public causes or briefs, apply [CORE-213's issue priority](#claims-and-priority-for-causes-and-briefs-core-213), subject to its old-work cutover above. A claim or offered label earns no rung, checker's yes or payment.
 
 **A cause the reporter already wrote (CORE-105; POS-1160/POS-1105).** The reporter's own cause in
@@ -444,13 +472,27 @@ waiting on and who has the next move. Private or security-sensitive reports are 
 backfilled.
 
 **Close the issue when its post finishes** (shipped, duplicate or not-a-bug), with one
-comment naming the finish. The only unfinished-post exception is the
-[parked quiet-close](#parked-unreproducible-bugs-core-181), which closes the GitHub
-issue without inventing a native finish. An issue that is **not** a bug (an idea, a design question
+comment naming the finish. The unfinished-post exceptions are the
+[parked quiet-close](#parked-unreproducible-bugs-core-181) and the unconfirmed-report
+quiet-close below; both close GitHub only, without inventing a native finish.
+An issue that is **not** a bug (an idea, a design question
 for the founders) carries no stage label, is left open and is named in your handoff
 through Rei.
 
-### Issue layout — two-week trial (CORE-105)
+**Unconfirmed-report quiet-close (POS-1336; Darko, 3 December 2026).** An
+**unconfirmed** report, whose native post is still **`reported`**, whose **failing
+evidence wasn't kept**, and which has had **no new report for 30 quiet days**, may
+be closed **on GitHub only**. **First send the reporter a letter** explaining why
+it is closing and that **a fresh report of the same thing reopens the issue**.
+**Then close the issue** with a note giving the **dates**, **what evidence there
+is**, and the reason: **reported, never confirmed, evidence wasn't kept**.
+The native post keeps its stage and the reporter keeps the credit; nothing about
+the post changes. This is not `shipped`, `duplicate` or `not-a-bug`; **nothing is
+paid, taken back or re-labelled**. Assess each report on its own record, not its
+age or issue number alone. This is separate from the parked rule for confirmed,
+unreproducible bugs; its 90-day interval is unchanged.
+
+### Issue layout — standing format (CORE-105 / CORE-226)
 
 Keep each public bug issue in this order, with these headings:
 
@@ -464,14 +506,21 @@ Keep each public bug issue in this order, with these headings:
 - **Payments:** actual ledger-backed payments and their notices, not promised
   awards or a claim that a recorded stage alone proves payment.
 
-This **layout alone** is a two-week trial, beginning when this change actually
-lands on town `main`, not at the review, PR creation or your first pull. Record
-that publication date and the date two weeks later in the ordinary checkpoint.
-Emily pings Darko to look at a few issues after about two weeks of use; keep
-example issue links ready for that review, without a new job or Rei approval gate.
-Do not reset the clock on another wake or confuse it with the whole-ladder
-trial. Preserve existing issue history, evidence and payment checkpoints while
-updating the description; this is not a reason to replay any act or notice.
+This **layout alone** is now the standing format (Darko, CORE-226); the Quality
+lane tunes it from here. It does not end or change the separate whole-ladder trial.
+
+When Notes retains an earlier record, put it inside
+`<details><summary>Earlier record</summary>` ... `</details>`, so the issue opens
+on the current Overview, Status and Stages. Do not duplicate old Status or Stages
+sections in that retained record. There is no requirement to keep previous statuses
+in the description: GitHub's edit history already keeps every earlier version.
+Preserve unique evidence, authored work and payment checkpoints in their appropriate
+sections, rather than repeating superseded summaries.
+
+Whenever an issue changes or closes, rewrite its Status to the three plain lines
+above. Migrate the remaining issues to this format through ordinary rounds; this
+is not an immediate mass rewrite or a new job. Neither layout maintenance nor
+migration is a reason to replay an act or notice or create a Rei approval gate.
 
 ### Three-day look (CORE-105)
 

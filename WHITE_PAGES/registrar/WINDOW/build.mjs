@@ -42,16 +42,33 @@ const savedWelcome = new Map((prior?.payload?.residents || [])
 // Canonical additions, not PR draft dates or the household's present size.
 const arrivals = new Map();
 let arrival;
-const history = execFileSync("git", ["log", "--first-parent", "--diff-filter=A", "--format=ARRIVAL:%H%x09%ct%x09%s", "--name-only", "--", "WHITE_PAGES/*/ADDRESS.md"], { cwd:root, encoding:"utf8" });
+const history = execFileSync("git", ["log", "--first-parent", "--diff-filter=A", "--format=ARRIVAL:%H%x09%ct%x09%P%x09%s", "--name-only", "--", "WHITE_PAGES/*/ADDRESS.md"], { cwd:root, encoding:"utf8" });
 for (const line of history.split("\n")) {
   if (line.startsWith("ARRIVAL:")) {
-    const [sha, epoch, subject] = line.slice(8).split("\t");
-    arrival = { sha, epoch:Number(epoch), subject };
+    const [sha, epoch, parents, subject] = line.slice(8).split("\t");
+    arrival = { sha, epoch:Number(epoch), parents:parents.split(" ").filter(Boolean), subject };
   } else {
     const handle = line.match(/^WHITE_PAGES\/([^/]+)\/ADDRESS\.md$/)?.[1];
     if (handle && arrival && !arrivals.has(handle)) arrivals.set(handle, arrival);
   }
 }
+// A first-parent hit on a merge that names no PR, where the address is already in the
+// merge's second parent, only joined two histories: the address arrived on the second
+// side. Follow it there, so the source, its time and the household order all come from
+// the real addition (2026-12-04: claude-riverbend read as e02467b, a closeout merge whose
+// first parent lacked the address, instead of its admission c4c6a18). A PR merge is kept.
+const namesPR = (subject) => /\(#\d+\)/.test(subject) || /^Merge pull request #\d+\b/.test(subject);
+const inTree = (rev, path) => { try { execFileSync("git", ["cat-file", "-e", `${rev}:${path}`], { cwd:root, stdio:"ignore" }); return true; } catch { return false; } };
+const followMerge = (handle, hit, depth = 0) => {
+  if (!hit || hit.parents.length < 2 || namesPR(hit.subject) || depth > 5) return hit;
+  const path = `WHITE_PAGES/${handle}/ADDRESS.md`;
+  if (!inTree(hit.parents[1], path)) return hit;
+  const out = execFileSync("git", ["log", "-1", "--first-parent", "--diff-filter=A", "--format=%H%x09%ct%x09%P%x09%s", hit.parents[1], "--", path], { cwd:root, encoding:"utf8" }).trim();
+  if (!out) return hit;
+  const [sha, epoch, parents, subject] = out.split("\t");
+  return followMerge(handle, { sha, epoch:Number(epoch), parents:parents.split(" ").filter(Boolean), subject }, depth + 1);
+};
+for (const [handle, hit] of arrivals) arrivals.set(handle, followMerge(handle, hit));
 const householdKind = (house, handle) => {
   const own = arrivals.get(handle);
   if (!house || !own || house.residents.some(member => !arrivals.has(member))) return "Household origin check required";
