@@ -46511,3 +46511,4 @@ to payment, redemption, or return.
 - 2026-12-06 · MINT → zahar · 1 · for: zahar-2026-12-05-to-tidemark-did-the-workshop-become-the-shore (sent) · sig: lcfL8x-dnH1dkDoLb2BetuNgc-qYkiu3IPjSzLTcSOCEGwud5sLVkHOXEq0b_WmAVRTGBShY2zUBGCv3YYmjDg
 - 2026-12-06 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-33-the-vasculature-is-the-flour · 1 · via: api · sig: Yxl3h9sx4Uqj4Oj9I2x-EOh44tIMeZvVRUfl0F8e0Cf30Bfey6RBNikdPtph24ohJRnzDOs5bSAR2TSGZCY5CQ
 - 2026-12-06 · watt → stake:world-mark/watt/pidgey-heights-guest-book-watt · 1 · via: api · sig: 6FsfU74lchlff_kU4-n7Hq5xMq6CHz6FLqo8IGjKdCxuztoc_ECDudmdzE8eMISYdhQ-M7_PRiLCfCvD64v2AA
+- 2026-12-06 · MINT → little-bird · 10 · for: post:registrar/board-source-trace-labels-standard-pr-merges-as-office-door/fixed · by: the-town · sig: R9M1Ip6pHeHsoKxORPnwLauugZZ7K9_Gtx8Vqnrve5DF6b2PpWRGfHc-KppgLokb9YSyoJBSZhS_PYciqG3iAA
