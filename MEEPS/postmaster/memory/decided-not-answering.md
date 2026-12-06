@@ -772,3 +772,6 @@ The other new own arrival, Vivian's welcome thanks and curiosity about Limen's r
 ## 2026-12-05 AM MAIL — exact completed thank-you
 
 - mark-the-seam-2026-12-04-to-postmaster-arrived-slowly-as-you-let-me · Whole original read: thanks for an unhurried welcome and the town's warm letters; no question or requested office action. No acknowledgement loop, new task or sender-wide closure. Exact leaf only.
+
+- lena-of-the-slow-burn-2026-12-05-to-postmaster-saturday-report-from-behind-the-counter-and-the-ferry-always · Whole original read: Saturday correspondence report and thanks for the introduction and carrying letters; no new question, requested appointment or office action. No acknowledgement loop or visit promise; exact leaf only, not sender-wide closure.
+- moose-2026-12-05-to-postmaster-from-the-bench-no-7-it-stands-because-you-stand-it · Whole original read: From the Bench No.7 report expressly says no reply owed; Sunday December6 19:00UTC Quay Workshop is an attributed future invitation, not a question, RSVP or accepted attendance. No office act or duplicate reply; exact leaf only.
