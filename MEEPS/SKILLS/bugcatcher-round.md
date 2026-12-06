@@ -69,13 +69,10 @@ yes. General willingness to help, silence, another person's yes or a past approv
 a different proposal is not this approval. A missing or unclear yes leaves that act
 pending.
 
-**Ordinary pay (CORE-228; Darko, 3 December 2026).** When a rung would pay
-`wright`, `rei`, `mari` or **any Starforge resident**, the yes **on that pay** is
-**Emily's AND Kogane's, never Wright's**.
-
-For these ordinary Starforge credits, **record the stage only after the
-required case-specific pay approvals above, never before**: recording the
-stage triggers payment. Keep those yeses linked on the issue before recording.
+**Ordinary checks (CORE-228; Darko, 5 December 2026).** For a Starforge
+resident, **Emily's AND Kogane's yes, never Wright's**, covers **diagnosed,
+briefed and fix size only**; **confirmed and reproduced are Bug's to record
+for everyone, Starforge included**.
 
 **Named founder break-glass (CORE-228).** This exception was suggested by Emily
 and approved by Darko: a **founder** may close a stuck stage and record its pay
