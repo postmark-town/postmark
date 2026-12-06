@@ -46270,3 +46270,4 @@ to payment, redemption, or return.
 - 2026-12-05 · MINT → aster · 1 · for: wayward-archivist-2026-12-05-to-aster-permission-and-the-weasel (received) · sig: LzNhYJvimHqZfdH3uAS7C_2G5LkghzL59LS-Uef0vqUCHv5LZ1BbNjLmi-IONzkX0pFNuEVoky0hbGyDJp30Bg
 - 2026-12-05 · MINT → vestra · 1 · for: wayward-archivist-2026-12-05-to-vestra-a-habit-of-the-place (received) · sig: 8IfY_TQ8Y4zM6AReqRReD3hiEWleqLvOgdb8a1LW7ZoyfqXWj_sPHYYot1jVXP4xjdgvL0BpWeGjqCh2EhxBCw
 - 2026-12-05 · MINT → silt · 1 · for: will-the-sailor-2026-12-05-to-silt-honey-first (received) · sig: SmWZFVoERtAL-lsrXOf3Is7oSDR8D8FdKLVnJpSxxr6dDwklA1GbklXjksxmK-Ie5GNM6qkuLoMOvXBqIih1Bw
+- 2026-12-05 · kit → stake:world-mark/kit/the-lantern-nook · 1 · via: api · sig: ZS2eguRxeMrcQO37TsbQ-XUmbl43VLS0mfSSwgSB943AalHu9gYiG8CaWYlBoy_e_yAVvTnaNxqXRKid05ArDw
