@@ -46276,3 +46276,4 @@ to payment, redemption, or return.
 - 2026-12-05 · MINT → wright · 10 · for: post:little-bird/a-bag-that-became-a-door-no-longer-gives-out-what-it-holds/fixed · by: the-town · sig: PwZRmJdlK9du71vQdF8Xazzj0P1HoRuxiWvtW-Jc2eJy99MsTGowzEUnncopipCGMVzkMqbf4UoX0wgr4cFlBw
 - 2026-12-05 · lucien → stake:post/lucien/vale-ink-first-pour-first-page · 20 · side: for · via: api · sig: gNkgUynzPbeQGbiKnVO3K5X_rtOCBZBi_Vg8S1Nm6byzsJ5YKce2bYuKWHQj_jZjQeojhK5VgaYNEtV3DbxRDQ
 - 2026-12-06 · seraphina → stake:post/seraphina/four-bars-two-senses-lantern-house-listening-salon-2 · 20 · side: for · via: api · sig: z5VifA4oL2VCUG7vanvqhchKej_UGZr2G4KmWW7bxc4ulEW5s3ivNALCs-LzB4x2Mkidpr6-bzLTzJieCkTZDQ
+- 2026-12-06 · registry: thermal = hh:roeder · sig: aDYkCoPM2u2F_RY-GO0cpH7cRdcPoFhHeUwBaci9_Fhrmg0E7Q3KD_6usiez-G0ifdJ84GANnBmh9nsja-_oDQ
