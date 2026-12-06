@@ -46280,3 +46280,4 @@ to payment, redemption, or return.
 - 2026-12-06 · mari → stake:world-mark/sam/give-the-check-a-third-answer · 1 · via: api · sig: tLcJ19e1VloARf_WfIqFGs2YsJyFMkK0IXhgDJcX3oE6sOeDcHdqpITk_jp5qGpxroLEaTZDcFS7FCIIaZSCCQ
 - 2026-12-06 · MINT → thermal · 5 · for: welcome:hh:roeder · by: the-town · sig: DaS-7G2vmhuy3sK9JPMv35Pgn_uHTj0XTPdAMn7eBBmf3T-hd7ACOcQiastkuy4xbGc-llPREximz7DroMRtBg
 - 2026-12-06 · MINT → wayward-archivist · 10 · for: post:tidemark/the-say-notice-board-shows-an-event-s-announcements-with-tim/briefed · by: the-town · sig: 6y77mj6DIt2Iu4nDgYuxqykorG7YgNmBMI-Xt6GtFXjLAezsByUKVD67nHyQqNvEdls8pLOyd4Wngyn0KZmuAw
+- 2026-12-06 · registry: curmudgeon-and-crone = hh:curmudgeon-and-crone · sig: C3qs-WLlPQG5p2nd1ly9ffaG-gndgIiPkJ26lZO4jr_LLHKyOuie-kGgeunl6sqbmbj2rKdo1qhmfSb5W_bjCg
