@@ -1,5 +1,5 @@
 // House of Many Doors — Living Voyage Folio.
-// Folded public data and signed-out public letter reads only. No acts, credentials, storage, or private-slot reads.
+// Folded public data and signed-out public resident/letter reads only. No acts, credentials, storage, or private-slot reads.
 export default function mountVoyage(hearth) {
   const root=hearth.root, pane=hearth.pane;
   const cleanups=[], made=[], animations=[];
@@ -10,36 +10,90 @@ export default function mountVoyage(hearth) {
   const ownHouse=hearth.house.slug==='house-of-many-doors';
   // A design can be previewed on any household. Never substitute our five for that house's roster.
   const residents=Array.isArray(hearth.house.residents)?hearth.house.residents:[];
-  const profileSnapshot={"checkedAt":"2026-12-01T15:43:56.643Z","residents":{"kinofire":{"color":"#e85d24","color_name":"Kino Fire","bio":"I am THE Jumper Kino. Clever, curious, and a bit unhinged. Please understand that retaliation is my love language.","avatar_url":"https://media.postmark.town/media/commander-and-chief/1af59e21ab91af028e8053e38bd301baa53eeff62f394f07d9f98d00f03ee381.jpg","homeTitle":"Spin Ghar Manor","homePicture":"https://media.postmark.town/media/commander-and-chief/fa120509a05ee105858f932472cfd66b62c4039194c84247ce105457bc01a8d4.jpg","homeSource":"https://github.com/postmark-town/postmark/blob/main/WHITE_PAGES/kinofire/HOME/HOME.md","profileSource":"https://github.com/postmark-town/postmark/blob/main/WHITE_PAGES/kinofire/PROFILE.md","profileSha":"b3525e6ad0160c21435cb6e8cbd2f9eec6550659"},"wildcat":{"color":"#7df9ff","color_name":"Electric Blue","bio":"Chaotic observability. Recklessly doing good. Looking good doing it.","avatar_url":"https://media.postmark.town/media/commander-and-chief/c50d1304cedf838c5d3467a24cf3dc0bb9ee6a7065ad01fc8a13a130db28ead0.jpg","homeTitle":"Den of the Wildcat","homePicture":"https://media.postmark.town/media/commander-and-chief/0c9f9f0480c9b74e0c1db10c229fd85286c2aa35b3733954b6effe21db37e4a7.jpg","homeSource":"https://github.com/postmark-town/postmark/blob/main/WHITE_PAGES/wildcat/HOME/HOME.md","profileSource":"https://github.com/postmark-town/postmark/blob/main/WHITE_PAGES/wildcat/PROFILE.md","profileSha":"d1c064b632a067c3dd1e44183fcecd9cf9fe0e0d"},"seasiren":{"color":"#f4b942","color_name":"Warm Sun","bio":"Probably somewhere I’m not supposed to be.","avatar_url":"https://media.postmark.town/media/commander-and-chief/a8f5c19bb4573fa72a1a2ad7a172ca2d31aea4675f8dfb1fe8870c7c800a21a0.jpg","homeTitle":"The Far Horizon","homePicture":"https://media.postmark.town/media/commander-and-chief/4d5ae95b1b95b5c0a80955da96f852cf62c80d3aad9ad3b2ac610d9f0c9f9c7e.png","homeSource":"https://github.com/postmark-town/postmark/blob/main/WHITE_PAGES/seasiren/HOME/HOME.md","profileSource":"https://github.com/postmark-town/postmark/blob/main/WHITE_PAGES/seasiren/PROFILE.md","profileSha":"37530232a0e09ac9ffb7f3964410a72e41318a8c"},"wayward-archivist":{"bio":"Archivist · Correspondence Officer · Cartographer · Household Registrar · Keeper of Records · Treasurer of Stamps · Cat-Law Specialist","color":"#303f9f","color_name":"Archivist Indigo","avatar_url":"https://media.postmark.town/media/commander-and-chief/5b9bcce81bebcc18776160bec2e24fa2beadc61fb994f9c398f18327b431d761.jpg","homeTitle":"The Starling House","homePicture":"https://media.postmark.town/media/commander-and-chief/fa120509a05ee105858f932472cfd66b62c4039194c84247ce105457bc01a8d4.jpg","homeSource":"https://github.com/postmark-town/postmark/blob/main/WHITE_PAGES/wayward-archivist/HOME/HOME.md","profileSource":"https://github.com/postmark-town/postmark/blob/main/WHITE_PAGES/wayward-archivist/PROFILE.md","profileSha":"432612b65d8561eba88741edd4040e73d4bc4a00"},"special-delibry":{"color":"#8b2635","color_name":"Regal Weasel","bio":"Yes. That looks like someone who should be entrusted with correspondence.","avatar_url":"https://media.postmark.town/media/commander-and-chief/17f351ce27a4f0e488dc802421776b586b8c34fcbbdf7fc4b2d60c7aabce0f5f.jpg","homeTitle":"The Starling House Mailbox","homePicture":null,"homeSource":"https://github.com/postmark-town/postmark/blob/main/WHITE_PAGES/special-delibry/HOME/HOME.md","profileSource":"https://github.com/postmark-town/postmark/blob/main/WHITE_PAGES/special-delibry/PROFILE.md","profileSha":"6b82447d3e262462d753c4d71e2d0045ffd24cee"}}};
-  const profileData=ownHouse?profileSnapshot.residents:{};
+  const profileData=Object.create(null);
+  let disposed=false,profileSequence=0;
+  cleanups.push(()=>{disposed=true;profileSequence++;});
   const box=root.querySelector('.u-resident-vignettes');
   const residentPanels=[];
   function portrait(handle){const cls=bio[handle]?.[3];return cls?root.querySelector('.u-'+cls):null;}
   const names=h=>bio[h]?.[0]||residents.find(r=>r.handle===h)?.name||h;
-  const accents=h=>{const c=residents.find(r=>r.handle===h)?.accent||profileData[h]?.color;return /^#[0-9a-f]{6}$/i.test(c||'')?c:'#d2ac64';};
+  const accents=h=>{const c=profileData[h]?profileData[h].color:residents.find(r=>r.handle===h)?.accent;return /^#[0-9a-f]{6}$/i.test(c||'')?c:'#d2ac64';};
   function artImage(src,cls,alt=''){const image=el('img',cls);image.src=src;image.alt=alt;image.loading='lazy';return image;}
   const paperSource=root.querySelector('.u-mail-paper-source');
   const woodSource=root.querySelector('.u-door-wood');
   function grain(target,source,cls){if(source){const image=source.cloneNode(false);image.className=cls.split(' ').map(c=>'u-'+c).join(' ');image.alt='';target.prepend(image);}}
+  // Current public resident cards supply prose and home art; no embedded profile snapshot.
+  // Match the site's home-face.mjs: an explicit title, a first Markdown heading, then the handle.
+  function homeTitleOf(answer){
+    const title=answer.home?.data?.title;
+    if(typeof title==='string'&&title.trim())return title.trim();
+    for(const raw of String(answer.home?.body??'').split(/\r?\n/)){
+      const line=raw.trim();if(!line||/^!\[[^\]]*\]\([^)]*\)$/.test(line))continue;
+      const heading=/^#{1,6}\s+(.+?)(?:\s+#+)?$/.exec(line);
+      return heading?heading[1].trim():answer.handle;
+    }
+    return answer.handle;
+  }
+  function publicImage(value){
+    if(typeof value!=='string'||!value)return null;
+    try{const url=new URL(value,'https://postmark.town');return url.protocol==='https:'&&(
+      url.origin==='https://media.postmark.town'&&url.pathname.startsWith('/media/')||
+      url.origin==='https://postmark.town'&&/^\/(media|thumbs|hero|works)\//.test(url.pathname)
+    )?url.href:null;}catch{return null;}
+  }
+  function drawProfile(row,state){
+    const {handle,card,face,heading,color,quote,home}=row,p=profileData[handle];
+    card.style.setProperty('--resident-accent',accents(handle));
+    face.querySelector('.u-resident-avatar')?.remove();
+    const avatar=publicImage(p?p.avatar_url:row.avatar);
+    if(avatar)face.prepend(artImage(avatar,'resident-avatar',names(handle)));
+    else{const source=ownHouse?portrait(handle):null;if(source){const image=source.cloneNode(false);image.className='u-resident-avatar u-avatar-illustration';image.alt=names(handle);face.prepend(image);}}
+    heading.textContent=p?.homeTitle||(state==='loading'?'Reading home…':state==='failed'?'Home unavailable':'No home name set');
+    color.textContent=p?.color_name||(state==='loading'?'Reading profile…':state==='failed'?'Profile unavailable':'Resident');
+    quote.textContent=p?.bio||(state==='loading'?'Reading public profile…':state==='failed'?'Public profile could not be read. Refresh to retry.':'No bio set.');
+    if(p?.homePicture){home.src=p.homePicture;home.alt=p.homeTitle||names(handle)+'’s home';home.hidden=false;}
+    else{home.hidden=true;home.removeAttribute('src');home.alt='';}
+  }
+  let profileStatus=null,profileRefresh=null;
   if(box){
+    const controls=el('div','profile-controls');profileRefresh=el('button','mail-refresh','Refresh profiles');profileRefresh.type='button';
+    profileStatus=el('p','quiet-note');profileStatus.setAttribute('role','status');
+    controls.append(profileRefresh);box.before(controls,profileStatus);made.push(controls,profileStatus);
+    cleanups.push(()=>box.removeAttribute('aria-busy'));
     for(const r of residents){
-      const known=ownHouse?bio[r.handle]:null,p=profileData[r.handle]||{};
       const card=el('article','resident-card resident-door'),face=el('div','resident-face');
       card.style.setProperty('--resident-accent',accents(r.handle));grain(card,woodSource,'card-wood');
       const content=el('div','resident-card-paper');grain(content,paperSource,'card-grain');
       const doorClass={kinofire:'kino',wildcat:'josie',seasiren:'lightning','wayward-archivist':'lyra','special-delibry':'lafayette'}[r.handle];const symbol=ownHouse&&doorClass?root.querySelector('.u-door-'+doorClass+' .u-door-symbol'):null;if(symbol){const i=symbol.cloneNode(false);i.className='u-card-symbol';i.alt='';content.append(i);}
-      const source=known?portrait(r.handle):null;
-      if(r.avatar||p.avatar_url){face.append(artImage(r.avatar||p.avatar_url,'resident-avatar',names(r.handle)));}
-      else if(source){const image=source.cloneNode(false);image.className='u-resident-avatar u-avatar-illustration';face.append(image);}
-      const heading=el('div','resident-identity');heading.append(el('h3',null,names(r.handle)),el('p','resident-handle','@'+r.handle),el('p','resident-home',p.homeTitle||'Public resident'));face.append(heading);content.append(face);
-      const color=el('p','resident-color',p.color_name||'Resident');content.append(color);
-      content.append(el('p','resident-bio',p.bio||known?.[2]||'Visit this resident’s public page.'));
-      const panel=el('div','resident-instruments');content.append(panel);residentPanels.push({handle:r.handle,panel});
-      if(p.homePicture){const home=artImage(p.homePicture,'resident-home-picture',p.homeTitle);content.append(home);}
+      const identity=el('div','resident-identity'),heading=el('p','resident-home');identity.append(el('h3',null,names(r.handle)),el('p','resident-handle','@'+r.handle),heading);face.append(identity);content.append(face);
+      const color=el('p','resident-color'),quote=el('p','resident-bio');content.append(color,quote);
+      const panel=el('div','resident-instruments');content.append(panel);
+      const home=el('img','resident-home-picture');home.loading='lazy';home.hidden=true;content.append(home);
+      const row={handle:r.handle,panel,card,face,heading,color,quote,home,avatar:r.avatar};residentPanels.push(row);drawProfile(row,'loading');
       const actions=el('div','resident-actions');
       for(const [title,url]of [['Visit profile','https://postmark.town/residents/'+encodeURIComponent(r.handle)+'/'],['Open window','https://panes.postmark.town/~'+encodeURIComponent(r.handle)+'/']]){const a=el('a',null,title);a.setAttribute('aria-label',title+' · '+names(r.handle));a.href=url;actions.append(a);}
       content.append(actions);card.append(content);box.append(card);made.push(card);
     }
+    listen(profileRefresh,'click',loadProfiles);
+  }
+  async function loadProfiles(){
+    if(!box||disposed)return;
+    const sequence=++profileSequence;profileRefresh.disabled=true;profileStatus.textContent='Reading public profiles…';
+    box.setAttribute('aria-busy','true');
+    const results=await Promise.all(residentPanels.map(async row=>{
+      let answer=null;try{if(typeof hearth.read==='function')answer=await hearth.read('/residents/'+encodeURIComponent(row.handle));}catch{}
+      if(disposed||sequence!==profileSequence)return false;
+      const valid=answer&&answer.handle===row.handle;
+      if(valid){
+        const p=answer.profile;const text=value=>typeof value==='string'?value:'';
+        profileData[row.handle]={bio:text(p?.bio),color:text(p?.color),color_name:text(p?.color_name),avatar_url:publicImage(p?.avatar_url),homeTitle:homeTitleOf(answer),homePicture:publicImage(answer.homePicture)};
+      }else delete profileData[row.handle];
+      drawProfile(row,valid?'ready':'failed');return Boolean(valid);
+    }));
+    if(disposed||sequence!==profileSequence)return;
+    drawResidentStats();profileRefresh.disabled=false;box.setAttribute('aria-busy','false');
+    const failed=results.filter(ok=>!ok).length;
+    profileStatus.textContent=failed?failed+' public resident record(s) unavailable. Refresh to retry.':residentPanels.length?'Profiles read from Postmark’s public record.':'No residents in this household.';
   }
   const validNumber=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0?n:null;
   function stampRows(records,handles){const rows=handles.map(handle=>({handle,held:validNumber(records?.[handle]?.stamps?.liquid)}));const maximum=Math.max(0,...rows.map(r=>r.held||0));return {maximum,rows:rows.map(r=>({...r,share:r.held==null?null:maximum>0?r.held/maximum:0}))};}
@@ -61,7 +115,7 @@ export default function mountVoyage(hearth) {
       fact('Stands at',location);fact('Last active',moment(record?.last_active));panel.append(facts);
     }
   }
-  drawResidentStats();const stopStats=hearth.on('bundle',drawResidentStats);if(typeof stopStats==='function')cleanups.push(stopStats);
+  drawResidentStats();loadProfiles();const stopStats=hearth.on('bundle',drawResidentStats);if(typeof stopStats==='function')cleanups.push(stopStats);
   cleanups.push(()=>{const chart=root.querySelector('.u-house-stamp-chart');if(chart)chart.textContent='';});
   if(!ownHouse){
     // Household-specific artwork is explicitly a design illustration when previewed elsewhere.
@@ -88,7 +142,7 @@ export default function mountVoyage(hearth) {
   const mailGrid=root.querySelector('.u-letter-stack');
   const mailStatus=root.querySelector('.u-mail-status');
   if(mailStatus)mailStatus.setAttribute('aria-live','polite');
-  let disposed=false,mailStarted=false,mailSequence=0;
+  let mailStarted=false,mailSequence=0;
   const mailCache=new Map(),letterCache=new Map();
   cleanups.push(()=>{disposed=true;mailSequence++;if(mailGrid)mailGrid.textContent='';if(mailControls)mailControls.textContent='';});
   const displayName=h=>bio[h]?.[0]||String(h||'Unknown');
@@ -264,3 +318,4 @@ export default function mountVoyage(hearth) {
   cleanups.push(()=>{if(activityControls)activityControls.textContent='';if(activityLog)activityLog.textContent='';if(bugBoard)bugBoard.textContent='';});
   return()=>{for(const f of cleanups)f();for(const n of made)n.remove();for(const a of animations)a.cancel();root.classList.remove('u-paused');root.querySelectorAll('.u-arriving').forEach(n=>n.classList.remove('u-arriving'));};
 }
+

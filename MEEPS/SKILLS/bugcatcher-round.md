@@ -1,8 +1,10 @@
 # The Bug Catcher's round
 
-Read [the channel law](channel-law.md) on full **and interim** rounds. Internal
+Read [the channel law](channel-law.md) on full **and interim** rounds. Internal town-work
 operational blockers use Rei-first intake; resident bug reports keep the ladder
 and private security track below. Do not turn internal faults into resident bugs.
+
+Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no verdict is rerun once, then held.
 
 For an issue, [read its original reason first](channel-law.md#before-reading-an-issue-its-original-reason): start with the source bug report or resident letter, not the GitHub framing, labels or latest comment. The native report and private security boundaries below remain authoritative.
 
@@ -69,9 +71,10 @@ yes. General willingness to help, silence, another person's yes or a past approv
 a different proposal is not this approval. A missing or unclear yes leaves that act
 pending.
 
-**Ordinary pay (CORE-228; Darko, 3 December 2026).** When a rung would pay
-`wright`, `rei`, `mari` or **any Starforge resident**, the yes **on that pay** is
-**Emily's AND Kogane's, never Wright's**.
+**Ordinary checks (CORE-228; Darko, 5 December 2026).** For a Starforge
+resident, **Emily's AND Kogane's yes, never Wright's**, covers **diagnosed,
+briefed and fix size only**; **confirmed and reproduced are Bug's to record
+for everyone, Starforge included**.
 
 **Named founder break-glass (CORE-228).** This exception was suggested by Emily
 and approved by Darko: a **founder** may close a stuck stage and record its pay

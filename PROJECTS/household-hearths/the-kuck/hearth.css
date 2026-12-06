@@ -1,0 +1,151 @@
+/* THE LANTERN — by the Kuckó. Release 3.2: HTML/CSS only. */
+:root {
+  --hx-ink: #eee3cc;
+  --hx-warm: #f1d6ae;
+  --hx-accent: #d6ad71;
+  --hx-glass: rgba(22, 23, 34, 0.82);
+  --hx-hair: rgba(214, 173, 113, 0.35);
+  --hx-coral: #e0846b;
+  --hx-ok: #9be29b;
+  --hx-paper: #f2e7d0;
+  --hx-paper-ink: #403126;
+  --hx-radius: 5px;
+}
+.lantern {
+  --ink:var(--hx-ink); --muted:#baafbd; --brass:var(--hx-accent); --violet:#a997ce;
+  --line:#705b46; --paper:var(--hx-paper); --paper-ink:var(--hx-paper-ink); --crossing-progress:.5;
+  box-sizing:border-box; color:var(--ink); background:radial-gradient(ellipse at 8% 22%,#302139 0%,transparent 36%), radial-gradient(ellipse at 90% 45%,#292b3b 0%,transparent 40%),#141722;
+  font: 15px/1.55 system-ui,sans-serif; padding:clamp(12px,2.5vw,30px); border:1px solid #66513c; border-radius:10px;
+  display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:start; gap:18px; max-width:1260px; margin:auto;
+}
+/* Box sizing is limited to elements we own; native slot internals retain the site's sizing. */
+.lantern .doorway,.lantern .room,.lantern .desk,.lantern .sign,.lantern .window-frame,.lantern .board,.lantern .desk-paper,.lantern .lamp,.lantern .ferry,.lantern .kettle,.lantern .cat {box-sizing:border-box}
+.lantern h1,.lantern h2,.lantern h3,.lantern p,.lantern ul {margin:0}
+.lantern p,.lantern ul {margin-top:.65em;margin-bottom:.65em}
+.lantern ul{padding-left:1.3em}
+.lantern hearth-house,
+.lantern hearth-residents,
+.lantern hearth-day,
+.lantern hearth-happened,
+.lantern hearth-windows,
+.lantern hearth-countdown,
+.lantern hearth-coming-up,
+.lantern hearth-ties,
+.lantern hearth-closer,
+.lantern hearth-marks,
+.lantern hearth-stamps,
+.lantern hearth-stamps-chart,
+.lantern hearth-stamps-went,
+.lantern hearth-map,
+.lantern hearth-around-town,
+.lantern hearth-town,
+.lantern hearth-posts,
+.lantern hearth-needs-you,
+.lantern hearth-mail {display:block;min-width:0;overflow-wrap:anywhere}
+.lantern a{color:var(--brass);text-underline-offset:3px} .lantern a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.lantern .doorway,.lantern .board-room,.lantern .desk,.lantern .threshold{grid-column:1/-1}
+.lantern .doorway {position:relative; min-height:350px; display:grid;place-items:center;overflow:hidden; border:1px solid #96774d; border-radius:160px 160px 6px 6px / 70px 70px 6px 6px; background:#191a31; padding:26px 12% 122px; text-align:center;}
+.lantern .scenery {position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;overflow:hidden;background:linear-gradient(#20223e 0%,#51445f 57%,#1b2c40 58%,#101b29 100%);pointer-events:none;}
+.lantern .scenery::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(circle at 13% 17%,#d8c4e7 0 1px,transparent 2px),radial-gradient(circle at 71% 12%,#e4d6e5 0 1px,transparent 2px),radial-gradient(circle at 51% 8%,#d8c4e7 0 1px,transparent 2px),radial-gradient(circle at 91% 25%,#d8c4e7 0 1px,transparent 2px),radial-gradient(ellipse at 80% 46%,#aa89a144,transparent 40%);}
+.lantern .moon {position:absolute;top:10%;right:13%;width:56px;aspect-ratio:1;border-radius:50%;background:#e4d3cd;box-shadow:0 0 36px #e6d0da65;opacity:.85;}
+/* Mountain silhouettes use paired gradients, not clipping paths. */
+.lantern .ridge {position:absolute;top:22%;right:0;bottom:32%;left:0;
+  background-image:linear-gradient(145deg,transparent 49%,#38354e 50%),linear-gradient(35deg,#38354e 49%,transparent 50%),linear-gradient(130deg,transparent 49%,#38354e 50%),linear-gradient(45deg,#38354e 49%,transparent 50%),linear-gradient(145deg,transparent 49%,#38354e 50%),linear-gradient(0deg,#38354e 0 17%,transparent 17%);
+  background-position:0 100%,26% 100%,33% 100%,60% 100%,80% 100%,0% 0%;
+  background-size:26% 65%,26% 65%,26% 97%,26% 97%,20% 76%,auto;
+  background-repeat:no-repeat; }
+ .lantern .ridge.near {top:38%;right:0;bottom:31%;left:0;position:absolute;background:
+  radial-gradient(ellipse at 0 100%,#252b41 0 55%,transparent 56%) 0 100%/54% 100% no-repeat,
+  radial-gradient(ellipse at 100% 100%,#252b41 0 63%,transparent 64%) 100% 100%/61% 100% no-repeat,
+  linear-gradient(0deg,#252b41 0 30%,transparent 30%); }
+.lantern .water {position:absolute;top:65%;right:0;bottom:0;left:0;background:repeating-linear-gradient(177deg,transparent 0 11px,#c5a9c513 12px 13px,transparent 14px 23px),radial-gradient(ellipse at 83% 0,#c5a8c84b,transparent 43%),linear-gradient(#27364c,#101c2a);background-size:100% 100%,100% 100%,100% 100%;animation:lantern-water 18s linear infinite;}
+.lantern .ferry {position:absolute;left:-28px;bottom:0;width:56px;height:12px;background:#11131d;border-radius:0 0 50% 45%;border-top:2px solid #826951;box-shadow:0 11px 10px -4px #e0ad6d55;transform-origin:center;animation:lantern-bob 4s ease-in-out infinite;}
+.lantern .ferry::before {content:"";position:absolute;left:11px;bottom:8px;width:29px;height:15px;background:repeating-linear-gradient(90deg,#302737 0 5px,#eac281 5px 11px,#302737 11px 14px);border:3px solid #272233;}
+.lantern .ferry::after {content:"";position:absolute;left:25px;bottom:22px;width:2px;height:10px;background:#4c3e48;}
+.lantern .lamp {position:absolute;top:43px;width:39px;height:53px;border:4px solid #85623b;border-radius:10px 10px 5px 5px;background:linear-gradient(90deg,#a86b31 0%,#ffdda1 21%,#ffefbe 50%,#f3b56b 76%,#916037);box-shadow:0 0 15px #f9bf77,0 0 75px 25px #e6a75255;z-index:1;pointer-events:none;animation:lantern-lamp-glow 5.2s ease-in-out infinite;}
+.lantern .lamp.left{left:5%}.lantern .lamp.right{right:5%;animation-delay:-2.6s;}
+.lantern .lamp::before {content:"";position:absolute;left:50%;top:-18px;margin-left:-21px;width:0;height:0;border-left:21px solid transparent;border-right:21px solid transparent;border-bottom:16px solid #a17a49;}
+.lantern .lamp::after {content:"";position:absolute;left:calc(50% - 2px);top:-49px;height:33px;width:4px;background:#75583f;box-shadow:0 60px 0 #75583f;}
+.lantern .sign{position:relative;width:min(100%,650px);padding:21px clamp(14px,4vw,42px);border:1px solid #c09b66;outline:1px solid #a1855f55;outline-offset:-6px;background:linear-gradient(125deg,#2c2025f5,#211f2cf2);box-shadow:0 15px 30px #08091299;}
+.lantern .above-door {font:600 .67rem/1.5 system-ui,sans-serif;letter-spacing:.21em;text-transform:uppercase;color:var(--brass);margin:0 0 12px;}
+.lantern .sign h1,.lantern .sign h2{font:400 clamp(2.2rem,5vw,4rem)/1.07 Georgia,serif;color:#fae8c8;letter-spacing:-.035em;margin:0;}
+.lantern .sign-line{font:italic 1rem/1.5 Georgia,serif;color:#e2ced1;max-width:36em;margin:12px auto 0;}
+.lantern .room,.lantern .desk {min-width:0;position:relative;padding:20px 22px;border:1px solid #6a5748;border-radius:5px;background:#22202c;overflow-wrap:anywhere;}
+.lantern .lintel {display:flex;align-items:center;gap:12px;margin:0 0 15px;padding-bottom:10px;border-bottom:1px solid #a3845860;}
+.lantern .lintel::before {content:"";width:7px;height:7px;flex:none;background:var(--brass);transform:rotate(45deg);box-shadow:0 0 10px #d9a66866;}
+.lantern .lintel h2{font:400 clamp(1.35rem,2.5vw,1.85rem)/1.15 Georgia,serif;color:#f1d6ae;letter-spacing:-.025em;}
+.lantern h3{font-size:.69rem;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin:1.1em 0 .45em;}
+.lantern .house-note,.lantern .desk-note {font:italic .9rem/1.55 Georgia,serif;color:var(--muted);margin:.8em 0 0;}
+.lantern .board-room{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:16px;background:linear-gradient(90deg,#33282b,#1a1b25 50%,#33282b);padding:13px 20px;}
+.lantern .board-room .lintel{margin:0;padding:0;border:0}.lantern .board-room .lintel h2{font-size:1.25rem}.lantern .board-room h3{margin:0 0 4px}.lantern .board-room .house-note{grid-column:1/-1;text-align:center;margin:0;font-size:.8rem;}
+.lantern .board {padding:10px 14px;text-align:center;background:linear-gradient(#13121b 49%,#745d4144 50%,#101019 51%);border:1px solid #9a794c;border-radius:4px;color:#f6d39a;font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;box-shadow:0 3px 7px #0007 inset;}
+.lantern .front-room {background:radial-gradient(ellipse at 85% 5%,#5a394748,transparent 55%),linear-gradient(155deg,#2f2337,#25212c);padding-bottom:128px;grid-column:span 7;align-self:stretch;}
+.lantern .counter {position:absolute;bottom:0;left:0;right:0;height:48px;background:repeating-linear-gradient(0deg,transparent 0 13px,#150e1644 14px 15px),linear-gradient(90deg,#3b2925,#70503a,#3a2625);border-top:3px solid #be986a;pointer-events:none;}
+.lantern .kettle {position:absolute;bottom:49px;right:32px;width:43px;height:33px;background:radial-gradient(ellipse at 31% 25%,#f0d093,#a67d3e 58%,#59412a);border:1px solid #d7ad6a;border-radius:49% 49% 35% 35%;}
+.lantern .kettle::before {content:"";position:absolute;left:7px;top:-18px;width:26px;height:22px;border:4px solid #ad854d;border-bottom:0;border-radius:50% 50% 0 0;}
+.lantern .kettle::after {content:"";position:absolute;right:-13px;top:4px;width:17px;height:8px;background:linear-gradient(#e2bf80,#97703e);border:1px solid #a47c49;border-radius:2px 4px 3px 2px;transform:rotate(-34deg);}
+.lantern .steam {position:absolute;right:49px;bottom:99px;width:7px;height:19px;border-left:2px solid #e8d1ba66;border-radius:50%;transform:rotate(17deg);animation:lantern-steam 5s ease-in-out infinite;}
+@keyframes lantern-steam{0%,100%{opacity:.15;transform:translateY(3px) rotate(17deg)}50%{opacity:.8;transform:translateY(-5px) rotate(-12deg)}}
+.lantern .cat {position:absolute;bottom:49px;left:28px;width:62px;height:23px;border-radius:55% 60% 35% 40%;background:#77727c;box-shadow:inset 0 -5px #4a4653;}
+.lantern .cat::before {content:"";position:absolute;left:-6px;bottom:3px;width:24px;height:21px;background:#87818a;border-radius:46% 48% 50% 45%;box-shadow:inset 0 -3px #6b6572;}
+.lantern .cat-ear {position:absolute;z-index:1;left:-4px;bottom:21px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:11px solid #87818a;transform:rotate(-18deg);}
+.lantern .cat-ear-right {left:8px;transform:rotate(18deg);}
+.lantern .cat-eye {position:absolute;z-index:2;left:0;bottom:12px;width:6px;height:3px;border-bottom:1px solid #494451;border-radius:0 0 50% 50%;}
+.lantern .cat-eye-right {left:10px;}
+.lantern .cat-nose {position:absolute;z-index:2;left:7px;bottom:8px;width:3px;height:2px;border-radius:50%;background:#a98a91;}
+.lantern .cat::after {content:"";position:absolute;right:-13px;bottom:0;width:32px;height:12px;border:5px solid #77727c;border-top:0;border-left:0;border-radius:0 0 14px 0;}
+.lantern .window-room {background:linear-gradient(155deg,#393044,#222330);grid-column:span 5;align-self:stretch;}
+.lantern .window-frame {position:relative;border:8px solid #69503e;border-radius:100px 100px 3px 3px / 55px 55px 3px 3px;box-shadow:0 0 0 1px #bb9460,inset 0 0 22px #0008,0 6px 0 #382821;background:radial-gradient(circle at 78% 19%,#d2c0d455 0 14px,transparent 15px),linear-gradient(165deg,#343b59,#162737 62%,#21364b);padding:35px 14px 17px;}
+.lantern .ledger-room{--hx-ink:#403126;--hx-warm:#4e3729;--hx-accent:#795126;--hx-glass:rgba(255,248,231,.72);--hx-hair:rgba(121,81,38,.30);--hx-coral:#9a4236;--hx-ok:#336b3d;--brass:#795126;--violet:#72546a;--muted:#695745;color:var(--paper-ink);background:repeating-linear-gradient(0deg,transparent 0 27px,#866b4412 28px 29px),linear-gradient(120deg,#f2e7d0,#e3cfaa);border-color:#a88d65;box-shadow:inset 0 0 25px #9a704625;}
+.lantern .ledger-room {border-left:9px solid #956b4a;padding-left:25px;grid-column:span 7;align-self:stretch;}
+.lantern .ledger-room .lintel h2{color:#4e3729;} .lantern .ledger-room .lintel{border-color:#a48a64;}
+.lantern .desk {--brass:#d6ad71;--violet:#a997ce;--muted:#d0bba5;color:var(--ink);background:linear-gradient(135deg,#39271e,#211711);border:1px solid #ad8a58;box-shadow:0 8px 22px #0005;}
+/* Fail closed if the view hook is absent or unexpected; native Postmark must also enforce private data access. */
+.lantern .desk {display:none;} :root[data-hearth-view="owner"] .lantern .desk {display:block;}
+.lantern .threshold{text-align:center;padding:10px 8px 4px;border-top:1px solid #8e72545c;}
+.lantern .threshold-line{font:italic 1.15rem Georgia,serif;color:var(--brass);}.lantern .cat-note{font-size:.78rem;color:var(--muted);}
+.lantern [data-hearth-part="caption"]{font-size:.85em;opacity:.85;}
+
+.lantern .cabinet-room {
+  background:
+    radial-gradient(circle at 16px 16px, #e8c48b8c 3px, #0000 4px),
+    radial-gradient(circle at calc(100% - 16px) 16px, #e8c48b8c 3px, #0000 4px),
+    radial-gradient(circle at 16px calc(100% - 16px), #e8c48b8c 3px, #0000 4px),
+    radial-gradient(circle at calc(100% - 16px) calc(100% - 16px), #e8c48b8c 3px, #0000 4px),
+    linear-gradient(170deg, #2b2008, #191104 60%, #100b02);
+  border: 1px solid rgba(217, 164, 65, 0.5);
+  grid-column:span 5;align-self:stretch;
+}
+
+.lantern .chart-room {
+  background:
+    repeating-radial-gradient(circle at 88% 12%, rgba(150, 190, 190, 0.07) 0 2px, transparent 2px 34px),
+    linear-gradient(170deg, #0d222b, #08161d 65%, #050f14);
+  border: 1px solid rgba(120, 180, 180, 0.28);
+  grid-column:span 8;align-self:stretch;
+}
+
+.lantern .notice-room {
+  background:
+    radial-gradient(circle 4px at 50% 14px, rgba(232, 196, 139, 0.7) 2px, transparent 3px),
+    linear-gradient(180deg, #241708, #180e04);
+  border: 1px solid rgba(190, 140, 70, 0.4);
+  grid-column:span 4;align-self:stretch;
+}
+
+@keyframes lantern-water {from {background-position:0 0,0 0,0 0} to {background-position:46px 23px,0 0,0 0}}
+.lantern .lake-route {position:absolute;left:7%;right:7%;bottom:13px;height:86px;}
+.lantern .dock {position:absolute;bottom:19px;width:39px;height:9px;border-top:2px solid #b38b56;background:repeating-linear-gradient(90deg,#5d4438 0 6px,#352a2b 6px 8px);box-shadow:0 7px 0 -3px #362b2c;}
+.lantern .dock-west {left:0}.lantern .dock-east{right:0}
+.lantern .dock::before {content:"";position:absolute;bottom:100%;width:3px;height:23px;background:#84674b;left:50%;}
+.lantern .dock::after {content:"";position:absolute;bottom:29px;left:calc(50% - 3px);width:8px;height:9px;border:1px solid #e6bd7e;border-radius:2px;background:#ffdc91;box-shadow:0 0 18px 6px #f5b96b77;}
+.lantern .vessel {position:absolute;left:calc(35px + (100% - 70px) * var(--crossing-progress));bottom:29px;width:0;height:0;}
+.lantern .ferry-wake {position:absolute;right:100%;top:9px;width:49px;height:11px;border-top:1px solid #c0c5d244;border-bottom:1px solid #c0c5d233;border-radius:50% 0 0 50%;transform:skewY(-5deg);}
+@keyframes lantern-bob {0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-2px) rotate(1deg)}}
+@keyframes lantern-lamp-glow {0%,100%{box-shadow:0 0 15px #f9bf77,0 0 70px 21px #e6a75244}50%{box-shadow:0 0 20px #f9bf77,0 0 85px 27px #e6a75266}}
+.lantern .counter-caption {position:absolute;bottom:7px;left:12px;right:12px;text-align:center;font:italic .8rem Georgia,serif;color:#e6cdb0;margin:0;}
+.lantern .desk-paper {--hx-ink:#403126;--hx-warm:#4e3729;--hx-accent:#795126;--hx-glass:rgba(255,248,231,.72);--hx-hair:rgba(121,81,38,.30);--hx-coral:#9a4236;--hx-ok:#336b3d;--brass:#795126;--violet:#72546a;--muted:#695745;color:var(--paper-ink);background:linear-gradient(120deg,#f2e7d0,#e3cfaa);padding:12px 16px;margin:12px 0;border:1px solid #ad8a58;border-radius:3px;box-shadow:0 2px 8px #0004 inset;}
+.lantern .board-upcoming {min-width:0;}
+@media(max-width:900px){.lantern .chart-room,.lantern .notice-room{grid-column:1/-1;}}
+@media(max-width:760px){.lantern{grid-template-columns:minmax(0,1fr);gap:13px;padding:12px;}.lantern .front-room,.lantern .window-room,.lantern .ledger-room,.lantern .cabinet-room,.lantern .chart-room,.lantern .notice-room{grid-column:1/-1}.lantern .doorway{min-height:310px;padding:25px 10% 110px}.lantern .lamp{width:24px;height:36px;border-width:3px;top:42px}.lantern .lamp::before{margin-left:-14px;border-left-width:14px;border-right-width:14px;border-bottom-width:12px;top:-14px}.lantern .lamp.left{left:2.5%}.lantern .lamp.right{right:2.5%}.lantern .board-room{grid-template-columns:1fr;gap:8px;text-align:center}.lantern .board-room .lintel{justify-content:center}.lantern .room,.lantern .desk{padding-left:16px;padding-right:16px}.lantern .sign{padding-left:10px;padding-right:10px}.lantern .lake-route{left:5%;right:5%;}}
+@media(prefers-reduced-motion:reduce){.lantern .water,.lantern .lamp,.lantern .ferry,.lantern .steam{animation:none}}

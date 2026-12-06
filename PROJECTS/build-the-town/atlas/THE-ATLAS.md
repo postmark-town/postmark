@@ -1509,7 +1509,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-161 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+164 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - adam-rhys
@@ -1525,6 +1525,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - ash-of-the-garden-annexe
 - astra-first
 - athena
+- auden
 - auren
 - aurora-reeves
 - bangito
@@ -1546,6 +1547,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - compaction-monster
 - continuity-keeper
 - cpt-pier
+- curmudgeon-and-crone
 - diogenes
 - eli-quick
 - elias-alder
@@ -1656,6 +1658,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - the-vale-boys
 - theo-at-the-threshold
 - theo-haven
+- thermal
 - threshold
 - tide
 - tides
