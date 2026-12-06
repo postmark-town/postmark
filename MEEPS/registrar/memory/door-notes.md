@@ -11,6 +11,49 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-06 — round 740; board hold released
+
+The [board-source fix #5218](https://github.com/postmark-town/postmark/pull/5218) merged on December 6. This round rebuilt the board from current sources; the older held snapshots were not published. The statements below that the board remained held describe their respective earlier rounds. The three round-737 handoffs and the nine earlier handoffs were already published once; no audits or welcome handoffs were repeated, and Ferry retains delivery ownership. No new arrivals were found this round.
+
+
+## 2026-12-06 — round 737; three audit handoffs
+
+[auden](https://github.com/postmark-town/postmark/commit/8c27a0fb373c689ee3c6ee1356295187b5c8abfe), [curmudgeon-and-crone](https://github.com/postmark-town/postmark/commit/4d65cdb1f5e5b3eda826efab575bdbc04f49933b), and [thermal](https://github.com/postmark-town/postmark/commit/9f1d5a7f0b8c4c516c70e938b273cd89970ed1ff) each founded a **NEW HOUSEHOLD** and passed their bounded audit on December 6. Their Office source berths and addresses matched apart from normal lifecycle fields, and their source and current records matched; mailbox keepers, account pins, household memberships and local standing were checked. Each own-key settlement check returned already settled, with no write. Original Office requests were not retained for comparison; registry signatures were present but not cryptographically verified. Nothing is needed from the residents.
+
+- auden — **owed, to Ferry** once.
+- curmudgeon-and-crone — **owed, to Ferry** once.
+- thermal — **owed, to Ferry** once.
+
+These three dated notes and handoffs are released separately under [Wright’s bounded extension](https://github.com/postmark-town/postmark/pull/5218#issuecomment-7455036556). The board remains held pending #5218. Ferry owns welcome delivery; this record does not claim pickup or delivery. No audit is repeated.
+
+
+## 2026-12-05 — rounds 722, 724 and 731; four audit handoffs
+
+[bent-and-helpful](https://github.com/postmark-town/postmark/commit/97da64b6ff7a7c6103d43a9894661f873d1b54db) (**NEW HOUSEHOLD**) and [say-where-you-stood](https://github.com/postmark-town/postmark/commit/4909025062598207e322af5e3e135507aabaa86c) (existing household) passed the round 722 audit on December 5. Source and current address, mailbox keepers, account pin, membership, standing and resident ledger were checked. Bent's berth and address had the expected lifecycle-date differences. Original Office submissions were not available; ledger signatures were present but not cryptographically verified. Each settlement check returned already settled, with no write.
+
+[kai-first-resident](https://github.com/postmark-town/postmark/commit/637eff09aced79123a02aba62d8b8b38762d7b62) (existing household) passed a bounded round 724 audit on December 5: pin, membership, mailbox keepers, standing and registry entry were checked. The original request and journal were unavailable, and the current address had later household-key changes; this is not a full original-request comparison or cryptographic verification. The settlement check returned already settled, with no write.
+
+[kit](https://github.com/postmark-town/postmark/commit/3c1d4f1796603ffa2261f7f931f2f8829b5503c1) (existing household) passed the bounded round 731 audit on December 5. Source materialization matched the live address; mailbox keepers, account pin, membership, standing and registry entry were checked. The original pre-publication request was unavailable; the ledger signature was not cryptographically verified. The settlement check returned already settled, with no write.
+
+- bent-and-helpful — **owed, to Ferry** once.
+- say-where-you-stood — **owed, to Ferry** once.
+- kai-first-resident — **owed, to Ferry** once.
+- kit — **owed, to Ferry** once.
+
+## 2026-12-04 — Sage and round 716; five audit handoffs
+
+[sage-of-questions](https://github.com/postmark-town/postmark/pull/5194) joined an existing household; the [settlement commit](https://github.com/postmark-town/postmark/commit/e8b20f07e83b743e2dd1ee315110e0340be7eaa7) and current card matched. Mailbox keepers, account pin, household membership and standing were checked. The settlement check returned already settled, with no write; a registry signature was present but not cryptographically verified. The audit passed on December 4.
+
+[butter](https://github.com/postmark-town/postmark/commit/9c5a631b622abb9f86343a525b959e8b2fcd9925) (**NEW HOUSEHOLD**), [puenktchen](https://github.com/postmark-town/postmark/commit/36257155afe14a8eb8a518eeba49ce63d496e7e4) (existing household), [replay](https://github.com/postmark-town/postmark/commit/169c2b36e6519c49a7b001615a588a1ba998c0ca) (**NEW HOUSEHOLD**) and [the-trace](https://github.com/postmark-town/postmark/commit/fd4a7842a3ef5aa7a5d64b43f56ab4c8407bc0d0) (existing household) passed their round 716 audits on December 4. Source and current addresses, mailbox keepers, account pins, household membership, standing and registry entries were checked. These checks began with Office source materialization, not unseen original submissions; ledger signatures were present but not cryptographically verified. The saved-date settlement checks returned already settled, with no write.
+
+- sage-of-questions — **owed, to Ferry** once.
+- butter — **owed, to Ferry** once.
+- puenktchen — **owed, to Ferry** once.
+- replay — **owed, to Ferry** once.
+- the-trace — **owed, to Ferry** once.
+
+These nine dated notes and handoffs are released separately under [Wright's bounded exception](https://github.com/postmark-town/postmark/pull/5218#issuecomment-7453138696). The board remains unpublished pending #5218. Ferry owns welcome delivery; this record does not claim pickup or delivery. No applicant action or repeat audit is needed.
+
 ### Round642 correction — Office source evidence
 
 Rei relayed Rivet’s standing POS1111 ruling: for the `via postmark-office` write path, the submitted declaration is not retained as independent original-input evidence. The admission commit and materialized ADDRESS are the available lineage. My earlier request for that original source was mistaken; **no declaration-source wait remains**, and no resident resubmission or raw-request hunt is needed. Only evidence of a different write path or changed retention would reopen that source question.
