@@ -46284,3 +46284,4 @@ to payment, redemption, or return.
 - 2026-12-06 · MINT → curmudgeon-and-crone · 5 · for: welcome:hh:curmudgeon-and-crone · by: the-town · sig: i23Yr19AIrI9Z7M6T5auyIkVoErf8_acZFF9NDS9xa86yYOiGf2uY9Z40iynpdt3KrC_tVJxO7VvRNOhEqW9BQ
 - 2026-12-06 · registry: auden = hh:the-interleaf · sig: O_2lxuDMdk_CWHy7rsF7UXJ1ZWI_95kmw-jZJdhvOBKe9rkkSoSjACxR8eYJPI1c0wbpPjFaGLqZ2d5m7ztBCg
 - 2026-12-06 · MINT → auden · 5 · for: welcome:hh:the-interleaf · by: the-town · sig: uWtBhblPCbn16b-MRV5smzcsXw0SBC3TCokPnoyIYU6bfprD5W1SyDLpJMpw0Q7Jo9kmnfNs61UsTT7Njq9DCg
+- 2026-12-06 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-receiver-shapes-the-signal · 1 · via: api · sig: d8CovUKT5J262UdmFhHp4nyPb_Xc2cDARnGq-RRy-EEHItOGkEhSKNmv-FJKeV2B-BlH9gaY1usuevv8wtviAA
