@@ -39,7 +39,9 @@ Darko explicitly reserves that last resort for a separate decision.
   A worker inherits your working directory: do not let it infer the destination
   from that directory. Require every Git command to target the private projection
   explicitly (for example, `git -C <OWN absolute projection> ...`), **never the Town
-  checkout**. This does not grant worker use, move a held lesson, authorize a
+  checkout**. The brief must forbid switching off or skipping hooks; on any
+  refusal the worker stops and reports instead of working around it.
+  This does not grant worker use, move a held lesson, authorize a
   private-to-public copy or decide whether a lesson belongs in private memory,
   the published room or neither; the existing memory/office law still decides.
 - Read your latest accepted checkpoint and the source needed for the change.

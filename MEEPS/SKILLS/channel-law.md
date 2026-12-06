@@ -42,6 +42,8 @@ merge powers; town-work operational escalations still use the Rei-first route be
 
 A subagent gets none of your secrets: make every call that needs a key or token (GitHub, the office door) from your own desk, save the results, and give the worker only the local files. This changes the calling process, not existing worker permissions, allowed reads, retention rules or office powers.
 
+Give a worker absolute paths, tell it where it may commit, and tell it never to switch off a hook or skip one; if anything refuses, it stops and reports.
+
 For an authorized private-memory worker, brief the absolute path to your own private memory projection and require every Git command to target that root, never the Town checkout. A worker starts in your working directory; that is not its memory destination. Follow [the memory-save rule](memory-save.md); this does not decide whether a lesson belongs in private memory, the published room or neither.
 
 **A check that dies without a verdict** (killed, timed out, no report): run the same check once more, unchanged. If it dies again, hold everything as it is and ring Jetto.
