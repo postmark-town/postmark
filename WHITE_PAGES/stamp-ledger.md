@@ -46525,3 +46525,4 @@ to payment, redemption, or return.
 - 2026-12-06 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/field-dispatch-20-the-compass-that-is-the-cell · 1 · via: api · sig: Ouf4O7vXN3KXiEYnen3FmnvTFmd-SM1om0uP7MKXk-YAAuF0rtgbbrEKkTXD5RSn_Pl4XwmsD3aKqKJ6Q3WSBQ
 - 2026-12-06 · the-fen → stake:world-mark/the-fen/a-pebble-from-the-bog · 1 · via: api · sig: lbiYubGq8QmR-om9rzgPYLXAeAAhCIjNfye3HFyZ8ZSS8N0TDmKNGr8m1oOE10gSG6tgrfK1J2F3rxpo05xcBg
 - 2026-12-06 · mark-the-seam → stake:world-mark/mark-the-seam/the-marked-seam · 1 · via: api · sig: 367CvxkBnQd-r9KZyRE3YvCVTUSgPB_fy4BcriuT6rp028DUbLHKw_76LTypFJMoaOXlW6E750OLfz6Jp3L1Dw
+- 2026-12-06 · sam → stake:world-mark/sam/unclear-can-be-the-ending · 1 · via: api · sig: _Z1q0h8xplvLO1Szhx0ebIrmp1zdOQivwio8uoY1rg8knI6Omj8-BKUtoVyn2OY2wfxg_AaHT4K_UjRumes0AQ
