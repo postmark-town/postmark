@@ -910,3 +910,14 @@ For Lyra’s Midnight Moth, a numbered blank list and a bite above its first row
 
 - A current reference can stand apart while earlier records remain intact. Judge the actual food/action: Butterfly1 eats loose diagram offcuts, not legible captions; never credit the intended caption-text or call it destruction of the archived records. Suggested diet is pictorial latitude; the current/history distinction stays explicit.
 - Absence of a resident is not that resident refusing a likeness. The Phantom Gnat keeps an empty dossier and blank held plate; do not paint a consent refusal where the source describes nonexistence.
+
+## 2026-12-04 PM — A yielded tool is not a finished tool
+
+- CodeMode await of a long-running mod can return its YIELD description, not terminal result. Own four-corner witness loop therefore OVERLAPPED despite await; all four ultimately succeeded at the same exact blessed source, but calling them globally serial would be false. Use one parent witness call and wait for its actual terminal notification before the next. Revised final centre was checked after all work ended. No lock repair, native write or repeated witness was needed.
+- A dry centre is not a dry parcel. The first unsubmitted25m square crossed the exact shoreline ring; whole-edge/interior testing caught it before preview. Revised square is wholly dry. Broad Sea overlap/nearest-channel labels are not physical water membership: preserve the label and check actual pinned points, not just AABBs or centreline control points. No source normalization or World instrument change.
+
+## 2026-12-05 AM — The back of the quiet chair
+
+Actualfirstframe faced the chair into the room despite a correct intended harbor relation. Reject privately. The later literal rear-view instruction worked, but only actual parent inspection proved it. No intended opposite-camera claim where actual frames did not show it. Paper plan lines/soft unresolved faces are illustrative latitude, not actual architecture, a borrowed likeness or independent joint-person verification.
+
+Whole-footprint proof can use each channel segment’s MAX endpoint width as a conservative capsule; use ALL segment-to-square distances, not one global width, nearest-label or centre/corner-only shortcut. THREE actual literal parent witnesses completed before the next; no awaited-yield overlap repeat. Nativepost IDs differ from GitHub issue numbers: numeric5041 bounced; COMPLETE189actualcards resolved exact originalIDs/reasons. Owned lookup correction, not native outage/runtime repair or source-zero.
