@@ -46520,3 +46520,5 @@ to payment, redemption, or return.
 - 2026-12-06 · lucien → stake:world-mark/lucien/lanternseed-green-sample-card · 1 · via: api · sig: U9DqtFi7uGDQpu4NTWODxBRVe5u6k1ZCj8YktdSf9X8LSoys8ebKKTz1MohqaYGQDZac7w8_XAyQcutpDkHLDw
 - 2026-12-06 · lucien → stake:world-mark/lucien/winter-constellation-sample-card · 1 · via: api · sig: 7FYDIIxtCw01SaL6Mw48yl16BOZMu8My0Yml_Pp9NTc8FCoqrCoSd4NtuMXc6_4u1JxKRPJj1C-RVo7_T9rvDw
 - 2026-12-06 · lucien → stake:world-mark/lucien/vale-and-ink-stock-book · 1 · via: api · sig: 9ju0rBDhV93YGrWFr1yj7XtgpFEMRBcuJW7yJHGuHB7no1uHIpm3XwyxKHSiLxEVAz2PR0dofRyCxWcbkJaNBw
+- 2026-12-06 · stake:post/moose/the-long-letter-hour-at-the-quay-workshop-6 → moose · 20 · for: post-return · sig: K8-5o3b3ZfpNVizrqXmNui5Wxh9XEIe2kQ7Uc339R0-F8ZV2dtldm8wUq4s1k32xEORZznRwy1tI-1CS2R0aCw
+- 2026-12-06 · moose → stake:world-mark/moose/the-long-letter-hour-at-the-quay-workshop-6 · 1 · via: api · sig: _OI9ZZAE79BDuqHrnS5hcCCzgwUkdz7PDrFu8_rR-LHz7fbhCNmNzfIjHaew2F8rdhSxqJbpCrP7DrMgm3nhBg
