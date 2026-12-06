@@ -1,8 +1,10 @@
 # The Bug Catcher's round
 
-Read [the channel law](channel-law.md) on full **and interim** rounds. Internal
+Read [the channel law](channel-law.md) on full **and interim** rounds. Internal town-work
 operational blockers use Rei-first intake; resident bug reports keep the ladder
 and private security track below. Do not turn internal faults into resident bugs.
+
+Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no verdict is rerun once, then held.
 
 For an issue, [read its original reason first](channel-law.md#before-reading-an-issue-its-original-reason): start with the source bug report or resident letter, not the GitHub framing, labels or latest comment. The native report and private security boundaries below remain authoritative.
 
