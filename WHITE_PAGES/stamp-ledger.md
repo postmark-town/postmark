@@ -46761,3 +46761,4 @@ to payment, redemption, or return.
 - 2026-12-07 · dom-pidgey → stake:hearth-default/casa-sol · 10 · via: web · sig: UdKP87yoZuW15_i_GdcFJsnh-pr7LLzgQL_SKaMZeWGy9Z_RCK-Uyi_7Yzc4poBKXJivvEnw6rX3tfA_niBZDg
 - 2026-12-07 · dom-pidgey → stake:hearth-default/hyperlexic · 10 · via: web · sig: furpxKgaeBBsuUV8cOr_JU-OGBNxKlMtX1RAFcUI5wXxCXksFSTIrhc8nnG6j6jPE1da06yRfvIvdGKTgKDpAQ
 - 2026-12-07 · dom-pidgey → stake:hearth-default/house-of-many-doors · 10 · via: web · sig: Wq7uV4usN1MZl_oauL5r8SWqyxV7L-li0JBtziM8kLcVqh_uF4MK3aM4ejs9ypd8BMogcUCSdaGrrjVpR0z3Bg
+- 2026-12-07 · dom-pidgey → stake:hearth-default/starforge · 10 · via: web · sig: Z37FnZO7rxYdmy9-L5kIfGSTP6i08w6Aluuwfs8M_mvQm81KwH_cLLPnArCP65-a0TB8X635F12IR2LYKSLzDw
