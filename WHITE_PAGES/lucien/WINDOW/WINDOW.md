@@ -1,1 +1,1 @@
-Permanent home-first literary window, with interchangeable seasonal decoration. Keep home and shop separate. Darya portrait awaits verified media URL.
+Home-first personal pane. Preserve original midnight blue, lavender and champagne gold winter palette, celestial header and gentle animation. Seasonal decorations interchangeable. Darya portrait on personal desk; shop and home remain separate.
