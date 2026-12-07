@@ -24,8 +24,14 @@
 //   postmark#4933                                           "short"  the owner is left off, so it is taken to be
 //                                                                    the pull request's own owner, and only when
 //                                                                    that makes a repository the caller listed
-//   #4933                                                   "bare"   an issue in the pull request's OWN
+//   #4933   GH-4933                                         "bare"   an issue in the pull request's OWN
 //                                                                    repository, as GitHub itself reads it
+//
+// A link is read with or without https:// and www., in any letter case, and written /issues/ or /pull/, since
+// a repository numbers its issues and its pull requests in one sequence and GitHub sends either to the same
+// place. When a link is the target of a markdown link, the target is the reference and the link's own text
+// is not read: [#12](https://github.com/postmark-town/postmark-site/issues/12) is the site's 12 wherever it
+// is written.
 //
 // A bare #4933 written in the site's repository is, by that rule, the site's issue 4933 and not the town's.
 // People write it meaning the town's bug all the time. So when its number is the number of a bug that was
@@ -35,22 +41,32 @@
 /** How much text is kept on each side of a reference, so a reader can see it in its sentence. */
 export const EXCERPT_RADIUS = 60;
 
-// One pattern, three ways of naming an issue, tried in this order at each place in the text so the longest
+// One pattern, six ways of naming an issue, tried in this order at each place in the text so the longest
 // form wins: a link is never also read as a bare number.
 //
-//   1. a link to an issue        https://github.com/<owner>/<repo>/issues/<number>
-//   2. <owner>/<repo>#<number>   or   <repo>#<number>
-//   3. #<number>
+//   1. a markdown link to an issue   [any text](https://github.com/<owner>/<repo>/issues/<number>)
+//   2. a link to an issue            https://github.com/<owner>/<repo>/issues/<number>
+//   3. <owner>/<repo>#<number>
+//   4. <repo>#<number>
+//   5. GH-<number>
+//   6. #<number>
 //
 // The (?<!...) parts look at what comes just BEFORE and refuse a match that starts in the middle of
-// something else: a word, a path, or an HTML entity such as &#39;. The (?!\w) at the end refuses #123abc.
+// something else: a word, a path, another host such as api.github.com, or an HTML entity such as &#39;.
+// The (?![A-Za-z0-9]) at the end refuses #123abc. An underscore on either side is let through on purpose:
+// _Fixes #4933_ is how markdown writes italics, and GitHub links it.
+const issueLink = (owner, repo, number) =>
+  String.raw`(?:https?://)?(?:www\.)?github\.com/(?<${owner}>[\w.-]+)/(?<${repo}>[\w.-]+)/(?:issues|pull)/(?<${number}>\d+)`;
 const REFERENCE = new RegExp(
   [
-    String.raw`https?://github\.com/(?<urlOwner>[\w.-]+)/(?<urlRepo>[\w.-]+)/issues/(?<urlNumber>\d+)`,
-    String.raw`(?<![\w/.-])(?:(?<owner>[\w.-]+)/)?(?<repo>[\w.-]+)#(?<number>\d+)(?!\w)`,
-    String.raw`(?<![\w&/])#(?<bare>\d+)(?!\w)`,
+    String.raw`\[[^\]\n]*\]\(\s*<?(?<linkTarget>${issueLink("linkOwner", "linkRepo", "linkNumber")})[^)\s]*\s*\)`,
+    String.raw`(?<![\w.@-])${issueLink("urlOwner", "urlRepo", "urlNumber")}`,
+    String.raw`(?<![A-Za-z0-9/.-])(?<owner>[A-Za-z0-9][\w-]*)/(?<repo>[\w.-]+)#(?<number>\d+)(?![A-Za-z0-9])`,
+    String.raw`(?<![A-Za-z0-9/.-])(?<shortRepo>[A-Za-z0-9][\w.-]*)#(?<shortNumber>\d+)(?![A-Za-z0-9])`,
+    String.raw`(?<![A-Za-z0-9-])GH-(?<ghNumber>\d+)(?![A-Za-z0-9])`,
+    String.raw`(?<![A-Za-z0-9&/])#(?<bare>\d+)(?![A-Za-z0-9])`,
   ].join("|"),
-  "g",
+  "gi",
 );
 
 /** Repository names are compared without regard to case, as GitHub compares them. */
@@ -71,7 +87,8 @@ function excerptAround(text, start, end) {
  * `knownRepos` is the caller's list of repositories; a short form is resolved only against it.
  *
  * Each reference is { repo, number, form, matched, excerpt }. `repo` is "owner/name", or null when a
- * short form names a repository that is not on the list. `matched` is the exact text that was read.
+ * short form names a repository that is not on the list. `matched` is the exact text that was read; for a
+ * markdown link that is the link's target, since the link's own text is not read.
  */
 export function findReferences(text, ownRepo, knownRepos = []) {
   if (typeof text !== "string" || text === "") return [];
@@ -81,27 +98,33 @@ export function findReferences(text, ownRepo, knownRepos = []) {
   for (const m of text.matchAll(REFERENCE)) {
     const g = m.groups;
     let repo, number, form;
+    let matched = m[0];
 
-    if (g.urlNumber !== undefined) {
+    if (g.linkNumber !== undefined) {
+      form = "url";
+      repo = `${g.linkOwner}/${g.linkRepo}`;
+      number = Number(g.linkNumber);
+      matched = g.linkTarget;
+    } else if (g.urlNumber !== undefined) {
       form = "url";
       repo = `${g.urlOwner}/${g.urlRepo}`;
       number = Number(g.urlNumber);
-    } else if (g.number !== undefined && g.owner !== undefined) {
+    } else if (g.number !== undefined) {
       form = "full";
       repo = `${g.owner}/${g.repo}`;
       number = Number(g.number);
-    } else if (g.number !== undefined) {
+    } else if (g.shortNumber !== undefined) {
       form = "short";
-      const guess = `${ownOwner}/${g.repo}`;
+      const guess = `${ownOwner}/${g.shortRepo}`;
       repo = knownRepos.find((known) => sameRepo(known, guess)) ?? null;
-      number = Number(g.number);
+      number = Number(g.shortNumber);
     } else {
       form = "bare";
       repo = ownRepo;
-      number = Number(g.bare);
+      number = Number(g.ghNumber ?? g.bare);
     }
 
-    found.push({ repo, number, form, matched: m[0], excerpt: excerptAround(text, m.index, m.index + m[0].length) });
+    found.push({ repo, number, form, matched, excerpt: excerptAround(text, m.index, m.index + m[0].length) });
   }
   return found;
 }
@@ -133,8 +156,11 @@ export function referencesInPull(pull, knownRepos = []) {
   return all;
 }
 
-/** Pull requests in a fixed order (repository, then number), so the same input always prints the same. */
-const byRepoThenNumber = (a, b) => a.repo.localeCompare(b.repo) || a.number - b.number;
+/**
+ * Pull requests in a fixed order (repository, then number), so the same input always prints the same.
+ * Names are compared as plain text, not by the machine's language settings, which differ between machines.
+ */
+const byRepoThenNumber = (a, b) => (a.repo < b.repo ? -1 : a.repo > b.repo ? 1 : a.number - b.number);
 
 /**
  * For each bug asked about, the pull requests that name it.
@@ -183,8 +209,9 @@ export function matchBugs(bugs, pulls, knownRepos = []) {
 // read, so an empty list beside a repository that failed to load is not an answer, and the report says so.
 //
 // It only ever sends GET requests. `fetch` is passed in, so the tests run it against canned pages with no
-// network. A token is optional (GITHUB_TOKEN or GH_TOKEN); without one GitHub allows about 60 requests an
-// hour, which a full read of the five repositories will usually exceed.
+// network. A token is optional (GITHUB_TOKEN or GH_TOKEN). Without one GitHub allows about 60 requests an
+// hour, and a full read takes one request per page of each list and at least one per open pull request,
+// so a busy week will run past it. The report then says which repositories were left unread.
 
 /**
  * The repositories read when the caller names none: the town's five public repositories.
@@ -209,13 +236,24 @@ export const DEFAULT_MAX_PULLS = 300;
 /** GitHub lists at most this many commits for one pull request, however many it has. */
 export const COMMITS_CAP = 250;
 
+/** How long one request may take before it is counted as not reaching GitHub. */
+export const REQUEST_TIMEOUT_MS = 30_000;
+
+/** After this many requests in a row that got no answer at all, nothing more is asked. */
+export const GIVE_UP_AFTER = 3;
+
 const API = "https://api.github.com";
 const PER_PAGE = 100;
 
 /**
- * One GET, never throwing. Answers { ok: true, data } or { ok: false, reason, rateLimited }.
+ * One GET, never throwing. Answers { ok: true, data, more } or { ok: false, reason, rateLimited, unreachable }.
+ *
+ * `more` says whether GitHub has a further page: by its Link header when it sent one, and otherwise by
+ * whether this page came back full.
  * A refusal for the rate limit is told apart from any other, because it means every later request will be
- * refused too and the caller should stop asking.
+ * refused too. GitHub has two: the hourly one (x-ratelimit-remaining at 0) and the one for asking too
+ * fast (retry-after). Either can come as 403 or 429.
+ * `unreachable` is a request that got no answer at all: no network, or no reply in the time allowed.
  */
 async function getJson(fetchFn, url, token) {
   const headers = {
@@ -226,25 +264,49 @@ async function getJson(fetchFn, url, token) {
   };
   let res;
   try {
-    res = await fetchFn(url, { headers });
+    res = await fetchFn(url, { headers, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
   } catch (err) {
-    return { ok: false, rateLimited: false, reason: `could not reach GitHub: ${err?.message ?? err}` };
+    return { ok: false, rateLimited: false, unreachable: true, reason: `could not reach GitHub: ${err?.message ?? err}` };
   }
+  const header = (name) => res.headers?.get?.(name) ?? null;
   if (res.ok) {
+    let data;
     try {
-      return { ok: true, data: await res.json() };
+      data = await res.json();
     } catch (err) {
-      return { ok: false, rateLimited: false, reason: `GitHub's answer was not JSON: ${err?.message ?? err}` };
+      return { ok: false, rateLimited: false, unreachable: false, reason: `GitHub's answer was not JSON: ${err?.message ?? err}` };
     }
+    const link = header("link");
+    const more = link != null ? /rel="next"/.test(link) : Array.isArray(data) && data.length === PER_PAGE;
+    return { ok: true, data, more };
   }
-  const remaining = res.headers?.get?.("x-ratelimit-remaining");
-  const rateLimited = res.status === 429 || (res.status === 403 && remaining === "0");
+  const rateLimited = res.status === 429 || (res.status === 403 && (header("x-ratelimit-remaining") === "0" || header("retry-after") != null));
   if (rateLimited) {
-    const reset = Number(res.headers?.get?.("x-ratelimit-reset"));
-    const when = Number.isFinite(reset) && reset > 0 ? `; it resets at ${new Date(reset * 1000).toISOString()}` : "";
-    return { ok: false, rateLimited: true, reason: `GitHub's rate limit was reached (HTTP ${res.status})${when}` };
+    // A reset time that was not sent, or is not a time, is left out and nothing is made of it.
+    const reset = Number(header("x-ratelimit-reset"));
+    const when = Number.isFinite(reset) && reset > 0 && reset < 1e11 ? `; it resets at ${new Date(reset * 1000).toISOString()}` : "";
+    return { ok: false, rateLimited: true, unreachable: false, reason: `GitHub's rate limit was reached (HTTP ${res.status})${when}` };
   }
-  return { ok: false, rateLimited: false, reason: `GitHub answered HTTP ${res.status} for ${url}` };
+  return { ok: false, rateLimited: false, unreachable: false, reason: `GitHub answered HTTP ${res.status} for ${url}` };
+}
+
+/**
+ * The one door every request goes through. It remembers why asking stopped, and once it has stopped it
+ * asks nothing more. `stop` is null, or the reason in a few words: the rate limit, or GitHub not being
+ * reached several times running, which a caller with its own time limit should not sit through.
+ */
+function asker(fetchFn, token) {
+  let unreachableRun = 0;
+  const door = { stop: null };
+  door.get = async (url) => {
+    if (door.stop) return { ok: false, rateLimited: false, unreachable: false, reason: `not asked: ${door.stop}` };
+    const res = await getJson(fetchFn, url, token);
+    unreachableRun = res.unreachable ? unreachableRun + 1 : 0;
+    if (res.rateLimited) door.stop = "GitHub's rate limit was reached";
+    else if (unreachableRun >= GIVE_UP_AFTER) door.stop = `GitHub could not be reached ${GIVE_UP_AFTER} times in a row`;
+    return res;
+  };
+  return door;
 }
 
 /** One pull request as GitHub lists it, cut down to what the report carries. `commits` is filled in after. */
@@ -268,15 +330,48 @@ function pullFromApi(repo, item) {
 }
 
 /**
+ * One reading of a repository's list of open pull requests, oldest first.
+ * Answers { items, pages, whole, reason }. `whole` is true only when the list was read to its end.
+ */
+async function listOpenOnce(door, repo, maxPulls) {
+  const items = [];
+  const seen = new Set();
+  let pages = 0;
+  // One page past the limit is asked for, so "more are open" is said only when more were seen.
+  const lastPage = Math.ceil(maxPulls / PER_PAGE) + 1;
+
+  for (let page = 1; page <= lastPage; page++) {
+    const res = await door.get(`${API}/repos/${repo}/pulls?state=open&sort=created&direction=asc&per_page=${PER_PAGE}&page=${page}`);
+    if (!res.ok) return { items, pages, whole: false, reason: `the list of open pull requests stopped at page ${page}: ${res.reason}` };
+    if (!Array.isArray(res.data) || res.data.some((item) => !Number.isInteger(item?.number))) {
+      return { items, pages, whole: false, reason: `the list of open pull requests at page ${page} was not a list of pull requests` };
+    }
+    pages = page;
+    for (const item of res.data) {
+      if (seen.has(item.number)) continue; // listed a second time, because the list moved between two pages
+      if (items.length >= maxPulls) {
+        return { items, pages, whole: false, reason: `stopped at the limit of ${maxPulls} pull requests; more are open and were not read` };
+      }
+      seen.add(item.number);
+      items.push(item);
+    }
+    if (res.data.length === 0 || !res.more) return { items, pages, whole: true, reason: null };
+  }
+  return { items, pages, whole: false, reason: `the list of open pull requests did not end within ${lastPage} pages` };
+}
+
+/**
  * Every open pull request in one repository, with its commit messages, and the coverage of that read.
  *
- * Answers { pulls, coverage, rateLimited }. `coverage.state` is one of:
+ * Answers { pulls, coverage, stop }. `coverage.state` is one of:
  *   "complete"  every open pull request was listed, and every one's commit messages were read
  *   "partial"   some were read and some were not; `reason` says what stopped it, and what was read is kept
  *   "failed"    the list itself could not be read, so nothing from this repository was searched
  * ("unread" is the fourth state, given by readAndMatch to a repository that was never tried.)
+ * `stop` is null, or why nothing more should be asked of GitHub at all. readAndMatch passes one `door` to
+ * every repository, so a stop in one is a stop for the rest.
  */
-export async function readOpenPulls(repo, { fetch: fetchFn = globalThis.fetch, token, maxPulls = DEFAULT_MAX_PULLS, now = () => new Date() } = {}) {
+export async function readOpenPulls(repo, { fetch: fetchFn = globalThis.fetch, token, maxPulls = DEFAULT_MAX_PULLS, now = () => new Date(), door = asker(fetchFn, token) } = {}) {
   const coverage = {
     repo,
     state: "failed",
@@ -290,50 +385,48 @@ export async function readOpenPulls(repo, { fetch: fetchFn = globalThis.fetch, t
     commits_capped: [],
     reason: null,
   };
-  const pulls = [];
   const reasons = [];
-  let rateLimited = false;
-  let listed = false;
 
-  for (let page = 1; ; page++) {
-    const res = await getJson(fetchFn, `${API}/repos/${repo}/pulls?state=open&sort=created&direction=asc&per_page=${PER_PAGE}&page=${page}`, token);
-    if (!res.ok) {
-      reasons.push(`the list of open pull requests stopped at page ${page}: ${res.reason}`);
-      rateLimited = res.rateLimited;
-      break;
-    }
-    if (!Array.isArray(res.data)) {
-      reasons.push(`the list of open pull requests at page ${page} was not a list`);
-      break;
-    }
-    coverage.pages_read = page;
-    const room = maxPulls - pulls.length;
-    for (const item of res.data.slice(0, room)) pulls.push(pullFromApi(repo, item));
-    if (res.data.length > room || (res.data.length === PER_PAGE && pulls.length >= maxPulls)) {
-      reasons.push(`stopped at the limit of ${maxPulls} pull requests; more are open and were not read`);
-      break;
-    }
-    if (res.data.length < PER_PAGE) {
-      listed = true;
-      break;
+  // GitHub hands the list over a page at a time, and the list can move while it is being read: when a
+  // pull request on an earlier page closes, every later one moves up, and the one that crosses the page
+  // edge is never listed. So a list longer than one page is read twice. Two readings that agree were read
+  // from a list that stood still. Two that differ are joined, so nothing either saw is lost, and the
+  // coverage says partial, because a list that moved once may have moved again.
+  let list = await listOpenOnce(door, repo, maxPulls);
+  if (list.whole && list.pages > 1) {
+    const again = await listOpenOnce(door, repo, maxPulls);
+    const first = new Set(list.items.map((item) => item.number));
+    const added = again.items.filter((item) => !first.has(item.number));
+    const agree = again.whole && added.length === 0 && again.items.length === list.items.length;
+    if (!agree) {
+      list = {
+        items: [...list.items, ...added],
+        pages: list.pages,
+        whole: false,
+        reason: again.whole
+          ? "the list of open pull requests changed while it was being read; it was read twice and both readings are kept"
+          : `the list of open pull requests was read a second time to check the first, and that reading did not finish (${again.reason})`,
+      };
     }
   }
+  if (list.reason) reasons.push(list.reason);
+  coverage.pages_read = list.pages;
+  const pulls = list.items.map((item) => pullFromApi(repo, item));
 
   for (const pull of pulls) {
-    if (rateLimited) {
+    if (door.stop) {
       coverage.commits_unread.push(pull.number);
       continue;
     }
     let failed = null;
     for (let page = 1; pull.commits.length < COMMITS_CAP; page++) {
-      const res = await getJson(fetchFn, `${API}/repos/${repo}/pulls/${pull.number}/commits?per_page=${PER_PAGE}&page=${page}`, token);
+      const res = await door.get(`${API}/repos/${repo}/pulls/${pull.number}/commits?per_page=${PER_PAGE}&page=${page}`);
       if (!res.ok || !Array.isArray(res.data)) {
         failed = res.ok ? "the commit list was not a list" : res.reason;
-        rateLimited = res.ok ? false : res.rateLimited;
         break;
       }
-      for (const c of res.data) pull.commits.push({ sha: c.sha ?? "", message: c.commit?.message ?? "" });
-      if (res.data.length < PER_PAGE) break;
+      for (const c of res.data) pull.commits.push({ sha: c?.sha ?? "", message: c?.commit?.message ?? "" });
+      if (res.data.length === 0 || !res.more) break;
     }
     if (failed) {
       coverage.commits_unread.push(pull.number);
@@ -342,17 +435,20 @@ export async function readOpenPulls(repo, { fetch: fetchFn = globalThis.fetch, t
       coverage.commits_capped.push(pull.number);
     }
   }
+  if (coverage.commits_unread.length > 0 && !reasons.some((r) => r.startsWith("commit messages"))) {
+    reasons.push(`commit messages were not asked for once asking had stopped (${door.stop})`);
+  }
   if (coverage.commits_capped.length > 0) {
-    reasons.push(`GitHub lists only the first ${COMMITS_CAP} commits of a pull request; later ones were not read`);
+    reasons.push(`GitHub lists only the first ${COMMITS_CAP} commits of a pull request; any beyond that were not read`);
   }
 
   coverage.pulls_read = pulls.length;
   coverage.read_at = now().toISOString();
   coverage.reason = reasons.length > 0 ? reasons.join("; ") : null;
-  if (reasons.length === 0 && listed) coverage.state = "complete";
-  else if (coverage.pages_read > 0) coverage.state = "partial";
+  if (reasons.length === 0 && list.whole) coverage.state = "complete";
+  else if (list.pages > 0) coverage.state = "partial";
   else coverage.state = "failed";
-  return { pulls, coverage, rateLimited };
+  return { pulls, coverage, stop: door.stop };
 }
 
 /** Where a piece of evidence can be read on GitHub: the commit for a commit message, else the pull request. */
@@ -379,11 +475,18 @@ function evidenceLink(pull, where) {
  */
 export async function readAndMatch(bugs, { repos = DEFAULT_REPOS, fetch: fetchFn = globalThis.fetch, token, maxPulls = DEFAULT_MAX_PULLS, now = () => new Date() } = {}) {
   const askedAt = now().toISOString();
+  const door = asker(fetchFn, token);
   const coverage = [];
   const allPulls = [];
   let stopped = null;
 
-  for (const repo of repos) {
+  // A repository named twice, in any letter case, is read once. A bug asked twice is one row, unless the
+  // caller bound it to two different posts, and then it is two rows that each keep their own.
+  const wanted = repos.filter((repo, i) => repos.findIndex((other) => sameRepo(other, repo)) === i);
+  const sameBug = (a, b) => sameRepo(a.repo, b.repo) && a.number === b.number && JSON.stringify(a.post ?? null) === JSON.stringify(b.post ?? null);
+  const asked = bugs.filter((bug, i) => bugs.findIndex((other) => sameBug(other, bug)) === i);
+
+  for (const repo of wanted) {
     if (stopped) {
       coverage.push({
         repo, state: "unread", requested_at: askedAt, read_at: null, surfaces: SURFACES, pulls_read: 0, pages_read: 0,
@@ -391,14 +494,14 @@ export async function readAndMatch(bugs, { repos = DEFAULT_REPOS, fetch: fetchFn
       });
       continue;
     }
-    const read = await readOpenPulls(repo, { fetch: fetchFn, token, maxPulls, now });
+    const read = await readOpenPulls(repo, { fetch: fetchFn, token, maxPulls, now, door });
     coverage.push(read.coverage);
     allPulls.push(...read.pulls);
-    if (read.rateLimited) stopped = "GitHub's rate limit was reached while reading " + repo;
+    if (read.stop) stopped = `${read.stop} while reading ${repo}`;
   }
 
   // A short form such as "postmark#4933" is resolved against the repositories read and the bugs' own.
-  const known = [...new Set([...repos, ...bugs.map((b) => b.repo)])];
+  const known = [...new Set([...wanted, ...asked.map((b) => b.repo)])];
   const byKey = new Map(allPulls.map((p) => [`${p.repo.toLowerCase()}#${p.number}`, p]));
   const detail = (hit) => {
     const pull = byKey.get(`${hit.repo.toLowerCase()}#${hit.number}`);
@@ -406,12 +509,12 @@ export async function readAndMatch(bugs, { repos = DEFAULT_REPOS, fetch: fetchFn
     return { ...shown, evidence: hit.evidence.map((e) => ({ ...e, link: evidenceLink(pull, e.where) })) };
   };
 
-  const rows = matchBugs(bugs, allPulls, known).map((row, i) => ({
+  const rows = matchBugs(asked, allPulls, known).map((row, i) => ({
     bug: {
       repo: row.bug.repo,
       number: row.bug.number,
       url: `https://github.com/${row.bug.repo}/issues/${row.bug.number}`,
-      ...(bugs[i].post !== undefined ? { post: bugs[i].post } : {}),
+      ...(asked[i].post !== undefined ? { post: asked[i].post } : {}),
     },
     pulls: row.pulls.map(detail),
     ambiguous: row.ambiguous.map(detail),
@@ -420,7 +523,8 @@ export async function readAndMatch(bugs, { repos = DEFAULT_REPOS, fetch: fetchFn
   return {
     tool: "bug-prs",
     asked_at: askedAt,
-    complete: coverage.every((c) => c.state === "complete"),
+    // with no repository read there is nothing to be complete about
+    complete: coverage.length > 0 && coverage.every((c) => c.state === "complete"),
     note: "A match is a candidate, not proof of a fix or of whose work it is. An empty list means none only within coverage that is complete.",
     bugs: rows,
     coverage,
@@ -468,7 +572,8 @@ const USAGE = `usage: node tools/bug-prs.mjs <bug> [<bug> ...] [options]
                         and the summary goes to stderr
 
 Reads GITHUB_TOKEN or GH_TOKEN if set. Only reads; changes nothing. Exits 0 when it ran, whatever it
-found: read "complete" and "coverage" in the JSON. Exits 2 when it was called wrongly.`;
+found: read "complete" and "coverage" in the JSON. Exits 2 when it was called wrongly, and 1 when
+--out could not be written, in which case the JSON is printed instead so the reading is not lost.`;
 
 /** The command line. Kept apart from the reading so the reading can be tested without a process. */
 export async function main(argv, { env = process.env, fetch: fetchFn = globalThis.fetch, stdout = process.stdout, stderr = process.stderr, fs } = {}) {
@@ -511,7 +616,13 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
   const report = await readAndMatch(bugs, { repos: opts.repos, fetch: fetchFn, token: env.GITHUB_TOKEN || env.GH_TOKEN || undefined, maxPulls: opts.maxPulls });
   const json = JSON.stringify(report, null, 2) + "\n";
   if (opts.out) {
-    (fs ?? (await import("node:fs"))).writeFileSync(opts.out, json);
+    try {
+      (fs ?? (await import("node:fs"))).writeFileSync(opts.out, json);
+    } catch (err) {
+      stdout.write(json);
+      stderr.write(`bug-prs: could not write ${opts.out} (${err.message}), so the JSON is printed instead\n${summarize(report)}\n`);
+      return 1;
+    }
     stdout.write(summarize(report) + "\n");
   } else {
     stdout.write(json);
@@ -520,8 +631,16 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
   return 0;
 }
 
-// Run only when this file is the program, not when a test imports it.
+// Run only when this file is the program, not when a test imports it. Started through a symlink, argv[1]
+// is the link and import.meta.url the file it points at, so the two are compared by their real paths.
 if (process.argv[1]) {
-  const { pathToFileURL } = await import("node:url");
-  if (import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = await main(process.argv.slice(2));
+  const { realpathSync } = await import("node:fs");
+  const { fileURLToPath, pathToFileURL } = await import("node:url");
+  let isProgram;
+  try {
+    isProgram = realpathSync.native(process.argv[1]) === realpathSync.native(fileURLToPath(import.meta.url));
+  } catch {
+    isProgram = pathToFileURL(process.argv[1]).href === import.meta.url;
+  }
+  if (isProgram) process.exitCode = await main(process.argv.slice(2));
 }
