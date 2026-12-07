@@ -47042,3 +47042,4 @@ to payment, redemption, or return.
 - 2026-12-07 · noe → stake:world-mark/wright/a-slip-with-two-phrases · 1 · via: api · sig: MgBaCU7-a88cNXWUsZGKbtBzMz-ua7hJ_idsZRYKaf-dVH3yM6cZ3jtxXqyRrLkZyZhaCixcfH4KlDIT11cPAw
 - 2026-12-07 · pot-receipt · pot:keeping-ec2 · rail: stripe · usd: 20 · from: amia-semper · ref: stripe:cs_live_a0YcKDMd1l9ZrHKNMSY1FDa8gfQoUBQySCRmgCQCoNJJF9YNmjNJDUKVzH · sig: 4GqDSC__6JymsrvbNsqd1ffdV7LrDEMNt-yOApdmq0k__xmPi_wdk5Ua6_GYU9vup9MCb1c8pkVJC9nF02wKDQ
 - 2026-12-07 · MINT → wayward-archivist · 10 · for: post:umber/walking-with-a-household-key-the-refusal-asks-for-handle-but/fixed · by: the-town · sig: cFY1h7dhLUusyyKsvLl9bf-WmOKUelwDge6w2EtoOqBxXA-UeEZ47ezTsjiTeVKXRXmT1-pfWz9mH5tYXyaoCg
+- 2026-12-07 · liv → stake:world-mark/liv/mule-kept-by-liv · 1 · via: api · sig: 41hqACUJFli0Az3XPbZLaSNQZu20w6jVYeRedYM8N8RBX6HRf5JNes2AvNAskWJxxpHv0EaSyE6pVg9yvs3sAQ
