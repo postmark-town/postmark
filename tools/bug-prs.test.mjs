@@ -73,7 +73,20 @@ test("in a markdown link to an issue, the target is the reference and the link's
 
 test("a markdown link with a title is still read by its target alone, never also by its text", () => {
   // Written in the town's repository: the text "#12" read on its own would make the town's bug 12 a match.
-  for (const title of ['"details"', "'details'", "(details)"]) {
+  // The middle three hold their own delimiter behind a backslash, which markdown allows inside a title.
+  // The last four end in a backslash, plain or doubled, and GitHub still reads each as a title.
+  for (const title of [
+    '"details"',
+    "'details'",
+    "(details)",
+    String.raw`"the \"guest\" view"`,
+    String.raw`'the \'guest\' view'`,
+    String.raw`(the \(guest\) view)`,
+    String.raw`"a\"`,
+    String.raw`'a\'`,
+    String.raw`"C:\dir\"`,
+    String.raw`"a\\"`,
+  ]) {
     const text = `See [#12](https://github.com/postmark-town/postmark-site/issues/12 ${title}).`;
     const refs = findReferences(text, TOWN, KNOWN);
     assert.deepEqual(brief(refs), [`url ${SITE}#12`], title);

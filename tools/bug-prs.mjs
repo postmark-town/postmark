@@ -56,12 +56,14 @@ export const EXCERPT_RADIUS = 60;
 // The (?![A-Za-z0-9]) at the end refuses #123abc, and a link's .../issues/123abc. An underscore on either
 // side is let through on purpose: _Fixes #4933_ is how markdown writes italics, and GitHub links it.
 // A markdown link may give its target a title, [#12](<link> "title"), and the title is passed over with the
-// rest of the link, so the link's text is still not read.
+// rest of the link, so the link's text is still not read. A title may hold its own delimiter behind a
+// backslash, "the \"guest\" view", and that is passed over too. A quoted title may also end in a
+// plain backslash, "a\", which GitHub reads as a title ending in a backslash, so the \\? allows one there.
 const issueLink = (owner, repo, number) =>
   String.raw`(?:https?://)?(?:www\.)?github\.com/(?<${owner}>[\w.-]+)/(?<${repo}>[\w.-]+)/(?:issues|pull)/(?<${number}>\d+)(?![A-Za-z0-9])`;
 const REFERENCE = new RegExp(
   [
-    String.raw`\[[^\]\n]*\]\(\s*<?(?<linkTarget>${issueLink("linkOwner", "linkRepo", "linkNumber")})[^)\s]*(?:\s+(?:"[^"\n]*"|'[^'\n]*'|\([^()\n]*\)))?\s*\)`,
+    String.raw`\[[^\]\n]*\]\(\s*<?(?<linkTarget>${issueLink("linkOwner", "linkRepo", "linkNumber")})[^)\s]*(?:\s+(?:"(?:[^"\\\n]|\\.)*\\?"|'(?:[^'\\\n]|\\.)*\\?'|\((?:[^()\\\n]|\\.)*\)))?\s*\)`,
     String.raw`(?<![\w.@-])${issueLink("urlOwner", "urlRepo", "urlNumber")}`,
     String.raw`(?<![A-Za-z0-9/.-])(?<owner>[A-Za-z0-9][\w-]*)/(?<repo>[\w.-]+)#(?<number>\d+)(?![A-Za-z0-9])`,
     String.raw`(?<![A-Za-z0-9/.-])(?<shortRepo>[A-Za-z0-9][\w.-]*)#(?<shortNumber>\d+)(?![A-Za-z0-9])`,
