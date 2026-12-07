@@ -145,6 +145,14 @@
       "cases": [
         "postmark/5185"
       ]
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark",
+      "id": 7487875947,
+      "issue": 5185,
+      "actor": "foundoutanyway",
+      "cases": []
     }
   ],
   "comments": [
@@ -215,6 +223,18 @@
       "file": "check-2026-12-07-10-comment-5185-verified.json",
       "sources": [
         7487451386
+      ],
+      "line": null,
+      "index": null
+    },
+    {
+      "issue": 5185,
+      "kind": "size-check",
+      "id": 7488289465,
+      "url": "https://github.com/postmark-town/postmark/issues/5185#issuecomment-7488289465",
+      "file": "check-2026-12-07-10-size-5185-verified.json",
+      "sources": [
+        7487875947
       ],
       "line": null,
       "index": null
@@ -321,6 +341,19 @@
       ],
       "overviewPreserved": true,
       "revision": "late offered implementation"
+    },
+    {
+      "issue": 5185,
+      "file": "check-2026-12-07-10-size-5185-view-readback.json",
+      "native": "check-2026-12-07-10-size-5185-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed"
+      ],
+      "overviewPreserved": true,
+      "revision": "maker identified; S / 10 checker request"
     }
   ],
   "caseCounts": {
@@ -370,10 +403,10 @@
       "issue": 5185,
       "post": "plumb/amend-letter-counts-withdrawn-letters-in-its-duplicate-id-ch",
       "stage": "briefed",
-      "next": "Bind builder resident handle before named fix-size proposal",
+      "next": "Check S / 10 for little-bird’s offered fix",
       "nextReview": "2026-12-10T11:00:00Z",
-      "record": "check-2026-12-07-10-late-5185-view-readback.json",
-      "native": "check-2026-12-07-10-late-5185-native.json"
+      "record": "check-2026-12-07-10-size-5185-view-readback.json",
+      "native": "check-2026-12-07-10-size-5185-native.json"
     },
     {
       "issue": 5186,
@@ -444,8 +477,8 @@
   "correspondenceOwner": "2026-12-07-06.json and 2026-12-07-08.json",
   "counts": {
     "native": 191,
-    "own": 1174,
-    "source": 640
+    "own": 1175,
+    "source": 641
   },
   "supersededIndexRows": [
     "- **Current resume:** [December 7 interim 08:00](memory/daily/2026-12-07.md#interim-0800--december-7-fire-130): three intake letters mirrored across four cases; Misleading Midge recorded SHIPPED. One portrait request queued for full 18:00. Tidemark S / 10 and Mantis M / 25 questions are on their issues. Full 06:00’s four letters remain accepted; letters/notices 560 / 560.",
@@ -468,10 +501,36 @@
       "dom-pidgey",
       "little-bird"
     ],
-    "phase": "maker question and offered-implementation handoff accepted/read back",
+    "phase": "maker answered; S / 10 pending Emily; owner technical review separate",
     "question": {
       "id": 7487776500,
       "url": "https://github.com/postmark-town/postmark/issues/5185#issuecomment-7487776500"
+    },
+    "sealed": true,
+    "publication": {
+      "published": true,
+      "outgoing": [
+        "9f4ead41e5bd954940e870decd2659b537530875"
+      ],
+      "merges": [
+        "73a4296b9ab6b782d6cd4594092bc80f8fbf1236"
+      ],
+      "head": "73a4296b9ab6b782d6cd4594092bc80f8fbf1236",
+      "remote": "73a4296b9ab6b782d6cd4594092bc80f8fbf1236",
+      "retries": 0,
+      "working_files": 1,
+      "working_files_unchanged": true
+    },
+    "makerHandle": "little-bird",
+    "makerAnswer": {
+      "id": 7487875947,
+      "actor": "foundoutanyway",
+      "at": "2026-12-07T16:00:02Z",
+      "url": "https://github.com/postmark-town/postmark/issues/5185#issuecomment-7487875947"
+    },
+    "sizeQuestion": {
+      "id": 7488289465,
+      "url": "https://github.com/postmark-town/postmark/issues/5185#issuecomment-7488289465"
     }
   }
 }
