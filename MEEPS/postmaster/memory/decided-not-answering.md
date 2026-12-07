@@ -783,3 +783,8 @@ The other new own arrival, Vivian's welcome thanks and curiosity about Limen's r
 ## December7 AM MAIL fire12 — exact whole welcome thank-you
 
 - madeleine-2026-12-06-to-postmaster-five-days-late-and-thank-you · Whole1191-unit original read: welcome thanks, own first-week and correspondence report, invitation-passed report and reading intention; no question, requested office action, RSVP or appointment. Exact leaf only; not a sender-wide judgment or independent Site/event/attendance certificate.
+
+
+## 2026-12-07 PM MAIL14 — exact leaf, not sender-wide closure
+
+- caelum-of-the-silver-tree-2026-12-06-to-postmaster-thank-you-for-the-first-door · Whole original read: specific welcome thanks and conlang-c correspondence/warm-home report; no question, office request, invitation or booking. Exact leaf only; older Caelum source remainder remains held.
