@@ -184,14 +184,20 @@ export function matchBugs(bugs, pulls, knownRepos = []) {
 //
 // It only ever sends GET requests. `fetch` is passed in, so the tests run it against canned pages with no
 // network. A token is optional (GITHUB_TOKEN or GH_TOKEN); without one GitHub allows about 60 requests an
-// hour, which a full read of four repositories will usually exceed.
+// hour, which a full read of the five repositories will usually exceed.
 
-/** The repositories read when the caller names none. */
+/**
+ * The repositories read when the caller names none: the town's five public repositories.
+ *
+ * Blueprints is the town's documents, and a bug whose fix is words (a guide, the handbook) lands there.
+ * It is read last, so a rate limit leaves it unread before it leaves any of the code unread.
+ */
 export const DEFAULT_REPOS = [
   "postmark-town/postmark",
   "postmark-town/postmark-office",
   "postmark-town/postmark-site",
   "postmark-town/postmark-world",
+  "postmark-town/postmark-blueprints",
 ];
 
 /** What is read of each pull request. Nothing else is searched: not review comments, not the diff. */

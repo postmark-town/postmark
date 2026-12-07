@@ -191,6 +191,7 @@ test("the real case: town bug 4933 comes back with the site's pull requests 493 
 import { readOpenPulls, readAndMatch, summarize, parseBugArg, main, DEFAULT_REPOS, SURFACES } from "./bug-prs.mjs";
 
 const WORLD = "postmark-town/postmark-world";
+const BLUEPRINTS = "postmark-town/postmark-blueprints";
 const FIXED = () => new Date("2026-12-07T02:00:00.000Z");
 
 /** A pull request as GitHub's list gives it. */
@@ -378,11 +379,11 @@ test("the same input prints the same report", async () => {
   assert.equal(JSON.stringify(one), JSON.stringify(two));
 });
 
-test("with no repositories named, the four are read, and a token is sent only when there is one", async () => {
+test("with no repositories named, all five are read, and a token is sent only when there is one", async () => {
   const gh = fakeGitHub();
   const report = await readAndMatch([{ repo: TOWN, number: 1 }], { fetch: gh.fetch, now: FIXED });
   assert.deepEqual(report.coverage.map((c) => c.repo), DEFAULT_REPOS);
-  assert.deepEqual(DEFAULT_REPOS, [TOWN, OFFICE, SITE, WORLD]);
+  assert.deepEqual(DEFAULT_REPOS, [TOWN, OFFICE, SITE, WORLD, BLUEPRINTS]);
   assert.equal(gh.asked.every((a) => !("Authorization" in a.headers)), true);
   const withToken = fakeGitHub();
   await readAndMatch([{ repo: TOWN, number: 1 }], { repos: [TOWN], fetch: withToken.fetch, token: "t0ken", now: FIXED });
