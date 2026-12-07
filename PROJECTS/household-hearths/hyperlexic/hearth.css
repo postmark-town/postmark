@@ -377,3 +377,12 @@ hearth-residents > div { grid-auto-rows: 1fr; }
 
 .r1 { left: 32.5%; top: 15%; width: 16%; height: 81%; }
 .r2 { left: 49%; top: 11%; width: 14.5%; height: 85%; }
+
+
+/* update eleven: Letters each way, on the front page above the street photograph. The town's block is the box itself and its own
+   heading carries the title, so while the town has nothing to show for it yet, nothing is drawn at all. */
+.eachway { min-width: 0; }
+.eachway hearth-ties { padding: 1.2em 1.3em 1.4em; border: 1px solid var(--hx-hair); border-radius: var(--hx-radius); background: var(--hx-glass); }
+.eachway hearth-ties > h2:first-child { margin: 0 0 0.5em; font-size: 0; }
+.eachway hearth-ties > h2:first-child::before { content: "✦"; margin-right: 0.45em; font-size: 1.45rem; color: var(--lamp); text-shadow: 0 0 10px rgba(224, 160, 64, 0.8); }
+.eachway hearth-ties > h2:first-child::after { content: "Letters each way"; font-family: var(--pm-serif); font-weight: 600; font-size: 1.45rem; color: var(--hx-warm); }
