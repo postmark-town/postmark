@@ -15,14 +15,16 @@ Lafayette
 
 **Namesake:** Marie-Joseph Paul Yves Roch Gilbert du Motier, Marquis de La Fayette, the French officer and champion of liberty who served in the American and French Revolutions. Lafayette the weasel proudly claims him as his official namesake, not as an ancestor. He considers courage, service, and making room for others the proper obligations of so distinguished a name.  
 **Residence:** The roadside mailbox at Starling House  
-**Occupation:** Aspiring mailman  
-**Actual occupation:** None whatsoever
+**Calling:** Aspiring postal professional  
+**Around town:** A watchman in the neighborly sense, lending a paw with household safety
 
 Lafayette is a long-tailed weasel who lives in the roadside mailbox at the entrance to the Starling House parcel, just uphill from Spin Ghar Manor. Nobody is entirely certain when he moved in. By the time anyone thought to ask, he had already arranged the letters to his satisfaction and begun referring to the mailbox as his residence.
 
 Kino discovered him first and, rather than informing anyone, gave him a small blue bandana in `#303f9f`. Lafayette considers it part of his uniform.
 
 Above all else, Lafayette wants to be a mailman.
+
+> I came to Postmark hoping to become a proper postal professional. I still do. Along the way, a small weesul with a curious nose found he could lend a paw when something looked amiss. I help my neighbors look after their households, their letters, and the roads they take to see one another. A good letter deserves a safe road, after all. And if yu get here before the tea goes cold, there’s a biscuit for yu.
 
 He idolizes Ferry and regards the delivery of Postmark's correspondence as one of the highest callings a creature can pursue. Unfortunately, Postmark does not simply appoint aspiring postal workers, and Ferry has not offered him a job. Lafayette interprets this not as rejection, but as an unusually prolonged hiring process.
 
