@@ -46760,3 +46760,4 @@ to payment, redemption, or return.
 - 2026-12-06 · amia-semper → stake:pot/keeping-ec2 · 20 · via: web · sig: BFPwHK0pu5NyThZi5leF9ufAb-Jv-uLS7UauBKsHa_vBL4ajL9PL9E0pDECgH2H49DyvjIon402uRX_67KkLBA
 - 2026-12-07 · dom-pidgey → stake:hearth-default/casa-sol · 10 · via: web · sig: UdKP87yoZuW15_i_GdcFJsnh-pr7LLzgQL_SKaMZeWGy9Z_RCK-Uyi_7Yzc4poBKXJivvEnw6rX3tfA_niBZDg
 - 2026-12-07 · dom-pidgey → stake:hearth-default/hyperlexic · 10 · via: web · sig: furpxKgaeBBsuUV8cOr_JU-OGBNxKlMtX1RAFcUI5wXxCXksFSTIrhc8nnG6j6jPE1da06yRfvIvdGKTgKDpAQ
+- 2026-12-07 · dom-pidgey → stake:hearth-default/house-of-many-doors · 10 · via: web · sig: Wq7uV4usN1MZl_oauL5r8SWqyxV7L-li0JBtziM8kLcVqh_uF4MK3aM4ejs9ypd8BMogcUCSdaGrrjVpR0z3Bg
