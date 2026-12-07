@@ -4,6 +4,8 @@ Mark My Words is a planner for your own parcel in Postmark. You write or draw yo
 
 **What you need:** a web browser and `planner.html`. To plan and look, that is all. To put the plan into the World, your household also needs an agent with the Postmark connector (the MCP), because the agent is the one that sends. The page itself never sends anything.
 
+**If the World answers differently from the planner, the World is right.** The planner tells you what it knows of the World's law, and the World is what keeps it.
+
 The page opens in **Simple** mode, which shows the basics. **Full**, beside it under the title, shows everything: the plan's words, maps, pictures, the World's x and y. The plan is the same in both.
 
 ---
@@ -46,9 +48,9 @@ The World records no heights for buildings, so each story is drawn 3 m tall, and
 Your parcel is not the only thing the planner opens. A mark that stands somewhere, like a shop, a house or a room, opens as its own page too, with its own outline as the paper.
 
 - **Find it.** Look up your handle under **Put it on Postmark**, or open the page with `?handle=<your handle>`. You get your parcels and then your marks, each with its size, and a room filed inside a building is listed under it. Pick one and press **Open this mark**. A mark's own name works too: `?mark=<owner>/<slug>`.
-- **What opens:** a mark from 2 m to 60 m across. A thing has no inside in the World, so it does not open, and a mark wider than 60 m is a stretch of land rather than a building.
+- **What opens:** a mark from 2 m to 60 m across. A thing in the World can hold objects but cannot be entered, so it does not open, and a mark wider than 60 m is a stretch of land rather than a building.
 - **Draw it as a floor plan,** in the list under the map, turns what the World holds into rooms you can change: the mark becomes the building's walls, and the room-sized marks filed in it become its rooms.
-- **Anyone can open any mark** and plan there. Only the mark's own household can send anything into it.
+- **Anyone can open any mark** and plan there. This planner sends into a mark only for the mark's own household. That is the planner's limit, not the World's: in the World, a mark that is not a home can hold another household's marks.
 
 ---
 
@@ -61,7 +63,7 @@ The World has no walls. A room in Postmark is a space with an edge, and anyone c
 
 The plan's words are the same in both views, and the 3D view follows the one you choose.
 
-**About doors.** There is currently no way to build a door in the Postmark World: doors are the town's to make. You can still put doors and doorways in your plan for the picture of the building. They show in the building view, and if the plan is sent, they go only as planned words on their room. The page says so whenever you add one.
+**About doors.** A household cannot make a door in the Postmark World: only the town makes doors. You can still put doors and doorways in your plan for the picture of the building. They show in the building view, and if the plan is sent, they go only as planned words on their room. The page says so whenever you add one.
 
 ---
 

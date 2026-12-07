@@ -675,7 +675,7 @@
     </div>
     <div class="shelf" id="shelfFurniture" aria-label="Starter shelf: furniture"><span class="shelf-label">Furniture</span></div>
     <div class="shelf" id="shelfOutdoor" aria-label="Starter shelf: outdoors"><span class="shelf-label">Outdoors</span></div>
-    <div class="shelf" id="shelfWalls" aria-label="Starter shelf: on walls"><span class="shelf-label">Doors and windows</span><p class="door-warn">There is currently no way to build a door in the Postmark World: doors are the town's to make. A door added here stays in your plan, for the picture of the building, and shows in the building view.</p></div>
+    <div class="shelf" id="shelfWalls" aria-label="Starter shelf: on walls"><span class="shelf-label">Doors and windows</span><p class="door-warn">A household cannot make a door in the Postmark World: only the town makes doors. A door added here stays in your plan, for the picture of the building, and shows in the building view.</p></div>
     <div class="shelf" id="shelfWindows" aria-label="Starter shelf: on windows"><span class="shelf-label">On a window</span></div>
     <h2>Picked</h2>
     <div class="picked">
@@ -1586,7 +1586,7 @@ function placeOpening(o, r, plan, geo) {
   L.msgs.push("The " + o.name + ": " + where + (through ? ", through the " + trim(through.f.gap, 2) + " m wall to " + through.q.name : toRoom ? ", to " + toRoom.name : "") + ".");
   // a door is said to be the plan's and not the World's (off the door class's own law): every door line gets the
   // warning, typed or pasted, on the map or not
-  if (kind !== "window") L.msgs.push("There is currently no way to build a door in the Postmark World: doors are the town's to make, and nothing stands between rooms. This one is for the picture of the building: it shows in the building view, not in the World's, and goes to the World only as planned words on its room.");
+  if (kind !== "window") L.msgs.push("A household cannot make a door in the Postmark World: only the town makes doors, and nothing stands between rooms. This one is for the picture of the building: it shows in the building view, not in the World's, and goes to the World only as planned words on its room.");
   if (toM && !toRoom) L.msgs.push("No room called \"" + toM[1].trim() + "\"; the " + o.name + " stays where its wall is.");
 }
 
@@ -3121,12 +3121,12 @@ function renameRoom(r, raw) {
   editLines(lines => { lines[at] = lines[at].replace(r.seg, r.seg.replace(/^[^:]+/, name)); });
   selName = null;
 }
-// The warning every added door gets: there is currently no way to build a door in the World, and doors are the
-// town's to make. In the World's look, where doors are not drawn, it
+// The warning every added door gets: a household cannot make a door in the World, only the town makes doors
+// (the door class, makers: false; Bevel's read on postmark#5274, 2026-12-07). In the World's look, where doors are not drawn, it
 // also says where the door went and carries the switch, so a door added there never seems to vanish.
 function doorWarning() {
   const inWorldLook = edgesLook();
-  $("hint").innerHTML = `<span class="door-warn">Door added to your plan. There is currently no way to build a door in the Postmark World: doors are the town's to make. ` +
+  $("hint").innerHTML = `<span class="door-warn">Door added to your plan. A household cannot make a door in the Postmark World: only the town makes doors. ` +
     (inWorldLook ? `It shows in the building view.</span> <button type="button" class="inline-undo" id="hintBuilding">Show as a building</button>` : `It stays in your plan, for the picture of the building.</span>`) +
     ` <button type="button" class="inline-undo" id="hintUndo">Undo</button>`;
   if ($("hintBuilding")) $("hintBuilding").onclick = () => { flipLook(); $("hint").textContent = "Showing it as a building: your doors are drawn here. The World still has no doors."; };
@@ -3255,7 +3255,7 @@ function placeOpeningNew(kind, p) {
     : "- " + kind + ": " + words + " [at " + toUnits(along) + "]";
   sel = null; selPiece = null;
   editLines(lines => { let j = r.line.n; while (j < lines.length && /^\s*[-*•]/.test(lines[j])) j++; lines.splice(j, 0, line); selOpening = j; });
-  // every door added gets the warning: there is no way to build one in the World, doors are the town's
+  // every door added gets the warning: a household cannot make one in the World, only the town makes doors
   if (/door/i.test(kind)) doorWarning();
   if (free) { $("opName").focus(); $("opName").select(); $("opNote").textContent = "Name it anything, a porthole, a serving hatch, a cat flap, and pick what it works like."; }
 }
@@ -4311,7 +4311,8 @@ function showWorldList() {
 }
 // ---------- a sited mark as its own page, not only a parcel (2026-12-06) ----------
 // A mark that can be opened is one that stands somewhere and can hold rooms: a plain sited mark, a home, or a ground
-// you enter. A thing has no inside in the World (since 2026-11-25) and a detail stands nowhere, so neither is opened.
+// you enter. A thing cannot be entered in the World (its entry is locked to none, since 2026-11-25), though it can
+// still hold objects (Bevel's read on postmark#5274, 2026-12-07), and a detail stands nowhere, so neither is opened.
 // It has to be building-sized: 2 m a side at least, and 60 m at most, the line the 3D view already draws between a
 // building and a claim over land (Rei's Lanternseed Gardens, 1.9 by 1.6 km, is the second kind, and Lucien's shop,
 // Vale & Ink, 9.2 by 12.2 m, stands inside it).
@@ -4320,7 +4321,7 @@ const NOT_A_PLACE = new Set(["idea", "bounty"]);
 const MARK_MIN = 2, MARK_MAX = 60;
 const markSizeWords = (w, h) => `${trim(w, 2)} x ${trim(h, 2)} m`;
 function markRefusal(f) {
-  if (!OPENABLE.has(f.kind) || NOT_A_PLACE.has(f.class)) return f.id + " is " + (f.kind === "thing" || f.kind === "consumable" ? "a thing, which has no inside in the World" : "a " + (f.class || f.kind) + ", which stands nowhere you could furnish") + ", so it does not open as its own page.";
+  if (!OPENABLE.has(f.kind) || NOT_A_PLACE.has(f.class)) return f.id + " is " + (f.kind === "thing" || f.kind === "consumable" ? "a thing, which can hold objects in the World but cannot be entered" : "a " + (f.class || f.kind) + ", which stands nowhere you could furnish") + ", so it does not open as its own page.";
   if (!f.extent) return f.id + " has no size in the World, so there is no paper to draw it on.";
   const big = Math.max(f.extent.w, f.extent.h), small = Math.min(f.extent.w, f.extent.h);
   if (big > MARK_MAX) return `${f.id} is ${markSizeWords(f.extent.w, f.extent.h)} across: a claim over land rather than a building, so the planner opens marks up to ${MARK_MAX} m. A parcel or a building inside it opens on its own.`;
@@ -5399,15 +5400,17 @@ function sitingSheet(plan, geo, opts) {
   if (!pc.world) return { cant: "The parcel is not pinned to the World yet. Add [world x, y] to its PARCEL line, the middle the World gives for it (world { mark: \"<owner>/<parcel>\" } answers it), so every piece gets its real x and y." };
   const by = (opts.handle || "").trim().toLowerCase();
   if (!/^[a-z0-9][a-z0-9-]*$/.test(by)) return { cant: "Type your household's handle in the town first, the one in its marks' ids (a parcel id is handle/slug)." };
-  // A mark's own page sites only for the mark's own household. Anyone may open it, look and
-  // plan, since every mark is a public read; but a new mark inside it would stand in somebody else's building, and an
+  // A mark's own page sites only for the mark's own household. This is the planner's own limit, not the World's: the
+  // World lets a mark that is not a home hold another household's marks (Bevel's read on postmark#5274, 2026-12-07:
+  // LOGOS tiers, conferral; Lucien's Vale & Ink stands in Rei's gardens). Anyone may open the page, look and plan,
+  // since every mark is a public read; but this page writes its packet for the mark's own household only, and an
   // amend works only on a household's own marks (the leave-mark card). No mark may ever be sited inside another
   // resident's dwelling (MARKS.md, the dwelling-interior norm), so a home says so.
   if (pc.mark && pc.id) {
     const owner = pc.id.split("/")[0];
     if (!sameHousehold(owner, by)) {
       const gm = worldData && worldData.byId.get(pc.id), home = !!gm && (gm.kind === "home-mark" || gm.tier === "home");
-      return { cant: `${pc.id} is ${owner}'s mark. Only ${owner}'s household can site anything in it${home ? ", and the town's own norm is that no mark is sited inside another resident's home" : ""}. You can still plan here, copy the plan for them through Work with my agent, and make a picture of it. If you are ${owner}'s household, type your handle above.` };
+      return { cant: `${pc.id} is ${owner}'s mark. This planner sends into a mark only for its own household, ${owner}'s; that is the planner's limit, not the World's${home ? ", and the town's own norm is that no mark is sited inside another resident's home" : ""}. You can still plan here, copy the plan for them through Work with my agent, and make a picture of it. If you are ${owner}'s household, type your handle above.` };
     }
   }
   // Free or staked. A sited mark publishes free only when its whole footprint is inside one of the household's own
@@ -6830,7 +6833,7 @@ function setMode(m) {
   $("hint").textContent = m === "add" ? "Drag on the paper to draw the room."
     : m === "place" ? (placing === "wall: something else" ? "Click a wall to put your opening there."
       : placing === "window: something else" ? "Click the window it goes on."
-      : WALL_ITEMS.includes(placing) ? "Click a wall to put the " + placing + " there." + (/door/i.test(placing) ? " There is currently no way to build a door in the Postmark World: doors are the town's to make. It will stay in your plan, for the picture of the building." : "")
+      : WALL_ITEMS.includes(placing) ? "Click a wall to put the " + placing + " there." + (/door/i.test(placing) ? " A household cannot make a door in the Postmark World: only the town makes doors. It will stay in your plan, for the picture of the building." : "")
       : WINDOW_ITEMS.includes(placing) ? "Click a window to hang the " + placing + "."
       : OUTDOOR_ITEMS.includes(placing) ? "Click the ground outside to put the " + (isBlank(placing) ? "new piece" : placing) + " there."
       : "Click inside a room to put the " + (placing === "something else" ? "new piece" : placing) + " there.")
@@ -7208,7 +7211,7 @@ function openParcelHere(p) {
   view = null; run(); fitParcel();
   $("pageFor").hidden = false;
   $("pageFor").innerHTML = (p.mark
-    ? `This is the page for <b>${esc(p.id)}</b>, a mark of ${esc(p.id.split("/")[0])}'s, ${esc(markSizeWords(p.w, p.h))}: its own box in the Postmark World is the paper, with what you draw kept in this browser for this mark alone. Anyone may look and plan here; only its own household can site anything in it. `
+    ? `This is the page for <b>${esc(p.id)}</b>, a mark of ${esc(p.id.split("/")[0])}'s, ${esc(markSizeWords(p.w, p.h))}: its own box in the Postmark World is the paper, with what you draw kept in this browser for this mark alone. Anyone may look and plan here; this planner sends into it only for its own household. `
     : `This is the page for <b>${esc(p.id)}</b>: the parcel as the Postmark World holds it, with what you draw kept in this browser for this parcel alone. `) +
     `<a href="${esc(location.pathname)}">The general planner</a> keeps its own plan.`;
   document.title = "Mark My Words: " + p.id;

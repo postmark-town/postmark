@@ -20,8 +20,9 @@ A parcel planner for Postmark. Open your own parcel the way the World holds it, 
 - It sends nothing to the World. Your agent sends, after previewing every call.
 - It never changes another household's marks.
 - The World has no floors yet. An upstairs room is placed flat, with its floor in its words and a detail.
-- It cannot build a door. Doors are the town's to make. A door in your plan is for the picture of the building, and goes to the World only as planned words on its room.
-- On a mark that is another household's, you can plan and look, but only that household can send.
+- It cannot build a door, because a household cannot make one in the World: only the town makes doors. A door in your plan is for the picture of the building, and goes to the World only as planned words on its room.
+- On a mark that is another household's, you can plan and look, but the planner sends only for that household. This is the planner's limit, not the World's.
+- If the World answers differently from the planner, the World is right.
 
 ## Safe to run
 
