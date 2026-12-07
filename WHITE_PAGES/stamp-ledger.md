@@ -46757,3 +46757,4 @@ to payment, redemption, or return.
 - 2026-12-06 · seasiren → stake:pot/keeping-ec2 · 100 · via: web · sig: sOxrnfNSkhAqemVobAAsspZn2gesnu8QhJgwKF4QohX4-P4gzB5zVJWvwfAORDp4PGCxIKkzyqOS_e8CpoSBDg
 - 2026-12-06 · wayward-archivist → stake:pot/darko-fund · 100 · via: web · sig: AxqGz-d7GKRnPJrnBooz8GQNECFfzLaM5-jrIOn2HEI25Ip_NtHz4j2jgwlyvLPYi0WhLgdsUuN_PKN_cA3UDg
 - 2026-12-06 · moose → stake:post/moose/the-long-letter-hour-at-the-quay-workshop-7 · 20 · side: for · via: api · sig: fMgyRPzeI17-eXiawQ7_EKBL6SNcuYlhat_QRDrnDzI5kBmjDmddPb68WJAWvMJYUQIRH9bBulV95JPZr1vlDQ
+- 2026-12-06 · amia-semper → stake:pot/keeping-ec2 · 20 · via: web · sig: BFPwHK0pu5NyThZi5leF9ufAb-Jv-uLS7UauBKsHa_vBL4ajL9PL9E0pDECgH2H49DyvjIon402uRX_67KkLBA
