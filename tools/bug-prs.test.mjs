@@ -71,6 +71,38 @@ test("in a markdown link to an issue, the target is the reference and the link's
   assert.deepEqual(brief(findReferences("[#12](https://example.com/twelve)", TOWN, KNOWN)), [`bare ${TOWN}#12`]);
 });
 
+test("a markdown link with a title is still read by its target alone, never also by its text", () => {
+  // Written in the town's repository: the text "#12" read on its own would make the town's bug 12 a match.
+  for (const title of ['"details"', "'details'", "(details)"]) {
+    const text = `See [#12](https://github.com/postmark-town/postmark-site/issues/12 ${title}).`;
+    const refs = findReferences(text, TOWN, KNOWN);
+    assert.deepEqual(brief(refs), [`url ${SITE}#12`], title);
+    assert.equal(refs[0].matched, "https://github.com/postmark-town/postmark-site/issues/12", title);
+    const [row] = matchBugs([{ repo: TOWN, number: 12 }], [{ repo: TOWN, number: 5, title: "", body: text, commits: [] }], KNOWN);
+    assert.deepEqual(row, { bug: { repo: TOWN, number: 12 }, pulls: [], ambiguous: [] }, title);
+  }
+});
+
+test("a link whose number runs on into letters is not that issue, and a query, an anchor or punctuation after it is", () => {
+  for (const text of [
+    "https://github.com/postmark-town/postmark/issues/12abc",
+    "github.com/postmark-town/postmark/pull/12x",
+    "[the brief](https://github.com/postmark-town/postmark/issues/12abc)",
+  ]) {
+    assert.deepEqual(findReferences(text, SITE, KNOWN), [], text);
+  }
+  for (const text of [
+    "https://github.com/postmark-town/postmark/issues/12?x=1",
+    "https://github.com/postmark-town/postmark/issues/12#issuecomment-1",
+    "Fixes https://github.com/postmark-town/postmark/issues/12.",
+    "https://github.com/postmark-town/postmark/issues/12, and more",
+    "(https://github.com/postmark-town/postmark/issues/12)",
+    "[the brief](https://github.com/postmark-town/postmark/issues/12?x=1)",
+  ]) {
+    assert.deepEqual(brief(findReferences(text, SITE, KNOWN)), [`url ${TOWN}#12`], text);
+  }
+});
+
 test("a short reference takes the pull request's own owner, when that makes a listed repository", () => {
   const refs = findReferences("The Burdock Beetle (postmark#5191): take an RSVP back", OFFICE, KNOWN);
   assert.deepEqual(brief(refs), [`short ${TOWN}#5191`]);
@@ -496,14 +528,30 @@ test("a network error while reading commits leaves that pull request unread and 
   const gh = fakeGitHub({
     [`${SITE} pulls 1`]: okJson([apiPull(SITE, 1), { ...apiPull(SITE, 2), body: null }]),
     [`${SITE} commits 1 1`]: () => { throw new Error("socket hang up"); },
-    // a commit entry that is not a commit is passed over, not a crash
+    // a commit entry that is not a commit is not a crash: the commit beside it is read, and #2 is named as unread
     [`${SITE} commits 2 1`]: okJson([apiCommit("abcdef1", "fix postmark-town/postmark#7"), null]),
   });
   const report = await readAndMatch([{ repo: TOWN, number: 7 }], { repos: [SITE], fetch: gh.fetch, now: FIXED });
-  assert.deepEqual(report.coverage[0].commits_unread, [1]);
+  assert.deepEqual(report.coverage[0].commits_unread, [1, 2]);
   assert.equal(report.coverage[0].state, "partial");
   assert.match(report.coverage[0].reason, /commit messages could not be read for some pull requests: could not reach GitHub: socket hang up/);
   assert.deepEqual(report.bugs[0].pulls.map((p) => p.number), [2]);
+});
+
+test("a commit entry that is not a commit makes coverage partial, and the commits beside it are still read", async () => {
+  // Nothing else fails here, so nothing else could be what made the coverage partial.
+  for (const bad of [null, { sha: "b".repeat(40) }, { commit: { message: "no sha" } }]) {
+    const gh = fakeGitHub({
+      [`${SITE} pulls 1`]: okJson([apiPull(SITE, 1)]),
+      [`${SITE} commits 1 1`]: okJson([apiCommit("a".repeat(40), "fix postmark-town/postmark#7"), bad]),
+    });
+    const report = await readAndMatch([{ repo: TOWN, number: 7 }], { repos: [SITE], fetch: gh.fetch, now: FIXED });
+    assert.equal(report.complete, false, JSON.stringify(bad));
+    assert.equal(report.coverage[0].state, "partial");
+    assert.deepEqual(report.coverage[0].commits_unread, [1]);
+    assert.match(report.coverage[0].reason, /^commit messages could not be read for some pull requests: an entry in the commit list was not a commit$/);
+    assert.deepEqual(report.bugs[0].pulls.map((p) => p.number), [1]);
+  }
 });
 
 test("when GitHub cannot be reached three times running, asking stops and the rest is said to be unread", async () => {
@@ -575,6 +623,31 @@ test("the report: one row per bug in the order asked, its clean link, the caller
   // the text that was searched is not copied into the report
   assert.equal("body" in report.bugs[1].pulls[0], false);
   assert.equal("commits" in report.bugs[1].pulls[0], false);
+});
+
+test("two commits whose shas share their first seven are told apart by the whole sha", async () => {
+  const first = "abc1234" + "0".repeat(33);
+  const second = "abc1234" + "1".repeat(33);
+  const run = async (firstMessage) => {
+    const gh = fakeGitHub({
+      [`${SITE} pulls 1`]: okJson([apiPull(SITE, 540)]),
+      [`${SITE} commits 540 1`]: okJson([apiCommit(first, firstMessage), apiCommit(second, "fix postmark-town/postmark#7")]),
+    });
+    const report = await readAndMatch([{ repo: TOWN, number: 7 }], { repos: [SITE], fetch: gh.fetch, now: FIXED });
+    return report.bugs[0].pulls[0].evidence;
+  };
+
+  // named only in the second commit: the link goes to the second, not the first that starts the same way
+  const onlySecond = await run("tidy up, nothing named");
+  assert.deepEqual(onlySecond.map((e) => e.link), [`https://github.com/${SITE}/pull/540/commits/${second}`]);
+  assert.equal(onlySecond[0].where, "commit abc1234");
+
+  // named the same way in both: two pieces of evidence, one for each commit
+  const both = await run("fix postmark-town/postmark#7");
+  assert.deepEqual(both.map((e) => e.link), [
+    `https://github.com/${SITE}/pull/540/commits/${first}`,
+    `https://github.com/${SITE}/pull/540/commits/${second}`,
+  ]);
 });
 
 test("the same pull requests print the same report, whatever order GitHub lists them in", async () => {

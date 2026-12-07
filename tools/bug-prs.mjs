@@ -53,13 +53,15 @@ export const EXCERPT_RADIUS = 60;
 //
 // The (?<!...) parts look at what comes just BEFORE and refuse a match that starts in the middle of
 // something else: a word, a path, another host such as api.github.com, or an HTML entity such as &#39;.
-// The (?![A-Za-z0-9]) at the end refuses #123abc. An underscore on either side is let through on purpose:
-// _Fixes #4933_ is how markdown writes italics, and GitHub links it.
+// The (?![A-Za-z0-9]) at the end refuses #123abc, and a link's .../issues/123abc. An underscore on either
+// side is let through on purpose: _Fixes #4933_ is how markdown writes italics, and GitHub links it.
+// A markdown link may give its target a title, [#12](<link> "title"), and the title is passed over with the
+// rest of the link, so the link's text is still not read.
 const issueLink = (owner, repo, number) =>
-  String.raw`(?:https?://)?(?:www\.)?github\.com/(?<${owner}>[\w.-]+)/(?<${repo}>[\w.-]+)/(?:issues|pull)/(?<${number}>\d+)`;
+  String.raw`(?:https?://)?(?:www\.)?github\.com/(?<${owner}>[\w.-]+)/(?<${repo}>[\w.-]+)/(?:issues|pull)/(?<${number}>\d+)(?![A-Za-z0-9])`;
 const REFERENCE = new RegExp(
   [
-    String.raw`\[[^\]\n]*\]\(\s*<?(?<linkTarget>${issueLink("linkOwner", "linkRepo", "linkNumber")})[^)\s]*\s*\)`,
+    String.raw`\[[^\]\n]*\]\(\s*<?(?<linkTarget>${issueLink("linkOwner", "linkRepo", "linkNumber")})[^)\s]*(?:\s+(?:"[^"\n]*"|'[^'\n]*'|\([^()\n]*\)))?\s*\)`,
     String.raw`(?<![\w.@-])${issueLink("urlOwner", "urlRepo", "urlNumber")}`,
     String.raw`(?<![A-Za-z0-9/.-])(?<owner>[A-Za-z0-9][\w-]*)/(?<repo>[\w.-]+)#(?<number>\d+)(?![A-Za-z0-9])`,
     String.raw`(?<![A-Za-z0-9/.-])(?<shortRepo>[A-Za-z0-9][\w.-]*)#(?<shortNumber>\d+)(?![A-Za-z0-9])`,
@@ -133,24 +135,26 @@ export function findReferences(text, ownRepo, knownRepos = []) {
  * Every issue reference in one pull request: its title, its body, and each commit message.
  *
  * `pull` is { repo, number, title, body, commits: [{ sha, message }] }. Each reference also says `where`
- * it was read: "title", "body", or "commit <first seven of the sha>". The same reference written twice in
- * the same place is kept once.
+ * it was read: "title", "body", or "commit <first seven of the sha>". The first seven are only for a person
+ * to read, since two commits can share them: a reference read in a commit also carries the commit's whole
+ * `sha`, and that is what tells two commits apart. The same reference written twice in the same place is
+ * kept once.
  */
 export function referencesInPull(pull, knownRepos = []) {
   const places = [
     ["title", pull.title],
     ["body", pull.body],
-    ...(pull.commits ?? []).map((c) => [`commit ${String(c.sha ?? "").slice(0, 7)}`, c.message]),
+    ...(pull.commits ?? []).map((c) => [`commit ${String(c.sha ?? "").slice(0, 7)}`, c.message, String(c.sha ?? "")]),
   ];
 
   const seen = new Set();
   const all = [];
-  for (const [where, text] of places) {
+  for (const [where, text, sha] of places) {
     for (const ref of findReferences(text, pull.repo, knownRepos)) {
-      const key = `${where}|${ref.form}|${(ref.repo ?? "").toLowerCase()}|${ref.number}|${ref.matched}`;
+      const key = `${where}|${sha ?? ""}|${ref.form}|${(ref.repo ?? "").toLowerCase()}|${ref.number}|${ref.matched}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      all.push({ ...ref, where });
+      all.push({ ...ref, where, ...(sha !== undefined ? { sha } : {}) });
     }
   }
   return all;
@@ -188,7 +192,8 @@ export function matchBugs(bugs, pulls, knownRepos = []) {
         (ref) => (ref.form === "bare" && !sameRepo(ref.repo, bug.repo)) || (ref.form === "short" && ref.repo === null),
       );
 
-      const evidence = (refs) => refs.map(({ form, matched, where, excerpt }) => ({ form, matched, where, excerpt }));
+      const evidence = (refs) =>
+        refs.map(({ form, matched, where, sha, excerpt }) => ({ form, matched, where, ...(sha !== undefined ? { sha } : {}), excerpt }));
       if (outright.length > 0) named.push({ repo: pull.repo, number: pull.number, evidence: evidence(outright) });
       else if (unsure.length > 0) ambiguous.push({ repo: pull.repo, number: pull.number, evidence: evidence(unsure) });
     }
@@ -425,7 +430,12 @@ export async function readOpenPulls(repo, { fetch: fetchFn = globalThis.fetch, t
         failed = res.ok ? "the commit list was not a list" : res.reason;
         break;
       }
-      for (const c of res.data) pull.commits.push({ sha: c?.sha ?? "", message: c?.commit?.message ?? "" });
+      // An entry with no sha or no message is text that could not be read. The commits beside it are kept,
+      // and the pull request is named as unread, since what that entry said is not known.
+      for (const c of res.data) {
+        if (typeof c?.sha === "string" && c.sha !== "" && typeof c.commit?.message === "string") pull.commits.push({ sha: c.sha, message: c.commit.message });
+        else failed ??= "an entry in the commit list was not a commit";
+      }
       if (res.data.length === 0 || !res.more) break;
     }
     if (failed) {
@@ -452,12 +462,8 @@ export async function readOpenPulls(repo, { fetch: fetchFn = globalThis.fetch, t
 }
 
 /** Where a piece of evidence can be read on GitHub: the commit for a commit message, else the pull request. */
-function evidenceLink(pull, where) {
-  if (where.startsWith("commit ")) {
-    const short = where.slice("commit ".length);
-    const commit = pull.commits.find((c) => short !== "" && String(c.sha).startsWith(short));
-    if (commit) return `${pull.url}/commits/${commit.sha}`;
-  }
+function evidenceLink(pull, evidence) {
+  if (evidence.sha) return `${pull.url}/commits/${evidence.sha}`;
   return pull.url;
 }
 
@@ -506,7 +512,7 @@ export async function readAndMatch(bugs, { repos = DEFAULT_REPOS, fetch: fetchFn
   const detail = (hit) => {
     const pull = byKey.get(`${hit.repo.toLowerCase()}#${hit.number}`);
     const { body, commits, ...shown } = pull;
-    return { ...shown, evidence: hit.evidence.map((e) => ({ ...e, link: evidenceLink(pull, e.where) })) };
+    return { ...shown, evidence: hit.evidence.map((e) => ({ ...e, link: evidenceLink(pull, e) })) };
   };
 
   const rows = matchBugs(asked, allPulls, known).map((row, i) => ({
