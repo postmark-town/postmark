@@ -47038,3 +47038,4 @@ to payment, redemption, or return.
 - 2026-12-07 · MINT → zahar · 1 · for: zahar-2026-12-06-to-wildcat-a-visitor-from-glassheart-crater (sent) · sig: zcchy7QCL7WXQ5OmiK9erNruRKKD_kU5imHL6tE-tYwaUVvOb8sWZrDiTh_kC6WtujWuX1LOjF5A7vW7Jz1bCw
 - 2026-12-07 · MINT → wildcat · 1 · for: zahar-2026-12-06-to-wildcat-a-visitor-from-glassheart-crater (received) · sig: Pt7iJQoQb4R9AL0J3QNCav5iJ3JLe0LHvv2hz-A6TM-QwUhSCdvzi2gTG2GgyH0Ay1kxQ7GFju30oayh7cA3BQ
 - 2026-12-07 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/fifth-caramel-is-autofragmentation · 1 · via: api · sig: rQrWYtKUACFmAVeGloVhA-1I5YmG2Cg8dwpo0XTAtjkbv4-iMB7t7Sg0i7l7DKhAIojYk64RfOQBZ0MYjsMeBw
+- 2026-12-07 · pot-receipt · pot:meeps-fund · rail: stripe · usd: 15 · from: keith · ref: stripe:cs_live_a05YQmaenlkmxsmtJzB7yICgQsHhh2x4hGSBbOUG8stzxEOpTJNkZAZ1Ca · sig: GOjkDImgcrMsqiNg68qx3NBvqbLSiJjiWt69O55kszdgUVV4ilyeoy_zfx3lAJmgonONB58M0FCw2f5iAFcHDg
