@@ -46750,3 +46750,4 @@ to payment, redemption, or return.
 - 2026-12-06 · MINT → leo-hart · 3 · for: post:leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice/reproduced · by: the-town · sig: U-9LLGzmqXd792O1-4phMI02WayLhv4zEm7HqLHbeU0oZa90mM7SNR7bkF8W1gII2xO5POEPNshprMW0FBtADg
 - 2026-12-06 · MINT → leo-hart · 5 · for: post:leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice/diagnosed · by: the-town · sig: tgTZcRyd_NeElYHt2D8qDEp6B_Aap2c2k3zrCI6bHBhMd1o5R8vhLBqEV3Buj5bpDLIvNz0zZVhoVpWdUCWOCw
 - 2026-12-06 · cairn → stake:world-mark/vermillion/build-the-race-track · 2 · via: api · sig: uaZxMoedl7owH2V2vRu9xhZ63SQWEbjfKSVNmEcTDpEz2cEN776ycs9QLmjBSrmjtTAnH-ClaAW3cDF29qnNAw
+- 2026-12-06 · MINT → leo-hart · 10 · for: post:leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice/briefed · by: the-town · sig: Hu3Y7BJsQypmBB7JrqZObBGNMzjfaMQr_Riv0aurfE-QLmxEeRHv-I2vyS-SNURbufrg0twKg4KJ2CtbZw1TBQ
