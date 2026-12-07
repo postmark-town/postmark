@@ -184,3 +184,266 @@ test("the real case: town bug 4933 comes back with the site's pull requests 493 
   assert.deepEqual(row.ambiguous.map((p) => p.number), [540]);
   assert.deepEqual(row.ambiguous[0].evidence.map((e) => e.where), ["title", "body"]);
 });
+
+// ── THE GITHUB HALF, AGAINST CANNED PAGES ───────────────────────────────────────────────────────────────
+// No test below touches the network: `fakeGitHub` answers from a table, and records what it was asked.
+
+import { readOpenPulls, readAndMatch, summarize, parseBugArg, main, DEFAULT_REPOS, SURFACES } from "./bug-prs.mjs";
+
+const WORLD = "postmark-town/postmark-world";
+const FIXED = () => new Date("2026-12-07T02:00:00.000Z");
+
+/** A pull request as GitHub's list gives it. */
+const apiPull = (repo, number, over = {}) => ({
+  number,
+  html_url: `https://github.com/${repo}/pull/${number}`,
+  title: over.title ?? `Pull ${number}`,
+  body: over.body ?? "",
+  state: "open",
+  draft: over.draft ?? false,
+  user: over.user === undefined ? { login: "someone", id: 4242, type: "User" } : over.user,
+  base: { ref: over.base ?? "main" },
+  head: { sha: over.head ?? "f".repeat(40) },
+  updated_at: over.updated_at ?? "2026-12-06T00:00:00Z",
+});
+const apiCommit = (sha, message) => ({ sha, commit: { message } });
+const okJson = (data) => ({ ok: true, status: 200, headers: new Map(), json: async () => data });
+const refuse = (status, headers = {}) => ({ ok: false, status, headers: new Map(Object.entries(headers)), json: async () => ({}) });
+
+/**
+ * A stand-in for fetch. `routes` maps "repo pulls <page>" and "repo commits <number> <page>" to an answer,
+ * or to a function that throws. Anything not listed answers an empty list, as a quiet repository would.
+ */
+function fakeGitHub(routes = {}) {
+  const asked = [];
+  const fetch = async (url, init) => {
+    asked.push({ url, headers: init?.headers ?? {} });
+    const u = new URL(url);
+    const page = u.searchParams.get("page") ?? "1";
+    const list = u.pathname.match(/^\/repos\/([^/]+\/[^/]+)\/pulls$/);
+    const commits = u.pathname.match(/^\/repos\/([^/]+\/[^/]+)\/pulls\/(\d+)\/commits$/);
+    const key = list ? `${list[1]} pulls ${page}` : commits ? `${commits[1]} commits ${commits[2]} ${page}` : url;
+    const answer = routes[key];
+    if (typeof answer === "function") return answer();
+    return answer ?? okJson([]);
+  };
+  return { fetch, asked };
+}
+
+test("a quiet repository is read whole: no pull requests, and coverage says complete", async () => {
+  const gh = fakeGitHub();
+  const { pulls, coverage, rateLimited } = await readOpenPulls(SITE, { fetch: gh.fetch, now: FIXED });
+  assert.deepEqual(pulls, []);
+  assert.equal(coverage.state, "complete");
+  assert.equal(coverage.pulls_read, 0);
+  assert.equal(coverage.pages_read, 1);
+  assert.equal(coverage.reason, null);
+  assert.deepEqual(coverage.surfaces, SURFACES);
+  assert.equal(coverage.requested_at, "2026-12-07T02:00:00.000Z");
+  assert.equal(rateLimited, false);
+});
+
+test("each pull request carries what the Bug Catcher asked for, and the account's type is GitHub's own word", async () => {
+  const gh = fakeGitHub({
+    [`${SITE} pulls 1`]: okJson([
+      apiPull(SITE, 540, { title: "Hearth map", draft: true, base: "train/2026-w50", head: "a".repeat(40), user: { login: "rivet-starforge[bot]", id: 99, type: "Bot" } }),
+      apiPull(SITE, 541, { user: null }),
+    ]),
+    [`${SITE} commits 540 1`]: okJson([apiCommit("1234567890abcdef", "fix: postmark-town/postmark#4933")]),
+  });
+  const { pulls, coverage } = await readOpenPulls(SITE, { fetch: gh.fetch, now: FIXED });
+  assert.equal(coverage.state, "complete");
+  const { body, commits, ...shown } = pulls[0];
+  assert.deepEqual(shown, {
+    repo: SITE, number: 540, url: `https://github.com/${SITE}/pull/540`, title: "Hearth map", state: "open", draft: true,
+    author: { login: "rivet-starforge[bot]", id: 99, type: "Bot" }, base: "train/2026-w50", head_sha: "a".repeat(40),
+    updated_at: "2026-12-06T00:00:00Z",
+  });
+  assert.deepEqual(commits, [{ sha: "1234567890abcdef", message: "fix: postmark-town/postmark#4933" }]);
+  // a deleted account comes back as nulls, never as a guess
+  assert.deepEqual(pulls[1].author, { login: null, id: null, type: null });
+});
+
+test("a long list is read page by page until a short page ends it", async () => {
+  const hundred = Array.from({ length: 100 }, (_, i) => apiPull(OFFICE, i + 1));
+  const gh = fakeGitHub({ [`${OFFICE} pulls 1`]: okJson(hundred), [`${OFFICE} pulls 2`]: okJson([apiPull(OFFICE, 101)]) });
+  const { pulls, coverage } = await readOpenPulls(OFFICE, { fetch: gh.fetch, now: FIXED });
+  assert.equal(pulls.length, 101);
+  assert.equal(coverage.pages_read, 2);
+  assert.equal(coverage.state, "complete");
+});
+
+test("when the list cannot be read at all, the repository is failed and nothing is claimed about it", async () => {
+  const gh = fakeGitHub({ [`${OFFICE} pulls 1`]: refuse(500) });
+  const { pulls, coverage } = await readOpenPulls(OFFICE, { fetch: gh.fetch, now: FIXED });
+  assert.deepEqual(pulls, []);
+  assert.equal(coverage.state, "failed");
+  assert.match(coverage.reason, /stopped at page 1: GitHub answered HTTP 500/);
+});
+
+test("a network error is a reason, not a crash", async () => {
+  const gh = fakeGitHub({ [`${OFFICE} pulls 1`]: () => { throw new Error("getaddrinfo ENOTFOUND"); } });
+  const { coverage } = await readOpenPulls(OFFICE, { fetch: gh.fetch, now: FIXED });
+  assert.equal(coverage.state, "failed");
+  assert.match(coverage.reason, /could not reach GitHub: getaddrinfo ENOTFOUND/);
+});
+
+test("a list that breaks part-way is partial, and what was read is kept", async () => {
+  const hundred = Array.from({ length: 100 }, (_, i) => apiPull(OFFICE, i + 1, i === 6 ? { body: "Fixes postmark-town/postmark#5140" } : {}));
+  const gh = fakeGitHub({ [`${OFFICE} pulls 1`]: okJson(hundred), [`${OFFICE} pulls 2`]: refuse(502) });
+  const report = await readAndMatch([{ repo: TOWN, number: 5140 }], { repos: [OFFICE], fetch: gh.fetch, now: FIXED });
+  assert.equal(report.coverage[0].state, "partial");
+  assert.equal(report.coverage[0].pulls_read, 100);
+  assert.match(report.coverage[0].reason, /stopped at page 2/);
+  assert.equal(report.complete, false);
+  assert.deepEqual(report.bugs[0].pulls.map((p) => p.number), [7]);
+});
+
+test("stopping at the limit is partial and says more were open", async () => {
+  const hundred = Array.from({ length: 100 }, (_, i) => apiPull(OFFICE, i + 1));
+  const gh = fakeGitHub({ [`${OFFICE} pulls 1`]: okJson(hundred) });
+  const { pulls, coverage } = await readOpenPulls(OFFICE, { fetch: gh.fetch, maxPulls: 40, now: FIXED });
+  assert.equal(pulls.length, 40);
+  assert.equal(coverage.state, "partial");
+  assert.match(coverage.reason, /limit of 40 pull requests; more are open/);
+});
+
+test("a pull request whose commits cannot be read is kept for its title and body, and named as unread", async () => {
+  const gh = fakeGitHub({
+    [`${SITE} pulls 1`]: okJson([apiPull(SITE, 493, { title: "Fix postmark-town/postmark#4933" }), apiPull(SITE, 494)]),
+    [`${SITE} commits 493 1`]: refuse(500),
+  });
+  const report = await readAndMatch([{ repo: TOWN, number: 4933 }], { repos: [SITE], fetch: gh.fetch, now: FIXED });
+  assert.equal(report.coverage[0].state, "partial");
+  assert.deepEqual(report.coverage[0].commits_unread, [493]);
+  assert.match(report.coverage[0].reason, /commit messages could not be read/);
+  assert.deepEqual(report.bugs[0].pulls.map((p) => p.number), [493]);
+});
+
+test("the rate limit stops the run: the repository it hit is partial or failed, and the rest are unread", async () => {
+  const limited = refuse(403, { "x-ratelimit-remaining": "0", "x-ratelimit-reset": "1796612400" });
+  const gh = fakeGitHub({ [`${TOWN} pulls 1`]: okJson([apiPull(TOWN, 5245)]), [`${TOWN} commits 5245 1`]: limited });
+  const report = await readAndMatch([{ repo: TOWN, number: 5243 }], { repos: [TOWN, OFFICE, SITE], fetch: gh.fetch, now: FIXED });
+  assert.deepEqual(report.coverage.map((c) => c.state), ["partial", "unread", "unread"]);
+  assert.match(report.coverage[0].reason, /rate limit was reached \(HTTP 403\); it resets at 2026-12-07T/);
+  assert.match(report.coverage[1].reason, /^not tried: GitHub's rate limit was reached while reading postmark-town\/postmark$/);
+  assert.equal(report.complete, false);
+  // nothing was asked of the two repositories that were not tried
+  assert.equal(gh.asked.some((a) => a.url.includes("postmark-office") || a.url.includes("postmark-site")), false);
+});
+
+test("a 403 that is not the rate limit does not stop the other repositories", async () => {
+  const gh = fakeGitHub({ [`${TOWN} pulls 1`]: refuse(403, { "x-ratelimit-remaining": "57" }) });
+  const report = await readAndMatch([{ repo: TOWN, number: 5243 }], { repos: [TOWN, OFFICE], fetch: gh.fetch, now: FIXED });
+  assert.deepEqual(report.coverage.map((c) => c.state), ["failed", "complete"]);
+});
+
+test("the report: one row per bug in the order asked, its clean link, the caller's own post handed back, and evidence with a link", async () => {
+  const sha = "abc1234" + "0".repeat(33);
+  const gh = fakeGitHub({
+    [`${SITE} pulls 1`]: okJson([
+      apiPull(SITE, 540, { title: "Hearth map says where" }),
+      apiPull(SITE, 493, { body: "Closes https://github.com/postmark-town/postmark/issues/4933#issuecomment-1" }),
+      apiPull(SITE, 600, { body: "see #4933" }),
+    ]),
+    [`${SITE} commits 540 1`]: okJson([apiCommit(sha, "fix(hearth): postmark#4933 the map")]),
+  });
+  const bugs = [{ repo: TOWN, number: 5266, post: "leo-hart/musical-chairs-mantis" }, { repo: TOWN, number: 4933 }];
+  const report = await readAndMatch(bugs, { repos: [SITE], fetch: gh.fetch, now: FIXED });
+
+  assert.equal(report.tool, "bug-prs");
+  assert.equal(report.asked_at, "2026-12-07T02:00:00.000Z");
+  assert.equal(report.complete, true);
+  assert.deepEqual(report.bugs.map((r) => r.bug), [
+    { repo: TOWN, number: 5266, url: `https://github.com/${TOWN}/issues/5266`, post: "leo-hart/musical-chairs-mantis" },
+    { repo: TOWN, number: 4933, url: `https://github.com/${TOWN}/issues/4933` },
+  ]);
+  assert.deepEqual(report.bugs[0].pulls, []);
+  // pull requests come in number order whatever order GitHub listed them in
+  assert.deepEqual(report.bugs[1].pulls.map((p) => p.number), [493, 540]);
+  assert.equal(report.bugs[1].pulls[0].evidence[0].link, `https://github.com/${SITE}/pull/493`);
+  assert.equal(report.bugs[1].pulls[1].evidence[0].where, "commit abc1234");
+  assert.equal(report.bugs[1].pulls[1].evidence[0].link, `https://github.com/${SITE}/pull/540/commits/${sha}`);
+  // the bare #4933 written in the site's repository is set apart, with its evidence, not dropped
+  assert.deepEqual(report.bugs[1].ambiguous.map((p) => [p.number, p.evidence[0].matched]), [[600, "#4933"]]);
+  // the text that was searched is not copied into the report
+  assert.equal("body" in report.bugs[1].pulls[0], false);
+  assert.equal("commits" in report.bugs[1].pulls[0], false);
+});
+
+test("the same input prints the same report", async () => {
+  const routes = { [`${SITE} pulls 1`]: okJson([apiPull(SITE, 493, { title: "postmark-town/postmark#4933" })]) };
+  const one = await readAndMatch([{ repo: TOWN, number: 4933 }], { repos: [SITE, OFFICE], fetch: fakeGitHub(routes).fetch, now: FIXED });
+  const two = await readAndMatch([{ repo: TOWN, number: 4933 }], { repos: [SITE, OFFICE], fetch: fakeGitHub(routes).fetch, now: FIXED });
+  assert.equal(JSON.stringify(one), JSON.stringify(two));
+});
+
+test("with no repositories named, the four are read, and a token is sent only when there is one", async () => {
+  const gh = fakeGitHub();
+  const report = await readAndMatch([{ repo: TOWN, number: 1 }], { fetch: gh.fetch, now: FIXED });
+  assert.deepEqual(report.coverage.map((c) => c.repo), DEFAULT_REPOS);
+  assert.deepEqual(DEFAULT_REPOS, [TOWN, OFFICE, SITE, WORLD]);
+  assert.equal(gh.asked.every((a) => !("Authorization" in a.headers)), true);
+  const withToken = fakeGitHub();
+  await readAndMatch([{ repo: TOWN, number: 1 }], { repos: [TOWN], fetch: withToken.fetch, token: "t0ken", now: FIXED });
+  assert.equal(withToken.asked[0].headers.Authorization, "Bearer t0ken");
+});
+
+test("the summary says INCOMPLETE and that an empty list is not a finding", async () => {
+  const gh = fakeGitHub({ [`${OFFICE} pulls 1`]: refuse(500), [`${SITE} pulls 1`]: okJson([apiPull(SITE, 493, { title: "postmark-town/postmark#4933", draft: true })]) });
+  const report = await readAndMatch([{ repo: TOWN, number: 4933 }], { repos: [OFFICE, SITE], fetch: gh.fetch, now: FIXED });
+  const text = summarize(report);
+  assert.match(text, /^bug-prs: 1 bug asked, 2 repositories, coverage INCOMPLETE$/m);
+  assert.match(text, /^postmark-town\/postmark#4933: 1 pull request names it, 0 ambiguous$/m);
+  assert.match(text, /^  postmark-town\/postmark-site#493 \(open, draft\) by someone: postmark-town\/postmark#4933$/m);
+  assert.match(text, /^coverage postmark-town\/postmark-office: failed, 0 open pull requests read \(/m);
+  assert.match(text, /an empty list above is not a finding/);
+});
+
+test("a bug on the command line must name its repository", () => {
+  assert.deepEqual(parseBugArg("postmark-town/postmark#4933"), { repo: TOWN, number: 4933 });
+  assert.deepEqual(parseBugArg("https://github.com/postmark-town/postmark/issues/5266#issuecomment-7"), { repo: TOWN, number: 5266 });
+  for (const bad of ["#4933", "postmark#4933", "4933", "postmark-town/postmark", "see postmark-town/postmark#4933 please"]) {
+    assert.throws(() => parseBugArg(bad), /not a repository-qualified bug/, bad);
+  }
+});
+
+/** A place for main() to write, so a test can read what it printed. */
+const sink = () => { const out = []; return { write: (s) => out.push(s), text: () => out.join("") }; };
+
+test("the program prints the JSON and sends the summary to stderr, and exits 0 even when coverage is incomplete", async () => {
+  const gh = fakeGitHub({ [`${SITE} pulls 1`]: refuse(500) });
+  const stdout = sink(), stderr = sink();
+  const code = await main(["postmark-town/postmark#4933", "--repos", `${SITE}`], { env: {}, fetch: gh.fetch, stdout, stderr });
+  assert.equal(code, 0);
+  const report = JSON.parse(stdout.text());
+  assert.equal(report.complete, false);
+  assert.equal(report.bugs[0].bug.number, 4933);
+  assert.match(stderr.text(), /coverage INCOMPLETE/);
+});
+
+test("the program reads a bugs file, keeps each post binding, and writes --out", async () => {
+  const written = {};
+  const fs = {
+    readFileSync: () => JSON.stringify([{ repo: TOWN, number: 5266, post: "leo-hart/mantis" }]),
+    writeFileSync: (path, text) => { written[path] = text; },
+  };
+  const stdout = sink(), stderr = sink();
+  const code = await main(["--bugs-file", "bugs.json", "--repos", SITE, "--out", "report.json", "--max-pulls", "50"], { env: { GH_TOKEN: "t" }, fetch: fakeGitHub().fetch, stdout, stderr, fs });
+  assert.equal(code, 0);
+  const report = JSON.parse(written["report.json"]);
+  assert.equal(report.bugs[0].bug.post, "leo-hart/mantis");
+  assert.equal(report.coverage[0].max_pulls, 50);
+  assert.match(stdout.text(), /coverage COMPLETE/);
+  assert.equal(stderr.text(), "");
+});
+
+test("called wrongly, the program says how and exits 2 without asking GitHub anything", async () => {
+  for (const argv of [[], ["#4933"], ["postmark-town/postmark#1", "--nope"], ["postmark-town/postmark#1", "--max-pulls", "0"], ["postmark-town/postmark#1", "--repos"]]) {
+    const gh = fakeGitHub();
+    const stderr = sink();
+    assert.equal(await main(argv, { env: {}, fetch: gh.fetch, stdout: sink(), stderr }), 2, JSON.stringify(argv));
+    assert.match(stderr.text(), /^bug-prs: .+\n\nusage:/);
+    assert.equal(gh.asked.length, 0);
+  }
+});
