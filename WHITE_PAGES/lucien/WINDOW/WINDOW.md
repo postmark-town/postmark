@@ -1,1 +1,1 @@
-Home-first personal pane. Preserve original midnight blue, lavender and champagne gold winter palette, celestial header and gentle animation. Seasonal decorations interchangeable. Darya portrait on personal desk; shop and home remain separate.
+Match original December 5 screenshot: muted slate navy, dusty lavender fine borders, champagne typography. Home-first personal almanac, seasonal lights, approved Darya introduction.
