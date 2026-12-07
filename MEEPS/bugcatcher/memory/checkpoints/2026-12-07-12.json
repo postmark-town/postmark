@@ -1,0 +1,533 @@
+{
+  "mode": "INTERIM12",
+  "fire": 132,
+  "safeStart": "2026-12-07T17:05:01.2298299Z",
+  "previous": "2026-12-07-10.json",
+  "events": [
+    {
+      "kind": "comments",
+      "repo": "postmark",
+      "id": 7486670244,
+      "issue": 4850,
+      "actor": "marigold-starforge",
+      "cases": []
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark",
+      "id": 7489075166,
+      "issue": 5140,
+      "actor": "wright-starforge",
+      "cases": []
+    },
+    {
+      "kind": "case-pr",
+      "repo": "postmark-office",
+      "id": 1344,
+      "issue": null,
+      "actor": "foundoutanyway",
+      "cases": [
+        "postmark/5185"
+      ]
+    },
+    {
+      "kind": "case-pr",
+      "repo": "postmark-office",
+      "id": 1330,
+      "issue": null,
+      "actor": "commander-and-chief",
+      "cases": [
+        "postmark/5140"
+      ]
+    },
+    {
+      "kind": "case-pr",
+      "repo": "postmark-office",
+      "id": 1311,
+      "issue": null,
+      "actor": "lovelyloro",
+      "cases": [
+        "postmark/5191"
+      ]
+    },
+    {
+      "kind": "case-pr",
+      "repo": "postmark-office",
+      "id": 1310,
+      "issue": null,
+      "actor": "lovelyloro",
+      "cases": [
+        "postmark/5186"
+      ]
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-office",
+      "id": 7487455814,
+      "issue": 1344,
+      "actor": "wright-starforge",
+      "cases": []
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-office",
+      "id": 7489013835,
+      "issue": 1310,
+      "actor": "wright-starforge",
+      "cases": []
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-office",
+      "id": 7489014555,
+      "issue": 1311,
+      "actor": "wright-starforge",
+      "cases": []
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-office",
+      "id": 7489018074,
+      "issue": 1330,
+      "actor": "jetto-starforge[bot]",
+      "cases": []
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-office",
+      "id": 7490041589,
+      "issue": 1330,
+      "actor": "jetto-starforge[bot]",
+      "cases": [
+        "postmark/5140"
+      ]
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-office",
+      "id": 7490070248,
+      "issue": 1345,
+      "actor": "jetto-starforge[bot]",
+      "cases": [
+        "postmark/5140"
+      ]
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark",
+      "issue": 5185,
+      "id": 7491132308,
+      "actor": "noprotocol-keith",
+      "cases": [
+        "postmark/5185"
+      ]
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-office",
+      "issue": 1310,
+      "id": 7490627994,
+      "actor": "lovelyloro",
+      "cases": [
+        "postmark/5186"
+      ]
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-office",
+      "id": 7492009046,
+      "issue": 1330,
+      "actor": "jetto-starforge[bot]",
+      "cases": [
+        "postmark/5140"
+      ]
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-office",
+      "id": 7492256949,
+      "issue": 1330,
+      "actor": "wright-starforge",
+      "cases": [
+        "postmark/5140"
+      ]
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-office",
+      "id": 7492266548,
+      "issue": 1330,
+      "actor": "wright-starforge",
+      "cases": [
+        "postmark/5140"
+      ]
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-office",
+      "id": 7492020150,
+      "issue": 1310,
+      "actor": "jetto-starforge[bot]",
+      "cases": [
+        "postmark/5186"
+      ]
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-office",
+      "issue": 1330,
+      "id": 7492796093,
+      "actor": "wright-starforge",
+      "cases": [
+        "postmark/5140"
+      ]
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark",
+      "issue": 5140,
+      "id": 7492797552,
+      "actor": "wright-starforge",
+      "cases": [
+        "postmark/5140"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "issue": 5140,
+      "kind": "mirror",
+      "id": 7491430002,
+      "url": "https://github.com/postmark-town/postmark/issues/5140#issuecomment-7491430002",
+      "file": "check-2026-12-07-12-comment-5140-verified.json",
+      "sources": [
+        7489018074,
+        7490041589,
+        7490070248
+      ],
+      "line": null,
+      "index": null
+    },
+    {
+      "issue": 5185,
+      "kind": "mirror",
+      "id": 7491479265,
+      "url": "https://github.com/postmark-town/postmark/issues/5185#issuecomment-7491479265",
+      "file": "check-2026-12-07-12-comment-5185-verified.json",
+      "sources": [
+        7487455814,
+        7491132308
+      ],
+      "line": null,
+      "index": null
+    },
+    {
+      "issue": 5186,
+      "kind": "mirror",
+      "id": 7491594156,
+      "url": "https://github.com/postmark-town/postmark/issues/5186#issuecomment-7491594156",
+      "file": "check-2026-12-07-12-comment-5186-verified.json",
+      "sources": [
+        7489013835,
+        7490627994
+      ],
+      "line": null,
+      "index": null
+    },
+    {
+      "issue": 5191,
+      "kind": "mirror",
+      "id": 7491596237,
+      "url": "https://github.com/postmark-town/postmark/issues/5191#issuecomment-7491596237",
+      "file": "check-2026-12-07-12-comment-5191-verified.json",
+      "sources": [
+        7489014555
+      ],
+      "line": null,
+      "index": null
+    },
+    {
+      "issue": 5140,
+      "kind": "owner-update-r2",
+      "id": 7492622868,
+      "url": "https://github.com/postmark-town/postmark/issues/5140#issuecomment-7492622868",
+      "file": "check-2026-12-07-12-comment-5140-r2-verified.json",
+      "sources": [
+        7492009046,
+        7492256949,
+        7492266548
+      ],
+      "line": null,
+      "index": null
+    },
+    {
+      "issue": 5186,
+      "kind": "owner-update-r2",
+      "id": 7492625512,
+      "url": "https://github.com/postmark-town/postmark/issues/5186#issuecomment-7492625512",
+      "file": "check-2026-12-07-12-comment-5186-r2-verified.json",
+      "sources": [
+        7492020150
+      ],
+      "line": null,
+      "index": null
+    },
+    {
+      "issue": 5140,
+      "kind": "merged-not-live-r3",
+      "id": 7493118406,
+      "url": "https://github.com/postmark-town/postmark/issues/5140#issuecomment-7493118406",
+      "file": "check-2026-12-07-12-comment-5140-r3-verified.json",
+      "sources": [
+        7492796093,
+        7492797552
+      ],
+      "line": null,
+      "index": null
+    }
+  ],
+  "views": [
+    {
+      "issue": 4850,
+      "file": "check-2026-12-07-12-view-4850-readback.json",
+      "native": "check-2026-12-07-12-view-4850-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed"
+      ],
+      "overviewPreserved": true
+    },
+    {
+      "issue": 5140,
+      "file": "check-2026-12-07-12-view-5140-readback.json",
+      "native": "check-2026-12-07-12-view-5140-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed"
+      ],
+      "overviewPreserved": true
+    },
+    {
+      "issue": 5185,
+      "file": "check-2026-12-07-12-view-5185-readback.json",
+      "native": "check-2026-12-07-12-view-5185-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed"
+      ],
+      "overviewPreserved": true
+    },
+    {
+      "issue": 5186,
+      "file": "check-2026-12-07-12-view-5186-readback.json",
+      "native": "check-2026-12-07-12-view-5186-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed"
+      ],
+      "overviewPreserved": true
+    },
+    {
+      "issue": 5191,
+      "file": "check-2026-12-07-12-view-5191-readback.json",
+      "native": "check-2026-12-07-12-view-5191-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed"
+      ],
+      "overviewPreserved": true
+    },
+    {
+      "issue": 5140,
+      "file": "check-2026-12-07-12-view-5140-r2-readback.json",
+      "native": "check-2026-12-07-12-view-5140-r2-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed"
+      ],
+      "overviewPreserved": true
+    },
+    {
+      "issue": 5186,
+      "file": "check-2026-12-07-12-view-5186-r2-readback.json",
+      "native": "check-2026-12-07-12-view-5186-r2-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed"
+      ],
+      "overviewPreserved": true
+    },
+    {
+      "issue": 5140,
+      "file": "check-2026-12-07-12-view-5140-r3-readback.json",
+      "native": "check-2026-12-07-12-view-5140-r3-native.json",
+      "stage": "briefed",
+      "state": "closed",
+      "labels": [
+        "Bug",
+        "stage: briefed"
+      ],
+      "overviewPreserved": true
+    }
+  ],
+  "counts": {
+    "native": 191,
+    "tracked": 75,
+    "finishes": 36,
+    "ownerClosures": 5,
+    "followUps": 34,
+    "own": 1183,
+    "source": 658
+  },
+  "frontiers": {
+    "letters": 560,
+    "letterLine": "- 2026-12-06 · MINT → leo-hart · 10 · for: post:leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice/briefed · by: the-town · sig: Hu3Y7BJsQypmBB7JrqZObBGNMzjfaMQr_Riv0aurfE-QLmxEeRHv-I2vyS-SNURbufrg0twKg4KJ2CtbZw1TBQ",
+    "comments": 561,
+    "commentLine": "- 2026-12-07 · MINT → wayward-archivist · 10 · for: post:umber/walking-with-a-household-key-the-refusal-asks-for-handle-but/fixed · by: the-town · sig: cFY1h7dhLUusyyKsvLl9bf-WmOKUelwDge6w2EtoOqBxXA-UeEZ47ezTsjiTeVKXRXmT1-pfWz9mH5tYXyaoCg",
+    "incomingHead": "e2cd4fe671f4c3a1721168f7449ad6c364493d86",
+    "unhandledInbox": [],
+    "unhandledInboxCount": 0
+  },
+  "pendingPaymentGroups": [
+    {
+      "resident": "wayward-archivist",
+      "to": "wayward-archivist",
+      "rows": [
+        {
+          "index": 561,
+          "resident": "wayward-archivist",
+          "issue": 4442,
+          "post": "umber/walking-with-a-household-key-the-refusal-asks-for-handle-but",
+          "stage": "fixed",
+          "amount": 10,
+          "date": "2026-12-07",
+          "line": "- 2026-12-07 · MINT → wayward-archivist · 10 · for: post:umber/walking-with-a-household-key-the-refusal-asks-for-handle-but/fixed · by: the-town · sig: cFY1h7dhLUusyyKsvLl9bf-WmOKUelwDge6w2EtoOqBxXA-UeEZ47ezTsjiTeVKXRXmT1-pfWz9mH5tYXyaoCg",
+          "github": "commander-and-chief",
+          "ledgerURL": "https://github.com/postmark-town/postmark/blob/f5727a46e2b1c04a7edd7cd89ac3ff996f57d10d/WHITE_PAGES/stamp-ledger.md#L47044"
+        }
+      ],
+      "total": 10,
+      "comment": 7486720489,
+      "due": "next existing full 18:00",
+      "lettered": false
+    }
+  ],
+  "ci5140": {
+    "firstEvidenceFulfilled": true,
+    "source": 7490041589,
+    "diagnosticCarrier": 1346,
+    "carrierClosedUnmerged": true,
+    "carrierHead": "4b82d6d6643580c086c259af1229cee681358d24",
+    "carrierRun": 47873055761,
+    "originalHead": "e0525710dc4be7e1c5f29cb83ffb6727198f3208",
+    "diagnosticPR": 1345,
+    "diagnosticClosedUnmerged": true,
+    "diagnosticReportedCarried": "train/2026-w52",
+    "mergeReleaseOwner": "Wright",
+    "ciRepairOwner": "Jetto",
+    "residentTask": false,
+    "capRepairMerged": true,
+    "capRepairPR": 1348,
+    "capRepairMerge": "759d052cb1d9b497900f7d1a43a9d1225e35cdcd",
+    "ownerWholeReadFulfilled": true,
+    "fit": 7492256949,
+    "mergeRefusal": 7492266548,
+    "freshSuite": 47891015354,
+    "carryPending": false,
+    "carryLine": "carries: postmark-town/postmark-office#1330",
+    "carryPR": 1351,
+    "carryHead": "e73f0ae89fcf46b1c408230448a40df2f0446175",
+    "carryMerge": "64eadc264afea082824f70c28a63e713e195a060",
+    "carryMerged": true,
+    "live": false,
+    "liveSource": 7492797552,
+    "originalClosedUnmerged": true,
+    "githubIssueClosed": true,
+    "nativeFollowUp": true
+  },
+  "size5185": {
+    "id": 7491132308,
+    "url": "https://github.com/postmark-town/postmark/issues/5185#issuecomment-7491132308",
+    "checker": "noprotocol-keith",
+    "checkerID": 302359603,
+    "size": "S",
+    "amount": 10,
+    "credit": "little-bird",
+    "tracking": 1233,
+    "sourceAt": "2026-12-07T17:55:38Z"
+  },
+  "caseHands": [
+    {
+      "issue": 4850,
+      "post": "mari/inbox-read-omits-letters-delivered-mid-crossing-hours-after",
+      "stage": "briefed",
+      "next": "Wright metadata release/live comparison; instance 23 prediction not recovery",
+      "nextReview": "2026-12-10T11:00:00Z"
+    },
+    {
+      "issue": 5140,
+      "post": "cloud-phi/http-walk-bounce-mixes-an-unlabelled-mcp-exit-recipe-with-ht",
+      "stage": "briefed",
+      "next": "Wright live cut/receipt for merged credit-preserving Office/main 1351; native BRIEFED still needs live follow-up",
+      "nextReview": "2026-12-10T11:00:00Z",
+      "githubState": "closed"
+    },
+    {
+      "issue": 5185,
+      "post": "plumb/amend-letter-counts-withdrawn-letters-in-its-duplicate-id-ch",
+      "stage": "briefed",
+      "next": "Wright own implementation read, merge and live cut; Emily S / 10 approved, 1233 fulfilled",
+      "nextReview": "2026-12-10T11:00:00Z"
+    },
+    {
+      "issue": 5186,
+      "post": "leo-hart/event-spark-recounting-asks-cannot-be-followed-as-written",
+      "stage": "briefed",
+      "next": "Wright reads fresh suite failure 47891095951 against updated main; required DARKO/integration scope remains",
+      "nextReview": "2026-12-09T06:00:00-05:00"
+    },
+    {
+      "issue": 5191,
+      "post": "leo-hart/an-rsvp-cannot-be-taken-back-so-an-absent-guest-stays-on-the",
+      "stage": "briefed",
+      "next": "Wright evening result read for ba082256; suite passed; DARKO Site go; Office live first",
+      "nextReview": "2026-12-10T11:00:00Z"
+    }
+  ],
+  "pendingFullReview": {
+    "id": "CHAT-1008",
+    "source": "1579560444723466282",
+    "sender": "1532886882390642830",
+    "acknowledgement": "1579560658670985410",
+    "dueMode": "next full round, no sooner",
+    "due": "2026-12-07T23:00:00Z",
+    "issues": [
+      4440,
+      4443,
+      4533,
+      4636
+    ],
+    "questions": [
+      "Assess each case under POS-1336 and give its eligibility date if eligible",
+      "Identify any letter, quiet-day counting or wording blocker"
+    ],
+    "processed": false
+  },
+  "githubClosedStillOwed": [
+    5140
+  ]
+}
