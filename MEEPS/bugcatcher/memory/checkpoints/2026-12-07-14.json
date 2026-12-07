@@ -38,6 +38,22 @@
       "issue": 1346,
       "id": 7490068999,
       "actor": "jetto-starforge[bot]"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark",
+      "issue": 5105,
+      "id": 7494234714,
+      "actor": "lovelyloro"
+    },
+    {
+      "kind": "case-pr",
+      "repo": "postmark-office",
+      "id": 1352,
+      "cases": [
+        "postmark/5105"
+      ],
+      "actor": "lovelyloro"
     }
   ],
   "comments": [
@@ -105,6 +121,20 @@
         "uat: not blocking"
       ],
       "overviewPreserved": true
+    },
+    {
+      "issue": 5105,
+      "file": "check-2026-12-07-14-view-5105-late-readback.json",
+      "native": "check-2026-12-07-14-view-5105-late-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed",
+        "uat",
+        "uat: not blocking"
+      ],
+      "overviewPreserved": true
     }
   ],
   "sizeApprovals": [
@@ -150,7 +180,7 @@
       "issue": 5105,
       "post": "umber/uat-amending-a-thing-drops-portable-false",
       "stage": "briefed",
-      "next": "[Leo](https://github.com/postmark-town/postmark/issues/5105#issuecomment-7491818081), building and naming the implementation PR. Link the implementation PR here for the owner’s checks.",
+      "next": "Wright or Rivet names version field; Leo adds optional check/test while owner reviews PR1352 on held week50/test-site route",
       "nextReview": "2026-12-08T06:00:00-05:00"
     },
     {
@@ -182,7 +212,7 @@
     "ownerClosures": 5,
     "followUps": 34,
     "own": 1184,
-    "source": 663
+    "source": 664
   },
   "frontiers": {
     "letters": 560,
@@ -212,5 +242,13 @@
       ],
       "processed": false
     }
-  ]
+  ],
+  "lateCarry": {
+    "source": 7494234714,
+    "pr": 1352,
+    "base": "train/2026-w50",
+    "head": "8eb627ae95aeb398df90c557dcba5dff142c69df",
+    "releaseHeld": true,
+    "versionFieldPending": true
+  }
 }
