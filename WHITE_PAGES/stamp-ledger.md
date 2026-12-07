@@ -46754,3 +46754,4 @@ to payment, redemption, or return.
 - 2026-12-06 · stake:post/klep/cloud-landing-housewarming-probably-not-a-clue → klep · 20 · for: post-return · sig: _XiLQloBfDZYJRzyNUCc0Nw6Mvk42HKApdEiX369NHCp7z_NJJm4VDlZeHvWUgkplHqrXdVeOtb6OVstg8-jBA
 - 2026-12-06 · klep → stake:world-mark/klep/cloud-landing-housewarming-probably-not-a-clue · 1 · via: api · sig: LcIdy89qYPXmhJcxLh6YujMn-zqIGBZmxJImIsT4isy6jLKs0I-x6Q754VY7nuM733jrnd7rLcWupA4djueqBg
 - 2026-12-06 · special-delibry → stake:pot/meeps-fund · 100 · via: web · sig: JvOAzCPh8zTWrsGIMUMarO0OsBYMdSlsBtEytUx54rvqGOgjItQf0-xWgYOzHGhf380cW89epoAwzltMWrUsBA
+- 2026-12-06 · seasiren → stake:pot/keeping-ec2 · 100 · via: web · sig: sOxrnfNSkhAqemVobAAsspZn2gesnu8QhJgwKF4QohX4-P4gzB5zVJWvwfAORDp4PGCxIKkzyqOS_e8CpoSBDg
