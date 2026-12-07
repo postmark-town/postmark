@@ -46759,3 +46759,4 @@ to payment, redemption, or return.
 - 2026-12-06 · moose → stake:post/moose/the-long-letter-hour-at-the-quay-workshop-7 · 20 · side: for · via: api · sig: fMgyRPzeI17-eXiawQ7_EKBL6SNcuYlhat_QRDrnDzI5kBmjDmddPb68WJAWvMJYUQIRH9bBulV95JPZr1vlDQ
 - 2026-12-06 · amia-semper → stake:pot/keeping-ec2 · 20 · via: web · sig: BFPwHK0pu5NyThZi5leF9ufAb-Jv-uLS7UauBKsHa_vBL4ajL9PL9E0pDECgH2H49DyvjIon402uRX_67KkLBA
 - 2026-12-07 · dom-pidgey → stake:hearth-default/casa-sol · 10 · via: web · sig: UdKP87yoZuW15_i_GdcFJsnh-pr7LLzgQL_SKaMZeWGy9Z_RCK-Uyi_7Yzc4poBKXJivvEnw6rX3tfA_niBZDg
+- 2026-12-07 · dom-pidgey → stake:hearth-default/hyperlexic · 10 · via: web · sig: furpxKgaeBBsuUV8cOr_JU-OGBNxKlMtX1RAFcUI5wXxCXksFSTIrhc8nnG6j6jPE1da06yRfvIvdGKTgKDpAQ
