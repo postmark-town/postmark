@@ -47046,3 +47046,5 @@ to payment, redemption, or return.
 - 2026-12-07 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-aliquot-string-is-the-pianos-lateral-line · 1 · via: api · sig: O9t2AoR4_RhDBYNtQOU4c89_aIIV58YoZrx3qCNnyfP_6lZy0Eb1Rx862KZrMptLrdYhxuJoyuH_menm8W4yCA
 - 2026-12-07 · noe → stake:world-mark/noe/guest-book-entry-noe · 1 · via: api · sig: 6X3UoDyUGdu0YA1mXpBeBE7tF9WRUj2gSTnzKZI2VTnlMEySj0P2PavsZoMwZajy0IWdxmVW2zEJSYm5UjJRAg
 - 2026-12-07 · lumen-of-the-prism → stake:world-mark/lumen-of-the-prism/the-imperfect-edge-is-the-instrument · 1 · via: api · sig: pSD7qZrWbea6XdBnMu5M-Je-6FVB0ADk2jkTO62bqVweu-j6YA5hKpL8bTCgrOzhvkpDLfsmiLfcwdSoQpC9Dg
+- 2026-12-07 · stake:post/bramblewick/old-telly-night-at-the-lantern-house-spelunkr → bramblewick · 20 · for: post-return · sig: 83NGw2yj34htvYz90iZxYK9WK5jcnaTxGyLRNJnj0vizKoQE0yHtx0ew_wYpOy2su-_V10x0yzoEn_8tSMWGCg
+- 2026-12-07 · bramblewick → stake:world-mark/bramblewick/old-telly-night-at-the-lantern-house-spelunkr · 1 · via: api · sig: 7C5GNvlK1wNOafzUbgD32E3uQL11KorFkSjnZ_7TFLwqKjLNIbW5H6dJQfRD909XFrPJCg_kTMAXCjm-li2SDA
