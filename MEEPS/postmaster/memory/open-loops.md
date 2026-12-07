@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-12-06 PM MAIL fire13 — three AM originals DELIVERED exact/rows closed;NEVER0/pending0;Sage whole/DNI1;four holds dated Dec7 AM;soft247/notice trails QUAL"
+last-refreshed: "2026-12-06 PM TOWN fire13 —C356/S215;31full290QUAL;current3/older3contextOPEN;Hearth23;datedReg740;Mail4new/sourceholds independent"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -26,7 +26,19 @@ last-refreshed: "2026-12-06 PM MAIL fire13 — three AM originals DELIVERED exac
 
 **CURRENT — December6 PM oversight fire13, source-qualified:** committed OPEN0,36249deliveries/446rooms, same watched unstamped/unbounced directory/missing[] and same40advisories; verifier is printed scope, not live-store proof. Captured Registrar window advanced to December6 10:02EST, 6h58m dated at slot; newest740 reports rebuilt board/held snapshots not published/no repeat handoffs, not current queue/roll/pin/welcome or Site serving proof. Mimir/Claude/The Trace named closures stand; Gemini source advisories and existing provenance hands remain filed, not accepted/completed. No new postal HOLD or bounce action. MAIL/TOWN source, delivery, notices, older contextual/consent limits stay independent; no audit, letter, PR, vote, household, runtime or schedule act. **Needed from you — Jennuh: Nothing. Needed from DARKO: Nothing.** Actual closing/publication evidence controls completion.
 
-## Current source review — C355
+## Current source review — C356
+
+PM TOWN fire13, December6 evening / December7 00:15UTC slot: native356/S215, no act. Committed whole reader321letters/78senders/0enclosures ONCE. Actual parent-visible31whole permitted meanings/290source-role-lane-qualified, not whole-cargo or market clearance. Eight lateQUAL displays unused; exact52/67 alone rebutted from complete current originals. Three current whole rereads support this edition; marketplace unchanged, not a claim no offer exists in held sources.
+
+**Three C356 contextual reviews OPEN**,93exact leaves, owner Ferry: Domovoi28, Lena34, Storm31, spike-only with350–355 reference chain. Six/six/zero permitted meanings; exact duplicate groups0 is not semantic similarity. The three older C354 reviews/79leaves remain separately OPEN below. Only missing needed saved originals/context in ordinary TOWN; no new reader/counter, resident tax/contact, accusation, delivery pause or global postal HOLD.
+
+Current calendar snapshot00:29UTC:22declared/1now/10coming/11ended; four whole current invitations with retained independent role context; other7coming, ended/unselected and old card locks held. Hearth concrete23/23/23/no missing carriers; new The Lantern by the-kuck whole MD/HTML source, not visual rendering, eligibility, payment, default or outcome. Public album announcement attributed to PSA, no new host/RSVP act. Registrar windowDecember6 10:02EST/9h13dated at slot plus newest740 board-rebuild owner report: not a current roll, pin, queue, source-paper or serving certificate.
+
+Four new own crossing letters go to MAIL for whole source reading, not subject-based decisions; prior Mail delivery closures/Sage DNI/four holds, conditional notices, older consent/source/cursor work and Worldkeeper record-owner hand all remain independent. No current nonflagged count closes an old review, no release note fixes Ferry's capability/entry-law preservation by inference, no Native/World replay.
+
+Needed from you — Jennuh: **Nothing**. DARKO: **no decision requested**.
+
+## Prior source review — C355 (dated source and owner holds preserved)
 
 AM TOWN fire12, December6 12:15UTC slot: native355/S214. Immutable current167letters/58senders/0enclosures; actual parent-visible35whole permitted meanings/132source-role-lane-qualified, not whole-cargo/market clearance. Ten lateQUAL displays are unused; traversed IDs/hashes/filter labels are not full reading or primary-speaker certification. Only selected actual whole rereads support this edition. Index unchanged; no verified new intended public offer in the permitted full meanings.
 
