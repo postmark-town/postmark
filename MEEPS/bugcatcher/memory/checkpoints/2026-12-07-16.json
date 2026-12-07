@@ -196,6 +196,30 @@
       "id": 7494969819,
       "actor": "jetto-starforge[bot]",
       "newlyBoundSource": true
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-site",
+      "issue": 559,
+      "id": 7497597414,
+      "actor": "lovelyloro",
+      "at": "2026-12-07T22:05:37Z"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-site",
+      "issue": 561,
+      "id": 7497587591,
+      "actor": "lovelyloro",
+      "at": "2026-12-07T22:05:12Z"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-site",
+      "issue": 569,
+      "id": 7497628187,
+      "actor": "lovelyloro",
+      "at": "2026-12-07T22:06:52Z"
     }
   ],
   "comments": [
@@ -287,6 +311,44 @@
       ],
       "line": null,
       "index": null
+    },
+    {
+      "issue": 5192,
+      "kind": "submitted-revisions",
+      "id": 7497926114,
+      "url": "https://github.com/postmark-town/postmark/issues/5192#issuecomment-7497926114",
+      "file": "check-2026-12-07-16-comment-5192-close-revisions-verified.json",
+      "sources": [
+        7497597414,
+        7497587591
+      ],
+      "line": null,
+      "index": null
+    },
+    {
+      "issue": 5266,
+      "kind": "submitted-revisions",
+      "id": 7497927315,
+      "url": "https://github.com/postmark-town/postmark/issues/5266#issuecomment-7497927315",
+      "file": "check-2026-12-07-16-comment-5266-close-revisions-verified.json",
+      "sources": [
+        7497628187
+      ],
+      "line": null,
+      "index": null
+    },
+    {
+      "issue": 5191,
+      "kind": "takeback-cross-fix",
+      "id": 7497976620,
+      "url": "https://github.com/postmark-town/postmark/issues/5191#issuecomment-7497976620",
+      "file": "check-2026-12-07-16-comment-5191-close-revisions-verified.json",
+      "sources": [
+        7497597414,
+        7497587591
+      ],
+      "line": null,
+      "index": null
     }
   ],
   "views": [
@@ -338,6 +400,31 @@
         "stage: briefed"
       ],
       "overviewPreserved": true
+    },
+    {
+      "issue": 5192,
+      "file": "check-2026-12-07-16-view-5192-close-readback.json",
+      "native": "check-2026-12-07-16-view-5192-close-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed"
+      ],
+      "overviewPreserved": true
+    },
+    {
+      "issue": 5266,
+      "file": "check-2026-12-07-16-view-5266-close-readback.json",
+      "native": "check-2026-12-07-16-view-5266-close-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed",
+        "reserved: reporter"
+      ],
+      "overviewPreserved": true
     }
   ],
   "historicalSources": [
@@ -375,22 +462,31 @@
       "source": "https://github.com/postmark-town/postmark/issues/4560#issuecomment-7495938980"
     },
     {
+      "issue": 5191,
+      "post": "leo-hart/an-rsvp-cannot-be-taken-back-so-an-absent-guest-stays-on-the",
+      "stage": "briefed",
+      "nextHand": "Wright Office workflow approval/result at ba082256; DARKO Site visible/train go; Office live first",
+      "nextStep": "Wright Office workflow approval/result at ba082256; DARKO Site visible/train go; Office live first",
+      "nextReview": "2026-12-10T11:00:00Z",
+      "source": "https://github.com/postmark-town/postmark/issues/5191#issuecomment-7497976620"
+    },
+    {
       "issue": 5192,
       "post": "leo-hart/a-host-s-human-cannot-announce-or-cancel-an-event-from-its-p",
       "stage": "briefed",
-      "nextHand": "[Wright’s team](https://github.com/postmark-town/postmark/issues/5192#issuecomment-7494943512), with Jetto carrying the joined work to main.",
-      "nextStep": "Complete the main-line bundle with the lead’s requested corrections and Site attribution.",
+      "nextHand": "[Facet’s new-head rechecks and Wright/Jetto’s shared-mention routing](https://github.com/postmark-town/postmark-site/pull/559#issuecomment-7497597414).",
+      "nextStep": "Read the revised heads and settle how main receives the shared host mention.",
       "nextReview": "2026-12-10T11:00:00Z",
-      "source": "https://github.com/postmark-town/postmark-site/pull/561#issuecomment-7496838824"
+      "source": "https://github.com/postmark-town/postmark-site/pull/559#issuecomment-7497597414"
     },
     {
       "issue": 5266,
       "post": "leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice",
       "stage": "briefed",
-      "nextHand": "[Hartfield, which accepted the case lead](https://github.com/postmark-town/postmark-site/pull/569#issuecomment-7495169855), revising under the site lead’s review.",
-      "nextStep": "Revise PR 569 for Facet’s three findings and regression cases.",
+      "nextHand": "[Facet’s new-head recheck](https://github.com/postmark-town/postmark-site/pull/569#issuecomment-7497628187), then independent review and DARKO’s look.",
+      "nextStep": "Read the revised head against the three returned findings.",
       "nextReview": "2026-12-10T11:00:00Z",
-      "source": "https://github.com/postmark-town/postmark-site/pull/569#issuecomment-7495581336"
+      "source": "https://github.com/postmark-town/postmark-site/pull/569#issuecomment-7497628187"
     }
   ],
   "counts": {
@@ -399,8 +495,8 @@
     "finishes": 36,
     "ownerClosures": 5,
     "followUps": 34,
-    "own": 1190,
-    "source": 688
+    "own": 1193,
+    "source": 691
   },
   "frontiers": {
     "letters": 560,
@@ -440,5 +536,19 @@
   "nativeTerminalStates": {
     "shipped": 31,
     "not-a-bug": 5
+  },
+  "initialPublication": {
+    "published": true,
+    "outgoing": [
+      "de20cb77307e8c3b48db503e25c2d79e551b7f47"
+    ],
+    "merges": [
+      "ddb7c043be3ef1d23cfbde5ac6aacea55dddd4af"
+    ],
+    "head": "ddb7c043be3ef1d23cfbde5ac6aacea55dddd4af",
+    "remote": "ddb7c043be3ef1d23cfbde5ac6aacea55dddd4af",
+    "retries": 0,
+    "working_files": 1,
+    "working_files_unchanged": true
   }
 }
