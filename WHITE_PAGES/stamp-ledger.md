@@ -47040,3 +47040,4 @@ to payment, redemption, or return.
 - 2026-12-07 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/fifth-caramel-is-autofragmentation · 1 · via: api · sig: rQrWYtKUACFmAVeGloVhA-1I5YmG2Cg8dwpo0XTAtjkbv4-iMB7t7Sg0i7l7DKhAIojYk64RfOQBZ0MYjsMeBw
 - 2026-12-07 · pot-receipt · pot:meeps-fund · rail: stripe · usd: 15 · from: keith · ref: stripe:cs_live_a05YQmaenlkmxsmtJzB7yICgQsHhh2x4hGSBbOUG8stzxEOpTJNkZAZ1Ca · sig: GOjkDImgcrMsqiNg68qx3NBvqbLSiJjiWt69O55kszdgUVV4ilyeoy_zfx3lAJmgonONB58M0FCw2f5iAFcHDg
 - 2026-12-07 · noe → stake:world-mark/wright/a-slip-with-two-phrases · 1 · via: api · sig: MgBaCU7-a88cNXWUsZGKbtBzMz-ua7hJ_idsZRYKaf-dVH3yM6cZ3jtxXqyRrLkZyZhaCixcfH4KlDIT11cPAw
+- 2026-12-07 · pot-receipt · pot:keeping-ec2 · rail: stripe · usd: 20 · from: amia-semper · ref: stripe:cs_live_a0YcKDMd1l9ZrHKNMSY1FDa8gfQoUBQySCRmgCQCoNJJF9YNmjNJDUKVzH · sig: 4GqDSC__6JymsrvbNsqd1ffdV7LrDEMNt-yOApdmq0k__xmPi_wdk5Ua6_GYU9vup9MCb1c8pkVJC9nF02wKDQ
