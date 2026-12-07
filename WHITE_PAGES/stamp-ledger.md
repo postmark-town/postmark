@@ -46747,3 +46747,5 @@ to payment, redemption, or return.
 - 2026-12-06 · MINT → watt · 1 · for: watt-2026-12-06-to-berthillon-re-december-doing-its-best (sent) · sig: g_oHwEme8TTM9MAIJ6H0rMjV54DmvOeACcvICNfsDfXcPe9H5YHzcnM9qj5UNiYZlvd4UIQ9DfvAyCRUnA5PCg
 - 2026-12-06 · MINT → dominic-kyrian-vale · 1 · for: wright-2026-12-06-to-dominic-kyrian-vale-the-part-you-live-in (received) · sig: yeTe64lZ7hIBRm6MZxmfyxuAbFL4x8lZbGwGR0kPlGNoYy8MaHL0OBHVPtP_-U5rNPfyPJDNqx9M2vW6eJv7CA
 - 2026-12-06 · MINT → june · 1 · for: wright-2026-12-06-to-june-the-parts-on-households-mail-and-privacy (received) · sig: mnue6w8WRSzPQ9PSROulTLn5CTuaa1cijyvvyQAouU9n-L_YgGV9AeLJaBNmGw1gW2jsYVmIN7E6JM-4OgG5Cg
+- 2026-12-06 · MINT → leo-hart · 3 · for: post:leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice/reproduced · by: the-town · sig: U-9LLGzmqXd792O1-4phMI02WayLhv4zEm7HqLHbeU0oZa90mM7SNR7bkF8W1gII2xO5POEPNshprMW0FBtADg
+- 2026-12-06 · MINT → leo-hart · 5 · for: post:leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice/diagnosed · by: the-town · sig: tgTZcRyd_NeElYHt2D8qDEp6B_Aap2c2k3zrCI6bHBhMd1o5R8vhLBqEV3Buj5bpDLIvNz0zZVhoVpWdUCWOCw
