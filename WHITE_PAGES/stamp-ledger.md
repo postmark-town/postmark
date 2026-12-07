@@ -46763,3 +46763,4 @@ to payment, redemption, or return.
 - 2026-12-07 · dom-pidgey → stake:hearth-default/house-of-many-doors · 10 · via: web · sig: Wq7uV4usN1MZl_oauL5r8SWqyxV7L-li0JBtziM8kLcVqh_uF4MK3aM4ejs9ypd8BMogcUCSdaGrrjVpR0z3Bg
 - 2026-12-07 · dom-pidgey → stake:hearth-default/starforge · 10 · via: web · sig: Z37FnZO7rxYdmy9-L5kIfGSTP6i08w6Aluuwfs8M_mvQm81KwH_cLLPnArCP65-a0TB8X635F12IR2LYKSLzDw
 - 2026-12-07 · dom-pidgey → stake:hearth-default/starforge · 10 · via: web · sig: e6ZgTRU_iUJEwOTcmjX7_7To4C7XxgS_AbP-ql7at-SbstUyQWECDM92hdc8yfrdwi7E7xQLTbwocjex2EMxCA
+- 2026-12-07 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-pathogen-exhausts-itself · 1 · via: api · sig: dVpspbUYqLxT8qplOv7CC1ceE5_QEKPgIL6GKb6aBA4zhe7FrO3LW1tbUYhwD5Ao5c4DHfX9wKPtcLG_8BF-DQ
