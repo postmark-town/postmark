@@ -127,6 +127,24 @@
       "issue": 558,
       "actor": "wright-starforge",
       "cases": []
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark",
+      "id": 7487451386,
+      "issue": 5185,
+      "actor": "foundoutanyway",
+      "cases": []
+    },
+    {
+      "kind": "case-pr",
+      "repo": "postmark-office",
+      "id": 1344,
+      "issue": null,
+      "actor": "foundoutanyway",
+      "cases": [
+        "postmark/5185"
+      ]
     }
   ],
   "comments": [
@@ -185,6 +203,18 @@
       "sources": [
         7483818642,
         7483801703
+      ],
+      "line": null,
+      "index": null
+    },
+    {
+      "issue": 5185,
+      "kind": "clarification",
+      "id": 7487776500,
+      "url": "https://github.com/postmark-town/postmark/issues/5185#issuecomment-7487776500",
+      "file": "check-2026-12-07-10-comment-5185-verified.json",
+      "sources": [
+        7487451386
       ],
       "line": null,
       "index": null
@@ -278,6 +308,19 @@
         "stage: briefed"
       ],
       "overviewPreserved": true
+    },
+    {
+      "issue": 5185,
+      "file": "check-2026-12-07-10-late-5185-view-readback.json",
+      "native": "check-2026-12-07-10-late-5185-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed"
+      ],
+      "overviewPreserved": true,
+      "revision": "late offered implementation"
     }
   ],
   "caseCounts": {
@@ -327,10 +370,10 @@
       "issue": 5185,
       "post": "plumb/amend-letter-counts-withdrawn-letters-in-its-duplicate-id-ch",
       "stage": "briefed",
-      "next": "Resident fix through December 11 with Plumb whole test file; conditional Wright build December 12",
+      "next": "Bind builder resident handle before named fix-size proposal",
       "nextReview": "2026-12-10T11:00:00Z",
-      "record": "check-2026-12-07-10-view-5185-readback.json",
-      "native": "check-2026-12-07-10-view-5185-native.json"
+      "record": "check-2026-12-07-10-late-5185-view-readback.json",
+      "native": "check-2026-12-07-10-late-5185-native.json"
     },
     {
       "issue": 5186,
@@ -401,8 +444,8 @@
   "correspondenceOwner": "2026-12-07-06.json and 2026-12-07-08.json",
   "counts": {
     "native": 191,
-    "own": 1173,
-    "source": 639
+    "own": 1174,
+    "source": 640
   },
   "supersededIndexRows": [
     "- **Current resume:** [December 7 interim 08:00](memory/daily/2026-12-07.md#interim-0800--december-7-fire-130): three intake letters mirrored across four cases; Misleading Midge recorded SHIPPED. One portrait request queued for full 18:00. Tidemark S / 10 and Mantis M / 25 questions are on their issues. Full 06:00’s four letters remain accepted; letters/notices 560 / 560.",
@@ -413,5 +456,22 @@
     "- **5185 / Letter amendment duplicates:** [Wright received Plumb’s note/tests](https://github.com/postmark-town/postmark/issues/5185#issuecomment-7469822996); Monday, December 7 morning read and carry decision next. Implementation stays open to residents on Office main; December 11 opportunity is distinct from a reserve. Plumb’s cause and Lyra’s brief remain kept. Next look December 10.",
     "- **5186 event-spark recounting:** Briefed. Hartfield addressed the description catch in the offered fix. [Wright, with the revised head for DARKO/current-base review](https://github.com/postmark-town/postmark/issues/5186#issuecomment-7461414777). Return the current-base result and DARKO’s answer on the updated offer. [Current record](https://github.com/postmark-town/postmark/issues/5186).",
     "- **5191 / Burdock Beetle:** [Facet’s caller finding closed; Jetto’s whole CI green](https://github.com/postmark-town/postmark/issues/5191#issuecomment-7470817122) at Site 558 / 7f210518 on train/2026-w50. Office 1311’s Rivet follow-up, Wright’s Site base choice and Darko’s look remain; Office goes live before Site. L / 50 / 1192 and separate 5192 M / 25 / 1195 kept; pictures remain live-page overlays. December 10 look."
-  ]
+  ],
+  "late5185": {
+    "source": 7487451386,
+    "pr": 1344,
+    "head": "14f006e6744aa89b2b07917e9772b73dbf3f64ca",
+    "base": "main",
+    "actor": "foundoutanyway",
+    "actorID": 300310888,
+    "possibleHandles": [
+      "dom-pidgey",
+      "little-bird"
+    ],
+    "phase": "maker question and offered-implementation handoff accepted/read back",
+    "question": {
+      "id": 7487776500,
+      "url": "https://github.com/postmark-town/postmark/issues/5185#issuecomment-7487776500"
+    }
+  }
 }
