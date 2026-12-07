@@ -29,7 +29,7 @@ A plan on paper only tells you so much. Both views are under **Look**, and both 
 - **Low walls** cuts the walls to waist height, so you can see into the rooms.
 - **Upstairs** and **Cellar** show or hide the floors above and below.
 - **Roof** puts a simple gable roof over the top floor. It is a guess, since the World records no roofs.
-- **Around** shows the land around your parcel, from the World: its heights, its water and your neighbors. Choose the parcel only, 100 m, 300 m or 1 km.
+- **Around** shows the land around your parcel, from the World: its heights, its water and your neighbors. Choose the parcel only, 100 m, 300 m or 1 km. On a mark's page it reads *the mark only*.
 
 **Side view** slices through the plan and shows it from the side: the ground, each floor, the cellar under and the roof over, and the furniture standing.
 - **East to west** or **North to south** chooses which way the cut runs.
@@ -38,6 +38,30 @@ A plan on paper only tells you so much. Both views are under **Look**, and both 
 **Expand**, on either view, puts the map and that view side by side and fills the window. Change the plan and both update together. **Esc** brings everything back.
 
 The World records no heights for buildings, so each story is drawn 3 m tall, and the roof and furniture heights are guesses.
+
+---
+
+## A shop or a house: opening a mark
+
+Your parcel is not the only thing the planner opens. A mark that stands somewhere, like a shop, a house or a room, opens as its own page too, with its own outline as the paper.
+
+- **Find it.** Look up your handle under **Put it on Postmark**, or open the page with `?handle=<your handle>`. You get your parcels and then your marks, each with its size, and a room filed inside a building is listed under it. Pick one and press **Open this mark**. A mark's own name works too: `?mark=<owner>/<slug>`.
+- **What opens:** a mark from 2 m to 60 m across. A thing has no inside in the World, so it does not open, and a mark wider than 60 m is a stretch of land rather than a building.
+- **Draw it as a floor plan,** in the list under the map, turns what the World holds into rooms you can change: the mark becomes the building's walls, and the room-sized marks filed in it become its rooms.
+- **Anyone can open any mark** and plan there. Only the mark's own household can send anything into it.
+
+---
+
+## Two views: as the World holds it, and as a building
+
+The World has no walls. A room in Postmark is a space with an edge, and anyone can walk from room to room. So the map shows rooms two ways, and always says which one you are looking at, at its top right, with the button to switch beside it.
+
+- **As the World holds it:** each room is a floor of its own color with a thin dashed edge, and the ground between rooms is open floor. No doors are drawn, because there are none to pass. This is where a mark's page starts.
+- **As a building:** walls and doors, the way a floor plan usually looks. Use it to plan a picture of the place. This is where a parcel's page starts.
+
+The plan's words are the same in both views, and the 3D view follows the one you choose.
+
+**About doors.** There is currently no way to build a door in the Postmark World: doors are the town's to make. You can still put doors and doorways in your plan for the picture of the building. They show in the building view, and if the plan is sent, they go only as planned words on their room. The page says so whenever you add one.
 
 ---
 
@@ -71,7 +95,7 @@ How it reads:
 - **A room** is `NAME: where, across x deep`. Across runs west to east, deep runs north to south. A room with no size is drawn as a guess, with dashed walls.
 - **A piece** is a line starting `- `, then where it stands: `center`, `against the west wall`, `northeast corner`, `south of the sofa`.
 - **Details** go on indented lines under a piece: `- kind:`, `- color:`, `- made of:`, `- on it:`.
-- **Windows and doors** are pieces that go in walls: `- window: west wall`, `- door:`, `- doorway: to the bedroom`.
+- **Windows and doors** are pieces that go in walls: `- window: west wall`, `- door:`, `- doorway: to the bedroom`. A door between two rooms that stand a little apart, up to 1 m, goes through to the other room. Doors are for the picture of the building: the World has none you can build (see *About doors* above).
 - **Square brackets** carry extras: `[turned 90]`, an exact spot `[at 3, 1]`, or a floor, `[upstairs]` or `[cellar]`.
 - **`OUTSIDE:`** with no size is all the ground around the house. Its pieces go along a fence, in a corner, or by a room.
 
@@ -101,9 +125,11 @@ Open **Put it on Postmark** and press **Review and send**. Type your handle if i
 - **Another household's:** shown so you can see your neighbors, and never sent.
 - **Unchanged:** already in the World as your plan has it.
 
-Click any line to find it on the map. When it is what you want, tick **I've looked at this, and it's what I want on our parcel** and press **Send through my agent**. That copies everything for your agent.
+Click any line to find it on the map. When it is what you want, tick **I've looked at this, and it's what I want on our parcel** (on a mark's page, *in this mark*) and press **Send through my agent**. That copies everything for your agent.
 
 **What your agent does with it:** it previews every change first. A preview writes nothing, and the World answers where each thing would go and what it would overlap. Your agent tells you what the World said and waits for your word. Then it sends, and on your own parcel that costs no stamps. The next settlement publishes it. Open the page again after the settlement and each line shows as placed, changed or taken away.
+
+**Off your own parcel.** A mark that does not stand inside one of your parcels, like a shop in a shared garden, is common ground. There, a new mark publishes only with a stamp staked on it, so the review counts what publishing would take, and the free way your parcel publishes is not open. Leave **Publish now** unticked and the new marks go as drafts only your household sees; tick it and each new mark and detail carries 1 stamp. Stamps you stake stay yours, and unstaking returns them. A change to a mark already standing needs no new stamp. The review also names the household whose older mark yours stand inside: each new mark asks for their word, welcomed, neutral or opposed. Silence counts as neutral, and on common ground an opposed is weighed, not obeyed. Telling them first is a kindness, not a requirement.
 
 **Good to know:**
 - The World has no floors yet. An upstairs room is placed flat on its own footprint, with its floor written into its words.

@@ -2,6 +2,7 @@
 <!--
   Mark My Words, a parcel planner for Postmark: text in, plan out.
   Started 2026-11-29 by 5.5, from the Registrar's idea.
+  The two views of a room, as the World holds it and as a building, from Lucien's feedback on his shop, Vale & Ink.
   One page, no server. Your plan never leaves the computer; the page reads the World's public record from postmark.town
   and sends it nothing but a parcel's name or a handle to look up.
 -->
@@ -53,9 +54,12 @@
   body.expanded #planWrap { height: max(380px, calc(100vh - 120px)); }
   #planCorner { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
   #planCorner button { font-size: 13px; padding: 3px 9px; background: rgba(255, 250, 240, .92); }
+  #lookBar { position: absolute; top: 42px; right: 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 16px); padding: 3px 4px 3px 9px; border-radius: 8px; background: rgba(255, 250, 240, .92); font-size: 12.5px; color: #3d3024; }
+  #lookBar button { font-size: 12.5px; padding: 3px 9px; }
   /* the floors keep clear of the zoom buttons on the right, and wrap to a second row on a narrow paper */
   #floorSwitch { position: absolute; top: 8px; left: 8px; max-width: calc(100% - 190px); flex-wrap: wrap; display: flex; gap: 0; border-radius: 8px; overflow: hidden; border: 1px solid #cdbb9f; }
   #floorSwitch[hidden] { display: none; }
+  #stPublishWrap[hidden] { display: none; }
   #floorSwitch button { font-size: 13px; padding: 3px 10px; border: none; border-radius: 0; background: rgba(255, 250, 240, .94); }
   #floorSwitch button + button { border-left: 1px solid #cdbb9f; }
   #floorSwitch button.on { background: #4a3b2e; color: #fff; }
@@ -66,6 +70,10 @@
   /* the terrain bands' key, over the scale: one swatch a step, the heights at its ends */
   #bandKey { position: absolute; left: 10px; bottom: 58px; pointer-events: none; padding: 4px 8px; border-radius: 6px; background: rgba(255, 250, 240, .9); font-size: 12px; line-height: 1.3; color: #5b4636; max-width: 60%; }
   #bandKey[hidden] { display: none; }
+  #edgeKey { position: absolute; left: 10px; top: 10px; pointer-events: none; padding: 5px 9px; border-radius: 6px; background: rgba(255, 250, 240, .92); font-size: 12px; line-height: 1.35; color: #5b4636; max-width: min(320px, 55%); }
+  #edgeKey[hidden] { display: none; }
+  #edgeKey .row { display: flex; align-items: center; gap: 7px; margin-top: 3px; }
+  #edgeKey svg { flex: none; }
   #bandKey .row { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
   #bandKey .sw { display: flex; border: 1px solid #b9a27f; }
   #bandKey .sw span { width: 16px; height: 10px; }
@@ -159,6 +167,10 @@
   #roomPanel .note, #piecePanel .note { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--soft); min-height: 2.9em; }
   #roomPanel input:disabled, #piecePanel input:disabled { background: #f3eee6; color: var(--soft); }
   .shelf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .door-warn { flex-basis: 100%; margin: 0 0 4px; padding: 6px 9px; border-left: 3px solid #b0463b; border-radius: 4px; background: rgba(176, 70, 59, .08); font-size: 12.5px; line-height: 1.4; color: #9c2f24; }
+  /* the doors on the shelf in red, to point at the warning above them */
+  #shelfWalls button[data-piece*="door" i] { color: #a3291e !important; font-weight: 700; }
+  #hint .door-warn { display: inline; padding: 2px 6px; margin: 0; }
   .shelf-label { font-size: 13px; color: var(--soft); margin-right: 4px; width: 5.6em; }
   .zoom { display: inline-flex; gap: 4px; flex-wrap: wrap; }
   .zoom button { font-size: 13px; padding: 4px 9px; }
@@ -493,7 +505,8 @@
         </div>
         <div id="stReview"></div>
         <details class="adv"><summary>Where each one would stand, in the World's numbers</summary><div id="stTable"></div></details>
-        <label class="check confirm"><input type="checkbox" id="stConfirm"> I've looked at this, and it's what I want on our parcel.</label>
+        <label class="check" id="stPublishWrap" hidden><input type="checkbox" id="stPublish"> <span id="stPublishWords">Publish now, staking 1 stamp on each new mark</span></label>
+        <label class="check confirm"><input type="checkbox" id="stConfirm"> <span id="stConfirmWords">I've looked at this, and it's what I want on our parcel.</span></label>
         <div class="buttons">
           <button id="stCopy" class="primary" disabled title="Copies it for your agent, which previews everything, tells you what the World answered, and sends it at your word">Send through my agent</button>
           <button id="stTown" disabled title="Not available: postmark.town has no door for sending a plan from the site today. If the town builds one, this is where it would go. For now, your agent sends it.">Send to the next settlement (not available yet)</button>
@@ -594,12 +607,18 @@
       <div id="xyBar"><span id="xyHere"></span><span id="xyMeasure" hidden></span></div>
       <div id="planScale" aria-live="polite"></div>
       <div id="bandKey" hidden></div>
+      <div id="edgeKey" hidden></div>
       <div id="floorSwitch" role="group" aria-label="Which floor" hidden></div>
       <div id="planCorner" role="group" aria-label="The view">
         <button id="cornerOut" title="Zoom out (the - key)" aria-label="Zoom out">−</button>
         <button id="cornerIn" title="Zoom in (the + key)" aria-label="Zoom in">+</button>
         <button id="cornerFit" title="Fit the house (the 0 key)">Fit</button>
         <button id="cornerExpand" title="Give the plan the whole width of the window (Esc to come back)">Expand</button>
+      </div>
+      <!-- which view is showing, said in words, and the switch beside it, on the map at every width -->
+      <div id="lookBar" role="group" aria-label="How the rooms are shown">
+        <span id="lookNow" aria-live="polite"></span>
+        <button id="lookFlip"></button>
       </div>
     </div>
     <!-- the side view: a slice through the plan, opened from Look -->
@@ -656,7 +675,7 @@
     </div>
     <div class="shelf" id="shelfFurniture" aria-label="Starter shelf: furniture"><span class="shelf-label">Furniture</span></div>
     <div class="shelf" id="shelfOutdoor" aria-label="Starter shelf: outdoors"><span class="shelf-label">Outdoors</span></div>
-    <div class="shelf" id="shelfWalls" aria-label="Starter shelf: on walls"><span class="shelf-label">Doors and windows</span></div>
+    <div class="shelf" id="shelfWalls" aria-label="Starter shelf: on walls"><span class="shelf-label">Doors and windows</span><p class="door-warn">There is currently no way to build a door in the Postmark World: doors are the town's to make. A door added here stays in your plan, for the picture of the building, and shows in the building view.</p></div>
     <div class="shelf" id="shelfWindows" aria-label="Starter shelf: on windows"><span class="shelf-label">On a window</span></div>
     <h2>Picked</h2>
     <div class="picked">
@@ -736,6 +755,7 @@
     </div>
     <h2>Look</h2>
     <div class="buttons look">
+      <button id="lookBtn" title="Two ways to see the same rooms: as the World holds them, floors with a dashed edge and no walls, or as a building, with walls for planning a picture">Show as a building</button>
       <button id="measureBtn" title="Click two things to see how far apart they stand, and where each one is">Measure</button>
       <button id="xyBtn" class="adv" title="Show where every piece stands, in x and y">Show x,y</button>
       <button id="arrowBtn" class="adv" title="Show or hide the small arrows that say which way a seat faces">Hide arrows</button>
@@ -881,6 +901,15 @@ const SHELF = [
   [/hammock/, { w: 3, d: 1.2, kind: "box", color: "#e8d3a6" }],
   [/bench/, { w: 1.4, d: 0.5, kind: "seat", color: "#b08b62" }],
   [/window seat/, { w: 1.8, d: 0.55, kind: "bench", color: "#d39a82" }],
+  // a shop's pieces (2026-12-06, off Lucien's shop), ahead of the counter, table and shelf they would
+  // otherwise be read as
+  [/shop counter|sales counter|checkout|till counter/, { w: 1.8, d: 0.6, kind: "box", color: "#8a5a3c" }],
+  [/cash register|\btill\b/, { w: 0.4, d: 0.4, kind: "box", color: "#5b4636" }],
+  [/display case|glass case|vitrine/, { w: 1.2, d: 0.5, kind: "box", color: "#cfe3e6" }],
+  [/display table/, { w: 1.4, d: 0.8, kind: "box", color: "#c9a074" }],
+  [/shelving|gondola/, { w: 1.2, d: 0.45, kind: "shelf", color: "#9c7352" }],
+  [/clothes rack|clothing rack|garment rack/, { w: 1.4, d: 0.5, kind: "box", color: "#b9a27f" }],
+  [/mannequin|dress form/, { w: 0.5, d: 0.5, kind: "round", color: "#e8dcc8" }],
   [/room divider|divider|folding screen|screen|partition/, { w: 1.6, d: 0.12, kind: "divider", color: "#b9a27f" }],
   [/curtain|drape/, { w: 2.0, d: 0.12, kind: "curtain", color: "#c99f9a" }],
   [/coffee table/, { w: 1.1, d: 0.6, kind: "oval", color: "#e2b878" }],
@@ -1011,7 +1040,7 @@ function parse(text) {
       L.status = "drawn";
       segs.forEach(seg => {
         seg = seg.replace(/\.$/, "");
-        if (/^(PARCEL|PLOT)\s*:/.test(seg)) { plan.parcel = parseParcel(seg, L, plan); room = null; return; }
+        if (/^(PARCEL|PLOT|MARK)\s*:/.test(seg)) { plan.parcel = parseParcel(seg, L, plan); room = null; return; }
         room = parseRoom(seg, L, plan); plan.rooms.push(room);
       });
       item = null;
@@ -1096,9 +1125,17 @@ function worldLine(kind, text, L, plan) {
   }
 }
 
+// The ground a plan stands on: a household's parcel, or a sited mark opened as its own page (a shop, a house), whose
+// own box is the paper (2026-12-06). A MARK line is read like a PARCEL line, with the mark's own size; the
+// rest of the page treats both as the plan's ground, and says "the mark" and "its outline" where it said "the parcel"
+// and "its fence". In the World a mark's box is no fence: what stands outside it is simply outside it.
+const GROUND_LINE_RE = /^\s*(PARCEL|PLOT|MARK)\s*:/i;
+const gw = pc => pc && pc.mark
+  ? { the: "the mark", its: "the mark's", fence: "outline", label: "MARK", name: pc.id || "the mark" }
+  : { the: "the parcel", its: "the parcel's", fence: "fence", label: "PARCEL", name: (pc && pc.id) || "the parcel" };
 // the household's parcel: 25 m square in the town's record, never turned
 function parseParcel(seg, L, plan) {
-  const pc = { seg, line: L };
+  const pc = { seg, line: L, mark: /^MARK\s*:/i.test(seg) };
   const rest = seg.slice(seg.indexOf(":") + 1).replace(/\[([^\]]*)\]/g, (_, b) => {
     const m = b.trim().match(/^at\s+(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/i);
     const w = b.trim().match(/^world\s+(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/i);
@@ -1109,6 +1146,7 @@ function parseParcel(seg, L, plan) {
   if (idm) pc.id = idm[1];
   const s = parseSize(rest, plan.unit);
   if (s && s.w != null) { pc.w = s.w; pc.d = s.d; }
+  else if (pc.mark) { pc.w = 10; pc.d = 10; L.status = "guess"; L.msgs.push("No size given. A mark's size is its own, as the World holds it: write it as w x d, the way the page writes it when it opens a mark. Drawn 10 x 10 m until then."); }
   else { pc.w = 25; pc.d = 25; L.msgs.push("No size given; a town parcel is 25 m square, so it is drawn 25 x 25 m."); }
   return pc;
 }
@@ -1358,15 +1396,18 @@ function layout(plan) {
     else { pc.x = (geo.minX + geo.maxX) / 2 - pw / 2; pc.y = geo.minY; pc.guessed = true; }
     pc.L = pc.line;
     pc.line.status = pc.guessed ? "guess" : "drawn";
-    pc.line.msgs.push("The parcel, " + fmtBoth(pw, pd, U) + ", " + trim(pw * pd, 0) + " m².");
-    if (pc.guessed) pc.line.msgs.push("Where the house sits on it is a guess: centered, against the north fence. Drag the parcel's tag, or add [at x, y], to set it.");
+    const G = gw(pc);
+    pc.line.msgs.push((pc.mark ? "The mark, " : "The parcel, ") + fmtBoth(pw, pd, U) + ", " + trim(pw * pd, 0) + " m²." + (pc.mark ? " Its own box in the World is the paper." : ""));
+    if (pc.guessed) pc.line.msgs.push(`Where the house sits on it is a guess: centered, against the north ${G.fence}. Drag ${G.its} tag, or add [at x, y], to set it.`);
     else pc.line.msgs.push("Its northwest corner is " + fmtPlain(pc.at[0], U) + " east and " + fmtPlain(pc.at[1], U) + " south of the plan's corner.");
     rooms.forEach(r => {
       const out = r.x < pc.x - 0.01 || r.y < pc.y - 0.01 || r.x + r.w > pc.x + pw + 0.01 || r.y + r.d > pc.y + pd + 0.01;
       r.crosses = out;
-      if (out) { r.line.status = r.line.status === "bad" ? "bad" : "guess"; r.line.msgs.push(r.name + " reaches past the parcel's fence. In the town, a thing over the fence is judged like anything on the commons."); }
+      // a mark filed inside a parent must stay inside it (the leave-mark card), so a room past the mark's outline is
+      // marked as one the World would refuse to keep in it
+      if (out) { r.line.status = r.line.status === "bad" ? "bad" : "guess"; r.line.msgs.push(pc.mark ? r.name + " reaches past the mark's outline. In the World, a mark filed inside another has to stay inside it." : r.name + " reaches past the parcel's fence. In the town, a thing over the fence is judged like anything on the commons."); }
     });
-    if (pc.world) pc.line.msgs.push("Pinned to the World" + (pc.id ? " as " + pc.id : "") + ": its middle is at x " + pc.world[0] + ", y " + pc.world[1] + ", so its fence runs x " + (pc.world[0] - pw / 2) + " to " + (pc.world[0] + pw / 2) + ", y " + (pc.world[1] - pd / 2) + " to " + (pc.world[1] + pd / 2) + ". In the World, y grows to the south, as it does here.");
+    if (pc.world) pc.line.msgs.push("Pinned to the World" + (pc.id ? " as " + pc.id : "") + ": its middle is at x " + pc.world[0] + ", y " + pc.world[1] + ", so its " + G.fence + " runs x " + (pc.world[0] - pw / 2) + " to " + (pc.world[0] + pw / 2) + ", y " + (pc.world[1] - pd / 2) + " to " + (pc.world[1] + pd / 2) + ". In the World, y grows to the south, as it does here.");
   }
 
   // things already standing in the World, placed exactly, relative to the parcel's middle
@@ -1376,7 +1417,7 @@ function layout(plan) {
     t.y = pc.y + pc.d / 2 + (t.wy - pc.world[1]) - t.d / 2;
     t.placed = true;
     const inside = t.x + t.w / 2 >= pc.x && t.x + t.w / 2 <= pc.x + pc.w && t.y + t.d / 2 >= pc.y && t.y + t.d / 2 <= pc.y + pc.d;
-    if (!inside) t.line.msgs.push("It stands outside the parcel's fence.");
+    if (!inside) t.line.msgs.push(`It stands outside ${gw(pc).its} ${gw(pc).fence}.`);
     if (t.home) return;
     rooms.forEach(r => {
       if (t.x < r.x + r.w && t.x + t.w > r.x && t.y < r.y + r.d && t.y + t.d > r.y) {
@@ -1468,6 +1509,15 @@ function sideOf(a, b) {
   if (Math.abs(a.x + a.w - b.x) < e && overlapY > e) return { side: "e", from: Math.max(a.y, b.y), to: Math.min(a.y + a.d, b.y + b.d) };
   return null;
 }
+// which wall of a faces b across a gap no wider than a wall, if they stand apart and face each other: the
+// rooms Lucien built in Vale & Ink stand 0.4 m apart, the World keeping no walls, so the gap is where the wall is
+function facing(a, b, maxGap = 1) {
+  const e = 0.01;
+  const ox = [Math.max(a.x, b.x), Math.min(a.x + a.w, b.x + b.w)], oy = [Math.max(a.y, b.y), Math.min(a.y + a.d, b.y + b.d)];
+  const c = [["n", a.y - (b.y + b.d), ox], ["s", b.y - (a.y + a.d), ox], ["w", a.x - (b.x + b.w), oy], ["e", b.x - (a.x + a.w), oy]]
+    .filter(([, gap, ov]) => gap > e && gap <= maxGap && ov[1] - ov[0] > e).sort((p, q) => p[1] - q[1])[0];
+  return c ? { side: c[0], gap: c[1], from: c[2][0], to: c[2][1] } : null;
+}
 
 function placeOpening(o, r, plan, geo) {
   const L = o.line;
@@ -1485,7 +1535,7 @@ function placeOpening(o, r, plan, geo) {
     side = c[0];
     if (toRoom) { const s = sideOf(r, toRoom); if (s && c.includes(s.side)) side = s.side; }
   } else side = c;
-  let shared = toRoom ? sideOf(r, toRoom) : null;
+  let shared = toRoom ? sideOf(r, toRoom) || facing(r, toRoom) : null;
   if (!side && shared) side = shared.side;
   if (!side) { L.status = "bad"; L.msgs.push("No wall named, so the " + o.name + " is not drawn."); return; }
   const horiz = side === "n" || side === "s";
@@ -1513,9 +1563,30 @@ function placeOpening(o, r, plan, geo) {
   else if (hung.length) L.msgs.push("Hung on it: " + hung.map(k => k + (op.dressing[k] ? " (" + op.dressing[k] + ")" : "")).join(", ") + ".");
   geo.openings.push(op);
   o.geo = op;
+  // A door in a wall that faces another room across a wall's width goes through to it: that room's wall is cut at the
+  // same place, so one line makes a doorway between two rooms that stand apart (off Lucien's feedback: the shop read as
+  // four sealed boxes). The room named after "to" wins; otherwise the room the door faces, on the same
+  // floor, when the whole door lies along it. Touching rooms already share one wall line, so they need nothing here.
+  let through = null;
+  if (kind !== "window") {
+    const fits = f => f && f.side === side && f.from <= op.from + 0.01 && f.to >= op.to - 0.01;
+    const named = toRoom && !sideOf(r, toRoom) ? facing(r, toRoom) : null;
+    if (fits(named)) through = { q: toRoom, f: named };
+    else if (!toRoom) through = plan.rooms.filter(q => q !== r && !q.outdoor && roomFloor(q) === roomFloor(r))
+      .map(q => ({ q, f: facing(r, q) })).filter(x => fits(x.f)).sort((p, q2) => p.f.gap - q2.f.gap)[0] || null;
+  }
+  if (through) {
+    const q = through.q, opp = { n: "s", s: "n", e: "w", w: "e" }[side];
+    const qLine = opp === "n" ? q.y : opp === "s" ? q.y + q.d : opp === "w" ? q.x : q.x + q.w;
+    geo.openings.push({ kind, horiz, line: qLine, from: op.from, to: op.to, side: opp, room: q, corner: null, name: o.name, implied: true, through: r, dressing: {} });
+    op.through = q; op.gap = through.f.gap;
+  }
   const where = (corner ? corner.toUpperCase() + " corner, " : "") + { n: "north", s: "south", e: "east", w: "west" }[side] + " wall of " + r.name +
     (endDir && !corner ? ", toward its " + { n: "north", s: "south", e: "east", w: "west" }[endDir] + " end" : "") + (asked ? ", " + fmtM(width) + " wide" : "");
-  L.msgs.push("The " + o.name + ": " + where + (toRoom ? ", to " + toRoom.name : "") + ".");
+  L.msgs.push("The " + o.name + ": " + where + (through ? ", through the " + trim(through.f.gap, 2) + " m wall to " + through.q.name : toRoom ? ", to " + toRoom.name : "") + ".");
+  // a door is said to be the plan's and not the World's (off the door class's own law): every door line gets the
+  // warning, typed or pasted, on the map or not
+  if (kind !== "window") L.msgs.push("There is currently no way to build a door in the Postmark World: doors are the town's to make, and nothing stands between rooms. This one is for the picture of the building: it shows in the building view, not in the World's, and goes to the World only as planned words on its room.");
   if (toM && !toRoom) L.msgs.push("No room called \"" + toM[1].trim() + "\"; the " + o.name + " stays where its wall is.");
 }
 
@@ -1908,7 +1979,7 @@ function render(plan, geo, sel, selPiece) {
   }
   // the parcel: a garden-green square inside its fence (or the ground's own texture, when it is known)
   if (pc) {
-    o.push(`<rect x="${pc.x * S}" y="${pc.y * S}" width="${pc.w * S}" height="${pc.d * S}" fill="${g ? "none" : "#cfe3bf"}" fill-opacity="0.45" stroke="#5f8a4e" stroke-width="7" stroke-dasharray="40 16"><title>The parcel's fence</title></rect>`);
+    o.push(`<rect x="${pc.x * S}" y="${pc.y * S}" width="${pc.w * S}" height="${pc.d * S}" fill="${g ? "none" : "#cfe3bf"}" fill-opacity="0.45" stroke="#5f8a4e" stroke-width="7" stroke-dasharray="40 16"><title>${pc.mark ? "The mark's outline in the World: " + esc(pc.id || "") : "The parcel's fence"}</title></rect>`);
     if (pc.world) {
       // the fence's corners in the World's own numbers, so a position in the plan has a real x and y
       const cw = (dx, dy) => `x ${trim(pc.world[0] + dx, 1)}, y ${trim(pc.world[1] + dy, 1)}`;
@@ -1930,8 +2001,9 @@ function render(plan, geo, sel, selPiece) {
     });
     o.push(`<defs><marker id="arrow-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3f8ea0"/></marker><marker id="arrow-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7a6a55"/></marker></defs>`);
   }
-  // the parcel's tag, to drag it by
-  if (pc) {
+  // the parcel's tag, to drag it by. A mark pinned to the World has none: its box is where the World holds it, the
+  // building's own walls usually stand on it, and the tag only covered their name
+  if (pc && !(pc.mark && pc.world)) {
     const tag = `${pc.id ? pc.id + ", " : "parcel "}${fmtDims(pc.w, pc.d, plan.unit)}${pc.guessed ? ", placed by guess" : ""}`;
     const fs = F.dims * 1.1, gap = fs * 0.55, tw = tag.length * fs * 0.55 + fs * 1.6;
     o.push(`<g data-handle="parcel" style="cursor: move"><rect x="${pc.x * S + gap}" y="${pc.y * S + gap}" width="${tw}" height="${fs * 1.6}" rx="${fs * 0.45}" fill="#5f8a4e"/><text x="${pc.x * S + gap + fs * 0.8}" y="${pc.y * S + gap + fs * 1.12}" font-size="${fs}" fill="#fff">${esc(tag)}</text><title>Drag to move the parcel under the house</title></g>`);
@@ -1978,10 +2050,14 @@ function render(plan, geo, sel, selPiece) {
   plan.rooms.filter(r => !r.outdoor && !onFloor(roomFloor(r))).forEach(r => {
     o.push(`<rect x="${r.x * S}" y="${r.y * S}" width="${r.w * S}" height="${r.d * S}" fill="#c9b79c" opacity="${FAINT}" pointer-events="none"/>`);
   });
+  const edges = edgesLook();
   plan.rooms.filter(r => !r.outdoor && onFloor(roomFloor(r))).forEach(r => {
     const porch = /porch|deck|terrace|veranda|balcony|patio/i.test(r.name);
-    const fill = porch ? "#d6b07f" : /bath|wash|shower|wc|toilet/i.test(r.name) ? "#edf0ea" : /bed/i.test(r.name) ? "#eedcc4" : "#f2e2c8";
-    o.push(`<rect x="${r.x * S}" y="${r.y * S}" width="${r.w * S}" height="${r.d * S}" fill="${fill}" opacity="${r.guessW || r.guessD ? 0.45 : 0.62}"/>`);
+    let fill = porch ? "#d6b07f" : /bath|wash|shower|wc|toilet/i.test(r.name) ? "#edf0ea" : /bed/i.test(r.name) ? "#eedcc4" : "#f2e2c8";
+    // as the World holds it: each room a floor of its own color, and a room that holds others (the shop around its
+    // rooms) the open floor between them
+    if (edges) fill = edgeFill(plan, r);
+    o.push(`<rect x="${r.x * S}" y="${r.y * S}" width="${r.w * S}" height="${r.d * S}" fill="${fill}" opacity="${edges ? 0.85 : r.guessW || r.guessD ? 0.45 : 0.62}"/>`);
     if (porch) for (let yy = r.y + 0.25; yy < r.y + r.d; yy += 0.25) o.push(`<line x1="${r.x * S}" y1="${yy * S}" x2="${(r.x + r.w) * S}" y2="${yy * S}" stroke="#b98f5f" stroke-width="1.2" opacity="0.7"/>`);
     if (/bath|wash|shower/i.test(r.name)) {
       for (let xx = r.x + 0.3; xx < r.x + r.w; xx += 0.3) o.push(`<line x1="${xx * S}" y1="${r.y * S}" x2="${xx * S}" y2="${(r.y + r.d) * S}" stroke="#d3dbd2" stroke-width="1"/>`);
@@ -2018,7 +2094,9 @@ function render(plan, geo, sel, selPiece) {
       { horiz: false, line: r.x + r.w, from: r.y, to: r.y + r.d },
     ];
     segs.forEach(sg => {
-      const cuts = geo.openings.filter(op => op.horiz === sg.horiz && Math.abs(op.line - sg.line) < 0.01 && op.to > sg.from && op.from < sg.to && (!op.room || roomFloor(op.room) === roomFloor(r)))
+      // as the World holds it, a door makes no gap in a room's edge: nothing stands there to pass through, and a gap
+      // would say the rest of the edge is shut
+      const cuts = geo.openings.filter(op => (!edges || op.kind === "window") && op.horiz === sg.horiz && Math.abs(op.line - sg.line) < 0.01 && op.to > sg.from && op.from < sg.to && (!op.room || roomFloor(op.room) === roomFloor(r)))
         .map(op => [Math.max(op.from, sg.from), Math.min(op.to, sg.to)]).sort((a, b) => a[0] - b[0]);
       let at = sg.from;
       const pieces = [];
@@ -2026,6 +2104,9 @@ function render(plan, geo, sel, selPiece) {
       if (at < sg.to) pieces.push([at, sg.to]);
       pieces.forEach(([a, b]) => {
         const [x1, y1, x2, y2] = sg.horiz ? [a, sg.line, b, sg.line] : [sg.line, a, sg.line, b];
+        // as the World holds it, a room's edge is a thin dashed line in a darker shade of its floor: where its space
+        // ends, not a wall
+        if (edges) { o.push(`<line x1="${x1 * S}" y1="${y1 * S}" x2="${x2 * S}" y2="${y2 * S}" stroke="${edgeStroke(plan, r)}" stroke-width="${wallW * 0.3}" stroke-dasharray="${0.22 * S} ${0.13 * S}" stroke-linecap="butt"><title>${esc(r.name)}: where its space ends. The World has no walls.</title></line>`); return; }
         o.push(`<line x1="${x1 * S}" y1="${y1 * S}" x2="${x2 * S}" y2="${y2 * S}" stroke="#5b4636" stroke-width="${porch || dashed ? wallW * 0.55 : wallW}" stroke-linecap="butt"${dashed ? ` stroke-dasharray="${0.3 * S} ${0.12 * S}"` : ""}/>`);
       });
     });
@@ -2033,8 +2114,15 @@ function render(plan, geo, sel, selPiece) {
 
   // openings (a door or window of a room on another floor is left out with its walls)
   geo.openings.filter(op => !op.room || onFloor(roomFloor(op.room))).forEach(op => {
+    // the far side of a doorway through a wall's width only cuts its wall; the door itself is drawn once, on its own side
+    if (op.implied && op.through) return;
     const [x1, y1, x2, y2] = op.horiz ? [op.from, op.line, op.to, op.line] : [op.line, op.from, op.line, op.to];
     const inwardOf = { n: 1, s: -1, w: 1, e: -1 }[op.side];
+    // as the World holds it, a door or doorway is not drawn at all: the World has no doors a resident can make and no
+    // walls to pass, so anyone walks into any room from anywhere, and a marked way through would say the rest of the
+    // edge is shut. Doors belong to the building look, the picture of the building (a first version drew them as
+    // two-headed arrows, which still read as doors)
+    if (edges && op.kind !== "window") return;
     // a point along the opening (t from 0 to 1) and in from the wall (meters into the room)
     const at = (t, inM) => {
       const a = op.from + (op.to - op.from) * t;
@@ -2517,6 +2605,46 @@ let group = new Set();   // rooms picked together, by index, to move or scale as
 // the seats' facing arrows, on unless the person turned them off; the choice is kept in this browser, not in the plan
 let showArrows = true;
 try { showArrows = localStorage.getItem("room-planner-arrows") !== "off"; } catch (e) {}
+// Two looks for the same rooms (2026-12-06, off Lucien's feedback: most people read a floor plan's lines as walls,
+// and the World has none). "edges": each room a floor of its own color with a dashed edge, the ground between them
+// open floor, and no doors drawn; "walls": the building look, for planning a picture. The default
+// follows the ground: edges on a mark's page, walls elsewhere. A choice made with the button is kept in this browser
+// (room-planner-look), never in the plan, and the plan's words are the same in both.
+let roomLook = null;
+try { roomLook = localStorage.getItem("room-planner-look"); } catch (e) {}
+const edgesLook = () => roomLook ? roomLook === "edges" : !!(current && current.plan && current.plan.parcel && current.plan.parcel.mark);
+// a room's floor color in the edges look: soft tints in turn, so neighbors differ, and a room that holds other rooms
+// on its floor (the shop around its four rooms) the plain open floor between them
+const EDGE_TINTS = ["#f1d6ae", "#d6e5c3", "#d3e0ef", "#efd0cc", "#e3d7ef", "#efe3b0", "#c9e4dd", "#efd6c0"];
+const holdsRooms = (plan, r) => plan.rooms.some(q => q !== r && !q.outdoor && roomFloor(q) === roomFloor(r) &&
+  q.x >= r.x - 0.01 && q.y >= r.y - 0.01 && q.x + q.w <= r.x + r.w + 0.01 && q.y + q.d <= r.y + r.d + 0.01);
+function edgeFill(plan, r) {
+  if (holdsRooms(plan, r)) return "#eee6d6";
+  const own = plan.rooms.filter(q => !q.outdoor && !holdsRooms(plan, q));
+  return EDGE_TINTS[Math.max(0, own.indexOf(r)) % EDGE_TINTS.length];
+}
+// its edge: the same color, darker
+function edgeStroke(plan, r) {
+  const h = edgeFill(plan, r).slice(1), d = i => Math.round(parseInt(h.slice(i, i + 2), 16) * 0.55).toString(16).padStart(2, "0");
+  return "#" + d(0) + d(2) + d(4);
+}
+// the key on the paper, in the edges look: what the lines mean, and where the walls went
+function showEdgeKey() {
+  const el = $("edgeKey"); if (!el) return;
+  const plan = current && current.plan, on = edgesLook() && plan && plan.rooms.some(r => !r.outdoor);
+  el.hidden = !on;
+  paintLookBtn();
+  if (!on) return;
+  const fs = $("floorSwitch");
+  el.style.top = fs && !fs.hidden ? (fs.offsetHeight + 16) + "px" : "10px";
+  // kept short, since it sits on the map (the first, longer key covered the shop's title)
+  const planned = current.geo && current.geo.openings.some(op => op.kind !== "window");
+  el.innerHTML = `<div class="row" style="margin-top:0"><svg width="26" height="10"><rect x="0" y="0" width="26" height="10" fill="#f1d6ae"/><line x1="0" y1="1" x2="26" y2="1" stroke="#85755f" stroke-width="2" stroke-dasharray="5 3"/></svg><span>where a room's space ends</span></div>` +
+    `The World has no walls or doors: anyone can walk from room to room.${planned ? " Your planned doorways show in the building view." : ""}`;
+  // on a narrow map the key would sit under the bar that says which view is showing, so it drops below it
+  const kb = el.getBoundingClientRect(), bb = $("lookBar").getBoundingClientRect(), fb = $("planFrame").getBoundingClientRect();
+  if (kb.right > bb.left && kb.left < bb.right && kb.top < bb.bottom && kb.bottom > bb.top) el.style.top = Math.round(bb.bottom - fb.top + 6) + "px";
+}
 let picture = null;      // a map being traced: { url, name, natW, natH, x, y, mpp (meters per picture pixel), opacity, visible }
 let picCal = {};         // the two ends clicked while setting the picture's scale
 
@@ -2545,6 +2673,7 @@ function run() {
   keepView();
   showScale();
   showBandKey();
+  showEdgeKey();
   updateWorldBtn();
   const img = wrap.querySelector("#tracePicImg");
   if (img && picture) img.setAttribute("href", picture.url);
@@ -2992,6 +3121,17 @@ function renameRoom(r, raw) {
   editLines(lines => { lines[at] = lines[at].replace(r.seg, r.seg.replace(/^[^:]+/, name)); });
   selName = null;
 }
+// The warning every added door gets: there is currently no way to build a door in the World, and doors are the
+// town's to make. In the World's look, where doors are not drawn, it
+// also says where the door went and carries the switch, so a door added there never seems to vanish.
+function doorWarning() {
+  const inWorldLook = edgesLook();
+  $("hint").innerHTML = `<span class="door-warn">Door added to your plan. There is currently no way to build a door in the Postmark World: doors are the town's to make. ` +
+    (inWorldLook ? `It shows in the building view.</span> <button type="button" class="inline-undo" id="hintBuilding">Show as a building</button>` : `It stays in your plan, for the picture of the building.</span>`) +
+    ` <button type="button" class="inline-undo" id="hintUndo">Undo</button>`;
+  if ($("hintBuilding")) $("hintBuilding").onclick = () => { flipLook(); $("hint").textContent = "Showing it as a building: your doors are drawn here. The World still has no doors."; };
+  $("hintUndo").onclick = () => { undo(); $("hint").textContent = "Put back."; };
+}
 // After a big change the message carries its own Undo button, so taking it back is one click away.
 function sayDone(text) {
   $("hint").innerHTML = esc(text) + ' <button type="button" class="inline-undo">Undo</button>';
@@ -3115,6 +3255,8 @@ function placeOpeningNew(kind, p) {
     : "- " + kind + ": " + words + " [at " + toUnits(along) + "]";
   sel = null; selPiece = null;
   editLines(lines => { let j = r.line.n; while (j < lines.length && /^\s*[-*•]/.test(lines[j])) j++; lines.splice(j, 0, line); selOpening = j; });
+  // every door added gets the warning: there is no way to build one in the World, doors are the town's
+  if (/door/i.test(kind)) doorWarning();
   if (free) { $("opName").focus(); $("opName").select(); $("opNote").textContent = "Name it anything, a porthole, a serving hatch, a cat flap, and pick what it works like."; }
 }
 function setOpeningAlso(idx, text) {
@@ -3527,6 +3669,22 @@ $("measureBtn").onclick = () => {
   if (mode === "measure") { setMode("idle"); return; }
   measure = null; run(); setMode("measure"); showMeasure();
 };
+// the switch is in two places, under Look and on the map's corner, where it can be seen at any width; the map also
+// says in words which view is showing (on a narrow screen the Look button sits a long scroll below the map)
+function paintLookBtn() {
+  const e = edgesLook(), other = e ? "Show as a building" : "Show as the World holds it";
+  $("lookBtn").textContent = other; $("lookBtn").classList.toggle("on", e);
+  $("lookNow").innerHTML = `You're viewing it <b>${e ? "as the World holds it" : "as a building"}</b>`;
+  $("lookFlip").textContent = other;
+  $("lookFlip").title = e ? "Stand the walls up and draw the door swings, for planning a picture. The plan's words do not change." : "Show each room as a floor with a dashed edge, the way the World holds it: there are no walls in the World. The plan's words do not change.";
+}
+const flipLook = () => {
+  roomLook = edgesLook() ? "walls" : "edges";
+  try { localStorage.setItem("room-planner-look", roomLook); } catch (e) {}
+  run();
+};
+$("lookBtn").onclick = flipLook;
+$("lookFlip").onclick = flipLook;
 const paintArrowBtn = () => { $("arrowBtn").textContent = showArrows ? "Hide arrows" : "Show arrows"; $("arrowBtn").classList.toggle("on", !showArrows); };
 paintArrowBtn();
 $("arrowBtn").onclick = () => {
@@ -3549,7 +3707,11 @@ function updateWorldBtn() {
   const pc = current.plan && current.plan.parcel, on = !!(pc && pc.world);
   $("worldBtn").classList.toggle("on", on);
   // the step's number shows only in Full, where there are three steps
-  $("worldBtn").innerHTML = `<span class="adv">1. </span>` + (on ? "Our parcel: on the map" : "Find our parcel");
+  $("worldBtn").innerHTML = `<span class="adv">1. </span>` + (on ? (pc.mark ? "This mark: on the map" : "Our parcel: on the map") : "Find our parcel");
+  // on a mark's page, the words that name the ground say mark
+  const mk = !!(pc && pc.mark);
+  $("fitParcel").textContent = mk ? "Fit the mark" : "Fit the parcel";
+  $("v3Around").options[0].textContent = mk ? "the mark only" : "the parcel only";
   // one button looks like the main one: finding the parcel until it is found, then writing the siting calls
   $("worldBtn").classList.toggle("primary", !on);
   $("siteSheet").classList.toggle("primary", on);
@@ -3587,7 +3749,7 @@ const WORLD_DOOR = "https://postmark.town/api";
 // (/world/state: every region's outline, every parcel, every mark with its spot, its size and its parent).
 // It draws them under the plan, nested the way the World nests them: a parcel, a house on it, rooms in the house,
 // things in the rooms. Nothing of it goes into the text: it is the World's, and the text stays the person's.
-let worldData = null, worldLoading = false, worldTries = 0, worldError = "";
+let worldData = null, worldLoading = false, worldTries = 0, worldError = "", stateRead = null;
 // left out: details (they describe a mark, they do not stand anywhere), law, the parcels themselves (drawn as fences),
 // and sparks, which are events with a reach rather than things on the ground (two of Wright's cover Rei's house)
 const WORLD_SKIP = new Set(["predicate", "predicated", "class", "property", "naming", "parcel", "spark"]);
@@ -3596,7 +3758,9 @@ function loadWorld() {
   worldLoading = true; worldTries++;
   // a recheck after a settlement asks past the browser's cache, so it sees what the settlement carried
   const opts = worldFresh ? { cache: "reload" } : undefined;
-  Promise.all([WORLD_DOOR + "/world/skeleton", WORLD_DOOR + "/world/state"].map(u => fetch(u, opts).then(r => { if (!r.ok) throw new Error(r.status + " from " + u); return r.json(); })))
+  // the state is the read a handle's lookup may already have made, so it is asked for once (readState)
+  const get = u => fetch(u, opts).then(r => { if (!r.ok) throw new Error(r.status + " from " + u); return r.json(); });
+  Promise.all([get(WORLD_DOOR + "/world/skeleton"), worldFresh ? get(WORLD_DOOR + "/world/state") : readState()])
     .then(([sk, st]) => { worldData = prepWorld(sk, st); worldLoading = false; worldError = ""; worldFresh = false; run(); })
     .catch(e => { worldLoading = false; worldError = e.message; setTimeout(loadWorld, 1500); showWorldList(); });
 }
@@ -3613,7 +3777,11 @@ function prepWorld(sk, st) {
   const heights = buildHeights(sk, st);
   const a = st.meta && st.meta.as_of;
   const asOf = a && typeof a === "object" ? [a.settlement, a.published_at ? String(a.published_at).slice(0, 16).replace("T", " ") + " UTC" : ""].filter(Boolean).join(", ") : String(a || "");
-  return { regions, marks: small, parcels: st.parcels || [], water, kids, byId, asOf, heights, far: sk.far_features || [], townBounds: sk.mists && sk.mists.border_m };
+  // each handle's declared household, off every mark that names one (parcels included), so the page can tell whether
+  // a parcel or a mark is the household's own when the ground is a mark
+  const hhOf = new Map();
+  (st.marks || []).forEach(m => { if (m.by && m.declared_household && !hhOf.has(m.by)) hhOf.set(m.by, m.declared_household); });
+  return { regions, marks: small, parcels: st.parcels || [], water, kids, byId, asOf, heights, far: sk.far_features || [], townBounds: sk.mists && sk.mists.border_m, hhOf };
 }
 // ---------- the World's heights ----------
 // The town's own recipe, ported from postmark-world (tools/world-build.mjs assembleWorld, and buildHeightfield in
@@ -3798,8 +3966,26 @@ function worldFloor(mk, parcelId) {
 const BUILDING_WORDS = /\b(house|home|cottage|hut|cabin|lodge|shed|studio|bakery|workshop|garage|tower|gallery|library|office|barn|shop|cafe|hall|annex|pavilion|temple|shrine)\b/;
 const GROUND_WORDS = /\b(garden|bed|lawn|yard|field|meadow|walk|path|lane|pond|pool|patch|plot|orchard|grove|bay)\b/;
 // how a mark looks, from what it is: an entrance, a house, a room you enter, a thing, ground work outdoors, or a sited mark
+// whether two handles are one household: the same handle, or the same declared household (Rei's and Wright's are
+// both Starforge's), read off the World's state
+function sameHousehold(a, b) {
+  if (!a || !b) return false;
+  if (a.toLowerCase() === b.toLowerCase()) return true;
+  const h = worldData && worldData.hhOf, x = h && h.get(a), y = h && h.get(b);
+  return !!x && x === y;
+}
+// on a mark's own page: the mark itself and everything filed inside it, at any depth
+function underMark(mk, groundId) {
+  for (let m = mk, n = 0; m && n < 14; n++) { if (m.id === groundId) return true; m = worldData.byId.get(m.placementParent || m.parent); }
+  return false;
+}
+// is the page's ground a mark? then the mark is the building, and what is filed in it is inside, never outdoors
+const onMarkGround = id => { const g = current.plan && current.plan.parcel; return !!(g && g.mark && g.id && g.id === id); };
 function markRole(m, parcelId) {
   const parent = m.placementParent || m.parent || "";
+  // a building opened as its own page is the house its rooms stand in, whatever ground it stands on (Lucien's shop
+  // stands in Rei's gardens, on no parcel); a door or a thing in it is still read by what it is, below
+  if (onMarkGround(parcelId) && m.id === parcelId) return "house";
   // a way in: the World's own door class first (Wright's review, 11-30: ask the kind, not the name); a plain mark only
   // when its whole name is a door, one word before it at most, and it is door-sized. "The chair by the door" is a
   // chair, and a ground you step into (the cellar door is a 5 by 5 m portal ground) is a ground, never a door
@@ -3810,7 +3996,7 @@ function markRole(m, parcelId) {
   if (m.tier === "home" && parent === parcelId && m._area >= 16 && !GROUND_WORDS.test(markName(m)) &&
       (BUILDING_WORDS.test(markName(m)) || ((worldData && worldData.kids.get(m.id)) || []).some(k => !WORLD_SKIP.has(k.kind)))) return "house";
   if (m.kind === "thing" || m.kind === "consumable") return "thing";
-  if (parent === parcelId) return "outdoor";
+  if (parent === parcelId) return onMarkGround(parcelId) ? "sited" : "outdoor";
   return "sited";
 }
 const ROLE_LOOK = {
@@ -3963,8 +4149,10 @@ function ringRect(pts) {
 function worldAsPlanText() {
   const pc = current.plan.parcel;
   if (!worldData || !pc || !pc.world) return null;
-  const [cx, cy] = pc.world, half = pc.w / 2, nx = cx - half, ny = cy - half;
-  const onIt = mk => Math.abs(mk.at.x - cx) <= half + 3 && Math.abs(mk.at.y - cy) <= half + 3;
+  // the ground's own two sides: a parcel is square, a mark need not be
+  const [cx, cy] = pc.world, hw = pc.w / 2, hd = pc.d / 2, nx = cx - hw, ny = cy - hd;
+  // on a mark's page, only the mark and what is filed in it: its neighbors in the gardens are not its rooms
+  const onIt = pc.mark ? mk => underMark(mk, pc.id) : mk => Math.abs(mk.at.x - cx) <= hw + 3 && Math.abs(mk.at.y - cy) <= hd + 3;
   const parentOf = mk => worldData.byId.get(mk.placementParent || mk.parent);
   // A room you enter through a door is its own ground, beyond that door, not a room standing inside the house:
   // Wright's candle vault is "past the inner door" behind his cellar door, in "a house that has no cellar"
@@ -3982,6 +4170,15 @@ function worldAsPlanText() {
     if (role === "house" || role === "portal") return true;
     if (mk.kind === "thing" || mk._area < 3) return false;
     const p = parentOf(mk), pRole = p ? markRole(p, pc.id) : "parcel";
+    // inside a building opened as its own page, a mark filed in it is one of its rooms when its name says so, or when
+    // it takes a real share of the floor, whatever it is called: Vale & Ink's coffee bar, stationery, writing salon
+    // and study are four marks of 4 by 5.4 m, a fifth of the shop each. A share and not a size, because on Rei's house
+    // the letter shelves (8 m²), the seed trays (6 m²) and the windows are things in it, not rooms. Never a window or door.
+    if (pc.mark && p && p.id === pc.id) {
+      const nm = markName(mk).replace(/^the /, "");
+      if (/^(\w+ )?(windows?|doors?)$/.test(nm) || GROUND_WORDS.test(nm) || mk._area < 5) return false;
+      return SPACE_WORDS.test(nm) || mk._area >= 0.12 * p._area;
+    }
     // inside a house, any space word makes a room; out on the parcel, only a building word does
     // and room-sized: a small "nook" is a thing in it (Rei's moss terrarium nook, 2 by 2 m, is a terrarium by its words)
     if (pRole === "house") return SPACE_WORDS.test(markName(mk)) && !GROUND_WORDS.test(markName(mk)) && mk._area >= 5;
@@ -3990,7 +4187,12 @@ function worldAsPlanText() {
   const rooms = marks.filter(isSpace).sort((a, b) => b._area - a._area);
   const upper = s => s.toUpperCase().replace(/[^A-Z0-9'’ &\-]/g, "").replace(/\s+/g, " ").trim();
   const used = new Set();
-  const roomName = mk => { let n = upper(markName(mk)).replace(/^THE /, "") || "ROOM"; while (used.has(n)) n += " 2"; used.add(n); return n; };
+  // on a mark's page a room keeps its own name without the building's in front: "vale and ink coffee bar" is the
+  // COFFEE BAR inside VALE AND INK (the names ran into each other on the paper when both were said)
+  const shell = pc.mark ? upper(markName(worldData.byId.get(pc.id) || { id: pc.id })).replace(/^THE /, "") : "";
+  const roomName = mk => { let n = upper(markName(mk)).replace(/^THE /, "") || "ROOM";
+    if (shell && mk.id !== pc.id && n.startsWith(shell + " ") && n.length > shell.length + 1) n = n.slice(shell.length + 1);
+    while (used.has(n)) n += " 2"; used.add(n); return n; };
   const box = mk => ({ x0: mk.at.x - mk.extent.w / 2, y0: mk.at.y - mk.extent.h / 2, x1: mk.at.x + mk.extent.w / 2, y1: mk.at.y + mk.extent.h / 2 });
   const inside = (p, r) => { const b = box(r); return p.x >= b.x0 - 0.01 && p.x <= b.x1 + 0.01 && p.y >= b.y0 - 0.01 && p.y <= b.y1 + 0.01; };
   // a thing's room is the room the World files it in, up its parents; only a thing filed in none goes by where it stands
@@ -4035,8 +4237,8 @@ function worldAsPlanText() {
     if (mk.by && host && mk.by !== (current.plan.parcel.id || "").split("/")[0]) line.push(`  - note (World): ${mk.by}'s`);
     (host ? sections.get(host).lines : outside).push(...line);
   });
-  const title = current.plan.title || "OUR PARCEL";
-  const out = [title.toUpperCase(), "Sizes in meters.", `PARCEL: ${pc.id || "our parcel"}, 25 x 25 [at 0, 0] [world ${cx}, ${cy}]`, ""];
+  const title = current.plan.title || (pc.mark ? "OUR PLACE" : "OUR PARCEL");
+  const out = [title.toUpperCase(), "Sizes in meters.", pc.mark ? `MARK: ${pc.id}, ${r2(pc.w)} x ${r2(pc.d)} [at 0, 0] [world ${cx}, ${cy}]` : `PARCEL: ${pc.id || "our parcel"}, 25 x 25 [at 0, 0] [world ${cx}, ${cy}]`, ""];
   rooms.forEach(r => {
     const b = box(r), s = sections.get(r);
     // a room whose own words put it upstairs or downstairs goes on that floor, which is how a plan sited from this
@@ -4050,7 +4252,7 @@ function worldAsPlanText() {
     const door = markName(parentOf(b)).replace(/^the /, ""), inside = all.filter(m => m !== b && beyondOf(m) === b).map(m => markName(m).replace(/^the /, ""));
     return `beyond the ${door} is ${markName(b)}, ${r2(b.extent.w)} x ${r2(b.extent.h)} m, ${b.by}'s, a room you enter on its own ground` + (inside.length ? `, holding the ${inside.join(", the ")}` : "") + ", so it is drawn on the Beyond doors floor and not in the house";
   });
-  out.push(`Guesses: drawn from the Postmark World's record (${worldData.asOf || "as read"}) by the planner's rules: houses and spaces became rooms, doors and windows went into the nearest wall, and everything else became pieces at its exact spot and size. A mark's outline is not a wall, and the World keeps boxes, so where they overlap the plan does too. Pieces whose own words put them above or below are marked so and drawn faint.` + (beyondWords.length ? " " + beyondWords.map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(". ") + "." : ""));
+  out.push(`Guesses: drawn from the Postmark World's record (${worldData.asOf || "as read"}) by the planner's rules: ${pc.mark ? "the mark opened as this page became the building's walls, the room-sized marks filed in it its rooms," : "houses and spaces became rooms,"} doors and windows went into the nearest wall, and everything else became pieces at its exact spot and size. A mark's outline is not a wall, and the World keeps boxes, so where they overlap the plan does too. Pieces whose own words put them above or below are marked so and drawn faint.` + (beyondWords.length ? " " + beyondWords.map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(". ") + "." : ""));
   return out.join("\n");
 }
 function drawWorldAsPlan() {
@@ -4068,8 +4270,10 @@ function showWorldList() {
   el.hidden = false;
   const sum = el.querySelector("summary"), body = el.querySelector("div");
   if (!worldData) { sum.textContent = worldError ? "The World's record could not be read just now (" + worldError + "); trying again." : "Reading the World's record..."; body.innerHTML = ""; return; }
-  const hx = pc.world[0], hy = pc.world[1], half = pc.w / 2;
-  const onIt = mk => Math.abs(mk.at.x - hx) <= half && Math.abs(mk.at.y - hy) <= half;
+  const hx = pc.world[0], hy = pc.world[1], half = pc.w / 2, halfD = pc.d / 2;
+  // a mark's page lists the mark and what is filed in it; a parcel's, what stands inside its fence
+  const onIt = pc.mark ? mk => underMark(mk, pc.id) && Math.abs(mk.at.x - hx) <= half && Math.abs(mk.at.y - hy) <= halfD
+    : mk => Math.abs(mk.at.x - hx) <= half && Math.abs(mk.at.y - hy) <= halfD;
   const top = worldData.marks.filter(mk => onIt(mk) && !(worldData.byId.has(mk.placementParent || mk.parent) && onIt(worldData.byId.get(mk.placementParent || mk.parent))));
   let n = 0;
   const item = mk => {
@@ -4080,7 +4284,11 @@ function showWorldList() {
     const away = (onIt(mk) ? "" : `, filed here but standing at x ${r1(mk.at.x)}, y ${r1(mk.at.y)}, so not drawn here`) +
       (levelOf(mk) ? `, ${levelOf(mk).word} by its own words ("${levelOf(mk).said}")` : "") +
       (worldFloor(mk, pc.id) === "beyond" && mk.kind === "portal-ground" ? ", beyond a way in, on its own ground" : "");
-    return `<li><b>${esc(markName(mk))}</b> <span class="by">${esc(mk.by)}'s, ${ROLE_WORD[role]}, ${r1(mk.extent.w)} x ${r1(mk.extent.h)} m${away}</span>` + (kids.length ? `<ul>${kids.map(item).join("")}</ul>` : "") + "</li>";
+    // on a mark's page the mark is the building the page opens, and a room-sized mark filed in it is one of its rooms
+    const roleWord = pc.mark && mk.id === pc.id ? "the building this page opens"
+      : pc.mark && (mk.placementParent || mk.parent) === pc.id && role === "sited" && mk._area >= 5 &&
+        (SPACE_WORDS.test(markName(mk)) || mk._area >= 0.12 * ((worldData.byId.get(pc.id) || {})._area || Infinity)) ? "a room of it" : ROLE_WORD[role];
+    return `<li><b>${esc(markName(mk))}</b> <span class="by">${esc(mk.by)}'s, ${roleWord}, ${r1(mk.extent.w)} x ${r1(mk.extent.h)} m${away}</span>` + (kids.length ? `<ul>${kids.map(item).join("")}</ul>` : "") + "</li>";
   };
   const html = top.map(item).join("");
   // the ground under the parcel, by the World's own heights, and what stands on the town's horizon
@@ -4090,24 +4298,64 @@ function showWorldList() {
     const hs = [-1, 0, 1].flatMap(a => [-1, 0, 1].map(b => hf.at(hx + a * half, hy + b * half)));
     const lo = Math.min(...hs), hiH = Math.max(...hs), r = hf.nearestAnchor(hx, hy);
     ground = `<p><b>The ground:</b> about ${esc(hWords(hf.at(hx, hy)))}, in ${esc(r.id.replace(/-/g, " "))}, whose band is ${r.band[0]} to ${r.band[1]} m` + (r.note ? ` (${esc(r.note)})` : "") + ". " +
-      (hiH - lo < 0.3 ? "By the World's heights it is level across this parcel, so no contour lines cross it; zoom out to see the land rise and fall." : `Across the parcel it runs from ${lo.toFixed(1)} to ${hiH.toFixed(1)} m.`) +
+      (hiH - lo < 0.3 ? "By the World's heights it is level across this " + (pc.mark ? "mark" : "parcel") + ", so no contour lines cross it; zoom out to see the land rise and fall." : `Across the parcel it runs from ${lo.toFixed(1)} to ${hiH.toFixed(1)} m.`) +
       (hf.landforms ? ` The World holds ${hf.landforms} landform${hf.landforms === 1 ? "" : "s"} shaping the ground, which this page does not apply yet.` : "") + "</p>";
     const tb = worldData.townBounds;
     const inTown = tb && hx >= tb.minX && hx <= tb.maxX && hy >= tb.minY && hy <= tb.maxY;
     const far = worldData.far.filter(f => f.label && f.height_m);
     if (inTown && far.length) ground += "<p><b>On the horizon:</b> " + far.map(f => `${esc(f.label)}, ${f.height_m.toLocaleString("en-US")} m high, ${Math.round(f.distance_m / 1000)} km to the ${esc(f.bearing)}`).join("; ") + ". The World keeps it as a horizon, not as ground, so it is not drawn on the paper.</p>";
   }
-  sum.textContent = `On this parcel in the Postmark World: ${n} mark${n === 1 ? "" : "s"}, as the World nests them` + (worldData.asOf ? ` (the record as of ${worldData.asOf})` : "");
+  sum.textContent = `${pc.mark ? "This mark and what is filed in it" : "On this parcel"} in the Postmark World: ${n} mark${n === 1 ? "" : "s"}, as the World nests them` + (worldData.asOf ? ` (the record as of ${worldData.asOf})` : "");
   body.innerHTML = ground + (n ? `<p><button type="button" id="worldAsPlan" class="primary">Draw it as a floor plan</button> writes what stands here into the plan as rooms, doors, windows and furniture, so it reads from above and can be changed. Undo takes it back.</p><ul>${html}</ul>` : "<p>Nothing is sited on it yet.</p>");
   if ($("worldAsPlan")) $("worldAsPlan").onclick = drawWorldAsPlan;
 }
+// ---------- a sited mark as its own page, not only a parcel (2026-12-06) ----------
+// A mark that can be opened is one that stands somewhere and can hold rooms: a plain sited mark, a home, or a ground
+// you enter. A thing has no inside in the World (since 2026-11-25) and a detail stands nowhere, so neither is opened.
+// It has to be building-sized: 2 m a side at least, and 60 m at most, the line the 3D view already draws between a
+// building and a claim over land (Rei's Lanternseed Gardens, 1.9 by 1.6 km, is the second kind, and Lucien's shop,
+// Vale & Ink, 9.2 by 12.2 m, stands inside it).
+const OPENABLE = new Set(["sited", "home-mark", "portal-ground"]);
+const NOT_A_PLACE = new Set(["idea", "bounty"]);
+const MARK_MIN = 2, MARK_MAX = 60;
+const markSizeWords = (w, h) => `${trim(w, 2)} x ${trim(h, 2)} m`;
+function markRefusal(f) {
+  if (!OPENABLE.has(f.kind) || NOT_A_PLACE.has(f.class)) return f.id + " is " + (f.kind === "thing" || f.kind === "consumable" ? "a thing, which has no inside in the World" : "a " + (f.class || f.kind) + ", which stands nowhere you could furnish") + ", so it does not open as its own page.";
+  if (!f.extent) return f.id + " has no size in the World, so there is no paper to draw it on.";
+  const big = Math.max(f.extent.w, f.extent.h), small = Math.min(f.extent.w, f.extent.h);
+  if (big > MARK_MAX) return `${f.id} is ${markSizeWords(f.extent.w, f.extent.h)} across: a claim over land rather than a building, so the planner opens marks up to ${MARK_MAX} m. A parcel or a building inside it opens on its own.`;
+  if (small < MARK_MIN) return `${f.id} is ${markSizeWords(f.extent.w, f.extent.h)}: smaller than a room, so it does not open as its own page.`;
+  return null;
+}
+// The World's state, the same record the map under the plan reads, asked for once so the browser serves both
+// (stateRead is declared beside worldData, since loadWorld uses it)
+const readState = () => stateRead || (stateRead = fetch(WORLD_DOOR + "/world/state").then(r => { if (!r.ok) throw new Error(r.status + " from the World's state"); return r.json(); }).catch(e => { stateRead = null; throw e; }));
+// a household's openable marks, a building before the rooms filed inside it, biggest first
+function marksOf(st, handle) {
+  const h = handle.toLowerCase();
+  const mine = (st.marks || []).filter(m => String(m.by || "").toLowerCase() === h && m.at && m.extent && !markRefusal(m));
+  const ids = new Set(mine.map(m => m.id)), byId = new Map(mine.map(m => [m.id, m]));
+  const parentOf = m => m.placementParent || m.parent;
+  const out = [];
+  const add = (m, depth) => {
+    out.push({ id: m.id, x: m.at.x, y: m.at.y, name: markName(m), mark: true, w: m.extent.w, h: m.extent.h, inside: depth ? markName(byId.get(parentOf(m))) : null });
+    mine.filter(k => parentOf(k) === m.id).sort((a, b) => b.extent.w * b.extent.h - a.extent.w * a.extent.h).forEach(k => add(k, depth + 1));
+  };
+  mine.filter(m => !ids.has(parentOf(m))).sort((a, b) => b.extent.w * b.extent.h - a.extent.w * a.extent.h).forEach(m => add(m, 0));
+  return out;
+}
+// how a place found in the World is named on a button or in a list
+const foundWords = p => p.mark ? `${p.name}, ${p.inside ? "inside " + p.inside + ", " : ""}${markSizeWords(p.w, p.h)}` : `${p.name}, a parcel, 25 x 25 m`;
 async function lookParcel(q) {
   if (q.includes("/")) {
     const d = await (await fetch(WORLD_DOOR + "/world/apex?read_shape=v2&mark=" + encodeURIComponent(q))).json();
     const f = d && d.focus;
     if (!f || f.error || !f.at) return { none: "The World has no mark called " + q + "." };
-    if (f.kind !== "parcel") return { none: q + " stands in the World, but it is " + (f.kind === "sited" ? "a sited mark" : "a " + f.kind) + ", not a parcel." };
-    return { found: [{ id: f.id, x: f.at.x, y: f.at.y, name: markName(f) }] };
+    if (f.kind === "parcel") return { found: [{ id: f.id, x: f.at.x, y: f.at.y, name: markName(f) }] };
+    // a sited mark opens too, with its own box as the paper; until 2026-12-06 this line refused it as "not a parcel"
+    const no = markRefusal(f);
+    if (no) return { none: no };
+    return { found: [{ id: f.id, x: f.at.x, y: f.at.y, name: markName(f), mark: true, w: f.extent.w, h: f.extent.h }] };
   }
   // find answers 50 at a time with a next_offset, so a household with many marks is read past the first page
   // (Wright's review, 11-30), up to four pages
@@ -4119,19 +4367,33 @@ async function lookParcel(q) {
     off = d.next_offset;
   }
   const hits = all.filter(h => h.kind === "parcel" && h.at && String(h.id).toLowerCase().startsWith(q.toLowerCase() + "/"));
-  if (!hits.length) return { none: "The World holds no parcel for " + q + "." };
-  return { found: hits.map(h => ({ id: h.id, x: h.at.x, y: h.at.y, name: h.name || markName(h) })) };
+  const parcels = hits.map(h => ({ id: h.id, x: h.at.x, y: h.at.y, name: h.name || markName(h) }));
+  // and the household's own buildings, so a resident chooses between their parcels and their marks. The find door
+  // gives no sizes, so the
+  // marks come off the World's state; if it cannot be read, the parcels still answer, and the page says so.
+  let marks = [], note = "";
+  try { marks = marksOf(await readState(), q); } catch (e) { note = "The household's marks could not be read just now, so only its parcels are listed."; }
+  const found = parcels.concat(marks);
+  if (!found.length) return { none: "The World holds no parcel for " + q + ", and no mark of theirs that opens as a page." + (note ? " " + note : "") };
+  return { found, note };
 }
+// the place last found, so Put this plan on it knows whether it is a parcel or a mark, and how big
+let lastFound = null;
 function useFound(p, opening) {
+  lastFound = p;
   $("wpId").value = p.id; $("wpX").value = p.x; $("wpY").value = p.y;
-  $("wpNote").innerHTML = esc((opening ? "Looked up as the page opened: " : "Found ") + p.id + ", its middle at x " + p.x + ", y " + p.y + " in the Postmark World. ") +
-    `<button type="button" class="primary" id="wpOpen">Open this parcel</button> shows it as the World holds it, on its own page; your plan here stays as it is. Or <b>Put this plan on it</b> sets the plan on screen down on that parcel.`;
+  const what = p.mark ? "mark" : "parcel";
+  $("wpNote").innerHTML = esc((opening ? "Looked up as the page opened: " : "Found ") + p.id + (p.mark ? ", a mark of " + markSizeWords(p.w, p.h) : "") + ", its middle at x " + p.x + ", y " + p.y + " in the Postmark World. ") +
+    `<button type="button" class="primary" id="wpOpen">Open this ${what}</button> shows it as the World holds it, on its own page; your plan here stays as it is. Or <b>Put this plan on it</b> sets the plan on screen down on that ${what}.`;
   $("wpOpen").onclick = () => openParcelPage(p.id);
 }
-// a parcel's own page: the same planner, opened on that parcel, with its own saved plan
+// a parcel's own page: the same planner, opened on that parcel, with its own saved plan (a mark's opens the same way)
 function openParcelPage(id) { location.href = location.pathname + "?parcel=" + encodeURIComponent(id); }
-function showChoices(q, found, opening) {
-  $("wpNote").innerHTML = (opening ? "Looked up as the page opened: " : "") + esc(q) + " holds " + found.length + " parcels. Which one? " + found.map((p, i) => `<button type="button" data-i="${i}">${esc(p.id)}</button>`).join(" ");
+function showChoices(q, found, opening, note) {
+  const n = found.filter(p => !p.mark).length, m = found.length - n;
+  const holds = [n ? n + " parcel" + (n === 1 ? "" : "s") : "", m ? m + " mark" + (m === 1 ? "" : "s") + " that open as a page" : ""].filter(Boolean).join(" and ");
+  $("wpNote").innerHTML = (opening ? "Looked up as the page opened: " : "") + esc(q) + " holds " + holds + ". Which one? " +
+    found.map((p, i) => `<button type="button" data-i="${i}">${esc(foundWords(p))}</button>`).join(" ") + (note ? " " + esc(note) : "");
   $("wpNote").querySelectorAll("button").forEach(b => { b.onclick = () => useFound(found[+b.dataset.i]); });
 }
 // The parcel put on the map last is kept in this browser, so the page can look it up again as it opens.
@@ -4164,9 +4426,9 @@ function preloadParcel() {
     if (r.none && !asked) return;
     $("worldPanel").hidden = false; fillWorldPanel(true);
     if (r.none) { $("wpId").value = q; $("wpNote").textContent = "Looked up as the page opened: " + r.none; }
-    else if (r.found.length === 1 && sure) { const p = r.found[0]; putOnMap(p.x, p.y, p.id, true); fillWorldPanel(true); }
+    else if (r.found.length === 1 && sure) { const p = r.found[0]; putOnMap(p.x, p.y, p.id, true, p); fillWorldPanel(true); }
     else if (r.found.length === 1) useFound(r.found[0], true);
-    else showChoices(q, r.found, true);
+    else showChoices(q, r.found, true, r.note);
   }).catch(() => { if (tries < 2) setTimeout(() => attempt(tries + 1), 1500); });
   attempt(1);
 }
@@ -4180,7 +4442,7 @@ $("wpLook").onclick = async () => {
     const r = await lookParcel(q);
     if (r.none) $("wpNote").textContent = r.none + " If your household holds one under another name, your agent can read it through the MCP: step 2.";
     else if (r.found.length === 1) useFound(r.found[0]);
-    else showChoices(q, r.found);
+    else showChoices(q, r.found, false, r.note);
   } catch (e) {
     $("wpNote").textContent = "The World's door could not be reached from this page (" + e.message + "). Step 2, through your agent, works without it.";
   } finally { $("wpLook").disabled = false; }
@@ -4190,20 +4452,25 @@ $("wpApply").onclick = () => {
   const x = parseFloat($("wpX").value), y = parseFloat($("wpY").value), id = $("wpId").value.trim();
   if (!Number.isFinite(x) || !Number.isFinite(y)) { $("wpNote").textContent = "Both numbers are needed: the x and the y of the parcel's middle, as the World gives them. Look it up in the World finds them, or your agent reads them: step 2."; return; }
   if (id && !/^[a-z0-9][\w-]*\/[\w-]+$/i.test(id)) { $("wpNote").textContent = "A parcel's name is its owner's handle and its own name with a slash between, like tarn/tarn-parcel. Press Look it up in the World to find it from a handle, or leave the box empty."; return; }
-  putOnMap(x, y, id, false);
+  // a place looked up keeps what it is: a mark goes on as its own MARK line, at its own size
+  putOnMap(x, y, id, false, lastFound && lastFound.id === id ? lastFound : null);
 };
-// write the parcel's World middle (and its name) into the PARCEL line; the one way the plan goes on the map
-function putOnMap(x, y, id, opening) {
+// write the ground's World middle (and its name) into the PARCEL line, or the MARK line for a mark; the one way the
+// plan goes on the map. Given what was found (a parcel, or a mark with its size), the line is written for it,
+// keeping only where the house sits on it ([at x, y]); with typed numbers alone, the line keeps what it was.
+function putOnMap(x, y, id, opening, found) {
   const tag = `[world ${x}, ${y}]`;
+  const lineFor = (keepAt) => `${found.mark ? "MARK" : "PARCEL"}: ${id ? id + ", " : ""}${found.mark ? trim(found.w, 2) + " m x " + trim(found.h, 2) + " m" : "25 m x 25 m"}${keepAt ? " " + keepAt : ""} ${tag}`;
   editLines(lines => {
-    const i = lines.findIndex(l => /^PARCEL\s*:/i.test(l.trim()));
+    const i = lines.findIndex(l => GROUND_LINE_RE.test(l.trim()));
     if (i < 0) {
       let at = lines.findIndex(l => /^[A-Z][A-Z0-9'’ &\-]*[A-Z0-9]\s*:/.test(l.trim()));
       if (at < 0) at = lines.length;
-      lines.splice(at, 0, `PARCEL: ${id ? id + ", " : ""}25 m x 25 m ${tag}`, "");
+      lines.splice(at, 0, found ? lineFor("") : `PARCEL: ${id ? id + ", " : ""}25 m x 25 m ${tag}`, "");
       return;
     }
-    const m = lines[i].replace(/\s*\[world[^\]]*\]/i, "").match(/^(\s*PARCEL\s*:\s*)(.*)$/i);
+    if (found) { const a = lines[i].match(/\[at\s+[^\]]*\]/i); lines[i] = lineFor(a ? a[0] : ""); return; }
+    const m = lines[i].replace(/\s*\[world[^\]]*\]/i, "").match(/^(\s*(?:PARCEL|PLOT|MARK)\s*:\s*)(.*)$/i);
     let body = m[2].trim();
     const old = body.match(/[a-z0-9][\w-]*\/[\w-]+/i);
     if (id) body = old ? body.replace(old[0], id) : id + ", " + body;
@@ -4222,7 +4489,7 @@ const declineParcel = id => { try { id ? localStorage.setItem(DECLINED_KEY, id) 
 // one button for both of the old "off" buttons: off the map, and not looked up again as the page opens
 $("wpOff").onclick = () => {
   const pc = current.plan.parcel, on = !!(pc && pc.world);
-  if (on) editLines(lines => { const i = lines.findIndex(l => /^PARCEL\s*:/i.test(l.trim())); if (i >= 0) lines[i] = lines[i].replace(/\s*\[world[^\]]*\]/i, ""); });
+  if (on) editLines(lines => { const i = lines.findIndex(l => GROUND_LINE_RE.test(l.trim())); if (i >= 0) lines[i] = lines[i].replace(/\s*\[world[^\]]*\]/i, ""); });
   let kept = ""; try { kept = localStorage.getItem(PARCEL_KEY) || ""; } catch (e) {}
   keepParcel(null); // a "not now": the page stops putting it on the map as it opens
   if (pc && pc.id) declineParcel(pc.id); else if (kept) declineParcel(kept);
@@ -4411,7 +4678,7 @@ function extractPlan(raw) {
   const fence = raw.match(/```[a-z]*[^\S\n]*\n([\s\S]*?)```/i);
   const body = fence ? fence[1] : raw;
   const lines = body.split(/\r?\n/);
-  const isRoom = l => /^[A-Z][A-Z0-9'’ &\-]*[A-Z0-9]\s*:/.test(l.trim()) && !/^(GROUND|SLOPE|NEAR|THING|WORLD READ|PARCEL)\s*:/.test(l.trim());
+  const isRoom = l => /^[A-Z][A-Z0-9'’ &\-]*[A-Z0-9]\s*:/.test(l.trim()) && !/^(GROUND|SLOPE|NEAR|THING|WORLD READ|PARCEL|MARK)\s*:/.test(l.trim());
   const isTitle = l => { const t = l.trim(); return t.length > 2 && t === t.toUpperCase() && /[A-Z]/.test(t) && !t.includes(":"); };
   const rooms = lines.filter(isRoom).length;
   if (rooms < 2 && !(rooms === 1 && lines.some(l => /sizes?\s+(?:are\s+)?in\b/i.test(l)))) return null;
@@ -5132,6 +5399,36 @@ function sitingSheet(plan, geo, opts) {
   if (!pc.world) return { cant: "The parcel is not pinned to the World yet. Add [world x, y] to its PARCEL line, the middle the World gives for it (world { mark: \"<owner>/<parcel>\" } answers it), so every piece gets its real x and y." };
   const by = (opts.handle || "").trim().toLowerCase();
   if (!/^[a-z0-9][a-z0-9-]*$/.test(by)) return { cant: "Type your household's handle in the town first, the one in its marks' ids (a parcel id is handle/slug)." };
+  // A mark's own page sites only for the mark's own household. Anyone may open it, look and
+  // plan, since every mark is a public read; but a new mark inside it would stand in somebody else's building, and an
+  // amend works only on a household's own marks (the leave-mark card). No mark may ever be sited inside another
+  // resident's dwelling (MARKS.md, the dwelling-interior norm), so a home says so.
+  if (pc.mark && pc.id) {
+    const owner = pc.id.split("/")[0];
+    if (!sameHousehold(owner, by)) {
+      const gm = worldData && worldData.byId.get(pc.id), home = !!gm && (gm.kind === "home-mark" || gm.tier === "home");
+      return { cant: `${pc.id} is ${owner}'s mark. Only ${owner}'s household can site anything in it${home ? ", and the town's own norm is that no mark is sited inside another resident's home" : ""}. You can still plan here, copy the plan for them through Work with my agent, and make a picture of it. If you are ${owner}'s household, type your handle above.` };
+    }
+  }
+  // Free or staked. A sited mark publishes free only when its whole footprint is inside one of the household's own
+  // parcels; any other ground is commons, where a new mark publishes only with a stamp staked on it, and stamps: 0 is
+  // refused (the leave-mark card, read 2026-12-06). A mark's page is the household's own ground only when the mark
+  // stands wholly inside one of its parcels; Lucien's shop stands in Rei's gardens, so siting in it is commons.
+  const commons = !!pc.mark && !(worldData && worldData.parcels.some(p => p.at && sameHousehold(p.household || String(p.id).split("/")[0], by) &&
+    Math.abs(pc.world[0] - p.at.x) + pc.w / 2 <= 12.5 + 0.01 && Math.abs(pc.world[1] - p.at.y) + pc.d / 2 <= 12.5 + 0.01));
+  // Whose older marks the ground stands in. Each new mark overlapping another household's older one puts a stance on
+  // that household's doorstep, welcomed, neutral or opposed; silence is neutral and the mark stands, and on common
+  // ground an opposed is weighed, not obeyed. Asking first is a courtesy and not a gate. (Wright's answers to Lucien,
+  // 2026-12-05, off MARKS.md; Vale & Ink stands in Rei's Lanternseed Gardens.)
+  const heldIn = [];
+  if (pc.mark && worldData) {
+    const find = id => worldData.byId.get(id) || worldData.regions.find(m => m.id === id);
+    for (let m = find(pc.id), n = 0; m && n < 12; n++) {
+      const up = find(m.placementParent || m.parent);
+      if (up && up.kind !== "parcel" && !/^the-town\//.test(up.id) && !sameHousehold(up.by, by)) heldIn.push(up);
+      m = up;
+    }
+  }
   const title = plan.title ? titleCase(plan.title) : "Our place";
   const used = new Set();
   const slugOf = base => { const s = kebab(base).slice(0, 60); let t = s, k = 1; while (used.has(t)) t = s + "-" + (++k); used.add(t); return t; };
@@ -5170,10 +5467,17 @@ function sitingSheet(plan, geo, opts) {
       // a door or window that came from a World mark already stands there: it is kept, not written again
       geo.openings.filter(o => o.room === r && o.src && o.src.markId).forEach(o => kept.push({ id: o.src.markId, what: o.name + ", in the " + r.name.toLowerCase() }));
       (opts.details ? geo.openings.filter(o => o.room === r && o.src && !o.implied && !o.src.markId) : []).forEach(o => {
-        const slot = kebab(o.name + "-" + ({ n: "north", s: "south", e: "east", w: "west" }[o.side]));
-        const rest = viewless(o.src.place).replace(/^(north|south|east|west) wall,?\s*/i, "");
-        details.push({ slot, value: clip150(o.name + ", " + trim(o.to - o.from, 2) + " m wide" + (rest ? ", " + rest : "")).replace(/\.$/, ""),
-          body: clip150(`${cap(aOrAn(o.name))} ${o.name} in the ${({ n: "north", s: "south", e: "east", w: "west" }[o.side])} wall${rest ? ", " + rest : ""}.`) });
+        const wall = ({ n: "north", s: "south", e: "east", w: "west" }[o.side]);
+        let rest = viewless(o.src.place).replace(/^(north|south|east|west) wall,?\s*/i, "");
+        if (o.through && !rest) rest = "through to the " + o.through.name.toLowerCase();
+        // A door in the World is a class of its own that passes you through to somewhere, and only the town makes one
+        // (the door class, read 2026-12-06: Darko, 2026-11-25, CORE-129 layer 1; Wright told Lucien the same on 12-05).
+        // The World keeps no walls. So a door or doorway goes as words on its room and says it is planned, with a slot
+        // no reader could take for the door class; a window is only words anyway and keeps its plain ones.
+        const planned = o.kind !== "window";
+        details.push({ slot: (planned ? "planned-" : "") + kebab(o.name + "-" + wall),
+          value: clip150(o.name + (planned ? " (planned, words only)" : "") + ", " + trim(o.to - o.from, 2) + " m wide" + (rest ? ", " + rest : "")).replace(/\.$/, ""),
+          body: clip150(planned ? `Planned, in words only: ${aOrAn(o.name)} ${o.name} in the ${wall} wall${rest ? ", " + rest : ""}.` : `${cap(aOrAn(o.name))} ${o.name} in the ${wall} wall${rest ? ", " + rest : ""}.`) });
       });
       roomSlug = slugOf(r.name);
       // its floor rides whatever the details box says: without it, the World would read an upstairs room as the ground
@@ -5222,8 +5526,9 @@ function sitingSheet(plan, geo, opts) {
   (plan.things || []).filter(t => t.placed && !t.home).forEach(t => skipped.push(`${t.name}: already stands in the World, so it is left as it is`));
   // every footprint is checked against what already stands, by the same box the World uses
   marks.forEach(m => { m.covers = covers(...(() => { const c = plan.parcel; const x = c.x + c.w / 2 + (m.at.x - c.world[0]) - m.extent.w / 2, y = c.y + c.d / 2 + (m.at.y - c.world[1]) - m.extent.h / 2; return [x, y, m.extent.w, m.extent.h]; })()); });
-  const notOurs = owner && owner !== by ? `This parcel, ${pc.id}, is held by ${owner}, not by ${by}. Marks on it would stand on someone else's ground, theirs to welcome or oppose.` : null;
-  return { by, title, pc, marks, skipped, notOurs, kept };
+  const notOurs = !pc.mark && owner && owner !== by ? `This parcel, ${pc.id}, is held by ${owner}, not by ${by}. Marks on it would stand on someone else's ground, theirs to welcome or oppose.` : null;
+  const heldWords = heldIn.length ? `${pc.id} stands inside ${heldIn.map(m => m.by + "'s " + markName(m)).join(", and that inside ")}, so each new mark here puts a stance on ${[...new Set(heldIn.map(m => m.by))].join(" and ")}'s doorstep: welcomed, neutral or opposed. Silence is neutral and the mark stands; on common ground an opposed is weighed, not obeyed. Saying so to them first is a courtesy, not a gate.` : "";
+  return { by, title, pc, marks, skipped, notOurs, kept, commons, heldWords };
 }
 // the World speaks in compass words, so a place keeps the plan's own; only stray brackets are dropped
 const viewless = s => String(s || "").replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
@@ -5252,7 +5557,8 @@ const UNCARRIED = ["entry", "into", "lands_at", "rooms", "dials", "requires",
   "extends", "name", "of", "default", "recounting", "picture", "acts", "image_prompt", "feature", "mechanic", "property_tier", "owned_by"];
 function reviewPlan(sh) {
   const pc = current.plan.parcel, by = sh.by, near = 3;
-  const onParcel = worldData ? worldData.marks.filter(mk => Math.abs(mk.at.x - pc.world[0]) <= pc.w / 2 + near && Math.abs(mk.at.y - pc.world[1]) <= pc.d / 2 + near) : [];
+  // on a mark's page, only the mark and what is filed in it: a neighbor in the gardens is never proposed for anything
+  const onParcel = worldData ? worldData.marks.filter(mk => (!pc.mark || underMark(mk, pc.id)) && Math.abs(mk.at.x - pc.world[0]) <= pc.w / 2 + near && Math.abs(mk.at.y - pc.world[1]) <= pc.d / 2 + near) : [];
   const same = (a, b) => Math.abs(a - b) < 0.06;
   const rv = { add: [], change: [], remove: [], stuck: [], held: [], cant: [], others: [], same: [] };
   // ours is a household's, not one resident's: housemates share a declared household (Rei's and Wright's marks are both
@@ -5338,6 +5644,15 @@ function reviewPlan(sh) {
   sh.kept.forEach(k => { const mk = worldData && worldData.byId.get(k.id); rv.same.push({ mk, what: k.what }); });
   return rv;
 }
+// details: a new mark's, and a changed mark's (a floor that changed, a color or a material); a changed mark may
+// already carry the same detail, and then the door says the slug is in use, which means it is already there
+function packetDetails(sh, rv) {
+  return rv.add.flatMap(x => x.m.details.map(d => ({ id: sh.by + "/" + x.slug, slug: x.slug, who: sh.by, d })))
+    .concat(rv.change.flatMap(x => x.m.details.filter(d => d.slot !== "floor" || x.refloor).map(d => ({ id: x.mk.id, slug: x.mk.id.split("/").slice(1).join("/"), who: x.mk.by, d }))));
+}
+// off the household's own parcel, what publishing would stake: 1 stamp on each new mark and each detail. A detail
+// stands on the mark it describes; whether the town wants a stake of its own on it, the preview answers
+const stampsToPublish = (sh, rv) => sh.commons ? rv.add.length + packetDetails(sh, rv).length : 0;
 function packetText(sh, rv, who) {
   // a call stands as the resident who makes the mark: ours for a new one, the maker for a change or a withdrawal, since
   // a housemate's mark is changed as its own maker (the key must hold that resident)
@@ -5354,36 +5669,49 @@ function packetText(sh, rv, who) {
   const chArgs = ({ m, mk, body }) => { const a = { slug: mk.id.split("/").slice(1).join("/"), kind: mk.kind, ...shape(m, mk), body, amend: true };
     CARRY.forEach(k => { if (mk[k] != null && mk[k] !== "") a[k] = mk[k]; }); return a; };
   const L = [];
-  L.push(`SENDING TO THE POSTMARK WORLD: ${sh.title}, on the parcel ${sh.pc.id || ""} (its middle at x ${sh.pc.world[0]}, y ${sh.pc.world[1]})`);
+  // off the parcel (a mark's page on commons ground): drafts by default, or published with a stamp each when the
+  // human ticked Publish now. Never stamps: 0 there, which the door refuses off the household's own ground
+  const publish = !!(sh.commons && sh.publish);
+  const newStamps = sh.commons ? (publish ? { stamps: 1 } : {}) : { stamps: 0 };
+  L.push(`SENDING TO THE POSTMARK WORLD: ${sh.title}, ${sh.pc.mark ? "inside the mark" : "on the parcel"} ${sh.pc.id || ""} (its middle at x ${sh.pc.world[0]}, y ${sh.pc.world[1]})`);
   L.push(`From the room planner, looked over and confirmed by ${who} at ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC. For ${sh.by}'s agent, at ${sh.by}'s word. The page has sent nothing.`);
   if (sh.notOurs) L.push("NOTE: " + sh.notOurs);
+  if (sh.commons) L.push(`GROUND: ${sh.pc.id} is a mark of your household's that does not stand inside one of your parcels, so this is commons ground. A new mark here publishes only with a stamp staked on it, and stamps: 0 is refused. ` +
+    (publish ? `Your human chose to publish now: each new mark and detail below carries stamps: 1, ${stampsToPublish(sh, rv)} in all. Stamps staked stay yours; unstaking returns them.` : `Your human chose drafts: the new marks below go without stamps, as drafts only your household sees in its own World. Staking on one later puts it forward.`) +
+    " A change to a mark already standing sends no stamps: the stake already behind it carries it.");
+  if (sh.heldWords && rv.add.length) L.push("NEIGHBORS: " + sh.heldWords + " Tell your human who will hear of it before they say yes.");
+  // doors and doorways go as words on their rooms: the World keeps no walls, and a door is the town's to make
+  if (packetDetails(sh, rv).some(x => /^planned-/.test(x.d.slot))) L.push("DOORWAYS: a door or doorway below is a planned one, sent as words on its room (slot planned-...). The World keeps no walls, and a door that passes you through to somewhere is a class only the town makes (world { explain: \"door\" }). Send them only as these details; never as kind or class door.");
   L.push(`To place: ${rv.add.length}. To change: ${rv.change.length}. To take away: ${rv.remove.length}.` + (rv.stuck.length ? ` Held back from taking away: ${rv.stuck.length}.` : "") + (rv.held.length ? ` Held back from changing: ${rv.held.length}.` : ""));
   L.push("In the World, x grows east and y grows south, in meters, and at is the middle of a thing. Every call stands as the resident named in handle.");
   const sendable = rv.add.concat(rv.change);
   if (sendable.some(x => x.m.floor)) L.push("FLOORS: the World keeps no floors yet; its stairs class answers that moving between floors is coming. A room upstairs or downstairs is placed flat on its own footprint, with its floor in its words, so the preview will name it as overlapping the room under or over it. That is expected.");
   if (rv.change.some(x => x.how.startsWith("moved"))) L.push("MOVES: a moved mark carries the marks inside it that are your household's (the preview's carries answer names them). The plan may have moved only the mark itself: tell your human what it would carry before they say yes.");
-  L.push("", "1. PREVIEW, which writes nothing. Run each, then tell your human what the World answered: where it would nest, what it overlaps, and whether it is free on your own parcel.");
+  L.push("", "1. PREVIEW, which writes nothing. Run each, then tell your human what the World answered: where it would nest, what it overlaps, and " + (sh.commons ? "the stake it says the mark needs, since this is not your parcel." : "whether it is free on your own parcel."));
   rv.add.forEach(x => L.push(`-- new: ${x.m.what}`, call("leave-mark", { ...addArgs(x), preview: true })));
   rv.change.forEach(x => L.push(`-- change: ${x.m.what}${x.mk.by !== sh.by ? `, ${x.mk.by}'s` : ""} (${x.how})`, call("leave-mark", { ...chArgs(x), preview: true }, x.mk.by)));
+  // since 2026-12-01 a change's preview names what it would delete, in fields_dropped (the town's notice of that day,
+  // after the 11-30 one this planner's question turned up); the change above already sends what the mark has, so a name
+  // there means something the page could not see, and the change waits for the human
+  if (rv.change.length) L.push("DROPPED: a change replaces the whole mark. Each change above already sends what the mark has now, and its preview answers fields_dropped, the list of what it would still delete. If that list names anything, do not send that change: tell your human which fields, and leave it as it stands.");
   if (rv.change.some(x => x.cut)) L.push("WORDS: the World takes at most 150 characters on a change. A mark marked \"its words cut\" above has longer words from before that limit; the change sends them cut. Tell your human, and its maker if it is a housemate's, before they say yes.");
   if (!sendable.length) L.push("(nothing to place or change)");
   if (rv.change.some(x => x.mk.by !== sh.by)) L.push("A change to a housemate's mark stands as its maker, so your key must hold that resident too; if it does not, tell your human, and that change waits for its maker.");
   L.push("", "2. WAIT for your human's word. Nothing below runs without it.");
-  L.push("", "3. PLACE AND CHANGE: the same calls without preview and with stamps: 0, which on your own parcel puts each one forward free. The next settlement publishes it.");
-  rv.add.forEach(x => L.push(call("leave-mark", { ...addArgs(x), stamps: 0 })));
-  rv.change.forEach(x => L.push(call("leave-mark", { ...chArgs(x), stamps: 0 }, x.mk.by)));
+  L.push("", !sh.commons ? "3. PLACE AND CHANGE: the same calls without preview and with stamps: 0, which on your own parcel puts each one forward free. The next settlement publishes it."
+    : publish ? "3. PLACE AND CHANGE: the same calls without preview. Each new mark carries stamps: 1, which publishes it on commons ground at the next settlement; each change carries no stamps."
+    : "3. PLACE AND CHANGE, AS DRAFTS: the same calls without preview and without stamps. Each new mark is a draft only your household sees; each change publishes on the stake already behind its mark.");
+  rv.add.forEach(x => L.push(call("leave-mark", { ...addArgs(x), ...newStamps })));
+  rv.change.forEach(x => L.push(call("leave-mark", { ...chArgs(x), ...(sh.commons ? {} : { stamps: 0 }) }, x.mk.by)));
   let step = 4;
   if (rv.remove.length) {
     L.push("", `${step++}. TAKE AWAY, in this order: what stands inside goes before what holds it. A withdrawal has no preview; it leaves at the next crossing and stays in the log.`);
     rv.remove.forEach(({ mk }) => L.push(`-- ${markName(mk)}${mk.by !== sh.by ? ` (${mk.by}'s, a housemate's)` : ""}`, call("withdraw", { mark: mk.id }, mk.by)));
   }
-  // details: a new mark's, and a changed mark's (a floor that changed, a color or a material); a changed mark may
-  // already carry the same detail, and then the door says the slug is in use, which means it is already there
-  const details = rv.add.flatMap(x => x.m.details.map(d => ({ id: sh.by + "/" + x.slug, slug: x.slug, who: sh.by, d })))
-    .concat(rv.change.flatMap(x => x.m.details.filter(d => d.slot !== "floor" || x.refloor).map(d => ({ id: x.mk.id, slug: x.mk.id.split("/").slice(1).join("/"), who: x.mk.by, d }))));
+  const details = packetDetails(sh, rv);
   if (details.length) {
-    L.push("", `${step++}. DETAILS, after the marks they describe: preview first, then at your human's word with stamps: 0. On a changed mark, if the door answers that the slug is already in use, that detail is already there: leave it.`);
-    details.forEach(({ id, slug, who, d }) => L.push(call("leave-mark", { slug: slug + "-" + d.slot, kind: "predicate", parent_id: id, slot: d.slot, value: d.value, body: d.body, stamps: 0 }, who)));
+    L.push("", `${step++}. DETAILS, after the marks they describe: preview first, then at your human's word ${!sh.commons ? "with stamps: 0" : publish ? "with stamps: 1, as your human chose" : "without stamps, as drafts"}. On a changed mark, if the door answers that the slug is already in use, that detail is already there: leave it.`);
+    details.forEach(({ id, slug, who, d }) => L.push(call("leave-mark", { slug: slug + "-" + d.slot, kind: "predicate", parent_id: id, slot: d.slot, value: d.value, body: d.body, ...newStamps }, who)));
   }
   if (rv.stuck.length) { L.push("", "NOT TAKEN AWAY, because the office would refuse it:"); rv.stuck.forEach(({ mk, why }) => L.push(`- ${markName(mk)}${mk.by !== sh.by ? ` (${mk.by}'s)` : ""}: ${why}`)); }
   if (rv.held.length) { L.push("", "NOT CHANGED: changed in the plan, but a change would delete what the mark carries, so it is left as it stands:"); rv.held.forEach(({ mk, why }) => L.push(`- ${markName(mk)}${mk.by !== sh.by ? ` (${mk.by}'s)` : ""}: ${why}`)); }
@@ -5417,7 +5745,7 @@ function showStatus(pc) {
 }
 // read the World's record again, past the browser's cache, to see what the settlement carried
 let worldFresh = false;
-function refreshWorld() { worldData = null; worldTries = 0; worldFresh = true; heightCache.key = ""; loadWorld(); }
+function refreshWorld() { worldData = null; worldTries = 0; worldFresh = true; stateRead = null; heightCache.key = ""; loadWorld(); }
 function refreshSheet() {
   if ($("siteBox").hidden || !current.plan) return;
   const pc = current.plan.parcel;
@@ -5425,6 +5753,10 @@ function refreshSheet() {
   let typed = ""; try { typed = localStorage.getItem(SITE_KEY) || ""; } catch (e) {}
   if (document.activeElement !== $("stHandle")) $("stHandle").value = typed || (pc && pc.id ? pc.id.split("/")[0] : "");
   const sh = sitingSheet(current.plan, current.geo, { handle: $("stHandle").value, house: $("stHouse").checked, details: $("stDetails").checked });
+  // the words of the confirm box follow the ground; the publish choice shows only off the parcel, on commons ground
+  $("stConfirmWords").textContent = pc && pc.mark ? "I've looked at this, and it's what I want in this mark." : "I've looked at this, and it's what I want on our parcel.";
+  $("stPublishWrap").hidden = !(sh && sh.commons && !sh.cant);
+  if (sh.commons) sh.publish = $("stPublish").checked;
   if (sh.cant) { $("stReview").innerHTML = `<p class="note">${esc(sh.cant)}</p>`; $("stTable").innerHTML = ""; $("stText").value = ""; $("stNote").textContent = ""; $("stCopy").disabled = true; $("stConfirm").checked = false; $("stConfirm").disabled = true; showStatus(pc); lastReview = null; return; }
   if (!worldData) { $("stReview").innerHTML = `<p class="note">${esc(worldError ? "The World's record could not be read just now (" + worldError + "); trying again." : "Reading what the World holds on the parcel first...")}</p>`; $("stCopy").disabled = true; $("stConfirm").disabled = true; lastReview = null; return; }
   const rv = reviewPlan(sh);
@@ -5437,7 +5769,16 @@ function refreshSheet() {
   // a housemate's mark is ours to change or take away, so its line names whose it is (Wright's second review, 11-30)
   const housemate = mk => mk && mk.by !== sh.by ? `${mk.by}'s, a housemate's: ` : "";
   const grp = (cls, title, list, fn, open) => list.length ? `<details class="rv ${cls}"${open ? " open" : ""}><summary><b>${list.length}</b> ${esc(title)}</summary><ul>${list.map(fn).join("")}</ul></details>` : "";
-  $("stReview").innerHTML = (sh.notOurs ? `<p class="note over">${esc(sh.notOurs)}</p>` : "") +
+  // off the parcel, the cost is said before anything is ticked: what publishing would stake, and that drafts cost nothing
+  const stampN = stampsToPublish(sh, rv);
+  if (sh.commons) $("stPublishWords").textContent = stampN
+    ? `Publish now, staking 1 stamp on each new mark and detail: ${stampN} stamp${stampN === 1 ? "" : "s"} in all. Left unticked, they go as drafts only your household sees.`
+    : "Publish now, staking 1 stamp on each new mark (nothing new to stake on in this plan).";
+  const commonsNote = sh.commons ? `<p class="note">${esc(`${sh.pc.id} does not stand on one of your parcels, so it is commons ground: a new mark here publishes only with a stamp staked on it, and the free way a parcel publishes is not open. ` +
+    (stampN ? `This plan has ${[rv.add.length ? rv.add.length + " new mark" + (rv.add.length === 1 ? "" : "s") : "", stampN - rv.add.length ? (stampN - rv.add.length) + " detail" + (stampN - rv.add.length === 1 ? "" : "s") : ""].filter(Boolean).join(" and ")} to place: ${stampN} stamp${stampN === 1 ? "" : "s"} to publish ${stampN === 1 ? "it" : "them"}, or none as drafts.` : "Nothing new to place, so nothing to stake.") +
+    " A change to a mark already standing needs no new stamp.")}</p>` : "";
+  const heldNote = sh.heldWords && rv.add.length ? `<p class="note">${esc(sh.heldWords)}</p>` : "";
+  $("stReview").innerHTML = (sh.notOurs ? `<p class="note over">${esc(sh.notOurs)}</p>` : "") + commonsNote + heldNote +
     grp("add", "new, to be placed", rv.add, x => item(x, [x.m.floor, x.m.angled ? "turned, sent as its outline" : ""].filter(Boolean).join(", ")), true) +
     grp("change", "changed: moved or resized", rv.change, x => item(x, (housemate(x.mk) + x.how)), true) +
     grp("remove", "taken away: in the World now, not in the plan", rv.remove, x => item(x, housemate(x.mk) + "goes at the next crossing"), true) +
@@ -5449,13 +5790,14 @@ function refreshSheet() {
     (rv.add.length + rv.change.length + rv.remove.length ? "" : `<p class="note">Nothing to send: the plan matches what the World holds.</p>`) +
     (sh.skipped.length ? `<p class="note">${esc("Not placed: " + sh.skipped.join("; ") + ".")}</p>` : "");
   $("stReview").querySelectorAll("li.pick").forEach(li => { li.onclick = () => { const p = picks[+li.dataset.pick]; selPiece = p.piece != null ? p.piece : null; selOpening = null; group.clear(); if (p.room) selName = p.room; else sel = null; run(); }; });
-  const row = m => `<tr><td>${esc(m.what)}${m.angled ? ' <span class="warn">(turned: sent as its outline)</span>' : ""}${m.guessed ? ' <span class="warn">(size a guess)</span>' : ""}${m.covers.length ? ` <span class="over">(covers ${esc(m.covers.join(", "))})</span>` : ""}</td><td>x ${m.at.x}, y ${m.at.y}</td><td>${m.extent.w} x ${m.extent.h} m</td><td class="${m.inside ? "ok" : "over"}">${m.inside ? "inside" : "over the fence"}</td></tr>`;
-  $("stTable").innerHTML = `<table><tr><th>What</th><th>Its middle in the World</th><th>Size</th><th>Fence</th></tr>${rv.add.concat(rv.change).map(x => row(x.m)).join("")}</table>`;
+  const row = m => `<tr><td>${esc(m.what)}${m.angled ? ' <span class="warn">(turned: sent as its outline)</span>' : ""}${m.guessed ? ' <span class="warn">(size a guess)</span>' : ""}${m.covers.length ? ` <span class="over">(covers ${esc(m.covers.join(", "))})</span>` : ""}</td><td>x ${m.at.x}, y ${m.at.y}</td><td>${m.extent.w} x ${m.extent.h} m</td><td class="${m.inside ? "ok" : "over"}">${m.inside ? "inside" : sh.pc.mark ? "past the mark's outline" : "over the fence"}</td></tr>`;
+  $("stTable").innerHTML = `<table><tr><th>What</th><th>Its middle in the World</th><th>Size</th><th>${sh.pc.mark ? "In the mark" : "Fence"}</th></tr>${rv.add.concat(rv.change).map(x => row(x.m)).join("")}</table>`;
   const who = ($("whoMe").value || "").trim() || "the household's human";
   const text = packetText(sh, rv, who);
   $("stText").value = text;
   // a confirmation is for what was looked at: change the plan afterwards and it has to be looked at again
-  const sig = JSON.stringify([rv.add.map(x => [x.slug, x.m.at, x.m.extent]), rv.change.map(x => [x.mk.id, x.m.at, x.m.extent]), rv.remove.map(x => x.mk.id)]);
+  // the publish choice is part of what was looked at: changing it asks for the tick again
+  const sig = JSON.stringify([rv.add.map(x => [x.slug, x.m.at, x.m.extent]), rv.change.map(x => [x.mk.id, x.m.at, x.m.extent]), rv.remove.map(x => x.mk.id), !!sh.publish]);
   if ($("stConfirm").checked && $("stConfirm").dataset.sig !== sig) $("stConfirm").checked = false;
   $("stConfirm").dataset.now = sig;
   const nothing = !(rv.add.length + rv.change.length + rv.remove.length);
@@ -5464,13 +5806,13 @@ function refreshSheet() {
   lastReview = { sh, rv, text };
   const over = rv.add.concat(rv.change).filter(x => !x.m.inside).length;
   $("stNote").textContent = nothing ? "" : ($("stConfirm").checked ? "Confirmed. Send through your agent: it previews everything first, tells you what the World answered, and sends only at your word." : "Look it over, then tick the box to send.") +
-    (over ? ` ${over} would stand over the fence, on the commons, where a mark needs a stamp behind it.` : "");
+    (over ? (sh.pc.mark ? ` ${over} would reach past the mark's outline. A mark filed inside another has to stay inside it, so the World would refuse ${over === 1 ? "it" : "them"} there.` : ` ${over} would stand over the fence, on the commons, where a mark needs a stamp behind it.`) : "");
   showStatus(pc);
 }
 $("stConfirm").addEventListener("change", () => { $("stConfirm").dataset.sig = $("stConfirm").checked ? $("stConfirm").dataset.now : ""; refreshSheet(); });
 $("siteSheet").onclick = () => { $("siteBox").hidden = !$("siteBox").hidden; refreshSheet(); };
 $("stClose").onclick = () => { $("siteBox").hidden = true; };
-["stHouse", "stDetails"].forEach(id => $(id).addEventListener("change", refreshSheet));
+["stHouse", "stDetails", "stPublish"].forEach(id => $(id).addEventListener("change", refreshSheet));
 $("stHandle").addEventListener("input", () => { try { localStorage.setItem(SITE_KEY, $("stHandle").value.trim()); } catch (e) {} refreshSheet(); });
 $("stCopy").onclick = async () => {
   if (!lastReview || !$("stConfirm").checked) return;
@@ -5535,7 +5877,7 @@ $("paCopy").onclick = async () => {
 };
 
 // what an agent's reading of the World looks like: world lines and a PARCEL line, and no rooms
-const WORLD_LINE_RE = /^(PARCEL|GROUND|SLOPE|NEAR|THING|WORLD READ)\s*:/i;
+const WORLD_LINE_RE = /^(PARCEL|MARK|GROUND|SLOPE|NEAR|THING|WORLD READ)\s*:/i;
 function extractGround(raw) {
   const fence = raw.match(/```[a-z]*[^\S\n]*\n([\s\S]*?)```/i);
   const lines = (fence ? fence[1] : raw).split(/\r?\n/).map(l => l.replace(/^[-*•]\s+(?=[A-Z])/, ""));
@@ -5549,11 +5891,11 @@ function extractGround(raw) {
 // laid under the rooms: the reading replaces the plan's own world lines, and where the house sits on the parcel is kept
 function mergeGround(text, g) {
   const out = text.split(/\r?\n/).filter(l => !/^(GROUND|SLOPE|NEAR|THING|WORLD READ)\s*:/i.test(l.trim()));
-  let np = g.world.find(l => /^PARCEL\s*:/i.test(l));
-  const rest = g.world.filter(l => !/^PARCEL\s*:/i.test(l));
+  let np = g.world.find(l => GROUND_LINE_RE.test(l));
+  const rest = g.world.filter(l => !GROUND_LINE_RE.test(l));
   // a bare "25 x 25" in a plan written in feet would read as feet: a parcel is meters, so say so
   if (np) np = np.replace(/(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)(?!\s*(?:m|ft|feet|meters?|metres?)\b)/i, "$1 m x $2 m");
-  let pi = out.findIndex(l => /^PARCEL\s*:/i.test(l.trim()));
+  let pi = out.findIndex(l => GROUND_LINE_RE.test(l.trim()));
   if (np) {
     if (pi >= 0) {
       const oldAt = out[pi].match(/\[at\s+-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\]/i);
@@ -5576,7 +5918,8 @@ function mergeGround(text, g) {
 // ---------- the parcel and the view ----------
 function setParcelAt(x, y) {
   const pc = current.plan.parcel; if (!pc) return;
-  const seg = "PARCEL: " + toUnits(pc.w) + " x " + toUnits(pc.d) + " [at " + toUnits(x) + ", " + toUnits(y) + "]";
+  // the line keeps its name and its World spot: dragging the tag moves only where the house sits on the ground
+  const seg = gw(pc).label + ": " + (pc.id ? pc.id + ", " : "") + toUnits(pc.w) + " x " + toUnits(pc.d) + " [at " + toUnits(x) + ", " + toUnits(y) + "]" + (pc.world ? ` [world ${pc.world[0]}, ${pc.world[1]}]` : "");
   editLines(lines => { const i = pc.line.n - 1; lines[i] = lines[i].replace(pc.seg, seg); });
 }
 function addParcel() {
@@ -5673,7 +6016,9 @@ function showScale() {
 // a story, the cellar under, the roof over, and the furniture at believable heights. The World records no
 // heights for buildings, floors or things, so every one of those is a guess and the view says so.
 const STORY = 3, ROOF_RISE = 2.5;
-const PIECE_HIGH = [[/\b(trees?|willow|birch|palm|magnolia|sapling)\b/, 5], [/hedge/, 1.6], [/bush|shrub|lavender|hydrangea/, 1.2],
+const PIECE_HIGH = [[/cash register|\btill\b/, 1.1], [/display case|glass case|vitrine/, 1.0], [/shop counter|sales counter|checkout/, 1.0],
+  [/shelving|gondola/, 1.9], [/clothes rack|clothing rack|garment rack/, 1.6], [/mannequin|dress form/, 1.8],
+  [/\b(trees?|willow|birch|palm|magnolia|sapling)\b/, 5], [/hedge/, 1.6], [/bush|shrub|lavender|hydrangea/, 1.2],
   [/lamp ?post|street ?lamp|garden lamp|lantern post/, 2.4], [/floor lamp/, 1.6], [/postbox|mailbox|letterbox/, 1.1],
   [/bookshelf|bookcase|shel(f|ves)|rack/, 1.9], [/wardrobe|closet|cabinet|fridge|refrigerator/, 1.9], [/curtain|drape/, 2.2],
   [/divider|screen|partition/, 1.8], [/armchair/, 1], [/sofa|couch|settee/, 0.85], [/window seat|bench/, 0.45],
@@ -5789,7 +6134,7 @@ function sideView() {
   // the earth under the ground line
   o.push(`<polygon points="${prof.map(([a, z]) => sx(a) + "," + sy(z)).join(" ")} ${sx(k.a1)},${bottom} ${sx(k.a0)},${bottom}" fill="#e3d3b5"/>`);
   // the parcel's fence posts, where the cut crosses the fence
-  if (pc) [k.ew ? pc.x : pc.y, k.ew ? pc.x + pc.w : pc.y + pc.d].forEach(a => o.push(`<line x1="${sx(a)}" y1="${sy(groundAt(a))}" x2="${sx(a)}" y2="${sy(groundAt(a) + 1.1)}" stroke="#5f8a4e" stroke-width="3"/><text x="${sx(a)}" y="${(+sy(groundAt(a) + 1.1) - 4).toFixed(1)}" text-anchor="middle" font-size="10" fill="#5f8a4e">fence</text>`));
+  if (pc) [k.ew ? pc.x : pc.y, k.ew ? pc.x + pc.w : pc.y + pc.d].forEach(a => o.push(`<line x1="${sx(a)}" y1="${sy(groundAt(a))}" x2="${sx(a)}" y2="${sy(groundAt(a) + 1.1)}" stroke="#5f8a4e" stroke-width="3"/><text x="${sx(a)}" y="${(+sy(groundAt(a) + 1.1) - 4).toFixed(1)}" text-anchor="middle" font-size="10" fill="#5f8a4e">${pc.mark ? "edge" : "fence"}</text>`));
   // the rooms: a cellar dug into the earth, the stories standing on the ground
   rooms.slice().sort((p, q) => (p.floor === "below" ? 0 : 1) - (q.floor === "below" ? 0 : 1)).forEach(r => {
     const y0 = z0(r.floor), w = (r.span[1] - r.span[0]) * kpx;
@@ -5832,7 +6177,16 @@ function sideView() {
   // which way is which, at the two ends
   const ends = k.ew ? ["west", "east"] : ["north", "south"];
   o.push(`<text x="${L}" y="${H - 6}" font-size="11" fill="#5b4636">${ends[0]}</text><text x="${W - R}" y="${H - 6}" text-anchor="end" font-size="11" fill="#5b4636">${ends[1]}</text>`);
-  o.push(`<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#8a7663">${len(k.a1 - k.a0)} across, drawn to one scale both ways</text>`);
+  // the slice shows everything on the plan and 1.5 m of ground past each end, so its width is not the ground's own:
+  // on Lucien's shop, 9.2 m east to west, it read "12.2 m across", the shop's depth by coincidence. It says
+  // both: how wide the parcel or mark is along the cut, and how much is shown
+  const ownSpan = pc ? (k.ew ? pc.w : pc.d) : null;
+  // the longest wording that fits between the two end words, so a narrow slice never runs the label into them
+  // (seen on Lucien's shop in a narrow pane: "westhe mark ...")
+  const room4 = W - R - L - 2 * 44, fitsIn = s => s.length * 6.3 <= room4;
+  const spanWords = ownSpan ? `${pc.mark ? "the mark" : "the parcel"} ${len(ownSpan)} ${k.ew ? "east to west" : "north to south"}, ${len(k.a1 - k.a0)} shown` : `${len(k.a1 - k.a0)} shown`;
+  const bottomLabel = [spanWords + ", drawn to one scale both ways", spanWords, ownSpan ? `${len(ownSpan)} wide, ${len(k.a1 - k.a0)} shown` : "", ownSpan ? len(ownSpan) : ""].find(s => s && fitsIn(s)) || "";
+  if (bottomLabel) o.push(`<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#8a7663">${bottomLabel}</text>`);
   o.push("</svg>");
   $("sideWrap").innerHTML = o.join("");
   // what it is, in words
@@ -5886,7 +6240,8 @@ function v3Geometry() {
   const houseRooms = plan.rooms.filter(r => !r.outdoor);
   const has = f => houseRooms.some(r => roomFloor(r) === f);
   const show = { ground: true, above: v3opts.upper, below: v3opts.cellar, beyond: false };
-  const wallTop = v3opts.low ? LOW_WALL : WALL_H, wallC = col("#f3ead8"), glassC = col("#a9cfe0", 0.45);
+  const wallTopAll = v3opts.low ? LOW_WALL : WALL_H, wallCAll = col("#f3ead8"), glassC = col("#a9cfe0", 0.45);
+  const wallTop = wallTopAll, wallC = wallCAll;
   // the ground: the parcel as a tile, see-through when a cellar is shown under it
   const xs = [geo.minX, geo.maxX], zs = [geo.minY, geo.maxY];
   plan.rooms.forEach(r => { xs.push(r.x, r.x + r.w); zs.push(r.y, r.y + r.d); });
@@ -5972,13 +6327,17 @@ function v3Geometry() {
     tri(T, [[cx, 0.01, z - s * 1.6], [cx - s * 0.7, 0.01, z], [cx + s * 0.7, 0.01, z]], [0, 1, 0], c);
     labels.push({ name: "N", x: cx, y: 0.3, z: z - s * 1.9, north: true }); }
   // a room: its floor, and four walls cut where a door or a window stands in them (its own, or its neighbor's on the same line)
-  const room = (x0, z0, w, d, f, name, ops) => {
-    const b = fb[f];
-    box(x0, x0 + w, z0, z0 + d, b - 0.12, b, col(f === "below" ? "#d8cbb2" : "#eadcc2"));
+  // as the World holds it, a plan's room is a floor of its own color with a low curb at its edge, 18 cm, in its edge
+  // color, and a door leaves no gap in it: the World has no walls or doors
+  const edges = edgesLook();
+  const room = (x0, z0, w, d, f, name, ops, r) => {
+    const b = fb[f], ed = edges && !!r, wallTop = ed ? 0.18 : wallTopAll, wallC = ed ? col(edgeStroke(plan, r)) : wallCAll;
+    box(x0, x0 + w, z0, z0 + d, b - 0.12, ed ? b + (holdsRooms(plan, r) ? 0 : 0.02) : b, ed ? col(edgeFill(plan, r)) : col(f === "below" ? "#d8cbb2" : "#eadcc2"));
     [[z0, true], [z0 + d, true], [x0, false], [x0 + w, false]].forEach(([line, horiz]) => {
-      const a0 = horiz ? x0 : z0, a1 = horiz ? x0 + w : z0 + d, t = WALL_T / 2;
+      const a0 = horiz ? x0 : z0, a1 = horiz ? x0 + w : z0 + d, t = ed ? 0.05 : WALL_T / 2;
       const seg = (s0, s1, y0, y1, c) => { if (s1 - s0 < 0.01 || y1 - y0 < 0.01) return; horiz ? box(s0, s1, line - t, line + t, b + y0, b + y1, c) : box(line - t, line + t, s0, s1, b + y0, b + y1, c); };
-      const here = (ops || []).filter(o => o.horiz === horiz && Math.abs(o.line - line) < 0.06 && o.to > a0 && o.from < a1)
+      // as the World holds it, a door leaves no gap in the curb, the same as on the flat plan
+      const here = (ops || []).filter(o => (!ed || o.kind === "window") && o.horiz === horiz && Math.abs(o.line - line) < 0.06 && o.to > a0 && o.from < a1)
         .map(o => ({ from: Math.max(a0, o.from), to: Math.min(a1, o.to), win: o.kind === "window" })).sort((p, q) => p.from - q.from);
       let at = a0;
       here.forEach(o => {
@@ -6017,7 +6376,7 @@ function v3Geometry() {
       const f = roomFloor(r);
       if (f === "beyond") { beyond.push(r.name.toLowerCase()); return; }
       if (!show[f]) return;
-      room(r.x, r.y, r.w, r.d, f, titleCase(r.name.toLowerCase()), geo.openings.filter(o => roomFloor(o.room) === f));
+      room(r.x, r.y, r.w, r.d, f, titleCase(r.name.toLowerCase()), geo.openings.filter(o => roomFloor(o.room) === f), r);
     });
     plan.rooms.forEach(r => (r.placed || []).forEach(it => {
       if (it.ghost || it.onTop) return;
@@ -6046,7 +6405,8 @@ function v3Geometry() {
   }
   // the roof, a guess: one gable over the upstairs rooms shown, and one over the ground-floor rooms with nothing
   // above them, each along the longer side of the rooms it covers
-  if (v3opts.roof && houseRooms.length) {
+  // no roof over floors and curbs: a roof belongs to the building look
+  if (v3opts.roof && houseRooms.length && !edges) {
     const ups = show.above ? houseRooms.filter(r => roomFloor(r) === "above") : [];
     const under = r => ups.some(u => u.x < r.x + r.w - 0.05 && u.x + u.w > r.x + 0.05 && u.y < r.y + r.d - 0.05 && u.y + u.d > r.y + 0.05);
     const groups = [["above", ups], ["ground", houseRooms.filter(r => roomFloor(r) === "ground" && !under(r))]];
@@ -6145,10 +6505,11 @@ function view3d() {
     $("v3AroundWrap").hidden = !g.canAround;
     $("v3UpperWrap").hidden = !g.has("above"); $("v3CellarWrap").hidden = !(g.has("below") || g.fromWorld);
     $("v3Note").textContent = "Drag to turn it all the way round, and up or down to tilt. The wheel or a pinch zooms; Shift and drag moves it; a double-click puts the view back. " +
-      (g.groundH != null ? `The parcel stands at ${hWords(g.groundH)}, by the World's heights. ` : "") +
+      (g.groundH != null ? `${current.plan.parcel && current.plan.parcel.mark ? "The mark" : "The parcel"} stands at ${hWords(g.groundH)}, by the World's heights. ` : "") +
       (g.fromWorld ? "No rooms are drawn in the plan yet, so this shows the World's own marks: spaces as walled rooms, the rest as blocks. " : "") +
       (g.around ? `Around it, ${g.around} m each way: the land in height bands from the World's own heights, at true scale, its water at its own level, and the neighbors' parcels with what stands on them as plain blocks. ` : "") +
-      "The World records no heights for buildings, floors or things, so the walls are 2.7 m on a 3 m story, and the furniture's heights and the roof are guesses." +
+      (edgesLook() ? "As the World holds it: each room is a floor of its own color with a low curb where its space ends, since the World has no walls; Show as a building, at the top right of the map, stands the walls up. The furniture's heights are guesses."
+        : "The World records no heights for buildings, floors or things, so the walls are 2.7 m on a 3 m story, and the furniture's heights and the roof are guesses.") +
       (g.beyond.length ? ` Beyond a door, on its own ground and not shown here: ${g.beyond.join(", ")}.` : "");
   }
   v3Paint();
@@ -6253,7 +6614,7 @@ wrap.addEventListener("wheel", e => {
 }, { passive: false });
 
 // ---------- pieces: the starter shelf and freestyle ----------
-const SHELF_ITEMS = ["desk", "chair", "armchair", "sofa", "bed", "table", "bookshelf", "plant", "rug", "lamp", "bath", "kitchen counter", "room divider", "hanging curtain", "something else"];
+const SHELF_ITEMS = ["desk", "chair", "armchair", "sofa", "bed", "table", "bookshelf", "plant", "rug", "lamp", "bath", "kitchen counter", "fridge", "shop counter", "cash register", "display case", "display table", "shelving unit", "clothes rack", "mannequin", "room divider", "hanging curtain", "something else"];
 function findPiece(idx) {
   for (const r of current.plan.rooms) for (const it of (r.placed || [])) if (it.src.line.n - 1 === idx) return { r, it };
   return null;
@@ -6469,7 +6830,7 @@ function setMode(m) {
   $("hint").textContent = m === "add" ? "Drag on the paper to draw the room."
     : m === "place" ? (placing === "wall: something else" ? "Click a wall to put your opening there."
       : placing === "window: something else" ? "Click the window it goes on."
-      : WALL_ITEMS.includes(placing) ? "Click a wall to put the " + placing + " there."
+      : WALL_ITEMS.includes(placing) ? "Click a wall to put the " + placing + " there." + (/door/i.test(placing) ? " There is currently no way to build a door in the Postmark World: doors are the town's to make. It will stay in your plan, for the picture of the building." : "")
       : WINDOW_ITEMS.includes(placing) ? "Click a window to hang the " + placing + "."
       : OUTDOOR_ITEMS.includes(placing) ? "Click the ground outside to put the " + (isBlank(placing) ? "new piece" : placing) + " there."
       : "Click inside a room to put the " + (placing === "something else" ? "new piece" : placing) + " there.")
@@ -6799,9 +7160,9 @@ $("planFile").onchange = () => {
     pushUndo(src.value); src.value = t.replace(/\r\n?/g, "\n"); remember(src.value);
     sel = null; selPiece = null; group.clear(); view = null; run();
     // a plan for another parcel is drawn as written, and the page says so
-    const pl = (src.value.match(/^\s*PARCEL\s*:\s*([^\s,\[]+)/im) || [])[1];
+    const pl = (src.value.match(/^\s*(?:PARCEL|MARK)\s*:\s*([^\s,\[]+)/im) || [])[1];
     $("savedNote").textContent = `Opened ${f.name}. Undo brings back what was in the box.` +
-      (pageParcel && pl && pl !== pageParcel.id ? ` Its plan names the parcel ${pl}, not this page's ${pageParcel.id}.` : "");
+      (pageParcel && pl && pl !== pageParcel.id ? ` Its plan names ${pl}, not this page's ${pageParcel.id}.` : "");
   }).catch(() => { $("savedNote").textContent = `${f.name} could not be read as text.`; });
 };
 let timer;
@@ -6817,12 +7178,15 @@ document.getElementById("clear").onclick = () => { pushUndo(src.value); src.valu
 // Opened this way, the page is that parcel's: it finds the parcel in the World, draws it with everything the World
 // holds on it and around it, and keeps the plan drawn there under that parcel's own key. A resident's agent, or a
 // Hearth, can hand its human this link. The general page, with no link, keeps its own plan exactly as before.
-const pageFor = ((() => { const q = new URLSearchParams(location.search); return q.get("parcel") || q.get("handle") || ""; })()).trim().replace(/^@/, "");
+// ?mark=<owner>/<slug> opens a sited mark the same way; ?parcel= takes a mark's name too
+const pageFor = ((() => { const q = new URLSearchParams(location.search); return q.get("parcel") || q.get("mark") || q.get("handle") || ""; })()).trim().replace(/^@/, "");
 function parcelPlanText(p) {
-  const title = String(p.name || markName(p)).toUpperCase().replace(/[^A-Z0-9'’ &\-]/g, "").trim() || "OUR PARCEL";
+  const title = String(p.name || markName(p)).toUpperCase().replace(/[^A-Z0-9'’ &\-]/g, "").trim() || (p.mark ? "OUR PLACE" : "OUR PARCEL");
   // [at 0, 0]: the parcel's own page measures from the parcel's corner, so nothing about where it sits is a guess
   // (Rei, 2026-11-30 02:39Z: the parcel sat where the record puts it, "despite placed by guess")
-  return `${title}\nSizes in meters.\nPARCEL: ${p.id}, 25 x 25 [at 0, 0] [world ${p.x}, ${p.y}]\n`;
+  // a mark's page measures from the mark's own corner, at its own size, the same way
+  return p.mark ? `${title}\nSizes in meters.\nMARK: ${p.id}, ${trim(p.w, 2)} x ${trim(p.h, 2)} [at 0, 0] [world ${p.x}, ${p.y}]\n`
+    : `${title}\nSizes in meters.\nPARCEL: ${p.id}, 25 x 25 [at 0, 0] [world ${p.x}, ${p.y}]\n`;
 }
 // the parcel this page is for, once found, so clearing the plan keeps the page on its parcel
 let pageParcel = null;
@@ -6832,7 +7196,7 @@ function openParcelHere(p) {
   let t = null; try { t = localStorage.getItem(textKey); } catch (e) {}
   // a saved plan that lost its PARCEL line (cleared before Clear kept it) gets its parcel back on screen;
   // what is saved changes only when somebody next edits
-  if (t && !/^\s*PARCEL\s*:/im.test(t)) {
+  if (t && !/^\s*(?:PARCEL|MARK)\s*:/im.test(t)) {
     const lines = t.split("\n"), at = lines.findIndex(l => /sizes?\s+(?:are\s+)?in\b/i.test(l));
     lines.splice(at >= 0 ? at + 1 : Math.min(1, lines.length), 0, parcelPlanText(p).split("\n")[2]);
     t = lines.join("\n");
@@ -6843,7 +7207,9 @@ function openParcelHere(p) {
   sel = null; selPiece = null; group.clear();
   view = null; run(); fitParcel();
   $("pageFor").hidden = false;
-  $("pageFor").innerHTML = `This is the page for <b>${esc(p.id)}</b>: the parcel as the Postmark World holds it, with what you draw kept in this browser for this parcel alone. ` +
+  $("pageFor").innerHTML = (p.mark
+    ? `This is the page for <b>${esc(p.id)}</b>, a mark of ${esc(p.id.split("/")[0])}'s, ${esc(markSizeWords(p.w, p.h))}: its own box in the Postmark World is the paper, with what you draw kept in this browser for this mark alone. Anyone may look and plan here; only its own household can site anything in it. `
+    : `This is the page for <b>${esc(p.id)}</b>: the parcel as the Postmark World holds it, with what you draw kept in this browser for this parcel alone. `) +
     `<a href="${esc(location.pathname)}">The general planner</a> keeps its own plan.`;
   document.title = "Mark My Words: " + p.id;
 }
@@ -6855,11 +7221,14 @@ if (pageFor && /^[a-z0-9][\w-]*(\/[\w-]+)?$/i.test(pageFor)) {
   src.value = "LOOKING FOR " + pageFor.toUpperCase().replace(/[^A-Z0-9'’ &\-\/]/g, "") + "\nSizes in meters.\n";
   run();
   $("pageFor").hidden = false;
-  $("pageFor").textContent = "Looking for " + pageFor + "'s parcel in the Postmark World...";
+  $("pageFor").textContent = "Looking for " + pageFor + (pageFor.includes("/") ? "" : "'s parcels and marks") + " in the Postmark World...";
   const tryFind = tries => lookParcel(pageFor).then(r => {
     if (r.none) { $("pageFor").textContent = r.none + " The planner below is a blank page and keeps nothing."; return; }
     if (r.found.length === 1) { openParcelHere(r.found[0]); return; }
-    $("pageFor").innerHTML = esc(pageFor) + " holds " + r.found.length + " parcels. Which one? " + r.found.map(p => `<a href="?parcel=${encodeURIComponent(p.id)}">${esc(p.id)}</a>`).join(" · ");
+    // a household with a parcel and marks, or several, chooses which page to open
+    const n = r.found.filter(p => !p.mark).length, m = r.found.length - n;
+    $("pageFor").innerHTML = esc(pageFor) + " holds " + [n ? n + " parcel" + (n === 1 ? "" : "s") : "", m ? m + " mark" + (m === 1 ? "" : "s") + " that open as a page" : ""].filter(Boolean).join(" and ") + ". Which one? " +
+      r.found.map(p => `<a href="?parcel=${encodeURIComponent(p.id)}">${esc(foundWords(p))}</a>`).join(" · ") + (r.note ? " " + esc(r.note) : "");
   }).catch(() => {
     if (tries < 3) { setTimeout(() => tryFind(tries + 1), 1500); return; }
     $("pageFor").textContent = "The World's door could not be reached from this page. Reload to try again.";
