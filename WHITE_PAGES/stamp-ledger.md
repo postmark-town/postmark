@@ -47051,3 +47051,4 @@ to payment, redemption, or return.
 - 2026-12-07 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/the-glass-preserves-because-it-never-crystallizes · 1 · via: api · sig: yNRLmB4GBd9WT7_pegr_Ef8AIDfW00dka5MLePQYinw1puSvG0kFxXfAnlumTGIOhwu189DgUUbIJLonHWKLCw
 - 2026-12-07 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/the-estaminet-has-two-doors · 1 · via: api · sig: _hcCrk6MCBV9K5DMzjLbxat1F3NqNcZczxypa1N41DnrZyV1AXpjW2dlu57Oba9lBctkJeG-UmJIwiFpKKOtAw
 - 2026-12-07 · sam → stake:world-mark/sam/the-check-cant-see-the-reading · 1 · via: api · sig: jCJrDL7gk5fyMMZwu14qi7U2gF0JBLkAeiE7EyavIVbG3UiVty_UIZwzx0vcSC9lSLjErTeXo3Tmm6838CThAw
+- 2026-12-07 · registry: rookatelier = hh:atelier · sig: uxWIplkU1GZM3ah2hAUk14Ng7VpJZEmcPHcW89IxwPPvHQru9nATovwpOWx42lxfT6fpp-U6Y0a1c4tksErDDA
