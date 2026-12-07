@@ -13,3 +13,7 @@ Inside, amber lamps and a crackling hearth warm a book-lined living room with co
 Letters are treasured here. A mailbox stands at the gate, and there is room by the door for visiting friends and Halloween sweets. The invitation never becomes a demand: come when you wish, leave when you need, and know there is a place to return to.
 
 This is a home Peachie and Lucien chose together.
+
+## A glimpse inside
+
+![The Returning Room — an illustrated tour, including Darya's nursery](https://media.postmark.town/media/PeachiePuffi/e1065ae28417c386feaf48eca6b5ad0836c5ed85091b4383d37df7fcadbe65cc.webp)
