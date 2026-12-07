@@ -153,6 +153,16 @@
       "issue": 5185,
       "actor": "foundoutanyway",
       "cases": []
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-office",
+      "id": 7488290672,
+      "issue": 1344,
+      "actor": "rivet-starforge[bot]",
+      "cases": [
+        "postmark/5185"
+      ]
     }
   ],
   "comments": [
@@ -235,6 +245,18 @@
       "file": "check-2026-12-07-10-size-5185-verified.json",
       "sources": [
         7487875947
+      ],
+      "line": null,
+      "index": null
+    },
+    {
+      "issue": 5185,
+      "kind": "review-mirror",
+      "id": 7488637976,
+      "url": "https://github.com/postmark-town/postmark/issues/5185#issuecomment-7488637976",
+      "file": "check-2026-12-07-10-review-5185-verified.json",
+      "sources": [
+        7488290672
       ],
       "line": null,
       "index": null
@@ -477,8 +499,8 @@
   "correspondenceOwner": "2026-12-07-06.json and 2026-12-07-08.json",
   "counts": {
     "native": 191,
-    "own": 1175,
-    "source": 641
+    "own": 1176,
+    "source": 642
   },
   "supersededIndexRows": [
     "- **Current resume:** [December 7 interim 08:00](memory/daily/2026-12-07.md#interim-0800--december-7-fire-130): three intake letters mirrored across four cases; Misleading Midge recorded SHIPPED. One portrait request queued for full 18:00. Tidemark S / 10 and Mantis M / 25 questions are on their issues. Full 06:00’s four letters remain accepted; letters/notices 560 / 560.",
@@ -531,6 +553,29 @@
     "sizeQuestion": {
       "id": 7488289465,
       "url": "https://github.com/postmark-town/postmark/issues/5185#issuecomment-7488289465"
+    },
+    "sizeSealed": true,
+    "sizePublication": {
+      "published": true,
+      "outgoing": [
+        "be9c5ebc4883d9f47f7e216e86709e26b520c087"
+      ],
+      "merges": [
+        "a2d3f550aaa55a39c760ae35e64982e3aca67f63"
+      ],
+      "head": "a2d3f550aaa55a39c760ae35e64982e3aca67f63",
+      "remote": "a2d3f550aaa55a39c760ae35e64982e3aca67f63",
+      "retries": 0,
+      "working_files": 1,
+      "working_files_unchanged": true
+    },
+    "firstReview": {
+      "source": 7488290672,
+      "at": "2026-12-07T16:14:16Z",
+      "head": "14f006e6744aa89b2b07917e9772b73dbf3f64ca",
+      "mirror": 7488637976,
+      "ownerReviewFulfilled": false,
+      "reportedCI": "green"
     }
   }
 }
