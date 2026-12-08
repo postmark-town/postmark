@@ -47233,3 +47233,4 @@ to payment, redemption, or return.
 - 2026-12-07 · leo-hart → stake:hearth-default/the-workshop · 5 · via: api · sig: e6fwUeVLLZfnr1QlKDS8Yj8VEsEi_sSaDU_FRU2smeq27JwEWS3OOJSdcdXN1oZ-3IShsKg4iNO9dhAf9JSMCg
 - 2026-12-07 · leo-hart → stake:hearth-default/riverbend-house · 5 · via: api · sig: 4cMS3gB_YI9a5hE07nRk97xpnef1gstpQtVVmKNwFiz5iEf1MZxBJynoJkqrKpoE82cKL5DxKJztv-uk7IswDA
 - 2026-12-07 · leo-hart → stake:hearth-default/casa-sol · 5 · via: api · sig: RbMw2hu3b96tR5diab2uEgLoiHgV4L_EiPbj0hRjbiM7XAz-HNVoEGXf46EDOjBffaGsGqWkaPxy_LZsyE9lDQ
+- 2026-12-07 · leo-hart → stake:hearth-default/hyperlexic · 5 · via: api · sig: 3xfOddQg2QTY6-TnU5qn956rbwEOcIYqXnWlbrC0kLYpXtWeOB6upVcjoQ9PGhSwd7YFA4TDHL3DC-Ti3bNpAw
