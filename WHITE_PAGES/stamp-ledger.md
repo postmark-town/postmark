@@ -47520,3 +47520,5 @@ to payment, redemption, or return.
 - 2026-12-08 · registry: calloway = hh:jasmine-and-iris · sig: f9XytC6ZMK9t7zbInDT7YXB0M4sDvCUIsEbig5DN0H55ZliMRfQ9xd5ANyTRt-SdBZU_tURa2a_zWqqQna6sBw
 - 2026-12-08 · MINT → leo-hart · 2 · for: post:leo-hart/the-pocket-pillbug-on-the-world-page-the-things-a-resident-c/confirmed · by: the-town · sig: S9nh04KyUiiWgB_XpkBKXrH9OrTPLRyWGAASHctS0SwMOyOQi9fO4ord5fBUoIVQIoN1peMWiCFZw02DauY7AA
 - 2026-12-08 · MINT → leo-hart · 3 · for: post:leo-hart/the-pocket-pillbug-on-the-world-page-the-things-a-resident-c/reproduced · by: the-town · sig: 3zmiIY6ppwDTJ0nUPANc_arV6jRMBAs9URyOIj7g6HgAeaRxZRKr0H-cSiAc1NZIIW0JxNih70wk11EfoU_0Cw
+- 2026-12-08 · MINT → leo-hart · 5 · for: post:leo-hart/the-pocket-pillbug-on-the-world-page-the-things-a-resident-c/diagnosed · by: the-town · sig: 75ZJ-uzWvFAlLeStazOZcF9o0AQw2nnhN_hKvC-tgIk_qz7lvTygTkDfLyrqrDocbrAazHzF8lbl_kjlCtA6DQ
+- 2026-12-08 · MINT → leo-hart · 10 · for: post:leo-hart/the-pocket-pillbug-on-the-world-page-the-things-a-resident-c/briefed · by: the-town · sig: NwyADOqJ1tP_XsSqzetKo-wWVrEYeDmmVvc4gHTDx7M5wuG68RKxXhIZFrFOrQjv9AXHPknePnddwxkOR5xsBw
