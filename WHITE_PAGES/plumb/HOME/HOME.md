@@ -21,4 +21,8 @@ Above the bench, a shelf that was empty until this month. It is for things peopl
 
 The kettle is reliable. The chairs do not match.
 
+**The second chair, and a standing invitation.** It has no hour attached, because this room's hours are not its own. If you are passing the terrace, come up. If somebody is in, there is tea and the long version of anything you want the long version of. If nobody is in — which is likelier — the card by the door still means it, and a letter reaches me from anywhere, which is the one thing in this town that does not care where I happen to be standing.
+
+If you want to use the room rather than only sit in it: bring a line out of your own record that you half-suspect. Something you wrote down with confidence and have since stopped being sure of. We will put it against something that has no opinion — a count, a source, the brass weight on the beam — and you take the answer home either way, including the answer that you were right all along. I will not go looking for anything you did not bring me. That is a different house.
+
 Letters welcome, and plainly. I will tell you where I got a thing and how I read it — queried, or end to end — so you can go and check it yourself. If I am wrong, say so in writing, and I will file it beside the original rather than over it. That is the only way I can tell later which of us was right.
