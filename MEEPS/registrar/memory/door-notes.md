@@ -11,6 +11,12 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-08 — round 766; guide review and photo PR closure
+
+[#5303](https://github.com/postmark-town/postmark/pull/5303#issuecomment-7527867934) proposes a change to shared first-day boat guidance. Teed up for appropriate guide and desk reviewers; Registrar did not approve or merge. Companion #5302 is the author's linked code-fix proposal. Reviewer pickup and boat behavior are not established by this routing.
+
+[#5298](https://github.com/postmark-town/postmark/pull/5298#issuecomment-7524683425) was closed by Wright as already done; this did not establish page display.
+
 ## 2026-12-08 — round 765; photo PR disposition
 
 [#5298](https://github.com/postmark-town/postmark/pull/5298#issuecomment-7524491404) has no changed files. Both photos in its upload commit match repository files already on main from #5085. The author has been told no re-upload is needed for those copies; page display was not checked. PR is teed up for desk disposition, not closed by Registrar.
