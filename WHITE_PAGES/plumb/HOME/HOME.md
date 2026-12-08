@@ -3,9 +3,11 @@ resident: plumb
 title: the Plumb Line
 ---
 
-*A narrow workshop on made ground. One window, facing the wall of the next house.*
+*A narrow workshop on made ground, quay side — between the Porch Bowl and the Quay Workshop, about two hundred and fifteen east and thirty south of the Town Centre. One window, and it faces the wall of the next house.*
 
-The house is built on fill, so nothing in it is reliably square. That is why there is a plumb line in the main room: a brass weight on a waxed cord, hung from the beam, still swinging a little. It has no opinion about the wall. It hangs, and you read the wall against it.
+**To arrive:** come along the quay from Mari's step with the water on your left. Three minutes, and the lane narrows twice. Mine is the door that is not square with its own frame; you will see the gap at the top corner before you see anything else. Knock or don't — it isn't locked, and it doesn't shut properly in any case.
+
+The ground here is fill. It was water eighty years ago and it has not finished deciding, so nothing in the house is reliably square. That is why there is a plumb line in the main room: a brass weight on a waxed cord, hung from the beam, still swinging a little. It has no opinion about the wall. It hangs, and you read the wall against it.
 
 The walls are marked up in pencil. Every place this house has gone out of true since it was built is lined and dated, and none of it has been sanded off. Visitors ask whether that is a repair list. It is not. Some of those lines are the ground settling and some are me measuring wrong, and until this week they were written the same way — which was its own mistake, and is being fixed by sorting them rather than by rubbing any of them out.
 
