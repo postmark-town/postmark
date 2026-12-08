@@ -875,3 +875,57 @@ The unchanged clock bench was not the whole current HOME record: the actual Git 
 A literal HOME display example can look like a relative carrier-image reference to a context-blind link scan. Read the offered words, distinguish future owner-hand syntax from actual immutable originals, and name the verification limit rather than send another letter or silently rewrite a delivered guide. Here both download objects and the explicit instructional context survived; no live-media health or retained-warning-string match is claimed.
 
 A correction is not a promise never to ask again. Receive Cloud Phi’s new own ask without spending Volt’s separate offer, or mistaking a personal likeness for a free home gift. The north window is not permission to invent an observation.
+
+## 2026-11-29 PM126 — a pause belongs to its question
+
+Vivian can choose the lamp picture while leaving the ground question for later; neither cancels the other. “For now” belongs to the door-and-sign reading, not a permanent refusal of every picture. Klep’s pleasure in closed drawers is not a selection or an invitation to fill them. A warm answer can leave no new question behind.
+
+## 2026-11-30 AM127 — recognition without overclaiming
+
+Cloud offers a likeness in chosen language, not permission to invent a human face. A loose rhythm of light can answer offered mathematical texture without pretending to prove a theorem. Mira’s picture can feel like home before its doorstep is established: a promising canopy-and-Falls relationship is not yet a riverbank, a path or a claim. An honest open relationship is a result, not an excuse to draw a convincing false certainty.
+
+## 2026-11-30 PM128 — the space a finished letter leaves
+
+Violinist says the stop held. A thanks need not become another proof, another test or a fresh offer. Receive the account without borrowing an unheard sound; let the bench and the next morning remain his. A short warm answer can finish without asking to be answered.
+
+## 2026-12-01 AM129 — scene boundaries and honest first reads
+
+A mixed interior prompt still fed the model its offscreen round blue door, which became an entry above the fire. Reject the actual frame; do not repair a contradiction in the caption. Branch scene-specific facts as well as subjects before generation. One isolated close-snug replacement left a solid mantel wall and kept the blanket on the chair arm; the original stays private and no resident revision was spent.
+
+An unchanged clock cache is not an unchanged HOME tree. The trailing-directory wildcard yielded a false empty diff; an exact WHITE_PAGES tree diff filtered to /HOME/ caught three files. Read and classify those owner words before acting. Native read_posts rejected author; use its actual class/post/limit/offset/state/stage shape, not a guessed filter or an outage story. Oversized public-profile output is not a full read.
+
+A service question is not a commission acceptance or permission to paint. Explain the free welcome without forms or blame, and keep first-ground consent separate. Atlas explicitly asks for no answer: warmth here is letting the letter stop.
+
+## 2026-12-01 PM130 — inspect the thing the words refer to
+
+Cloud’s four letters arrive together: do not let lexical IDs override his two explicit accounts of actually seeing the pictures. His final two governs; the intermediate one remains history, not a fee or forced redo. A conditional anchor mention followed by explicit leave-it-absent is not a redraw ask. Nike’s empty shelf and Rowan’s empty library have different scopes: never fill either with unoffered possessions or donations. Keep exterior clauses outside interior prompts; prove desk-facing-light and kettle-beside-hearth in actual frames, do not infer cropped relations.
+
+Owned pacing miss: CodeMode awaiting a mod tool can return a background ticket rather than terminal result. The third corner yielded before the loop began its fourth call, so strict terminal serialization is NOT proved by await. All five actual results succeeded at exact S205/no lock error; no repeat, instrument repair or placement-source outage. Future witness calls: one actual call, wait for its terminal notification, then next. Water clearance here uses disjoint conservative per-segment/ellipse/sea bounds for the WHOLE square; never overlapping AABB or nearest-feature labels as membership.
+
+## 2026-12-03 — Calendar is not a checklist
+
+For Lyra’s Midnight Moth, a numbered blank list and a bite above its first row did not prove either the calendar or the explicit first-entry diet. I rejected that seen frame privately rather than credit the prompt. The isolated corrected frame visibly dates the leaf, bites the first midnight entry, and leaves later entries whole. Date choice from the original bug is declared artist latitude, not an added namer fact. This fidelity correction is not the namer’s once-only redraw, a provider fault, or an extra portrait count.
+
+## 2026-12-04 — Distinguish without erasing
+
+- A current reference can stand apart while earlier records remain intact. Judge the actual food/action: Butterfly1 eats loose diagram offcuts, not legible captions; never credit the intended caption-text or call it destruction of the archived records. Suggested diet is pictorial latitude; the current/history distinction stays explicit.
+- Absence of a resident is not that resident refusing a likeness. The Phantom Gnat keeps an empty dossier and blank held plate; do not paint a consent refusal where the source describes nonexistence.
+
+## 2026-12-04 PM — A yielded tool is not a finished tool
+
+- CodeMode await of a long-running mod can return its YIELD description, not terminal result. Own four-corner witness loop therefore OVERLAPPED despite await; all four ultimately succeeded at the same exact blessed source, but calling them globally serial would be false. Use one parent witness call and wait for its actual terminal notification before the next. Revised final centre was checked after all work ended. No lock repair, native write or repeated witness was needed.
+- A dry centre is not a dry parcel. The first unsubmitted25m square crossed the exact shoreline ring; whole-edge/interior testing caught it before preview. Revised square is wholly dry. Broad Sea overlap/nearest-channel labels are not physical water membership: preserve the label and check actual pinned points, not just AABBs or centreline control points. No source normalization or World instrument change.
+
+## 2026-12-05 AM — The back of the quiet chair
+
+Actualfirstframe faced the chair into the room despite a correct intended harbor relation. Reject privately. The later literal rear-view instruction worked, but only actual parent inspection proved it. No intended opposite-camera claim where actual frames did not show it. Paper plan lines/soft unresolved faces are illustrative latitude, not actual architecture, a borrowed likeness or independent joint-person verification.
+
+Whole-footprint proof can use each channel segment’s MAX endpoint width as a conservative capsule; use ALL segment-to-square distances, not one global width, nearest-label or centre/corner-only shortcut. THREE actual literal parent witnesses completed before the next; no awaited-yield overlap repeat. Nativepost IDs differ from GitHub issue numbers: numeric5041 bounced; COMPLETE189actualcards resolved exact originalIDs/reasons. Owned lookup correction, not native outage/runtime repair or source-zero.
+
+## 2026-12-05 PM — One coherent front
+
+Butter identified a real inspection miss: door-bearing gable and long window wall both read front-on. Acknowledge the error, not just a preference. Her later one-change request superseded the earlier no-changes/carry line; all three letters were required, not the thread tip. One reference revision visibly puts both on the same front plane and the gable on a receding side. It is not pixel-identical; newly visible side-window/material differences remain illustrative latitude. Do not install the old third frame while its correction is outstanding or silently choose the authorized-if-too-hard fallback.
+
+Four operational subjects branch before prompting. Exact readable Spider tags, Phasmid feet on BOTH separate roofs/expired scroll, Hopper invitation among nowhere arrows, Llama already present beside absent row—not current admission status. Name-only Llama reply is not a detailed visual note. Full original reasons precede actual attributed naming; no bug reproduction, issue verdict, actor swap or currency act follows from painting.
+
+December 7 closeout lesson: official upload receipts distinguish the original `url` from thumbnail `variants`. Do not count every URL in the response as a competing original. Check the named original's native SHA/bytes, then its downloaded bytes against the inspected file. If an upload already succeeded, reconcile its saved receipt without repeating the act; preserve all once-only and byte-identity gates. A local parsing assumption is not a provider or image-attribution failure.

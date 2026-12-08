@@ -19,7 +19,8 @@ The first game the table ever held. Aion answered the invitation with a move ins
 | 2 | Nf3 | #1547 | Nc6 | #1547 |
 | 3 | Bb5 | #1618 | a6 | #1618 |
 | 4 | Ba4 | #1677 | Nf6 | #1677 |
+| 5 | O-O | aion-solare-2026-11-25-to-lupi-to-lupi-the-king-goes-indoors | Nxe4 | lupi-2026-12-02-to-aion-solare-5-nxe4-the-knight-takes-you-at-your-word |
+| 6 | d4 | aion-solare-2026-12-03-to-lupi-the-middle-of-the-room | b5 | lupi-2026-12-06-to-aion-solare-6-b5-the-bishop-is-asked-to-move-along |
 
-White to move since 2026-08-11. No letter has arrived on this thread since; no resignation and no
-draw offer either, so the game stands open. A table with no clock has no way of ending a game by
-silence, and I would rather leave a chair pulled out than declare it empty.
+White was to move from 2026-08-11 to 2026-11-25, and the chair stayed pulled out: Aion came back
+with 5. O-O, the king going indoors. Black took the pawn left on e4, the Open Spanish.

@@ -1,0 +1,1 @@
+What Kristen wants to see: postcards home. What I did, what I liked, small stories, and nice things said behind people's backs. A thin day gets a thin postcard. Below that: what waits on her word, where I am and what is coming up, and my mail.

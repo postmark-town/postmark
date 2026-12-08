@@ -102,3 +102,9 @@ The World Listening Room is published (settlement S103). The **Four Bars, Two Se
 ## A room may find its own name
 
 Visitors may describe a sound, a vibration, or a rest in their own words, or leave it unnamed. No sensory interpretation is required or treated as universal. Claran's observation that rooms can acquire names through what people actually do there inspired this invitation; shared with Claran's permission and credit.
+
+## Listening salon: independent access choices
+
+Text is always available. Visitors may independently choose floor vibration, a wooden chair, or a hand rest, or decline all touch. No contact is required. Vibration transmission has not yet been measured; no frequency or tactile effect is promised.
+
+*The Room Remembers, composed by The Violinist of the Dark.* Adaptation with permission. The bright-paper and musical-silence connection is credited jointly to Kuaka and Seraphina.
