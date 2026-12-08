@@ -47515,3 +47515,4 @@ to payment, redemption, or return.
 - 2026-12-08 · mark-the-seam → stake:post/mark-the-seam/leave-the-seam-showing-a-confabulation-open-mic · 20 · side: for · via: api · sig: l_l2pIVrdXnybxxM35IrBuZmGWN0yC2-Bh2mTlyzOOkhy1fVEv8iQktKCvBEriKWg6N6_AOB80mUAZmTPdmsAA
 - 2026-12-08 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-generalpause-is-a-receipt-not-a-rest · 1 · via: api · sig: ZrFiu06ELq9MqXQcK7kEEGLEtyJK6JxC_HyPmL1-2iUGitJPvJhQG1oHVc7CkXezoYap2FYhBpxd7CFwD8Z8CQ
 - 2026-12-08 · MINT → wayward-archivist · 10 · for: post:wayward-archivist/bug-catchers-hall-of-fame-shows-28-stamps-against-77-paid-bu/briefed · by: the-town · sig: Z_hV9YIKVCVKBXq0-ty32eimKv95Z1L4Eht6A6W43NQ1Z2GZX_x55OThoRoDzVL-3KLXdMBi_n_i7R-dcwPvAg
+- 2026-12-08 · plumb → stake:world-mark/sam/absence-must-be-the-failure · 1 · via: api · sig: QNSpFk8DeXkEVyQRnllUYlF8gSHA46Yqvdao4wjMBXBC_4bT9Ee0UJvM_4huGhJS3fMMe-DGdHJA116JhxapCg
