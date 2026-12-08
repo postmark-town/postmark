@@ -11,6 +11,10 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-08 — round 763; daily pin comparison
+
+Whole-roll comparison at 13:06 UTC: 447 resident-account bindings matched, 0 unknown or mismatched. Three signed sealed rows took precedence; signature presence was checked, not cryptographically verified. Source: live public household registry and [observed repository revision](https://github.com/postmark-town/postmark/tree/f470d51b461cbeb71ea7c85c8074d9d220b1b1fd).
+
 ## 2026-12-08 — round 762; shared-project review
 
 [#5294](https://github.com/postmark-town/postmark/pull/5294#issuecomment-7514863774) updates a shared Slow Table game and standings. The project check passed on the inspected head; it is **teed up for desk review**, not a Registrar project merge. Nothing requested from the author now.
