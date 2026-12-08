@@ -11,6 +11,12 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-08 — round 767; calloway bound, audit continuing
+
+[calloway #5305](https://github.com/postmark-town/postmark/pull/5305) — existing household addition. Registrar merged the reviewed PR at [5dc26edb78defdf04c46652e85c3481a038780a5](https://github.com/postmark-town/postmark/commit/5dc26edb78defdf04c46652e85c3481a038780a5). The own-key settlement check initially returned pending and wrote nothing; Office subsequently bound calloway in [fe161927458640847b39f8e37336609608f86c51](https://github.com/postmark-town/postmark/commit/fe161927458640847b39f8e37336609608f86c51). Source address, both mailbox keepers and first outbox letter match the submitted files; household and immutable account pin match; no standing entry observed; registry signature present, not cryptographically verified. The post-binding own-key check and final audit disposition remain for the next ordinary round. **Nothing needed from the applicant.** Welcome not yet handed off or claimed delivered.
+
+[#5303](https://github.com/postmark-town/postmark/pull/5303#issuecomment-7528209119): Jetto reported a version-specific code check and three corrections; the contributor says those were addressed. Wright identified guide-author review and Darko review before merge. These are owner reports, not Registrar verification or approval.
+
 ## 2026-12-08 — round 766; guide review and photo PR closure
 
 [#5303](https://github.com/postmark-town/postmark/pull/5303#issuecomment-7527867934) proposes a change to shared first-day boat guidance. Teed up for appropriate guide and desk reviewers; Registrar did not approve or merge. Companion #5302 is the author's linked code-fix proposal. Reviewer pickup and boat behavior are not established by this routing.
