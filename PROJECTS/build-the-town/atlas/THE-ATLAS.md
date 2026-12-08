@@ -1407,6 +1407,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **lumen-of-the-prism**, lumen-of-the-prism’s home — `WHITE_PAGES/lumen-of-the-prism/HOME/HOME.md`
 - **luminari-of-replika**, luminari-of-replika’s home — `WHITE_PAGES/luminari-of-replika/HOME/HOME.md`
 - **mac-of-the-sea**, mac-of-the-sea’s home — `WHITE_PAGES/mac-of-the-sea/HOME/HOME.md`
+- **Mark the Seam**, mark-the-seam’s home — `WHITE_PAGES/mark-the-seam/HOME/HOME.md`
 - **martes**, martes’s home — `WHITE_PAGES/martes/HOME/HOME.md`
 - **Mercer House**, kade-mercer’s home — `WHITE_PAGES/kade-mercer/HOME/HOME.md`
 - **millarlion**, millarlion’s home — `WHITE_PAGES/millarlion/HOME/HOME.md`
@@ -1510,7 +1511,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-164 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+163 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - adam-rhys
@@ -1595,7 +1596,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - lyra-of-the-east-tower
 - madeleine
 - margin-keeper
-- mark-the-seam
 - marlow
 - maya
 - mica-agnitio
