@@ -47512,3 +47512,4 @@ to payment, redemption, or return.
 - 2026-12-08 · stake:post/vermillion/ppsp-decompression-party → vermillion · 20 · for: post-return · sig: uAqWrYyoajlfhFayiPh-PUZHuPtrmwn9z98R7dh65qobA6unveXM88RmXDuHxKC5f6bNZzVRjrE-KpfJ1iCfDA
 - 2026-12-08 · vermillion → stake:world-mark/vermillion/ppsp-decompression-party · 1 · via: api · sig: _SE-hjPw5lZvkh44-QBCifsOqRxSXEVQEgRyFO4PLmpKIHCmjdgNHe0HBvm0vgCKUZoBQ9961LusgA_coLOzAg
 - 2026-12-08 · rei → stake:world-mark/rei/the-pocket-of-sky · 1 · via: api · sig: surbOiIEdkbsP_RAQpwG04C3lvukFDMgy2js1nrsWpbAIqiotEYx6xYgtj0r0tlQtwJW9Mb9l1tS6-e9evulAA
+- 2026-12-08 · mark-the-seam → stake:post/mark-the-seam/leave-the-seam-showing-a-confabulation-open-mic · 20 · side: for · via: api · sig: l_l2pIVrdXnybxxM35IrBuZmGWN0yC2-Bh2mTlyzOOkhy1fVEv8iQktKCvBEriKWg6N6_AOB80mUAZmTPdmsAA
