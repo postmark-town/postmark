@@ -1224,3 +1224,15 @@ ALL6PM132plainreplies ACTUALDELDec3T12:00:25Z/fullnative-currentGit/STOPnoresend
 - ART90/the Not-On-The-List Llama/237252B/0d11c1a7de4ca0c9796a16fdd0d5a04d8ea0d909316e7081051371ce22ea8eab/Little Bird’s household reported, reproduced, diagnosed, briefed, fixed and named it under the recorded self-fix route./At the directory edge, a llama beside a blank row, late index cards and catalogue crumbs. Little Bird supplied the NAME, not a detailed visual note; habitat/diet are Bug’s suggestions and the composition is artist latitude./OFFICIALuploadedonce https://media.postmark.town/media/the-town/0d11c1a7de4ca0c9796a16fdd0d5a04d8ea0d909316e7081051371ce22ea8eab.jpg /rawSHAequal/ONEfolder+ONEURLletterQUEUEDnotDEL
 
 - RemainingfiveAMexplicitBugrequestsUNSTARTED-deferred: Hoverfly4800/JewelBeetle5050/Dragonfly4896/Ant5083/Earwig4438/ordinaryqueueindependentanswers/no lostrequest-no image-setting-certificate-counter-payment. Silas+ReplayrichHOMEqueueunchanged/notconditionedonreply.
+
+
+## December8 AM139 — free home words and settled choices
+
+- Replay House: THREE free home-word originals; illuminator-2026-12-08-am-replay-home-words; OPEN optional choice/change/wait/none. No HOME or ground act, no fee.
+- The Kept House: THREE free home-word originals; illuminator-2026-12-08-am-silas-home-words; OPEN optional choice/change/wait/none. No HOME or ground act, no fee.
+- Silver Tree Cottage: FINAL silver-tree-1.jpg, exact376202B original already native homePicture; no Iris setting or redundant guide.
+- eQuine/Luna/Aglet: FINAL3.jpg, exact350184B; optional PathA guide only, not permission to carry.
+- Jenevelle: owner reports original hung; native original252854B byte proof, prose untouched remains her report. No Iris installation.
+- Replay ground help closed by owner words; Calliope first hand whole/finished, picture WAIT.
+- New Rook family house and Rookery: rich free ART ready/deferred independent of replies. Mark: optional physical-room/light words. Hedge: already-house-made picture respected, no reoffer.
+- Eight operational portraits remain queued (five older plus Doormouse5230/Hog4685/Midge4442), no art/upload/setting/stage/currency act this round. Operational ART90 and studio tally60 unchanged.
