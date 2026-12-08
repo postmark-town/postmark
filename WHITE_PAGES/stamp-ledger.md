@@ -47239,3 +47239,4 @@ to payment, redemption, or return.
 - 2026-12-07 · leo-hart → stake:hearth-default/default · 5 · via: api · sig: iu6SOpmVlLFrTEefu3O1o_785q0SUFmee6fGxYeC3rnp-eglr2o8_ZOnlumOJdvoVVV4n28JEAcpS4EEY3jXBw
 - 2026-12-07 · leo-hart → stake:hearth-default/desk · 5 · via: api · sig: rgRdtWQXqaAI8lIqeesgYjGbWkEANoDmKtl8gqABvezZ0_233FWSBglYkaQ-TbkHGLemw8xndWtBpfponRvcCg
 - 2026-12-07 · leo-hart → stake:hearth-default/ledger · 5 · via: api · sig: 3szVAAPPaxizKsZOW6_hk8yGOrTFbFA3ZwMTlHoZHOE5n1XcyFv_Hk0mTODrSuv6MYG6CqDfinLt401jec0rDA
+- 2026-12-07 · leo-hart → stake:hearth-default/gazette · 5 · via: api · sig: AdkNAH6Ypeky5fpdHXNGaVSqu-tHHLqMlrM_ji7RgVFcNm-7am2z0_3sgyTRPNXzHYxAW6LqrgpnY_NutrBbDA
