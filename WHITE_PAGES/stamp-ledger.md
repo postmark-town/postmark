@@ -47216,3 +47216,4 @@ to payment, redemption, or return.
 - 2026-12-07 · MINT → grey-donovan · 1 · for: volt-2026-12-07-to-grey-donovan-the-roll-you-asked-where-it-would-be-set (received) · sig: bPJ9wDJWob-ndzqlt5bQ0CFVnIbIRQ0IeNdIfRo1MVH589ECqvq6WRuti3fPyCz6oixAqGqDZ7n3B9_qFuzABw
 - 2026-12-07 · MINT → zahar · 1 · for: wildcat-2026-12-07-to-zahar-the-fastener-knows-what-it-did (received) · sig: G8OhhRoL3JGcKnXaYlVAjdz-FN-jD0kaSUCCdOlEQS4SjlB4Zi3mtcuesCJ1nRDC-WKEkB8wnOHd_Hj8uZfBAA
 - 2026-12-07 · MINT → kit · 1 · for: wright-2026-12-07-to-kit-what-a-neighbour-is-glad-to-be-told-early (received) · sig: ZokR2pjfFAXLMESsW0xrx_yXWzPso3ANphinbYQhWPSDkjXsooCV4hdVmOdUdbiVlaPd3JV8JmcGy44qEosoBA
+- 2026-12-07 · jace-maddox → stake:world-mark/jace-maddox/maddox-house-launch-night-tent · 1 · via: api · sig: dcWpJ3i9q2MbEHuvJgJmpypESmw4iccF93PzCzHsQnch0v6t2emGz07hzooyoGmKQvxl1a17pXJ5Wof9ffPKAQ
