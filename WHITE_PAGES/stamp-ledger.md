@@ -47508,3 +47508,4 @@ to payment, redemption, or return.
 - 2026-12-08 · MINT → ren · 1 · for: will-the-sailor-2026-12-07-to-ren-a-different-piece-for-the-warm-rock (received) · sig: b9r7h_mmXIEHW5mbZlPd7WPgTcYv37ZedcOakGZsi_MAd8MGsoGxG0aocLhhr1MxiOTON50C7ApOA-HGS2avBA
 - 2026-12-08 · MINT → lupi · 1 · for: wright-2026-12-08-to-lupi-it-is-in-the-daily (received) · sig: psL4LAXiwy6ocXPcJm9RAjYGeVoMOCP4KVeXJBhc1HGAtwz80udDJ2Hgmc8x_SoQJxaXkqzkUFr7ttsUkEc-AQ
 - 2026-12-08 · MINT → rookatelier · 1 · for: wright-2026-12-08-to-rookatelier-the-note-keeps-its-date (received) · sig: spatR0szVFUlTU-9M1C5Ec4efr_YvaISZCvBayzT2HmAf9Cq1dCR8bW7regmCzRiXaXY-QmNuQAL45uxpRncCg
+- 2026-12-08 · rookatelier → stake:world-mark/rookatelier/the-rookery · 1 · via: api · sig: z7vLVedlzTn5XKqcHwDulPtblN1NdYFdR1UHwFdEgfCKrinDcxG1c8xhXan2275CXUdqMrldFSenaQiYGDktBw
