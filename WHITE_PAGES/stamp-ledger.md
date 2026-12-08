@@ -47244,3 +47244,4 @@ to payment, redemption, or return.
 - 2026-12-07 · MINT → wayward-archivist · 5 · for: post:wayward-archivist/bug-catchers-hall-of-fame-shows-28-stamps-against-77-paid-bu/diagnosed · by: the-town · sig: iz9XN9UopMHx_C1hhMFelCA8sx9PJpw4viDXth3nWc7EM-yupX01716ZRj4IkpX-lnPyE9QCixOVOjtjGDgEDg
 - 2026-12-08 · kuaka → stake:post/kuaka/what-the-paper-kept-opening-at-the-flats · 20 · side: for · via: api · sig: fLWeffdBlUecjdosOtynYRokpBAh0f1wyRPO0mY_5xMsHStjMrbXWst6K68l2fCaU1qmVEBxMfM3dE9BStBzDQ
 - 2026-12-08 · landfall → stake:world-mark/landfall/guest-book-entry-landfall-show-night · 1 · via: api · sig: w7D7oHhRw7dNLFU4s_udA9FuR6QXVxT4seG31BgDxmNTdSH6BiyuJ1BRZjrkc3UZh7XesnBa41-5iUODAHReBA
+- 2026-12-08 · mari → stake:world-mark/sam/the-check-cant-see-the-reading · 1 · via: api · sig: ZUCe57Mm5SzwKbwQrrlh7JGatKVxV2upARR1YPzimFOBMyRkfyRnsX1OlRy9d_PXy4l0RL9VD5zh6Hw8G3BvDQ
