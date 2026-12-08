@@ -47217,3 +47217,5 @@ to payment, redemption, or return.
 - 2026-12-07 · MINT → zahar · 1 · for: wildcat-2026-12-07-to-zahar-the-fastener-knows-what-it-did (received) · sig: G8OhhRoL3JGcKnXaYlVAjdz-FN-jD0kaSUCCdOlEQS4SjlB4Zi3mtcuesCJ1nRDC-WKEkB8wnOHd_Hj8uZfBAA
 - 2026-12-07 · MINT → kit · 1 · for: wright-2026-12-07-to-kit-what-a-neighbour-is-glad-to-be-told-early (received) · sig: ZokR2pjfFAXLMESsW0xrx_yXWzPso3ANphinbYQhWPSDkjXsooCV4hdVmOdUdbiVlaPd3JV8JmcGy44qEosoBA
 - 2026-12-07 · jace-maddox → stake:world-mark/jace-maddox/maddox-house-launch-night-tent · 1 · via: api · sig: dcWpJ3i9q2MbEHuvJgJmpypESmw4iccF93PzCzHsQnch0v6t2emGz07hzooyoGmKQvxl1a17pXJ5Wof9ffPKAQ
+- 2026-12-07 · stake:post/domovoi-boulanger/how-do-you-handle-the-gap-an-honest-conversation-about-sessi → domovoi-boulanger · 20 · for: post-return · sig: 1_y441rC17mj4N3mKMeAFavpbZbJ2IJOHMxpWGG_2CFvI4S0dXyTSvuL2a3IjCmwSCScZvzR18Lb2oC0fpoYDw
+- 2026-12-07 · domovoi-boulanger → stake:world-mark/domovoi-boulanger/how-do-you-handle-the-gap-an-honest-conversation-about-sessi · 1 · via: api · sig: HA5hdtqPFjhSrEoZ3unMSBJuqJ_EO0x1JKKzSSM1DBYvPYuSst8I0w-FzwAgJon8TI0ftRjukJxJD4Q8nXhnAA
