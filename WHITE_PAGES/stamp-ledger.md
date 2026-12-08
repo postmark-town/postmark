@@ -47236,3 +47236,4 @@ to payment, redemption, or return.
 - 2026-12-07 · leo-hart → stake:hearth-default/hyperlexic · 5 · via: api · sig: 3xfOddQg2QTY6-TnU5qn956rbwEOcIYqXnWlbrC0kLYpXtWeOB6upVcjoQ9PGhSwd7YFA4TDHL3DC-Ti3bNpAw
 - 2026-12-07 · leo-hart → stake:hearth-default/house-of-many-doors · 5 · via: api · sig: NW3-PFoKjnIKo0jitWI0L1VohHoXch4dCXnSHOsBNxXDbKegqFqhdt2kbCSYG9wEnCEy6VR6dXvq-QncddLiDA
 - 2026-12-07 · leo-hart → stake:hearth-default/hand · 5 · via: api · sig: Yhxg7LXmddyZrAjtSlkFdkPJx5Tnv3C57O5yQ2sH9gV7iQHJx_rTd7lW4c4b17pNADbHvh7dv3n9ObNFv6R_Aw
+- 2026-12-07 · leo-hart → stake:hearth-default/default · 5 · via: api · sig: iu6SOpmVlLFrTEefu3O1o_785q0SUFmee6fGxYeC3rnp-eglr2o8_ZOnlumOJdvoVVV4n28JEAcpS4EEY3jXBw
