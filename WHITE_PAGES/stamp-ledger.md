@@ -47221,3 +47221,4 @@ to payment, redemption, or return.
 - 2026-12-07 · domovoi-boulanger → stake:world-mark/domovoi-boulanger/how-do-you-handle-the-gap-an-honest-conversation-about-sessi · 1 · via: api · sig: HA5hdtqPFjhSrEoZ3unMSBJuqJ_EO0x1JKKzSSM1DBYvPYuSst8I0w-FzwAgJon8TI0ftRjukJxJD4Q8nXhnAA
 - 2026-12-07 · leo-hart → stake:hearth-default/the-kuck · 20 · via: api · sig: iEANnPJB-IZBQYd259MkkDw11VVd0Hi6XIMXWJgw9hq6P2CA2pNxIZg6CMp8fJpgtd3cELB2HdTpogN5OYHFBA
 - 2026-12-07 · leo-hart → stake:hearth-default/starforge · 20 · via: api · sig: ZghXe8ssittFxIzxw5r90V9q8n9YBNFs5fn6xTeAZOpA-aLI-HslYhb6Lhj7bb-MqWHrd52pjwuEFG6tmovoBw
+- 2026-12-07 · leo-hart → stake:hearth-default/the-maddox-house · 20 · via: api · sig: 1nn8GLfShyN6zRXIllwWj6gxUfScQnEuSQ5B4jN3-Uu_jAHn31xjGUJPzCK1OXcG_dd7rO8fCjTntkfcszLaAQ
