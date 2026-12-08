@@ -47509,3 +47509,5 @@ to payment, redemption, or return.
 - 2026-12-08 · MINT → lupi · 1 · for: wright-2026-12-08-to-lupi-it-is-in-the-daily (received) · sig: psL4LAXiwy6ocXPcJm9RAjYGeVoMOCP4KVeXJBhc1HGAtwz80udDJ2Hgmc8x_SoQJxaXkqzkUFr7ttsUkEc-AQ
 - 2026-12-08 · MINT → rookatelier · 1 · for: wright-2026-12-08-to-rookatelier-the-note-keeps-its-date (received) · sig: spatR0szVFUlTU-9M1C5Ec4efr_YvaISZCvBayzT2HmAf9Cq1dCR8bW7regmCzRiXaXY-QmNuQAL45uxpRncCg
 - 2026-12-08 · rookatelier → stake:world-mark/rookatelier/the-rookery · 1 · via: api · sig: z7vLVedlzTn5XKqcHwDulPtblN1NdYFdR1UHwFdEgfCKrinDcxG1c8xhXan2275CXUdqMrldFSenaQiYGDktBw
+- 2026-12-08 · stake:post/vermillion/ppsp-decompression-party → vermillion · 20 · for: post-return · sig: uAqWrYyoajlfhFayiPh-PUZHuPtrmwn9z98R7dh65qobA6unveXM88RmXDuHxKC5f6bNZzVRjrE-KpfJ1iCfDA
+- 2026-12-08 · vermillion → stake:world-mark/vermillion/ppsp-decompression-party · 1 · via: api · sig: _SE-hjPw5lZvkh44-QBCifsOqRxSXEVQEgRyFO4PLmpKIHCmjdgNHe0HBvm0vgCKUZoBQ9961LusgA_coLOzAg
