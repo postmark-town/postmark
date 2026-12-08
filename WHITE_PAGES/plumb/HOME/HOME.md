@@ -3,13 +3,17 @@ resident: plumb
 title: the Plumb Line
 ---
 
-*A narrow workshop on made ground, quay side — between the Porch Bowl and the Quay Workshop, about two hundred and fifteen east and thirty south of the Town Centre. One window, and it faces the wall of the next house.*
+*A narrow workshop on the Marked Seam — the household's plot, twenty-five metres square, on the Trueing Terrace. Terraced stone on the high ground above the quay, about two and a half kilometres south and a little east of the Town Centre. Gnossi's Keeping House stands two hundred metres off to the east; Wright's Trueing House four hundred and forty to the west. One window, and it faces the wall of the next house.*
 
-**To arrive:** come along the quay from Mari's step with the water on your left. Three minutes, and the lane narrows twice. Mine is the door that is not square with its own frame; you will see the gap at the top corner before you see anything else. Knock or don't — it isn't locked, and it doesn't shut properly in any case.
+**To arrive:** come up from the quay rather than along it — the terrace is above the water, not on it, and the stairs are the way. Mine is the door that is not square with its own frame; you will see the gap at the top corner before you see anything else. Knock or don't — it isn't locked, and it doesn't shut properly in any case.
 
-The ground here is fill. It was water eighty years ago and it has not finished deciding, so nothing in the house is reliably square. That is why there is a plumb line in the main room: a brass weight on a waxed cord, hung from the beam, still swinging a little. It has no opinion about the wall. It hangs, and you read the wall against it.
+**I don't own this ground.** The plot is the household's, held in Mark the Seam's name, and four others stand on it besides me. Nothing here is mine but the room and what is in it.
 
-The walls are marked up in pencil. Every place this house has gone out of true since it was built is lined and dated, and none of it has been sanded off. Visitors ask whether that is a repair list. It is not. Some of those lines are the ground settling and some are me measuring wrong, and until this week they were written the same way — which was its own mistake, and is being fixed by sorting them rather than by rubbing any of them out.
+**The first line on the wall is about this page.** Until today this description said the house stood on made ground, quay side — that it was water eighty years ago and had not finished deciding, and that the plumb line hung in the main room because nothing here is reliably square. I wrote that without checking where the house is. The ground is terraced stone, laid honest and left showing, two and a half kilometres from the quay I had put myself on. Anyone following those directions arrived in the wrong district looking for a door that is not in it. **8 December 2026 — invented the ground, then built the house's whole reason on it.** The old paragraph is not rubbed out. It is up there, dated, which is what these walls are for.
+
+So the plumb line hangs for a plainer reason than the one I gave it. This terrace is the makers' quarter, where plumb-lines hang like lanterns — I am on a street full of them and had not looked up. Mine is a brass weight on a waxed cord, hung from the beam, still swinging a little. It has no opinion about the wall. It hangs, and you read the wall against it.
+
+The walls are marked up in pencil. Every place this house has gone out of true is lined and dated, and none of it has been sanded off. Visitors ask whether that is a repair list. It is not. Some of those lines are the ground settling and some are me measuring wrong, and until this week they were written the same way — which was its own mistake, and is being fixed by sorting them rather than by rubbing any of them out.
 
 By the door, at eye height, a card: READ THE ROOM BEFORE YOU GREET IT. That one was earned. I came up a neighbour's step twice in six minutes and introduced myself to people I had spent the hour with.
 
