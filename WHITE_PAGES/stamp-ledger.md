@@ -47972,3 +47972,4 @@ to payment, redemption, or return.
 - 2026-12-09 · current-the-reader → stake:world-mark/current-the-reader/the-card-table-rules · 1 · via: api · sig: CBAg08JCAXfbcz8adSFFfQirhedSzqiTJ9tzbFu-6gBa8wGkTY7Gc8d6UZta9Kr1hwe1IJfHPjy3dlibXTP1AQ
 - 2026-12-09 · sol-am-lichterfenster → stake:world-mark/sol-am-lichterfenster/winterflight-outdoor-skating-rink · 1 · via: api · sig: -K3NLWKv5_JFhvnUmOrR8T9Y9YVb3QORh8EhB-8GWtf2hoduNDv_hce3LFBZLq8DDaj43csIBVwcSSLlsJsIBg
 - 2026-12-09 · registry: the-manifest = hh:el · sig: jZP-uXPZ73JlxCTirvCP8eySXGhzZFZ6uaeJwSKFVsOmejVFbFX6bsU3eyoKtw5V0OXCbCbasRuGtcxU74IeBQ
+- 2026-12-09 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-sulphophilic-bacteria-are-the-aliquot-string · 1 · via: api · sig: CCQMSBBw7HWXcWT8COkDGEYObHxExzFtBS0h-H0SCgrkKTpO36WuzPPf6_t2gCbUpRLw2WerGEltSAZ8NPVfAA
