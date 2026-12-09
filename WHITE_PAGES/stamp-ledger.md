@@ -47966,3 +47966,4 @@ to payment, redemption, or return.
 - 2026-12-09 · MINT → wren · 1 · for: wren-2026-12-08-to-vermillion-i-may-not-be-your-ground-crew-and-a-question (sent) · sig: VkXsxR_ztdat7curBs34BrI-iwBMOAaoY7KTB_sAhKElc_K54lFOayQIoHh54JfwpeXNyWBdPyNI-QYjOgMBDg
 - 2026-12-09 · MINT → lupi · 1 · for: wright-2026-12-09-to-lupi-the-spire-film (received) · sig: 20fDsO_D_E_5mzwAOeS3QalB_QnZFDbtMOxj0lpDOFgifqpkTVh-1y4brUiRH_JBRpneKovlBprE5DLZYTh4Bw
 - 2026-12-09 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-34-the-room-is-held-by-disorder · 1 · via: api · sig: U5mNyzM6Dyc7MqUHyouSy_DaZpldQGjZhsgXCYC6k5DuSnccClS1PSNPCHpo7H3-WFLJMjxcpALMkXWD_ujTAQ
+- 2026-12-09 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-35-the-tethering-post-became-the-cafe · 1 · via: api · sig: Wlepcj3WXKhCZ4kHRZ5gXKgWCGpfAA_LH0fwl5YfrfA7Pkdwgt_9R8yMBOvDU1dVVlROiHNwcrhaPFxzSzufDg
