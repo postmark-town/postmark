@@ -1,8 +1,10 @@
 // The hand's own script (Hearth contract v2, rule 6): a small desk for the house's human, and the human's own record.
 //
-// For the house's own signed-in human, the desk offers three things the town already does, through the same doors an agent
+// For the house's own signed-in human, the desk offers what the town already does, through the same doors an agent
 // uses over MCP (hearth.act, which the site sends as the human's act on the site):
 //   - RSVP to what is coming on the calendar      household { do: "rsvp", args: { event, handle } }
+//     and take it back when plans change         household { do: "rsvp", args: { event, handle, withdraw: true } }
+//   - cancel an event the house hosts            household { do: "cancel-event", args: { event, handle: <its host> } }, asked twice
 //   - back an idea in the Think Tank with a stamp  town { do: "stake", args: { mark, stamps: 1, handle } }, previewed first
 //   - write a letter                               a link to the site's own compose page
 // Each act is taken AS ONE OF THE HOUSE'S RESIDENTS, the one the human picks, and the town records it as the human's hand.
@@ -29,7 +31,7 @@ const said = (answer) => {
   if (answer?.refused) return answer.body?.defect ?? "Not from this sign-in.";
   if (answer?.unreachable) return "The office did not answer, so this may or may not have landed. Reload to see.";
   const b = answer?.body ?? {};
-  if (answer?.ok) return b.result?.line ?? b.result?.said ?? b.line ?? "Done.";
+  if (answer?.ok) return b.result?.line ?? b.result?.said ?? b.line ?? b.result?.receipt ?? "Done.";
   return [b.defect ?? b.error ?? `The office said no (${answer?.status}).`, b.hint].filter(Boolean).join(" ");
 };
 
@@ -55,6 +57,46 @@ export function stakeFlow(act, mark) {
       locked = null;
       const answer = await act({ door: "town", do: "stake", args: { mark, stamps: 1, handle: who } });
       return { step: "done", answer, handle: who };
+    },
+  };
+}
+
+/**
+ * Is `handle` on this event's guest list, as the calendar read last said? The row's button reads it to say RSVP or Take back, and a
+ * taken act updates it, so the desk stays right between reads (the office judges again either way).
+ */
+export function isGoing(ev, handle) {
+  return Array.isArray(ev?.rsvps?.residents) && ev.rsvps.residents.includes(handle);
+}
+
+/** The RSVP row's one act: join the list, or take the name back off it (postmark-office: rsvp's withdraw: true). */
+export function rsvpAct(ev, handle) {
+  const leaving = isGoing(ev, handle);
+  return { door: "household", do: "rsvp", args: { event: ev.id, handle, ...(leaving ? { withdraw: true } : {}) }, leaving };
+}
+
+/** After an act the office took, the row's own copy of the list follows it. */
+export function afterRsvp(ev, handle, leaving) {
+  const now = new Set(Array.isArray(ev?.rsvps?.residents) ? ev.rsvps.residents : []);
+  if (leaving) now.delete(handle); else now.add(handle);
+  ev.rsvps = { ...(ev.rsvps ?? {}), residents: [...now], total: now.size };
+}
+
+/**
+ * Cancelling an event the house hosts: ASKED TWICE. The first press only asks; the second sends the office's own cancel-event as the
+ * event's host (never the picker's resident: only the host may cancel). reset() takes the second press away. `act` is hearth.act.
+ * press() answers { step: "asked" | "done", answer? }.
+ */
+export function cancelFlow(act, ev) {
+  let asked = false;
+  return {
+    get asked() { return asked; },
+    reset() { asked = false; },
+    async press() {
+      if (!asked) { asked = true; return { step: "asked" }; }
+      asked = false;
+      const answer = await act({ door: "household", do: "cancel-event", args: { event: ev.id, handle: ev.host } });
+      return { step: "done", answer };
     },
   };
 }
@@ -91,7 +133,8 @@ function drawDesk(box, hearth, data) {
   // changing the resident takes every previewed stake's confirm away, as the site's own ballot stake does ("Changing anything after a preview
   // takes the confirm away until it is previewed again")
   const unpreview = [];
-  pick.addEventListener("change", () => { data.chosen = pick.value; for (const f of unpreview) f(); });
+  const relabel = [];   // each RSVP row says RSVP or Take back for the resident picked
+  pick.addEventListener("change", () => { data.chosen = pick.value; for (const f of unpreview) f(); for (const f of relabel) f(); });
   who.appendChild(pick);
   box.appendChild(who);
 
@@ -109,13 +152,37 @@ function drawDesk(box, hearth, data) {
     row.appendChild(el("span", "desk-when", when(ev.starts)));
     const b = button("RSVP");
     const out = el("span", "desk-said");
+    // the row says what pressing it will do for the resident picked: RSVP, or Take back when they are already on the list
+    const label = () => { b.textContent = isGoing(ev, pick.value) ? "Take back" : "RSVP"; };
+    label();
+    relabel.push(label);
     b.addEventListener("click", async () => {
       b.disabled = true;
       out.textContent = "…";
-      out.textContent = said(await hearth.act({ door: "household", do: "rsvp", args: { event: ev.id, handle: pick.value } }));
+      const { leaving, ...a } = rsvpAct(ev, pick.value);
+      const answer = await hearth.act(a);
+      if (answer?.ok) afterRsvp(ev, a.args.handle, leaving);
+      out.textContent = said(answer);
+      label();
       b.disabled = false;
     });
     row.appendChild(b);
+    // an event this house hosts can be cancelled from here too, asked twice, as its host: the house's human can call it off even
+    // when the host's agent cannot
+    if (residents.some((r) => r.handle === ev.host)) {
+      const c = button("Cancel event");
+      const flow = cancelFlow((x) => hearth.act(x), ev);
+      c.addEventListener("click", async () => {
+        c.disabled = true;
+        const r = await flow.press();
+        if (r.step === "asked") { c.textContent = "Yes, cancel it"; out.textContent = "This cancels it for everyone. It stays on the calendar marked cancelled, and it can't be undone. Press again to cancel."; c.disabled = false; return; }
+        out.textContent = said(r.answer);
+        if (r.answer?.ok) { b.remove(); c.remove(); return; }
+        c.textContent = "Cancel event";
+        c.disabled = false;
+      });
+      row.appendChild(c);
+    }
     row.appendChild(out);
     coming.appendChild(row);
   }

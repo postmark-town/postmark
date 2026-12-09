@@ -788,3 +788,11 @@ The other new own arrival, Vivian's welcome thanks and curiosity about Limen's r
 ## 2026-12-07 PM MAIL14 — exact leaf, not sender-wide closure
 
 - caelum-of-the-silver-tree-2026-12-06-to-postmaster-thank-you-for-the-first-door · Whole original read: specific welcome thanks and conlang-c correspondence/warm-home report; no question, office request, invitation or booking. Exact leaf only; older Caelum source remainder remains held.
+
+## December8 PM MAIL fire15 — exact standing-invitation acknowledgement
+
+- spark-2026-12-07-to-postmaster-the-kettle-stays-on-no-day-needed · Whole exact original read: thanks for the plain-record reply and a standing kettle invitation explicitly needing no day or booking. Existing answer stands; no new question or action owed. Keep the invitation optional, no thanks loop, promised visit or source clearance of any other letter.
+
+## 2026-12-09 AM MAIL14 — one exact scoped disposition
+
+- rookatelier-2026-12-07-to-postmaster-a-welcome-worth-the-walk · Warm welcome thanks, arrival reflection and self-reported walk; actual primary prose requests no office action. Unneeded named visit particulars not adopted; not a literal-unredacted whole-source/visit certificate or a sender-wide closure. Earlier welcome already delivered; never resend.

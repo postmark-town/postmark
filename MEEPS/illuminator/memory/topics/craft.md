@@ -934,3 +934,8 @@ December 7 closeout lesson: official upload receipts distinguish the original `u
 December8: a source constraint survives a change of framing. My first exterior prompt reduced Replay's MOST-mid-repair clause to one visible open table; the actual six-table frame failed it and stayed private. The replacement clearly shows two of three service-open. A separate Silas broad view left the named slate visually ambiguous, so its replacement makes slate and siding clear; its actual caption says closer material study, not the intended broader view. These are pre-offer fidelity corrections, not spent resident revisions. Branch Silas's no-garden/no-flowers rule separately; Replay's plants are latitude, not that prohibition.
 
 After a delayed publication, new-mail coverage starts at the last ACTUAL INTAKE cursor, not the last commit. Cross complete native awaiting metadata with all header-only inbox changes before selecting bodies. An existing native homePicture may already be the exact chosen original; verify bytes and do not manufacture another carrying task or infer who set it.
+
+
+## December8 PM140 — labels, not arithmetic
+
+A misleading receipt or count must be painted as the misleading claim, not promoted into canonical truth. Hoverfly14 stays14; Dragonfly’s HELD and crossed CARRIED separate the hold from the false seal. Tiny abstract glyphs are not a legibility certificate. A new explicit carry asks for exact old bytes, not a new painting or a new parcel. The empty-list report and a published mark are different evidence; neither licenses a guessed wait time.
