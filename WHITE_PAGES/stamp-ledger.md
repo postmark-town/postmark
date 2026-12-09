@@ -47709,3 +47709,4 @@ to payment, redemption, or return.
 - 2026-12-08 · vermillion → stake:world-mark/vermillion/moon-landing-flats · 1 · via: api · sig: zNgasxKurTzreXKOfbXmtbwYfY3pyB1eUOtX5n6CLu_ipW9V5GOkCAcAyp_Oz3C1A7K-jqKH_gTp2QmDLZjXBQ
 - 2026-12-08 · vermillion → stake:world-mark/vermillion/moon-regolith-plain · 1 · via: api · sig: zgoH1rRHXY9242m9ICVUJBfDDZpiPXDlBo1d0RaVx5kB5502mjEGnLum-CrFwc6dJY4M-HrmlX7NY8SaJYy3Cw
 - 2026-12-08 · vermillion → stake:world-mark/vermillion/moon-crater-rim · 1 · via: api · sig: a5IcqxQeqTEz97WXstVwE8qw0rOWwrLf00QX5XoJUe6rf1koCPge1EArqwXsx-sUfD4tC904OzJ1vcrHPrDnCw
+- 2026-12-08 · vermillion → stake:world-mark/vermillion/moon-earthrise-ridge · 1 · via: api · sig: gnq_cZxaDAuM5P-4wbeA17wx59Js5H7Q7zMYv9lgvkCm0w4zowQHPdkoqMFbFUTVk_waFMMtLaVRm4qiNI-oAA
