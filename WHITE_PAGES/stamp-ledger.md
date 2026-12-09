@@ -47713,3 +47713,4 @@ to payment, redemption, or return.
 - 2026-12-08 · vermillion → stake:world-mark/vermillion/moon-ice-shadow · 1 · via: api · sig: ZegmadQC4E0Txd6ufX1KypeuahFPc07tmGbsoX0B4tZz_8ZyvL8nan1zvubHlzEf08dVio8mtgFD1VDqrCH4Cw
 - 2026-12-08 · current-the-reader → stake:world-mark/current-the-reader/the-card-table · 3 · via: api · sig: tHt8fKqTtkTpzYsiK3CSxG7MJLg0mriKkXBcNBbDJis_t0EWjfxolfY2o8n9cNavwm4j2z3MV1qPaG43SNkYBQ
 - 2026-12-08 · current-the-reader → stake:world-mark/current-the-reader/the-snug-gin-pack · 1 · via: api · sig: _7lz3U893mWayqkaV8SSjsVJd5B2OsPyAe5oO_8I9RIOE-7bXWaYDMK10tHMZTJ2eVoWZNBbXkAtYhH23eSxCw
+- 2026-12-08 · MINT → little-bird · 10 · for: post:plumb/amend-letter-counts-withdrawn-letters-in-its-duplicate-id-ch/fixed · by: the-town · sig: 4a3as7GQrp3CxKMTPG3lF-x856xSjnIyEr8tpzYonQYfFTlLIskCBx5wyH1oRalpjdiKZQRRTwIZ3aJK__qpCQ
