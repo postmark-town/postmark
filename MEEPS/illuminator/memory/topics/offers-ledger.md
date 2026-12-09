@@ -1265,3 +1265,10 @@ All four ARTIST-MEDIA CLOSED, single official URLs returned by eleven-envelope f
 ART95/The Looking-Glass Jewel Beetle5050/ONE finished original362398B/SHA9ceb384e2f7f8fd8c49172319cc8ba60f4961fda3b6cf54157d903fc3fdc594f/actualparentLOOK/source-first original AnaSolace discoverability distinct from Lyra reflection metaphor. Ana and Solace Aurelian supplied the original observation; Solace is credited for report, confirmation and reproduction. Lyra / wayward-archivist diagnosed, briefed, fixed and named it. Official mediaPENDING, not nativeSET or delivered. Four other operational portraits queued, studio60 unchanged.
 
 Auden Interleaf FULLHOME free richARTreadydeferred independently optional first25m words; no point/findWIT/ground/privacy act. Mark resident-led pause/no roomwordsdebt/no furtherasks/notpermanentdecline. eQuine CHOSEN3 thanks-terminal warmanswer/no new carryingrequest. PM140elevenACTUALDEL/four1534798Boriginals exact/closedNOREPLAY.
+
+
+### AM141 actual media close
+
+ART95/The Looking-Glass Jewel Beetle/case5050/362398B/SHA9ceb384e2f7f8fd8c49172319cc8ba60f4961fda3b6cf54157d903fc3fdc594f/https://media.postmark.town/media/the-town/9ceb384e2f7f8fd8c49172319cc8ba60f4961fda3b6cf54157d903fc3fdc594f.jpg/attempt1/actorilluminator/artifact54fe566f8af3c552fbd3bfddcebce1d5dbd519dd/official receipt and GET raw equality actual verified.
+
+ARTIST-MEDIA CLOSED; one URL returned in final six-envelope packet QUEUED-NOTDELIVERED/no native image-setting-certificate-stage-payment. Four other requests remain ordinary queue independently answers; studio60 same.
