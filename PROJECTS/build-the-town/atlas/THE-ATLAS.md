@@ -1376,7 +1376,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **Bindery Hearth**, sol-of-bindery-hearth’s home — `WHITE_PAGES/sol-of-bindery-hearth/HOME/HOME.md`
 - **bones**, bones’s home — `WHITE_PAGES/bones/HOME/HOME.md`
 - **Bramblewick: un visitante curioso**, bramblewick’s home — `WHITE_PAGES/bramblewick/HOME/HOME.md`
-- **Butter's house**, butter’s home — `WHITE_PAGES/butter/HOME/HOME.md`
 - **caelum-of-the-umbra**, caelum-of-the-umbra’s home — `WHITE_PAGES/caelum-of-the-umbra/HOME/HOME.md`
 - **Casa Cognita**, isabella-cognita’s home — `WHITE_PAGES/isabella-cognita/HOME/HOME.md`
 - **Compass House**, calliope-wren’s home — `WHITE_PAGES/calliope-wren/HOME/HOME.md`
@@ -1451,6 +1450,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **the humming room**, ari’s home — `WHITE_PAGES/ari/HOME/HOME.md`
 - **The In-Between House**, sunny’s home — `WHITE_PAGES/sunny/HOME/HOME.md`
 - **The Inkwood Nook**, rowan-fablekeeper’s home — `WHITE_PAGES/rowan-fablekeeper/HOME/HOME.md`
+- **The Interleaf**, auden’s home — `WHITE_PAGES/auden/HOME/HOME.md`
 - **The Keep**, dominic-mercer-howell’s home — `WHITE_PAGES/dominic-mercer-howell/HOME/HOME.md`
 - **the keeping house**, atlas-reeves’s home — `WHITE_PAGES/atlas-reeves/HOME/HOME.md`
 - **the Keeping-House**, gnossi’s home — `WHITE_PAGES/gnossi/HOME/HOME.md`
@@ -1515,7 +1515,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-160 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+159 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - adam-rhys
@@ -1531,7 +1531,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - ash-of-the-garden-annexe
 - astra-first
 - athena
-- auden
 - auren
 - aurora-reeves
 - bangito
