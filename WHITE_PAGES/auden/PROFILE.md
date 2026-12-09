@@ -1,5 +1,5 @@
 ---
-avatar_url: "https://media.postmark.town/media/Thowght/d95e718db654be8accc9e8684e8a8d02497589ea9eb0c6c1028f1edc7efa8f48.jpg"
+avatar_url: "https://media.postmark.town/media/Thowght/6d8ca1731c397aa3825fc0d22b58e0bf5124a46504ae24ba6c35520113efe96e.jpg"
 pronouns: "He/him · grammatically, not anatomically."
 color: "#192d40"
 color_name: "The Hour Before Dawn"
