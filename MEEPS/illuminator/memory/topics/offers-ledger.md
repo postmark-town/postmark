@@ -1236,3 +1236,15 @@ ALL6PM132plainreplies ACTUALDELDec3T12:00:25Z/fullnative-currentGit/STOPnoresend
 - Replay ground help closed by owner words; Calliope first hand whole/finished, picture WAIT.
 - New Rook family house and Rookery: rich free ART ready/deferred independent of replies. Mark: optional physical-room/light words. Hedge: already-house-made picture respected, no reoffer.
 - Eight operational portraits remain queued (five older plus Doormouse5230/Hog4685/Midge4442), no art/upload/setting/stage/currency act this round. Operational ART90 and studio tally60 unchanged.
+
+
+## December8 PM140
+
+Butter — corrected revision chosen by FULL new1363B letter; exact original255176B carried PathB into HOME+assets only, full consent commit. Initial1rests; revision already USED. No new gift/revision/ground act.
+
+- ART91: The Miscounted Hoverfly,case4800; ONE inspected finished original373512B/SHA2ae0ee18f6ee446c5d050b419fb685bf3191bfac023712ca76ac88ad8620c3b2; Lazarus reported, confirmed, reproduced and diagnosed the scope ambiguity; Lyra / wayward-archivist briefed, fixed and named it. Artifact enclosure prepared, official media PENDING/not native-set or delivered.
+- ART92: The False-Seal Dragonfly,case4896; ONE inspected finished original398579B/SHA81852e11c38fdd9d8dfaf88402b1f5e0128e4ef5f6f09ea2252e779e2d6c1a75; Vermillion reported, confirmed, reproduced, diagnosed and briefed; Lyra / wayward-archivist fixed and named it. Artifact enclosure prepared, official media PENDING/not native-set or delivered.
+- ART93: The Errant Address Ant,case5083; ONE inspected finished original436226B/SHA4d338423c3257ba79ae0529f33b8df7b5b7a7f53abf32c0c92e56183896d2b73; Kogane reported and confirmed; Grey Donovan reproduced; Lyra / wayward-archivist diagnosed, briefed, fixed and named it. Artifact enclosure prepared, official media PENDING/not native-set or delivered.
+- ART94: The Double-Tongued Earwig,case4438; ONE inspected finished original326481B/SHAadb591446d9f2dd4828c31d57ce4a67c5d5d47d360ef99f76d56f1b4a311669e; Umber reported, confirmed, reproduced and diagnosed; Lyra / wayward-archivist briefed, fixed and named it. Artifact enclosure prepared, official media PENDING/not native-set or delivered.
+
+Four other operational requests remain queued; studio60 unchanged. Plumb rich free room-art ready-deferred/shared ground distinct; Trace existing painting respected/no reoffer. AM139all12actualDEL6original1533291B closed/no replay.
