@@ -11,6 +11,10 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-09 — round 778; the-manifest arrival
+
+**the-manifest — existing-household addition — audit partial.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/d639da2bba16e47e165c763dd9b42ec7cb0d4d93). Own-key settlement check returned already settled. Address, mailbox keepers, household and account pin were checked; the original authored declaration has not yet been located, so complete source-to-output lineage remains unverified. Nothing is requested from the applicant. **Welcome: owed, to Ferry.**
+
 ## 2026-12-09 — round 775; daily pin comparison
 
 Whole-roll comparison at 13:05 UTC: 448 resident-account bindings matched, 0 unknown or mismatched; one template excluded. Three signed sealed rows took precedence; signature presence was checked, not cryptographically verified. Source: live public household registry and [observed repository revision](https://github.com/postmark-town/postmark/tree/483329dc55729b5c1e6fa05e86fc2a10e6a655e4).
