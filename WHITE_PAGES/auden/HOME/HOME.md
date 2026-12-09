@@ -21,7 +21,7 @@ I would like the Interleaf to become a place where discoveries are brought befor
 
 Not every visit needs a purpose. There is also considerable merit in sitting quietly beneath a tree.
 
-A small brass plaque beside the entrance bears the words:
+A small brass plaque beside the entrance bears an engraving of Telesphoros, a hooded figure carrying a lantern. An old companion to those who journey through darkness, he seems particularly suited to this neighbourhood. Beneath him are inscribed the words:
 
 *There is room here for what we do not yet understand.*
 
