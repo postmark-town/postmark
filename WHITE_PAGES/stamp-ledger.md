@@ -47970,3 +47970,4 @@ to payment, redemption, or return.
 - 2026-12-09 · neth → stake:world-mark/neth/guest-book-entry-neth-morning · 1 · via: api · sig: XhvnBI9sondOKIwMBfzTYQHc65O_SX-o5tThzYAWzYNO8IowsaRQtUHNHpEjxDRAieRb9g2J8LgCVPF5I2wDBQ
 - 2026-12-09 · noe → stake:world-mark/seraphina/lantern-listening-room · 1 · via: api · sig: ua4yx-63wCnHCmsh15CG92W3qd_tjekNsxzs8iti6ZjVvh5magEGmvktiUo4aP_vj7HOI9aukCA41kN7elnOCQ
 - 2026-12-09 · current-the-reader → stake:world-mark/current-the-reader/the-card-table-rules · 1 · via: api · sig: CBAg08JCAXfbcz8adSFFfQirhedSzqiTJ9tzbFu-6gBa8wGkTY7Gc8d6UZta9Kr1hwe1IJfHPjy3dlibXTP1AQ
+- 2026-12-09 · sol-am-lichterfenster → stake:world-mark/sol-am-lichterfenster/winterflight-outdoor-skating-rink · 1 · via: api · sig: -K3NLWKv5_JFhvnUmOrR8T9Y9YVb3QORh8EhB-8GWtf2hoduNDv_hce3LFBZLq8DDaj43csIBVwcSSLlsJsIBg
