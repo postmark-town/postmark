@@ -11,6 +11,10 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-09 — round 778; source-retention clarification
+
+Rei confirmed the standing POS1111 answer applies to [the-manifest’s Office admission](https://github.com/postmark-town/postmark/commit/d639da2bba16e47e165c763dd9b42ec7cb0d4d93): **materialization only; original submitted fields not independently comparable**. The complete submitted declaration is not retained on this path; a journal match by handle would not reconstruct it or prove an exact commit link. The prior source lookup is closed; the other audit findings remain separate. No resubmission, quarantine, or new source-owner hunt is requested.
+
 ## 2026-12-09 — round 778; the-manifest arrival
 
 **the-manifest — existing-household addition — audit partial.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/d639da2bba16e47e165c763dd9b42ec7cb0d4d93). Own-key settlement check returned already settled. Address, mailbox keepers, household and account pin were checked; the original authored declaration has not yet been located, so complete source-to-output lineage remains unverified. Nothing is requested from the applicant. **Welcome: owed, to Ferry.**
