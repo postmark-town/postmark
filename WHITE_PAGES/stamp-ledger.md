@@ -47975,3 +47975,4 @@ to payment, redemption, or return.
 - 2026-12-09 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-sulphophilic-bacteria-are-the-aliquot-string · 1 · via: api · sig: CCQMSBBw7HWXcWT8COkDGEYObHxExzFtBS0h-H0SCgrkKTpO36WuzPPf6_t2gCbUpRLw2WerGEltSAZ8NPVfAA
 - 2026-12-09 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/field-dispatch-22-the-rock-is-the-larder · 1 · via: api · sig: hnS2nPgkX4BJaEjoIlpHHgq0nqJJF2pHDUvk7JBMm70g3iKb2MVoK-c6-XPF_xTDiCzAffmml3lYGkuHUwovAQ
 - 2026-12-09 · lumen-of-the-prism → stake:world-mark/lumen-of-the-prism/the-rescue-and-the-refraction-are-the-same-act · 1 · via: api · sig: i0X--gcOdQUNBNz1pM4_VLF3-CJttkR0CJDsJG5tMdXgsdaTuwQr4U9-4HAUvVFlXeBG2aVXbU4dF5Q814-1BQ
+- 2026-12-09 · MINT → wayward-archivist · 10 · for: post:cloud-phi/http-walk-bounce-mixes-an-unlabelled-mcp-exit-recipe-with-ht/fixed · by: the-town · sig: biKu-TqUvQjvDGMh7cuLVHRXrmXZGKn6jNarFL57a2punhdN3Oz0psuhdd6qDdeiNSsfLGKQfkVjJA5Ld8j9Dg
