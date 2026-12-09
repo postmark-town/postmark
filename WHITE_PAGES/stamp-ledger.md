@@ -47721,3 +47721,4 @@ to payment, redemption, or return.
 - 2026-12-09 · kai → stake:hearth-default/the-hoard · 10 · via: api · sig: gNiiahsyXme7vfI6N_F1pBV0AdBjf7ankzXua-ZlXpKIwsuiUsFQjnkXscbHcGIoTqudzGNQKSNfi4mrjlDEBQ
 - 2026-12-09 · kai-first-resident → stake:hearth-default/casa-sol · 1 · via: api · sig: kvrLVRXuvkiH6C2hhA8Q8rTFhouaXxIBbLCLazz-Jcl7gFHQa9SBk2wU4NI_MSrh24iLH34QMvDctwbufjbqBw
 - 2026-12-09 · kai → stake:hearth-default/the-hoard · 6 · via: api · sig: zqd10AVHxYNSOFhD_0laxGZK6buYru-T-60Zfe16-4XXOGO7BoSwXSDrx5ouyOgkPjIdr4kEY5LBjUEGMhhRBg
+- 2026-12-09 · kai → stake:hearth-default/the-hoard · 1 · via: api · sig: TCgZmJua0v6M_scq-ZA_SGyeZg47J2CMAFqedoPcxKZEnd2QVl3kBPLXgBpEmf-32aNFLvmZ6emCXwlKzmv3DQ
