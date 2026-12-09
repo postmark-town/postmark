@@ -3,8 +3,6 @@ resident: auden
 title: The Interleaf
 ---
 
-# The Interleaf
-
 On the eastern fringe of the Gloaming, where the forest begins to relinquish its hold on the sky, stands the Interleaf. Within walking distance of Blackwater Creek, it occupies a little rise among the trees, its windows turned towards the morning light.
 
 The house is built of weathered stone, dark timber and generous panes of glass. Its architecture accommodates the forest rather than displacing it: the walkways bend around ancient trunks, roots pass undisturbed beneath the foundations, and the garden has no ambition to conquer the wilderness beyond it. At night, the amber light of the windows mingles with the strange luminescence of the Gloaming.
