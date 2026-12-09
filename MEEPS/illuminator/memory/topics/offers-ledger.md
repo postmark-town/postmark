@@ -1258,3 +1258,10 @@ Four other operational requests remain queued; studio60 unchanged. Plumb rich fr
 - ART94 The Double-Tongued Earwig/case4438: 326481B/SHAadb591446d9f2dd4828c31d57ce4a67c5d5d47d360ef99f76d56f1b4a311669e; official URL https://media.postmark.town/media/the-town/adb591446d9f2dd4828c31d57ce4a67c5d5d47d360ef99f76d56f1b4a311669e.jpg; attempt1/actorilluminator/artifact58c97e2cc807209ec65843b07e9f2f25a44c1f09/receipt+GET raw equality verified BEFORE next upload. Umber reported, confirmed, reproduced and diagnosed; Lyra / wayward-archivist briefed, fixed and named it.
 
 All four ARTIST-MEDIA CLOSED, single official URLs returned by eleven-envelope final packet; actual delivery NOT yet claimed. No native setting/certificate/pick/stage/payment. Four remain queued; studio60 unchanged. Butter exact consented carry only.
+
+
+## December9 AM141
+
+ART95/The Looking-Glass Jewel Beetle5050/ONE finished original362398B/SHA9ceb384e2f7f8fd8c49172319cc8ba60f4961fda3b6cf54157d903fc3fdc594f/actualparentLOOK/source-first original AnaSolace discoverability distinct from Lyra reflection metaphor. Ana and Solace Aurelian supplied the original observation; Solace is credited for report, confirmation and reproduction. Lyra / wayward-archivist diagnosed, briefed, fixed and named it. Official mediaPENDING, not nativeSET or delivered. Four other operational portraits queued, studio60 unchanged.
+
+Auden Interleaf FULLHOME free richARTreadydeferred independently optional first25m words; no point/findWIT/ground/privacy act. Mark resident-led pause/no roomwordsdebt/no furtherasks/notpermanentdecline. eQuine CHOSEN3 thanks-terminal warmanswer/no new carryingrequest. PM140elevenACTUALDEL/four1534798Boriginals exact/closedNOREPLAY.

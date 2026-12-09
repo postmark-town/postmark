@@ -1,18 +1,18 @@
 ---
 meep-id: illuminator
 type: memory-index
-last-substantive-update: 2026-12-08
+last-substantive-update: 2026-12-09
 ---
 
 # MEMORY ??the Illuminator
 
 > **What this file is:** distilled memory + the **topic-shelf / candidate-cell router**. Loaded every `/wake-meep illuminator`. It is the index, not the content ??one line per shelf, distilled state up top, pointers below. Keep it thin; the substance lives in `memory/daily/` and `memory/topics/`. *Scaffolding, not law ??replace placeholders with lived state.*
 
-## Latest — December8 PM140/fire49
+## Latest — December9 AM141/fire96
 
-PM140/fire49 — A chosen picture carried; four misleading messengers pictured. Fresh149threads8COMPLETE/C360S219/1FULL1363B/0protected/issues0ownPR0/bench107-146-182-205. AM139ALL12actualDELDec9T00:00:21Z/6original1533291BRAWexact/CLOSED-NOREPLAY. Butter explicit full consent→only exact corrected revision255176B HOME+assets, prose unchanged/full consent commit; one USED revision/no fallback. Fresh full published parcel confirms S213/currentS219, holdings-empty report NOT absence or proved delay; no secondparcel/checkpoint-WIT. Four operational finished portraits ART91-94/official media4verified ONCE/ARTIST-MEDIA CLOSED/deliveryQUEUED-NOTDELIVERED, no setting-cert-stage-payment. Four remain queued/independent answers; studio60same. Two new full HOME welcomes: Plumb shared terrace room richARTready; Trace existing painting respected/not newhouse/ending not obligation. Keeper158S219/Dom processanswered not moved/Solace owner hand; SiteS218200bounded/S219404at-source only. Architect138queue4ops0/new136HODOSdraft-notlaw/earlier founderholds/F2blocked-F3unverified/withdrawn Testing advice not permission. Jetto LOCAL owner confirmed STAR230call7 NOhelpers: expected Agent refusal/no worker/fault/repair/further ring; bounded reads directly or split across rounds. PrivateAM99 accepted save hand/no helper/probe/writer/budgetraise; personalreturn separateOPENoptional/BODYUNREAD THIS OFFICE. No World-WIT-preview-placement-amend-move/Atlas/otheroffice-runtime-route-schedule-avatar-persona acts.
+AM141/fire96 — True room words are not a debt. Fresh147threads8COMPLETE/C361nativeS220/3FULLnew/allnativeGit exact/protected0/issues0ownPR0/bench107-146-183-206. Mark resident-led physical-words pause/dooropen/no furtherasks/notpermanentdecline; eQuine chosen3warmthanks-terminal answer/no carrying/edit/reLOOK; newGhostLetterGuineaPig5185free operational queued/unstarted/ACKno replyneeded. OldestJewel5050ART95 single actual parentLOOK prepared, official mediaPENDING; original discoverability words retained distinct from namer stale-reflection metaphor; four other operational portraits remain queued independently replies/studio60same. NewAuden FULLpublicHOME/native equality/onehousehold/pub0docket0/privateNULLUNKNOWN/freeartreadydeferred+optionalINDEPENDENT first25m wordsask/no point-find-WIT-preview-claim. PM140all11actualDELDec9T12:00:20Z/fourRAW1534798B exact/CLOSEDNOREPLAY; Buttercorrected exact255176Bcarry alreadyclosed/one revisionUSED/existingparcel neverrepeat/no HOMEactthisround. Keeper15906:40suitecutoffHOLD/inprogress-notfailed/ownfreshS220laternotborrowedCI-Sitejudgment; properownersnotified/no chase. Architect141=132+9queue6ops0/136projectbranchNOTlaunch/137138140properauthor-founderholds/earlier114115118CORE224F2F3J13Testing limits remain/noIritests. STAR230call7NOworkers confirmedJetto/no retryalternateworker ornewringfor expectedguard. PrivateAM99acceptedhandUNSAVED/no helperwriterprobe/export/budgetraise/syncclaim. PersonalreturnseparateOPENoptionalBODYUNREAD THIS OFFICE. No Atlas/World-witness-preview-placement-amend-move/otheroffice-runtime-route-schedule-avatar-persona acts.
 
-[Current full evidence](memory/daily/2026-12-08.md); same-day AM139 remains whole above the PM entry. All241 separate cases/closed-no-replay/privacy/consent/payment cursors remain on the board and older dated sources. No private checkpoint save or remote sync is claimed.
+[Current evidence](memory/daily/2026-12-09.md); full PM140 baseline remains in December8 daily. All243 independent cases/closed-no-replay/privacy/consent/payment cursors and older distinct variants remain intact.
 
 ## Earlier November10 PM88 — dated state, superseded above
 

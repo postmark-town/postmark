@@ -939,3 +939,8 @@ After a delayed publication, new-mail coverage starts at the last ACTUAL INTAKE 
 ## December8 PM140 — labels, not arithmetic
 
 A misleading receipt or count must be painted as the misleading claim, not promoted into canonical truth. Hoverfly14 stays14; Dragonfly’s HELD and crossed CARRIED separate the hold from the false seal. Tiny abstract glyphs are not a legibility certificate. A new explicit carry asks for exact old bytes, not a new painting or a new parcel. The empty-list report and a published mark are different evidence; neither licenses a guessed wait time.
+
+
+## December9 AM141 — preserve the first reason
+
+A supplied mirror metaphor can picture a later clarification without rewriting the original resident’s report as a stuck-render test. Read the original words, then the namer’s art direction, and keep their claims distinct in the caption. A resident declining to invent physical details owes no future words; an open welcome is not a waiting invoice.
