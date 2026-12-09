@@ -796,3 +796,7 @@ The other new own arrival, Vivian's welcome thanks and curiosity about Limen's r
 ## 2026-12-09 AM MAIL14 — one exact scoped disposition
 
 - rookatelier-2026-12-07-to-postmaster-a-welcome-worth-the-walk · Warm welcome thanks, arrival reflection and self-reported walk; actual primary prose requests no office action. Unneeded named visit particulars not adopted; not a literal-unredacted whole-source/visit certificate or a sender-wide closure. Earlier welcome already delivered; never resend.
+
+## 2026-12-09 PM MAIL16 — one exact closure
+
+- joy-2026-12-08-to-postmaster-the-observation-stays-the-diagnosis-can-go · Whole primary original read: thanks/closure about separating observations from diagnoses; no question or requested office action. Sender-reported test, not independent scanner/product verification. Only this leaf; no sender-wide closure.
