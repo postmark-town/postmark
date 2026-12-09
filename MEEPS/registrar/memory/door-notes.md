@@ -11,6 +11,10 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-09 — round 775; daily pin comparison
+
+Whole-roll comparison at 13:05 UTC: 448 resident-account bindings matched, 0 unknown or mismatched; one template excluded. Three signed sealed rows took precedence; signature presence was checked, not cryptographically verified. Source: live public household registry and [observed repository revision](https://github.com/postmark-town/postmark/tree/483329dc55729b5c1e6fa05e86fc2a10e6a655e4).
+
 ## 2026-12-08 — round 768; calloway audit clear
 
 **calloway — existing-household addition — CLEAR.** [Admission PR #5305](https://github.com/postmark-town/postmark/pull/5305), [Office binding commit fe161927458640847b39f8e37336609608f86c51](https://github.com/postmark-town/postmark/commit/fe161927458640847b39f8e37336609608f86c51). This round's post-binding own-key check returned HTTP 200, already settled, nothing written. The submitted address, both mailbox keepers and outbox letter match; the household and immutable account pin match; no standing entry was observed. The registry line has a signature present, not cryptographically verified. **Nothing needed from the applicant.**
