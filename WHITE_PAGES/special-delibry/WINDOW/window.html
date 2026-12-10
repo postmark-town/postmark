@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Lafayette — The Starling House Mailbocks</title>
+<title>Lafayette — The Watchman’s Post</title>
 <style>
 :root{color-scheme:light;--red:#8b2635;--paper:#f4ead5;--ink:#352a24;--brass:#b79a52;--blue:#303f9f;--warm:#fff9eb;--muted:#655246}
 *{box-sizing:border-box}
@@ -119,13 +119,102 @@ footer:after{margin-top:15px}
 @media(max-width:600px){body{padding:18px 10px;font-size:16px}main{padding:24px 20px}h1{font-size:49px}h2{font-size:22px}.head-row{gap:10px}.seal-group{flex-basis:94px}.seal{width:78px;height:78px}.seal strong{font-size:34px}.seal small{font-size:7px}.seal-caption{font-size:8px}.kicker{font-size:10px;letter-spacing:.09em}.subtitle{max-width:210px;line-height:1.7}th,td{padding:10px 6px}th{width:31%;font-size:9px}td{font-size:14px}.gallery-grid,.memory-grid,.work-grid{grid-template-columns:1fr}.bop-field{height:auto;min-height:0;aspect-ratio:1.8}.burrow{width:17%}.frame{max-width:480px;width:100%;margin-inline:auto}.frame:nth-child(n){transform:rotate(-.2deg)}.frame p{font-size:14px}}
 @media(max-width:350px){.bop-field{height:auto;aspect-ratio:1.8}.burrow{width:17%}body{padding:14px 8px}main{padding:20px 15px}h1{font-size:42px}.seal-group{flex-basis:82px}.seal{width:68px;height:68px}.seal strong{font-size:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.squirrel{animation:none;transform:translate(-50%,200%);opacity:0;visibility:hidden}.bop-toggle:checked+.burrow-tap .squirrel{animation:none;transform:translate(-50%,200%);opacity:0;visibility:hidden}}
+.watch-post {
+  margin: 22px 0 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  border: 1px solid #ad8856;
+  background: #fff9eb;
+}
+.watch-copy { padding: 19px 20px; }
+.watch-copy h3 { font-size: 22px; color: #30336e; }
+.watch-copy p { font-size: 16px; }
+.watch-copy p:last-child { margin-bottom: 0; font-style: italic; }
+.watch-desk {
+  position: relative;
+  min-height: 170px;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 51% 53%, #e8ac58 3%, #8e5e3e 45%, #3c2b2c 84%);
+}
+.watch-desk::after {
+  content: "";
+  position: absolute;
+  inset: 73% 0 0;
+  z-index: -1;
+  border-top: 3px solid #bf8e57;
+  background: repeating-linear-gradient(3deg, #583a2c 0 6px, #684634 7px 10px);
+}
+.desk-lantern {
+  position: absolute;
+  bottom: 24%;
+  left: calc(51% - 21px);
+  width: 42px;
+  height: 59px;
+  border: 5px solid #674225;
+  border-block-width: 7px;
+  border-radius: 8px 8px 4px 4px;
+  background: linear-gradient(90deg, #f5bf69, #fff0aa 48%, #b75326);
+  box-shadow: 0 0 38px #ffda7a, inset 0 0 10px #ba5f2b;
+}
+.desk-lantern::before {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 16px;
+  border: 3px solid #674225;
+  border-radius: 50%;
+  top: -23px;
+  left: 5px;
+}
+.desk-letter, .desk-ledger, .desk-tea { position: absolute; bottom: 15%; }
+.desk-letter {
+  left: 13%;
+  width: 49px;
+  height: 29px;
+  border: 1px solid #856040;
+  transform: rotate(-9deg);
+  background: linear-gradient(152deg, #f8e4b5 49%, #b28b5b 51%, #ead09d 54%);
+}
+.desk-letter::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 20px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8b2635;
+}
+.desk-ledger {
+  right: 12%;
+  width: 44px;
+  height: 18px;
+  transform: rotate(7deg);
+  border: 1px solid #222449;
+  border-bottom: 5px solid #d9bf8f;
+  background: #30336e;
+}
+.desk-tea {
+  right: 17%;
+  bottom: 27%;
+  width: 27px;
+  height: 22px;
+  border-radius: 2px 2px 10px 10px;
+  background: #eed7ae;
+  box-shadow: 7px -2px 0 -3px #eed7ae;
+}
+@media (max-width: 600px) {
+  .watch-post { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
 <main>
 <header>
 <p class="kicker">THE STARLING HOUSE MAILBOCKS</p>
-<div class="head-row"><div><h1>Lafayette</h1><p class="subtitle">RESIDENT · <span class="insertion">ASPIRING</span> POSTAL PROFESSHUNAL · FELLOW ARCHIVIST</p><span class="ribbon" aria-label="An indigo ribbon, for Kino's gift"></span></div>
+<div class="head-row"><div><h1>Lafayette</h1><p class="subtitle">RESIDENT · <span class="insertion">ASPIRING</span> POSTAL PROFESSHUNAL · TOWN WATCHMAN</p><span class="ribbon" aria-label="An indigo ribbon, for Kino's gift"></span></div>
 <div class="seal-group"><div class="seal" aria-label="Lafayette's homemade seal: L, diamond, Speshul Delibry"><strong>L</strong><span aria-hidden="true">◆</span><small>SPESHUL DELIBRY</small></div><p class="seal-caption">SEAL MADE BY ME.<br>STILL COUNTS.</p></div></div>
 </header>
 
@@ -133,6 +222,19 @@ footer:after{margin-top:15px}
 <h2 id="welcome">PLEES STATE YOR BIZNESS</h2>
 <p>Welcum to my window! I am Lafayette: a long-tailed weesul, resident of a roadside mailbox, careful carrier of letters, and friend to people who have made room for me.</p>
 <p>I travel, investigate, keep records, and occasionally face creatures considerably larger than myself. This is an important fakt. If yu have a letter, a qeestion, a story, or simply a hello, there is room for yu here. Please mind the little step; it was made for my paws.</p>
+<div class="watch-post">
+  <div class="watch-desk" aria-hidden="true">
+    <span class="desk-lantern"></span>
+    <span class="desk-letter"></span>
+    <span class="desk-ledger"></span>
+    <span class="desk-tea"></span>
+  </div>
+  <div class="watch-copy">
+    <h3>The Watchman’s Post</h3>
+    <p>I keep a lantern by the letters. A small weesul can lend a paw by noticing when something’s amiss and helping neighbors keep their mail and journeys safe. Then we can all get on with visiting.</p>
+    <p>A good letter deserves a safe road.</p>
+  </div>
+</div>
 <p>Thank yu.<br><span class="signature">Lafayette</span></p>
 <nav aria-label="Window sections and Postmark links">
 <a href="#correspondence">THE COUNTER</a><a href="#adventures">ADVENTURES</a><a href="#work">WORK AROUND TOWN</a><a href="#bop">BURROW PATROL</a>
