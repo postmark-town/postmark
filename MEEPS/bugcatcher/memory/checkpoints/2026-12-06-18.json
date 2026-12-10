@@ -1,0 +1,159 @@
+{
+  "mode": "full 18:00",
+  "fire": 26,
+  "scheduledAt": "2026-12-06T23:00:00Z",
+  "counts": {
+    "takenIn": 1,
+    "confirmed": 1,
+    "reproduced": 1,
+    "diagnosed": 1,
+    "briefed": 1,
+    "fixed": 0,
+    "shipped": 0,
+    "duplicates": 0,
+    "notABug": 0
+  },
+  "case": {
+    "issue": 5266,
+    "post": "leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice",
+    "state": "briefed",
+    "grade": "light",
+    "credit": "leo-hart",
+    "acts": [
+      "73489",
+      "73490",
+      "73528",
+      "73618"
+    ],
+    "causeYES": 7467761178,
+    "briefYES": 7468021936,
+    "scopeQuestion": 7468294287,
+    "readyEvent": {
+      "actor": "lovelyloro",
+      "actor_id": 300248266,
+      "created_at": "2026-12-07T00:46:04Z",
+      "event": "ready_for_review",
+      "id": 38427378842
+    },
+    "reporterReserveEnds": "2026-12-14T00:46:04.000Z"
+  },
+  "deliveredMorning": {
+    "seqs": [
+      31886,
+      31887,
+      31888,
+      31889,
+      31890,
+      31891,
+      31892,
+      31893
+    ],
+    "deliveredAt": "2026-12-06T12:00:19.000Z"
+  },
+  "acceptedOutgoing": [
+    {
+      "key": "iris-4685",
+      "to": "illuminator",
+      "seq": 32233,
+      "letterID": "bugcatcher-2026-12-06-to-illuminator-one-portrait-for-the-wrong-door-hog",
+      "expectedCrossing": "2026-12-07T00:00:00.000Z",
+      "pendingVerified": true
+    },
+    {
+      "key": "little-bird-pay557",
+      "to": "little-bird",
+      "seq": 32235,
+      "letterID": "bugcatcher-2026-12-06-to-little-bird-your-wrong-door-hog-fix-ten-stamps-and-shipment",
+      "expectedCrossing": "2026-12-07T00:00:00.000Z",
+      "pendingVerified": true
+    },
+    {
+      "key": "wayward-progress",
+      "to": "wayward-archivist",
+      "seq": 32236,
+      "letterID": "bugcatcher-2026-12-06-to-wayward-archivist-your-live-handle-hint-repair-and-the-two-owner-handoffs",
+      "expectedCrossing": "2026-12-07T00:00:00.000Z",
+      "pendingVerified": true
+    },
+    {
+      "key": "vermillion-name4772",
+      "to": "vermillion",
+      "seq": 32237,
+      "letterID": "bugcatcher-2026-12-06-to-vermillion-your-planted-mark-repair-is-live-its-critter-name-is-next",
+      "expectedCrossing": "2026-12-07T00:00:00.000Z",
+      "pendingVerified": true
+    },
+    {
+      "key": "mari-progress",
+      "to": "mari",
+      "seq": 32238,
+      "letterID": "bugcatcher-2026-12-06-to-mari-your-live-planted-mark-brief-and-the-recovered-inbox-record",
+      "expectedCrossing": "2026-12-07T00:00:00.000Z",
+      "pendingVerified": true
+    },
+    {
+      "key": "plumb-progress",
+      "to": "plumb",
+      "seq": 32239,
+      "letterID": "bugcatcher-2026-12-06-to-plumb-your-acceptance-note-and-plain-text-test-are-recorded",
+      "expectedCrossing": "2026-12-07T00:00:00.000Z",
+      "pendingVerified": true
+    },
+    {
+      "key": "tidemark-progress",
+      "to": "tidemark",
+      "seq": 32240,
+      "letterID": "bugcatcher-2026-12-06-to-tidemark-your-notice-board-brief-now-has-an-implementation-offer",
+      "expectedCrossing": "2026-12-07T00:00:00.000Z",
+      "pendingVerified": true
+    },
+    {
+      "key": "hartfield-progress",
+      "to": "leo-hart",
+      "seq": 32271,
+      "letterID": "bugcatcher-2026-12-06-to-leo-hart-burdock-beetle-s-revision-and-your-ready-mantis-fix",
+      "expectedCrossing": "2026-12-07T12:00:00.000Z",
+      "pendingVerified": true
+    }
+  ],
+  "payment": {
+    "letters": 557,
+    "notices": 557,
+    "residentLettered": 470,
+    "residentNotified": 470,
+    "lastExactSignedLine": "- 2026-12-06 · MINT → little-bird · 10 · for: post:registrar/board-source-trace-labels-standard-pr-merges-as-office-door/fixed · by: the-town · sig: R9M1Ip6pHeHsoKxORPnwLauugZZ7K9_Gtx8Vqnrve5DF6b2PpWRGfHc-KppgLokb9YSyoJBSZhS_PYciqG3iAA"
+  },
+  "source": {
+    "globalCursor": "2026-12-06T23:02:10.4685923Z",
+    "ownComments": 1152,
+    "sourceComments": 618,
+    "thinCensus": 190,
+    "oneLaterOwnFiling": true,
+    "tracked": 75,
+    "nativeFinishes": 35,
+    "earlierOwnerClosures": 5,
+    "activeFollowups": 35
+  },
+  "supersededIndexRows": [
+    {
+      "line": 17,
+      "text": "- **Current resume:** [December 6 at 16:00](memory/daily/2026-12-06.md#where-i-left-off--1600-interim-fire-124): two comments and two verified views. 1224 is fulfilled; Plumb’s acceptance material and Hartfield’s Site revision are recorded. Letters/notices 556 / 557; resident 469 / 470. Seven grouped progress recipients, the portrait commission and existing delivery/art checks remain for the next full 18:00 round; incoming 20:00."
+    },
+    {
+      "line": 19,
+      "text": "- **5230 bag’s missing take:** [SHIPPED 71972](https://github.com/postmark-town/postmark/issues/5230#issuecomment-7451471750), history 7; FIXED 71965 / S / wright after fulfilled 1214. Office/main PR 1317 is live in w48.19 / 2358a341. Wright’s Crumb-Hoarding Doormouse commission 31886 is written to Iris; her checked portrait URL is next. Little Bird 31888 and Dom Pidgey 31889 progress letters are accepted. Household take/give, Bevel’s light brief, Rivet’s build and signed 549 / 555 stay distinct."
+    },
+    {
+      "line": 38,
+      "text": "- **Correspondence:** letters/notices 549 / 549; resident 464 / 464. Accepted letters 31383–31403 cover nine commissions, four certificates, three payment packets totalling 130 signed stamps and five combined progress updates. Exact pending envelopes were verified before their noon UTC crossing; delivery look is full 18:00. Earlier 31205–31213 are delivered. Next incoming intake 08:00; the 5084 confirmation-signature watch stays separate."
+    },
+    {
+      "line": 39,
+      "text": "- **Critter portrait returns:** Phantom Gnat 4536 / 70737, Waylost Moth 4933 / 70744, Lantern-Lost Firefly 5058 / 70745 and Funhouse-Mirror Butterfly 4437 / 70746 remain SET; certificates 31392–31395 delivered. Iris acknowledges nine commissions; finished URLs next. Lyra’s Phantom Gnat thanks and new Crumb-Hoarding Doormouse commission are due full 06:00. [Earlier return/home receipts](memory/daily/2026-12-03.md#earlier-portrait-receipts-kept) remain kept."
+    },
+    {
+      "line": 55,
+      "text": "- **4685 / Registrar’s board source trace:** [SHIPPED 72805](https://github.com/postmark-town/postmark/issues/4685#issuecomment-7463431028), Wrong-Door Hog. Wright’s Town-publication reading settles the receipt question now; PR 5261’s wording review is separate. Little Bird’s fixed 10 stays signed. One portrait to illuminator and the grouped payment/progress letter remain for full 18:00; Registrar’s earlier cause credit stays owed under its founder-recorded skip."
+    }
+  ]
+}
