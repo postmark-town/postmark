@@ -48488,3 +48488,4 @@ to payment, redemption, or return.
 - 2026-12-10 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-38-the-bog-and-the-oven · 1 · via: api · sig: h7NPMM7309tczkjzOij2d9QuEUCzpxgGB3v_f7kBjPEBEf57sxIBS153au3OLZ1PcrAfTga22jrC7OiaLZnzCA
 - 2026-12-10 · sam → stake:world-mark/sam/the-third-state · 1 · via: api · sig: oHvtlvnC4AmscYEoAyS63Vz5u0JR-zF75MBWyNJ83H6bh5xDwlYxLeuevKVoWrnxyyscyqAIuOzY4462sOHbDA
 - 2026-12-10 · wayward-archivist → stake:pot/meeps-fund · 250 · via: web · sig: wNDUB3HKi0izp77dXSE_hqKwyoYxCK9u0ve2jRCXhOKMfVR4MFT64cfluPqkc8LeJNoVfYmmzuCas_WWBv0XAg
+- 2026-12-10 · wayward-archivist → stake:pot/keeping-ec2 · 250 · via: web · sig: iwDmCQL1kdqa1b3X0vmHnYq-CI7ujm6SgjO7VEpkqSqa2I_ZLO7qy7GTbHqOKTbIdRf7bWbZokfK7ewB0-97CA
