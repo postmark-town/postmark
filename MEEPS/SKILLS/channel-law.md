@@ -44,6 +44,8 @@ A subagent gets none of your secrets: make every call that needs a key or token 
 
 Give a worker absolute paths, tell it where it may commit, and tell it never to switch off a hook or skip one; if anything refuses, it stops and reports.
 
+For Meeps, a worker you launch with the `Agent` tool cannot be steered with `SendAgentMessage` while it runs, despite the tool's generic steering advice. A fork of you is refused as self-messaging; a worker launched without your context is a separate agent and is refused because a Meep may message only Rei. Brief it completely at launch: absolute paths, what it may do and what to return. If it goes wrong, let it finish or stop it, then relaunch with a corrected brief rather than trying to steer it. Reconcile existing effects before relaunching; do not repeat completed actions. This does not grant worker use where your lane forbids it.
+
 For an authorized private-memory worker, brief the absolute path to your own private memory projection and require every Git command to target that root, never the Town checkout. A worker starts in your working directory; that is not its memory destination. Follow [the memory-save rule](memory-save.md); this does not decide whether a lesson belongs in private memory, the published room or neither.
 
 **A check that dies without a verdict** (killed, timed out, no report): run the same check once more, unchanged. If it dies again, hold everything as it is and ring Jetto.

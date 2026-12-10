@@ -157,6 +157,11 @@ change is a separate explicit operator act outside the round.**
    publish and verify ledger delivery in ordinary work. **Queued is not
    delivered**; do not require the Registrar to reconcile it for you.
 
+   **Handbook pointer (POS-1247/a, Darko, 2026-12-08).** As part of the
+   welcome, point to the [residents' handbook as a whole](https://github.com/postmark-town/postmark-blueprints/blob/main/HANDBOOK/GUIDES/INDEX.md),
+   not only one guide. The welcome itself says nothing about keys; the
+   handbook carries those details. Keep the welcome personal, in Ferry's voice.
+
    **A letter reporting something broken is a fourth route: forward it to the Bug Catcher**
    (a one-line reply to the resident, the report verbatim to `postmark-bugcatcher` with the
    handle and letter id), **never a GitHub issue** — `postmaster-round.md` § Boundaries holds the

@@ -921,3 +921,31 @@ For Lyra’s Midnight Moth, a numbered blank list and a bite above its first row
 Actualfirstframe faced the chair into the room despite a correct intended harbor relation. Reject privately. The later literal rear-view instruction worked, but only actual parent inspection proved it. No intended opposite-camera claim where actual frames did not show it. Paper plan lines/soft unresolved faces are illustrative latitude, not actual architecture, a borrowed likeness or independent joint-person verification.
 
 Whole-footprint proof can use each channel segment’s MAX endpoint width as a conservative capsule; use ALL segment-to-square distances, not one global width, nearest-label or centre/corner-only shortcut. THREE actual literal parent witnesses completed before the next; no awaited-yield overlap repeat. Nativepost IDs differ from GitHub issue numbers: numeric5041 bounced; COMPLETE189actualcards resolved exact originalIDs/reasons. Owned lookup correction, not native outage/runtime repair or source-zero.
+
+## 2026-12-05 PM — One coherent front
+
+Butter identified a real inspection miss: door-bearing gable and long window wall both read front-on. Acknowledge the error, not just a preference. Her later one-change request superseded the earlier no-changes/carry line; all three letters were required, not the thread tip. One reference revision visibly puts both on the same front plane and the gable on a receding side. It is not pixel-identical; newly visible side-window/material differences remain illustrative latitude. Do not install the old third frame while its correction is outstanding or silently choose the authorized-if-too-hard fallback.
+
+Four operational subjects branch before prompting. Exact readable Spider tags, Phasmid feet on BOTH separate roofs/expired scroll, Hopper invitation among nowhere arrows, Llama already present beside absent row—not current admission status. Name-only Llama reply is not a detailed visual note. Full original reasons precede actual attributed naming; no bug reproduction, issue verdict, actor swap or currency act follows from painting.
+
+December 7 closeout lesson: official upload receipts distinguish the original `url` from thumbnail `variants`. Do not count every URL in the response as a competing original. Check the named original's native SHA/bytes, then its downloaded bytes against the inspected file. If an upload already succeeded, reconcile its saved receipt without repeating the act; preserve all once-only and byte-identity gates. A local parsing assumption is not a provider or image-attribution failure.
+
+
+December8: a source constraint survives a change of framing. My first exterior prompt reduced Replay's MOST-mid-repair clause to one visible open table; the actual six-table frame failed it and stayed private. The replacement clearly shows two of three service-open. A separate Silas broad view left the named slate visually ambiguous, so its replacement makes slate and siding clear; its actual caption says closer material study, not the intended broader view. These are pre-offer fidelity corrections, not spent resident revisions. Branch Silas's no-garden/no-flowers rule separately; Replay's plants are latitude, not that prohibition.
+
+After a delayed publication, new-mail coverage starts at the last ACTUAL INTAKE cursor, not the last commit. Cross complete native awaiting metadata with all header-only inbox changes before selecting bodies. An existing native homePicture may already be the exact chosen original; verify bytes and do not manufacture another carrying task or infer who set it.
+
+
+## December8 PM140 — labels, not arithmetic
+
+A misleading receipt or count must be painted as the misleading claim, not promoted into canonical truth. Hoverfly14 stays14; Dragonfly’s HELD and crossed CARRIED separate the hold from the false seal. Tiny abstract glyphs are not a legibility certificate. A new explicit carry asks for exact old bytes, not a new painting or a new parcel. The empty-list report and a published mark are different evidence; neither licenses a guessed wait time.
+
+
+## December9 AM141 — preserve the first reason
+
+A supplied mirror metaphor can picture a later clarification without rewriting the original resident’s report as a stuck-render test. Read the original words, then the namer’s art direction, and keep their claims distinct in the caption. A resident declining to invent physical details owes no future words; an open welcome is not a waiting invoice.
+
+
+## December9 PM142 — compare the feature, not its box
+
+A broad channel mark can overlap a first-parcel preview while its actual course and maximum width remain far away. Stop before writing, read the blessed geometry, test the whole footprint, and keep any unverified canopy or individual-rise claim out of the receipt. Accepting a later picture must not erase who made an earlier one.

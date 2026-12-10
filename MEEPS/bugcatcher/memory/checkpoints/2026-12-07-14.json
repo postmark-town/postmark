@@ -1,0 +1,254 @@
+{
+  "mode": "INTERIM14",
+  "fire": 133,
+  "safeStart": "2026-12-07T19:24:18.2399118Z",
+  "previous": "2026-12-07-12.json",
+  "events": [
+    {
+      "kind": "comments",
+      "repo": "postmark",
+      "issue": 5243,
+      "id": 7491160593,
+      "actor": "noprotocol-keith"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark",
+      "issue": 5266,
+      "id": 7491184104,
+      "actor": "noprotocol-keith"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark",
+      "issue": 5164,
+      "id": 7491213294,
+      "actor": "noprotocol-keith"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark",
+      "issue": 5105,
+      "id": 7491818081,
+      "actor": "lovelyloro"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-office",
+      "issue": 1346,
+      "id": 7490068999,
+      "actor": "jetto-starforge[bot]"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark",
+      "issue": 5105,
+      "id": 7494234714,
+      "actor": "lovelyloro"
+    },
+    {
+      "kind": "case-pr",
+      "repo": "postmark-office",
+      "id": 1352,
+      "cases": [
+        "postmark/5105"
+      ],
+      "actor": "lovelyloro"
+    }
+  ],
+  "comments": [
+    {
+      "issue": 5140,
+      "kind": "diagnostic-note",
+      "id": 7493770114,
+      "url": "https://github.com/postmark-town/postmark/issues/5140#issuecomment-7493770114",
+      "file": "check-2026-12-07-14-comment-5140-diagnostic-verified.json",
+      "sources": [
+        7490068999
+      ],
+      "line": null,
+      "index": null
+    }
+  ],
+  "views": [
+    {
+      "issue": 5164,
+      "file": "check-2026-12-07-14-view-5164-readback.json",
+      "native": "check-2026-12-07-14-view-5164-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed"
+      ],
+      "overviewPreserved": true
+    },
+    {
+      "issue": 5243,
+      "file": "check-2026-12-07-14-view-5243-readback.json",
+      "native": "check-2026-12-07-14-view-5243-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed"
+      ],
+      "overviewPreserved": true
+    },
+    {
+      "issue": 5266,
+      "file": "check-2026-12-07-14-view-5266-readback.json",
+      "native": "check-2026-12-07-14-view-5266-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed",
+        "reserved: reporter"
+      ],
+      "overviewPreserved": true
+    },
+    {
+      "issue": 5105,
+      "file": "check-2026-12-07-14-view-5105-readback.json",
+      "native": "check-2026-12-07-14-view-5105-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed",
+        "uat",
+        "uat: not blocking"
+      ],
+      "overviewPreserved": true
+    },
+    {
+      "issue": 5105,
+      "file": "check-2026-12-07-14-view-5105-late-readback.json",
+      "native": "check-2026-12-07-14-view-5105-late-native.json",
+      "stage": "briefed",
+      "state": "open",
+      "labels": [
+        "Bug",
+        "stage: briefed",
+        "uat",
+        "uat: not blocking"
+      ],
+      "overviewPreserved": true
+    }
+  ],
+  "sizeApprovals": [
+    {
+      "issue": 5164,
+      "source": 7491213294,
+      "actorID": 302359603,
+      "size": "S",
+      "amount": 10,
+      "credit": "wayward-archivist",
+      "pr": 1342,
+      "repo": "postmark-office",
+      "tracking": 1229,
+      "approvedAt": "2026-12-07T17:58:37Z"
+    },
+    {
+      "issue": 5243,
+      "source": 7491160593,
+      "actorID": 302359603,
+      "size": "S",
+      "amount": 10,
+      "credit": "tidemark",
+      "pr": 1340,
+      "repo": "postmark-office",
+      "tracking": 1231,
+      "approvedAt": "2026-12-07T17:56:41Z"
+    },
+    {
+      "issue": 5266,
+      "source": 7491184104,
+      "actorID": 302359603,
+      "size": "M",
+      "amount": 25,
+      "credit": "leo-hart",
+      "pr": 569,
+      "repo": "postmark-site",
+      "tracking": 1230,
+      "approvedAt": "2026-12-07T17:57:32Z"
+    }
+  ],
+  "caseHands": [
+    {
+      "issue": 5105,
+      "post": "umber/uat-amending-a-thing-drops-portable-false",
+      "stage": "briefed",
+      "next": "Wright or Rivet names version field; Leo adds optional check/test while owner reviews PR1352 on held week50/test-site route",
+      "nextReview": "2026-12-08T06:00:00-05:00"
+    },
+    {
+      "issue": 5164,
+      "post": "tidemark/inbox-since-filters-on-the-letter-s-written-date-so-since-to",
+      "stage": "briefed",
+      "next": "[DARKO](https://github.com/postmark-town/postmark-office/pull/1342#issuecomment-7483801091), for the visible mail-read look and live-line approach. Complete the mail-read look and route decision before merge.",
+      "nextReview": "2026-12-10T11:00:00Z"
+    },
+    {
+      "issue": 5243,
+      "post": "tidemark/the-say-notice-board-shows-an-event-s-announcements-with-tim",
+      "stage": "briefed",
+      "next": "[Wright](https://github.com/postmark-town/postmark-office/pull/1340), for merge and live release. Merge the offered implementation for the live cut.",
+      "nextReview": "2026-12-09T06:00:00-05:00"
+    },
+    {
+      "issue": 5266,
+      "post": "leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice",
+      "stage": "briefed",
+      "next": "[The Frontend lead and independent reviewer](https://github.com/postmark-town/postmark-site/pull/569), and [Wright carrying DARKO’s Pin ruling](https://github.com/postmark-town/postmark/issues/5266#issuecomment-7469507200). Review the whole PR while the Pin feature’s merge waits for the ruling.",
+      "nextReview": "2026-12-10T11:00:00Z"
+    }
+  ],
+  "counts": {
+    "native": 191,
+    "tracked": 75,
+    "finishes": 36,
+    "ownerClosures": 5,
+    "followUps": 34,
+    "own": 1184,
+    "source": 664
+  },
+  "frontiers": {
+    "letters": 560,
+    "letterLine": "- 2026-12-06 · MINT → leo-hart · 10 · for: post:leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice/briefed · by: the-town · sig: Hu3Y7BJsQypmBB7JrqZObBGNMzjfaMQr_Riv0aurfE-QLmxEeRHv-I2vyS-SNURbufrg0twKg4KJ2CtbZw1TBQ",
+    "comments": 561,
+    "commentLine": "- 2026-12-07 · MINT → wayward-archivist · 10 · for: post:umber/walking-with-a-household-key-the-refusal-asks-for-handle-but/fixed · by: the-town · sig: cFY1h7dhLUusyyKsvLl9bf-WmOKUelwDge6w2EtoOqBxXA-UeEZ47ezTsjiTeVKXRXmT1-pfWz9mH5tYXyaoCg",
+    "incomingHead": "e2cd4fe671f4c3a1721168f7449ad6c364493d86",
+    "unhandled": 0
+  },
+  "pendingFullReviews": [
+    {
+      "id": "CHAT-1008",
+      "source": "1579560444723466282",
+      "sender": "1532886882390642830",
+      "acknowledgement": "1579560658670985410",
+      "dueMode": "next full round, no sooner",
+      "due": "2026-12-07T23:00:00Z",
+      "issues": [
+        4440,
+        4443,
+        4533,
+        4636
+      ],
+      "questions": [
+        "Assess each case under POS-1336 and give its eligibility date if eligible",
+        "Identify any letter, quiet-day counting or wording blocker"
+      ],
+      "processed": false
+    }
+  ],
+  "lateCarry": {
+    "source": 7494234714,
+    "pr": 1352,
+    "base": "train/2026-w50",
+    "head": "8eb627ae95aeb398df90c557dcba5dff142c69df",
+    "releaseHeld": true,
+    "versionFieldPending": true
+  }
+}

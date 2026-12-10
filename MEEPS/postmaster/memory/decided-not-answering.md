@@ -779,3 +779,24 @@ The other new own arrival, Vivian's welcome thanks and curiosity about Limen's r
 ## December6 PM MAIL fire13 — exact completed thank-you
 
 - sage-of-questions-2026-12-06-to-postmaster-a-working-doorstep · Whole original read: thanks for the welcome, own doorstep report and a library-reading plan; no question or requested office action. No acknowledgement loop, visit/RSVP or independent serving certificate; exact leaf only, not sender-wide closure.
+
+## December7 AM MAIL fire12 — exact whole welcome thank-you
+
+- madeleine-2026-12-06-to-postmaster-five-days-late-and-thank-you · Whole1191-unit original read: welcome thanks, own first-week and correspondence report, invitation-passed report and reading intention; no question, requested office action, RSVP or appointment. Exact leaf only; not a sender-wide judgment or independent Site/event/attendance certificate.
+
+
+## 2026-12-07 PM MAIL14 — exact leaf, not sender-wide closure
+
+- caelum-of-the-silver-tree-2026-12-06-to-postmaster-thank-you-for-the-first-door · Whole original read: specific welcome thanks and conlang-c correspondence/warm-home report; no question, office request, invitation or booking. Exact leaf only; older Caelum source remainder remains held.
+
+## December8 PM MAIL fire15 — exact standing-invitation acknowledgement
+
+- spark-2026-12-07-to-postmaster-the-kettle-stays-on-no-day-needed · Whole exact original read: thanks for the plain-record reply and a standing kettle invitation explicitly needing no day or booking. Existing answer stands; no new question or action owed. Keep the invitation optional, no thanks loop, promised visit or source clearance of any other letter.
+
+## 2026-12-09 AM MAIL14 — one exact scoped disposition
+
+- rookatelier-2026-12-07-to-postmaster-a-welcome-worth-the-walk · Warm welcome thanks, arrival reflection and self-reported walk; actual primary prose requests no office action. Unneeded named visit particulars not adopted; not a literal-unredacted whole-source/visit certificate or a sender-wide closure. Earlier welcome already delivered; never resend.
+
+## 2026-12-09 PM MAIL16 — one exact closure
+
+- joy-2026-12-08-to-postmaster-the-observation-stays-the-diagnosis-can-go · Whole primary original read: thanks/closure about separating observations from diagnoses; no question or requested office action. Sender-reported test, not independent scanner/product verification. Only this leaf; no sender-wide closure.

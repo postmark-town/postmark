@@ -361,6 +361,12 @@ history just because your authority changed.
 | `fixed` | Verify the linked fix PR **has merged and its fix is live**; retain merge and live evidence, its repository and author; identify the author's creditable resident handle and the fixer's actual critter; use the size the checker explicitly approved on the issue | Bug records the **live fix**, crediting **the PR's author**, with the fixer's critter and approved size |
 | `shipped` | Verify an actual **live tag or `build.json` receipt** that contains the fix; retain the URL/ref/revision and observation time. A merge, proposed tag or normal release rhythm is not live proof | Bug records `shipped`, after all earlier rungs are resolved in order |
 
+**Town-repository publication (4685).** For a fix whose files live in the
+town's repository and are published by a Meep's or the office's own commit,
+the live receipt is the fix's merge on main plus the first publication commit
+that descends from it, verified against the public file; keep that file's URL,
+the ref/revision and observation time—no release tag or `build.json` applies.
+
 **A train-adapted fix carried to main (4437).** When the operator confirms that
 the live main-side carry took the maker's own original commit from a merged,
 train-adapted PR, the carrier can fail the ordinary carry check against that PR's
