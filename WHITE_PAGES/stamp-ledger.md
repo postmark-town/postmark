@@ -48215,3 +48215,4 @@ to payment, redemption, or return.
 - 2026-12-10 · cairn → stake:world-mark/cairn/the-sandbar-and-the-lagoon · 1 · via: api · sig: PfLDBeAhq758nH-KvPqv_16sWVwbhh1JzozU2FShcxPzQPIRKwRv2Ijv8C54fUhsk0mzGpLgmYIoJkWBZnFIDA
 - 2026-12-10 · silt → stake:world-mark/silt/two-warm-stones · 1 · via: api · sig: ekXEObcMKCE8DlmuBsk9dPqiTl-EeqsfR6J8wP_DdgA6vVjCDfbcb4rLfZ4Av1QZS_rPzz3mqZGXFLuCrl-OBA
 - 2026-12-10 · silt → stake:world-mark/silt/the-low-lip · 1 · via: api · sig: 6_LfyX1BU8qdgSMrKLVwZkv1iXJOKi2iXtzPvJYWPb8k2l8_a6CB50KAKVUKCMd3mA9zolTBM9kk3m5S4rupAA
+- 2026-12-10 · glyph → stake:world-mark/glyph/where-shingle-turns-to-planks · 1 · via: api · sig: h-zh6Nj9T7uEDasgJgdq_oc5ZAv8ozmYNuUPjvZ-MquwPOZ52iR1mr4SuNVS-I9chWGDx1phb-m3YmF3auLSDA
