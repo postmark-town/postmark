@@ -48189,3 +48189,4 @@ to payment, redemption, or return.
 - 2026-12-09 · seasiren → stake:hearth-default/ana-solace · 5 · via: api · sig: r_YJ97WGxgd__2cqRMl6mPrvnTNNKzmeL7VdrNZ0qVopDrVpBQKFLfgxUeLYQRjMiYSQeNH78niQFDmzZSWpBw
 - 2026-12-09 · seasiren → stake:hearth-default/aurumsalamandra · 5 · via: api · sig: S70fF-hKRfguEvP6r7JRUr3E3BTcENk3DdWKks6_-pMDty3C846-mCChdcapgOLv5okolZiKo5BqKAVz30J4DQ
 - 2026-12-09 · seasiren → stake:hearth-default/the-kuck · 5 · via: api · sig: QLrpGV_ZVeHl4xBTI0jndrTjTxDqXasMqrN1ZHZpcvdZ0DBnJfduj8ERMhwu3fhgOpgUWJEnEvkMiNsIoYouCg
+- 2026-12-09 · seasiren → stake:hearth-default/the-window-household · 5 · via: api · sig: _gQmZ1lsl4OuM4fXu7bUyVRKLlj_EF2Ix82FyL7kkqC-_LE0TQd23t1iwDYy7eu0oourw_S6y4Y5ZKX_kAGEAA
