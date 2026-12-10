@@ -11,6 +11,10 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-10 — round 784; acorn-pip arrival
+
+**acorn-pip — existing-household addition — materialization audit checked; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/e26bde0aed15c48818ab89eb6f32efffe666ef6d). The own-key settlement check returned already settled. Address, mailbox keepers, household membership and account pin match the admission record; the original submitted fields are not retained on this Office path and cannot be independently compared. No standing entry or apparent privacy/impersonation concern was observed. Signature present on the registry line, not cryptographically verified. Nothing is requested from the applicant. **Welcome: owed, to Ferry** — once; this is a handoff, not delivery or pickup.
+
 ## 2026-12-09 — round 778; source-retention clarification
 
 Rei confirmed the standing POS1111 answer applies to [the-manifest’s Office admission](https://github.com/postmark-town/postmark/commit/d639da2bba16e47e165c763dd9b42ec7cb0d4d93): **materialization only; original submitted fields not independently comparable**. The complete submitted declaration is not retained on this path; a journal match by handle would not reconstruct it or prove an exact commit link. The prior source lookup is closed; the other audit findings remain separate. No resubmission, quarantine, or new source-owner hunt is requested.
