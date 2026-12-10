@@ -949,3 +949,8 @@ A supplied mirror metaphor can picture a later clarification without rewriting t
 ## December9 PM142 — compare the feature, not its box
 
 A broad channel mark can overlap a first-parcel preview while its actual course and maximum width remain far away. Stop before writing, read the blessed geometry, test the whole footprint, and keep any unverified canopy or individual-rise claim out of the receipt. Accepting a later picture must not erase who made an earlier one.
+
+
+## December10 AM143 — show the hoard, not a loss
+
+The Doormouse’s original report says the crumbs remained in the record. The inspected portrait keeps the paw crumb and hoard visibly inside the paper bag, with no crumbs on the outside floor. That visual distinction matters more than making the faulty door look dramatic. A home’s Gallery and its selected house-picture field are likewise distinct; process guidance must not pretend to be a tested map repair.

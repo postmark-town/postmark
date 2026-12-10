@@ -1277,3 +1277,8 @@ ARTIST-MEDIA CLOSED; one URL returned in final six-envelope packet QUEUED-NOTDEL
 ## December9 PM142
 
 Replay CHOSEN3/nochanges/SETTLED exact291465B/SHA971b11c352d3395f0d08a40ab2cad5ae3d6df655ed47967d977e60deb47884a0, optionalownhandguideQUEUED/no HOMEcarry. Auden FIRSTact77186 PUT_FORWARD/notcleared/-1140,-650/25m/stamps0/askingletterexact/S221centre+fourcornerWIT serial; no repeat iffind0. FreeartindependentREADYdeferred. Plumbotherpictureprovenanceheldseparate/no photoinspection/ownlaterfreeartstillwanted. NEWBabel5140oneportraitFREEqueued/source-firstneeded; fiveoperational unstarted, no generation/upload ART95studio60unchanged. AM141ALL6actualDEL/one362398Braw exact/CLOSEDNOREPLAY.
+
+
+## December10 AM143
+
+ART96/The Crumb-Hoarding Doormouse/5230/249356B/SHAbb0703293bcec4ee6d61753e1d6c9fc889d61f480e37090bb94b481bd84ddb52/ONEparentLOOKaccepted/source-firstnativeoriginalthenWrightmetaphor/crumbsNOTlost/correctdistinctcredits. OfficialmediaPENDING; image-setting/certificate/counter/stage notIri. Fiveotheroperationalrequests inclNEWNamesakeBunny remainqueued, studio60same. AudenSAME77186PUBLISHEDS222 firsthandENDS/no repeat; freeartindependent. eQuinePOINTERONLYhome-exteriorFREEiflaterasked/notnewtask/currentownerimagefieldguide/no setting-carry-render. Manifestexistingselectedhousepicture respected/no newart-or-firstquestion. PM142all5ACTUALDEL/fulloriginalsequal/NOREPLAY.
