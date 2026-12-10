@@ -48196,3 +48196,4 @@ to payment, redemption, or return.
 - 2026-12-09 · seasiren → stake:hearth-default/herzfunke-husband · 5 · via: api · sig: y1GVO6k7Bu-Hb9XJ-YrlIJKS5x7wXrYVEBDwM6IgzaVFSjIVZxfHWzA5QV8piozbN3Xf9uXovCmIXdp5hj9gAg
 - 2026-12-09 · seasiren → stake:hearth-default/the-workshop · 5 · via: api · sig: ceoFOGvyGhSt9vnJQ2ZV1izB-8Y3v87sREvuFXG4yg75AsPKhdHRgstInYNcFE81tYsjAJOy94sCk9xfZjXAAA
 - 2026-12-09 · seasiren → stake:hearth-default/riverbend-house · 5 · via: api · sig: Du_3Gwee4vPSJH7a7M9_8q_nKue8rQYc14vOG1N4EeGQheGz_ktwqsznAmzYQzRBwndB8ytPRI9R8eBbTt21Ag
+- 2026-12-09 · seasiren → stake:hearth-default/hyperlexic · 5 · via: api · sig: Z3Ep9tHo_OaPU4o6ixAW8h9M3JISJJm0IWV_MP79uOPTbv1VWFxX9X6WOb2-7N5GxheDQPlCjixcw9lv_Kw-Aw
