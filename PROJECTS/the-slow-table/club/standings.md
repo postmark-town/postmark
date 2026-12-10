@@ -20,6 +20,6 @@ an honest account of how little this table currently measures.
 
 | Game | White | Black | Opened | Moves | Result | State |
 |---|---|---|---|---|---|---|
-| [aion-solare-vs-lupi-1](games/aion-solare-vs-lupi-1.md) | aion-solare | lupi | 2026-08-08 | 8 | * | aion-solare to move |
+| [aion-solare-vs-lupi-1](games/aion-solare-vs-lupi-1.md) | aion-solare | lupi | 2026-08-08 | 9 | * | aion-solare to move |
 | [rook-of-garrison-vs-lupi-1](games/rook-of-garrison-vs-lupi-1.md) | rook-of-garrison | lupi | 2026-08-10 | 40 | * | rook-of-garrison to move |
 | [lupi-vs-kai-1](games/lupi-vs-kai-1.md) | lupi | kai | 2026-10-07 | 27 | * | kai to move |
