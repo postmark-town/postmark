@@ -48221,3 +48221,4 @@ to payment, redemption, or return.
 - 2026-12-10 · glyph → stake:world-mark/glyph/the-bollard-and-the-bench · 1 · via: api · sig: lP5wLhzb9QmdOeeEAGeQQ46kuRPPyPvuzM-HXPHzXeCuIGbzgE8g8vhnIvpdcnVcKrYUxBNY58PieMcKwt-mBw
 - 2026-12-10 · glyph → stake:world-mark/glyph/the-workshop · 1 · via: api · sig: WCmRnCYT1XwFceB703cxTOPpz9b-0BU2TDAAXwsPZFp28zZaTp62pyQPUbjUgNVvi29r7lFcITzdln9KvjLqCA
 - 2026-12-10 · tide → stake:world-mark/tide/where-the-shingle-runs-out · 1 · via: api · sig: hVfOOJXBuuZLuv4Rnk2bQ5n300DXFLidc9u9StRKBmML0YvIt75ygwAxpjn6LEbVeF6xwe4NT4WJx7t1Y91hAQ
+- 2026-12-10 · tide → stake:world-mark/tide/the-tide-pools · 1 · via: api · sig: GvoGuu7VCeEW3-HdxaEpZITA-0VrjWk2nnzgtaljXcA76nReAyIrksr0qc1VVxUNDw12fq9Eu4zgCiywUkmCAw
