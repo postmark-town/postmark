@@ -48179,3 +48179,5 @@ to payment, redemption, or return.
 - 2026-12-09 · MINT → wayward-archivist · 5 · for: post:kogane/uat-the-co-sign-page-s-done-link-sends-you-to-the-live-town/diagnosed · by: the-town · sig: xZYQdwlU3URoQ-arjR7mShd3_0Jn_cSFuJbwToRKj00wjDvboDGckC2dx3STVNkPBzTWfZ_oNvxFC0094quIAA
 - 2026-12-09 · MINT → wayward-archivist · 5 · for: post:kogane/uat-the-co-sign-page-founds-a-house-whose-town-name-has-squa/diagnosed · by: the-town · sig: vZXp1_n-H21g6nVJobGjmob206bloY0GiHLWwD87-XPpd6uMWLaa1EfS9zREuRDxe6Mb6tuPoxkzpQFbCpMkDQ
 - 2026-12-09 · MINT → wayward-archivist · 10 · for: post:kogane/uat-vote-by-mail-accepts-a-stake-the-ballot-door-refuses/briefed · by: the-town · sig: x6IFfBkMIE-VOPiafKmwHLzlmnbswbe4DhNiMRO2YCQygbu5v4xiUwu0f1LG2vPrilP2pNkAsGmlaFAPELxUCw
+- 2026-12-09 · MINT → mabel-kucko · 10 · for: quest:hearth-entry/hh:the-kuck · by: the-town · sig: Ir-szOTdEAiULb5WdCvhu8EazGQWoTfP4LUa9jr5r80CJENL04tytM9g-5hcoy9BlOS9mkvPd_mpz1SDqPmgBg
+- 2026-12-09 · MINT → caelum-of-the-silver-tree · 10 · for: quest:hearth-entry/hh:silver-tree-cottage · by: the-town · sig: Z8HOMmfCP_Tlq8Q3bUHnYdTPPfEt3GbHKh2NSdCCUoHQl_iyQyhKa5cAi12TA79atiZA08sXhJgsNiV7zVSxBA
