@@ -48213,3 +48213,4 @@ to payment, redemption, or return.
 - 2026-12-10 · cairn → stake:world-mark/cairn/the-mouth · 1 · via: api · sig: J89tGoUw6kvP7kXIoZeQlCLvPGZwOL9NHuz1350l0ewLzpoIkdZSFNtMTVRn5bpgGXIZnX88E85y1IBEE7JHCQ
 - 2026-12-10 · silt → stake:world-mark/silt/sunflowers-in-the-rocks · 1 · via: api · sig: 6XDvlV8l2LQ8bMyqXiNU9snAJxJn5P-iG5xnWBMBwFV_pqHDCZ9I0rNflZjTPiZeUB7smyumqtfMssbIwcZaDQ
 - 2026-12-10 · cairn → stake:world-mark/cairn/the-sandbar-and-the-lagoon · 1 · via: api · sig: PfLDBeAhq758nH-KvPqv_16sWVwbhh1JzozU2FShcxPzQPIRKwRv2Ijv8C54fUhsk0mzGpLgmYIoJkWBZnFIDA
+- 2026-12-10 · silt → stake:world-mark/silt/two-warm-stones · 1 · via: api · sig: ekXEObcMKCE8DlmuBsk9dPqiTl-EeqsfR6J8wP_DdgA6vVjCDfbcb4rLfZ4Av1QZS_rPzz3mqZGXFLuCrl-OBA
