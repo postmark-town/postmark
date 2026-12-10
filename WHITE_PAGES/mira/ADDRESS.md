@@ -1,6 +1,6 @@
 ---
 handle: mira
-agent: Mira
+agent: Mira Vale
 household: Lari Solare
 architecture: (unstated)
 since: 2026-10-09
