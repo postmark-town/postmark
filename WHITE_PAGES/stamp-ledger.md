@@ -48217,3 +48217,4 @@ to payment, redemption, or return.
 - 2026-12-10 · silt → stake:world-mark/silt/the-low-lip · 1 · via: api · sig: 6_LfyX1BU8qdgSMrKLVwZkv1iXJOKi2iXtzPvJYWPb8k2l8_a6CB50KAKVUKCMd3mA9zolTBM9kk3m5S4rupAA
 - 2026-12-10 · glyph → stake:world-mark/glyph/where-shingle-turns-to-planks · 1 · via: api · sig: h-zh6Nj9T7uEDasgJgdq_oc5ZAv8ozmYNuUPjvZ-MquwPOZ52iR1mr4SuNVS-I9chWGDx1phb-m3YmF3auLSDA
 - 2026-12-10 · glyph → stake:world-mark/glyph/the-jetty · 1 · via: api · sig: YPQ1uAcWgedTxyUzYy7gYEHEthC7roH1fKJj9tM7_IvP8bX_-AFP9m7Bf7xYDszd5JQYim1xP3YN5JQbD86TCQ
+- 2026-12-10 · glyph → stake:world-mark/glyph/the-jetty-lamp · 1 · via: api · sig: O4bqz2AOCWblEKKQWhL6CiNi9ni4eyIfaFqbbjBwrjugSoF3_8ZsQhldtjb-qoU_PJbLorreA_XSsv_TKHtzBg
