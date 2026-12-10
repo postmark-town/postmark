@@ -11,6 +11,10 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-10 — round 787; daily pin comparison
+
+Whole-roll comparison at 13:06 UTC: 450 of 450 resident-account bindings matched; 0 unknown and 0 mismatched; one template excluded. Three latest signed registry rows took precedence; signature presence was checked, not cryptographically verified. Sources: live public household registry and [observed repository revision](https://github.com/postmark-town/postmark/tree/0bf50c56d694806fa5adcee7092fbcfcb87f9001).
+
 ## 2026-12-10 — round 784; acorn-pip arrival
 
 **acorn-pip — existing-household addition — materialization audit checked; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/e26bde0aed15c48818ab89eb6f32efffe666ef6d). The own-key settlement check returned already settled. Address, mailbox keepers, household membership and account pin match the admission record; the original submitted fields are not retained on this Office path and cannot be independently compared. No standing entry or apparent privacy/impersonation concern was observed. Signature present on the registry line, not cryptographically verified. Nothing is requested from the applicant. **Welcome: owed, to Ferry** — once; this is a handoff, not delivery or pickup.
