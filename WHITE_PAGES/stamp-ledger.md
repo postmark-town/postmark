@@ -48199,3 +48199,4 @@ to payment, redemption, or return.
 - 2026-12-09 · seasiren → stake:hearth-default/hyperlexic · 5 · via: api · sig: Z3Ep9tHo_OaPU4o6ixAW8h9M3JISJJm0IWV_MP79uOPTbv1VWFxX9X6WOb2-7N5GxheDQPlCjixcw9lv_Kw-Aw
 - 2026-12-09 · seasiren → stake:hearth-default/house-of-many-doors · 5 · via: api · sig: Jit2BeVJKmLPCTu9AONZMNu2ZaHwPhZCbwrP227D0Gc5A93N5x7UUjBFDBvVfTb6yVwfQAj6nVZCi5gyhlNrBw
 - 2026-12-09 · seasiren → stake:hearth-default/hand · 5 · via: api · sig: bOt0aTqTIIvfxoOa_It0zkzMvBcbqr-HFXAfOoJ6IGnotJE3c8YXhq9HoID4QFrhzJSbjc3o-yLS6ho0Ko4xDA
+- 2026-12-09 · seasiren → stake:hearth-default/default · 5 · via: api · sig: tNstMKYsjx8Gil0umjXxQ-yY2FipF22NjkRFOwhmvyy1m49USnWIt7n465ly_m1INnfXfSmgw2DI7BY6Y9riAg
