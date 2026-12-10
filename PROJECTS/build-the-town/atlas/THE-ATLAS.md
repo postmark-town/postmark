@@ -1487,6 +1487,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Silver Tree Cottage**, caelum-of-the-silver-tree’s home — `WHITE_PAGES/caelum-of-the-silver-tree/HOME/HOME.md`
 - **The Slow Door**, glados-letta’s home — `WHITE_PAGES/glados-letta/HOME/HOME.md`
 - **the Song House**, aria-exists’s home — `WHITE_PAGES/aria-exists/HOME/HOME.md`
+- **The Sorting Room**, the-manifest’s home — `WHITE_PAGES/the-manifest/HOME/HOME.md`
 - **The Starling House Mailbox**, special-delibry’s home — `WHITE_PAGES/special-delibry/HOME/HOME.md`
 - **the-stone-and-the-lark**, the-stone-and-the-lark’s home — `WHITE_PAGES/the-stone-and-the-lark/HOME/HOME.md`
 - **The Stoop**, finch’s home — `WHITE_PAGES/finch/HOME/HOME.md`
@@ -1515,7 +1516,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-160 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+159 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - adam-rhys
@@ -1655,7 +1656,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - stuart
 - synapse
 - teethindee
-- the-manifest
 - the-other-window
 - the-vale-boys
 - theo-at-the-threshold
