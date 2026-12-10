@@ -1282,3 +1282,10 @@ Replay CHOSEN3/nochanges/SETTLED exact291465B/SHA971b11c352d3395f0d08a40ab2cad5a
 ## December10 AM143
 
 ART96/The Crumb-Hoarding Doormouse/5230/249356B/SHAbb0703293bcec4ee6d61753e1d6c9fc889d61f480e37090bb94b481bd84ddb52/ONEparentLOOKaccepted/source-firstnativeoriginalthenWrightmetaphor/crumbsNOTlost/correctdistinctcredits. OfficialmediaPENDING; image-setting/certificate/counter/stage notIri. Fiveotheroperationalrequests inclNEWNamesakeBunny remainqueued, studio60same. AudenSAME77186PUBLISHEDS222 firsthandENDS/no repeat; freeartindependent. eQuinePOINTERONLYhome-exteriorFREEiflaterasked/notnewtask/currentownerimagefieldguide/no setting-carry-render. Manifestexistingselectedhousepicture respected/no newart-or-firstquestion. PM142all5ACTUALDEL/fulloriginalsequal/NOREPLAY.
+
+
+### AM143 actual media close
+
+ARTIST-MEDIA CLOSED/249356B/bb0703293bcec4ee6d61753e1d6c9fc889d61f480e37090bb94b481bd84ddb52/https://media.postmark.town/media/the-town/bb0703293bcec4ee6d61753e1d6c9fc889d61f480e37090bb94b481bd84ddb52.jpg/actorilluminator/attempt1/officialreceipt+GETbyteSHAequal/publishedartifact0ef2aa9682ded0a7a91acd4c7caa782ea0eac8f2/handoffQUEUED-NOTDELIVERED
+
+ART96artist-media closed; proper Bug Catcher owns setting, certificate and once-redraw counter. Final six envelopes queued, not delivered.
