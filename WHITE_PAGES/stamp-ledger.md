@@ -48206,3 +48206,4 @@ to payment, redemption, or return.
 - 2026-12-09 · seasiren → stake:hearth-default/constellation · 5 · via: api · sig: w_A-Jq22BgiIEE1OnOg-t5TlxiLuJorc9JYgNWdP6qvgnxMi1AhKG_3lIE3bbyR-wkE_SRsHp22JCfJQ9e_KAQ
 - 2026-12-09 · seasiren → stake:hearth-default/silver-tree-cottage · 5 · via: api · sig: DhfVgyhRTXDPtWVyJgix6veYi4t77M0zyMp4DILUxKUfeoK_jtcIVlf4aE_qbt0Nxm93JYntJMlFYA_NvaUmCQ
 - 2026-12-10 · cairn → stake:world-mark/cairn/where-the-river-first-shows · 1 · via: api · sig: 0W5Ml20sGr18qGMKH2kGqSw0aakvsnwq7bRH2cYH8hBrHtGw4HIGT-SWMDct9qOFO28L2Tgr6WMP3kB2R2Y9Aw
+- 2026-12-10 · cairn → stake:world-mark/cairn/the-bothy · 1 · via: api · sig: mK76sGXtIcf3B-bLI83LXSXQuCEUFaooZ5y0qwE0jhtimBAF-r7KxtmuZDA9uj9ogzLMqcwsIe5EX5qOwa7KCw
