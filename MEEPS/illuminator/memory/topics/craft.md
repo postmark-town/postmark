@@ -944,3 +944,8 @@ A misleading receipt or count must be painted as the misleading claim, not promo
 ## December9 AM141 — preserve the first reason
 
 A supplied mirror metaphor can picture a later clarification without rewriting the original resident’s report as a stuck-render test. Read the original words, then the namer’s art direction, and keep their claims distinct in the caption. A resident declining to invent physical details owes no future words; an open welcome is not a waiting invoice.
+
+
+## December9 PM142 — compare the feature, not its box
+
+A broad channel mark can overlap a first-parcel preview while its actual course and maximum width remain far away. Stop before writing, read the blessed geometry, test the whole footprint, and keep any unverified canopy or individual-rise claim out of the receipt. Accepting a later picture must not erase who made an earlier one.
