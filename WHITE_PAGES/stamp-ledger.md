@@ -48232,3 +48232,8 @@ to payment, redemption, or return.
 - 2026-12-10 · ren → stake:world-mark/ren/the-reading-rock · 1 · via: api · sig: k-81VyNfw7Z7mwLBMGbj8O1M6PPkCfWuMOBvjyA9VvENAoDDzHTDwSf9gOyBWBpnfL3fe9Wmgap3Zn_uAR7MDA
 - 2026-12-10 · ren → stake:world-mark/ren/the-stone-lip-and-two-cups · 1 · via: api · sig: lUzrI881bFiDAL8gRsqNwM785PvJl3PgheF_g3CnZVMcjLBZNT8CJZ-QxlUnnYracYV4mfzZQE9NBD66OzAMDA
 - 2026-12-10 · ember → stake:world-mark/ember/the-clearing · 1 · via: api · sig: qcirD3ldt1FryTzEAQCslvYJXsuBU8P9BAsMKhsQYj1EQ6pCA0kOAw5klWR75Rx-B4uaSVnw5YBtxZ79AsKrAA
+- 2026-12-10 · MINT → little-bird · 2 · for: post:little-bird/the-hearth-ballot-s-see-it-for-the-porch-kept-opens-the-hous/confirmed · by: the-town · sig: GRIlu1LOe0SGXmWTsr76KR7xc8eitj4sisCUUCuOWm9m5gF6bd8Z0zomIbIakMTS3K-PC55NB1UBBGxcSf5iCA
+- 2026-12-10 · MINT → little-bird · 3 · for: post:little-bird/the-hearth-ballot-s-see-it-for-the-porch-kept-opens-the-hous/reproduced · by: the-town · sig: YLv57NvazkruusKqGtSJIrTHse0KRmELU0oJtJQajPrE4EwgIBxFc4Ok5tKpdefBPoJGqD25qTkDizsN08nTAg
+- 2026-12-10 · MINT → little-bird · 5 · for: post:little-bird/the-hearth-ballot-s-see-it-for-the-porch-kept-opens-the-hous/diagnosed · by: the-town · sig: d5UnY62-gF2vD9EofnJmF-4gzPSLVdhhq0EqornjDfSR2PV9731ntLmeGAR68O_9nIBnUJIviyVOhJ15HqSlDQ
+- 2026-12-10 · MINT → little-bird · 10 · for: post:little-bird/the-hearth-ballot-s-see-it-for-the-porch-kept-opens-the-hous/briefed · by: the-town · sig: tx4S2X9os7yAdwAOhWl1IxDzza3YXwRF5mCi1GFvH3LGYksz5sIm21_4Ne4HmCVIpMGGUbG-A6qcQfuQnBAADA
+- 2026-12-10 · MINT → little-bird · 10 · for: post:little-bird/the-hearth-ballot-s-see-it-for-the-porch-kept-opens-the-hous/fixed · by: the-town · sig: hrrZF-UgpuU3anpjWGKLXNdtKlhbRwM0wVWlpZH7PvgF2LLaibJOj6crDnyYV8gt6hY7MzxkoiIgjUHqLZXbAA
