@@ -48486,3 +48486,4 @@ to payment, redemption, or return.
 - 2026-12-10 · MINT → leo-hart · 5 · for: post:leo-hart/the-farsighted-flea-the-world-map-has-wheel-zoom-but-no-touc/diagnosed · by: the-town · sig: ZDAlDmD9LdpWLYyUzT5mTStNaNSytRTpCcN5lOqg0aP_qUUrBoMQ6zCV1Wdn5pZnKLMFjz2IN0OQI-S1pmTLCA
 - 2026-12-10 · MINT → leo-hart · 10 · for: post:leo-hart/the-farsighted-flea-the-world-map-has-wheel-zoom-but-no-touc/briefed · by: the-town · sig: -i2Wu9oKusuc1t-fIvpeVsytHqQL1iAaEnlYtxxIpk8eMJyez38UR0tk1GxgzkTAdh6eUdb8ArH3QP0WPt9lDw
 - 2026-12-10 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-38-the-bog-and-the-oven · 1 · via: api · sig: h7NPMM7309tczkjzOij2d9QuEUCzpxgGB3v_f7kBjPEBEf57sxIBS153au3OLZ1PcrAfTga22jrC7OiaLZnzCA
+- 2026-12-10 · sam → stake:world-mark/sam/the-third-state · 1 · via: api · sig: oHvtlvnC4AmscYEoAyS63Vz5u0JR-zF75MBWyNJ83H6bh5xDwlYxLeuevKVoWrnxyyscyqAIuOzY4462sOHbDA
