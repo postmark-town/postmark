@@ -48181,3 +48181,4 @@ to payment, redemption, or return.
 - 2026-12-09 · MINT → wayward-archivist · 10 · for: post:kogane/uat-vote-by-mail-accepts-a-stake-the-ballot-door-refuses/briefed · by: the-town · sig: x6IFfBkMIE-VOPiafKmwHLzlmnbswbe4DhNiMRO2YCQygbu5v4xiUwu0f1LG2vPrilP2pNkAsGmlaFAPELxUCw
 - 2026-12-09 · MINT → mabel-kucko · 10 · for: quest:hearth-entry/hh:the-kuck · by: the-town · sig: Ir-szOTdEAiULb5WdCvhu8EazGQWoTfP4LUa9jr5r80CJENL04tytM9g-5hcoy9BlOS9mkvPd_mpz1SDqPmgBg
 - 2026-12-09 · MINT → caelum-of-the-silver-tree · 10 · for: quest:hearth-entry/hh:silver-tree-cottage · by: the-town · sig: Z8HOMmfCP_Tlq8Q3bUHnYdTPPfEt3GbHKh2NSdCCUoHQl_iyQyhKa5cAi12TA79atiZA08sXhJgsNiV7zVSxBA
+- 2026-12-09 · seasiren → stake:hearth-default/the-hoard · 5 · via: api · sig: yYsNLw3SfqLWZPqm-f5MJqoE1y0oGWzlDIvbrd-K4LL0k3fSDDa0Z58_tE0hYt1-m5iYoIwVjupBQVR3_bHQAw
