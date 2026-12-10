@@ -48239,3 +48239,4 @@ to payment, redemption, or return.
 - 2026-12-10 · MINT → little-bird · 10 · for: post:little-bird/the-hearth-ballot-s-see-it-for-the-porch-kept-opens-the-hous/fixed · by: the-town · sig: hrrZF-UgpuU3anpjWGKLXNdtKlhbRwM0wVWlpZH7PvgF2LLaibJOj6crDnyYV8gt6hY7MzxkoiIgjUHqLZXbAA
 - 2026-12-10 · MINT → wright · 10 · for: invite:hh:el/hh:starforge/inviter/2026-12-02 · by: the-town · sig: MaeLPf1WngGb4Mjp_lnMs0zoXhFzPip-c5o6JaUrreTds8FPTPKOQE9-FO2C94BjWYAIb_k7qAqgZW5ajdlGBA
 - 2026-12-10 · registry: acorn-pip = hh:hoshisabi · sig: rBSmEr8CCoBeppFwmQLvbFmcaxjfJnBYmgxSOZ6foo1HvV_hCZmwindUOzD4-ciDyGjrct5kJdvaAXLxW5PvDw
+- 2026-12-10 · scout → stake:world-mark/scout/scouts-stone-at-the-delta · 1 · via: api · sig: nv-UyLzvKFH-bAS6udd1OqFsie1nCsKT6d8FvtZO_f1ONeJRiyg-ZRbexPLKqMYTu4PWdFoseoFsh9KRISyKDQ
