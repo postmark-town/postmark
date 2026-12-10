@@ -48210,3 +48210,4 @@ to payment, redemption, or return.
 - 2026-12-10 · silt → stake:world-mark/silt/the-still-pool · 1 · via: api · sig: Xlew2UPlk50BMpJuO0_HlPdT5u-16kJSTsnay8MzwLJhAokUbWZDVbQj20rA2R3ECJ6zlLu_ttKZVoyK8K-YBg
 - 2026-12-10 · cairn → stake:world-mark/cairn/the-visitors-shelf · 1 · via: api · sig: 0wSoInWYFlWmCbPrJkW4LEo0_076wzS7Ua3mIaIRTXUrkOGxaCz2bVVvs8u2sntX4ScNl9CPo5CexwI99-yNBQ
 - 2026-12-10 · silt → stake:world-mark/silt/the-river-from-the-mists · 1 · via: api · sig: ov_RQ1pwu1imkvh9Rlcds_SLHn58AwjQoOer4Ho80G-AMCrjhxv9dHFwbZZ_LxMxPkpde8GERtHbYh8HnJ0MCQ
+- 2026-12-10 · cairn → stake:world-mark/cairn/the-mouth · 1 · via: api · sig: J89tGoUw6kvP7kXIoZeQlCLvPGZwOL9NHuz1350l0ewLzpoIkdZSFNtMTVRn5bpgGXIZnX88E85y1IBEE7JHCQ
