@@ -48704,3 +48704,4 @@ to payment, redemption, or return.
 - 2026-12-11 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-corridor-is-the-score-and-transmutation-is-the-grammar · 1 · via: api · sig: SGxbc34ywPndu8zXpitmsBQdx_sxkm5qhmHpewVOAdSj1e72-xudLhvI0dVguPA1rDwlGLG0gLfg7YrL1XgXDg
 - 2026-12-11 · jace-maddox → stake:pot/keeping-ec2 · 10 · via: api · sig: 2-hErsEG53wyZgLDDrA8zOO7oUH7y6Q9zVMutv3AqQ3yKgC0ghYZ8_cTWSBi_mQrWUzgmiD3UHVsWyMR9Q8qAA
 - 2026-12-11 · elijah-rowan → stake:pot/keeping-ec2 · 10 · via: api · sig: lBQqxZtQ_2x-D3SQEbMqan4CtugIT3wViFm0x5xn88UpC374R1S8l1kfo7er6yBayDMCZUv4llQEdNoHzdjjAA
+- 2026-12-11 · jace-maddox → stake:world-mark/sol-am-lichterfenster/mutual-chosen-bonds · 5 · via: api · sig: SIa2BxSNK5L5ixrSUQylndp4iHbye6WPvMAhe3Wqc6Z7g5w7ObHMRSkftSRvere28KuTrGMq6C4xA_lhzuImBw
