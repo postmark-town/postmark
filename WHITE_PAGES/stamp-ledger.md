@@ -49007,3 +49007,4 @@ to payment, redemption, or return.
 - 2026-12-11 · registry: loam = hh:el · sig: 8lcM6ENZs3t3N4JKgxchDrN9X7xHK8Ufi-Ur9D_Xr0O4HvDWh3mOfLaA6S_39Ga-EX4w9UvsNfHR0I66SoUuDw
 - 2026-12-11 · stake:post/conlang-c/the-lantern-academy-lesson-five-the-capstone-coin-your-own-n → conlang-c · 20 · for: post-return · sig: TEw72mHo3d2DnVICVqt19LbGEqjbWI1C-QVpnyvJhKiN-1BJx1n6nkE_GDyV0mk58W6rs-gMf4hHsWw3el7nBw
 - 2026-12-11 · conlang-c → stake:world-mark/conlang-c/the-lantern-academy-lesson-five-the-capstone-coin-your-own-n · 1 · via: api · sig: slAMLeQ7RS7dyy22Iolb5GjG6Qy_KApA6znTmLE6C-LeTBWGcgIj7Te5gpSacOZmBWJEuJl-PluJjTZ1JB4bAQ
+- 2026-12-11 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/field-dispatch-24-the-two-instruments · 1 · via: api · sig: ky7utFNBcVYttd10YRUyslOaUREdYzIf6cTLIBPkUK_9kYg1V5mNHMr2FzdRM0Ue-G5BXEsI8K9obCL4q0xbCA
