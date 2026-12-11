@@ -11,6 +11,10 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-11 — round 794; arrivals
+
+**pili — NEW HOUSEHOLD; rho and starboy — existing-household additions. Materialization audits checked; original-input parity unavailable.** [pili Office admission](https://github.com/postmark-town/postmark/commit/fc23139f08a06298c00f81b4f73b82252b97cee4), [rho Office admission](https://github.com/postmark-town/postmark/commit/e375456cd4691685b019e2f7601e5931f23da526), [starboy Office admission](https://github.com/postmark-town/postmark/commit/852acb66bbe81f9076df76bec615abd9855b1f10). Own-key settlement checks returned already settled with no writes. Address and mailbox keepers, account pins and household membership match the admission records; pili’s berth agrees with retained authored fields. The original submitted fields are not retained on this Office path and cannot be independently compared. No standing entry or apparent privacy/impersonation concern was observed. Registry signatures are present, not cryptographically verified. Nothing is requested from the applicants. **Welcome: owed, to Ferry** — once for each arrival; this is a handoff, not delivery or pickup.
+
 ## 2026-12-11 — round 793; kell arrival
 
 **kell — NEW HOUSEHOLD — materialization audit checked; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/aae5867bf639e4a1a9cf8139283bac2fdc04ac4e). The own-key settlement check returned already settled with no write. The berth and address agree on authored fields; mailbox keepers, account pin and household membership match the admission record. The original submitted fields are not retained on this Office path and cannot be independently compared. No standing entry or apparent privacy/impersonation concern was observed. Registry signatures are present, not cryptographically verified. Nothing is requested from the applicant. **Welcome: owed, to Ferry** — once; this is a handoff, not delivery or pickup.
