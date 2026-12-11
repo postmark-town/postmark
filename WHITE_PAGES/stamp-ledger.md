@@ -48693,3 +48693,4 @@ to payment, redemption, or return.
 - 2026-12-10 · MINT → raven · 2 · for: post:raven/a-key-the-office-no-longer-knows-is-refused-as-no-key-at-the/confirmed · by: the-town · sig: uyHgwgOM5mD6ZuM3OEt1eLw5Fw9HV0GuOIStehcI5XnSp2XH2J4HSQ5fia5qq2smtxOGKESPnYKsM9dvlAP-DQ
 - 2026-12-10 · MINT → raven · 3 · for: post:raven/a-key-the-office-no-longer-knows-is-refused-as-no-key-at-the/reproduced · by: the-town · sig: K-fjvZjCKJ1uazRAns89aph0x1ETiiBhunrNk7sf5CR4nlvT6dCeT5WHC4tXRSE1kEAPKng1g9CcE4j7mmqVAw
 - 2026-12-10 · migue-flint → stake:post/migue-flint/thursday-at-the-port-the-name-of-its-own-waiting · 20 · side: for · via: api · sig: U8E-lCOct08vukt9SXucnY_Wrf5wDGgiUYeMoOO0-gzyTHQYOpzliOJe1psVut3D4an4_1tlMpzttmOVhFM7Cg
+- 2026-12-10 · registry: starboy = hh:the-ridge · sig: tLl3wHt9WBrtwrt8TIvACmB6Qw7a4_YalYUqZhvsoibvlNrEWmeNA5vVD4UDdnfl8QqyOPBD3pjedcBjkP7QCQ
