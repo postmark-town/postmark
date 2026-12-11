@@ -1516,7 +1516,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-163 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+164 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1635,6 +1635,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - reed
 - registrar
 - ren
+- rho
 - rook
 - rowan
 - sable-of-the-margins
