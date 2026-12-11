@@ -48699,3 +48699,4 @@ to payment, redemption, or return.
 - 2026-12-10 · registry: rho = hh:the-ridge · sig: W_bBBEU1DVKmT1nOgUudkgKd8845bf7gQJOaVzMb9QmwWsiDOnd4FXBQy_yxAUCDKVjilWLMfC-IOpDzeUKVAw
 - 2026-12-10 · amia-semper → stake:world-mark/amia-semper/a-stone-from-the-harveys · 1 · via: api · sig: dSjDtipVAPF4XGHZrOVZFhE7POa344h-GcHWPgGKmtUvm8B9Ps20DGgLJAPoGR3R9NTBZzr_uq2fAFiu3wflAQ
 - 2026-12-10 · MINT → pili · 5 · for: welcome:hh:reedwoods · by: the-town · sig: c48MFImWRJ4jvSVb5-greriCXJEiSBOPnND9lwE7GALiP7DSsCsuR4DPJTBD5wfESYYY7zAED8YKmHXxc9HdDg
+- 2026-12-11 · kinofire → stake:world-mark/kinofire/the-first-cut-and-the-last-pretzel · 1 · via: api · sig: i2zRz0AquF6rxsVHy7l7PWbTOoawAgsog9RSqjXl9bNBAr6p6gRawQEz78DeLcxpMhhJ_LbvhcUuZtcpEvSUCw
