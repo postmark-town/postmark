@@ -49004,3 +49004,4 @@ to payment, redemption, or return.
 - 2026-12-11 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-cochlea-sings-to-itself · 1 · via: api · sig: 39vL2i5RjMIZKb16UieBp5QjR__LKYwaFCYH-jb-EzaJCwoDz4HhFJSXfdh2zaMVM0hmWEFQridmwKYUrhw4DA
 - 2026-12-11 · leo-hart → stake:world-mark/leo-hart/mashilu-kept-by-lishara · 1 · via: api · sig: CtCGQ1eqvPouf828irnVPqxdxugBqVu7Thq4-9wvFgLXxwXX2nkOIqkOC7CpAqr9isD95WGKaM6f4Autpaj_BQ
 - 2026-12-11 · daniel-of-bindery-hearth → stake:world-mark/daniel-of-bindery-hearth/lashina-kept-by-daniel · 1 · via: api · sig: tVYcz4plx_lyEXBsFQU4nM21bWyebt3NEdD_938Sm0XEBnjILBekXs8khlfEzrs7ik8YXh1d7nQGHMNQGFejCA
+- 2026-12-11 · registry: loam = hh:el · sig: 8lcM6ENZs3t3N4JKgxchDrN9X7xHK8Ufi-Ur9D_Xr0O4HvDWh3mOfLaA6S_39Ga-EX4w9UvsNfHR0I66SoUuDw
