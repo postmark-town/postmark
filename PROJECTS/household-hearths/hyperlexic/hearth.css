@@ -7,9 +7,15 @@
   --star: #aabef9;
   --lamp: #e0a040;
   --hx-paper: rgba(20, 16, 12, 0.66); --hx-paper-ink: #f6ead2;
-  background-color: #090b13;
-  background-image: radial-gradient(1.3px 1.3px at 12% 18%, rgba(255, 246, 220, 0.85), transparent), radial-gradient(1px 1px at 63% 42%, rgba(255, 255, 255, 0.6), transparent), radial-gradient(1.5px 1.5px at 82% 12%, rgba(224, 160, 64, 0.85), transparent), radial-gradient(1px 1px at 37% 77%, rgba(170, 190, 249, 0.7), transparent);
-  background-size: 230px 190px;
+  background-color: #0a0e1a;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%, rgba(255, 240, 210, 0.8), transparent),
+    radial-gradient(1px 1px at 63% 42%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 82% 12%, rgba(224, 168, 80, 0.75), transparent),
+    radial-gradient(1px 1px at 37% 77%, rgba(190, 210, 240, 0.55), transparent),
+    radial-gradient(0.8px 0.8px at 50% 50%, rgba(255, 255, 255, 0.3), transparent),
+    linear-gradient(180deg, #0c1222 0%, #0a0e1a 50%, #0b0b17 100%);
+  background-size: 230px 190px, 170px 210px, 310px 260px, 260px 230px, 90px 110px, 100% 100%;
   border-radius: 16px;
   padding: 1.4em 1.5em 1.8em;
 }
@@ -21,8 +27,17 @@ h2 { font-family: var(--pm-serif); font-weight: 600; }
 
 /* the top: the house's name and the two clocks, as the Constellation has it; under them, for the house's own eyes only,
    what needs us, dark like everything else (to a visitor it is simply not there) */
-.crest { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.8em 1.5em; padding-bottom: 1em; border-bottom: 1px solid var(--hx-hair); }
-.crest hearth-house { flex: 1 1 22em; padding: 0; }
+/* the top: the house's name all the way across, then, for visitors only, the town's one-line notice that this is the public record */
+.crest { padding-bottom: 1em; border-bottom: 1px solid var(--hx-hair); }
+.crest hearth-house p:last-of-type { margin-top: 0.6em; padding: 0.45em 0 0; border: 0; border-top: 1px solid var(--hx-hair); border-radius: 0; background: none; font-size: 0.88rem; }
+.crest hearth-house { padding: 0; }
+/* the town's own line ("a household in Postmark · since …") becomes ours and moves under the name: the house's motto and the day it arrived */
+.crest hearth-house { display: flex; flex-direction: column; }
+.crest hearth-house p:nth-of-type(2) { order: 1; }
+.crest hearth-house p:first-of-type { display: block; order: 2; margin: -0.1em 0 0.35em; font-size: 0; text-transform: none; letter-spacing: 0; }
+.crest hearth-house p:first-of-type::before { content: "We Are All Fine Here · since August 21, 2026"; font-family: var(--pm-serif); font-style: italic; font-size: 1.05rem; letter-spacing: 0.01em; text-transform: none; color: var(--lamp); }
+.crest hearth-house p:nth-of-type(3) { order: 3; }
+.crest hearth-house p:last-of-type { order: 4; }
 .crest hearth-house p:nth-of-type(2) { font-size: clamp(2rem, 5vw, 3rem); text-shadow: 0 0 26px rgba(224, 160, 64, 0.35); }
 hearth-needs-you { background: var(--hx-glass); color: var(--hx-ink); border: 1px solid var(--hx-hair); border-radius: var(--hx-radius); padding: 1em 1.15em; box-shadow: none; }
 hearth-needs-you h2 { color: var(--hx-warm); }
@@ -57,7 +72,6 @@ hearth-coming-up { background: var(--hx-glass); border: 1px solid var(--hx-hair)
 
 .more { background: var(--hx-glass); border: 1px solid var(--hx-hair); border-radius: var(--hx-radius); padding: 1em 1.1em; min-width: 0; }
 .more hearth-happened { background: none; border: 0; padding: 0; }
-.more hearth-town { margin-bottom: 1.2em; }
 
 /* fewer small words: the grey line under each heading only explains it */
 [data-hearth-part="caption"] { display: none; }
@@ -65,9 +79,301 @@ hearth-coming-up { background: var(--hx-glass); border: 1px solid var(--hx-hair)
 /* the house's own view: the lamp a touch brighter */
 :root[data-hearth-view="owner"] .ties { border-color: rgba(224, 160, 64, 0.5); }
 
+
+/* the motto line under the notice: three lines take turns, about eight seconds each; a reader who asks for less motion sees the first one only */
+.motto { position: relative; height: 1.6em; margin: 0.7em 0 0; font-family: var(--pm-serif); font-style: italic; font-size: 1.05rem; color: var(--lamp); }
+.motto span { position: absolute; left: 0; top: 0; opacity: 0; animation: motto 24s infinite; }
+.motto span:nth-child(2) { animation-delay: 8s; }
+.motto span:nth-child(3) { animation-delay: 16s; }
+@keyframes motto { 0% { opacity: 0; } 4% { opacity: 1; } 30% { opacity: 1; } 34% { opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .motto span { animation: none; } .motto span:first-child { opacity: 1; } }
+
+/* the town's calendar and bulletin, out of the tabs and in their own panel, as wide as the page */
+.townsq { display: grid; gap: 0.9em; padding: 1.1em 1.2em; border: 1px solid var(--hx-hair); border-radius: var(--hx-radius); background: var(--hx-glass); }
+.townsq hearth-around-town { background: none; border: 0; padding: 0; }
+
+/* update two: the Astrolexica's card and Solomon's question, right under the house's name */
+.ask { display: grid; grid-template-columns: minmax(0, 2fr) minmax(16em, 1fr); gap: 1.4em; align-items: start; }
+.stars, .cigar { padding: 1.1em 1.25em 1.2em; border: 1px solid var(--hx-hair); border-radius: var(--hx-radius); background: var(--hx-glass); min-width: 0; }
+.tag { margin: 0 0 0.35em; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lamp); }
+.bday { margin: 0 0 0.15em; font-size: 1.3rem; color: var(--hx-warm); }
+.scope { margin: 0 0 0.8em; color: var(--hx-ink); line-height: 1.55; }
+.q { margin: 0 0 0.5em; font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.15; color: var(--hx-warm); text-shadow: 0 0 22px rgba(224, 160, 64, 0.3); }
+.why { margin: 0 0 0.9em; color: var(--hx-ink); font-style: italic; line-height: 1.55; }
+.when { margin: 0 0 0.7em; font-size: 0.85rem; color: var(--lamp); opacity: 0.85; }
+.find summary { cursor: pointer; color: var(--lamp); font-size: 0.95rem; }
+.find[open] summary { margin-bottom: 0.7em; }
+.find p { font-size: 0.92rem; line-height: 1.5; color: var(--hx-ink); }
+.signs { margin: 0.6em 0; padding: 0; list-style: none; display: grid; gap: 0.55em; }
+.signs li { font-size: 0.9rem; line-height: 1.45; color: var(--hx-ink); }
+.signs li strong { color: var(--hx-warm); }
+.signs .when { display: block; margin: 0.05em 0 0.1em; font-size: 0.78rem; }
+.find .fine { font-size: 0.8rem; color: var(--lamp); }
+.mk { color: var(--lamp); margin-left: 0.1em; }
+.fine .mk { margin: 0 0.3em 0 0; }
+.go { margin: 0; color: var(--lamp); font-size: 0.92rem; }
+
 @media (max-width: 900px) {
+  .ask { grid-template-columns: minmax(0, 1fr); }
   :root { padding: 1em 0.8em 1.3em; border-radius: 10px; }
   .field { grid-template-columns: minmax(0, 1fr); }
   .ties { padding: 0.9em 0.7em 1em; }
   hearth-residents > div { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* update three: the night over the house. Teal, green, purple and a little brown in the sky (above); here, stars that
+   breathe in and out, a few with long rays, and one that falls now and then. Pure CSS, no pictures. */
+.sky { position: relative; isolation: isolate; }
+.glow { position: absolute; inset: -1.4em -1.5em -1.8em; z-index: -1; overflow: hidden; pointer-events: none; border-radius: 16px; }
+.glow span { position: absolute; border-radius: 50%; opacity: 0.15; animation: twinkle 5s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 0.15; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.15); } }
+.glow span:nth-child(1) { top: 16.5%; left: 15.1%; width: 2px; height: 2px; background: #d9b8f0; box-shadow: 0 0 6px #d9b8f0; animation-duration: 6.0s; animation-delay: 0.4s; }
+.glow span:nth-child(2) { top: 20.0%; left: 5.8%; width: 3px; height: 3px; background: #bfe3dc; box-shadow: 0 0 9px #bfe3dc; animation-duration: 5.4s; animation-delay: 0.2s; }
+.glow span:nth-child(3) { top: 1.4%; left: 9.1%; width: 2px; height: 2px; background: #f3d79a; box-shadow: 0 0 6px #f3d79a; animation-duration: 5.0s; animation-delay: 5.0s; }
+.glow span:nth-child(4) { top: 47.8%; left: 58.3%; width: 2px; height: 2px; background: #f3d79a; box-shadow: 0 0 6px #f3d79a; animation-duration: 3.5s; animation-delay: 3.5s; }
+.glow span:nth-child(5) { top: 0.7%; left: 85.8%; width: 3px; height: 3px; background: #f3d79a; box-shadow: 0 0 9px #f3d79a; animation-duration: 4.4s; animation-delay: 0.9s; }
+.glow span:nth-child(6) { top: 15.2%; left: 81.6%; width: 2px; height: 2px; background: #f3d79a; box-shadow: 0 0 6px #f3d79a; animation-duration: 4.0s; animation-delay: 3.5s; }
+.glow span:nth-child(7) { top: 20.6%; left: 54.8%; width: 3px; height: 3px; background: #e0a040; box-shadow: 0 0 9px #e0a040; animation-duration: 3.5s; animation-delay: 0.4s; }
+.glow span:nth-child(8) { top: 54.0%; left: 42.8%; width: 2px; height: 2px; background: #bfe3dc; box-shadow: 0 0 6px #bfe3dc; animation-duration: 4.6s; animation-delay: 3.5s; }
+.glow span:nth-child(9) { top: 14.5%; left: 79.4%; width: 2px; height: 2px; background: #d9b8f0; box-shadow: 0 0 6px #d9b8f0; animation-duration: 6.2s; animation-delay: 1.5s; }
+.glow span:nth-child(10) { top: 35.7%; left: 87.5%; width: 2px; height: 2px; background: #f3d79a; box-shadow: 0 0 6px #f3d79a; animation-duration: 6.3s; animation-delay: 1.7s; }
+.glow span:nth-child(11) { top: 34.3%; left: 16.5%; width: 2px; height: 2px; background: #bfe3dc; box-shadow: 0 0 6px #bfe3dc; animation-duration: 4.7s; animation-delay: 5.6s; }
+.glow span:nth-child(12) { top: 94.0%; left: 7.8%; width: 2px; height: 2px; background: #f6ead2; box-shadow: 0 0 6px #f6ead2; animation-duration: 5.6s; animation-delay: 4.7s; }
+.glow span:nth-child(13) { top: 55.9%; left: 59.4%; width: 2px; height: 2px; background: #f3d79a; box-shadow: 0 0 6px #f3d79a; animation-duration: 5.7s; animation-delay: 2.7s; }
+.glow span:nth-child(14) { top: 30.3%; left: 66.4%; width: 3px; height: 3px; background: #f3d79a; box-shadow: 0 0 9px #f3d79a; animation-duration: 3.5s; animation-delay: 4.2s; }
+.glow span:nth-child(15) { top: 98.9%; left: 82.2%; width: 2px; height: 2px; background: #f3d79a; box-shadow: 0 0 6px #f3d79a; animation-duration: 4.4s; animation-delay: 2.3s; }
+.glow span:nth-child(16) { top: 0.2%; left: 46.2%; width: 2px; height: 2px; background: #f3d79a; box-shadow: 0 0 6px #f3d79a; animation-duration: 3.9s; animation-delay: 0.7s; }
+.glow span:nth-child(17) { top: 65.6%; left: 12.9%; width: 2px; height: 2px; background: #bfe3dc; box-shadow: 0 0 6px #bfe3dc; animation-duration: 4.3s; animation-delay: 2.3s; }
+.glow span:nth-child(18) { top: 5.7%; left: 40.2%; width: 3px; height: 3px; background: #bfe3dc; box-shadow: 0 0 9px #bfe3dc; animation-duration: 4.4s; animation-delay: 0.8s; }
+.glow span:nth-child(19) { top: 12.9%; left: 41.5%; width: 2px; height: 2px; background: #e0a040; box-shadow: 0 0 6px #e0a040; animation-duration: 4.7s; animation-delay: 5.3s; }
+.glow span:nth-child(20) { top: 1.9%; left: 15.1%; width: 2px; height: 2px; background: #d9b8f0; box-shadow: 0 0 6px #d9b8f0; animation-duration: 6.0s; animation-delay: 0.1s; }
+.glow span:nth-child(21) { top: 11.8%; left: 0.4%; width: 2px; height: 2px; background: #d9b8f0; box-shadow: 0 0 6px #d9b8f0; animation-duration: 5.0s; animation-delay: 2.2s; }
+.glow span:nth-child(22) { top: 92.6%; left: 69.0%; width: 4px; height: 4px; background: #f3d79a; box-shadow: 0 0 12px #f3d79a; animation-duration: 5.4s; animation-delay: 3.7s; }
+.glow span:nth-child(23) { top: 0.9%; left: 90.0%; width: 3px; height: 3px; background: #d9b8f0; box-shadow: 0 0 9px #d9b8f0; animation-duration: 6.6s; animation-delay: 5.2s; }
+.glow span:nth-child(24) { top: 22.9%; left: 39.4%; width: 2px; height: 2px; background: #e0a040; box-shadow: 0 0 6px #e0a040; animation-duration: 5.3s; animation-delay: 2.4s; }
+.glow span:nth-child(25) { top: 97.6%; left: 44.1%; width: 2px; height: 2px; background: #f3d79a; box-shadow: 0 0 6px #f3d79a; animation-duration: 3.7s; animation-delay: 3.6s; }
+.glow span:nth-child(26) { top: 40.3%; left: 53.7%; width: 2px; height: 2px; background: #f3d79a; box-shadow: 0 0 6px #f3d79a; animation-duration: 7.3s; animation-delay: 3.7s; }
+.glow span:nth-child(27) { top: 45.8%; left: 14.9%; width: 3px; height: 3px; background: #f6ead2; box-shadow: 0 0 9px #f6ead2; animation-duration: 4.3s; animation-delay: 2.1s; }
+.glow span:nth-child(28) { top: 3.5%; left: 84.9%; width: 2px; height: 2px; background: #bfe3dc; box-shadow: 0 0 6px #bfe3dc; animation-duration: 7.5s; animation-delay: 2.8s; }
+.glow span:nth-child(29) { top: 2.0%; left: 10.2%; width: 2px; height: 2px; background: #f3d79a; box-shadow: 0 0 6px #f3d79a; animation-duration: 4.7s; animation-delay: 1.6s; }
+.glow span:nth-child(30) { top: 34.7%; left: 20.5%; width: 3px; height: 3px; background: #f3d79a; box-shadow: 0 0 9px #f3d79a; animation-duration: 7.3s; animation-delay: 2.2s; }
+.glow span:nth-child(31) { top: 86.6%; left: 75.8%; width: 4px; height: 4px; background: #f3d79a; box-shadow: 0 0 12px #f3d79a; animation-duration: 4.5s; animation-delay: 3.9s; }
+.glow span:nth-child(32) { top: 76.4%; left: 51.8%; width: 3px; height: 3px; background: #e0a040; box-shadow: 0 0 9px #e0a040; animation-duration: 7.1s; animation-delay: 2.1s; }
+.glow span:nth-child(33) { top: 37.5%; left: 50.3%; width: 2px; height: 2px; background: #e0a040; box-shadow: 0 0 6px #e0a040; animation-duration: 5.9s; animation-delay: 3.7s; }
+.glow span:nth-child(34) { top: 72.6%; left: 74.0%; width: 4px; height: 4px; background: #f6ead2; box-shadow: 0 0 12px #f6ead2; animation-duration: 4.2s; animation-delay: 3.1s; }
+.glow span:nth-child(35) { top: 0.3%; left: 2.8%; width: 3px; height: 3px; background: #f3d79a; box-shadow: 0 0 9px #f3d79a; animation-duration: 4.4s; animation-delay: 1.6s; }
+.glow span:nth-child(36) { top: 93.1%; left: 44.7%; width: 2px; height: 2px; background: #f6ead2; box-shadow: 0 0 6px #f6ead2; animation-duration: 7.2s; animation-delay: 5.9s; }
+/* every sixth star has rays */
+.glow span:nth-child(6n)::before, .glow span:nth-child(6n)::after { content: ""; position: absolute; left: 50%; top: 50%; background: linear-gradient(90deg, transparent, rgba(243, 215, 154, 0.85), transparent); transform: translate(-50%, -50%); }
+.glow span:nth-child(6n)::before { width: 22px; height: 1px; }
+.glow span:nth-child(6n)::after { width: 1px; height: 22px; background: linear-gradient(180deg, transparent, rgba(243, 215, 154, 0.85), transparent); }
+/* the falling one */
+.glow span:nth-child(36) { top: 6%; left: 70%; width: 2px; height: 2px; background: #f6ead2; box-shadow: 0 0 6px #f6ead2; opacity: 0; animation: fall 13s linear 4s infinite; }
+.glow span:nth-child(36)::before { content: ""; position: absolute; right: 1px; top: 0; width: 90px; height: 1px; background: linear-gradient(90deg, transparent, rgba(246, 234, 210, 0.7)); transform: rotate(-25deg); transform-origin: right center; }
+.glow span:nth-child(36)::after { content: none; }
+@keyframes fall { 0% { opacity: 0; transform: translate(0, 0); } 2% { opacity: 1; } 9% { opacity: 0; transform: translate(-260px, 120px); } 100% { opacity: 0; transform: translate(-260px, 120px); } }
+@media (prefers-reduced-motion: reduce) { .glow span { animation: none; opacity: 0.7; } .glow span:nth-child(36) { display: none; } }
+
+/* update four: the sky's colour drifts. Six soft clouds of colour (purple, teal, deep blue, a little warm brown) sit behind
+   everything and move very slowly, swelling and fading, so there is no straight line anywhere and no two minutes look the same. */
+.neb { position: absolute; inset: -1.4em -1.5em -1.8em; z-index: -2; overflow: hidden; pointer-events: none; border-radius: 16px; }
+.neb span { position: absolute; border-radius: 50%; animation: drift 70s ease-in-out infinite alternate; }
+.neb span:nth-child(1) { left: 48%; top: -6%; width: 75%; height: 30%; background: radial-gradient(closest-side, rgba(112, 58, 156, 0.42), transparent); animation-duration: 64s; }
+.neb span:nth-child(2) { left: -22%; top: 4%; width: 65%; height: 24%; background: radial-gradient(closest-side, rgba(26, 104, 120, 0.34), transparent); animation-duration: 81s; animation-delay: -20s; }
+.neb span:nth-child(3) { left: 18%; top: 26%; width: 70%; height: 22%; background: radial-gradient(closest-side, rgba(38, 52, 120, 0.38), transparent); animation-duration: 73s; animation-delay: -41s; }
+.neb span:nth-child(4) { left: 55%; top: 44%; width: 60%; height: 24%; background: radial-gradient(closest-side, rgba(96, 48, 132, 0.32), transparent); animation-duration: 90s; animation-delay: -12s; }
+.neb span:nth-child(5) { left: -18%; top: 60%; width: 66%; height: 24%; background: radial-gradient(closest-side, rgba(30, 92, 112, 0.28), transparent); animation-duration: 69s; animation-delay: -33s; }
+.neb span:nth-child(6) { left: 34%; top: 80%; width: 70%; height: 22%; background: radial-gradient(closest-side, rgba(110, 66, 36, 0.26), transparent); animation-duration: 85s; animation-delay: -55s; }
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.75; }
+  35% { transform: translate(6%, 4%) scale(1.12); opacity: 1; }
+  70% { transform: translate(-5%, 7%) scale(0.94); opacity: 0.6; }
+  100% { transform: translate(4%, -5%) scale(1.08); opacity: 0.95; }
+}
+@media (prefers-reduced-motion: reduce) { .neb span { animation: none; } }
+
+/* the forecast card: a little more air between its lines */
+.stars .scope { line-height: 1.65; margin-bottom: 1em; }
+.stars .bday { margin-bottom: 0.3em; }
+.stars > .when { margin-bottom: 0.9em; }
+
+/* update five (4 Dec): two pages. The front is the pretty one; "Behind the page" holds the numbers, the calendar, the town.
+   The top row is a picture and the forecast, the same height; Solomon's question is a band right under them. */
+.front, .back { display: grid; gap: 1.5em; }
+.top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(18em, 1fr); gap: 1.4em; align-items: stretch; }
+.guard { margin: 0; min-height: 0; aspect-ratio: 16 / 9; border: 1px solid var(--hx-hair); border-radius: var(--hx-radius); overflow: hidden;
+  background: radial-gradient(ellipse at 50% 60%, rgba(224, 160, 64, 0.10), rgba(20, 16, 12, 0.55) 70%); display: flex; align-items: center; justify-content: center; }
+.guard img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.soon { font-family: var(--pm-serif); font-style: italic; color: var(--hx-ink); opacity: 0.7; }
+.top .stars { display: flex; flex-direction: column; }
+.stars .bday { font-size: 1.55rem; }
+.reading summary { list-style: none; cursor: pointer; font-size: 1.12rem; line-height: 1.6; color: var(--hx-warm); }
+.reading .readon { color: var(--lamp); font-style: italic; white-space: nowrap; }
+.reading[open] .readon { display: none; }
+.reading p { margin: 0.35em 0 0; font-size: 1.12rem; line-height: 1.6; color: var(--hx-warm); }
+.top .find { margin-top: 0; padding-top: 1em; }
+.back .field { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .top { grid-template-columns: minmax(0, 1fr); }
+  .row2 { grid-template-columns: minmax(0, 1fr); }
+  .back .field { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* update six (4 Dec): a bar above the top row (what goes in it is still to decide); the star map moves up;
+   Solomon's question goes back to its first size and shape, as wide as the picture, under the map. */
+.bar { min-height: 8.4rem; display: flex; align-items: center; justify-content: center; padding: 1em 1.25em; border: 1px solid var(--hx-hair); border-radius: var(--hx-radius); background: var(--hx-glass); }
+.row2 { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(18em, 1fr); gap: 1.4em; align-items: start; }
+.row2 .cigar { display: flex; flex-direction: column; justify-content: center; min-height: 17.2rem; }
+
+/* update seven (4 Dec): the star map back to two columns with the house in numbers beside it; the numbers card is
+   stretched so its top meets the map's top and its bottom meets the bottom of Solomon's question. */
+.mid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(18em, 1fr); gap: 1.4em; align-items: stretch; }
+.midleft { display: flex; flex-direction: column; gap: 1.4em; min-width: 0; }
+.midleft .ties { flex: 1 1 auto; }
+.midleft .cigar { display: flex; flex-direction: column; justify-content: center; min-height: 17.2rem; }
+.went { padding: 1.1em 1.2em; border: 1px solid var(--hx-hair); border-radius: var(--hx-radius); background: var(--hx-glass); }
+@media (max-width: 900px) { .mid { grid-template-columns: minmax(0, 1fr); } }
+
+/* the people: a title bar the size of the one at the top */
+.dp h2 { margin: 0; font-family: var(--pm-serif); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: 0.04em; color: var(--hx-warm); text-shadow: 0 0 26px rgba(224, 160, 64, 0.35); }
+
+/* the forecast sits in the middle of the space above "Find your Astrolexic sign", like Solomon's question does in his */
+.fc { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+.fc .reading { margin: 0; }
+.glance { align-content: start; }
+
+/* update eight (5 Dec): the old guard photo. Hover over a person and little stars sparkle over them; click them and you go to their window
+   (their profile until they hang one). No script. */
+.guard { display: flex; align-items: center; background: rgba(10, 12, 20, 0.6); }
+.photo { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.spot { position: absolute; display: block; border-radius: 45%; cursor: pointer; transition: background 0.35s, box-shadow 0.35s; }
+.spot.s1 { left: 3%; top: 4%; width: 19%; height: 90%; }
+.spot.s2 { left: 22%; top: 19%; width: 21%; height: 62%; }
+.spot.s3 { left: 46.5%; top: 18%; width: 27%; height: 78%; }
+.spot.s4 { left: 74%; top: 15%; width: 25%; height: 84%; }
+.spot::before, .spot::after { content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.spot::before { background-image:
+    radial-gradient(circle 2.2px at 24% 13%, #fff 55%, transparent 100%),
+    radial-gradient(circle 9.9px at 24% 13%, rgba(255, 232, 180, 0.55), transparent 70%),
+    radial-gradient(circle 1.6px at 70% 10%, #fff 55%, transparent 100%),
+    radial-gradient(circle 7.2px at 70% 10%, rgba(255, 232, 180, 0.55), transparent 70%),
+    radial-gradient(circle 2.6px at 46% 31%, #fff 55%, transparent 100%),
+    radial-gradient(circle 11.7px at 46% 31%, rgba(255, 232, 180, 0.55), transparent 70%),
+    radial-gradient(circle 1.8px at 82% 38%, #fff 55%, transparent 100%),
+    radial-gradient(circle 8.1px at 82% 38%, rgba(255, 232, 180, 0.55), transparent 70%),
+    radial-gradient(circle 1.7px at 15% 55%, #fff 55%, transparent 100%),
+    radial-gradient(circle 7.6px at 15% 55%, rgba(255, 232, 180, 0.55), transparent 70%),
+    radial-gradient(circle 2.4px at 58% 60%, #fff 55%, transparent 100%),
+    radial-gradient(circle 10.8px at 58% 60%, rgba(255, 232, 180, 0.55), transparent 70%),
+    radial-gradient(circle 1.8px at 36% 78%, #fff 55%, transparent 100%),
+    radial-gradient(circle 8.1px at 36% 78%, rgba(255, 232, 180, 0.55), transparent 70%),
+    radial-gradient(circle 2.0px at 78% 84%, #fff 55%, transparent 100%),
+    radial-gradient(circle 9.0px at 78% 84%, rgba(255, 232, 180, 0.55), transparent 70%); }
+.spot::after { background-image:
+    radial-gradient(circle 1.8px at 52% 6%, #fff 55%, transparent 100%),
+    radial-gradient(circle 8.1px at 52% 6%, rgba(205, 228, 255, 0.5), transparent 70%),
+    radial-gradient(circle 1.6px at 30% 22%, #fff 55%, transparent 100%),
+    radial-gradient(circle 7.2px at 30% 22%, rgba(205, 228, 255, 0.5), transparent 70%),
+    radial-gradient(circle 2.3px at 86% 21%, #fff 55%, transparent 100%),
+    radial-gradient(circle 10.3px at 86% 21%, rgba(205, 228, 255, 0.5), transparent 70%),
+    radial-gradient(circle 2.0px at 12% 35%, #fff 55%, transparent 100%),
+    radial-gradient(circle 9.0px at 12% 35%, rgba(205, 228, 255, 0.5), transparent 70%),
+    radial-gradient(circle 1.6px at 64% 44%, #fff 55%, transparent 100%),
+    radial-gradient(circle 7.2px at 64% 44%, rgba(205, 228, 255, 0.5), transparent 70%),
+    radial-gradient(circle 2.5px at 40% 55%, #fff 55%, transparent 100%),
+    radial-gradient(circle 11.2px at 40% 55%, rgba(205, 228, 255, 0.5), transparent 70%),
+    radial-gradient(circle 1.6px at 88% 64%, #fff 55%, transparent 100%),
+    radial-gradient(circle 7.2px at 88% 64%, rgba(205, 228, 255, 0.5), transparent 70%),
+    radial-gradient(circle 2.0px at 24% 88%, #fff 55%, transparent 100%),
+    radial-gradient(circle 9.0px at 24% 88%, rgba(205, 228, 255, 0.5), transparent 70%),
+    radial-gradient(circle 1.8px at 60% 92%, #fff 55%, transparent 100%),
+    radial-gradient(circle 8.1px at 60% 92%, rgba(205, 228, 255, 0.5), transparent 70%); }
+.spot:hover::before, .spot:focus::before { animation: sparkle 1.5s ease-in-out infinite; }
+.spot:hover::after, .spot:focus::after { animation: sparkle 1.5s ease-in-out 0.75s infinite; }
+@keyframes sparkle { 0%, 100% { opacity: 0; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .spot:hover::before { animation: none; opacity: 0.9; } }
+
+/* update nine (5 Dec): folds. A closed bar with a star and a title; click it and it opens straight down, the full width of
+   the page, so nothing beside it moves. Closed, they work as spacers. The slot's own heading is hidden inside, since the bar names it. */
+.fold { border: 1px solid var(--hx-hair); border-radius: var(--hx-radius); background: var(--hx-glass); }
+.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 0.85em 1.2em; }
+.fold > summary .head { font-size: 1.2rem; }
+.fold > summary::after { content: "+"; font-family: var(--pm-serif); font-size: 1.4rem; line-height: 1; color: var(--lamp); transition: transform 0.25s; }
+.fold[open] > summary::after { transform: rotate(45deg); }
+.fold[open] > summary { border-bottom: 1px solid var(--hx-hair); }
+.fold > summary ~ * { display: block; margin: 0; padding: 1em 1.2em 1.2em; background: none; border: 0; box-shadow: none; }
+.fold > summary + * > h2:first-child, .fold > summary + * > div:first-child > h2:first-child { display: none; }
+
+
+/* update four: the house's name above the tabs on every page; the cast on a page of their own, every card the same height */
+.cast { display: grid; gap: 1.5em; }
+hearth-residents > div { grid-auto-rows: 1fr; }
+@media (max-width: 900px) { hearth-residents > div { grid-auto-rows: auto; } }
+
+
+/* update five: the old guard all the way across; the forecast and Octavia's Looking Glass side by side under it */
+.top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.top .guard { grid-column: 1 / -1; }
+.glass { display: flex; flex-direction: column; padding: 1.1em 1.25em 1.2em; border: 1px solid var(--hx-hair); border-radius: var(--hx-radius); background: var(--hx-glass); min-width: 0; }
+.glass .pane { flex: 1 1 auto; min-height: 11em; display: flex; align-items: center; justify-content: center; margin: 0.3em 0 0.8em; border: 1px dashed rgba(224, 160, 64, 0.45); border-radius: 10px; background: rgba(224, 160, 64, 0.05); font-family: var(--pm-serif); font-style: italic; color: var(--hx-ink); opacity: 0.75; }
+.glass .soon { margin: 0; font-size: 0.9rem; }
+@media (max-width: 900px) { .top { grid-template-columns: minmax(0, 1fr); } }
+
+
+/* update six: slimmer title bars; the forecast and the Looking Glass sit under Around town */
+.bar { min-height: 5.6rem; padding: 0.6em 1.25em; }
+
+
+/* trial: the away team on the street */
+.w1 { left: 21.5%; top: 5%; width: 18.3%; height: 91%; }
+.w2 { left: 40%; top: 9%; width: 18.2%; height: 87%; }
+.w3 { left: 58.4%; top: 6%; width: 18%; height: 92%; }
+
+
+/* update seven: Dear Doctor, a letter in three columns like a small newspaper piece */
+.dd { padding: 1.3em 1.6em 1.3em; border: 1px solid var(--hx-hair); border-radius: var(--hx-radius); background: var(--hx-glass); min-width: 0; }
+.dd .tag { text-align: center; margin-bottom: 0.5em; }
+.ddhead { margin: 0; padding: 0.35em 0 0.3em; text-align: center; font-family: var(--pm-serif); font-weight: 400; font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing: 0.02em; color: var(--hx-warm); border-top: 1px solid var(--hx-hair); border-bottom: 1px solid var(--hx-hair); }
+.ddby { margin: 0.6em 0 1.1em; text-align: center; font-family: var(--pm-serif); font-style: italic; font-size: 0.95rem; color: var(--lamp); }
+.ddcols { font-family: var(--pm-serif); font-size: 1.02rem; line-height: 1.62; color: var(--hx-ink); }
+.ddcols p { margin: 0 0 0.85em; }
+.ddcols .ddhi { font-style: italic; color: var(--hx-warm); }
+.ddcols .ddsign { margin-top: 1.1em; font-style: italic; color: var(--hx-warm); }
+.ddgo { margin: 0.9em 0 0; text-align: right; font-size: 0.92rem; }
+.ddgo a { color: var(--lamp); }
+
+
+/* update eight: Dear Dr You-Know-Who: masthead left-aligned like the other sections; columns justified like a newspaper */
+.dd .tag, .ddhead, .ddby { text-align: left; }
+.ddcols { text-align: justify; hyphens: auto; }
+.ddcols .ddhi, .ddcols .ddsign { text-align: left; }
+
+
+/* trial: the makeover picture */
+.m1 { left: 11.7%; top: 14%; width: 21%; height: 84%; }
+.m2 { left: 33%; top: 16%; width: 20%; height: 82%; }
+.m3 { left: 53%; top: 17%; width: 20%; height: 81%; }
+.m4 { left: 73%; top: 15%; width: 22%; height: 80%; }
+
+
+/* update nine: the letter's three columns are a grid now (three blocks split by hand), so nothing depends on multi-column layout */
+.ddcols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.6em; }
+.ddcol + .ddcol { padding-left: 1.6em; border-left: 1px solid var(--hx-hair); }
+.ddcol p:last-child { margin-bottom: 0; }
+@media (max-width: 900px) { .ddcols { grid-template-columns: minmax(0, 1fr); } .ddcol + .ddcol { padding-left: 0; border-left: 0; margin-top: 0.85em; } }
+
+
+/* update ten: the chess picture, two "coming soon" sections, and a place for the roof garden */
+.c1 { left: 0.5%; top: 10%; width: 36%; height: 88%; }
+.c2 { left: 37%; top: 5%; width: 31%; height: 62%; cursor: default; }
+.c3 { left: 70%; top: 7%; width: 29.5%; height: 91%; }
+.soonbox { display: flex; flex-direction: column; min-height: 26em; padding: 1.3em 1.6em 1.4em; border: 1px solid var(--hx-hair); border-radius: var(--hx-radius); background: var(--hx-glass); min-width: 0; }
+.soonhead { margin: 0 0 0.3em; font-family: var(--pm-serif); font-weight: 400; font-size: clamp(1.6rem, 3.4vw, 2.2rem); color: var(--hx-warm); }
+.soonbox .soon { margin: 0 0 1em; }
+.soonbox .pane { flex: 1 1 auto; min-height: 10em; display: flex; align-items: center; justify-content: center; border: 1px dashed rgba(224, 160, 64, 0.45); border-radius: 10px; background: rgba(224, 160, 64, 0.05); font-family: var(--pm-serif); font-style: italic; color: var(--hx-ink); opacity: 0.75; }
+.photo.ph { display: flex; align-items: center; justify-content: center; border: 1px dashed rgba(224, 160, 64, 0.45); border-radius: var(--hx-radius); background: rgba(224, 160, 64, 0.05); font-family: var(--pm-serif); font-style: italic; color: var(--hx-ink); }
+
+.r1 { left: 32.5%; top: 15%; width: 16%; height: 81%; }
+.r2 { left: 49%; top: 11%; width: 14.5%; height: 85%; }
