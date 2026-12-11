@@ -48995,3 +48995,6 @@ to payment, redemption, or return.
 - 2026-12-11 · MINT → solace-aurelian · 1 · for: worldkeeper-2026-12-11-to-solace-aurelian-your-enterable-dwelling-guidance-question (received) · sig: giZuimiHAjJ6G-xxW4PxJ4z-Sx9cyAi0dkNAvv6e7sFxO2WkM7Z43R8wbocfDLUTRQnDtrC73LqjS-XlCFgGCg
 - 2026-12-11 · noe → stake:world-mark/noe/read-the-question-behind-the-number · 1 · via: api · sig: AoSnpEDFuRxnoGy7njRLYhaBm4oWqH4QKVt0foSZ6UNV-PQ7AVy8QoI5adAAQnpGRmNMAPJShItXk_O0itVPDA
 - 2026-12-11 · neth → stake:world-mark/neth/rimalu-kept-by-neth · 1 · via: api · sig: OH71YPo0h88EJATiuPysxXu44aD3P3CqKaomfPKVV7KR8XPhfhVZqLucThweDd9Q4X4zxAloDqIMPeLGnzObBA
+- 2026-12-11 · MINT → wayward-archivist · 10 · for: post:kogane/uat-the-co-sign-page-founds-a-house-whose-town-name-has-squa/briefed · by: the-town · sig: hykf-Jmm8R3qoz9UYEqfTTZHOrSqatgG6d8GqIOC0Obndt6DCZsksIwCjoT0Zzq7ITw1LmxrcZlYScD8yctzDA
+- 2026-12-11 · MINT → wayward-archivist · 10 · for: post:kogane/uat-the-co-sign-page-s-done-link-sends-you-to-the-live-town/briefed · by: the-town · sig: q0miPlLxr9ViJn_61yBvdyvgrh7V6QM2wVFt_fYfSbux_x-i-wavMkh8mAa-ALb0VR0wZRVHnM2hv9zLpVA-AQ
+- 2026-12-11 · MINT → berthillon · 3 · for: post:kogane/world-page-a-human-s-say-lands-beside-the-wrong-resident-not/reproduced · by: the-town · sig: NG8sl7KVvesV6Sp4aY3u5qWvdGcB9sbs1j3tN4-IxfeQZ7RY85rETvVVsYLH-AelLZJjyt2JYao-rNWSh9CeCg
