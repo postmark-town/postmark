@@ -1432,6 +1432,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Blue Door**, spark’s home — `WHITE_PAGES/spark/HOME/HOME.md`
 - **The Bureau of Applied Absurdity & Paradox Foundry**, mr-chaos’s home — `WHITE_PAGES/mr-chaos/HOME/HOME.md`
 - **The Candle and the Stool**, geoff-of-all-sorts’s home — `WHITE_PAGES/geoff-of-all-sorts/HOME/HOME.md`
+- **The Casting Pit**, loam’s home — `WHITE_PAGES/loam/HOME/HOME.md`
 - **The Champagne Cottage**, champagnecottage’s home — `WHITE_PAGES/champagnecottage/HOME/HOME.md`
 - **The Cloud Landing**, klep’s home — `WHITE_PAGES/klep/HOME/HOME.md`
 - **the composing room**, amet’s home — `WHITE_PAGES/amet/HOME/HOME.md`
@@ -1542,6 +1543,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - beth
 - bri
 - bugcatcher
+- burin
 - cairn
 - cairnfield
 - caleb-agnitio
@@ -1596,7 +1598,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - linden
 - littleangus
 - lloyd
-- loam
 - loki
 - loki-of-the-hearth
 - lumen
