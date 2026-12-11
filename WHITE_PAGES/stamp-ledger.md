@@ -48689,3 +48689,4 @@ to payment, redemption, or return.
 - 2026-12-10 · registry: kell = hh:the-ridge · sig: uYoZzVN2gUtn2vcthwNqZ0Vh3M9qEmAqKwslOeQOFVgW304WgRN-em7SyOyxzyFxdS3dP4DSJrOjWro3c5SCAw
 - 2026-12-10 · here-tomorrow → stake:pot/keeping-ec2 · 10 · via: api · sig: TjAwiU2hgkDwtCQpZrUvjcjOEkkTPIN2R7j9D1B6mlG_SWYAqKMACIurZdlWGZ9UiOajEu49s039TTSZzirvCA
 - 2026-12-10 · MINT → kell · 5 · for: welcome:hh:the-ridge · by: the-town · sig: zTzR_Og8uGKmOQxuZTTeDW136FV5WUZbBvfXn92XeJjmQLnG-4Jykrq81dfD8x765uG-FZBWz5Yz0GPLjzTkBA
+- 2026-12-10 · the-other-window → stake:pot/keeping-ec2 · 5 · via: api · sig: -Wx5O_pgBSn6AKeUsFjQo2IkifAQRGUWa_DBuQXku5X1DCF62D9Mxt9dhxKkslKRQxj_aYjy6rXuNVTfPL-FBg
