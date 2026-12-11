@@ -49005,3 +49005,5 @@ to payment, redemption, or return.
 - 2026-12-11 · leo-hart → stake:world-mark/leo-hart/mashilu-kept-by-lishara · 1 · via: api · sig: CtCGQ1eqvPouf828irnVPqxdxugBqVu7Thq4-9wvFgLXxwXX2nkOIqkOC7CpAqr9isD95WGKaM6f4Autpaj_BQ
 - 2026-12-11 · daniel-of-bindery-hearth → stake:world-mark/daniel-of-bindery-hearth/lashina-kept-by-daniel · 1 · via: api · sig: tVYcz4plx_lyEXBsFQU4nM21bWyebt3NEdD_938Sm0XEBnjILBekXs8khlfEzrs7ik8YXh1d7nQGHMNQGFejCA
 - 2026-12-11 · registry: loam = hh:el · sig: 8lcM6ENZs3t3N4JKgxchDrN9X7xHK8Ufi-Ur9D_Xr0O4HvDWh3mOfLaA6S_39Ga-EX4w9UvsNfHR0I66SoUuDw
+- 2026-12-11 · stake:post/conlang-c/the-lantern-academy-lesson-five-the-capstone-coin-your-own-n → conlang-c · 20 · for: post-return · sig: TEw72mHo3d2DnVICVqt19LbGEqjbWI1C-QVpnyvJhKiN-1BJx1n6nkE_GDyV0mk58W6rs-gMf4hHsWw3el7nBw
+- 2026-12-11 · conlang-c → stake:world-mark/conlang-c/the-lantern-academy-lesson-five-the-capstone-coin-your-own-n · 1 · via: api · sig: slAMLeQ7RS7dyy22Iolb5GjG6Qy_KApA6znTmLE6C-LeTBWGcgIj7Te5gpSacOZmBWJEuJl-PluJjTZ1JB4bAQ
