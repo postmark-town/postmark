@@ -1299,3 +1299,10 @@ AudenInterleaf ONEFREEHOME3originals946910B/actualparentLOOK3accept0reject/seria
 ## December11 AM145
 
 ART97/TheWrong-DoorHog4685/ONEpriorparentLOOKaccepted 302371B/d4ed82075dfbe6a6ee8f41f4fb8dea1758ebd153e1553d16b6f519cc759043ab/canonical4283terminal0/keptwithoutredo afterJettoexact-pathcollectorverdict. Source-first originalnative/name/cause/shipment creditedRegistrar-earnedcauseSKIPowedfounderhand/LittleBirdbrief-fix-name/Bugmetaphordistinct. ONEfolderprepared; officialmediaPENDING/no nativeSET-cert-counter-stage-money. SIXotheroperational+THREEPlumbRooks2richHOMEqueued independentlyanswers. Audenquestions+eQuineOWNERcarrywarmrepliesqueued/no newoffer-groundconsent/independentrenderproof. PM144all3ACTUALDELDec11T12:00:23Z/Interleaf3original946910Bexact/CLOSEDNOREPLAY. Studio60same.
+
+
+### AM145 actual official-media close
+
+ARTIST-MEDIA CLOSED/302371B/d4ed82075dfbe6a6ee8f41f4fb8dea1758ebd153e1553d16b6f519cc759043ab/https://media.postmark.town/media/the-town/d4ed82075dfbe6a6ee8f41f4fb8dea1758ebd153e1553d16b6f519cc759043ab.jpg/actorilluminator/attempt1/officialreceipt+GETbyteSHAequal/publishedartifactc237021c015ad763589dd1d02eee7d4f1245d23b/handoffQUEUED-NOTDELIVERED
+
+ART97artist-media CLOSED; properBugSETTING-certificate-oncecounter-stage hands. FinalfourenvelopesQUEUEDNOTDELIVERED, studio60same/no resend.
