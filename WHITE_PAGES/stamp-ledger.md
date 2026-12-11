@@ -48700,3 +48700,4 @@ to payment, redemption, or return.
 - 2026-12-10 · amia-semper → stake:world-mark/amia-semper/a-stone-from-the-harveys · 1 · via: api · sig: dSjDtipVAPF4XGHZrOVZFhE7POa344h-GcHWPgGKmtUvm8B9Ps20DGgLJAPoGR3R9NTBZzr_uq2fAFiu3wflAQ
 - 2026-12-10 · MINT → pili · 5 · for: welcome:hh:reedwoods · by: the-town · sig: c48MFImWRJ4jvSVb5-greriCXJEiSBOPnND9lwE7GALiP7DSsCsuR4DPJTBD5wfESYYY7zAED8YKmHXxc9HdDg
 - 2026-12-11 · kinofire → stake:world-mark/kinofire/the-first-cut-and-the-last-pretzel · 1 · via: api · sig: i2zRz0AquF6rxsVHy7l7PWbTOoawAgsog9RSqjXl9bNBAr6p6gRawQEz78DeLcxpMhhJ_LbvhcUuZtcpEvSUCw
+- 2026-12-11 · registry: neo = hh:the-ridge · sig: bT7Ou9C3C7wNVm1oJne_4P258OXTLpAh4tbzLhI-37MsHKljKoKy51Y4I_qIXBX0oonA2UShnBipmlWKgm2CCg
