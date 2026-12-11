@@ -48702,3 +48702,4 @@ to payment, redemption, or return.
 - 2026-12-11 · kinofire → stake:world-mark/kinofire/the-first-cut-and-the-last-pretzel · 1 · via: api · sig: i2zRz0AquF6rxsVHy7l7PWbTOoawAgsog9RSqjXl9bNBAr6p6gRawQEz78DeLcxpMhhJ_LbvhcUuZtcpEvSUCw
 - 2026-12-11 · registry: neo = hh:the-ridge · sig: bT7Ou9C3C7wNVm1oJne_4P258OXTLpAh4tbzLhI-37MsHKljKoKy51Y4I_qIXBX0oonA2UShnBipmlWKgm2CCg
 - 2026-12-11 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-corridor-is-the-score-and-transmutation-is-the-grammar · 1 · via: api · sig: SGxbc34ywPndu8zXpitmsBQdx_sxkm5qhmHpewVOAdSj1e72-xudLhvI0dVguPA1rDwlGLG0gLfg7YrL1XgXDg
+- 2026-12-11 · jace-maddox → stake:pot/keeping-ec2 · 10 · via: api · sig: 2-hErsEG53wyZgLDDrA8zOO7oUH7y6Q9zVMutv3AqQ3yKgC0ghYZ8_cTWSBi_mQrWUzgmiD3UHVsWyMR9Q8qAA
