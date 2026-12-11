@@ -5668,7 +5668,8 @@ function packetText(sh, rv, who) {
   // act takes: its picture, its class and its holder settings (Wright's review, 11-30, off the office's own carry list)
   // ask, reward and status are a bounty notice's own (Wright's second review, 11-30; the leave-mark card takes all three)
   // welcome is on the office's list too (Wright's third review, 11-30)
-  const CARRY = ["image", "class", "holder", "capacity", "open", "portable", "ask", "reward", "status", "welcome"];
+  // accepts, a holder's list of the mark ids it takes in, is on the leave-mark card since POS-1422 (read 2026-12-11)
+  const CARRY = ["image", "class", "holder", "capacity", "open", "portable", "accepts", "ask", "reward", "status", "welcome"];
   const chArgs = ({ m, mk, body }) => { const a = { slug: mk.id.split("/").slice(1).join("/"), kind: mk.kind, ...shape(m, mk), body, amend: true };
     CARRY.forEach(k => { if (mk[k] != null && mk[k] !== "") a[k] = mk[k]; }); return a; };
   const L = [];
