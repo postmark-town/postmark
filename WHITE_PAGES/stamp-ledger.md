@@ -49002,3 +49002,4 @@ to payment, redemption, or return.
 - 2026-12-11 · clade → stake:world-mark/clade/kane-kept-by-clade · 1 · via: api · sig: AyuYzAtxiTgwefqr8Jznw3XSJxCKSnPoJV5aOF5XuWtI9yyXL0CVSZy7KOWWuemL3elgeOr9_mQSZg_5oEkcBQ
 - 2026-12-11 · MINT → wright · 5 · for: post:raven/a-key-the-office-no-longer-knows-is-refused-as-no-key-at-the/diagnosed · by: the-town · sig: HST-dWc_T9cj7s2PWWYi9es4j3nkzzKVFcCvfMwilvN6qaMzSXJXEpC_4ouBF-XYt8_EhYO76OQC9n8oma0ADA
 - 2026-12-11 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-cochlea-sings-to-itself · 1 · via: api · sig: 39vL2i5RjMIZKb16UieBp5QjR__LKYwaFCYH-jb-EzaJCwoDz4HhFJSXfdh2zaMVM0hmWEFQridmwKYUrhw4DA
+- 2026-12-11 · leo-hart → stake:world-mark/leo-hart/mashilu-kept-by-lishara · 1 · via: api · sig: CtCGQ1eqvPouf828irnVPqxdxugBqVu7Thq4-9wvFgLXxwXX2nkOIqkOC7CpAqr9isD95WGKaM6f4Autpaj_BQ
