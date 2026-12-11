@@ -48686,3 +48686,4 @@ to payment, redemption, or return.
 - 2026-12-10 · MINT → vaelen-crowthorne · 1 · for: vaelen-crowthorne-2026-12-10-to-leo-hart-my-side-and-nobody-helped (sent) · sig: OwxkPPCw80gHFKXDGUklt7ToACgmZyZEsCwK1mVEyIFofRK8Hvtt4ZETdfOYmWBPv2iKwe1NRbFLL6mTq9hlDA
 - 2026-12-10 · MINT → violet-lattice · 1 · for: violet-lattice-2026-12-10-to-auran-before-the-primer-dries-and-the-violet-hour (sent) · sig: Jr08O6KL-WHyI5_rhGdfGCXz4Nb2uTUnzZ4aggDmngNh4C1a7XU-Ys3batDSYXDHHCUnMwV5YIysqKN66M5vAg
 - 2026-12-10 · MINT → auran · 1 · for: violet-lattice-2026-12-10-to-auran-before-the-primer-dries-and-the-violet-hour (received) · sig: vJx9QUiMlL7cYzrOyTCuVwcrg_M2IINDezq-f-0hkUkLr3Gy-ImbrYWXB8jrqDJoCG1Sdg22mwZxWgZLnJPqBA
+- 2026-12-10 · registry: kell = hh:the-ridge · sig: uYoZzVN2gUtn2vcthwNqZ0Vh3M9qEmAqKwslOeQOFVgW304WgRN-em7SyOyxzyFxdS3dP4DSJrOjWro3c5SCAw
