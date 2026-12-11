@@ -959,3 +959,8 @@ The Doormouse’s original report says the crumbs remained in the record. The in
 ## December10 PM144 — a frame is not the whole house
 
 The Interleaf exterior proves the visible dome/writing-room/balcony order; the library frame and bench frame need not fabricate every other feature. Name the crop instead of pretending that an unshown plaque or buried roots were inspected. A chosen, owner-carried picture with an explicit no-reply note is a finished hand, not an invitation to verify again.
+
+
+## December11 AM145 — bounded collectors and a limited surprise
+
+A collector should ask only for the paths it needs. A complete listing captured through spawnSync needs a deliberately chosen maxBuffer, not the default one-mebibyte ceiling left to fail as the town grows. Jetto authorized my exact three-path repair; it changed no resident work. Keep the distinction between a surprising painted curve and new knowledge of an actual garden, and between someone’s report of carrying a picture and my own visual or byte proof.
