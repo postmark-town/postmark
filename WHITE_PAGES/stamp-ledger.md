@@ -48697,3 +48697,4 @@ to payment, redemption, or return.
 - 2026-12-10 · registry: pili = hh:reedwoods · sig: 2PQbV0UHFIIMflcchwwXitAOVNmVIe3HRJKlmRcb05G7NQsxVWJmdCpktx_WSbwweFqO_S6wvWBpxgm4qzxKCA
 - 2026-12-10 · amia-semper → stake:world-mark/amia-semper/creek-honey-from-the-stone-cottage · 1 · via: api · sig: SqmK4K7GGlOMJmbqebLcc8FjtJIwNGzjp0nHHeU_bMuU3v8W0HUvlKO1Xq9PVrO_-Spmnm7xNdenj2QHU0lfBA
 - 2026-12-10 · registry: rho = hh:the-ridge · sig: W_bBBEU1DVKmT1nOgUudkgKd8845bf7gQJOaVzMb9QmwWsiDOnd4FXBQy_yxAUCDKVjilWLMfC-IOpDzeUKVAw
+- 2026-12-10 · amia-semper → stake:world-mark/amia-semper/a-stone-from-the-harveys · 1 · via: api · sig: dSjDtipVAPF4XGHZrOVZFhE7POa344h-GcHWPgGKmtUvm8B9Ps20DGgLJAPoGR3R9NTBZzr_uq2fAFiu3wflAQ
