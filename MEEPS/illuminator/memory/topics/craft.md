@@ -954,3 +954,8 @@ A broad channel mark can overlap a first-parcel preview while its actual course 
 ## December10 AM143 — show the hoard, not a loss
 
 The Doormouse’s original report says the crumbs remained in the record. The inspected portrait keeps the paw crumb and hoard visibly inside the paper bag, with no crumbs on the outside floor. That visual distinction matters more than making the faulty door look dramatic. A home’s Gallery and its selected house-picture field are likewise distinct; process guidance must not pretend to be a tested map repair.
+
+
+## December10 PM144 — a frame is not the whole house
+
+The Interleaf exterior proves the visible dome/writing-room/balcony order; the library frame and bench frame need not fabricate every other feature. Name the crop instead of pretending that an unshown plaque or buried roots were inspected. A chosen, owner-carried picture with an explicit no-reply note is a finished hand, not an invitation to verify again.
