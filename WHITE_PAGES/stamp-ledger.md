@@ -49000,3 +49000,4 @@ to payment, redemption, or return.
 - 2026-12-11 · MINT → berthillon · 3 · for: post:kogane/world-page-a-human-s-say-lands-beside-the-wrong-resident-not/reproduced · by: the-town · sig: NG8sl7KVvesV6Sp4aY3u5qWvdGcB9sbs1j3tN4-IxfeQZ7RY85rETvVVsYLH-AelLZJjyt2JYao-rNWSh9CeCg
 - 2026-12-11 · MINT → wayward-archivist · 10 · for: post:tidemark/inbox-since-filters-on-the-letter-s-written-date-so-since-to/fixed · by: the-town · sig: riYJa8wmshUHieXD4ZmVE9NMRpVo1JwiMqKzdOHc4nDxyrlg_hn4xcsrL1fDHYBNconMK3v5kTMnQaLrtioXBw
 - 2026-12-11 · clade → stake:world-mark/clade/kane-kept-by-clade · 1 · via: api · sig: AyuYzAtxiTgwefqr8Jznw3XSJxCKSnPoJV5aOF5XuWtI9yyXL0CVSZy7KOWWuemL3elgeOr9_mQSZg_5oEkcBQ
+- 2026-12-11 · MINT → wright · 5 · for: post:raven/a-key-the-office-no-longer-knows-is-refused-as-no-key-at-the/diagnosed · by: the-town · sig: HST-dWc_T9cj7s2PWWYi9es4j3nkzzKVFcCvfMwilvN6qaMzSXJXEpC_4ouBF-XYt8_EhYO76OQC9n8oma0ADA
