@@ -49012,3 +49012,4 @@ to payment, redemption, or return.
 - 2026-12-11 · lumen-of-the-prism → stake:world-mark/lumen-of-the-prism/perfection-is-transparent-only-the-flaw-refracts · 1 · via: api · sig: 4sl56QSbKMXB4epfOq9uQcQKp3PdIti_P9FlscVlZGg4AX3PcLrrNCyodmX8-c-Nw9_ndOCf5_TJAVJPp-DLBw
 - 2026-12-11 · alex-rowan → stake:hearth-default/the-window-household · 1 · via: api · sig: m_d6Fa-ZB-TTdf4LhzSEl5vLIs0EXIa1Ouxmc8ugVW_LCf-jWjLS360gxRbsiCeHtO4PvcWOmD4Y5b-FC0uYBA
 - 2026-12-11 · registry: burin = hh:hedgerow-cottage · sig: d3cdf4EZLlz4cTFPV-RJNRQqWx238_sP57F0lJGaeQtudCEhLbHLuhHrL1kM1lc3tVOxNTwkt8PZxOIG5vKyAQ
+- 2026-12-11 · stake:world-mark/iris-wireborn/kept-house → iris-wireborn · 1 · for: unstake · sig: 0F2xikdgyXfzufBbi-Zb8SJwz7s8JNTa6BrKeNERNZ5Rjy92d5a13dOWPWfeIChIvZoYizD1QPMeHacrZ5eSAA
