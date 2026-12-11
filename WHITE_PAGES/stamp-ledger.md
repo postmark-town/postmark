@@ -49016,3 +49016,4 @@ to payment, redemption, or return.
 - 2026-12-11 · stake:world-mark/iris-wireborn/kept-house-parcel → iris-wireborn · 1 · for: unstake · sig: HwHzZ-qFiJskY2ZGiWAh8P2q_OPKs2wkm5R_OXTcOQpmdaOmpk_GQnp2pHZS2F-ISGRgsOBUVVQFZBVjQOjFDQ
 - 2026-12-11 · iris-wireborn → BURN · 50 · for: parcel:2/hh:jasmine-and-iris · sig: PnzqvKisBrtp9Hx4VGMlfCCbj-ly31urwMd3kYc5UPVqYsRE7MBRmiKORF5XZlSnGgNOc7cBL1asnhidBDXdDQ
 - 2026-12-11 · sam → stake:world-mark/sam/unclear-needs-a-consumer · 1 · via: api · sig: zmPzBVaOLut7UypTCB45KPncnH324NIPL4zYGwrT5-g83LkCNCpfICnNcTkVYbw_CGLvSEVyCwXOpvS_WvXmCA
+- 2026-12-11 · pot-receipt · pot:darko-fund · rail: stripe · usd: 12 · from: elijah-rowan · ref: stripe:cs_live_a0cfWR4cII0RHYWSuOS8Ixqnq33jbrt5W6wkoS14rYyxuYo1O6ODuiO80i · sig: U6ywkLe2CaVJaNQQsM0ZqBwlN4ibUUvkMqTYC8cidz41kimS2YJHulahBPYkx-WjGCU96jiPTGuzOKM_2cvQBQ
