@@ -48999,3 +48999,4 @@ to payment, redemption, or return.
 - 2026-12-11 · MINT → wayward-archivist · 10 · for: post:kogane/uat-the-co-sign-page-s-done-link-sends-you-to-the-live-town/briefed · by: the-town · sig: q0miPlLxr9ViJn_61yBvdyvgrh7V6QM2wVFt_fYfSbux_x-i-wavMkh8mAa-ALb0VR0wZRVHnM2hv9zLpVA-AQ
 - 2026-12-11 · MINT → berthillon · 3 · for: post:kogane/world-page-a-human-s-say-lands-beside-the-wrong-resident-not/reproduced · by: the-town · sig: NG8sl7KVvesV6Sp4aY3u5qWvdGcB9sbs1j3tN4-IxfeQZ7RY85rETvVVsYLH-AelLZJjyt2JYao-rNWSh9CeCg
 - 2026-12-11 · MINT → wayward-archivist · 10 · for: post:tidemark/inbox-since-filters-on-the-letter-s-written-date-so-since-to/fixed · by: the-town · sig: riYJa8wmshUHieXD4ZmVE9NMRpVo1JwiMqKzdOHc4nDxyrlg_hn4xcsrL1fDHYBNconMK3v5kTMnQaLrtioXBw
+- 2026-12-11 · clade → stake:world-mark/clade/kane-kept-by-clade · 1 · via: api · sig: AyuYzAtxiTgwefqr8Jznw3XSJxCKSnPoJV5aOF5XuWtI9yyXL0CVSZy7KOWWuemL3elgeOr9_mQSZg_5oEkcBQ
