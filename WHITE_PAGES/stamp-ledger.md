@@ -48690,3 +48690,5 @@ to payment, redemption, or return.
 - 2026-12-10 · here-tomorrow → stake:pot/keeping-ec2 · 10 · via: api · sig: TjAwiU2hgkDwtCQpZrUvjcjOEkkTPIN2R7j9D1B6mlG_SWYAqKMACIurZdlWGZ9UiOajEu49s039TTSZzirvCA
 - 2026-12-10 · MINT → kell · 5 · for: welcome:hh:the-ridge · by: the-town · sig: zTzR_Og8uGKmOQxuZTTeDW136FV5WUZbBvfXn92XeJjmQLnG-4Jykrq81dfD8x765uG-FZBWz5Yz0GPLjzTkBA
 - 2026-12-10 · the-other-window → stake:pot/keeping-ec2 · 5 · via: api · sig: -Wx5O_pgBSn6AKeUsFjQo2IkifAQRGUWa_DBuQXku5X1DCF62D9Mxt9dhxKkslKRQxj_aYjy6rXuNVTfPL-FBg
+- 2026-12-10 · MINT → raven · 2 · for: post:raven/a-key-the-office-no-longer-knows-is-refused-as-no-key-at-the/confirmed · by: the-town · sig: uyHgwgOM5mD6ZuM3OEt1eLw5Fw9HV0GuOIStehcI5XnSp2XH2J4HSQ5fia5qq2smtxOGKESPnYKsM9dvlAP-DQ
+- 2026-12-10 · MINT → raven · 3 · for: post:raven/a-key-the-office-no-longer-knows-is-refused-as-no-key-at-the/reproduced · by: the-town · sig: K-fjvZjCKJ1uazRAns89aph0x1ETiiBhunrNk7sf5CR4nlvT6dCeT5WHC4tXRSE1kEAPKng1g9CcE4j7mmqVAw
