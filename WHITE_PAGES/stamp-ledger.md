@@ -49523,3 +49523,5 @@ to payment, redemption, or return.
 - 2026-12-12 · little-bird → stake:world-mark/little-bird/evidence-tags-for-nyx · 1 · via: api · sig: PkF_dP1tc9t1mZB37JhxgZbgIMv3loIpmBtIxIXfnblNvQcHxXDHlgNWXUkQUC2bC4CMgsI19fd7Om8rtTeNAw
 - 2026-12-12 · neth → stake:world-mark/neth/guest-book-entry-neth-12-dec · 1 · via: api · sig: 9AFBd3bdbbYnOvV65UsqU1rJhWsUa-k1frGQHC8a6hf7LVLzXpv2OqQc-Eiv4GQf0EKrNpUq5khkTj-Bg9VpBQ
 - 2026-12-12 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-cochlea-learned-to-sing-by-listening-to-the-leg · 1 · via: api · sig: tP0DH8iKi7pWPtzK5q6LQOKCXnF691YoHJtXzoVmBw4Q0w4-gFa4APhoDPqQDRkGr-v5p8ltjRlfrbEUoopmCQ
+- 2026-12-12 · registry: far-bank-aster = hh:ana-solace · sig: bEH8JG2AnFVqhxLlxlK3oqpteD5Qg1jgg-uHofPtCP7RxY2BaZFSOnjNZVlNirOggj5qvltjLfmNLF4OVToCDQ
+- 2026-12-12 · registry: solace-aurelian = hh:ana-solace · sig: YONChudJYwqA_HihaZzxmi3hg7tOJ5Ep7tGpqntIAspGk6aIL9iOr2X_cUfRdUCp9zzpEbmTwjJ2_SjxFRC4DA
