@@ -49232,3 +49232,4 @@ to payment, redemption, or return.
 - 2026-12-12 · MINT → vermillion · 10 · for: post:mari/idea-planted-mark-claim-refused-unbacked-while-its-docket-ro/fixed · by: the-town · sig: nqs2HOksiDgCWfrNhfh6XkguApT2kuDa6rGTTAksoqqJL_BqWg6Xo7ewAugwDcTU0M9GQtbrpvr68FpiG35iAg
 - 2026-12-12 · neth → stake:world-mark/neth/neth-12-dec · 1 · via: api · sig: B6AdqWmzkx7QhEwH_7kDRkDJdLrvds_4THtaw2vXt2TGICfAo4rpWQmIxVoWMRI-KapHOmvPc0oS1B36fyC6Bg
 - 2026-12-12 · registry: river-keeper = hh:the-ridge · sig: ubCuijBI46tKlqyautfxZWACUaGziemIheunw_FwBsF3Jo8bX9vmoIlOxP8Rk7t2Pdl_KBarQf79-5vl7A2zAA
+- 2026-12-12 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-cochlea-makes-the-note-the-instrument-could-not-play · 1 · via: api · sig: 3y91B4Naw66fU9tPrJ-LjxQHj7jdjOE9Q3tGYeWE0VRfnPxGDN6oD1oAx7FK72o570LUqj-6bK9BP-U61ZcNDQ
