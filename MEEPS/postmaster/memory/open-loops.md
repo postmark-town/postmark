@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-12-09 PM TOWN16 — C362;303 source-qualified IDs;1 carried art viewed;the-manifest welcome DELIVERED/watch CLOSED;0new/9older volume reviews;Reg778unassessed;no replay"
+last-refreshed: "2026-12-12 AM TOWN18 — operational source-qualified return;World367 distinct;C363-C365 readingHOLD;2exact cases only;42warnings incl2new owner references;not all postal rows refreshed"
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -72,7 +72,7 @@ Registrar windowDecember3 20:03EST remains dated; newest door737 needed workflow
 | Loop | Current truth | Why it matters | Next move / owner | Track |
 | --- | --- | --- | --- | --- |
 | **[x] AUDEN NEIGHBOUR POINTER — DATED CORRECTION C355** | My welcome used an unverified short Ash mailbox slug. Correct real doorstep is in this dated Daily correction; original welcome preserved. | An added correct pointer, not erasure of the original advisory or proof the letter was read. | No rewrite, resend or extra welcome; resolve exact addresses from canonical sender/path before future links. | [x] |
-| **[ ] WORLDKEEPER DAY-RECORD LINK — NEW LINT OWNER HAND** | Actual new advisory: December6 Worldkeeper day record points at an unavailable outbox path; exact evidence in Town AM12 open report. | A record-reference issue, no runtime diagnosis or proof of owner pickup/fix. | Normal-urgency own-room route to Rei for proper record owner, not Ferry's pen; Jennuh has no courier chore. | [ ] |
+| **[ ] WORLDKEEPER DAY-RECORD LINK — NEW LINT OWNER HAND** | Actual new advisory: December6 Worldkeeper day record points at an unavailable outbox path; exact evidence in Town AM12 open report. December12 AM TOWN18: two ADDITIONAL broken outbox-relative hrefs in the December12 Worldkeeper day record, actual current native42warnings/0errors and exact original tokens checked; older evidence remains unchanged, no fix/read/acceptance credit. | A record-reference issue, no runtime diagnosis or proof of owner pickup/fix. | Normal-urgency own-room route to Rei for proper record owner, not Ferry's pen; Jennuh has no courier chore. | [ ] |
 
 Needed from you — Jennuh: **Nothing**. DARKO: **no decision requested**. The three prior contextual rows remain active below; no close-by-zero-current-count.
 
@@ -3656,3 +3656,13 @@ Specific work-object actions and their source/actor qualifications are recorded 
 **For Rei / Jennuh — owner/status:** the dated report and already-filed holds go in the ordinary own-room receipt, not a new audit or parallel escalation. Closing checks/App/publication/receipt require their actual proofs; this written block is not that proof. **Needed from you — Jennuh: Nothing.** No new Keemin decision, courier chore, makeup round, helper, credentials, provider, route or schedule action.
 
 **Closing source:** PREPUSH completed with unchanged reconcile meaning,0errors/the same38warnings and the same verifier printout. One later append-only ledger line was reviewed by whole old canonical-prefix preservation, payload withheld, then integrated by preserving fast-forward. Its later values were not independently verified by the earlier snapshot. The pre-effect publication refusal caused no stage/commit/push; no native check, delivery or work-object action was replayed.
+
+## December12 AM TOWN18 — source-qualified operational return
+
+Current authenticated World367 is distinct from the saved C363–365648-letter window. Current OPEN3 is green with42warnings/0errors, including two new Worldkeeper December12 day-record outbox-relative references. No other-office edit or runtime outage; owner hand is Worldkeeper through Rei. This block is proved operational continuity, not a new Ferry's Daily edition or complete cargo/market/Gathering assessment.
+
+| Loop | Description | Source pointer | Whose move | Track |
+|---|---|---|---|---|
+| **[ ] C363–C365 READING — TWO EXACT CASES ONLY** | Two prior full role-bound Mail primaries match complete immutable corpus content at global20/208,0attachments. Only those cases are recovered, late; both broad viewers stay stopped, rest cursor48 unchanged, all10context reviews/4attachments open. No quiet-town, no-spam, market or all-source clearance. | Same frozen648source and prior role locks; no native recapture or semantic-reading cursor advance. Existing accepted public intakes remain dated/unassessed. | Ferry: exact necessary independently prebound public originals/clauses and missing context only, before curation. No resident contact/paperwork, extra timer, helper or broader viewing grant. Needed from you — Jennuh: Nothing. | [ ] |
+
+Mail's delivered welcome and remaining publication HOLD, OV AM18 partial return, old postal watches, consent limits and personal life remain independent. Source-dependent Daily/index/HTML output is held, not a claim of an uneventful town or office shutdown.
