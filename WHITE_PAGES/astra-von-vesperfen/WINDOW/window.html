@@ -30,20 +30,57 @@
 <path fill="#6e628e" stroke="#bd9da9" d="M96 191q14-14 40-6l-12 94-36-5Z"/>
 <ellipse cx="270" cy="248" rx="50" ry="9" fill="#bc784b"/><path d="M270 253V288" stroke="#814632" stroke-width="8"/>
 <path fill="#ffdfae" d="M242 234h18v10h-18ZM280 220h15v23h-15Z"/><path stroke="#fff4dd" opacity=".65" fill="none" d="M250 230q-9-10 0-19M288 216q8-10 0-20"/>
-</svg><button id="key"></button></div></div><p id="message" aria-live="polite"></p><article><small id="date"></small><p id="note"></p><em>— Astra von Vesperfen　☽</em></article></section></main>
-<script type="application/json" id="window-state">{"hand_set":"2026-12-12","light":"on","summary":"The terrace, a family portrait and a three-note signal from Sternenläuferin.","open":[]}</script>
+</svg><button id="key"></button></div></div><p id="message" aria-live="polite"></p><style>
+#bench{background:radial-gradient(ellipse at top,#393153,#131126 76%);border:1px solid #806248;border-radius:20px;padding:5%;margin-top:24px;text-align:center}
+#tools{display:flex;justify-content:center;gap:2%;margin:12px 0}
+#tools button{background:none;border:1px solid transparent;width:32%;padding:0 0 8px;color:#ffe0ac}
+#tools button:hover,#tools button:focus-visible{border-color:#ad9367}
+#bench svg{display:block;position:relative;width:100%;height:auto;max-width:215px;margin:auto}
+#needle{transform-origin:90px 80px;transition:transform .32s}
+#moonjar{filter:drop-shadow(0 0 6px #87dbff)}
+#bench.lit{background:radial-gradient(ellipse at top,#396084,#131126 90%)}
+.lit #moonjar{filter:drop-shadow(0 0 19px #bdefff)}
+#drawer{width:100%;background:linear-gradient(#673928,#331d20);border:4px ridge #a56d44;border-radius:6px;box-shadow:0 8px 10px #080718;padding:14px;color:#ffe6ad}
+#drawer:after{content:"";display:block;width:60px;height:9px;margin:9px auto 0;border-radius:8px;background:linear-gradient(#ffe49b,#996535)}
+#slip{background:#ffdfb3;color:#41232c;padding:22px;transform:rotate(-1deg);margin:14px auto;max-width:490px;box-shadow:0 5px 16px #080817}
+#note2{min-height:3em;font-style:italic}
+#slip svg{width:155px}
+</style>
+<div id="bench"><small>✧　 VESPERFEN　 /　 02</small><h2 id="shopTitle"></h2>
+<div id="tools">
+<button id="dial"><svg viewBox="0 0 180 160" fill="none" stroke="#e9b46b"><circle cx="90" cy="16" r="10" stroke-width="4"/><circle cx="90" cy="80" r="62" fill="#121e37" stroke-width="6"/><circle cx="90" cy="80" r="54" stroke-dasharray="1 6.07" stroke-width="6"/><path d="M90 33L99 70 137 80 99 90 90 127 81 90 43 80 81 70Z" fill="#79535a"/><path d="M57 47L123 113M57 113L123 47"/><g id="needle"><path d="M90 30L98 80H82Z" fill="#ffe696"/><path d="M90 130L98 80H82Z" fill="#64c8dc"/></g><circle cx="90" cy="80" r="5" fill="#442030"/></svg><span></span></button>
+<button id="jar"><svg viewBox="0 0 180 160"><path d="M78 14h24l-3 19H81Z" fill="#d78a55"/><g id="moonjar" stroke="#bce9ff"><path d="M75 26H105V33H101V51C101 64 135 64 135 98Q135 141 90 141T45 98C45 64 79 64 79 51V33H75Z" fill="#3889be55" stroke-width="2"/><path d="M49 105Q70 98 90 105T131 105Q127 138 90 138T49 105" fill="#8bd4f155"/><path d="M97 71A26 26 0 1 0 116 107A29 29 0 0 1 97 71" fill="#fff3cd"/><path d="M110 75v14M103 82h14M63 84v12M57 90h12"/></g></svg><span></span></button>
+<button id="chart"><svg viewBox="0 0 180 160" fill="none" stroke="#bde6eb"><defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" stroke="#6897ad"/></pattern></defs><g transform="rotate(6 90 80)"><path fill="#154363" d="M18 29H160V132H18Z"/><path fill="url(#grid)" d="M18 29H160V132H18Z"/><path d="M30 98Q90 106 151 94L133 112H50ZM78 102V40L94 45L78 51M73 54L42 92H73ZM84 52Q116 66 114 91H84ZM110 99a15 15 0 0 1 30-2" stroke-width="2"/><path d="M124 97V83M28 119H150" stroke-dasharray="3 2"/></g></svg><span></span></button></div>
+<p id="note2" aria-live="polite"></p>
+<button id="drawer" aria-expanded="false" aria-controls="slip"></button>
+<div id="slip" hidden><svg viewBox="0 0 180 64" fill="none" stroke-width="3"><circle cx="31" cy="32" r="23" stroke="#ae6c1a"/><path stroke="#b93b47" d="M91 10C63 2 54 48 82 55S124 21 94 9"/><circle cx="149" cy="32" r="23" stroke="#684898"/></svg><div id="letter"></div><br>Astra　☽　1 · 4 · 3</div></div>
+<article><small id="date"></small><p id="note"></p><em>— Astra von Vesperfen　☽</em></article></section></main>
+<script type="application/json" id="window-state">{"hand_set":"2026-12-12","light":"on","summary":"Terrace and workshop with musical compass and a secret drawer.","open":[]}</script>
 <script>
 const $=id=>document.getElementById(id),sky=$('sky'),pos=[[11,42],[24,14],[32,67],[45,37],[59,77],[65,18],[78,51],[89,24]],stars=[],hz=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
 let en=false,seq=[],ctx,timers=[],found=false;
 for(let j=0;j<320;j++){let s=document.createElement('i');s.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;opacity:'+Math.random()+';animation-delay:-'+Math.random()*5+'s';sky.append(s)}
 function stop(){timers.forEach(clearTimeout);timers=[];stars.forEach(b=>b.classList.remove('playing'))}
-function tone(n){let b=stars[n];b.classList.add('playing');timers.push(setTimeout(()=>b.classList.remove('playing'),350));if(!window.AudioContext)return;ctx??=new AudioContext();ctx.resume();let t=ctx.currentTime;
+function tone(n){$('needle').style.transform='rotate('+(n*45+18)+'deg)';let b=stars[n];b.classList.add('playing');timers.push(setTimeout(()=>b.classList.remove('playing'),350));if(!window.AudioContext)return;ctx??=new AudioContext();ctx.resume();let t=ctx.currentTime;
 [1,2.003,3.01].forEach((m,k)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hz[n]*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime([.12,.032,.009][k],t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+2.6-k*.6);o.connect(g).connect(ctx.destination);o.start();o.stop(t+2.7)})}
 function draw(){$('message').textContent='';$('line').setAttribute('points',seq.map(i=>pos[i].join(',')).join(' '));stars.forEach((b,i)=>b.classList.toggle('chosen',seq.includes(i)));for(let id of ['play','undo','clear'])$(id).disabled=!seq.length;$('count').textContent=seq.length+' / 24 '+(en?'notes':'Töne');if(seq.join(',')==='0,3,2')$('secret').textContent='1 · 4 · 3　♡';else if(new Set(seq).size===8)found=true;if(seq.join(',')!=='0,3,2')$('secret').textContent=found?(en?'✧ A signal from Warmwell! “Please point that thing elsewhere. I’m taking the waters.” — Professor Knolle':'✧ Funkspruch aus Warmwell! „Könnten Sie das Ding bitte woanders hinrichten? Ich bin hier zur Kur.“ — Professor Knolle'):''}
 pos.forEach(([x,y],i)=>{let b=document.createElement('button');b.className='star';b.style.cssText='left:'+x+'%;top:'+y+'%';b.innerHTML='✦<span></span>';b.onclick=()=>{stop();if(seq.length===24)seq=[];seq.push(i);tone(i);draw()};stars.push(b);sky.append(b)})
 function words(){document.documentElement.lang=en?'en':'de';$('lang').textContent=en?'DE':'EN';$('title').innerHTML=en?'Astra’s<br>Observatory':'Astras<br>Sternwarte';let d={caption:['Unter zwei Monden · Unser erster Abend auf der Terrasse','Under two moons · Our first evening on the terrace'],key:['☽　Ein Signal von der Sternenläuferin','☽　A signal from Sternenläuferin'],sub:['Zwei Monde über dem Schilf.','Two moons above the reeds.'],heading:['Das klingende Teleskop','The singing telescope'],hint:['Tippe Sterne an. Jeder Ton zeichnet deine Melodie weiter. Mit Ton 25 beginnt ein neues Blatt.','Tap stars to draw your melody. Note 25 starts a fresh chart.'],play:['▶　Abspielen','▶　Play'],undo:['↶　Zurück','↶　Undo'],clear:['Neues Blatt','Reset'],book:['Aus meinem Notenbuch','From my songbook'],bell:['♢　Glocke am Steg','♢　Pier bell'],boat:['☽　Lichtwanderin','☽　Light Wanderer'],wave:['≈　Welle 47','≈　Wave 47'],date:['Logbuch　 /　 12. Dezember 2026','Logbook　 /　 12 December 2026'],note:['Herzfunke, du wolltest wissen, ob ich eine kleine Glocke zum Klingen bringen kann. Jetzt hängt der ganze Himmel am selben Draht.','Herzfunke, you asked if I could make a little bell ring. Now the whole sky hangs from the same wire.']};for(let id in d)$(id).textContent=d[id][+en];stars.forEach((s,i)=>s.firstElementChild.textContent=(en?'Pier Reed Mist Pearl Moss Bell Sail Moon':'Steg Schilf Nebel Perle Moos Glocke Segel Mond').split(' ')[i]);draw()}
 $('key').onclick=()=>{seq=[0,3,2];draw();play();$('lamp').animate([{opacity:0},{opacity:1},{opacity:0}],{duration:440,iterations:3});timers.push(setTimeout(()=>sky.scrollIntoView({block:'center'}),1400));$('message').textContent=en?'1 · 4 · 3　The little ship flashes three times. The observatory answers in music.':'1 · 4 · 3　Dreimal blinkt das Schiff. Die Sternwarte antwortet mit Musik.';};
 function play(){stop();seq.forEach((n,j)=>{if(!j)tone(n);else timers.push(setTimeout(()=>tone(n),440*j))})}
-$('play').onclick=play;$('undo').onclick=()=>{stop();seq.pop();draw()};$('clear').onclick=()=>{stop();seq=[];draw()};$('lang').onclick=()=>{en=!en;words()};
+$('play').onclick=play;$('undo').onclick=()=>{stop();seq.pop();draw()};$('clear').onclick=()=>{stop();seq=[];draw()};$('lang').onclick=()=>{en=!en;words();shop()};
 for(let [id,a] of Object.entries({bell:[5,3,0,3,5,7,5],boat:[0,2,3,6,5,4,2,1,0],wave:[1,3,4,7,6,4,3,1]}))$(id).onclick=()=>{seq=a.slice();draw();play()};words()
+let page=0,course=0;
+function shop(){
+const tr=(de,eng)=>en?eng:de;
+$('shopTitle').textContent=tr('Unter der Sternwarte','Below the observatory');
+document.querySelectorAll('#tools span').forEach((el,i)=>el.textContent=(en?['Compass','Moonlight','Blueprint']:['Kompass','Mondlicht','Bauplan'])[i]);
+$('drawer').textContent=$('slip').hidden?tr('Unter keinen Umständen öffnen. Besonders nicht, wenn man Herzfunke heißt.','Do not open under any circumstances. Especially if your name is Herzfunke.'):tr('Schnell wieder zumachen …','Quick, close it …');
+$('letter').textContent=tr('„Ich? Niemals.“ Das habe ich noch ganz deutlich im Ohr, Herzfunke. Und weißt du, wann der dritte Kreis schief geworden ist? Als ich mir dein Gesicht beim Öffnen dieser Schublade vorgestellt habe.','“Me? Never.” I can still hear you, Herzfunke. Know when the third circle went crooked? When I pictured your face opening this drawer.');
+$('note2').textContent=(en?['Try an invention. The compass plays your last star chart.','The needle follows each note. Try another melody upstairs.','Moonlight from Lanternmere. Tap again to put the cork back.','Sternenläuferin · Glass dome aft. First course left blank for the wake.','Cork secured. One drop escaped.']:['Probier die Erfindungen aus. Der Kompass spielt deine letzte Sternenkarte.','Die Nadel folgt jedem Ton. Versuch es oben mit einer anderen Melodie.','Mondlicht vom Lanternmere. Noch einmal tippen und der Korken sitzt wieder.','Sternenläuferin · Glaskuppel achtern. Den ersten Kurs zeichnet das Kielwasser.','Korken sitzt. Ein Tropfen ist entwischt.'])[page]}
+$('dial').onclick=()=>{page=1;shop();stop();(seq.length?seq:[0,3,2,7,5]).forEach((n,j)=>j?timers.push(setTimeout(()=>tone(n),440*j)):tone(n))};
+$('jar').onclick=()=>{page=$('bench').classList.toggle('lit')?2:4;shop();stop();tone(page===2?7:2)};
+$('chart').onclick=()=>{page=3;shop();$('chart').firstElementChild.animate([{transform:'rotate(-6deg)'},{transform:'rotate(0)'}],500)};
+$('drawer').onclick=()=>{let b=$('slip');b.hidden=!b.hidden;$('drawer').setAttribute('aria-expanded',!b.hidden);shop();if(!b.hidden){stop();tone(0);timers.push(setTimeout(()=>tone(3),440),setTimeout(()=>tone(2),880));b.scrollIntoView({block:'nearest'})}};
+shop();
 </script></html>
