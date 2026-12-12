@@ -6024,12 +6024,22 @@ const PIECE_HIGH = [[/cash register|\btill\b/, 1.1], [/display case|glass case|v
   [/\b(trees?|willow|birch|palm|magnolia|sapling)\b/, 5], [/hedge/, 1.6], [/bush|shrub|lavender|hydrangea/, 1.2],
   [/lamp ?post|street ?lamp|garden lamp|lantern post/, 2.4], [/floor lamp/, 1.6], [/postbox|mailbox|letterbox/, 1.1],
   [/bookshelf|bookcase|shel(f|ves)|rack/, 1.9], [/wardrobe|closet|cabinet|fridge|refrigerator/, 1.9], [/curtain|drape/, 2.2],
-  [/divider|screen|partition/, 1.8], [/armchair/, 1], [/sofa|couch|settee/, 0.85], [/window seat|bench/, 0.45],
+  [/tv|television|monitor/, 0.6], [/divider|screen|partition/, 1.8], [/armchair/, 1], [/sofa|couch|settee/, 0.85], [/window seat|bench/, 0.45],
   [/chair|seat|stool/, 0.9], [/flower|vegetable|herb|planter|garden bed|raised bed/, 0.4], [/bedside|nightstand|side table|end table/, 0.55],
-  [/\bbed\b/, 0.55], [/coffee table/, 0.45], [/desk|table|counter|stove|sink/, 0.8], [/rug|carpet|\bmat\b/, 0.02],
-  [/path|walk|stepping stones|driveway|boardwalk/, 0.05], [/fire ?pit|campfire/, 0.4], [/pond|pool/, -0.6], [/birdbath|fountain/, 0.8],
+  [/\bbed\b/, 0.55], [/coffee table/, 0.45], [/desk|table|counter|stove|sink/, 0.8], [/rug|carpet|\bmat\b|doormat|welcome mat/, 0.02],
+  [/path|pathway|walk|walkway|stepping stones|driveway|boardwalk/, 0.05], [/fire ?pit|campfire/, 0.4], [/pond|pool/, -0.6], [/birdbath|fountain/, 0.8],
   [/hammock/, 1], [/lamp/, 0.5], [/plant|terrarium/, 0.8], [/barrel/, 1], [/tray|basket|tin|bowl|dish|jar|box|bucket/, 0.3], [/door/, 2.1]];
-const pieceHigh = name => { const n = String(name || "").toLowerCase(); const f = PIECE_HIGH.find(([re]) => re.test(n)); return f ? f[1] : 0.8; };
+// each entry matches whole words only, plurals included, so "crackers" is not a rack, a doormat is not a door and a
+// hedgehog is not a hedge (2026-12-11, after things were seen standing far too tall in the 3D view)
+const PIECE_HIGH_WORDS = PIECE_HIGH.map(([re, h]) => [new RegExp("\\b(?:" + re.source + ")(?:e?s)?\\b"), h]);
+// a name the list does not know: 0.8 m, unless its footprint is small, when it stands about half its widest side,
+// so a 0.3 m pancake or page is a few centimeters and not a 0.8 m pillar. A name the list knows keeps its height.
+const pieceHigh = (name, w, d) => {
+  const n = String(name || "").toLowerCase(); const f = PIECE_HIGH_WORDS.find(([re]) => re.test(n));
+  if (f) return f[1];
+  const side = Math.max(Number(w) || 0, Number(d) || 0);
+  return side > 0 ? Math.min(0.8, Math.max(0.05, side * 0.5)) : 0.8;
+};
 let sideOn = false;
 try { sideOn = localStorage.getItem("room-planner-side") === "on"; } catch (e) {}
 const sideCut = { dir: "ew", at: null, lastSel: null };
@@ -6090,7 +6100,7 @@ function sideView() {
     if (!crosses(x, y, it.bw, it.bd)) return;
     const f = pieceFloor(it, r);
     if (f === "beyond") return;
-    pieces.push({ span: spanOf(x, y, it.bw, it.bd), floor: r.outdoor ? "outside" : f, name: it.name, h: pieceHigh(it.name + " " + (it.src && it.src.details && it.src.details.kind || "")), color: it.color });
+    pieces.push({ span: spanOf(x, y, it.bw, it.bd), floor: r.outdoor ? "outside" : f, name: it.name, h: pieceHigh(it.name + " " + (it.src && it.src.details && it.src.details.kind || ""), it.bw, it.bd), color: it.color });
   }));
   // with no rooms of its own yet, the plan shows what the World holds on the parcel, the same way
   let fromWorld = false;
@@ -6104,7 +6114,7 @@ function sideView() {
       if (f === "beyond") { beyond.push(name); return; }
       fromWorld = true;
       if (role === "house" || role === "portal") rooms.push({ span: spanOf(x, y, mk.extent.w, mk.extent.h), floor: f, name });
-      else pieces.push({ span: spanOf(x, y, mk.extent.w, mk.extent.h), floor: role === "outdoor" ? "outside" : f, name, h: role === "entry" ? 2.1 : pieceHigh(name), color: ROLE_LOOK[role].fill });
+      else pieces.push({ span: spanOf(x, y, mk.extent.w, mk.extent.h), floor: role === "outdoor" ? "outside" : f, name, h: role === "entry" ? 2.1 : pieceHigh(name, mk.extent.w, mk.extent.h), color: ROLE_LOOK[role].fill });
     });
   }
   // the ground along the cut, and the level the house stands on: the ground under the middle of what the cut crosses
@@ -6322,7 +6332,7 @@ function v3Geometry() {
       const flat = GROUND_WORDS.test(name), building = mk.tier === "home" || BUILDING_WORDS.test(name) || (worldData.kids.get(mk.id) || []).length > 0;
       if (flat) box(x0, x0 + mk.extent.w, z0, z0 + mk.extent.h, g, g + 0.08, ROLE_LOOK.outdoor.fill);
       else if (building) box(x0, x0 + mk.extent.w, z0, z0 + mk.extent.h, g, g + 3.2, "#e9dfcf");
-      else box(x0, x0 + mk.extent.w, z0, z0 + mk.extent.h, g, g + Math.max(0.3, pieceHigh(name)), ROLE_LOOK.thing.fill);
+      else box(x0, x0 + mk.extent.w, z0, z0 + mk.extent.h, g, g + Math.max(0.05, pieceHigh(name, mk.extent.w, mk.extent.h)), ROLE_LOOK.thing.fill);
     });
   }
   // north: an arrow laid on the ground beyond the north edge
@@ -6364,7 +6374,7 @@ function v3Geometry() {
   // a piece: a block at its believable height; a tree as a trunk and a crown; a pond flush with the ground.
   // ori, when given, is a piece turned at an angle: its middle, its own sides and its turn
   const piece = (x0, z0, w, d, b, name, color, ori) => {
-    const h = pieceHigh(name), c = color || "#c9b69a";
+    const h = pieceHigh(name, w, d), c = color || "#c9b69a";
     if (ori && !/\b(trees?|willow|birch|palm|magnolia|sapling)\b/i.test(name)) { h < 0 ? obox(ori.cx, ori.cz, ori.w, ori.d, ori.a, b - 0.01, b + 0.02, c) : obox(ori.cx, ori.cz, ori.w, ori.d, ori.a, b, b + Math.max(0.03, h), c); return; }
     if (/\b(trees?|willow|birch|palm|magnolia|sapling)\b/i.test(name)) {
       const cx = x0 + w / 2, cz = z0 + d / 2, tr = Math.max(0.1, Math.min(w, d) * 0.06);
