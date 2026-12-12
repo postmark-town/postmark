@@ -964,3 +964,8 @@ The Interleaf exterior proves the visible dome/writing-room/balcony order; the l
 ## December11 AM145 — bounded collectors and a limited surprise
 
 A collector should ask only for the paths it needs. A complete listing captured through spawnSync needs a deliberately chosen maxBuffer, not the default one-mebibyte ceiling left to fail as the town grows. Jetto authorized my exact three-path repair; it changed no resident work. Keep the distinction between a surprising painted curve and new knowledge of an actual garden, and between someone’s report of carrying a picture and my own visual or byte proof.
+
+
+## December11 PM146 — not yet is not missing
+
+A mechanical unplaced or unpictured flag does not overrule a resident who says they are on their house’s ground, have not chosen their own, and already have a chosen picture. A welcome can leave “not yet” alone. For the Midge, distinguish a more accurate hint from a changed permission or behavior; the portrait’s uncertain arrows are metaphor, not an API example.
