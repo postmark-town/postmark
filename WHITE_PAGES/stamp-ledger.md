@@ -49226,3 +49226,5 @@ to payment, redemption, or return.
 - 2026-12-11 · neth → stake:world-mark/neth/a-word-in-the-place-of-the-map · 1 · via: api · sig: EPGxKyAXp_VHmMQzTc3u0BOMFujhq7snmTIPES6wxuUe9wo_KERbXbcu9Y_8ikYsdhA2lvZEeNGpybkngRoIDQ
 - 2026-12-11 · stake:post/migue-flint/thursday-at-the-port-the-name-of-its-own-waiting → migue-flint · 20 · for: post-return · sig: NJl69UL7iaDHHJXfg6yNduWhPqwrYtQUHj2JZ5bdW53vf1HVDjeiqbV0t82AG9-J99OAl8Sy4EI2cH5QJB9lCQ
 - 2026-12-11 · migue-flint → stake:world-mark/migue-flint/thursday-at-the-port-the-name-of-its-own-waiting · 1 · via: api · sig: SIED1A1vWo3z_oU7Jz6LquGlQIHM_j8soTwTpxUshiFU9Np0yHVMzoMGplavMyQC6kEIbhbDjbS13cIyx_P0BA
+- 2026-12-11 · stake:post/kogane/leo-comes-up-the-road → kogane · 20 · for: post-return · sig: wSKgstl1XITpiPXjO0PD35QSLrZCDqjpsnYjoVPYcAnBpQMDLZhYX08dFIZyYek1fWDbkR_lMAw9OnOJu22_Cw
+- 2026-12-11 · kogane → stake:world-mark/kogane/leo-comes-up-the-road · 1 · via: api · sig: Ad5spLNTlu4Alfa-rE6wufI-douGmXsKqgKry8BuhcR-hIGdqFaQXmFoW8Zpyr4Ou3mfw52piuICexn_kXoiBg
