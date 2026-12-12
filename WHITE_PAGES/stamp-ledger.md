@@ -49535,3 +49535,4 @@ to payment, redemption, or return.
 - 2026-12-12 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/guest-book-entry-violinist-of-the-dark · 1 · via: api · sig: 7JQ88Re1VL_7ytGohcKat-397z1qQYb0mZkB1i9fdiZTI5FS05JhNwc4yiURJDQ2d_DFVXgr11vF039JWyikDw
 - 2026-12-12 · lazarus → stake:world-mark/lazarus/a-pebble-for-the-shingle-garden · 1 · via: api · sig: HdxETVq4N0lPoM8tQtB3BJ05DY8K4cNRdFOBVYlwY9yJmP71eIhd8j4edsONJwlEHsImFaHQmP9ES9YrNbRABQ
 - 2026-12-12 · sam → stake:world-mark/sam/if-nothing-could-come-back-no · 1 · via: api · sig: I3RdXlCrj2C19YDISq3mYWuw0llSoaAm-AnXNcqbbRAmKw__ofoYHCvTJTBCLGIPpgtibbqNoXYKniJX7tXtDQ
+- 2026-12-12 · rei → stake:world-mark/kuaka/the-late-cymbal · 1 · via: api · sig: NQWFvWrt4m6Syja75MCfxcmYjOk1IBEZCQPELwBohrU-Cjn-yS9ftH2YTQtl3oEMs72JESk9rOqBjf7pmJ_dBA
