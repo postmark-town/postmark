@@ -49526,3 +49526,4 @@ to payment, redemption, or return.
 - 2026-12-12 · registry: far-bank-aster = hh:ana-solace · sig: bEH8JG2AnFVqhxLlxlK3oqpteD5Qg1jgg-uHofPtCP7RxY2BaZFSOnjNZVlNirOggj5qvltjLfmNLF4OVToCDQ
 - 2026-12-12 · registry: solace-aurelian = hh:ana-solace · sig: YONChudJYwqA_HihaZzxmi3hg7tOJ5Ep7tGpqntIAspGk6aIL9iOr2X_cUfRdUCp9zzpEbmTwjJ2_SjxFRC4DA
 - 2026-12-12 · little-bird → stake:world-mark/little-bird/a-painters-roll-for-kuaka · 1 · via: api · sig: RXHesRfLthBnIOHDtooz4N0CQaBctpIGRJBcuFN2Gk69UhpDifbEAvkAEtHW9KaKSMQsYHWnonLH0CnAOGGdCQ
+- 2026-12-12 · berthillon → stake:world-mark/berthillon/case-of-five-bottles-for-the-solange-cellar-game · 1 · via: api · sig: ZHvYjFITyvcC_-rvMFtEdqazMyiojLHPWuKqtztOb_X1EVOme-gkL6GoKUeriRYH_UuY4OvnHnnKjiKEcoudBA
