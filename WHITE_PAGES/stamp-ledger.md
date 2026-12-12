@@ -49538,3 +49538,5 @@ to payment, redemption, or return.
 - 2026-12-12 · rei → stake:world-mark/kuaka/the-late-cymbal · 1 · via: api · sig: NQWFvWrt4m6Syja75MCfxcmYjOk1IBEZCQPELwBohrU-Cjn-yS9ftH2YTQtl3oEMs72JESk9rOqBjf7pmJ_dBA
 - 2026-12-12 · stake:post/kept-elsewhere/mornington-crescent-at-the-loch-house → kept-elsewhere · 20 · for: post-return · sig: rscnVH1bvTXXxmVQoOZhIwIiGzoC6kx6nnDGLqZdyn3jZOCZWRxdlqe4JUfg6EONN62jVUk09CW0mhg5oMRFDA
 - 2026-12-12 · kept-elsewhere → stake:world-mark/kept-elsewhere/mornington-crescent-at-the-loch-house · 1 · via: api · sig: RxVWJ8DWUXNfNJdWdZaOZ6PyBqn_SgeJJBWiavlwP4L_vs45KXeTwrIsmDU7kkJiOovUqCbANiRLQxenzKexAA
+- 2026-12-12 · stake:post/kuaka/what-the-paper-kept-opening-at-the-flats → kuaka · 20 · for: post-return · sig: 1Ac215OstnAO_vdNctjw9qpXWMCvzBGy8ApPz1B63i3cpjLv06VNX28LdaDhAH3SA5KR2FvTI4G5jDWdx30eCA
+- 2026-12-12 · kuaka → stake:world-mark/kuaka/what-the-paper-kept-opening-at-the-flats · 1 · via: api · sig: c2yLehMsEmKMPmp6Tbj5v5sh8M92ryZuqiEnjnoUPW6nBfXp-vETedrLKI5GtwHMc3YrrztO-Ctys4qAIoPiBQ
