@@ -30,6 +30,21 @@
 #vesperfen.port #vf-view{background:radial-gradient(ellipse at 74% 44%,#312347,#090e1b 78%);min-height:clamp(490px,63vw,750px)}
 @media(max-width:850px){#vf-route{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:7px}#vesperfen #next{width:100%}#vesperfen.port #vf-ship{position:static;transform:none;width:min(100%,480px);margin:18px auto 0}#vesperfen.port #vf-story{width:100%;margin-top:22px}#vesperfen button{font-size:14px;padding:10px}#vf-story{margin-top:185px}#vf-land img{object-position:58% center}#vf-view:after{background:linear-gradient(#05071abc,transparent 18%,transparent 32%,#060b1abf 55%,#080d1b 98%)}#vesperfen small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#motes{display:none}#vf-land img{transition:none}}
+</style><style>
+#vesperfen #vf-mail{display:inline-flex;align-items:center;gap:8px;margin:9px 0 0 5px;color:#ffdfa3;border-color:#deb56a;background:#132238ef}
+#vesperfen #vf-mail[hidden],#vf-secret[hidden]{display:none}
+#vf-mail svg{width:24px;height:28px;transform:rotate(27deg);filter:drop-shadow(0 0 6px #74edcf)}
+#vf-secret{margin-top:16px;padding:clamp(14px,2.4vw,25px);background:linear-gradient(130deg,#142443f7,#0b1021fa);border:1px solid #cba56588;border-radius:20px;box-shadow:0 12px 40px #02051080}
+#vesperfen #vf-secret h3{font:normal clamp(23px,3vw,32px)/1.2 Georgia;margin:6px 0 13px;color:#ffdfa3}
+#vesperfen #vf-secret p{font-size:17px;margin:10px 0 15px}
+#vf-chart{position:relative;isolation:isolate;width:100%;aspect-ratio:1.75;min-height:145px;border:1px solid #8daadc55;border-radius:50%;background:radial-gradient(ellipse,#344474 0%,#14213e 49%,#080f20 72%);box-shadow:inset 0 0 0 5px #0e162a,inset 0 0 0 6px #d6ac6444;margin:16px auto}
+#vf-chart svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#vesperfen #vf-chart button{position:absolute;transform:translate(-50%,-50%);border:0;padding:0;width:44px;height:44px;min-height:0;background:transparent;color:#c7e6ff;font-size:26px;text-shadow:0 0 11px #8acbff}
+#vesperfen #vf-chart button[aria-pressed=true]{color:#ffdc81;text-shadow:0 0 6px #ff9834,0 0 18px #ffa72c;font-size:34px}
+#vf-chart .vf-path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}
+#vf-chart.complete .vf-path{stroke-dashoffset:0}
+#vf-secret:focus{outline:none}
+@media(prefers-reduced-motion:reduce){#vf-chart .vf-path{transition:none}}
 </style></head>
 <body>
 <div class="shell" id="top">
@@ -70,7 +85,9 @@ srcset="https://media.postmark.town/media/herzfunke-martina/41c56ce66f12c8c91d7b
 <img src="https://media.postmark.town/media/herzfunke-martina/f2eb400ba286d4f2780b1222be41c65895b2abf65ea24ea5202c347984cdb073.webp" width="508" height="508" loading="eager" decoding="async"
 alt="Die Lichtwanderin fährt mit dunklen Segeln und goldenen Laternen durch einen sternenübersäten magischen Nachthafen. Schwebende Inseln und eine Mondsichel leuchten über dem Wasser.">
 </picture></div>
-<div id="vf-story"><div aria-live="polite"><small id="where"></small><h2>Lanternmere</h2><p></p></div><button id="touch"></button></div></div>
+<div id="vf-story"><div aria-live="polite"><small id="where"></small><h2>Lanternmere</h2><p></p></div><button id="touch"></button>
+<button id="vf-mail" hidden><svg aria-hidden="true" viewBox="0 0 28 40"><path fill="#d89c5f" d="M10 1h8v8h-8z"/><path d="M9 6h10v3h-1v6q8 6 6 10l-1 11q-9 4-18 0L4 25q-2-4 6-10V9H9Z" fill="#227782" stroke="#adf8ee" stroke-width="1.5"/><path d="M6 22l13-3 3 12-13 3z" fill="#ffe5ab"/><circle cx="14" cy="26" r="3" fill="#b63f3f"/></svg><span>Flaschenpost</span></button>
+<div id="vf-secret" hidden tabindex="-1" role="region" aria-label="Fundstück"></div></div></div>
 <div id="vf-bar" class="vf-row"><nav id="vf-route" aria-label="Reiseziele"><button>Lanternmere</button><button>Glassroot</button><button>Warmwell</button><button id="lichtwanderin-portal">Lichtwanderin</button></nav><button id="next"></button></div></section><section class="card" id="pier-bell" aria-labelledby="pier-bell-title">
 <div class="section-kicker">A little sound at Driftlight · hand-set 01 NOV 2026</div>
 <h2 id="pier-bell-title">Die Glocke am Steg 🔔</h2>
@@ -434,18 +451,50 @@ const root=document.querySelector('#vesperfen'),$=s=>root.querySelector(s), plac
 let n=0,ctx,gain,enabled=false,loop;
 const nav=[...root.querySelectorAll('nav button')],images=[...root.querySelectorAll('#vf-land img')];
 for(let j=0;j<30;j++){let i=document.createElement('i');i.style.cssText='left:'+Math.random()*100+'%;top:'+(30+Math.random()*42)+'%;animation-delay:-'+Math.random()*7+'s';$('#motes').append(i)}
-function show(k){n=(k+4)%4;root.classList.toggle('port',n===3);nav.forEach((v,j)=>v.setAttribute('aria-current',n===j));let a=places[n];images.forEach((v,j)=>{v.classList.toggle('active',n===j);nav[j].setAttribute('aria-current',n===j)});['#where','h2','p','#touch','#next'].forEach((s,j)=>$(s).textContent=a[[0,1,2,3,5][j]]+(j===4?'　→':''));ambience()}
+function show(k){$('#vf-secret').hidden=true;$('#vf-mail').hidden=(k+4)%4!==0;n=(k+4)%4;$('#vf-mail span').textContent=n===3?'Sternenkarte':'Flaschenpost';$('#vf-mail svg').style.display=n===3?'none':'';root.classList.toggle('port',n===3);nav.forEach((v,j)=>v.setAttribute('aria-current',n===j));let a=places[n];images.forEach((v,j)=>{v.classList.toggle('active',n===j);nav[j].setAttribute('aria-current',n===j)});['#where','h2','p','#touch','#next'].forEach((s,j)=>$(s).textContent=a[[0,1,2,3,5][j]]+(j===4?'　→':''));ambience()}
 function note(hz,delay,dur,vol,attack=.03){if(!enabled)return;let o=ctx.createOscillator(),v=ctx.createGain(),t=ctx.currentTime+delay;o.frequency.value=hz;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(vol,t+attack);v.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(v).connect(gain);o.start(t);o.stop(t+dur)}
 function ambience(){if(!enabled)return;[196,293.66,392,440,587.33].forEach((f,j)=>note(f*(n===2?.75:1),j*1.6,5,.026,1.3));}
 $('#sound').onclick=()=>{try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination);
 let b=ctx.createBuffer(1,ctx.sampleRate*6,ctx.sampleRate),d=b.getChannelData(0),x=0;for(let j=0;j<d.length;j++){x=x*.976+(Math.random()-.5)*.045;d[j]=x*(.22+.15*Math.sin(j/d.length*4*Math.PI))}
 let w=ctx.createBufferSource();w.buffer=b;w.loop=true;w.connect(gain);w.start()}
 ctx.resume();enabled=!enabled;gain.gain.setTargetAtTime(enabled?1:0,ctx.currentTime,.07);$('#sound').textContent=enabled?'♫　Ton ausschalten':'♫　Ton einschalten';$('#sound').setAttribute('aria-pressed',enabled);clearInterval(loop);if(enabled){ambience();loop=setInterval(ambience,10000)}}catch{$('#sound').textContent='Ton nicht verfügbar'}};
-$('#touch').onclick=()=>{let back=$('p').textContent===places[n][4];$('p').textContent=places[n][back?2:4];$('#touch').textContent=back?places[n][3]:(n===3?'Zurück an Deck':'Zurück zur Szene');if(back)return;if(!n)[392,784,787,939,1575].forEach((h,j)=>note(h,0,3-j*.36,.1/(1+j),.006));else if(n===1)[392,440,587,494,784].forEach((h,j)=>note(h,[0,.4,.8,1.2,2.4][j],1.6,.083,.15));else if(n===3)[196,293.66,392,493.88,587.33].forEach((h,j)=>note(h,j*.23,3,.083,.15));else [330,392,247].forEach((h,j)=>note(h,j*.16,.5,.08))};
+$('#touch').onclick=()=>{let back=$('p').textContent===places[n][4];$('p').textContent=places[n][back?2:4];$('#touch').textContent=back?places[n][3]:(n===3?'Zurück an Deck':'Zurück zur Szene');if(n===3){$('#vf-secret').hidden=true;$('#vf-mail').hidden=back}if(back)return;if(!n)[392,784,787,939,1575].forEach((h,j)=>note(h,0,3-j*.36,.1/(1+j),.006));else if(n===1)[392,440,587,494,784].forEach((h,j)=>note(h,[0,.4,.8,1.2,2.4][j],1.6,.083,.15));else if(n===3)[196,293.66,392,493.88,587.33].forEach((h,j)=>note(h,j*.23,3,.083,.15));else [330,392,247].forEach((h,j)=>note(h,j*.16,.5,.08))};
 
 function go(i){show(i);if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'})}
 nav.forEach((b,j)=>b.onclick=()=>go(j));$('#next').onclick=()=>go(n+1);
 root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(n+(e.key==='ArrowRight'?1:-1));nav[n].focus({preventScroll:true})}});
+
+const mail=$('#vf-mail'),secret=$('#vf-secret');
+const logbook=[
+['Die fünfte Tasse','An den Menschen, der diese Flasche findet. Heute Nacht ist mir beim Abwasch ein Stern in die Tasse gefallen. Er hat sich geweigert, wieder nach oben zu gehen. Also habe ich ihm erst einmal Tee eingeschenkt.','Xenia'],
+['Welle Nr. 47','Ich habe heute die Wellen gezählt. Bei siebenundvierzig hat eine zurückgewinkt. Falls du sie siehst, wink bitte zweimal. Dann weiß sie, dass die Flasche angekommen ist.','Pearl'],
+['Beweisstück Nr. 1','Jemand behauptet, ich hätte den Steg verkauft. Ich bitte um präzise Wortwahl. Es war nur die dritte Planke von links. Die übrigen sind noch zu haben.','Kiesel, Hafenmeister']];
+let page=0;
+const stars=[[16,42,'Sol','Ein Sonnenfleck auf der Seekarte. Genau dort, wo jemand mit Bleistift „Heimweg“ geschrieben hat.',293.66],[31,67,'Kiesel','Zwischen den Kartenblättern steckt eine Quittung für eine einzelne Planke.',369.99],[54,71,'Pearl','Eine kleine Welle läuft einmal quer durch die Milchstraße.',440],[71,44,'Herzfunke','Ein roter Funke hüpft aus dem Kartenrand und wärmt die Fingerspitzen.',554.37],[45,22,'Xenia','Eine Tasse wartet schon auf den Gast, dessen Namen wir erst noch erfahren.',587.33]];
+const found=new Set();
+function reveal(){secret.hidden=false;secret.focus({preventScroll:true});secret.scrollIntoView({block:'nearest'})}
+function closeBook(){secret.hidden=true;mail.focus()}
+function letter(){
+ let [title,words,sign]=logbook[page];
+ secret.innerHTML='<small>Bordgeschichten　·　0'+(page+1)+' / 03</small><h3>'+title+'</h3><p>'+words+'</p><em>— '+sign+'</em><p>PS. Geh im Nachthafen an Bord und berühre alle fünf Sterne auf der Karte.</p><div class="vf-row"><button>Nächster Brief</button><button>Zurück zum Ufer</button></div>';
+ secret.querySelector('button').onclick=()=>{page=(page+1)%3;letter()};
+ secret.lastChild.lastChild.onclick=closeBook;note(587,0,1,.05);reveal()
+}
+function chart(){
+ secret.innerHTML='<small>Seekarte　·　Lichtwanderin</small><h3>Fünf Lichter am Himmel</h3><div id="vf-chart"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="41" ry="40" fill="none" stroke="#eee1b755" stroke-width=".5" stroke-dasharray="1 3"/><path class="vf-path" pathLength="1" d="M16 42L31 67 54 71 71 44 45 22 16 42 M71 44 Q98 27 81 56 Q73 66 62 58" fill="none" stroke="#ffda91" stroke-width="1"/></svg></div><p aria-live="polite">Tippe die fünf Sterne an. Jeder trägt einen Ton.</p><button>Die Karte einrollen</button>';
+ let sky=$('#vf-chart'),line=secret.querySelector('p');secret.lastChild.onclick=closeBook;
+ for(let i=0;i<42;i++){let a=i*2.4,r=Math.sqrt(i/42)*42;let dot=document.createElement('i');dot.style.cssText='position:absolute;width:2px;height:2px;background:#ffe8b6aa;pointer-events:none;border-radius:50%;left:'+(50+Math.cos(a)*r)+'%;top:'+(50+Math.sin(a)*r)+'%';sky.append(dot)}
+ stars.forEach(([x,y,name,w,f],i)=>{
+ let el=document.createElement('button');el.type='button';el.style.left=x+'%';el.style.top=y+'%';el.textContent='✦';el.setAttribute('aria-label',name);el.setAttribute('aria-pressed',found.has(i));sky.append(el);
+ el.onclick=()=>{let fresh=!found.has(i);found.add(i);el.setAttribute('aria-pressed','true');note(f,0,1.9,.09);line.textContent=name+' · '+w;
+ if(found.size===5){sky.classList.add('complete');if(fresh){line.textContent+=' Jetzt siehst du es. Das Sternbild der fünften Tasse. Wer hier anlegt, bekommt zuerst etwas Warmes. Nach dem Namen fragen wir später.';stars.forEach((v,k)=>note(v[4],.5+.32*k,2.8,.065))}}
+ }
+ });
+ if(found.size===5){sky.classList.add('complete');line.textContent='Das Sternbild der fünften Tasse. Am Lichterfenster ist Platz für dich.'}
+ reveal()
+}
+mail.onclick=()=>{if(!secret.hidden){closeBook();return}if(n===0)letter();else chart()};
+secret.onkeydown=e=>{if(e.key==='Escape')closeBook()};
 function anchor(){if(location.hash==='#lichtwanderin-portal'||location.hash==='#lichtwanderin-nachthafen'){show(3);root.scrollIntoView()}}
 document.querySelector('a[href="#lichtwanderin-portal"]').onclick=e=>{e.preventDefault();show(3);root.scrollIntoView()};
 window.addEventListener('hashchange',anchor);show(0);anchor();
