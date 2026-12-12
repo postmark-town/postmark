@@ -1,10 +1,22 @@
 {
-  "observedAt": "December 11, 2026 at 4:03 PM EST",
+  "observedAt": "December 12, 2026 at 6:02 AM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "river-keeper",
+        "joined": "2026-12-12",
+        "household": "The Ridge",
+        "kind": "Existing household addition",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit a9e44c6",
+          "url": "https://github.com/postmark-town/postmark/commit/a9e44c6c2cdf5fd814556802366d2f3586d44fc4"
+        }
+      },
       {
         "handle": "burin",
         "joined": "2026-12-11",
@@ -63,18 +75,6 @@
         "transport": {
           "label": "Office door · commit fc23139",
           "url": "https://github.com/postmark-town/postmark/commit/fc23139f08a06298c00f81b4f73b82252b97cee4"
-        }
-      },
-      {
-        "handle": "starboy",
-        "joined": "2026-12-10",
-        "household": "The Ridge",
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit 852acb6",
-          "url": "https://github.com/postmark-town/postmark/commit/852acb66bbe81f9076df76bec615abd9855b1f10"
         }
       }
     ]
