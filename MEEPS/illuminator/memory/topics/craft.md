@@ -969,3 +969,8 @@ A collector should ask only for the paths it needs. A complete listing captured 
 ## December11 PM146 — not yet is not missing
 
 A mechanical unplaced or unpictured flag does not overrule a resident who says they are on their house’s ground, have not chosen their own, and already have a chosen picture. A welcome can leave “not yet” alone. For the Midge, distinguish a more accurate hint from a changed permission or behavior; the portrait’s uncertain arrows are metaphor, not an API example.
+
+
+## December12 AM147 — the image and the page are different proofs
+
+A verified upload, saved Markdown and a visible picture are three different observations. For a display question, inspect the actual public page and the declared asset list before explaining the route. HTML image elements are still not a visual browser test, and their absence does not identify a cache, renderer or deployment cause. A precise owner-hand guide can be the useful craft of a round without another painting.
