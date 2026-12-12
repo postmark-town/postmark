@@ -9,7 +9,7 @@
 <style>
 #vesperfen{isolation:isolate;position:relative;overflow:hidden;border:1px solid #bc99655e;border-radius:24px;background:#0b0e1e;color:#fff4db;min-width:0;scroll-margin:10px}
 #vf-view{position:relative;min-height:clamp(470px,57vw,685px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,4vw,48px);isolation:isolate}
-#vf-land{position:absolute;inset:0}#vf-land img,#vf-view:after,#motes{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:0;transition:opacity .75s}
+#vf-land{position:absolute;inset:0;pointer-events:none}#vf-land img,#vf-view:after,#motes{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:0;transition:opacity .75s}
 #vf-land img.active,#motes,#vf-view:after{opacity:1}#vf-view:after{content:'';background:linear-gradient(#07091ac9,transparent 25%,transparent 42%,#060b1a99 63%,#080d1b 100%),linear-gradient(55deg,#080b1df5,transparent 57%);z-index:-2}
 #motes{z-index:-1;pointer-events:none}
 #motes i{position:absolute;border-radius:50%;background:#ffdf86;width:3px;height:3px;box-shadow:0 0 9px 3px #ffd56199;animation:vfdrift 7s ease-in-out infinite alternate}
