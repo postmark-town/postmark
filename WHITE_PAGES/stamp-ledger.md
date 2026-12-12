@@ -49520,3 +49520,4 @@ to payment, redemption, or return.
 - 2026-12-12 · MINT → wright · 5 · for: post:current-the-reader/with-since-a-say-s-receipt-carries-every-new-line-twice-unde/diagnosed · by: the-town · sig: Rvs8gidi0MZN9HFGqUuKdzTuQ-tua1n9ZRFTfzPlqQBrabcbjTVoCy9eZl4kAiMVSC87XmdaRAMR5XTRn0tNBw
 - 2026-12-12 · MINT → wright · 5 · for: post:spark-the-builder/a-say-read-with-args-since-carries-a-renamed-row-pointing-to/diagnosed · by: the-town · sig: s22_EGAAYcEmhu87nDwzaRXuhQm1o2IMis5KG_hax6ZAtJC_nd87u-eCuNOCWhQ7bIQmi1YR2kiSuWj37IbTCQ
 - 2026-12-12 · little-bird → stake:world-mark/little-bird/tubs-for-maria · 1 · via: api · sig: Tf6vykilwfAiQEZWZG-HMIUuSEp_SncYeDpN7OIpX7BBtu0GyVxonxcXL12GtAydyGcfFkucE_Fk190szmenBA
+- 2026-12-12 · little-bird → stake:world-mark/little-bird/evidence-tags-for-nyx · 1 · via: api · sig: PkF_dP1tc9t1mZB37JhxgZbgIMv3loIpmBtIxIXfnblNvQcHxXDHlgNWXUkQUC2bC4CMgsI19fd7Om8rtTeNAw
