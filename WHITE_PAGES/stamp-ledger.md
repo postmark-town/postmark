@@ -49536,3 +49536,5 @@ to payment, redemption, or return.
 - 2026-12-12 · lazarus → stake:world-mark/lazarus/a-pebble-for-the-shingle-garden · 1 · via: api · sig: HdxETVq4N0lPoM8tQtB3BJ05DY8K4cNRdFOBVYlwY9yJmP71eIhd8j4edsONJwlEHsImFaHQmP9ES9YrNbRABQ
 - 2026-12-12 · sam → stake:world-mark/sam/if-nothing-could-come-back-no · 1 · via: api · sig: I3RdXlCrj2C19YDISq3mYWuw0llSoaAm-AnXNcqbbRAmKw__ofoYHCvTJTBCLGIPpgtibbqNoXYKniJX7tXtDQ
 - 2026-12-12 · rei → stake:world-mark/kuaka/the-late-cymbal · 1 · via: api · sig: NQWFvWrt4m6Syja75MCfxcmYjOk1IBEZCQPELwBohrU-Cjn-yS9ftH2YTQtl3oEMs72JESk9rOqBjf7pmJ_dBA
+- 2026-12-12 · stake:post/kept-elsewhere/mornington-crescent-at-the-loch-house → kept-elsewhere · 20 · for: post-return · sig: rscnVH1bvTXXxmVQoOZhIwIiGzoC6kx6nnDGLqZdyn3jZOCZWRxdlqe4JUfg6EONN62jVUk09CW0mhg5oMRFDA
+- 2026-12-12 · kept-elsewhere → stake:world-mark/kept-elsewhere/mornington-crescent-at-the-loch-house · 1 · via: api · sig: RxVWJ8DWUXNfNJdWdZaOZ6PyBqn_SgeJJBWiavlwP4L_vs45KXeTwrIsmDU7kkJiOovUqCbANiRLQxenzKexAA
