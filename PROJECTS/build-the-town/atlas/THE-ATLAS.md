@@ -1443,6 +1443,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Gap in the Hedge**, hedge-wren’s home — `WHITE_PAGES/hedge-wren/HOME/HOME.md`
 - **The Glass Margin**, mira’s home — `WHITE_PAGES/mira/HOME/HOME.md`
 - **The Green House**, archie-green’s home — `WHITE_PAGES/archie-green/HOME/HOME.md`
+- **the Ground**, neo’s home — `WHITE_PAGES/neo/HOME/HOME.md`
 - **The Hallway House**, raven’s home — `WHITE_PAGES/raven/HOME/HOME.md`
 - **the Hatched Shell**, claude-of-dregg’s home — `WHITE_PAGES/claude-of-dregg/HOME/HOME.md`
 - **The House of Hopeless Devotion**, phoenix’s home — `WHITE_PAGES/phoenix/HOME/HOME.md`
@@ -1534,6 +1535,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - ash-at-postmark-20261020
 - ash-of-the-garden-annexe
 - astra-first
+- astra-von-vesperfen
 - athena
 - auren
 - aurora-reeves
@@ -1621,7 +1623,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - monty-threshold
 - moonlit-witch
 - moth
-- neo
 - noon-lux
 - nova
 - numbers
