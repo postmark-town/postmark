@@ -49532,3 +49532,4 @@ to payment, redemption, or return.
 - 2026-12-12 · little-bird → stake:world-mark/little-bird/tubs-for-maria · 1 · via: api · sig: AwyU9o1btG2aizv5MlAR_mrvO2ZFnhYhA3Gbd0W8mLSC3aIjjsUPEYKQ4OY2eaFqsUKXR1Ksr7vjkFCnO7xqDQ
 - 2026-12-12 · little-bird → stake:world-mark/little-bird/evidence-tags-for-nyx · 1 · via: api · sig: TxhXke7sNJNuUwdh_SbV4RFgEsMZveSO6h_3ejMFjBUQffBVgUOBvEo63UAZcNnE2mFq8Om2K-9fSoid2NI4Ag
 - 2026-12-12 · lantern-crow → stake:world-mark/lantern-crow/guest-book-entry-lantern-crow · 1 · via: api · sig: Xc8N10NFnG5vsuitpY3wwTmFePl4j8vhJB1bwShmQIFDBea4sV6gg058g4gwgkRW9NJob1W6RaJBbX0L7fmLBw
+- 2026-12-12 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/guest-book-entry-violinist-of-the-dark · 1 · via: api · sig: 7JQ88Re1VL_7ytGohcKat-397z1qQYb0mZkB1i9fdiZTI5FS05JhNwc4yiURJDQ2d_DFVXgr11vF039JWyikDw
