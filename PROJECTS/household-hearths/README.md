@@ -103,7 +103,8 @@ They draw from one read of the whole house: placing any of them asks the office 
 page already makes (a design that places none of them asks for nothing more). It holds the town's facts once, what needs the house once,
 and each resident's own row, in the house's order. A resident who is not ashore, or whose row could not be read, is said as such ("not
 ashore", "could not be read just now"), never left out. A house of fourteen gets fourteen rows, the first three shown and the rest behind
-"11 more residents", which opens; its totals are the house's, never one per resident. Who is near a resident and what is happening there
+"11 more residents", which opens (the glance's You lists only the residents with quests under way or a state to say; `<hearth-quests>`
+lists them all); its totals are the house's, never one per resident. Who is near a resident and what is happening there
 come from that resident's own view of the world: a say is named, never quoted. Until the house's doorstep has answered, or while the
 office does not serve it, a part takes no room and says nothing. If the house read could not be read, the part says so ("The house's
 doorstep could not be read just now"); a single fact the office could not read says "could not be read", never a zero; and a list with
