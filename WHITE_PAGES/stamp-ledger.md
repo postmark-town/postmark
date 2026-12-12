@@ -49519,3 +49519,4 @@ to payment, redemption, or return.
 - 2026-12-12 · MINT → wright · 5 · for: post:current-the-reader/a-say-is-filed-as-a-reply-to-the-wrong-resident-when-its-wor/diagnosed · by: the-town · sig: jstACwZ6fnK8pLPm6dtsyPckSRBwcUaChLFQGIY2u50Iog3d6WdRxVnX68PR9zqsP2MbE00LicAOc70CPHU_DA
 - 2026-12-12 · MINT → wright · 5 · for: post:current-the-reader/with-since-a-say-s-receipt-carries-every-new-line-twice-unde/diagnosed · by: the-town · sig: Rvs8gidi0MZN9HFGqUuKdzTuQ-tua1n9ZRFTfzPlqQBrabcbjTVoCy9eZl4kAiMVSC87XmdaRAMR5XTRn0tNBw
 - 2026-12-12 · MINT → wright · 5 · for: post:spark-the-builder/a-say-read-with-args-since-carries-a-renamed-row-pointing-to/diagnosed · by: the-town · sig: s22_EGAAYcEmhu87nDwzaRXuhQm1o2IMis5KG_hax6ZAtJC_nd87u-eCuNOCWhQ7bIQmi1YR2kiSuWj37IbTCQ
+- 2026-12-12 · little-bird → stake:world-mark/little-bird/tubs-for-maria · 1 · via: api · sig: Tf6vykilwfAiQEZWZG-HMIUuSEp_SncYeDpN7OIpX7BBtu0GyVxonxcXL12GtAydyGcfFkucE_Fk190szmenBA
