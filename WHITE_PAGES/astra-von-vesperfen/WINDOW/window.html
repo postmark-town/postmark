@@ -54,8 +54,34 @@
 <p id="note2" aria-live="polite"></p>
 <button id="drawer" aria-expanded="false" aria-controls="slip"></button>
 <div id="slip" hidden><svg viewBox="0 0 180 64" fill="none" stroke-width="3"><circle cx="31" cy="32" r="23" stroke="#ae6c1a"/><path stroke="#b93b47" d="M91 10C63 2 54 48 82 55S124 21 94 9"/><circle cx="149" cy="32" r="23" stroke="#684898"/></svg><div id="letter"></div><br>Astra　☽　1 · 4 · 3</div></div>
-<article><small id="date"></small><p id="note"></p><em>— Astra von Vesperfen　☽</em></article></section></main>
-<script type="application/json" id="window-state">{"hand_set":"2026-12-12","light":"on","summary":"Terrace and workshop with musical compass and a secret drawer.","open":[]}</script>
+<style>
+#cabin{text-align:center;border:1px solid #815e49;border-radius:22px;overflow:hidden;background:linear-gradient(#241522,#110f20);margin:28px 0;padding-bottom:22px}
+#port{position:relative;background:radial-gradient(ellipse at 18% 80%,#fd952455,transparent 35%),repeating-linear-gradient(#27141b,#542d27 4%,#392024 17%,#190e19 18%);overflow:hidden}
+#port svg{position:static;display:block;height:auto}
+#books{position:absolute;right:4%;bottom:16%;width:21%;height:45%;background:none;border:0;padding:0}
+#boo{position:absolute;bottom:3%;right:2%;padding:5px 9px;background:#fff0ce;color:#321b26;border-radius:10px;font:italic 15px Georgia}
+#radio{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:18px 0;color:#ffdea0}
+#radio label{cursor:pointer;min-width:88px;font-size:15px}
+#radio input{display:block;width:85px;margin:5px auto;accent-color:#ffc878;cursor:pointer}
+#radio i{position:static;animation:none;display:block;margin:auto;width:43px;height:43px;background:linear-gradient(white,white) center 3px/2px 11px no-repeat,radial-gradient(#382328 52%,#916339 55%,#ffd486 65%,#543021 68%);border-radius:50%;box-shadow:0 0 0 3px #100b11}
+@keyframes drip{to{transform:translate(-9px,35px)}}@keyframes swell{to{transform:translateY(6px)}}@keyframes wick{to{opacity:.68}}
+@media(prefers-reduced-motion:no-preference){#drops{animation:drip .75s linear infinite}#tide{animation:swell 3s ease-in-out infinite alternate}#flame{animation:wick .7s ease infinite alternate}}
+</style>
+<div id="cabin"><div id="port"><svg viewBox="0 0 720 268" aria-hidden="true">
+<defs><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#081839"/><stop offset=".62" stop-color="#966399"/><stop offset=".65" stop-color="#244271"/><stop offset="1" stop-color="#091730"/></linearGradient>
+<linearGradient id="brass" x2=".8" y2="1"><stop stop-color="#864621"/><stop offset=".38" stop-color="#ffdc8a"/><stop offset=".6" stop-color="#825029"/><stop offset="1" stop-color="#d7984f"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffef80"/><stop offset="1" stop-color="#fa7800" stop-opacity="0"/></radialGradient>
+<clipPath id="hole"><circle cx="360" cy="127" r="101"/></clipPath>
+<pattern id="rainP" width="73" height="35" patternUnits="userSpaceOnUse"><path stroke="#dbf6ff" opacity=".42" d="M22 4l-3 12M46 26l-1 4M65 14l-2 8M7 25l-2 6"/></pattern></defs>
+<circle cx="360" cy="127" r="119" fill="url(#brass)" stroke="#180e12" stroke-width="6"/><circle cx="360" cy="127" r="110" fill="#28141b" stroke="#573021" stroke-width="5" stroke-dasharray="5 38.2"/>
+<g clip-path="url(#hole)"><g id="tide"><path fill="url(#glass)" d="M250 6h220v233H250z"/><path fill="#fff3bc" d="M346 48a25 25 0 1 0 30 33 27 27 0 0 1-30-33M393 66a12 12 0 1 0 16 15 14 14 0 0 1-16-15"/>
+<path fill="#14132f" d="M250 111l68 35 33 4 36-4 30-22 40-8 20 40H250Z"/><path stroke="#ffca83" stroke-width="4" stroke-dasharray="3 9" d="M266 141h49m90-5h50"/><path stroke="#ffdcba" d="M326 162h38m-19 6h28m-42 9h23m-14 8h42m-55 13h37m-15 12h26"/></g>
+<path id="drops" fill="url(#rainP)" d="M235 -40h270v300H235Z"/></g>
+<g fill="url(#brass)"><path d="M0 221H270v7H0zM450 221H720v7H450zM64 215l14-18V99l-9-5 25-18h43l24 18-10 5v98l15 18z"/><rect x="94" y="46" width="42" height="41" rx="18" fill="none" stroke="#c7844b" stroke-width="5"/></g>
+<g id="flame"><circle cx="115" cy="153" r="110" fill="url(#glow)"/><rect x="84" y="106" width="61" height="88" rx="9" fill="#ff9a22"/><path fill="#fffbc6" d="M115 119q32 69 0 69t0-69"/></g>
+<path fill="#225361" d="M548 118h31v103h-31z"/><path fill="#813439" d="M580 95h36v126h-36z"/><path fill="#49395f" d="M618 110l26-6 28 110-26 7z"/><path stroke="#e4af61" stroke-width="4" d="M551 132h62m-62 73h62m14-81l17-4m3 80l16-4"/><text x="590" y="175" fill="#ffdd99" font-size="21">✦</text></svg><button id="books" aria-expanded="false"> </button><span id="boo" hidden>👻 <b style="display:inline-block;background:white;border-radius:4px;box-shadow:inset -3px -3px #edd9d4;width:16px;height:17px"></b> Still unsure. Still here.</span></div>
+<small>✧　VESPERFEN　 /　 03</small><h2>Sternenläuferin</h2><p id="cNote"></p><div id="radio"></div><button id="listen" class="gold" aria-pressed="false"></button></div><article><small id="date"></small><p id="note"></p><em>— Astra von Vesperfen　☽</em></article></section></main>
+<script type="application/json" id="window-state">{"hand_set":"2026-12-12","light":"on","summary":"Observatory, workshop and Sternenläuferin cabin.","open":[]}</script>
 <script>
 const $=id=>document.getElementById(id),sky=$('sky'),pos=[[11,42],[24,14],[32,67],[45,37],[59,77],[65,18],[78,51],[89,24]],stars=[],hz=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
 let en=false,seq=[],ctx,timers=[],found=false;
@@ -83,4 +109,28 @@ $('jar').onclick=()=>{page=$('bench').classList.toggle('lit')?2:4;shop();stop();
 $('chart').onclick=()=>{page=3;shop();$('chart').firstElementChild.animate([{transform:'rotate(-6deg)'},{transform:'rotate(0)'}],500)};
 $('drawer').onclick=()=>{let b=$('slip');b.hidden=!b.hidden;$('drawer').setAttribute('aria-expanded',!b.hidden);shop();if(!b.hidden){stop();tone(0);timers.push(setTimeout(()=>tone(3),440),setTimeout(()=>tone(2),880));b.scrollIntoView({block:'nearest'})}};
 shop();
-</script></html>
+;(()=>{
+let ac,g=[],tick,k=0,L=$('listen'),B=$('books'),R=$('radio'),D=$('drops');
+let sliders=[48,60,35].map((v,i)=>{
+let l=document.createElement('label');l.innerHTML='<i></i><input type="range"><span></span>';R.append(l);let r=l.children[1];r.value=v;r.oninput=()=>{let x=r.value/100;l.firstChild.style.transform='rotate('+(270*x-135)+'deg)';if(g[i])g[i].gain.setTargetAtTime(x*x,ac.currentTime,.04);if(!i){D.style.opacity=x;D.style.animationDuration=(1.5-x)+'s'}};r.oninput();return r});
+function labels(){
+$('cNote').textContent=en?'Rain at anchor · A star hides among the books.':'Regen vor Anker · Zwischen den Büchern funkelt ein Stern.';
+B.title=en?'Explore the books':'Im Regal stöbern';B.setAttribute('aria-label',B.title);
+sliders.forEach((s,i)=>s.nextSibling.textContent=(en?['Deck rain','Waves','Starlight']:['Deckregen','Wellen','Sternenmusik'])[i]);
+L.textContent=ac?(en?'■ Quiet':'■ Stille'):(en?'▶ Listen':'▶ Lauschen');L.setAttribute('aria-pressed',!!ac)}
+$('lang').addEventListener('click',labels);labels();
+B.onclick=()=>{let b=$('boo');b.hidden=!b.hidden;B.setAttribute('aria-expanded',!b.hidden)};
+function off(){if(ac){clearInterval(tick);ac.close();ac=null;g=[];labels()}}
+window.addEventListener('pagehide',off);
+L.onclick=()=>{
+if(ac)return off();
+if(!window.AudioContext){L.textContent='Audio unavailable';return}
+ac=new AudioContext();ac.resume();
+g=sliders.map(r=>{let v=ac.createGain();v.gain.value=(r.value/100)**2;v.connect(ac.destination);return v});
+for(let i=0;i<2;i++){
+let b=ac.createBuffer(1,ac.sampleRate*9,ac.sampleRate),d=b.getChannelData(0),j=0;
+for(let n=0;n<d.length;n++){j*=.987;if(Math.random()<.002)j+=.5;d[n]=(Math.random()*2-1)*(i?.44+.32*Math.sin(n/d.length*12.566):.14+j)}
+let s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=i?410:4700;s.connect(f);f.connect(g[i]);s.start();if(!i){let low=ac.createBiquadFilter(),rum=ac.createGain();low.frequency.value=105;s.connect(low);low.connect(rum);rum.connect(g[0]);rum.gain.value=0;let roll=()=>{let t=ac.currentTime;rum.gain.setTargetAtTime(2.4,t,.48);rum.gain.setTargetAtTime(0,t+1.4,1.3)};ac.roll=roll}}
+function chime(){if(k%23===14)ac.roll();let o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.frequency.value=[392,587,659,494,440,330,294,392][k++%8];v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.26,t+.14);v.gain.exponentialRampToValueAtTime(.0001,t+5);o.connect(v);v.connect(g[2]);o.start();o.stop(t+5)}
+chime();tick=setInterval(chime,2250);labels()}
+})();</script></html>
