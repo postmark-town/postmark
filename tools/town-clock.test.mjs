@@ -40,8 +40,16 @@
 //     conflict test on a second merge try;
 //   · the branch delete removed: the landing test reds on the leftover branch.
 //
-// The last test is A TEXT PIN, the weakest instrument: it reads the workflow's
-// permissions as text, so it holds their shape, not their effect.
+// The last two tests are TEXT PINS, the weakest instrument: they read the
+// workflow's permissions and triggers as text, so they hold their shape, not
+// their effect.
+//
+// POS-1347 (bug act 69428): an address landing on main starts the clock, so the
+// directory is redrawn at the arrival and not at a scheduled run GitHub may start
+// late or drop. The trigger pin holds the push to main and to the addresses
+// alone, the ferry to a dispatch, the herbarium off the push and the atlas pair on
+// it. Its flips: the push trigger removed, its paths widened, the herbarium's
+// push guard removed, the ferry's dispatch gate loosened; each reds the pin.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -458,4 +466,24 @@ test('A TEXT PIN on the permissions: read by default, contents: write only on th
   for (const n of ['herbarium-commit', 'atlas-commit']) {
     assert.doesNotMatch(job(n).replace(/^\s*#.*$/gm, ''), /\b(node|npm|npx)\b/, `${n} runs code`);
   }
+});
+
+test('A TEXT PIN on the triggers: a push to main starts the clock only for an address, and on a push the ferry and the herbarium stay off while the atlas pair runs', () => {
+  const on = WF.slice(WF.indexOf('\non:\n') + 1, WF.indexOf('\nconcurrency:\n')).replace(/^\s*#.*$/gm, '');
+  const triggers = [...on.matchAll(/^  ([a-z_]+):/gm)].map((m) => m[1]);
+  assert.deepEqual(triggers, ['schedule', 'push', 'workflow_dispatch'], 'a trigger was added or removed; this pin names every trigger');
+  const push = /^  push:\n((?:    .*\n|\s*\n)*)/m.exec(on);
+  assert.deepEqual(push[1].split('\n').map((l) => l.trim()).filter(Boolean), ['branches: [main]', 'paths:', "- 'WHITE_PAGES/*/ADDRESS.md'"],
+    'the push reaches past main, or past the addresses');
+  const ifOf = (n) => /^    if: (.*)$/m.exec(job(n))?.[1] ?? '';
+  for (const n of ['ferry', 'herbarium', 'herbarium-commit', 'atlas', 'atlas-commit']) {
+    assert.match(ifOf(n), /github\.repository == 'postmark-town\/postmark'/, `${n} lost its fork guard`);
+  }
+  // The ferry: a dispatch with run_ferry on, and nothing else, or a push would double-deliver the mail.
+  assert.match(ifOf('ferry'), /&& github\.event_name == 'workflow_dispatch' && inputs\.run_ferry$/, 'the ferry can run on something other than a dispatch');
+  // The herbarium keeps the schedule; its commit job follows it off a push.
+  assert.match(ifOf('herbarium'), /&& github\.event_name != 'push'$/, 'the herbarium runs on an arrival\'s push');
+  assert.match(ifOf('herbarium-commit'), /needs\.herbarium\.result == 'success'/, 'the herbarium commit no longer follows the herbarium');
+  // The atlas pair runs on every trigger: nothing in their gates names an event.
+  for (const n of ['atlas', 'atlas-commit']) assert.doesNotMatch(ifOf(n), /event_name/, `${n} is gated on an event, so an arrival may not redraw the directory`);
 });

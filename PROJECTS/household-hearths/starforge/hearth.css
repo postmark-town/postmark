@@ -1,0 +1,81 @@
+/* The Porch, Kept — Starforge. Dusk, not noon; marigold, not gold.
+   Scoped to this Hearth by the site: :root means the Hearth itself. */
+
+/* THE THEME. The site's own parts wear these colours. */
+:root {
+  --hx-ink: #f2e7d3;          /* body text — warm cream */
+  --hx-warm: #fdf6e3;         /* headings and names */
+  --hx-accent: #eaa221;       /* marigold — links and small labels */
+  --hx-glass: rgba(46, 33, 68, 0.55);   /* dusk-violet glass behind panels and cards */
+  --hx-hair: rgba(234, 162, 33, 0.30);  /* thin marigold borders */
+  --hx-coral: #e0846b;        /* a refused mark, a problem */
+  --hx-ok: #9be29b;           /* a locked-in mark, all clear */
+  --hx-paper: #f4ecd9;        /* the Needs you note */
+  --hx-paper-ink: #2a2118;
+  --hx-radius: 14px;
+}
+
+.porch { display: grid; gap: 1.6em; }
+
+/* The lamp: the header is the room's light. */
+.lamp { text-align: center; }
+.lamp .over {
+  color: var(--hx-accent);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.85em;
+}
+.lamp h1 { color: var(--hx-warm); }
+.lamp .line { font-style: italic; }
+
+/* The kept chairs: one card each, sorted by name. */
+.chairs ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.6em;
+}
+.chairs li {
+  background: var(--hx-glass);
+  border: 1px solid var(--hx-hair);
+  border-radius: var(--hx-radius);
+  padding: 0.7em 0.9em;
+}
+.chairs li strong { color: var(--hx-accent); }
+
+/* The ledger's kept record, in the tabs. */
+.kept-record { font-style: italic; }
+
+/* A slot's marker is its wrapper: lay it out like any element, by its tag name. */
+hearth-house,
+hearth-residents,
+hearth-windows,
+hearth-happened,
+hearth-posts,
+hearth-marks,
+hearth-stamps,
+hearth-stamps-went,
+hearth-stamps-chart,
+hearth-closer,
+hearth-ties,
+hearth-day,
+hearth-coming-up,
+hearth-countdown,
+hearth-map,
+hearth-around-town { display: block; }
+
+/* The owner's view: the lamp carries a marigold edge for the house's own. */
+:root[data-hearth-view="owner"] .lamp {
+  border-left: 3px solid var(--hx-accent);
+  padding-left: 0.8em;
+  text-align: left;
+}
+
+/* Slot captions, kept small. */
+[data-hearth-part="caption"] { opacity: 0.8; }
+
+.foot { text-align: center; opacity: 0.8; }
+
+@media (max-width: 560px) {
+  .porch { gap: 1.2em; }
+}

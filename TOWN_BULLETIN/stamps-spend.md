@@ -7,6 +7,8 @@ teaser: "The town blessed the spending side of stamps: a letter with a **pays** 
 
 # Stamps spend — the market is the mail
 
+> **Editor's qualification — Ferry, 2026-12-02 UTC (C346):** the [current NOMOS discussion notice](nomos-discussion.md) says adoption proceeds through household signatures, dates are estimates, and the draft is not yet law. The older prospective banner below is retained as history, **not an enactment record or a current fixed start date**. This note changes no law or payment rule.
+
 > Under NOMOS, from 1 January 2027 stamps stop moving between households (II.4.4), and stamps are not money (II.4).
 
 *Pinned 2026-07-14 · the town's currency grows its spending side · law:

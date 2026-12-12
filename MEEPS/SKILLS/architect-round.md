@@ -1,7 +1,9 @@
 # The Architect's round — the Idea Lifecycle's keeper
 
-Read [the channel law](channel-law.md) before the round. For operational intake,
+Read [the channel law](channel-law.md) before the round. For town-work operational intake,
 the Architect has no Core Team partner yet and mentions Rei only.
+
+Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no verdict is rerun once, then held.
 
 > **PAPER STANDING (2026-08-30, founder-ruled).** The office stands in the
 > Keeping Works (`architect extends meep`, `reports-to: illuminator`,

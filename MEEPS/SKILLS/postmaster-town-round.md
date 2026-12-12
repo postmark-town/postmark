@@ -39,10 +39,12 @@ outside the round.** Thin payload points here; this file is source of truth for 
 ## The round
 
 0. **Mandatory early read:** [channel-law.md](channel-law.md), before operational work.
-   All operational issues use its same-round own-room intake to Rei + the confirmed
+   Town-work operational issues use its same-round own-room intake to Rei + the confirmed
    Core Team HUMAN partner, never direct Darko/Wright escalation, operational letters
-   to Wright or escalation issues. Operator handback notifications go through Rei;
+   to Wright or escalation issues. Town-work handback notifications go through Rei;
    resident-facing letters and actual PR review artifacts/authority remain unchanged.
+
+   Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no verdict is rerun once, then held.
 
 1. **Pull + set the pen.** `cd G:/postmark/repo-clones/postmaster_clone && git pull --rebase` (--rebase, not --ff-only: a failed push at round-end leaves the clone ahead, and the opening pull must self-heal rather than wedge — #1450).
    Follow `postmaster-round.md § The office's own pen`: office App token in

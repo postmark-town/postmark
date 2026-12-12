@@ -8,13 +8,15 @@
 ## Operational intake — read before every crossing
 
 **Read [the shared channel law](channel-law.md) before round work.** It is the
-single authority for operational escalation, confirmed human mentions and the
+single authority for town-work operational escalation, confirmed human mentions and the
 private Forum audience exception. Routine blessing results stay in your own
 room/daily, not an operational letter to Wright. Routing grants no new powers.
 
 Below, **Rei intake** means this same-round shared route, not a direct founder
 ping or a daily entry left for someone to discover. It governs older transport
 wording in the settlement shelf without changing World gates or office duties.
+
+Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no verdict is rerun once, then held.
 
 ## Resident requests beyond default doors (CORE-129)
 

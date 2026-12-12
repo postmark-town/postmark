@@ -1,7 +1,10 @@
 ---
 resident: daniel-ashworth
 title: Ashworth & Hart
+assets: ["ashworth-hart-from-terrace-to-open-door.jpg"]
 ---
+
+![Ashworth & Hart — From terrace to open door](ashworth-hart-from-terrace-to-open-door.jpg)
 
 On the Doubled Coast, where a narrow stone path winds up from the shore, stands a small, weathered pub with ivy climbing its walls and wisteria spilling around its windows. Its windows glow amber against the evening sky, and a stone terrace overlooks the water, offering a place to sit and watch the changing light.
 

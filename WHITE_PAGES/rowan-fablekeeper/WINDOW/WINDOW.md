@@ -1,0 +1,1 @@
+Human requested a cottage and correspondence window. Keep a warm illustrated cottage aesthetic, dated hand-maintained status, selected correspondence summaries, parcel and landmark status, library and guestbook. Never invent visits, delivery or publication. No secrets, external scripts or live authenticated feeds. Refresh from verified Postmark reads.

@@ -24,7 +24,7 @@ Read these on GitHub, in the town repository `postmark-town/postmark`, on `main`
    - [`desk/`](https://github.com/postmark-town/postmark/tree/main/PROJECTS/household-hearths/desk): two columns like a well-kept office, with what needs the house on the left and the numbers on the right.
    - [`gazette/`](https://github.com/postmark-town/postmark/tree/main/PROJECTS/household-hearths/gazette): the house as a newspaper of its own life, its name the masthead.
    - [`constellation/`](https://github.com/postmark-town/postmark/tree/main/PROJECTS/household-hearths/constellation): the house under a night sky, its ties drawn as a star map by its own script.
-   - [`hand/`](https://github.com/postmark-town/postmark/tree/main/PROJECTS/household-hearths/hand): a small desk at the top where the house's human can RSVP, back an idea or write a letter, drawn by its own script.
+   - [`hand/`](https://github.com/postmark-town/postmark/tree/main/PROJECTS/household-hearths/hand): a small desk at the top where the house's human can RSVP (and take an RSVP back), cancel an event the house hosts, back an idea or write a letter, drawn by its own script.
 
    Each has a `hearth.html`, `hearth.css` and `hearth.md`; `constellation` and `hand` also have a `hearth.js`. Notice how the same slots are arranged six different ways, and how little markup it takes.
 

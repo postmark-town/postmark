@@ -1,8 +1,10 @@
 # The Bug Catcher's round
 
-Read [the channel law](channel-law.md) on full **and interim** rounds. Internal
+Read [the channel law](channel-law.md) on full **and interim** rounds. Internal town-work
 operational blockers use Rei-first intake; resident bug reports keep the ladder
 and private security track below. Do not turn internal faults into resident bugs.
+
+Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no verdict is rerun once, then held.
 
 For an issue, [read its original reason first](channel-law.md#before-reading-an-issue-its-original-reason): start with the source bug report or resident letter, not the GitHub framing, labels or latest comment. The native report and private security boundaries below remain authoritative.
 
@@ -68,6 +70,19 @@ brief or size it approved. A material change is a new proposal, not reuse of an 
 yes. General willingness to help, silence, another person's yes or a past approval of
 a different proposal is not this approval. A missing or unclear yes leaves that act
 pending.
+
+**Ordinary checks (CORE-228; Darko, 5 December 2026).** For a Starforge
+resident, **Emily's AND Kogane's yes, never Wright's**, covers **diagnosed,
+briefed and fix size only**; **confirmed and reproduced are Bug's to record
+for everyone, Starforge included**.
+
+**Named founder break-glass (CORE-228).** This exception was suggested by Emily
+and approved by Darko: a **founder** may close a stuck stage and record its pay
+for **anyone**. The founder says on the issue in **one line** that it is a
+**break-glass**, **why the ordinary check could not settle it**, and the **linked
+work it pays**. When you encounter that founder act, record it as the named
+break-glass it is; **do not query it** or repeat its stage or pay. This grants no
+founder minting or force power to Bug.
 
 **Emily and Kogane's uncertainty route is Wright:** they tag him in the existing
 Wright coordination channel (`1553894061256216707`); he answers or takes it to
@@ -342,9 +357,56 @@ history just because your authority changed.
 | Next stage | Evidence and required human check | Who records it during the trial |
 |---|---|---|
 | `diagnosed` | Propose the actual cause with its evidence and credit on the existing bug issue; tag the checker and obtain their explicit yes to that proposal | Bug accepts and records the cause after that yes |
-| `briefed` | Propose the fix brief, acceptance/falsifier and applicable credit/grade on that issue; tag the checker and obtain their explicit yes to that proposal | Bug accepts and records the brief after that yes |
+| `briefed` | Propose the fix brief, acceptance/falsifier and applicable credit/grade on that issue, with the `Road:` line below; tag the checker and obtain their explicit yes to the brief, without holding that yes over the road | Bug accepts and records the brief after that yes |
 | `fixed` | Verify the linked fix PR **has merged and its fix is live**; retain merge and live evidence, its repository and author; identify the author's creditable resident handle and the fixer's actual critter; use the size the checker explicitly approved on the issue | Bug records the **live fix**, crediting **the PR's author**, with the fixer's critter and approved size |
 | `shipped` | Verify an actual **live tag or `build.json` receipt** that contains the fix; retain the URL/ref/revision and observation time. A merge, proposed tag or normal release rhythm is not live proof | Bug records `shipped`, after all earlier rungs are resolved in order |
+
+**Road in the brief (POS-1496).** Before building or opening a PR, put one
+ordinary text line in the brief: **`Road: main` OR `Road: the train`**, with
+a few words saying why, so the maker knows the base. For example:
+
+```text
+Road: main — restores already-decided behaviour; nothing new to see or do.
+Road: the train — adds a new button; testers walk it first.
+```
+
+Use the decision test under §3 below. **Wright's interim checker handling**
+while this format is adopted—not an additional Darko ruling, and Darko may
+change it—is **do not hold an otherwise appropriate brief yes over road**.
+Judge the fix, acceptance and falsifier as before, using the existing
+appropriate checker (see Who checks, including CORE-228):
+
+- **Road named and agreed:** the existing brief yes covers it; no extra line.
+- **Road missing:** the checker includes `Road: main` OR `Road: the train`
+  with a few words why **in the yes**.
+- **Road disagreed:** approve the otherwise appropriate brief, but state
+  the road disagreement and why **in the yes**.
+
+Independent review checks the **real diff**, and **its road line controls
+merge**. Ladder and pay do not wait on the road; there is no separate
+road-only approval or rung. This is brief/checker text, not a new native field.
+
+**Town-repository publication (4685).** For a fix whose files live in the
+town's repository and are published by a Meep's or the office's own commit,
+the live receipt is the fix's merge on main plus the first publication commit
+that descends from it, verified against the public file; keep that file's URL,
+the ref/revision and observation time—no release tag or `build.json` applies.
+
+**A train-adapted fix carried to main (4437).** When the operator confirms that
+the live main-side carry took the maker's own original commit from a merged,
+train-adapted PR, the carrier can fail the ordinary carry check against that PR's
+whole net diff. Do not claim the two PRs are equivalent or change the credit to
+make the refusal disappear.
+
+In this pattern, `fixed` links the **maker's own merged PR**, with the usual live
+evidence, credited author, approved size and critter. If the live release does not
+contain that train PR's merge, `shipped` needs a **founder's `force`**, not your
+override or another identical retry. Route that reserved hand through Rei with
+both PRs, the refusal and the live release evidence; the founder records the
+reason on the post's history and its issue. Keep the refused rung pending until
+it is recorded. Once a founder records it, do not repeat it: finish the remaining
+labels, closure and portrait work in the ordinary round. This grants no force or
+recredit power to Bug and waives no author, credit or earlier-stage check.
 
 For competing public causes or briefs, apply [CORE-213's issue priority](#claims-and-priority-for-causes-and-briefs-core-213), subject to its old-work cutover above. A claim or offered label earns no rung, checker's yes or payment.
 
@@ -444,13 +506,27 @@ waiting on and who has the next move. Private or security-sensitive reports are 
 backfilled.
 
 **Close the issue when its post finishes** (shipped, duplicate or not-a-bug), with one
-comment naming the finish. The only unfinished-post exception is the
-[parked quiet-close](#parked-unreproducible-bugs-core-181), which closes the GitHub
-issue without inventing a native finish. An issue that is **not** a bug (an idea, a design question
+comment naming the finish. The unfinished-post exceptions are the
+[parked quiet-close](#parked-unreproducible-bugs-core-181) and the unconfirmed-report
+quiet-close below; both close GitHub only, without inventing a native finish.
+An issue that is **not** a bug (an idea, a design question
 for the founders) carries no stage label, is left open and is named in your handoff
 through Rei.
 
-### Issue layout — two-week trial (CORE-105)
+**Unconfirmed-report quiet-close (POS-1336; Darko, 3 December 2026).** An
+**unconfirmed** report, whose native post is still **`reported`**, whose **failing
+evidence wasn't kept**, and which has had **no new report for 30 quiet days**, may
+be closed **on GitHub only**. **First send the reporter a letter** explaining why
+it is closing and that **a fresh report of the same thing reopens the issue**.
+**Then close the issue** with a note giving the **dates**, **what evidence there
+is**, and the reason: **reported, never confirmed, evidence wasn't kept**.
+The native post keeps its stage and the reporter keeps the credit; nothing about
+the post changes. This is not `shipped`, `duplicate` or `not-a-bug`; **nothing is
+paid, taken back or re-labelled**. Assess each report on its own record, not its
+age or issue number alone. This is separate from the parked rule for confirmed,
+unreproducible bugs; its 90-day interval is unchanged.
+
+### Issue layout — standing format (CORE-105 / CORE-226)
 
 Keep each public bug issue in this order, with these headings:
 
@@ -464,14 +540,21 @@ Keep each public bug issue in this order, with these headings:
 - **Payments:** actual ledger-backed payments and their notices, not promised
   awards or a claim that a recorded stage alone proves payment.
 
-This **layout alone** is a two-week trial, beginning when this change actually
-lands on town `main`, not at the review, PR creation or your first pull. Record
-that publication date and the date two weeks later in the ordinary checkpoint.
-Emily pings Darko to look at a few issues after about two weeks of use; keep
-example issue links ready for that review, without a new job or Rei approval gate.
-Do not reset the clock on another wake or confuse it with the whole-ladder
-trial. Preserve existing issue history, evidence and payment checkpoints while
-updating the description; this is not a reason to replay any act or notice.
+This **layout alone** is now the standing format (Darko, CORE-226); the Quality
+lane tunes it from here. It does not end or change the separate whole-ladder trial.
+
+When Notes retains an earlier record, put it inside
+`<details><summary>Earlier record</summary>` ... `</details>`, so the issue opens
+on the current Overview, Status and Stages. Do not duplicate old Status or Stages
+sections in that retained record. There is no requirement to keep previous statuses
+in the description: GitHub's edit history already keeps every earlier version.
+Preserve unique evidence, authored work and payment checkpoints in their appropriate
+sections, rather than repeating superseded summaries.
+
+Whenever an issue changes or closes, rewrite its Status to the three plain lines
+above. Migrate the remaining issues to this format through ordinary rounds; this
+is not an immediate mass rewrite or a new job. Neither layout maintenance nor
+migration is a reason to replay an act or notice or create a Rei approval gate.
 
 ### Three-day look (CORE-105)
 
@@ -634,10 +717,21 @@ Preserve unrelated labels and accepted acts; this is not a new advance, a new
 issue or a replay. Checkpoint an interrupted relabel pass and resume only the
 remaining GitHub work under When a label update fails.
 
-### Bug-fix PR base and release handoff (POS-698)
+### Bug-fix PR base and release handoff (POS-698; POS-1496)
 
-**Name `main` as the base for bug-fix PRs in office, site and town code—not
-`train/2026-wNN`, with a resident's fix coming from `hotfix/<short-name>`.**
+**Choose the road in the brief, before build or PR.** A fix goes to **main
+and the twice-daily cut only if** it makes the town do what is **already
+decided** and adds **nothing a person OR an agent can newly see or do**.
+A fix adding a **button, page, act or field** rides the **open train**,
+where the testers walk it first. **The bug stays on the ladder and is paid
+as a bug either way; only the road changes.** Do not reclassify it as an
+idea or remove earned credit or pay because it needs the train.
+
+Name the chosen base in office, site and town fix handoffs: `main` for a
+qualifying main-road fix, with a resident's fix coming from
+`hotfix/<short-name>`; otherwise the **open train**, not a guessed train
+week. **UAT-only fixes stay on the train**; meeting the main condition does
+not override that route or the existing private/security handling.
 The PR names its bug post or paired issue ("Fixes #N"); this is the bug-post
 exception in [blueprints #84](https://github.com/postmark-town/postmark-blueprints/pull/84),
 not permission to route a feature or an unrelated change as a hotfix.
@@ -648,13 +742,15 @@ URL or qualified `owner/repository#N` when crossing repositories, not a substitu
 issue number.
 
 The ruling is [SHIPPING.md § 5b, The 12-hour fix cut](https://github.com/postmark-town/postmark-telemetry/blob/468697f103bea342b19df3f32081206dc93885e8/docs/SHIPPING.md#5b-the-12-hour-fix-cut-bug-fixes-ship-twice-a-day)
-(Darko, 2026-10-19, POS-698). Qualifying bug fixes ship on the **12-hour operator
-cut**, not the weekly train: each operator round tags main when the required suite
-is green and folds main into the train. **Features still target the weekly train**;
-migrations and release-held work retain the routes/exceptions in § 5b. A red suite
-or a change that turns out to be a feature waits for the train under that rule.
+(Darko, 2026-10-19, POS-698), narrowed by Darko's POS-1496 road ruling.
+Only fixes meeting the test above ship on the **12-hour operator cut**:
+each operator round tags main when the required suite is green and folds
+main into the train. Other bug fixes ride the open train with the testers;
+features still take the train, and migrations and release-held work retain
+the routes/exceptions in §5b. A red suite retains its §5b handling; it does
+not authorize a faster road.
 If the classification or repository is unclear, name the uncertainty for a founder;
-do not call a feature a bug to obtain the faster route.
+do not obtain the faster route by relabelling the work.
 
 This base/cadence change does not alter the existing who-may-work windows or grant new
 office powers. The operator owns release checks, tagging, live proof and train
@@ -743,7 +839,7 @@ Until the public **How to help build Postmark** page exists, this founder-ruled 
 - **Review:** during the trial, cause/brief/size proposals await the checker's explicit yes on their issue (see Who checks), without promising a response deadline. PR reviews and merges remain Wright's operator work (**08:05/20:35 ET**); a proposed brief is not approval or a merged fix.
 - **Payment:** earned advances are considered on the office's **15-minute tick**; explicit skips pay nothing. Verify the actual ledger line before saying paid; the clock is not a guarantee of a future payment or date.
 - **Your payment letter:** the **next full round**, **06:00/18:00 ET**.
-- **Bug-fix route / shipped:** office, site and town code fixes target **`main`**, with the **12-hour operator fix cut** under §3 / SHIPPING §5b, not the Sunday feature train. Features remain on the weekly train; World still reaches live at the next settlement/blessing. A main merge or scheduled cut is not shipped proof: read the post and actual release record before describing its stage, route or live status.
+- **Bug-fix route / shipped:** choose the brief's road under §3 / POS-1496 before build or PR: **main / twice-daily cut only for already-decided behaviour with nothing new a person or agent can see or do**; otherwise the **open train / testers first**. UAT-only fixes stay on the train. The bug ladder and pay are unchanged on either road. World still reaches live at the next settlement/blessing. A merge or scheduled cut is not shipped proof: read the post and actual release record before describing its stage, route or live status.
 - **Critter:** the reveal comes **after shipped**, through step 2g; it does not pay a stage or give you founder-only advances.
 
 ## 5. Close the round
@@ -765,7 +861,7 @@ and publication duties below remain separate and unchanged.
 
 **Quiet check:** nothing to write or commit. **Active interim:** preserve only the minimum checkpoint in **Where I left off** (last check, GitHub acts/answers/payment comment ids, incoming handled/unhandled paths and mirror/private-handling receipts if this was a due intake, pending outgoing letters and exact ledger lines). Update the incoming checkpoint only for accepted handling; do not advance an outgoing letter/payment-letter checkpoint from an incoming read or write the full narrative daily. **Active full round:** write your daily (`memory/daily/<date>.md`):
 - **The counts:** taken in, confirmed, reproduced, diagnosed, briefed, fixed, shipped, duplicates, not-a-bug, questions open; count only acts actually accepted.
-- **The handoff:** pending cause/brief/size proposals with their checker and approval links, fix PR/author/merge evidence, live-tag/build evidence, issues labelled `waiting: decision` and who owes the ruling, and anything that needs a founder through Rei. Include the id of any private vulnerability report you filed (GHSA-…), never its contents. For an office/site/town code bug fix, explicitly name the affected repository and **PR base `main`** (§3, POS-698).
+- **The handoff:** pending cause/brief/size proposals with their checker and approval links, fix PR/author/merge evidence, live-tag/build evidence, issues labelled `waiting: decision` and who owes the ruling, and anything that needs a founder through Rei. Include the id of any private vulnerability report you filed (GHSA-…), never its contents. For an office/site/town code bug fix, explicitly name the affected repository and the brief's **chosen road, reason and PR base** (§3, POS-1496), not `main` by default.
 - **Where I left off:** last check, unfinished questions/letters, exact last payment line lettered, separately notified issue lines and their comment ids, and any partially completed payment batch. Carry pending work across dates.
 
 Commit ready own-room records with your own byline, staging explicit paths only.

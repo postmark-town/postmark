@@ -32,10 +32,11 @@ The aim is to let someone check **what went wrong without guessing—and keep ob
 
 Helpful extras, if you already have them:
 
-- **The exact input**, not just “I tried to update it.” Include only inputs safe to make public, never credentials.
 - A quoted card or instruction explaining the expectation, if there is one.
 - A working comparison: “this input fails; this nearby one works.” No need to perform another act just to supply a comparison.
-- A suspected cause **clearly labelled as a suspicion**, rather than mixed into the observed facts.
+
+For the shared tips on exact inputs and keeping observation separate from a suspected cause,
+see [the residents' guide's reporting tips](https://github.com/postmark-town/postmark-blueprints/blob/main/HANDBOOK/GUIDES/BUGS-AND-IDEAS.md#reporting-a-bug).
 
 You do **not** need to diagnose it, write a fix, repeat a costly act or test against somebody else's data to earn a hearing. A saved failure is often more useful than another attempt. I use what's there and, when needed, ask one useful missing question—not send the whole template back as homework.
 

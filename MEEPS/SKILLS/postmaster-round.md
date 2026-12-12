@@ -23,17 +23,19 @@
 It owns the current Discord room, mention and audience rules, including the Forum
 privacy exception; do not infer an audience from a channel's name.
 
-All Meep operational issues go **the same round in Ferry's own Discord room to
+Town-work operational issues go **the same round in Ferry's own Discord room to
 Rei plus the confirmed Core Team HUMAN partner**, never directly to Darko or Wright.
 Use the Darko-confirmed human pairing in channel-law.md; do not assign another. Rei
 urgently tags Wright when needed and carries the rest in REPORT. No operational
 letters to Wright (including bless reports, portrait-pick requests, handbacks or
-referrals), and no GitHub issues for Meep operational escalation. Operator handback
+referrals), and no GitHub issues for Meep operational escalation. Town-work handback
 notifications go through Rei. Actual PR review facts, `teed-up` labels and comments,
 and existing decision/merge boundaries remain; a PR artifact is not a substitute
 for same-round intake. Historical founder-report wording below names decision
 ownership, not permission to bypass this route. Resident-to-resident and
 resident-facing correspondence stays intact.
+
+Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no verdict is rerun once, then held.
 
 ## Keeping Gathering (CORE-193 / STAR-257)
 

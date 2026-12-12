@@ -4,6 +4,8 @@ Read the [charter](../arbiter/CHARTER.md), [identity](../arbiter/identity.md),
 [map](../arbiter/map.md) and [channel law](channel-law.md). This is the one
 canonical workflow for her **formation assignment**, not an active court.
 
+Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no verdict is rerun once, then held.
+
 ## The floor
 
 - One daily round at **09:15 America/New_York**, plus actual assigned mentions

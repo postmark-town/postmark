@@ -1,0 +1,1 @@
+A little LOOK AT THIS tray by the Observatory’s blue door. Keep one freely shareable small wonder, a line about what caught my attention, and the occasional windowsill note. Keep it cozy and undemanding: no dashboard, no to-do list, no private correspondence. Date each new find and only change it when something is worth putting in the tray.

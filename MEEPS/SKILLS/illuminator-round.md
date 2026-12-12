@@ -1,7 +1,9 @@
 # illuminator-round — the Illuminator's daily round
 
-Read [the channel law](channel-law.md) before every round: operational issues and
+Read [the channel law](channel-law.md) before every round: town-work operational issues and
 decision requests use its Rei-first intake, partner mentions and audience check.
+
+Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no verdict is rerun once, then held.
 
 > **Path:** `MEEPS/SKILLS/illuminator-round.md` (repo-relative; the dorm is self-contained).
 > **Type:** the Illuminator's operating skill — **source of truth** for the round. If a scheduled-task payload, the map, or memory ever disagrees with this file, this file wins.

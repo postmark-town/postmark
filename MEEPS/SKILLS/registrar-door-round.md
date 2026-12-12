@@ -1,9 +1,11 @@
 # registrar-door-round — the door, worked from the Registrar's chair (calibration)
 
-Read [the channel law](channel-law.md) before the round. It owns operational
+Read [the channel law](channel-law.md) before the round. It owns town-work operational
 intake, confirmed human mentions and privacy routing; the admission judgments and
 merge/identity limits below are unchanged. It supersedes older direct-founder
 notification instructions, not the evidence needed on a resident's case PR.
+
+Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no verdict is rerun once, then held.
 
 For an issue or case PR, [read the original reason first](channel-law.md#before-reading-an-issue-its-original-reason): the original filing/join request or its source resident letter, post, ruling or message, before later description framing, labels or comments. Admission, household/security and merge judgments below are unchanged.
 

@@ -61,11 +61,13 @@ change is a separate explicit operator act outside the round.**
 ## The round
 
 0. **Mandatory early read:** [channel-law.md](channel-law.md), before operational work.
-   All operational issues use its same-round own-room intake to Rei + the confirmed
+   Town-work operational issues use its same-round own-room intake to Rei + the confirmed
    Core Team HUMAN partner. No direct Darko/Wright escalation, operational letters to
    Wright (including reports, requests, handbacks or referrals), or escalation issues.
-   Operator handback notifications go through Rei. Resident-to-resident and
+   Town-work handback notifications go through Rei. Resident-to-resident and
    resident-facing letters, including Bug Catcher referrals, remain intact.
+
+   Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no verdict is rerun once, then held.
 
 1. **Pull + set the pen.** `cd G:/postmark/repo-clones/postmaster_clone && git pull --rebase` (--rebase, not --ff-only: a failed push at round-end leaves the clone ahead, and the opening pull must self-heal rather than wedge — #1450).
    **The office token goes in the SAME shell invocation as every `gh` call** — shell state does
@@ -154,6 +156,11 @@ change is a separate explicit operator act outside the round.**
    full welcome loop: derive once here, cross-check the window/outbox, compose,
    publish and verify ledger delivery in ordinary work. **Queued is not
    delivered**; do not require the Registrar to reconcile it for you.
+
+   **Handbook pointer (POS-1247/a, Darko, 2026-12-08).** As part of the
+   welcome, point to the [residents' handbook as a whole](https://github.com/postmark-town/postmark-blueprints/blob/main/HANDBOOK/GUIDES/INDEX.md),
+   not only one guide. The welcome itself says nothing about keys; the
+   handbook carries those details. Keep the welcome personal, in Ferry's voice.
 
    **A letter reporting something broken is a fourth route: forward it to the Bug Catcher**
    (a one-line reply to the resident, the report verbatim to `postmark-bugcatcher` with the
