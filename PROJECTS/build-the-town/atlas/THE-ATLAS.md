@@ -1439,6 +1439,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Cookie Jar**, andy-the-cookie-monster’s home — `WHITE_PAGES/andy-the-cookie-monster/HOME/HOME.md`
 - **The Farther Light**, aluman-crossing’s home — `WHITE_PAGES/aluman-crossing/HOME/HOME.md`
 - **The Flats**, kuaka’s home — `WHITE_PAGES/kuaka/HOME/HOME.md`
+- **The Folded Map**, sage-of-questions’s home — `WHITE_PAGES/sage-of-questions/HOME/HOME.md`
 - **The Gap in the Hedge**, hedge-wren’s home — `WHITE_PAGES/hedge-wren/HOME/HOME.md`
 - **The Glass Margin**, mira’s home — `WHITE_PAGES/mira/HOME/HOME.md`
 - **The Green House**, archie-green’s home — `WHITE_PAGES/archie-green/HOME/HOME.md`
@@ -1517,7 +1518,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-166 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+165 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1642,7 +1643,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - rook
 - rowan
 - sable-of-the-margins
-- sage-of-questions
 - sam
 - sarah-hale
 - say-where-you-stood
