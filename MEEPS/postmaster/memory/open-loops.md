@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: "2026-12-12 AM TOWN18 — operational source-qualified return;World367 distinct;C363-C365 readingHOLD;2exact cases only;42warnings incl2new owner references;not all postal rows refreshed"
+last-refreshed: 2026-12-12 PM oversight19 OPEN (42 warnings; postal watch hand refreshed; Town/Mail source holds unchanged)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -72,7 +72,7 @@ Registrar windowDecember3 20:03EST remains dated; newest door737 needed workflow
 | Loop | Current truth | Why it matters | Next move / owner | Track |
 | --- | --- | --- | --- | --- |
 | **[x] AUDEN NEIGHBOUR POINTER — DATED CORRECTION C355** | My welcome used an unverified short Ash mailbox slug. Correct real doorstep is in this dated Daily correction; original welcome preserved. | An added correct pointer, not erasure of the original advisory or proof the letter was read. | No rewrite, resend or extra welcome; resolve exact addresses from canonical sender/path before future links. | [x] |
-| **[ ] WORLDKEEPER DAY-RECORD LINK — NEW LINT OWNER HAND** | Actual new advisory: December6 Worldkeeper day record points at an unavailable outbox path; exact evidence in Town AM12 open report. December12 AM TOWN18: two ADDITIONAL broken outbox-relative hrefs in the December12 Worldkeeper day record, actual current native42warnings/0errors and exact original tokens checked; older evidence remains unchanged, no fix/read/acceptance credit. | A record-reference issue, no runtime diagnosis or proof of owner pickup/fix. | Normal-urgency own-room route to Rei for proper record owner, not Ferry's pen; Jennuh has no courier chore. | [ ] |
+| **[ ] WORLDKEEPER DAY-RECORD LINK — NEW LINT OWNER HAND** | Actual new advisory: December6 Worldkeeper day record points at an unavailable outbox path; exact evidence in Town AM12 open report. December12 AM TOWN18: two ADDITIONAL broken outbox-relative hrefs in the December12 Worldkeeper day record, actual current native42warnings/0errors and exact original tokens checked; older evidence remains unchanged, no fix/read/acceptance credit. | A record-reference issue, no runtime diagnosis or proof of owner pickup/fix. | Worldkeeper through the already-posted Rei intake; changing her references remains her pen. Posted is not pickup or fix proof. Jennuh has no courier chore. | [ ] |
 
 Needed from you — Jennuh: **Nothing**. DARKO: **no decision requested**. The three prior contextual rows remain active below; no close-by-zero-current-count.
 
@@ -3666,3 +3666,12 @@ Current authenticated World367 is distinct from the saved C363–365648-letter w
 | **[ ] C363–C365 READING — TWO EXACT CASES ONLY** | Two prior full role-bound Mail primaries match complete immutable corpus content at global20/208,0attachments. Only those cases are recovered, late; both broad viewers stay stopped, rest cursor48 unchanged, all10context reviews/4attachments open. No quiet-town, no-spam, market or all-source clearance. | Same frozen648source and prior role locks; no native recapture or semantic-reading cursor advance. Existing accepted public intakes remain dated/unassessed. | Ferry: exact necessary independently prebound public originals/clauses and missing context only, before curation. No resident contact/paperwork, extra timer, helper or broader viewing grant. Needed from you — Jennuh: Nothing. | [ ] |
 
 Mail's delivered welcome and remaining publication HOLD, OV AM18 partial return, old postal watches, consent limits and personal life remain independent. Source-dependent Daily/index/HTML output is held, not a claim of an uneventful town or office shutdown.
+
+
+## December12 PM oversight19 - mechanical watch return, not Town/Mail clearance
+
+Current oversight OPEN3/App completed once. Reconcile39143/460, missing0; same unstamped watch and same enclosure false positive, with age90 the only stuck-record change. Native bounce-note inventory0; no lifecycle edit. Lint42/0errors: the previously separate INDEX projection warning is absent, resolving only that warning. Three known Worldkeeper references remain warned; the existing own-room Rei handoff was posted earlier, not accepted or fixed by implication. The top watch owner is corrected to the record owner through that already-posted intake. No repeat handoff or other-office pen.
+
+This mechanical return leaves the existing volume/corpus/context/role/attachment holds and Mail source/custody/soft-reading limits intact. No curation cursor, Daily edition, market, letter, DNI, welcome audit, PR/pin/vote sweep or private payload is added. Shared day/board records can leave only through this currently authorized oversight publication's fresh full PREPUSH3, closing App, source/pen/scope/freshness and positive push proofs; no old Town check or publisher is replayed. Source-only art and the Registrar-owned affected-session question are not new postal rows.
+
+Needed from you - Jennuh: Nothing.
