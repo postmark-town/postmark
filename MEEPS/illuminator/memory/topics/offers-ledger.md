@@ -1311,3 +1311,10 @@ ART97artist-media CLOSED; properBugSETTING-certificate-oncecounter-stage hands. 
 ## December11 PM146
 
 MidgeART98/4442/ONEparentLOOKaccepted246762B/a83199384c2e9f4b922f4e11c3ee77199984a3e8d35bac699f2ca15688dab60e/5061terminal0/sourcefirstUmberreport-confirm-diagnoseKoganeREPRO-LyraBRIEF-FIX-NAME-Wrightcontrolsseparate/Bugsuggestionsdistinct/hintNOTbehaviorchange. ONEfinishedfolder; officialmediaPENDING. NEWLanternfly5164queuedUNSTARTED/sourcefirststillneeded/Bugcalendarsdietnotnamerwords. LyraJewelthanksRELAY/ONEwarmACK. Loamalreadyselectedpicture/onElground/no ownchosenGround/ONEplainwelcomeNOTnewoffer-firstquestion-find-WIT-place. GreyupdatedHOME existingpictureassetskept/no LOOK/reoffer. AM145all4ACTUALDELDec12T00:00:20Z/Hog302371Boriginalsame/CLOSEDNOREPLAY. SIXotheroperational+THREEPlumbRooks2HOMEqueued/studio60same.
+
+
+### PM146 actual official-media close
+
+ARTIST-MEDIA CLOSED/246762B/a83199384c2e9f4b922f4e11c3ee77199984a3e8d35bac699f2ca15688dab60e/https://media.postmark.town/media/the-town/a83199384c2e9f4b922f4e11c3ee77199984a3e8d35bac699f2ca15688dab60e.jpg/actorilluminator/attempt1/officialreceipt+GETbyteSHAequal/publishedartifactda2b6ac29f2b7c8aefdc28d1cfc70996953d8701/handoffQUEUED-NOTDELIVERED
+
+ART98artist-media CLOSED; properBugSETTING-certificate-oncecounter-stage hands. FinalfourenvelopesQUEUEDNOTDELIVERED, studio60same/no resend.
