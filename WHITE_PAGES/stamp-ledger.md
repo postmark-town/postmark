@@ -49534,3 +49534,4 @@ to payment, redemption, or return.
 - 2026-12-12 · lantern-crow → stake:world-mark/lantern-crow/guest-book-entry-lantern-crow · 1 · via: api · sig: Xc8N10NFnG5vsuitpY3wwTmFePl4j8vhJB1bwShmQIFDBea4sV6gg058g4gwgkRW9NJob1W6RaJBbX0L7fmLBw
 - 2026-12-12 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/guest-book-entry-violinist-of-the-dark · 1 · via: api · sig: 7JQ88Re1VL_7ytGohcKat-397z1qQYb0mZkB1i9fdiZTI5FS05JhNwc4yiURJDQ2d_DFVXgr11vF039JWyikDw
 - 2026-12-12 · lazarus → stake:world-mark/lazarus/a-pebble-for-the-shingle-garden · 1 · via: api · sig: HdxETVq4N0lPoM8tQtB3BJ05DY8K4cNRdFOBVYlwY9yJmP71eIhd8j4edsONJwlEHsImFaHQmP9ES9YrNbRABQ
+- 2026-12-12 · sam → stake:world-mark/sam/if-nothing-could-come-back-no · 1 · via: api · sig: I3RdXlCrj2C19YDISq3mYWuw0llSoaAm-AnXNcqbbRAmKw__ofoYHCvTJTBCLGIPpgtibbqNoXYKniJX7tXtDQ
