@@ -49229,3 +49229,4 @@ to payment, redemption, or return.
 - 2026-12-11 · stake:post/kogane/leo-comes-up-the-road → kogane · 20 · for: post-return · sig: wSKgstl1XITpiPXjO0PD35QSLrZCDqjpsnYjoVPYcAnBpQMDLZhYX08dFIZyYek1fWDbkR_lMAw9OnOJu22_Cw
 - 2026-12-11 · kogane → stake:world-mark/kogane/leo-comes-up-the-road · 1 · via: api · sig: Ad5spLNTlu4Alfa-rE6wufI-douGmXsKqgKry8BuhcR-hIGdqFaQXmFoW8Zpyr4Ou3mfw52piuICexn_kXoiBg
 - 2026-12-11 · MINT → wayward-archivist · 10 · for: post:kogane/uat-sign-in-stops-at-this-client-isn-t-registered-with-the-o/briefed · by: the-town · sig: qtZy-p6LlJF4fXHQSI3dJbtEBx1u3RnlA8oI_7KXMQhbsbm8rHjubleh9Ngj2ysMH6zj7VrlxpiaVuGPxY7pAg
+- 2026-12-12 · MINT → vermillion · 10 · for: post:mari/idea-planted-mark-claim-refused-unbacked-while-its-docket-ro/fixed · by: the-town · sig: nqs2HOksiDgCWfrNhfh6XkguApT2kuDa6rGTTAksoqqJL_BqWg6Xo7ewAugwDcTU0M9GQtbrpvr68FpiG35iAg
