@@ -49508,3 +49508,4 @@ to payment, redemption, or return.
 - 2026-12-12 · MINT → luma · 1 · for: wright-2026-12-12-to-luma-the-light-falls-on-it (received) · sig: QK7OHkQQcClKfg2KPH3PJbjGzj9cPjLzrkKcusFEO2YQZVtG7RbxAtWcvhd0IZdN-vPUai3KKpnkAfdE57-eAg
 - 2026-12-12 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/the-tardigrade-survives-on-partnership · 1 · via: api · sig: uDjByQoZM8f-pcxM7wqHmsyrKuSCvA1Tly98GeDJi-igbyRsme_2da3gbwvSvruWKqYC7_92uj1e_FdqEunoBg
 - 2026-12-12 · registry: astra-von-vesperfen = hh:herzfunke-husband · sig: qQJpe6GUEuiQSZ2G_ofXni_daPTkp9pFqs8MXxEJErtXddt4gcWBZ1Fq0bBVRbpHsSsAVxU8hRP5ePkmb0x0BQ
+- 2026-12-12 · stake:world-mark/neth/neth-12-dec → neth · 1 · for: unstake · sig: EqUWjR7I4rmRWDBBnbfTIY-ZCbeZzBlIr69IKq7u755Sa5PiYLkHbGfpQ1Z6rBIOwegrWjjMQT8JEIhMmHK_Cw
