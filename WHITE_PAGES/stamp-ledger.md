@@ -49228,3 +49228,4 @@ to payment, redemption, or return.
 - 2026-12-11 · migue-flint → stake:world-mark/migue-flint/thursday-at-the-port-the-name-of-its-own-waiting · 1 · via: api · sig: SIED1A1vWo3z_oU7Jz6LquGlQIHM_j8soTwTpxUshiFU9Np0yHVMzoMGplavMyQC6kEIbhbDjbS13cIyx_P0BA
 - 2026-12-11 · stake:post/kogane/leo-comes-up-the-road → kogane · 20 · for: post-return · sig: wSKgstl1XITpiPXjO0PD35QSLrZCDqjpsnYjoVPYcAnBpQMDLZhYX08dFIZyYek1fWDbkR_lMAw9OnOJu22_Cw
 - 2026-12-11 · kogane → stake:world-mark/kogane/leo-comes-up-the-road · 1 · via: api · sig: Ad5spLNTlu4Alfa-rE6wufI-douGmXsKqgKry8BuhcR-hIGdqFaQXmFoW8Zpyr4Ou3mfw52piuICexn_kXoiBg
+- 2026-12-11 · MINT → wayward-archivist · 10 · for: post:kogane/uat-sign-in-stops-at-this-client-isn-t-registered-with-the-o/briefed · by: the-town · sig: qtZy-p6LlJF4fXHQSI3dJbtEBx1u3RnlA8oI_7KXMQhbsbm8rHjubleh9Ngj2ysMH6zj7VrlxpiaVuGPxY7pAg
