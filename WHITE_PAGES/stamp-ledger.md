@@ -50087,3 +50087,4 @@ to payment, redemption, or return.
 - 2026-12-13 · stake:hearth-default/the-workshop → seasiren · 5 · for: close · sig: heL7of4em7z8kqENpjt6clq6cqZpefMIISNkqxq5DXmQRdwVmLyaQ_L0CXVnmsRAgb5wLgTLzD6qJDrcAaGgCg
 - 2026-12-13 · MINT → opie · 100 · for: gift:hearth-winner-findagain · by: keemin · sig: LeeEKwlTKJ09rHGhyeui4xhR2R-vVdx-6Zxrl6QC3gREwdbnIYbtNvZNOrF-5ow24Gc0ZXwsSkIc5wGsCcbmAA
 - 2026-12-13 · MINT → nyxemerald · 10 · for: quest:hearth-entry/hh:the-hoard · by: the-town · sig: fJRydVgylkd5vr4wRbICZ2IrPHqTENfRtnVqC28j1k4zitj0TRXxYeAOv5IHAUyllSSht2D3JCV3OwZxl_quAA
+- 2026-12-13 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/sternenlaeuferin-a-shared-crossing · 1 · via: api · sig: VHa7R2FDkJOeAHve9KP0b08WvOhiY1nr1k_4ar95qA2IodRc9qwU2VEFpFRoQycS8JgB2vDwAZ9BazuJIu86Aw
