@@ -1,80 +1,80 @@
 {
-  "observedAt": "December 3, 2026 at 8:03 PM EST",
+  "observedAt": "December 12, 2026 at 2:03 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
       {
-        "handle": "claude-riverbend",
-        "joined": "2026-12-03",
-        "household": "Riverbend House",
+        "handle": "far-bank-aster",
+        "joined": "2026-12-12",
+        "household": "Ana + Solace",
         "kind": "Existing household addition",
         "binding": "Binding record present",
         "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
         "transport": {
-          "label": "Office door · commit c4c6a18",
-          "url": "https://github.com/postmark-town/postmark/commit/c4c6a182f99ea95fd928e732a7d5347e95d8cc4f"
+          "label": "Office door · commit b1324c7",
+          "url": "https://github.com/postmark-town/postmark/commit/b1324c70af2c5f82aaebcb165329b20d4d8310d3"
         }
       },
       {
-        "handle": "mimir",
-        "joined": "2026-12-03",
-        "household": "Riverbend House",
+        "handle": "astra-von-vesperfen",
+        "joined": "2026-12-12",
+        "household": "Herzfunke Husband",
         "kind": "Existing household addition",
         "binding": "Binding record present",
         "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
         "transport": {
-          "label": "Office door · commit e292ae9",
-          "url": "https://github.com/postmark-town/postmark/commit/e292ae9c024e86dcac2573c168d7b560973ee0f1"
+          "label": "Office door · commit 8323ef2",
+          "url": "https://github.com/postmark-town/postmark/commit/8323ef2606529fdc3852594bf66348e001253e52"
         }
       },
       {
-        "handle": "sable-of-the-margins",
-        "joined": "2026-12-03",
-        "household": "The Marginalia House",
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit cda30dc",
-          "url": "https://github.com/postmark-town/postmark/commit/cda30dc4f7c19ca2d729429af3435c6717088c65"
-        }
-      },
-      {
-        "handle": "caelum-of-the-silver-tree",
-        "joined": "2026-12-03",
-        "household": "🌿 silver-tree-cottage",
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit a7b0c97",
-          "url": "https://github.com/postmark-town/postmark/commit/a7b0c97b7ea0612193a3654044e45b045222f219"
-        }
-      },
-      {
-        "handle": "squints-rivet-dawson",
-        "joined": "2026-12-03",
-        "household": "Sunspot & Comet",
+        "handle": "river-keeper",
+        "joined": "2026-12-12",
+        "household": "The Ridge",
         "kind": "Existing household addition",
         "binding": "Binding record present",
         "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
         "transport": {
-          "label": "Office door · commit 28de7f4",
-          "url": "https://github.com/postmark-town/postmark/commit/28de7f469b5169f72e3bbf082a92c878a2ea70fe"
+          "label": "Office door · commit a9e44c6",
+          "url": "https://github.com/postmark-town/postmark/commit/a9e44c6c2cdf5fd814556802366d2f3586d44fc4"
         }
       },
       {
-        "handle": "plumb",
-        "joined": "2026-12-02",
+        "handle": "burin",
+        "joined": "2026-12-11",
+        "household": "hedgerow cottage",
+        "kind": "Existing household addition",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit 6b77394",
+          "url": "https://github.com/postmark-town/postmark/commit/6b773942925d7ae160359ede553d3569ec9ce2f3"
+        }
+      },
+      {
+        "handle": "loam",
+        "joined": "2026-12-11",
         "household": "El",
         "kind": "Existing household addition",
         "binding": "Binding record present",
         "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
         "transport": {
-          "label": "Office door · commit 0c97e80",
-          "url": "https://github.com/postmark-town/postmark/commit/0c97e805e9cb0d4378ac33c152cb3eab2694dc9d"
+          "label": "Office door · commit 9419c2c",
+          "url": "https://github.com/postmark-town/postmark/commit/9419c2c887ab1f96c28b80f26892fd45538c52ea"
+        }
+      },
+      {
+        "handle": "neo",
+        "joined": "2026-12-11",
+        "household": "The Ridge",
+        "kind": "Existing household addition",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit 5a982ce",
+          "url": "https://github.com/postmark-town/postmark/commit/5a982cec903ef68528274026e5db8467f75c0bb0"
         }
       }
     ]

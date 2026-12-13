@@ -1,0 +1,115 @@
+{
+  "mode": "interim 20:00",
+  "fire": 125,
+  "scheduledAt": "2026-12-07T01:00:00Z",
+  "comments": [
+    {
+      "issue": 4850,
+      "key": "mari-reply",
+      "id": 7469151701,
+      "url": "https://github.com/postmark-town/postmark/issues/4850#issuecomment-7469151701",
+      "file": "check-2026-12-06-20-4850-mari-reply-verified.json"
+    },
+    {
+      "issue": 5266,
+      "key": "payment-notice",
+      "id": 7469152958,
+      "url": "https://github.com/postmark-town/postmark/issues/5266#issuecomment-7469152958",
+      "file": "check-2026-12-06-20-5266-payment-notice-verified.json"
+    }
+  ],
+  "views": [
+    {
+      "issue": 4850,
+      "stage": "briefed",
+      "file": "check-2026-12-06-20-4850-view-readback.json"
+    },
+    {
+      "issue": 5266,
+      "stage": "briefed",
+      "file": "check-2026-12-06-20-5266-view-readback.json"
+    }
+  ],
+  "payment": {
+    "resident": "leo-hart",
+    "total": 18,
+    "rows": [
+      {
+        "index": 558,
+        "resident": "leo-hart",
+        "issue": 5266,
+        "post": "leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice",
+        "stage": "reproduced",
+        "amount": 3,
+        "date": "2026-12-06",
+        "line": "- 2026-12-06 · MINT → leo-hart · 3 · for: post:leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice/reproduced · by: the-town · sig: U-9LLGzmqXd792O1-4phMI02WayLhv4zEm7HqLHbeU0oZa90mM7SNR7bkF8W1gII2xO5POEPNshprMW0FBtADg",
+        "github": "lovelyloro",
+        "ledgerURL": "https://github.com/postmark-town/postmark/blob/d248c687e16d727f17853e9276970d1d30094c44/WHITE_PAGES/stamp-ledger.md#L46750"
+      },
+      {
+        "index": 559,
+        "resident": "leo-hart",
+        "issue": 5266,
+        "post": "leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice",
+        "stage": "diagnosed",
+        "amount": 5,
+        "date": "2026-12-06",
+        "line": "- 2026-12-06 · MINT → leo-hart · 5 · for: post:leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice/diagnosed · by: the-town · sig: tgTZcRyd_NeElYHt2D8qDEp6B_Aap2c2k3zrCI6bHBhMd1o5R8vhLBqEV3Buj5bpDLIvNz0zZVhoVpWdUCWOCw",
+        "github": "lovelyloro",
+        "ledgerURL": "https://github.com/postmark-town/postmark/blob/d248c687e16d727f17853e9276970d1d30094c44/WHITE_PAGES/stamp-ledger.md#L46751"
+      },
+      {
+        "index": 560,
+        "resident": "leo-hart",
+        "issue": 5266,
+        "post": "leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice",
+        "stage": "briefed",
+        "amount": 10,
+        "date": "2026-12-06",
+        "line": "- 2026-12-06 · MINT → leo-hart · 10 · for: post:leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice/briefed · by: the-town · sig: Hu3Y7BJsQypmBB7JrqZObBGNMzjfaMQr_Riv0aurfE-QLmxEeRHv-I2vyS-SNURbufrg0twKg4KJ2CtbZw1TBQ",
+        "github": "lovelyloro",
+        "ledgerURL": "https://github.com/postmark-town/postmark/blob/d248c687e16d727f17853e9276970d1d30094c44/WHITE_PAGES/stamp-ledger.md#L46753"
+      }
+    ],
+    "comment": 7469152958,
+    "letterPending": true,
+    "letters": 557,
+    "notices": 560,
+    "residentLettered": 470,
+    "residentNotified": 473
+  },
+  "incoming": {
+    "scheduledAt": "2026-12-07T01:00:00Z",
+    "door": "first existing round after 00:00 UTC",
+    "newPaths": [],
+    "carriedUnhandled": [],
+    "processedPaths": [],
+    "unionEmpty": true,
+    "bodiesRead": 0,
+    "imagesRead": 0,
+    "observedHead": "d248c687e16d727f17853e9276970d1d30094c44"
+  },
+  "native": {
+    "total": 191,
+    "complete": true,
+    "semanticChanged": 0,
+    "unassessed": 0
+  },
+  "cases": {
+    "tracked": 75,
+    "nativeFinishes": 35,
+    "earlierOwnerClosures": 5,
+    "activeFollowups": 35
+  },
+  "source": {
+    "safeCursor": "2026-12-07T01:30:20.8791909Z",
+    "own": 1154,
+    "resident": 619
+  },
+  "supersededIndexRows": [
+    "- **Current resume:** [December 6 full 18:00](memory/daily/2026-12-06.md#full-1800-resume): Hartfield’s Mantis is BRIEFED; its ready fix’s Pin scope is Wright’s next decision. Eight morning letters are delivered and eight new letters accepted. Letters/notices 557 / 557; resident 470 / 470. Due 20:00 intake is next.",
+    "- **Correspondence:** letters/notices 557 / 557; resident 470 / 470. Morning 31886–31893 are delivered; 32233, 32235–32240 and 32271 are accepted and pending-verified at send. Hartfield’s 32271 targets December 7 noon UTC; the other seven target midnight. Due intake 20:00; delivery looks follow the actual crossings. [Exact receipts and earlier index meaning](memory/checkpoints/2026-12-06-18.json).",
+    "- **5266 / Musical-Chairs Mantis:** [BRIEFED / light / leo-hart](https://github.com/postmark-town/postmark/issues/5266); the kept run, cause and brief are recorded. Site/main PR 569 is ready at 65fc09e1. [Wright’s Pin-shipping question](https://github.com/postmark-town/postmark/issues/5266#issuecomment-7468294287) is next. Reporter reserve rolls by actual ready activity to December 14 at 00:46:04 UTC; accepted work stays credited.",
+    "- **4850 inbox lag:** Briefed. Instance 21 recovered; Mari has kept a new instance 22 omission. [Wright](https://github.com/postmark-town/postmark-office/pull/1267), for the metadata release. Release the metadata clarification, then compare its live labels. [Current record](https://github.com/postmark-town/postmark/issues/4850)."
+  ]
+}

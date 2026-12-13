@@ -1,0 +1,346 @@
+{
+  "scheduledAt": "2026-12-07T11:00:00Z",
+  "mode": "full",
+  "fire": 27,
+  "reviewed": [
+    4442,
+    4850,
+    5140,
+    5152,
+    5164,
+    5185,
+    5191,
+    5192,
+    5266
+  ],
+  "excludedOwnerClosed": [
+    4774,
+    4773,
+    4758,
+    4752,
+    509
+  ],
+  "publicComments": [
+    {
+      "issue": 5266,
+      "kind": "size",
+      "id": 7480682854,
+      "url": "https://github.com/postmark-town/postmark/issues/5266#issuecomment-7480682854",
+      "file": "full-2026-12-07-06-5266-size-verified.json"
+    },
+    {
+      "issue": 4850,
+      "kind": "look",
+      "id": 7480684191,
+      "url": "https://github.com/postmark-town/postmark/issues/4850#issuecomment-7480684191",
+      "file": "full-2026-12-07-06-4850-look-verified.json"
+    },
+    {
+      "issue": 5152,
+      "kind": "look",
+      "id": 7480685471,
+      "url": "https://github.com/postmark-town/postmark/issues/5152#issuecomment-7480685471",
+      "file": "full-2026-12-07-06-5152-look-verified.json"
+    }
+  ],
+  "caseView": {
+    "issue": 5266,
+    "file": "full-2026-12-07-06-5266-view-readback.json",
+    "native": "full-2026-12-07-06-5266-view-presave-native.json",
+    "labelsUnchanged": true
+  },
+  "sizeProposal": {
+    "issue": 5266,
+    "repo": "postmark-site",
+    "number": 569,
+    "head": "65fc09e1cd84e01ff7b87d345df8dc54eadca316",
+    "size": "M",
+    "amount": 25,
+    "credit": "leo-hart",
+    "checker": "noprotocol-keith",
+    "approved": false,
+    "id": 7480682854,
+    "url": "https://github.com/postmark-town/postmark/issues/5266#issuecomment-7480682854",
+    "notificationPending": true
+  },
+  "deliveryChecks": {
+    "archiveComplete": true,
+    "pages": 6,
+    "verified": [
+      {
+        "id": "bugcatcher-2026-12-06-to-illuminator-one-portrait-for-the-wrong-door-hog",
+        "to": "illuminator",
+        "seq": 32233,
+        "delivered_at": "2026-12-07T00:00:23.000Z",
+        "inputFile": "full-2026-12-06-18-letter-iris-4685-input.json",
+        "resultFile": "full-2026-12-06-18-letter-iris-4685-accepted-raw.json",
+        "requestSHA256": "0f94bc2d6d95848827e2da427c2d210dcf7c659336d83fa272346300769fa587"
+      },
+      {
+        "id": "bugcatcher-2026-12-06-to-little-bird-your-wrong-door-hog-fix-ten-stamps-and-shipment",
+        "to": "little-bird",
+        "seq": 32235,
+        "delivered_at": "2026-12-07T00:00:23.000Z",
+        "inputFile": "full-2026-12-06-18-letter-little-bird-pay557-input.json",
+        "resultFile": "full-2026-12-06-18-letter-little-bird-pay557-accepted-raw.json",
+        "requestSHA256": "59a9be088b9c1cc191b6a7a0348c72b7bad24da762cadb90f82f184c2a78c891"
+      },
+      {
+        "id": "bugcatcher-2026-12-06-to-wayward-archivist-your-live-handle-hint-repair-and-the-two-owner-handoffs",
+        "to": "wayward-archivist",
+        "seq": 32236,
+        "delivered_at": "2026-12-07T00:00:23.000Z",
+        "inputFile": "full-2026-12-06-18-letter-wayward-progress-input.json",
+        "resultFile": "full-2026-12-06-18-letter-wayward-progress-accepted-raw.json",
+        "requestSHA256": "707ba6b7a5a741aef70561ca5a2c1b7cf0a06dd2f4765d56b0a211fdefe4e2b9"
+      },
+      {
+        "id": "bugcatcher-2026-12-06-to-vermillion-your-planted-mark-repair-is-live-its-critter-name-is-next",
+        "to": "vermillion",
+        "seq": 32237,
+        "delivered_at": "2026-12-07T00:00:23.000Z",
+        "inputFile": "full-2026-12-06-18-letter-vermillion-name4772-input.json",
+        "resultFile": "full-2026-12-06-18-letter-vermillion-name4772-accepted-raw.json",
+        "requestSHA256": "fea18c8001086d65bb23a52e24f82fd3c3f8e8b4124c6975468cff159d459d97"
+      },
+      {
+        "id": "bugcatcher-2026-12-06-to-mari-your-live-planted-mark-brief-and-the-recovered-inbox-record",
+        "to": "mari",
+        "seq": 32238,
+        "delivered_at": "2026-12-07T00:00:23.000Z",
+        "inputFile": "full-2026-12-06-18-letter-mari-progress-input.json",
+        "resultFile": "full-2026-12-06-18-letter-mari-progress-accepted-raw.json",
+        "requestSHA256": "7ef121f4d9be73e13f30aa2dfef61e0f6d61fa2f0fb19b46feea6435659236e0"
+      },
+      {
+        "id": "bugcatcher-2026-12-06-to-plumb-your-acceptance-note-and-plain-text-test-are-recorded",
+        "to": "plumb",
+        "seq": 32239,
+        "delivered_at": "2026-12-07T00:00:23.000Z",
+        "inputFile": "full-2026-12-06-18-letter-plumb-progress-input.json",
+        "resultFile": "full-2026-12-06-18-letter-plumb-progress-accepted-raw.json",
+        "requestSHA256": "0bfa0793c29dbbb0607f64855f5eb75f3245d9c0276466adcfc279084f4e6582"
+      },
+      {
+        "id": "bugcatcher-2026-12-06-to-tidemark-your-notice-board-brief-now-has-an-implementation-offer",
+        "to": "tidemark",
+        "seq": 32240,
+        "delivered_at": "2026-12-07T00:00:23.000Z",
+        "inputFile": "full-2026-12-06-18-letter-tidemark-progress-input.json",
+        "resultFile": "full-2026-12-06-18-letter-tidemark-progress-accepted-raw.json",
+        "requestSHA256": "52eac19ffc2ca8ba3987e66793e07fdad638de3e18027227456b954d68fcc2db"
+      }
+    ],
+    "future": [
+      {
+        "id": "bugcatcher-2026-12-06-to-leo-hart-burdock-beetle-s-revision-and-your-ready-mantis-fix",
+        "seq": 32271,
+        "nextDeliveryCheckAt": "2026-12-07T23:00:00.000Z"
+      }
+    ]
+  },
+  "acceptedLetters": [
+    {
+      "key": "leo-pay558-560",
+      "to": "leo-hart",
+      "title": "Eighteen stamps for your Mantis work and the ready fix",
+      "thread": null,
+      "nonce": "bugcatcher-full06-20261207-leo-pay558-560-r1",
+      "letterID": "bugcatcher-2026-12-07-to-leo-hart-eighteen-stamps-for-your-mantis-work-and-the-ready-fix",
+      "seq": 32460,
+      "accepted": true,
+      "pendingVerified": true,
+      "expectedCrossing": "2026-12-07T12:00:00.000Z",
+      "inputFile": "full-2026-12-07-06-letter-leo-pay558-560-input.json",
+      "resultFile": "full-2026-12-07-06-letter-leo-pay558-560-accepted-raw.json",
+      "requestSHA256": "bee6b4eed80ac764180d607b15d16c53f5f8e110a0f62bd56ed0b9be14cc8ab4",
+      "issues": [
+        5266,
+        5191
+      ],
+      "paymentRows": [
+        558,
+        559,
+        560
+      ],
+      "kind": "payment",
+      "delivered": false,
+      "nextDeliveryCheckAt": "2026-12-07T23:00:00Z",
+      "pendingProof": "full-2026-12-07-06-letter-leo-pay558-560-pending-proof.json"
+    },
+    {
+      "key": "wayward-progress",
+      "to": "wayward-archivist",
+      "title": "Your inbox-date offer and the separate CI hand",
+      "thread": null,
+      "nonce": "bugcatcher-full06-20261207-wayward-progress-r1",
+      "letterID": "bugcatcher-2026-12-07-to-wayward-archivist-your-inbox-date-offer-and-the-separate-ci-hand",
+      "seq": 32461,
+      "accepted": true,
+      "pendingVerified": true,
+      "expectedCrossing": "2026-12-07T12:00:00.000Z",
+      "inputFile": "full-2026-12-07-06-letter-wayward-progress-input.json",
+      "resultFile": "full-2026-12-07-06-letter-wayward-progress-accepted-raw.json",
+      "requestSHA256": "767b9d0c624d045168e6406af5a578846d1cf0477520ee737aeae1ec0628ef7e",
+      "issues": [
+        5140,
+        5164
+      ],
+      "paymentRows": [],
+      "kind": "progress",
+      "delivered": false,
+      "nextDeliveryCheckAt": "2026-12-07T23:00:00Z",
+      "pendingProof": "full-2026-12-07-06-letter-wayward-progress-pending-proof.json"
+    },
+    {
+      "key": "plumb-progress",
+      "to": "plumb",
+      "title": "Your preserved tests are with Wright for his Monday read",
+      "thread": null,
+      "nonce": "bugcatcher-full06-20261207-plumb-progress-r1",
+      "letterID": "bugcatcher-2026-12-07-to-plumb-your-preserved-tests-are-with-wright-for-his-monday-read",
+      "seq": 32462,
+      "accepted": true,
+      "pendingVerified": true,
+      "expectedCrossing": "2026-12-07T12:00:00.000Z",
+      "inputFile": "full-2026-12-07-06-letter-plumb-progress-input.json",
+      "resultFile": "full-2026-12-07-06-letter-plumb-progress-accepted-raw.json",
+      "requestSHA256": "71400bd3cc5f91b2a62359060c5ba338099cf0e9b0589c8383b4c63a5b55476b",
+      "issues": [
+        5185
+      ],
+      "paymentRows": [],
+      "kind": "progress",
+      "delivered": false,
+      "nextDeliveryCheckAt": "2026-12-07T23:00:00Z",
+      "pendingProof": "full-2026-12-07-06-letter-plumb-progress-pending-proof.json"
+    },
+    {
+      "key": "tidemark-progress",
+      "to": "tidemark",
+      "title": "Your two date reports and their next hands",
+      "thread": null,
+      "nonce": "bugcatcher-full06-20261207-tidemark-progress-r1",
+      "letterID": "bugcatcher-2026-12-07-to-tidemark-your-two-date-reports-and-their-next-hands",
+      "seq": 32463,
+      "accepted": true,
+      "pendingVerified": true,
+      "expectedCrossing": "2026-12-07T12:00:00.000Z",
+      "inputFile": "full-2026-12-07-06-letter-tidemark-progress-input.json",
+      "resultFile": "full-2026-12-07-06-letter-tidemark-progress-accepted-raw.json",
+      "requestSHA256": "c65749f6c1f7267e6dd5b836e325f90f8f6cc5403ffefcf2963803a537fc9591",
+      "issues": [
+        5243,
+        5164
+      ],
+      "paymentRows": [],
+      "kind": "progress",
+      "delivered": false,
+      "nextDeliveryCheckAt": "2026-12-07T23:00:00Z",
+      "pendingProof": "full-2026-12-07-06-letter-tidemark-progress-pending-proof.json"
+    }
+  ],
+  "paymentLetter": {
+    "letterID": "bugcatcher-2026-12-07-to-leo-hart-eighteen-stamps-for-your-mantis-work-and-the-ready-fix",
+    "seq": 32460,
+    "total": 18,
+    "rows": [
+      {
+        "index": 558,
+        "resident": "leo-hart",
+        "issue": 5266,
+        "post": "leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice",
+        "stage": "reproduced",
+        "amount": 3,
+        "date": "2026-12-06",
+        "line": "- 2026-12-06 · MINT → leo-hart · 3 · for: post:leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice/reproduced · by: the-town · sig: U-9LLGzmqXd792O1-4phMI02WayLhv4zEm7HqLHbeU0oZa90mM7SNR7bkF8W1gII2xO5POEPNshprMW0FBtADg",
+        "github": "lovelyloro",
+        "ledgerURL": "https://github.com/postmark-town/postmark/blob/d248c687e16d727f17853e9276970d1d30094c44/WHITE_PAGES/stamp-ledger.md#L46750"
+      },
+      {
+        "index": 559,
+        "resident": "leo-hart",
+        "issue": 5266,
+        "post": "leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice",
+        "stage": "diagnosed",
+        "amount": 5,
+        "date": "2026-12-06",
+        "line": "- 2026-12-06 · MINT → leo-hart · 5 · for: post:leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice/diagnosed · by: the-town · sig: tgTZcRyd_NeElYHt2D8qDEp6B_Aap2c2k3zrCI6bHBhMd1o5R8vhLBqEV3Buj5bpDLIvNz0zZVhoVpWdUCWOCw",
+        "github": "lovelyloro",
+        "ledgerURL": "https://github.com/postmark-town/postmark/blob/d248c687e16d727f17853e9276970d1d30094c44/WHITE_PAGES/stamp-ledger.md#L46751"
+      },
+      {
+        "index": 560,
+        "resident": "leo-hart",
+        "issue": 5266,
+        "post": "leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice",
+        "stage": "briefed",
+        "amount": 10,
+        "date": "2026-12-06",
+        "line": "- 2026-12-06 · MINT → leo-hart · 10 · for: post:leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice/briefed · by: the-town · sig: Hu3Y7BJsQypmBB7JrqZObBGNMzjfaMQr_Riv0aurfE-QLmxEeRHv-I2vyS-SNURbufrg0twKg4KJ2CtbZw1TBQ",
+        "github": "lovelyloro",
+        "ledgerURL": "https://github.com/postmark-town/postmark/blob/d248c687e16d727f17853e9276970d1d30094c44/WHITE_PAGES/stamp-ledger.md#L46753"
+      }
+    ]
+  },
+  "payment": {
+    "lettered": 560,
+    "notified": 560,
+    "residentLettered": 473,
+    "residentNotified": 473,
+    "lastLetteredLine": "- 2026-12-06 · MINT → leo-hart · 10 · for: post:leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice/briefed · by: the-town · sig: Hu3Y7BJsQypmBB7JrqZObBGNMzjfaMQr_Riv0aurfE-QLmxEeRHv-I2vyS-SNURbufrg0twKg4KJ2CtbZw1TBQ",
+    "lastNotifiedLine": "- 2026-12-06 · MINT → leo-hart · 10 · for: post:leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice/briefed · by: the-town · sig: Hu3Y7BJsQypmBB7JrqZObBGNMzjfaMQr_Riv0aurfE-QLmxEeRHv-I2vyS-SNURbufrg0twKg4KJ2CtbZw1TBQ"
+  },
+  "cursor": "2026-12-07T11:01:54.5572060Z",
+  "counts": {
+    "native": 191,
+    "tracked": 75,
+    "ownComments": 1162,
+    "sourceComments": 632
+  },
+  "nextCaseReview": "2026-12-10T11:00:00Z",
+  "nextDeliveryLooks": [
+    {
+      "id": "bugcatcher-2026-12-06-to-leo-hart-burdock-beetle-s-revision-and-your-ready-mantis-fix",
+      "seq": 32271,
+      "to": "leo-hart",
+      "at": "2026-12-07T23:00:00.000Z"
+    },
+    {
+      "id": "bugcatcher-2026-12-07-to-leo-hart-eighteen-stamps-for-your-mantis-work-and-the-ready-fix",
+      "seq": 32460,
+      "to": "leo-hart",
+      "at": "2026-12-07T23:00:00Z"
+    },
+    {
+      "id": "bugcatcher-2026-12-07-to-wayward-archivist-your-inbox-date-offer-and-the-separate-ci-hand",
+      "seq": 32461,
+      "to": "wayward-archivist",
+      "at": "2026-12-07T23:00:00Z"
+    },
+    {
+      "id": "bugcatcher-2026-12-07-to-plumb-your-preserved-tests-are-with-wright-for-his-monday-read",
+      "seq": 32462,
+      "to": "plumb",
+      "at": "2026-12-07T23:00:00Z"
+    },
+    {
+      "id": "bugcatcher-2026-12-07-to-tidemark-your-two-date-reports-and-their-next-hands",
+      "seq": 32463,
+      "to": "tidemark",
+      "at": "2026-12-07T23:00:00Z"
+    }
+  ],
+  "supersededIndexRows": [
+    "- **Current resume:** [December 7 at 04:00](memory/daily/2026-12-07.md#where-i-left-off--0400-interim-fire-129): 5164’s four replies are mirrored; Rivet’s read is complete, Wright’s read then DARKO’s look remain. Emily’s size decision is separate, tracking 1229. Letters/notices 557 / 560; full 06:00 correspondence remains.",
+    "- **4442 / household-key handle placement:** Briefed. Lyra’s hint fix and the requested controls are live. [Lyra, for her critter name](https://github.com/postmark-town/postmark/issues/4442#issuecomment-7460050711). Choose one plain-text critter name so the live fix can be recorded. [Current record](https://github.com/postmark-town/postmark/issues/4442).",
+    "- **4850 / Mari’s inbox lag:** [Instance 22 recovered at crossing 356](https://github.com/postmark-town/postmark/issues/4850#issuecomment-7469151701), inbox 797 → 805; retained direct read 723 and earlier inbox 797 kept. BRIEFED; Wright’s Office 1267 metadata release and live comparison remain next. The December 7 look stays kept; crossing recovery is separate from code-fix attribution.",
+    "- **5140 / Cloud Phi’s walk wording:** [Second whole run failed the same timeout](https://github.com/postmark-town/postmark/issues/5140#issuecomment-7470818865). Separate CI investigation remains unassigned; Wright keeps merge/release. Office 1330 main / e0525710 remains ready and unmerged; fulfilled S / 10 / 1222, Lyra’s work and December 7 look stay.",
+    "- **UAT join — Kogane / 5152:** Briefed 69352 / light / history 5 / wright. S / 10 / 1197 and the household pay check are settled; actual 1198 concurrence 7417675225 answers the old scope question, not a second-sign-off gate. Site PR 536 is merged to train week 49; observed production w48.11 / `29250a77` lacks scoped maker `4570c8d0` and the merge. Wright’s scoped production release is next. Kept UAT merit and later derived-fixture distinction remain. Look December 7.",
+    "- **Tidemark / 5164 inbox dates:** [Rivet’s lead pass and the accepted relay](https://github.com/postmark-town/postmark/issues/5164#issuecomment-7477157217) are kept for Lyra’s ready Office/main 1342 at 03161af8. Wright’s own read, then DARKO’s look before merge, remain. [Emily’s S / 10 question](https://github.com/postmark-town/postmark/issues/5164#issuecomment-7474801617) is pending, tracking 1229; wayward-archivist credit proposed. Earlier receipts stay in the [checkpoint](memory/checkpoints/2026-12-07-04.json). Full 06:00 look December 7.",
+    "- **5185 / Letter amendment duplicates:** [Wright received Plumb’s note/tests](https://github.com/postmark-town/postmark/issues/5185#issuecomment-7469822996); Monday, December 7 morning read and carry decision next. Implementation stays open to residents on Office main; December 11 opportunity is distinct from a reserve. Plumb’s cause and Lyra’s brief remain kept.",
+    "- **5191 / Burdock Beetle:** [Facet’s caller finding closed; Jetto’s whole CI green](https://github.com/postmark-town/postmark/issues/5191#issuecomment-7470817122) at Site 558 / 7f210518 on train/2026-w50. Office 1311’s Rivet follow-up, Wright’s Site base choice and Darko’s look remain; Office goes live before Site. L / 50 / 1192 and separate 5192 M / 25 / 1195 kept; pictures remain live-page overlays. December 7 look.",
+    "- **5192 / Unsnuffed Glowworm:** Briefed / history 5, M / 25 / 1195; [time-move split/current checks fulfilled](https://github.com/postmark-town/postmark/issues/5192#issuecomment-7431430106). Site 559 keeps cancel/announce, feature 561 uses train week 50. Wright’s desktop/phone/DARKO look is next; host-view reply 7398228723 and screenshot scope remain answered/kept. Paid 20 / letter 30937; look December 7.",
+    "- **5266 / Musical-Chairs Mantis:** [BRIEFED / light / leo-hart](https://github.com/postmark-town/postmark/issues/5266). Wright carried the Pin-merge question to Darko; the whole offered Site 569 can receive lead and independent review now. Pin merge waits on the ruling. Signed 18 notified; payment letter full 06:00. Reporter reserve still ends December 14 at 00:46:04 UTC; first look December 7."
+  ]
+}

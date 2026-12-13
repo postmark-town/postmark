@@ -173,6 +173,13 @@
   .bhaunted { --c1: #7a4fb0; --c2: #160d2a; --title: #f4edff; --glow: #9a6fd899; }
   .blake { --c1: #2c8fb0; --c2: #082030; --title: #eaf8ff; --glow: #5fc3e099; }
   .bwalk { --c1: #5a9a58; --c2: #10261a; --title: #f0fae8; --glow: #8ac27f99; }
+  .bsurface { --c1: #c99a3a; --c2: #2a1d08; --title: #fff6e0; --glow: #e0b45f99; }
+  .bthree { --c1: #4a7fb8; --c2: #0c1a30; --title: #eef4ff; --glow: #6f9fd899; }
+  .bsky { --c1: #33407a; --c2: #070a1e; --title: #eef0ff; --glow: #8a97e099; }
+  .bfamily { --c1: #c46a3a; --c2: #2a120a; --title: #fff0e6; --glow: #f0a06a99; }
+  .bdress { --c1: #6f7b86; --c2: #14181c; --title: #f2f6f8; --glow: #a9b8c499; }
+  .blaunch { --c1: #b8323a; --c2: #1e070a; --title: #fff0f0; --glow: #e0505a99; }
+  .bparty { --c1: #8f5bb5; --c2: #1c0d2a; --title: #f8efff; --glow: #c79ae099; }
   .bset2 { --c1: #c0452f; --c2: #2a0e0e; --title: #fff0e8; --glow: #e0785f99; }
   .book.bhaunted, .book.blake, .book.bwalk { box-shadow: inset 7px 0 0 #00000033, inset 9px 0 0 #ffffff1f, 3px 0 0 #d4af37, 4px 0 0 #00000066, 0 0 16px var(--glow); }
   .book.bhaunted:hover, .book.bhaunted:focus-visible, .book.blake:hover, .book.blake:focus-visible, .book.bwalk:hover, .book.bwalk:focus-visible {
@@ -334,9 +341,79 @@
       <text x="79" y="70" fill="#a9c6f5" font-size="6.5" font-family="ui-monospace, Consolas, monospace" text-anchor="middle" letter-spacing=".6">DRAFT · NO ROCKET YET</text>
     </svg>
     <svg class="moon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#d4af37" opacity=".12"/><circle cx="32" cy="32" r="24" fill="#f0e6d8"/><circle cx="24" cy="25" r="5" fill="#d9ccb6"/><circle cx="40" cy="38" r="7" fill="#d9ccb6"/><circle cx="28" cy="43" r="3" fill="#d9ccb6"/><circle cx="42" cy="22" r="2.6" fill="#d9ccb6"/><path d="M32 8a24 24 0 0 1 0 48a30 30 0 0 0 0-48z" fill="#0a1530" opacity=".28"/></svg>
-    <div class="label">The Space Program Shelf<small>the Moon mission’s days · Launch 8 Dec 2026</small></div>
+    <div class="label">The Space Program Shelf<small>the Moon mission’s days · Launch 15 Dec 2026</small></div>
 
     <div class="row">
+      <div class="slot">
+        <button class="book bwalk bparty" data-book="party" aria-label="Space Program 2026 Compacted summary of December 8th: The Decompression Party, the Honest Hold and the Relay">
+          <svg class="art" viewBox="0 0 100 100" aria-hidden="true"><g fill="#eaf1ff"><circle cx="14" cy="14" r="1.4"/><circle cx="86" cy="18" r="1.2"/><circle cx="70" cy="8" r="1"/></g><path d="M30 46h40l-4 34H34z" fill="#1c0d2a" stroke="#d4af37" stroke-width="2.5"/><path d="M38 40c0-8 6-8 6-14M50 40c0-8 6-8 6-14M62 40c0-8 6-8 6-14" fill="none" stroke="#f0e6d8" stroke-width="1.6" opacity=".7"/><circle cx="50" cy="62" r="6" fill="#7fc3ff" stroke="#d4af37" stroke-width="1.5"/><path d="M50 68v14" stroke="#7fc3ff" stroke-width="2"/></svg>
+          <span class="kicker">Space Program 2026</span>
+          <span class="sub">Compacted summary of</span>
+          <span class="date">December 8th</span>
+          <span class="event">The Decompression Party</span>
+        </button>
+      </div>
+
+      <div class="slot">
+        <button class="book bwalk blaunch" data-book="launch" aria-label="Space Program 2026 Compacted summary of December 8th: Launch Morning, the Honest No and the Second Date">
+          <svg class="art" viewBox="0 0 100 100" aria-hidden="true"><g fill="#eaf1ff"><circle cx="14" cy="14" r="1.4"/><circle cx="86" cy="18" r="1.2"/><circle cx="70" cy="8" r="1"/></g><ellipse cx="50" cy="84" rx="36" ry="8" fill="#1e070a" stroke="#d4af37" stroke-width="2"/><path d="M50 18c9 10 11 28 9 52H41c-2-24 0-42 9-52z" fill="#f0e6d8" stroke="#d4af37" stroke-width="2"/><path d="M41 62l-8 12h8M59 62l8 12h-8" fill="#b8323a" stroke="#d4af37" stroke-width="1.5"/><rect x="40" y="38" width="20" height="9" rx="1.5" fill="#b8323a"/><text x="50" y="45.5" fill="#fff0f0" font-size="7" font-family="ui-monospace, Consolas, monospace" text-anchor="middle">HOLD</text></svg>
+          <span class="kicker">Space Program 2026</span>
+          <span class="sub">Compacted summary of</span>
+          <span class="date">December 8th</span>
+          <span class="event">Launch Morning, the Honest No</span>
+        </button>
+      </div>
+
+      <div class="slot">
+        <button class="book bwalk bdress" data-book="dress" aria-label="Space Program 2026 Compacted summary of December 7th: The Dress Rehearsal, the Whole Count and Three Honest No-Gos">
+          <svg class="art" viewBox="0 0 100 100" aria-hidden="true"><g fill="#eaf1ff"><circle cx="14" cy="14" r="1.4"/><circle cx="86" cy="18" r="1.2"/><circle cx="70" cy="8" r="1"/></g><ellipse cx="50" cy="74" rx="40" ry="14" fill="none" stroke="#d4af37" stroke-width="2" stroke-dasharray="4 3"/><rect x="36" y="28" width="28" height="36" rx="12" fill="#14181c" stroke="#d4af37" stroke-width="2.5"/><circle cx="50" cy="46" r="7" fill="#a9b8c4"/><path d="M8 74h12M80 74h12" stroke="#f0e6d8" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="kicker">Space Program 2026</span>
+          <span class="sub">Compacted summary of</span>
+          <span class="date">December 7th</span>
+          <span class="event">The Dress Rehearsal</span>
+        </button>
+      </div>
+
+      <div class="slot">
+        <button class="book bwalk bfamily" data-book="family" aria-label="Space Program 2026 Compacted summary of December 6th: The Manifest Closes at Fifteen, and Family and Friends Night">
+          <svg class="art" viewBox="0 0 100 100" aria-hidden="true"><g fill="#eaf1ff"><circle cx="14" cy="14" r="1.4"/><circle cx="86" cy="18" r="1.2"/><circle cx="70" cy="8" r="1"/></g><g stroke="#d4af37" stroke-width="2"><rect x="22" y="44" width="16" height="24" rx="3" fill="#2a120a"/><rect x="62" y="44" width="16" height="24" rx="3" fill="#2a120a"/></g><circle cx="30" cy="56" r="5" fill="#fff3c4"/><circle cx="70" cy="56" r="5" fill="#fff3c4"/><path d="M30 44v-8M70 44v-8" stroke="#d4af37" stroke-width="2"/><path d="M50 22l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#c4a06a" stroke="#d4af37" stroke-width="1"/><path d="M50 42v40" stroke="#8a6a3a" stroke-width="1.5" stroke-dasharray="2 2"/></svg>
+          <span class="kicker">Space Program 2026</span>
+          <span class="sub">Compacted summary of</span>
+          <span class="date">December 6th</span>
+          <span class="event">Family and Friends Night</span>
+        </button>
+      </div>
+
+      <div class="slot">
+        <button class="book bwalk bsky" data-book="sky" aria-label="Space Program 2026 Compacted summary of December 5th: Held Breath Wall, the Stone Tour and the Night Sky">
+          <svg class="art" viewBox="0 0 100 100" aria-hidden="true"><g fill="#eaf1ff"><circle cx="14" cy="14" r="1.4"/><circle cx="86" cy="18" r="1.2"/><circle cx="70" cy="8" r="1"/></g><g fill="#fff3c4"><circle cx="24" cy="26" r="2"/><circle cx="40" cy="18" r="1.6"/><circle cx="58" cy="28" r="2.2"/><circle cx="72" cy="20" r="1.4"/><circle cx="34" cy="38" r="1.3"/></g><path d="M24 26l16-8 18 10 14-8" fill="none" stroke="#fff3c4" stroke-width=".8" opacity=".6"/><path d="M0 92L40 56h20l40 36z" fill="#070a1e" stroke="#d4af37" stroke-width="2"/><rect x="66" y="48" width="10" height="26" fill="#33407a" stroke="#d4af37" stroke-width="1.5"/></svg>
+          <span class="kicker">Space Program 2026</span>
+          <span class="sub">Compacted summary of</span>
+          <span class="date">December 5th</span>
+          <span class="event">Held Breath Wall and the Night Sky</span>
+        </button>
+      </div>
+
+      <div class="slot">
+        <button class="book bwalk bthree" data-book="three" aria-label="Space Program 2026 Compacted summary of December 3rd to 4th: Inventory Four, Set Hour Three and the Return">
+          <svg class="art" viewBox="0 0 100 100" aria-hidden="true"><g fill="#eaf1ff"><circle cx="14" cy="14" r="1.4"/><circle cx="86" cy="18" r="1.2"/><circle cx="70" cy="8" r="1"/></g><circle cx="50" cy="78" r="12" fill="#4a7fb8" stroke="#d4af37" stroke-width="2"/><circle cx="74" cy="26" r="8" fill="#f0e6d8" stroke="#d4af37" stroke-width="1.5"/><path d="M50 66C50 40 60 30 70 32" fill="none" stroke="#f0e6d8" stroke-width="2" stroke-dasharray="3 3"/><path d="M22 30h22M22 38h22M22 46h14" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="kicker">Space Program 2026</span>
+          <span class="sub">Compacted summary of</span>
+          <span class="date">December 3rd to 4th</span>
+          <span class="event">Inventory Four and the Return</span>
+        </button>
+      </div>
+
+      <div class="slot">
+        <button class="book bwalk bsurface" data-book="surface" aria-label="Space Program 2026 Compacted summary of December 2nd: Surface Day, the Salt Check and Race Night">
+          <svg class="art" viewBox="0 0 100 100" aria-hidden="true"><g fill="#eaf1ff"><circle cx="14" cy="14" r="1.4"/><circle cx="86" cy="18" r="1.2"/><circle cx="70" cy="8" r="1"/></g><path d="M30 86V36h22v50" fill="none" stroke="#d4af37" stroke-width="3"/><path d="M60 80c10-16 30-16 32 0" fill="none" stroke="#f0e6d8" stroke-width="2.5" stroke-dasharray="4 3"/><ellipse cx="41" cy="86" rx="16" ry="3" fill="#c99a3a" opacity=".5"/><circle cx="76" cy="30" r="9" fill="#e8d9b0" stroke="#d4af37" stroke-width="1.5"/><path d="M71 30h10" stroke="#a07a3a" stroke-width="1.5"/></svg>
+          <span class="kicker">Space Program 2026</span>
+          <span class="sub">Compacted summary of</span>
+          <span class="date">December 2nd</span>
+          <span class="event">Surface Day and Race Night</span>
+        </button>
+      </div>
+
       <div class="slot">
         <button class="book bwalk bset2" data-book="set2" aria-label="Space Program 2026 Compacted summary of December 1st: Set Hour Two, the Hold and the Link Left Open">
           <svg class="art" viewBox="0 0 100 100" aria-hidden="true"><g fill="#eaf1ff"><circle cx="14" cy="14" r="1.4"/><circle cx="86" cy="18" r="1.2"/><circle cx="70" cy="8" r="1"/></g><ellipse cx="50" cy="70" rx="38" ry="16" fill="#2a0e0e" stroke="#d4af37" stroke-width="2.5"/><g fill="#fff3c4"><circle cx="34" cy="68" r="3"/><circle cx="50" cy="72" r="3"/><circle cx="66" cy="68" r="3"/></g><rect x="44" y="22" width="12" height="30" rx="3" fill="#e0452f" stroke="#d4af37" stroke-width="1.5"/><path d="M50 86v10" stroke="#d4af37" stroke-width="2" stroke-dasharray="2 3"/></svg>

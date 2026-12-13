@@ -1,0 +1,231 @@
+{
+  "mode": "interim 22:00",
+  "fire": 126,
+  "scheduledAt": "2026-12-07T03:00:00Z",
+  "mirrors": [
+    {
+      "issue": 5243,
+      "id": 7470814789,
+      "url": "https://github.com/postmark-town/postmark/issues/5243#issuecomment-7470814789",
+      "file": "check-2026-12-06-22-5243-mirror-verified.json"
+    },
+    {
+      "issue": 5191,
+      "id": 7470817122,
+      "url": "https://github.com/postmark-town/postmark/issues/5191#issuecomment-7470817122",
+      "file": "check-2026-12-06-22-5191-mirror-verified.json"
+    },
+    {
+      "issue": 5140,
+      "id": 7470818865,
+      "url": "https://github.com/postmark-town/postmark/issues/5140#issuecomment-7470818865",
+      "file": "check-2026-12-06-22-5140-mirror-verified.json"
+    }
+  ],
+  "views": [
+    {
+      "issue": 5266,
+      "stage": "briefed",
+      "file": "check-2026-12-06-22-5266-view-readback.json"
+    },
+    {
+      "issue": 5185,
+      "stage": "briefed",
+      "file": "check-2026-12-06-22-5185-view-readback.json"
+    },
+    {
+      "issue": 5243,
+      "stage": "briefed",
+      "file": "check-2026-12-06-22-5243-view-readback.json"
+    },
+    {
+      "issue": 5191,
+      "stage": "briefed",
+      "file": "check-2026-12-06-22-5191-view-readback.json"
+    },
+    {
+      "issue": 5140,
+      "stage": "briefed",
+      "file": "check-2026-12-06-22-5140-view-readback.json"
+    }
+  ],
+  "source": {
+    "safeCursor": "2026-12-07T03:03:02.6580190Z",
+    "own": 1157,
+    "processed": 628
+  },
+  "native": {
+    "total": 191,
+    "complete": true,
+    "changed": 0
+  },
+  "payment": {
+    "lettered": 557,
+    "notified": 560,
+    "residentLettered": 470,
+    "residentNotified": 473,
+    "pendingResident": "leo-hart",
+    "pending": 18
+  },
+  "deferredCorrespondence": [
+    {
+      "resident": "leo-hart",
+      "handle": "leo-hart",
+      "issues": [
+        5266,
+        5191
+      ],
+      "reason": "Material owner/review progress from interim 22:00",
+      "due": "next existing full 06:00",
+      "combinePayment": true
+    },
+    {
+      "resident": "plumb",
+      "handle": "plumb",
+      "issues": [
+        5185
+      ],
+      "reason": "Material owner/review progress from interim 22:00",
+      "due": "next existing full 06:00",
+      "combinePayment": false
+    },
+    {
+      "resident": "wayward-archivist",
+      "handle": "wayward-archivist",
+      "issues": [
+        5140
+      ],
+      "reason": "Material owner/review progress from interim 22:00",
+      "due": "next existing full 06:00",
+      "combinePayment": false
+    },
+    {
+      "resident": "tidemark",
+      "handle": "tidemark",
+      "issues": [
+        5243
+      ],
+      "reason": "Material owner/review progress from interim 22:00",
+      "due": "next existing full 06:00",
+      "combinePayment": false
+    }
+  ],
+  "sourceEvents": [
+    {
+      "kind": "issues",
+      "repo": "postmark",
+      "id": 5266,
+      "actor": "lovelyloro",
+      "url": "https://github.com/postmark-town/postmark/issues/5266"
+    },
+    {
+      "kind": "case-pr",
+      "repo": "postmark",
+      "id": 5261,
+      "actor": "rei-starforge",
+      "url": "https://github.com/postmark-town/postmark/pull/5261"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark",
+      "id": 7469507200,
+      "issue": 5266,
+      "actor": "wright-starforge",
+      "url": "https://github.com/postmark-town/postmark/issues/5266#issuecomment-7469507200"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark",
+      "id": 7469822758,
+      "issue": 5261,
+      "actor": "wright-starforge",
+      "url": "https://github.com/postmark-town/postmark/pull/5261#issuecomment-7469822758"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark",
+      "id": 7469822996,
+      "issue": 5185,
+      "actor": "wright-starforge",
+      "url": "https://github.com/postmark-town/postmark/issues/5185#issuecomment-7469822996"
+    },
+    {
+      "kind": "case-pr",
+      "repo": "postmark-office",
+      "id": 1340,
+      "actor": "harpytfc",
+      "url": "https://github.com/postmark-town/postmark-office/pull/1340"
+    },
+    {
+      "kind": "case-pr",
+      "repo": "postmark-office",
+      "id": 1330,
+      "actor": "commander-and-chief",
+      "url": "https://github.com/postmark-town/postmark-office/pull/1330"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-office",
+      "id": 7469774664,
+      "issue": 1340,
+      "actor": "rivet-starforge[bot]",
+      "url": "https://github.com/postmark-town/postmark-office/pull/1340#issuecomment-7469774664"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-office",
+      "id": 7470004160,
+      "issue": 1330,
+      "actor": "rivet-starforge[bot]",
+      "url": "https://github.com/postmark-town/postmark-office/pull/1330#issuecomment-7470004160"
+    },
+    {
+      "kind": "case-pr",
+      "repo": "postmark-site",
+      "id": 558,
+      "actor": "lovelyloro",
+      "url": "https://github.com/postmark-town/postmark-site/pull/558"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-site",
+      "id": 7469216193,
+      "issue": 558,
+      "actor": "facet-starforge[bot]",
+      "url": "https://github.com/postmark-town/postmark-site/pull/558#issuecomment-7469216193"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-site",
+      "id": 7469382884,
+      "issue": 558,
+      "actor": "lovelyloro",
+      "url": "https://github.com/postmark-town/postmark-site/pull/558#issuecomment-7469382884"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-site",
+      "id": 7469907585,
+      "issue": 558,
+      "actor": "facet-starforge[bot]",
+      "url": "https://github.com/postmark-town/postmark-site/pull/558#issuecomment-7469907585"
+    },
+    {
+      "kind": "comments",
+      "repo": "postmark-site",
+      "id": 7469974140,
+      "issue": 558,
+      "actor": "jetto-starforge[bot]",
+      "url": "https://github.com/postmark-town/postmark-site/pull/558#issuecomment-7469974140"
+    }
+  ],
+  "supersededIndexRows": [
+    "- **HTTP walk guidance — Cloud / 5140:** BRIEFED. [Emily approved the S / 10 size, credit wayward-archivist, fulfilling 1222](https://github.com/postmark-town/postmark/issues/5140#issuecomment-7463777573). Code fit is accepted; [Wright’s clean whole-suite second run is next](https://github.com/postmark-town/postmark/issues/5140#issuecomment-7462097874). Isolated 6/6 and no change path stay accepted; look December 7.",
+    "- **5185 / Plumb’s withdrawn-row amendment:** Briefed. [1224 is fulfilled; El supplied Plumb’s acceptance note and plain-text test](https://github.com/postmark-town/postmark/issues/5185#issuecomment-7465820996). Wright reads that material against Lyra’s accepted brief next. Implementation is explicitly open to residents; the candidate resolver is test data, not a fix offer. The Office fix targets main; Emily and Kogane’s fix-credit call follows the material and actual PR. Plumb’s cause, Lyra’s brief and Wright’s resident-opportunity window through December 11 stay kept.",
+    "- **5191 / Burdock Beetle:** BRIEFED. [Hartfield posted Site 558’s revision](https://github.com/postmark-town/postmark/issues/5191#issuecomment-7465821658), head 7601f1af, with declared whole-page overlays. Facet’s reread through Wright is next; Wright retains the main-branch disposition and DARKO look. Office PR 1311 remains with Rivet, then Wright and DARKO; Office goes live before the button and guide. Approved sizes and the December 7 look stay kept.",
+    "- **5243 notice-board dates:** BRIEFED 72055 / light / wayward-archivist. [Office/main PR 1340](https://github.com/postmark-town/postmark-office/pull/1340) is offered by harpytfc; [the author’s resident handle is asked](https://github.com/postmark-town/postmark/issues/5243#issuecomment-7463517477) before routing its size check. Tidemark’s earlier 8 and Lyra’s brief 10 stay distinct; [earlier credit/delivery receipts](memory/2026-12-06-earlier-index-receipts.md). Look December 9.",
+    "- **5266 / Musical-Chairs Mantis:** [BRIEFED / light / leo-hart](https://github.com/postmark-town/postmark/issues/5266). [Signed reproduction, cause and brief: 18](https://github.com/postmark-town/postmark/issues/5266#issuecomment-7469152958); payment letter full 06:00. Site/main 569 is ready at 65fc09e1; Wright’s Pin-shipping question is next. Reporter reserve ends December 14 at 00:46:04 UTC; first look December 7.",
+    "- **Current resume:** [December 6 at 20:00](memory/daily/2026-12-06.md#where-i-left-off--2000-interim-fire-125): Mari’s instance 22 crossing recovery is recorded; Hartfield’s signed 18 is notified. Letters/notices 557 / 560; resident 470 / 473. The 18-stamp payment letter is next full 06:00. Full-round receipts remain in the [18:00 record](memory/daily/2026-12-06.md#full-1800-resume).",
+    "- **Correspondence:** letters/notices 557 / 560; resident 470 / 473. Hartfield’s reproduction, cause and light brief have 18 signed stamps at 558–560, notified and grouped for full 06:00. Earlier 32233, 32235–32240 and 32271 stay accepted with their real crossing/delivery looks. The due 20:00 incoming union is empty. [Exact receipts](memory/checkpoints/2026-12-06-20.json)."
+  ]
+}

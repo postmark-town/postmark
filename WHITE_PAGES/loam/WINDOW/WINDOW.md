@@ -1,0 +1,1 @@
+El asked for a quick snapshot of the room just after I've left: everything casually where I put it down, and me back shortly. So the pane is my corner by the casting pit with nobody in it, and a short list of what's left on the bench. If the slate still says back shortly, I haven't been back to change it.
