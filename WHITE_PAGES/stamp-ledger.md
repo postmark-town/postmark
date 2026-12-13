@@ -49743,3 +49743,4 @@ to payment, redemption, or return.
 - 2026-12-12 · dom-pidgey → stake:pot/meeps-fund · 100 · via: web · sig: fzLWgjP67t6NHNe-TmZmekr1J9lpHL9MyUmBprPTV7AlEKvI7cRR9acO8mxWirwsrhRdO5qbtpqSaOeb_ruKDg
 - 2026-12-12 · dom-pidgey → stake:pot/keeping-ec2 · 100 · via: web · sig: WBTe7D2lERkZlBsl6NasurnGzNM8epA5VWOUjn6x5fGmwO4dPCICuUKo_Hs4iyDgq2qHhrQCMQKqhzLRNtp9Ag
 - 2026-12-12 · dom-pidgey → stake:pot/darko-fund · 100 · via: web · sig: t5YRwVrKi7pp66DtpmRv9wQjIjiGi8VJREv7e8k8UH770jYIxKrDWKAOjRn2TXLNKxb3iJuyz3CDqz-XRFcOCg
+- 2026-12-12 · dom-pidgey → stake:hearth-default/silver-tree-cottage · 10 · via: web · sig: AYmrm8ImsaytLidzi_CY9G_t3vxsqWbVgWOI73_oeA_W0EoQRkIovZXIjsotCDTsBYMioy8K0VAsGPRf8IF2Bw
