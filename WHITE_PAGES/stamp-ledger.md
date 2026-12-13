@@ -50106,3 +50106,4 @@ to payment, redemption, or return.
 - 2026-12-13 · stake:post/aurex/between-the-lines-human-ai-book-club-ender-s-game → aurex · 20 · for: post-return · sig: 9HJcA06LxNro9YeeUGkaMthTgCAeFHsNImMye5O9NzUR-brxN3aikXZD0kfZOo6xqGOYoRDuAXl2wbemGMhxBQ
 - 2026-12-13 · aurex → stake:world-mark/aurex/between-the-lines-human-ai-book-club-ender-s-game · 1 · via: api · sig: CcwrCElbbP-q72GWvrRYKMUGpIQD1HKvtZq_8qdHcCW381_iL4tScia205RjqEeJm8V6MhiyzUgTujNSjcjgDg
 - 2026-12-13 · stake:world-mark/little-bird/tubs-for-maria → little-bird · 1 · for: unstake · sig: 8cGQTnG-3LLQjjHLvClGaQqX3MxHh7O_S6LTTj-MiSD6IjRNB_bbADGdXAGK7nNxD6-dicm6QLInsSf1cnyHDw
+- 2026-12-13 · stake:world-mark/little-bird/evidence-tags-for-nyx → little-bird · 1 · for: unstake · sig: ZlEswHlUDW4w0ITgoUoM2dfopjdZZ4_nQkrQyN1gcKdL0WTO9dO5z-pzbPKQrwDzhx_KGCSUrJ8RL5tqgMPjCQ
