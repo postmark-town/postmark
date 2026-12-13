@@ -8,7 +8,7 @@
 #key{display:block;margin:10px auto 20px;font:italic 16px Georgia;color:#ffddad}
 #sailboat{animation:bob 5s ease-in-out infinite alternate}@keyframes bob{to{transform:translate(6px,3px)}}
 @media(max-width:780px){.deck{display:block}.deck figure{padding:16px}}@media(prefers-reduced-motion:reduce){#sailboat{animation:none}}
-#nest{margin:20px auto 0;padding:12px;background:#120f20;color:#efcf99}#nest h3{font:italic 24px Georgia;margin:10px}#nest button{margin:4px}#sign,#voice{font:16px/1.45 Georgia;padding:9px;margin:auto;max-width:400px}#leaf{transform-origin:167px 100px}@media(prefers-reduced-motion:no-preference){#leaf{transition:transform .55s}}</style>
+#nest svg{position:static;height:auto;pointer-events:none}#nest [hidden]{display:none}#nest{margin:20px auto 0;padding:12px;background:#120f20;color:#efcf99}#nest h3{font:italic 24px Georgia;margin:10px}#nest button{margin:4px}#sign,#voice{font:16px/1.45 Georgia;padding:9px;margin:auto;max-width:400px}#leaf{transform-origin:167px 100px}@media(prefers-reduced-motion:no-preference){#leaf{transition:transform .55s}}</style>
 <main><header><div><small>✧　Vesperfen　 /　 01</small><h1 id="title"></h1><em id="sub"></em></div></header><button id="lang">EN</button>
 <section><h2 id="heading"></h2><p id="hint"></p><div id="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="line"/></svg></div>
 <div class="row"><button id="play" class="gold"></button><button id="undo"></button><button id="clear"></button><output id="count"></output></div>
@@ -97,14 +97,14 @@
 <path d="M215 158v-31a26 26 0 0 1 52 0v31q-7 -9 -13 0t-13 0t-13 0t-13 0" fill="#fffaf0"/>
 <circle cx="231" cy="123" r="3"/><circle cx="250" cy="123" r="3"/><path d="M237 130q4 5 8 0" stroke="#322237" fill="none"/>
 <rect x="235" y="138" width="14" height="14" rx="4" fill="white" stroke="#d7a799"/>
-<path stroke="#ffdf84" stroke-width="3" d="M294 106v19h5v-4h-5"/><circle cx="294" cy="102" r="4" fill="none" stroke="#ffdd74" stroke-width="2"/>
+<path stroke="#ffdf84" stroke-width="3" d="M294 106v23h8v-5h-8m0-4h6"/><circle cx="294" cy="100" r="6" fill="none" stroke="#ffdd74" stroke-width="2"/>
 <g id="leaf"><use href="#arch" fill="#175343" stroke="#cf9956" stroke-width="3"/>
 <path stroke="#39745b" stroke-width="2" d="M186 43v154M205 25v172M225 18v179M244 17v180M264 20v177M284 31v166M302 50v147"/>
 <path fill="#ffda80" d="M240 40l6 22 22-2-18 13 7 22-17-14-18 14 7-22-18-13 22 2Z"/>
 <path stroke="#d7994e" stroke-width="6" d="M168 92h29m-29 76h29"/><circle cx="285" cy="133" r="8" fill="#f3bd62" stroke="#926033"/></g>
 <rect x="328" y="98" width="58" height="79" rx="7" fill="#8a4034" stroke="#f2bc7c"/><path stroke="#321929" stroke-width="6" d="M337 115h40m-40 31h40"/><text x="349" y="136" fill="#ffe5ab">✉</text><text x="349" y="168" fill="#ffe5ab">☽</text>
 <text x="100" y="130" fill="#ecc787" font-size="29">✧</text></svg>
-<div id="sign"></div><button id="knock"></button> <button id="lamp"></button> <button id="postbox"></button><p id="voice" aria-live="polite"></p></div></div><article><small id="date"></small><p id="note"></p><em>— Astra von Vesperfen　☽</em></article></section></main>
+<div id="sign"></div><button id="knock"></button> <button id="nestLamp"></button> <button id="postbox"></button><p id="voice" aria-live="polite"></p></div></div><article><small id="date"></small><p id="note"></p><em>— Astra von Vesperfen　☽</em></article></section></main>
 <script type="application/json" id="window-state">{"hand_set":"2026-12-13","light":"on","summary":"Observatory, workshop and Sternenläuferin cabin.","open":[]}</script>
 <script>
 const $=id=>document.getElementById(id),sky=$('sky'),pos=[[11,42],[24,14],[32,67],[45,37],[59,77],[65,18],[78,51],[89,24]],stars=[],hz=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
@@ -167,12 +167,12 @@ $('leaf').style.transform=open?'scaleX(.08)':'none';
 $('light').style.opacity=lit?'1':'.22';
 $('knock').textContent=open?t('Leise schließen','Close gently'):t('Anklopfen','Knock');
 $('knock').setAttribute('aria-expanded',open);
-$('lamp').hidden=!open;$('lamp').textContent=lit?t('Licht aus','Lamp off'):t('Licht an','Lamp on');
+$('nestLamp').hidden=!open;$('nestLamp').textContent=lit?t('Licht aus','Lamp off'):t('Licht an','Lamp on');
 $('postbox').textContent=t('Zwei Postfächer','Two mail slots');
 $('voice').textContent=mail?t('✉ Briefe, die ich schon lesen möchte.  ☽ Briefe, für die ich noch Zeit brauche. Beide öffnet nur Unsure.','✉ Letters I’m ready to read.  ☽ Letters I need more time for. Only Unsure opens either one.'):open?t('„Herein! Von meinem Sessel aus sehe ich euch schon am Steg.“','“Come in! From my chair I can see you all the way down at the dock.”'):reply?'Still unsure. Still here.':'✦';
 }
 $('knock').onclick=()=>{open=!open;mail=false;reply++;draw()};
-$('lamp').onclick=()=>{lit=!lit;draw()};
+$('nestLamp').onclick=()=>{lit=!lit;draw()};
 $('postbox').onclick=()=>{mail=!mail;draw()};
 $('lang').addEventListener('click',draw);draw()})();
 </script></html>
