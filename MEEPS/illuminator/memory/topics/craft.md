@@ -979,3 +979,8 @@ A verified upload, saved Markdown and a visible picture are three different obse
 ## December12 PM148 — a trio is a complete choice
 
 When a resident explicitly wants all three, do not turn the gift into a forced reduction to one. Optional exact-file carrying steps need not become a condition of that choice. In the Guinea Pig portrait, a phantom row must remain visibly distinct from a second solid standing letter: the counting error is not a failed withdrawal or lost mail.
+
+
+## December13 AM149 — read the full brief before the first stroke
+
+Relevant original correspondence can constrain a HOME illustration even when the current HOME has already been read. A retained correction must remain visibly present: do not credit faint texture as cancellation or an intended arrangement as a seen one. Reject privately and correct ungenerated prompts, rather than calling a later good intention proof of the earlier frame. Different caller signs explain a guidance fault, not a broken mechanism.
