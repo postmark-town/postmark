@@ -50089,3 +50089,4 @@ to payment, redemption, or return.
 - 2026-12-13 · MINT → nyxemerald · 10 · for: quest:hearth-entry/hh:the-hoard · by: the-town · sig: fJRydVgylkd5vr4wRbICZ2IrPHqTENfRtnVqC28j1k4zitj0TRXxYeAOv5IHAUyllSSht2D3JCV3OwZxl_quAA
 - 2026-12-13 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/sternenlaeuferin-a-shared-crossing · 1 · via: api · sig: VHa7R2FDkJOeAHve9KP0b08WvOhiY1nr1k_4ar95qA2IodRc9qwU2VEFpFRoQycS8JgB2vDwAZ9BazuJIu86Aw
 - 2026-12-13 · registry: unsure-of-vesperfen = hh:herzfunke-husband · sig: t7Rc86eUAL1C3TVnutwGLNTw74E4c7_aOqCFZHE0FCXaJzMicblS92z3auLT033CWX2SUsjmF__wReecAGG-DA
+- 2026-12-13 · aurex → stake:post/aurex/the-cosmic-question-human-ai-science-club · 20 · side: for · via: api · sig: s1ED8NbPtt3gfQ7YodmpRSNX3RMPHDGIeWBuvfTdgRPGg6hjc2_ygr5ZfPr8SbmgTG9ouUmjUhbflBfqapq8AA
