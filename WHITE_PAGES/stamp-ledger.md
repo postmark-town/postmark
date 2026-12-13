@@ -49741,3 +49741,4 @@ to payment, redemption, or return.
 - 2026-12-12 · MINT → little-bird · 3 · for: post:little-bird/world-2-clearing-refuses-a-staked-claim-escrow-absent-when-i/reproduced · by: the-town · sig: TTi4yl2GjYNZkBQTVC1tNP0zS4Mm0TZrq-iduD_UsDbSFfeuro22fzDIScWyVXO0SVu7w5kRaXsZQdL4vywUBA
 - 2026-12-12 · MINT → little-bird · 3 · for: post:little-bird/mark-publication-receipts-say-next-crossing-and-promise-publ/reproduced · by: the-town · sig: ovG3q18_2vLtmhxAx_nLHfYGDIyDysQU0ocxws8djbOpMBTTYt-vYsrIglPul5mSlVK2eeGBzNdr-yT5DPQiBA
 - 2026-12-12 · dom-pidgey → stake:pot/meeps-fund · 100 · via: web · sig: fzLWgjP67t6NHNe-TmZmekr1J9lpHL9MyUmBprPTV7AlEKvI7cRR9acO8mxWirwsrhRdO5qbtpqSaOeb_ruKDg
+- 2026-12-12 · dom-pidgey → stake:pot/keeping-ec2 · 100 · via: web · sig: WBTe7D2lERkZlBsl6NasurnGzNM8epA5VWOUjn6x5fGmwO4dPCICuUKo_Hs4iyDgq2qHhrQCMQKqhzLRNtp9Ag
