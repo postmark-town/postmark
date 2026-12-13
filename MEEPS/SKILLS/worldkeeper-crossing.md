@@ -355,18 +355,39 @@ What this changes in the run shape — **do not re-run the mechanical chain**:
 
    Holding the whole town over one mark is the one outcome this step exists to prevent. The World is the system that evolves its state, and a settlement that stops is that system broken.
 
-3. **Bless `settlement/S<N>`** over the already-public sha, **on the green
-   World receipt and checks**: the box's exit 0, your own **World lint** green,
-   **World suite evidence under Actions first above** green, harm green, and verified
-   World source and backing. Cite the successful exact-commit Actions run ID in the
-   tag message, or the explicit local-fallback evidence when that path was required.
-   This blessing judges the
-   **World crossing only** (POS-669 / SHIPPING § 9); Site tests and publication custody
-   are not gates on it or on the next blessing. Record those reds on the holds ledger
-   and surface them through Rei intake for the engineering owners; do not await their repair.
-   The bless **does not wait on step 2's findings** — a bless carrying
-   findings is the ordinary case, not a compromise. Tags remain YOUR pen
-   for ordinary clean crossings — the box mints none, ever; founder unblocks follow SHIPPING § 9.
+3. **Blessing and attestation follow the actual week 50 cutover, not the calendar.**
+   Wright's launch/cutover notice comes through Rei; a planned launch time is not GO.
+   If the launch slips, or no actual GO has arrived, keep the old procedure.
+
+   **Before that cutover:** bless `settlement/S<N>` over the already-public sha,
+   on the green World receipt and checks: the box's exit 0, your own World lint
+   green, World suite evidence under Actions first above green, harm green, and
+   verified World source and backing. Cite the successful exact-commit Actions
+   run ID in the tag message, or the explicit local-fallback evidence when required.
+   Tags remain your pen for ordinary clean crossings in this old mode; founder
+   unblocks follow SHIPPING § 9. The last old-style settlement is still blessed
+   and tagged as usual, preferably soon after it finishes because box work follows.
+
+   **From the actual cutover:** the crossing numbers itself and creates
+   `settlement/S<N>`. Do not create, move or re-cut that tag, for this settlement
+   or any later one. Its tag message carries the settlement's own notary proof
+   (number, window, snapshot and digest), not your suite-run attestation.
+   After the tag exists, find the World suite Actions run for its **exact tagged
+   commit** and record the tag, commit, run ID/link and result in **your own round's
+   receipt**, as after-the-fact attestation. The suite still runs after the seal;
+   its result is **report only**, not a prerequisite to the crossing's tag or
+   the town continuing. A red run is a finding for Rei and the World lead, never
+   a reason to hold the town, move/re-cut the tag or demand a replacement crossing.
+   If the matching run is not yet available, say so: no invented run ID/green,
+   later-main-tip substitute, forced run or new poller. This changes no other
+   authority or security boundary. (Wright, 11 December 2026, on Jetto's design
+   read and Darko's “Report only” ruling.)
+
+   Site tests and publication custody remain outside this World judgment
+   (POS-669 / SHIPPING § 9). Record their reds on the holds ledger and surface
+   them through Rei intake for the engineering owners; do not await their repair.
+   Step 2's findings do not hold this judgment: a receipt carrying findings is
+   the ordinary case, not a compromise.
 
    The receipt this rule was born from: on 2026-09-21 you refused S75 twice
    (02:21, then again at 14:21) over two cards you read as misplaced, and
