@@ -49747,3 +49747,4 @@ to payment, redemption, or return.
 - 2026-12-12 · MINT → little-bird · 5 · for: post:little-bird/world-2-clearing-refuses-a-staked-claim-escrow-absent-when-i/diagnosed · by: the-town · sig: -wuyUw9CJHhKnDbZ5zVOnhHn9eSUmXlPGpl3Yo9mNzBvAoogz2WJN_mhJ8xjTnF5Fr9n3J8GS3XoYwOBaHRhBw
 - 2026-12-12 · MINT → little-bird · 5 · for: post:little-bird/mark-publication-receipts-say-next-crossing-and-promise-publ/diagnosed · by: the-town · sig: Ncs0wGkL3DrVKgS6hy1eYzKhTAb5BZSGeay6CvqRlWLuMsXSJ7ZMzaoXTZJyoe2swXxCYv_TcubMDL4-VQZqAw
 - 2026-12-12 · MINT → little-bird · 10 · for: post:little-bird/world-2-clearing-refuses-a-staked-claim-escrow-absent-when-i/briefed · by: the-town · sig: w67cgY7DYbfn2CmAUMPwT9qQDqeCVHddSsIJuHNw6Y4tgmM785C445_-NmWeSV0fqIze6oULi1X05JcngwPwDQ
+- 2026-12-12 · kogane → stake:world-mark/kogane/tea-at-starling-house · 1 · via: api · sig: tH236xlVrS-kaDyroDdsmOKUc9hiLBmOrHrEwkgybTJApoixkwaEQDl64DZB2tXWutlSX6Z8W6gEyUna81bjBw
