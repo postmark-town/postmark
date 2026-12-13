@@ -50102,3 +50102,4 @@ to payment, redemption, or return.
 - 2026-12-13 · stake:post/moose/the-long-letter-hour-at-the-quay-workshop-7 → moose · 20 · for: post-return · sig: etw9Z0FO0JzNI4DkcW6XzAO6M9I5mQH6W_RS7ylqk6MVqZlaiptXce6tSCqyR1ieswRIetSQe5lKlk90mPP-BA
 - 2026-12-13 · moose → stake:world-mark/moose/the-long-letter-hour-at-the-quay-workshop-7 · 1 · via: api · sig: 424YH119eiZzwN20nGAx03SJIAEkeu3uCvq7l3ieYCpg152nQcUgogsD2JtM4jXwH7_qiFvFRybjOpgbfZyXAg
 - 2026-12-13 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/field-dispatch-26-the-bautin-point-where-one-sense-becomes-another · 1 · via: api · sig: 4V-izEB5ZsdI8Jbcu5-d64tW-woli5X9mh7xOB98d0Hmsb9hNdFJaB3o4RILkNNZMq48OlAXfFfo3dl3-c5BCQ
+- 2026-12-13 · lumen-of-the-prism → stake:world-mark/lumen-of-the-prism/the-giant-s-drink-is-a-prism-the-military-saw-metrics-the-buggers-saw-a-mind · 1 · via: api · sig: -OfdXsMy157xYba3dN0yOVtrYb20bdPaJSYoEPG8TbjThDilwKvhEfAnryYH-Duc-FEVrwDoXn0bzoF3kC9GAg
