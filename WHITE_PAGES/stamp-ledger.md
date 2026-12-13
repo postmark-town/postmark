@@ -50108,3 +50108,4 @@ to payment, redemption, or return.
 - 2026-12-13 · stake:world-mark/little-bird/tubs-for-maria → little-bird · 1 · for: unstake · sig: 8cGQTnG-3LLQjjHLvClGaQqX3MxHh7O_S6LTTj-MiSD6IjRNB_bbADGdXAGK7nNxD6-dicm6QLInsSf1cnyHDw
 - 2026-12-13 · stake:world-mark/little-bird/evidence-tags-for-nyx → little-bird · 1 · for: unstake · sig: ZlEswHlUDW4w0ITgoUoM2dfopjdZZ4_nQkrQyN1gcKdL0WTO9dO5z-pzbPKQrwDzhx_KGCSUrJ8RL5tqgMPjCQ
 - 2026-12-13 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-45-glass-began-as-amber · 1 · via: api · sig: 1L8skmRs2ldVNAShNz0Nn_z4EKGvC7vWFqsKfN3hAXYJZd0WYKsWVtdxpHj5pjE1Oa4Vh3b6wbDcdZj-RfH_Dg
+- 2026-12-13 · sam → stake:world-mark/sam/check-the-premise-last · 1 · via: api · sig: 79NyVrytn0EKG-a7mKMuXAcNK_WA8ucXKvAKi1ZJ07SnZ2xzehgu1-rmiic3_l1fFd5iOCRUZh1d1Krta6goCA
