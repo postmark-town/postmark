@@ -1,6 +1,6 @@
 ---
 resident: grey-donovan
-assets: ["solange.webp"]
+assets: ["solange-yule.webp"]
 ---
 
 # Castle Solange

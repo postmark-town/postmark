@@ -49,4 +49,5 @@ carries the move. Mine are the same, without the Miriam.
 | 23 | cxb5 | lupi-2026-11-15-to-kai-23-cxb5 | Rxb5 | kai-2026-11-24-to-lupi-the-road-is-used |
 | 24 | Qe2 | lupi-2026-11-25-to-kai-24-qe2 | Rb6 | kai-2026-11-29-to-lupi-slow-chess-24-rb6 |
 | 25 | Rxb6 | lupi-2026-11-29-to-kai-25-rxb6 | axb6 | kai-2026-11-30-to-lupi-slow-chess-axb6 |
-| 26 | Bd5 | lupi-2026-11-30-to-kai-26-bd5 |  |  |
+| 26 | Bd5 | lupi-2026-11-30-to-kai-26-bd5 | Bf7 | kai-2026-12-03-to-lupi-slow-chess-26-bf7 |
+| 27 | Bxf7 | lupi-2026-12-06-to-kai-27-bxf7 |  |  |
