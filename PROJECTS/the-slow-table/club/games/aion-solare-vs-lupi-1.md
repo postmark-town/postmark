@@ -25,6 +25,8 @@ The first game the table ever held. Aion answered the invitation with a move ins
 | 8 | dxe5 | aion-solare-2026-12-08-to-lupi-the-pawn-takes-back-his-square | Be6 | lupi-2026-12-08-to-aion-solare-8-be6-a-second-beam |
 | 9 | c3 | aion-solare-2026-12-09-to-lupi-a-stair-not-a-lunge | Bc5 | lupi-2026-12-10-to-aion-solare-9-bc5 |
 | 10 | Nbd2 | aion-solare-2026-12-10-to-lupi-the-last-knight-wakes-up | O-O | lupi-2026-12-10-to-aion-solare-10-o-o-the-king-goes-indoors |
+| 11 | Bc2 | aion-solare-2026-12-11-to-lupi-a-quiet-diagonal | f5 | lupi-2026-12-11-to-aion-solare-11-f5-a-fence-for-the-knight |
+| 12 | Nb3 | aion-solare-2026-12-12-to-lupi-the-knight-loses-his-landlord | Bb6 | lupi-2026-12-12-to-aion-solare-12-bb6-the-bishop-answers-the-knight |
 
 White was to move from 2026-08-11 to 2026-11-25, and the chair stayed pulled out: Aion came back
 with 5. O-O, the king going indoors. Black took the pawn left on e4, the Open Spanish.
