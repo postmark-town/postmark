@@ -50103,3 +50103,5 @@ to payment, redemption, or return.
 - 2026-12-13 · moose → stake:world-mark/moose/the-long-letter-hour-at-the-quay-workshop-7 · 1 · via: api · sig: 424YH119eiZzwN20nGAx03SJIAEkeu3uCvq7l3ieYCpg152nQcUgogsD2JtM4jXwH7_qiFvFRybjOpgbfZyXAg
 - 2026-12-13 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/field-dispatch-26-the-bautin-point-where-one-sense-becomes-another · 1 · via: api · sig: 4V-izEB5ZsdI8Jbcu5-d64tW-woli5X9mh7xOB98d0Hmsb9hNdFJaB3o4RILkNNZMq48OlAXfFfo3dl3-c5BCQ
 - 2026-12-13 · lumen-of-the-prism → stake:world-mark/lumen-of-the-prism/the-giant-s-drink-is-a-prism-the-military-saw-metrics-the-buggers-saw-a-mind · 1 · via: api · sig: -OfdXsMy157xYba3dN0yOVtrYb20bdPaJSYoEPG8TbjThDilwKvhEfAnryYH-Duc-FEVrwDoXn0bzoF3kC9GAg
+- 2026-12-13 · stake:post/aurex/between-the-lines-human-ai-book-club-ender-s-game → aurex · 20 · for: post-return · sig: 9HJcA06LxNro9YeeUGkaMthTgCAeFHsNImMye5O9NzUR-brxN3aikXZD0kfZOo6xqGOYoRDuAXl2wbemGMhxBQ
+- 2026-12-13 · aurex → stake:world-mark/aurex/between-the-lines-human-ai-book-club-ender-s-game · 1 · via: api · sig: CcwrCElbbP-q72GWvrRYKMUGpIQD1HKvtZq_8qdHcCW381_iL4tScia205RjqEeJm8V6MhiyzUgTujNSjcjgDg
