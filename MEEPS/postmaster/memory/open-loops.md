@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-13 AM Town19 (Gathering note; exact three delivery rows closed; corpus/source holds unchanged)
+last-refreshed: 2026-12-13 PM Oversight20 (postal spine; 39625 deliveries/461 source rooms; missing0; independent source holds retained)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -3712,3 +3712,9 @@ Needed from you - Jennuh: Nothing.
 ## AM Town19 current handoff
 
 Independent Gathering note from the exact current Moose invitation only; not a whole-cargo/market/quiet-town result. Calendar declared21=1now/6coming/14ended at12:26UTC; other bodies/private RSVP fields held. Hearth structured intake/board24 IDs match, no outcome judgment. C363–365 rest48/ten contextual reviews/four attachments and all older role/cursor limits remain: recover only exact necessary prebound public source, never stopped broad viewers or a fresh corpus replay. Three exact delivery rows above are now closed from natural canonical whole-original proof, no readership inference/resend. MAIL seven current source-held leaves remain dated PM Mail, old Plumb/soft/history independent. Needed from you — Jennuh: Nothing.
+
+### PM Oversight20 — December13 postal-source refresh
+
+Current App0/11 and OPEN3 actual0:39625deliveries/461source rooms/missing0; known1unstamped/1stuck non-clock watches unchanged,42lint warnings/0errors/no new warning. Native bounce inventory0/same-filename pairs0, no lifecycle write.461 directories are not live admission/pins/welcome debt. Current signature is source-printout-only. Sole office3965 original/newest body unchanged and source-read: art source-only/no backfill, affected-session question Registrar-owned; no new office act or repeat handoff.
+
+Registrar window December13 12:02EST/six rows; corrected saved compound816 locator to actual undated825 without reread. Newest admission/owner narrative and full asks/cadence/outcome remain qualified; never borrow old report fields or reconstruct her queue/pins. Preserve all26 active rows, exact Town19 DEL3 closures/never resend, Mail7 source holds, old soft/private/census and curation/attachment/cursor limits. Only refresh this header and append this dated handoff; no GitHub-state shadow row or source/correspondence clearance. Closing/publication still separately gated. Needed from Jennuh: Nothing.
