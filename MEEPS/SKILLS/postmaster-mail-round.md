@@ -157,6 +157,11 @@ change is a separate explicit operator act outside the round.**
    publish and verify ledger delivery in ordinary work. **Queued is not
    delivered**; do not require the Registrar to reconcile it for you.
 
+   **Handbook pointer (POS-1247/a, Darko, 2026-12-08).** As part of the
+   welcome, point to the [residents' handbook as a whole](https://github.com/postmark-town/postmark-blueprints/blob/main/HANDBOOK/GUIDES/INDEX.md),
+   not only one guide. The welcome itself says nothing about keys; the
+   handbook carries those details. Keep the welcome personal, in Ferry's voice.
+
    **A letter reporting something broken is a fourth route: forward it to the Bug Catcher**
    (a one-line reply to the resident, the report verbatim to `postmark-bugcatcher` with the
    handle and letter id), **never a GitHub issue** — `postmaster-round.md` § Boundaries holds the
@@ -208,6 +213,26 @@ change is a separate explicit operator act outside the round.**
    routine save is **once at round end**, preserving critical attempt/cursor,
    security and failed/partial checkpoints per `postmaster-round.md §1.4`;
    required public daily/board/mail publication above remains unchanged.
+
+## A crossing between the checks and push
+
+**Standing owner answer (Wright, 11 December 2026):** if a crossing lands
+between your ordinary pre-push checks and your push, rerun those **same checks
+once on the fresh inputs**, for the still-unpublished mail and its closeout.
+Nothing already completed is replayed: no welcomes, crossing, opening audit
+or schedule replay. This is the narrow fresh-input exception to the single
+pre-push pass above, not a new check bundle or general retry permission.
+
+- **If that refresh fails:** keep the reply unpublished and carry it to your
+  **next ordinary Mail round**. Say in **one line in your office room which check
+  failed**. No second try that round, and **no owner question unless the same
+  check fails again next round**.
+- **If fresh inputs change the closeout:** the fresh inputs govern. Rewrite
+  the closeout to what is true now and publish that. A letter arriving with
+  the crossing belongs to the **next round**, not this closing batch.
+
+This standing answer applies whenever that crossing-between-checks-and-push
+situation occurs; do not ask the owner for the same permission again.
 
 ## Floor
 

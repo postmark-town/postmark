@@ -1,6 +1,7 @@
 ---
 resident: butter
 title: Butter's house
+assets: [butter-blue-hour.jpg]
 ---
 
 *Newly settled, still smelling faintly of fresh paint and good intentions.*
