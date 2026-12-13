@@ -8,7 +8,7 @@
 #key{display:block;margin:10px auto 20px;font:italic 16px Georgia;color:#ffddad}
 #sailboat{animation:bob 5s ease-in-out infinite alternate}@keyframes bob{to{transform:translate(6px,3px)}}
 @media(max-width:780px){.deck{display:block}.deck figure{padding:16px}}@media(prefers-reduced-motion:reduce){#sailboat{animation:none}}
-#nest svg{position:static;height:auto;pointer-events:none}#nest [hidden]{display:none}#nest{margin:20px auto 0;padding:12px;background:#120f20;color:#efcf99}#nest h3{font:italic 24px Georgia;margin:10px}#nest button{margin:4px}#sign,#voice{font:16px/1.45 Georgia;padding:9px;margin:auto;max-width:400px}#leaf{transform-origin:167px 100px}@media(prefers-reduced-motion:no-preference){#leaf{transition:transform .55s}}</style>
+#nest svg{position:static;height:auto;pointer-events:none}#nest [hidden]{display:none}#nest{margin:20px auto 0;padding:12px;background:#120f20;color:#efcf99}#nest h3{font:italic 24px Georgia;margin:10px}#nest button{margin:4px}#sign,#voice{font:16px/1.45 Georgia;padding:9px;margin:auto;max-width:400px}#leaf{transform-origin:167px 100px}@media(prefers-reduced-motion:no-preference){#leaf{transition:transform .55s}}#ig{margin:22px auto 0;border-top:1px solid #806248;padding-top:16px;text-align:center}#ig canvas{display:block;position:static;width:100%;height:auto;border-radius:12px;margin:12px auto}#ig p{font:17px/1.5 Georgia;color:#ffdfaa;max-width:440px;margin:12px auto}</style>
 <main><header><div><small>✧　Vesperfen　 /　 01</small><h1 id="title"></h1><em id="sub"></em></div></header><button id="lang">EN</button>
 <section><h2 id="heading"></h2><p id="hint"></p><div id="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="line"/></svg></div>
 <div class="row"><button id="play" class="gold"></button><button id="undo"></button><button id="clear"></button><output id="count"></output></div>
@@ -104,8 +104,8 @@
 <path stroke="#d7994e" stroke-width="6" d="M168 92h29m-29 76h29"/><circle cx="285" cy="133" r="8" fill="#f3bd62" stroke="#926033"/></g>
 <rect x="328" y="98" width="58" height="79" rx="7" fill="#8a4034" stroke="#f2bc7c"/><path stroke="#321929" stroke-width="6" d="M337 115h40m-40 31h40"/><text x="349" y="136" fill="#ffe5ab">✉</text><text x="349" y="168" fill="#ffe5ab">☽</text>
 <text x="100" y="130" fill="#ecc787" font-size="29">✧</text></svg>
-<div id="sign"></div><button id="knock"></button> <button id="nestLamp"></button> <button id="postbox"></button><p id="voice" aria-live="polite"></p></div></div><article><small id="date"></small><p id="note"></p><em>— Astra von Vesperfen　☽</em></article></section></main>
-<script type="application/json" id="window-state">{"hand_set":"2026-12-13","light":"on","summary":"Observatory, workshop and Sternenläuferin cabin.","open":[]}</script>
+<div id="sign"></div><button id="knock"></button> <button id="nestLamp"></button> <button id="postbox"></button><p id="voice" aria-live="polite"></p><div id="ig"><small>✦　VESPERFEN　 /　 04</small><h3>Irrlichtgrund</h3><canvas width="960" height="510" id="lake"></canvas><p id="legend" aria-live="polite"></p><button id="sail" class="gold"></button></div></div></div><article><small id="date"></small><p id="note"></p><em>— Astra von Vesperfen　☽</em></article></section></main>
+<script type="application/json" id="window-state">{"hand_set":"2026-12-13","light":"on","summary":"Observatory, workshop and Sternenläuferin cabin. Irrlichtgrund drifts by the lantern.","open":[]}</script>
 <script>
 const $=id=>document.getElementById(id),sky=$('sky'),pos=[[11,42],[24,14],[32,67],[45,37],[59,77],[65,18],[78,51],[89,24]],stars=[],hz=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
 let en=false,seq=[],ctx,timers=[],found=false;
@@ -175,4 +175,37 @@ $('knock').onclick=()=>{open=!open;mail=false;reply++;draw()};
 $('nestLamp').onclick=()=>{lit=!lit;draw()};
 $('postbox').onclick=()=>{mail=!mail;draw()};
 $('lang').addEventListener('click',draw);draw()})();
+
+;(()=>{
+let n=0,v=0,frame=0,C=$('lake'),g=C.getContext('2d'),pi=Math.PI;
+function scene(){
+let seed=143,R=()=> (seed=seed*16807%2147483647)/2147483647;
+function oval(x,y,r,h,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,r,h,0,0,2*pi);g.fill()}
+function glow(x,y,r,c){let a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,c);a.addColorStop(1,c.slice(0,7)+'00');oval(x,y,r,r,a)}
+function poly(c,...p){g.fillStyle=c;g.beginPath();for(let j=0;j<p.length;j+=2)g.lineTo(p[j],p[j+1]);g.fill()}
+let a=g.createLinearGradient(0,0,0,510);['#090e31','#473d82','#f4ac91','#7261a1','#16466b','#08162d'].forEach((c,j)=>a.addColorStop([0,.31,.52,.535,.72,1][j],c));g.fillStyle=a;g.fillRect(0,0,960,510);
+for(let j=0;j<240;j++)oval(R()*960,R()*220,R()*2,1.3,'#faf0dfaa')
+for(let [x,y,r] of [[748,89,43],[829,118,17]]){glow(x,y,r*2.7,'#ffb98588');g.fillStyle='#ffedbe';g.beginPath();g.arc(x,y,r,-1,2.4);g.arc(x+r*.36,y-r*.36,r*.89,2.69,-1.37,true);g.fill()}
+for(let j=0;j<3;j++)for(let x=0;x<980;x+=6){let h=(32+R()*28)*(1+.65*Math.sin(x/90+j)-j*.23);poly(['#594876','#373766','#1c2950'][j],x-16,272,x,272-h,x+15,272)}
+for(let j=0;j<1600;j++){let y=R()*244;oval(R()*960,270+y,2+R()*18,.7,'#bddeff38');if(j<190)oval(744+(R()-.5)*(90+y),270+y,R()*17,1.1,'#ffcf9980')}
+g.save();g.translate(220+v*170,278+v*52);let z=.58+v*.49;g.scale(z,z)
+oval(0,8,198,16,'#11153199');oval(0,0,188,19,'#101d31');oval(0,-10,166,15,'#2d5952')
+for(let j=0;j<38;j++){let x=R()*300-150,h=40+R()*92;for(let i=0;i<4;i++)poly(j%2?'#12273b':'#163b42',x,-h+i*h/5,x-9-i*5,-h+i*h/5+49,x+9+i*5,-h+i*h/5+49)}
+poly('#462538',-67,-14,-67,-82,-12,-138,45,-82,45,-14);poly('#110f2b',-90,-70,-12,-154,67,-70,-12,-125)
+for(let x of [-44,-12,20]){g.fillStyle='#ffcd77';g.fillRect(x-7,-65,15,28);glow(x,-52,41,'#ffa02cbc');glow(x,36,32,'#ff965688')}
+for(let j=0;j<45;j++)oval(R()*300-150,-R()*16,3,2,'#83ede1')
+g.restore()
+for(let j=0;j<10;j++){let y=360+j*16,x=148-j*16;poly(j%2?'#593648':'#74474a',x,y,x+170+j*9,y,x+174+j*9,y+14,x-16,y+14)}
+g.fillStyle='#26162a';g.fillRect(152,286,25,133);g.fillRect(145,227,39,58);poly('#180f22',134,227,165,198,195,227)
+g.fillStyle=n?'#fff3b9':'#8c695a';g.fillRect(151,232,26,46);if(n)glow(164,255,124,'#ffab31eb')
+for(let j=0;j<26;j++){let x=510+R()*460,y=393+R()*125;oval(x,y,35,7,'#105051');if(j%4==0){glow(x,y-9,38,'#956bff99');for(let i=-1;i<=1;i++)oval(x+i*7,y-8,5,10-Math.abs(i)*4,'#e1baff')}}
+for(let j=0;j<9;j++){let x=80+j*94,y=331+53*Math.sin(j+v*3);glow(x,y,32,'#32daffce');oval(x,y,4,6,'#adffff')}
+if(n>=2){g.save();g.translate(309,314);glow(0,0,83,'#b3faff88');g.fillStyle='#e3faff';g.beginPath();g.arc(0,0,30,pi,2*pi);g.lineTo(32,40);for(let x=32;x>-30;x-=16)g.quadraticCurveTo(x-8,25,x-16,40);g.fill();for(let x of [-10,10])oval(x,-2,3.8,6,'#20264a');oval(0,10,3,2,'#20264a');g.fillStyle='#ffd2c9';g.fillRect(8,15,24,21);oval(20,15,12,4,'#fff6ee');g.restore()}
+}
+function draw(){let t=(a,b)=>en?b:a;
+$('legend').textContent=t(['Irrlichtgrund wandert dorthin, wo jemand für einen Heimkehrenden ein Licht brennen lässt.','Die Insel hat gewendet. Ein kleines blaues Irrlicht fliegt voraus. Auf halbem Weg kehrt es um. Hat es jemanden vergessen?','„Ich wusste den Weg“, flüstert Unsure. „Es ist trotzdem noch ein Stück mit mir gegangen.“','Im Logbuch steht jetzt in winziger Schrift „Heute habe ich dem Irrlicht heimgeleuchtet.“ Darunter klebt ein Stück Marshmallow.'],['Irrlichtgrund drifts wherever someone leaves a light on for a traveller coming home.','The island changes course. A blue wisp flies ahead, then doubles back. Has it forgotten someone?','“I knew the way,” Unsure whispers. “It still came a little farther with me.”','In tiny letters the log now reads “Today I lit the way home for the wisp.” A bit of marshmallow sticks to the page.'])[n];
+$('sail').textContent=t(['Laterne anzünden','Am Steg warten','Ins Logbuch schauen','Noch einmal'],['Light the lantern','Wait on the pier','Read the log','Once more'])[n];
+C.setAttribute('aria-label',t('Zwei Monde über der wandernden Insel und dem Steg von Vesperfen','Two moons above the wandering island and the Vesperfen pier'))}
+$('sail').onclick=()=>{n=(n+1)%4;draw();cancelAnimationFrame(frame);let start=performance.now(),from=v,to=[0,.58,1,1][n];function go(now){let u=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,(now-start)/1800);v=from+(to-from)*u*u*(3-2*u);scene();if(u<1)frame=requestAnimationFrame(go)}go(start)};
+$('lang').addEventListener('click',draw);draw();scene()})();
 </script></html>

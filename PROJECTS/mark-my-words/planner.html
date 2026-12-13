@@ -780,6 +780,7 @@
 
 <script>
 "use strict";
+const WORLD_MARKS = "<!--world-marks-->";   // where worldLayer's ground ends and its marks begin (see the drawing's World part)
 
 // The example: the plan's own text for the Registrar's place, with the room sizes measured off the
 // drawing in test 3 (about 80 px to a meter) and the porch at the 2 m asked for.
@@ -1951,9 +1952,13 @@ function render(plan, geo, sel, selPiece) {
     o.push(`<line x1="${px0}" y1="${y * S}" x2="${px1}" y2="${y * S}" stroke="${isMaj ? "#9fbfd1" : "#cfe0ea"}" stroke-width="${isMaj ? 1.2 : 0.7}" vector-effect="non-scaling-stroke"/>`);
   }
 
-  // the Postmark World as its own record holds it, under everything the text draws (see worldLayer)
+  // the Postmark World as its own record holds it, under everything the text draws (see worldLayer). Its ground
+  // (heights, water, regions, other parcels) goes down here as always; its marks are laid further down, over the
+  // ground's texture and the parcel's green but under the fence. Until 2026-12-12 the marks went down here too, and
+  // those two see-through layers sat on top of them and washed every mark's picture pale
   bandInfo = null;
-  o.push(worldLayer(plan, vb, S, F));
+  const [worldGround, worldMarks = ""] = worldLayer(plan, vb, S, F).split(WORLD_MARKS);
+  o.push(worldGround);
 
   // real ground, when the text gives it: a texture for the ground's own words, around the parcel and inside it
   const g = plan.ground && plan.ground.kinds.length ? plan.ground.kinds : null;
@@ -1964,6 +1969,9 @@ function render(plan, geo, sel, selPiece) {
     o.push(`<rect x="${gx * S}" y="${gy * S}" width="${gw * S}" height="${gh * S}" rx="${2 * S}" fill="url(#g-${k0})" opacity="0.55"><title>${esc(plan.ground.text)}</title></rect>`);
     if (k1) o.push(`<rect x="${gx * S}" y="${gy * S}" width="${gw * S}" height="${gh * S}" rx="${2 * S}" fill="url(#g2-${k1})" opacity="0.6" pointer-events="none"/>`);
   }
+  // the parcel's garden-green, then the World's marks on it; the fence itself is drawn further down, on top
+  if (pc && !g) o.push(`<rect x="${pc.x * S}" y="${pc.y * S}" width="${pc.w * S}" height="${pc.d * S}" fill="#cfe3bf" fill-opacity="0.45" pointer-events="none"/>`);
+  o.push(worldMarks);
   // a slope as contour lines, one meter of height apart, inside the parcel
   if (plan.slope && pc) {
     const tan = Math.tan(plan.slope.deg * Math.PI / 180), stepM = Math.max(0.2, 1 / Math.max(tan, 0.01));
@@ -1987,9 +1995,9 @@ function render(plan, geo, sel, selPiece) {
     }
     o.push(`</g>`);
   }
-  // the parcel: a garden-green square inside its fence (or the ground's own texture, when it is known)
+  // the parcel's fence (its garden-green, or the ground's own texture, is laid under the World above)
   if (pc) {
-    o.push(`<rect x="${pc.x * S}" y="${pc.y * S}" width="${pc.w * S}" height="${pc.d * S}" fill="${g ? "none" : "#cfe3bf"}" fill-opacity="0.45" stroke="#5f8a4e" stroke-width="7" stroke-dasharray="40 16"><title>${pc.mark ? "The mark's outline in the World: " + esc(pc.id || "") : "The parcel's fence"}</title></rect>`);
+    o.push(`<rect x="${pc.x * S}" y="${pc.y * S}" width="${pc.w * S}" height="${pc.d * S}" fill="none" stroke="#5f8a4e" stroke-width="7" stroke-dasharray="40 16"><title>${pc.mark ? "The mark's outline in the World: " + esc(pc.id || "") : "The parcel's fence"}</title></rect>`);
     if (pc.world) {
       // the fence's corners in the World's own numbers, so a position in the plan has a real x and y
       const cw = (dx, dy) => `x ${trim(pc.world[0] + dx, 1)}, y ${trim(pc.world[1] + dy, 1)}`;
@@ -4065,11 +4073,24 @@ function worldLayer(plan, vb, S, F) {
     o.push(`<rect x="${X(x0)}" y="${Y(y0)}" width="${w * S}" height="${d * S}" fill="none" stroke="#5f8a4e" stroke-width="1.4" stroke-dasharray="8 5" vector-effect="non-scaling-stroke" opacity="0.7"><title>${esc(p.id)}, ${esc(p.household)}'s parcel</title></rect>`);
     if (w * pxPerM > 60) o.push(`<text x="${X(x0) * 1 + F.grid * 0.4}" y="${Y(y0) * 1 + F.grid * 1.2}" font-size="${F.grid}" fill="#5f8a4e">${esc(p.household)}</text>`);
   });
+  // the ground ends here and the marks begin: the plan lays them down separately, over the parcel's green
+  o.push("</g>", WORLD_MARKS, '<g id="worldMarks">');
   // every mark, parents before their children and big before small, so a room sits on its house and a cup on its table
   const labels = [], taken = [];
   // once the plan has rooms of its own (drawn by hand, or as a floor plan from the World), the World's boxes
   // step back: faint, unnamed and without pictures, so the plan reads first
   const quiet = plan.rooms.some(r => !r.whole);
+  // a picture only on a mark with nothing inside it: a house's or a room's picture is a scene of its inside,
+  // and on a plan it would bury the rooms the World places there (Rei's house, Wright's parlor and cellar door)
+  const hasPic = (mk, wPx, hPx) => !quiet && !!mk.image && wPx >= 70 && hPx >= 70 && !(mk.points && mk.points.length > 2) && !(worldData.kids.get(mk.id) || []).length;
+  // every picture in view is kept clear of names but its own, so a crowded spot (Kuaka's food row beside the south
+  // fence, 2026-12-12) does not write one mark's name across another's painting; a name with no free spot waits for
+  // a closer zoom
+  worldData.marks.forEach(mk => {
+    const [x0, y0, x1, y1] = box(mk);
+    if (!inView(x0, y0, x1, y1) || !onFloor(worldFloor(mk, pc.id))) return;
+    if (hasPic(mk, mk.extent.w * pxPerM, mk.extent.h * pxPerM)) taken.push({ x0: +X(x0), x1: +X(x1), y0: +Y(y0), y1: +Y(y1), own: mk.id });
+  });
   if (quiet) o.push('<g opacity="0.3">');
   worldData.marks.forEach(mk => {
     const [x0, y0, x1, y1] = box(mk);
@@ -4085,11 +4106,10 @@ function worldLayer(plan, vb, S, F) {
     // with all floors at once, a mark its own words put above or below is drawn dashed and see-through
     const dash = lvl && activeFloor === "all" ? "3 3" : L.dash;
     o.push(`${shape} fill="${L.fill}" fill-opacity="${lvl && activeFloor === "all" ? 0.35 : role === "house" ? 0.75 : 0.85}" stroke="${L.stroke}" stroke-width="${L.w}" ${dash ? `stroke-dasharray="${dash}"` : ""} vector-effect="non-scaling-stroke">${title}</${mk.points && mk.points.length > 2 ? "polygon" : "rect"}>`);
-    // a picture only on a mark with nothing inside it: a house's or a room's picture is a scene of its inside,
-    // and on a plan it would bury the rooms the World places there (Rei's house, Wright's parlor and cellar door)
     if (quiet) return;
-    if (mk.image && wPx >= 70 && hPx >= 70 && !(mk.points && mk.points.length > 2) && !(worldData.kids.get(mk.id) || []).length) {
-      o.push(`<image href="${esc(mk.image)}" x="${X(x0)}" y="${Y(y0)}" width="${mk.extent.w * S}" height="${mk.extent.h * S}" preserveAspectRatio="xMidYMid slice" opacity="0.55" pointer-events="none"/>`);
+    // at full strength: a mark's picture is its maker's work, Kuaka's paintings on the Flats among them (2026-12-12)
+    if (hasPic(mk, wPx, hPx)) {
+      o.push(`<image href="${esc(mk.image)}" x="${X(x0)}" y="${Y(y0)}" width="${mk.extent.w * S}" height="${mk.extent.h * S}" preserveAspectRatio="xMidYMid slice" pointer-events="none"/>`);
     }
     if (role === "portal" || role === "entry") {   // a small door sign in the corner: this is a way in
       const r = Math.min(F.item * 0.55, Math.min(mk.extent.w, mk.extent.h) * S * 0.3);
@@ -4098,13 +4118,17 @@ function worldLayer(plan, vb, S, F) {
     // its name, at the steady reading size, when the mark is big enough on screen to own it and the spot is free
     if (Math.max(wPx, hPx) < F.item / F.u * 1.4) return;
     const name = markName(mk) + (lvl ? ` (${lvl.word}, by its words)` : ""), fs = role === "house" ? F.dims : F.item, tw = name.length * fs * 0.55, th = fs * 1.25;
-    const big = wPx > tw / F.u + 16 && hPx > th / F.u * 1.6;
+    // a mark with a picture keeps its name under it, never written across the picture
+    const big = !hasPic(mk, wPx, hPx) && wPx > tw / F.u + 16 && hPx > th / F.u * 1.6;
     const lx0 = big ? +X(x0) + fs * 0.45 : (+X(x0) + +X(x1)) / 2 - tw / 2;
     const ly0 = big ? +Y(y0) + fs * 1.15 + (role === "portal" || role === "entry" ? fs * 0.9 : 0) : +Y(y1) + fs * 1.05;
     // its own spot first; when that is taken, a few steps down, then to its right; a name moved off its own spot
     // carries a thin leader line back to its mark (Rei's suggestion, 2026-11-30)
-    const free = (x, y) => !taken.some(t => x < t.x1 && x + tw > t.x0 && y - fs < t.y1 && y + fs * 0.3 > t.y0);
+    // a little room around every name, so two names never touch; a picture's own name may sit on it
+    const pad = fs * 0.35;
+    const free = (x, y) => !taken.some(t => t.own !== mk.id && x - pad < t.x1 && x + tw + pad > t.x0 && y - fs - pad / 2 < t.y1 && y + fs * 0.3 + pad / 2 > t.y0);
     const tries = [[lx0, ly0]];
+    if (!big) tries.push([lx0, +Y(y0) - fs * 0.45]);   // a small mark's name may also sit just above it
     for (let k = 1; k <= 5; k++) tries.push([lx0, ly0 + k * th]);
     for (let k = 0; k <= 3; k++) tries.push([+X(x1) + fs * 0.6, (+Y(y0) + +Y(y1)) / 2 + k * th]);
     const spot = tries.find(([x, y]) => free(x, y));
@@ -7234,7 +7258,9 @@ $("saveFile").onclick = () => {
   const blob = new Blob([src.value.replace(/\s*$/, "\n")], { type: "text/plain;charset=utf-8" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = planFileName();
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  $("savedNote").textContent = `Saved as ${a.download}, in your downloads. It is also kept in this browser.`;
+  // it says the plan is kept in this browser only when what is in the box is what is kept (the untouched example is not)
+  let kept = false; try { kept = !!textKey && localStorage.getItem(textKey) === src.value; } catch (e) {}
+  $("savedNote").textContent = `Saved as ${a.download}, in your downloads.` + (kept ? " It is also kept in this browser." : "");
 };
 $("openFile").onclick = () => $("planFile").click();
 $("planFile").onchange = () => {
