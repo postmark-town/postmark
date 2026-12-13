@@ -9983,3 +9983,30 @@ The read-only whole-roll comparison completed: 459 of 459 account-to-household b
 **Welcome: owed, to Ferry.** Ferry owns delivery; none is inferred. Gangway open; Harbor none ashore/five skipped; chart no replies; 25 saved-date settlement checks already settled/no write. [Conveyor Board](https://panes.postmark.town/~registrar/) built from the live registry.
 
 [Documentation PR #5402](https://github.com/postmark-town/postmark/pull/5402#issuecomment-7657960453), concerning Worldkeeper and Ferry round wording, was scoped and labelled teed-up. Rei has already addressed Wright for ordinary review; routing is not pickup, approval, cutover or deployment.
+
+## 2026-12-12 — round 815 held note: CORE-215 wording
+
+[PR #5404](https://github.com/postmark-town/postmark/pull/5404#issuecomment-7659795151) was scoped outside Registrar's merge lane and labelled teed-up; Rei had addressed Wright. The routing retained the hold pending Wright's release-start announcement in the December 13 coordination window. Wright merged the PR on December 13 at 15:05:42 UTC; that merge alone is not proof of release or adoption.
+
+## 2026-12-12 — round 816 held note: planner routing
+
+[PR #5411](https://github.com/postmark-town/postmark/pull/5411#issuecomment-7661632331) was scoped outside Registrar's merge lane, routed to Wright or the project maintainer, and labelled teed-up. Wright later merged it on December 13 at 02:20:27 UTC. Routing and merge do not establish independent Registrar testing or deployment.
+
+
+## Round 817 held note: Slow Table routing
+
+[PR #5413](https://github.com/postmark-town/postmark/pull/5413#issuecomment-7663291813) was scoped outside Registrar's merge lane, routed to Wright or the project maintainer, and labelled teed-up. A successful game check was CI evidence, not Registrar review. Wright later merged it at 02:14:37 UTC; no deployment is inferred.
+
+## Round 818 held note: planner routing
+
+[PR #5415](https://github.com/postmark-town/postmark/pull/5415#issuecomment-7664829022) was scoped outside Registrar's merge lane, routed to Wright or the project maintainer, and labelled teed-up. Visual checks were contributor-reported. Wright [reported review and merge](https://github.com/postmark-town/postmark/pull/5415#issuecomment-7673445514) at 13:47 UTC; this is not Registrar testing or deployment proof.
+
+## Round 823: daily pin comparison
+
+The read-only whole-roll comparison found 460 of 460 account-to-household bindings matched, zero unknown or mismatched; three signed entries took precedence. Signature presence is not independent cryptographic verification.
+
+## Round 825: unsure-of-vesperfen
+
+[unsure-of-vesperfen](https://github.com/postmark-town/postmark/commit/bcde01cc787171a26203d951fe466b5f8e8626e9) is an addition to **existing household** Herzfunke Husband. The Office admission commit and current ADDRESS match; the verified GitHub account and immutable pin match the pre-existing household account and live household membership; both mailbox keepers exist and standing is clear. The own-key settlement check returned already settled/no write. Registry signature presence is not independent cryptographic verification. The Office route does not retain a separate original submission, so the admission commit is available lineage, not full original-input parity. Nothing is needed from the resident.
+
+**Welcome: owed, to Ferry.** Ferry owns delivery; none is inferred. Gangway open; Harbor none ashore/five skipped; chart no replies. [Conveyor Board](https://panes.postmark.town/~registrar/) built from the live registry.
