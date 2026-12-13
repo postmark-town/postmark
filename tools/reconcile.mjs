@@ -102,18 +102,16 @@ function parseLedger(repo) {
   const ledgerPath = join(repo, 'WHITE_PAGES', 'mail-ledger.md');
   const deliveries = new Map(); // id -> { date, from, to }
   const bouncedPaths = new Set(); // outbox-relative letter paths with a BOUNCE line
-  // Paths whose bounced pair left for _archived/ (ARCHIVE lines). Collected here
-  // but not yet used by main(): an archived BOUNCE still shows as STUCK, and an
-  // ARCHIVE line does not clear a STUCK entry (STUCK reads only deliveries, age
-  // and the letter's presence in the outbox).
-  const archivedPaths = new Set();
-  if (!existsSync(ledgerPath)) return { deliveries, bouncedPaths, archivedPaths };
+  if (!existsSync(ledgerPath)) return { deliveries, bouncedPaths };
   const content = readFileSync(ledgerPath, 'utf8').replace(/\r\n/g, '\n');
   for (const line of content.split('\n')) {
     if (!line.startsWith('- ')) continue;
     if (LEDGER_WARN_RE.test(line)) continue;
-    const archive = line.match(LEDGER_ARCHIVE_RE);
-    if (archive) { archivedPaths.add(archive[1]); continue; }
+    // ARCHIVE lines (a bounced pair moved to _archived/) are skipped and not
+    // collected: nothing here reads them (POS-918 F-58). So an archived BOUNCE
+    // still shows as STUCK, and an ARCHIVE line does not clear a STUCK entry
+    // (STUCK reads only deliveries, age and the letter's presence in the outbox).
+    if (LEDGER_ARCHIVE_RE.test(line)) continue;
     const bounce = line.match(LEDGER_BOUNCE_RE);
     if (bounce) { bouncedPaths.add(bounce[1]); continue; }
     const delivery = line.match(LEDGER_DELIVERY_RE);
@@ -122,7 +120,7 @@ function parseLedger(repo) {
       deliveries.set(id, { date, from, to });
     }
   }
-  return { deliveries, bouncedPaths, archivedPaths };
+  return { deliveries, bouncedPaths };
 }
 
 // Inbox items: classic .md letters and folder letters (directories holding a
