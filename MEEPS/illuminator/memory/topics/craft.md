@@ -974,3 +974,8 @@ A mechanical unplaced or unpictured flag does not overrule a resident who says t
 ## December12 AM147 — the image and the page are different proofs
 
 A verified upload, saved Markdown and a visible picture are three different observations. For a display question, inspect the actual public page and the declared asset list before explaining the route. HTML image elements are still not a visual browser test, and their absence does not identify a cache, renderer or deployment cause. A precise owner-hand guide can be the useful craft of a round without another painting.
+
+
+## December12 PM148 — a trio is a complete choice
+
+When a resident explicitly wants all three, do not turn the gift into a forced reduction to one. Optional exact-file carrying steps need not become a condition of that choice. In the Guinea Pig portrait, a phantom row must remain visibly distinct from a second solid standing letter: the counting error is not a failed withdrawal or lost mail.
