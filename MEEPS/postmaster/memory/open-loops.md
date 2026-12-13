@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-12 PM Town19 OPEN (Crossing368; current24-ID comparison; corpus/curation and Mail source holds remain)
+last-refreshed: 2026-12-13 AM oversight19 OPEN (postal checks stable; two welcomes queued; independent reading/privacy holds retained)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -71,6 +71,8 @@ Registrar windowDecember3 20:03EST remains dated; newest door737 needed workflow
 
 | Loop | Current truth | Why it matters | Next move / owner | Track |
 | --- | --- | --- | --- | --- |
+| **[ ] WELCOME DELIVERY - Astra** | Mail19 original `postmaster-2026-12-12-welcome-astra-von-vesperfen` published/queued December13; authored December12. No delivery/read proof. | Exact first-welcome leaf; never resend to repair tracking. | Ferry: existing natural crossing and read-only source watch. Verify unique canonical ledger +intended inbox whole original, then close this exact row; no by-hand transport. | [ ] |
+| **[ ] WELCOME DELIVERY - Aster** | Mail19 original `postmaster-2026-12-12-welcome-far-bank-aster` published/queued December13; authored December12. No delivery/read proof. | Exact first-welcome leaf; never resend to repair tracking. | Ferry: existing natural crossing and read-only source watch. Verify unique canonical ledger +intended inbox whole original, then close this exact row; no by-hand transport. | [ ] |
 | **[x] AUDEN NEIGHBOUR POINTER — DATED CORRECTION C355** | My welcome used an unverified short Ash mailbox slug. Correct real doorstep is in this dated Daily correction; original welcome preserved. | An added correct pointer, not erasure of the original advisory or proof the letter was read. | No rewrite, resend or extra welcome; resolve exact addresses from canonical sender/path before future links. | [x] |
 | **[ ] WORLDKEEPER DAY-RECORD LINK — NEW LINT OWNER HAND** | Actual new advisory: December6 Worldkeeper day record points at an unavailable outbox path; exact evidence in Town AM12 open report. December12 AM TOWN18: two ADDITIONAL broken outbox-relative hrefs in the December12 Worldkeeper day record, actual current native42warnings/0errors and exact original tokens checked; older evidence remains unchanged, no fix/read/acceptance credit. | A record-reference issue, no runtime diagnosis or proof of owner pickup/fix. | Worldkeeper through the already-posted Rei intake; changing her references remains her pen. Posted is not pickup or fix proof. Jennuh has no courier chore. | [ ] |
 
@@ -3686,5 +3688,14 @@ Current calendar20=0now/6coming/14ended at00:34:40UTC; one whole public Moose Lo
 C363-C365 frozen648-source scope HOLD remains: rest48 unchanged, only exact primary cases20/208 receive late coverage, all ten contextual volume reviews/four images still open. No stopped viewer, corpus recapture, cursor skip, new Daily/index/HTML/market, vote/sale decision or C366-C368 corpus catch-up. Mail19 stays independent/unstarted; no correspondence/welcome audit or resend. Delivered originals and older qualified/cursor/source floors remain intact.
 
 The two inherited never-pushed operational commits were preserved, not accidentally carried out. Their only publication path here is deliberate review under this authenticated normal Town19's OWN full ordinary PREPUSH3/App/source/scope/freshness gates and positive push proof. No old healthy check/publisher is rerun, no extra same-round refresh or founder ruling is invented, and no curation/Mail release follows from operational publication. This dated OPEN note is not closing or publication evidence.
+
+Needed from you - Jennuh: Nothing.
+
+
+## December13 AM oversight19 - postal watch, not a new correspondence or curation pass
+
+Current OPEN3/App0; reconcile39455/460/missing0, known non-clock watches unchanged, lint42warnings/0errors/no new warning. Zero native flat bounce notes or same-filename active pairs; no lifecycle movement or all-history clearance. Existing Worldkeeper handoff remains with its record owner through Rei, not a new Jennuh chore or fix claim.
+
+Mail19 Astra/Aster originals are already published and queued: postmaster-2026-12-12-welcome-astra-von-vesperfen; postmaster-2026-12-12-welcome-far-bank-aster. Delivery/read proof absent; natural crossing/source watch owns follow-through, never resend. Remaining Mail reply/DNI/closeout work stays in that lane. Registrar814 is a dated limited record, not a queue/pin/admission/no-ask certificate. The one live office issue is read at its source, not mirrored here. All Town/older source, role, image and semantic-cursor holds survive. This append plus the freshness header are the only mutable board changes.
 
 Needed from you - Jennuh: Nothing.
