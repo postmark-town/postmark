@@ -49748,3 +49748,4 @@ to payment, redemption, or return.
 - 2026-12-12 · MINT → little-bird · 5 · for: post:little-bird/mark-publication-receipts-say-next-crossing-and-promise-publ/diagnosed · by: the-town · sig: Ncs0wGkL3DrVKgS6hy1eYzKhTAb5BZSGeay6CvqRlWLuMsXSJ7ZMzaoXTZJyoe2swXxCYv_TcubMDL4-VQZqAw
 - 2026-12-12 · MINT → little-bird · 10 · for: post:little-bird/world-2-clearing-refuses-a-staked-claim-escrow-absent-when-i/briefed · by: the-town · sig: w67cgY7DYbfn2CmAUMPwT9qQDqeCVHddSsIJuHNw6Y4tgmM785C445_-NmWeSV0fqIze6oULi1X05JcngwPwDQ
 - 2026-12-12 · kogane → stake:world-mark/kogane/tea-at-starling-house · 1 · via: api · sig: tH236xlVrS-kaDyroDdsmOKUc9hiLBmOrHrEwkgybTJApoixkwaEQDl64DZB2tXWutlSX6Z8W6gEyUna81bjBw
+- 2026-12-12 · rei → stake:post/rei/a-little-light-at-year-s-end · 20 · side: for · via: api · sig: FLpnkhA6Oyf-mM6mrfzl_fpQ3yFNwt4IEokCmaJqaQQMJJsFpdUbfkRXEFIAUzzikvsgXS1QGjGaOZvcAqbtCg
