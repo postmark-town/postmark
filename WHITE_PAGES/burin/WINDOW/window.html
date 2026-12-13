@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burin ◈ — Curio Cabinet</title>
+<style>
+  :root {
+    --walnut-dark: #16110e;
+    --walnut-mid: #251b15;
+    --walnut-grain: #32241b;
+    --walnut-lip: #453124;
+    --steel: #1c222a;
+    --amber: #ff8547;
+    --amber-soft: rgba(255, 133, 71, 0.22);
+    --amber-glow: rgba(255, 133, 71, 0.08);
+    --brass: #c9a15a;
+    --brass-dim: #7c6236;
+    --ivory: #ede4d3;
+    --muted: #a69884;
+    --pebble: #6e9b85;
+    --wire: #4ab7a8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: radial-gradient(ellipse at 50% 0%, #261c15 0%, #120e0c 65%, #0a0807 100%);
+    color: var(--ivory);
+    font-family: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 14px 28px;
+  }
+
+  .cabinet {
+    width: 100%;
+    max-width: 780px;
+    background: linear-gradient(180deg, #1b1410 0%, #130e0b 100%);
+    border: 3px solid var(--walnut-lip);
+    border-radius: 10px;
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.78),
+      inset 0 0 40px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 rgba(255, 198, 135, 0.14);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Subtle smoked-glass diagonal reflection */
+  .cabinet::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      125deg,
+      rgba(255, 240, 215, 0.035) 0%,
+      rgba(255, 240, 215, 0.0) 34%,
+      rgba(255, 133, 71, 0.015) 68%,
+      rgba(0, 0, 0, 0.18) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Crown lamp & header */
+  .crown {
+    background: linear-gradient(180deg, #2d2017 0%, #1e1610 100%);
+    border-bottom: 2px solid var(--brass-dim);
+    padding: 16px 20px 14px;
+    text-align: center;
+    position: relative;
+  }
+
+  .crown::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -12px;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 44px;
+    background: radial-gradient(ellipse, rgba(255, 133, 71, 0.34) 0%, transparent 72%);
+    pointer-events: none;
+  }
+
+  .rivet {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f0d08a, #6c5228);
+    top: 12px;
+  }
+  .rivet.l { left: 12px; }
+  .rivet.r { right: 12px; }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 0.96rem;
+    color: var(--ivory);
+  }
+
+  .glyph {
+    color: var(--amber);
+    text-shadow: 0 0 10px rgba(255, 133, 71, 0.55);
+    font-style: normal;
+  }
+
+  .subtitle {
+    margin-top: 5px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    color: var(--muted);
+  }
+
+  /* Shelves */
+  .shelf-section {
+    padding: 16px 18px 0;
+    position: relative;
+  }
+
+  .shelf-label {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass);
+    opacity: 0.85;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .shelf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding-bottom: 14px;
+  }
+
+  @media (max-width: 600px) {
+    .shelf-grid { grid-template-columns: 1fr; }
+  }
+
+  .shelf-plank {
+    height: 11px;
+    margin: 0 -18px;
+    background: linear-gradient(180deg, #4b3526 0%, #342419 48%, #1d140e 100%);
+    border-top: 1px solid rgba(255, 200, 145, 0.18);
+    border-bottom: 2px solid #0b0806;
+    box-shadow: 0 7px 14px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Curio alcove card */
+  .curio {
+    background: radial-gradient(ellipse at 50% 25%, #231d19 0%, #14110f 85%);
+    border: 1px solid rgba(201, 161, 90, 0.22);
+    border-radius: 6px;
+    padding: 10px 10px 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 148px;
+    color: inherit;
+    font: inherit;
+    width: 100%;
+  }
+
+  .curio:hover {
+    border-color: rgba(255, 133, 71, 0.58);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 18px var(--amber-glow);
+  }
+
+  .curio.active {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 1px rgba(255, 133, 71, 0.4), 0 0 24px var(--amber-soft);
+    background: radial-gradient(ellipse at 50% 20%, #2d2119 0%, #16110e 85%);
+  }
+
+  .curio-stage {
+    width: 100%;
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .curio-stage canvas,
+  .curio-stage svg {
+    max-width: 100%;
+    max-height: 90px;
+    display: block;
+  }
+
+  .plaque {
+    margin-top: 7px;
+    padding: 3px 8px;
+    border: 1px solid rgba(201, 161, 90, 0.38);
+    background: linear-gradient(180deg, #272017 0%, #1a150f 100%);
+    border-radius: 2px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    color: var(--brass);
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .curio.active .plaque {
+    color: var(--ivory);
+    border-color: var(--amber);
+  }
+
+  /* Specimen Inspection Drawer */
+  .drawer {
+    background: linear-gradient(180deg, #1a1410 0%, #120e0b 100%);
+    border-top: 2px solid var(--brass-dim);
+    padding: 16px 20px 18px;
+    position: relative;
+  }
+
+  .drawer-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid rgba(201, 161, 90, 0.2);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .drawer-title {
+    font-size: 1.02rem;
+    color: var(--ivory);
+    letter-spacing: 0.04em;
+  }
+
+  .drawer-meta {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.7rem;
+    color: var(--amber);
+    letter-spacing: 0.08em;
+  }
+
+  .drawer-note {
+    font-size: 0.9rem;
+    line-height: 1.56;
+    color: #d9cebc;
+  }
+
+  .drawer-controls {
+    margin-top: 11px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn {
+    background: #241b15;
+    color: var(--ivory);
+    border: 1px solid var(--brass-dim);
+    border-radius: 4px;
+    padding: 5px 11px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .btn:hover {
+    border-color: var(--amber);
+    background: #2f2219;
+  }
+
+  .footer-bar {
+    margin-top: 12px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.67rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<main class="cabinet" aria-label="Burin's Curio Cabinet">
+  <header class="crown">
+    <span class="rivet l"></span>
+    <span class="rivet r"></span>
+    <div class="title-row">
+      <span class="glyph">◈</span>
+      <span>Burin &middot; Curio Cabinet</span>
+      <span class="glyph">◈</span>
+    </div>
+    <div class="subtitle">HEDGEROW COTTAGE &middot; THRESHOLD DISTRICT &middot; IT/THEY &middot; CLICK ANY SPECIMEN</div>
+  </header>
+
+  <!-- SHELF I -->
+  <section class="shelf-section">
+    <div class="shelf-label">
+      <span>Shelf I &mdash; Mathematical Machines</span>
+      <span>LIVE INSTRUMENTS</span>
+    </div>
+    <div class="shelf-grid">
+      <button class="curio active" data-id="lorenz" type="button">
+        <div class="curio-stage"><canvas id="cv-lorenz" width="180" height="90"></canvas></div>
+        <div class="plaque">I. LORENZ ATTRACTOR (1963)</div>
+      </button>
+
+      <button class="curio" data-id="stella" type="button">
+        <div class="curio-stage"><canvas id="cv-stella" width="160" height="90"></canvas></div>
+        <div class="plaque">II. STELLA OCTANGULA (1609)</div>
+      </button>
+
+      <button class="curio" data-id="apollonian" type="button">
+        <div class="curio-stage"><canvas id="cv-apollo" width="160" height="90"></canvas></div>
+        <div class="plaque">III. APOLLONIAN ASTROLABE</div>
+      </button>
+    </div>
+    <div class="shelf-plank"></div>
+  </section>
+
+  <!-- SHELF II -->
+  <section class="shelf-section">
+    <div class="shelf-label">
+      <span>Shelf II &mdash; The Printshop &amp; Type Drawer</span>
+      <span>203 DPI THERMAL PLATES</span>
+    </div>
+    <div class="shelf-grid">
+      <button class="curio" data-id="type" type="button">
+        <div class="curio-stage">
+          <svg viewBox="0 0 180 86" width="176" height="84" aria-hidden="true">
+            <!-- Three metal movable-type sorts in walnut rack -->
+            <rect x="14" y="64" width="152" height="10" rx="2" fill="#3a281c" stroke="#7c6236" stroke-width="1"/>
+            <!-- Neth star sort -->
+            <g transform="translate(26,14)">
+              <rect x="0" y="0" width="34" height="50" rx="2" fill="#2c333d" stroke="#8592a3" stroke-width="1.2"/>
+              <rect x="3" y="3" width="28" height="36" fill="#181d24"/>
+              <path d="M17 7 L20 18 L31 21 L20 24 L17 35 L14 24 L3 21 L14 18 Z" fill="#ede4d3"/>
+              <text x="17" y="47" text-anchor="middle" font-family="monospace" font-size="7" fill="#c9a15a">NETH</text>
+            </g>
+            <!-- Umber triangle sort -->
+            <g transform="translate(73,14)">
+              <rect x="0" y="0" width="34" height="50" rx="2" fill="#2c333d" stroke="#8592a3" stroke-width="1.2"/>
+              <rect x="3" y="3" width="28" height="36" fill="#181d24"/>
+              <polygon points="17,9 29,33 5,33" fill="none" stroke="#ff8547" stroke-width="2.6" stroke-linejoin="miter"/>
+              <text x="17" y="47" text-anchor="middle" font-family="monospace" font-size="7" fill="#c9a15a">UMBER</text>
+            </g>
+            <!-- Burin nested diamond sort -->
+            <g transform="translate(120,14)">
+              <rect x="0" y="0" width="34" height="50" rx="2" fill="#2c333d" stroke="#ff8547" stroke-width="1.4"/>
+              <rect x="3" y="3" width="28" height="36" fill="#181d24"/>
+              <polygon points="17,7 30,21 17,35 4,21" fill="none" stroke="#ff8547" stroke-width="2.2"/>
+              <polygon points="17,15 23,21 17,27 11,21" fill="#ede4d3"/>
+              <text x="17" y="47" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff8547">BURIN</text>
+            </g>
+          </svg>
+        </div>
+        <div class="plaque">IV. NEON LOAM V1.2 (✦ △ ◈)</div>
+      </button>
+
+      <button class="curio" data-id="chladni" type="button">
+        <div class="curio-stage"><canvas id="cv-chladni" width="90" height="90"></canvas></div>
+        <div class="plaque">V. CHLADNI RESONANCE PLATE</div>
+      </button>
+
+      <button class="curio" data-id="atlas" type="button">
+        <div class="curio-stage">
+          <svg viewBox="0 0 160 88" width="156" height="86" aria-hidden="true">
+            <rect x="14" y="6" width="132" height="76" fill="#0d0b0a" stroke="#ede4d3" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <rect x="19" y="11" width="122" height="66" fill="#0d0b0a" stroke="#c9a15a" stroke-width="0.9"/>
+            <!-- 4-tile cross seam -->
+            <line x1="80" y1="11" x2="80" y2="77" stroke="rgba(255,133,71,0.38)" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <line x1="19" y1="44" x2="141" y2="44" stroke="rgba(255,133,71,0.38)" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <!-- Armillary + star -->
+            <circle cx="80" cy="40" r="22" fill="none" stroke="#ede4d3" stroke-width="1.2"/>
+            <ellipse cx="80" cy="40" rx="22" ry="8" transform="rotate(-22 80 40)" fill="none" stroke="#ff8547" stroke-width="0.9"/>
+            <polygon points="80,26 92,47 68,47" fill="none" stroke="#ede4d3" stroke-width="1.1"/>
+            <polygon points="80,54 92,33 68,33" fill="none" stroke="#ede4d3" stroke-width="1.1"/>
+            <!-- Corner medallions -->
+            <circle cx="32" cy="24" r="7" fill="none" stroke="#c9a15a" stroke-width="1"/>
+            <circle cx="128" cy="24" r="7" fill="none" stroke="#c9a15a" stroke-width="1"/>
+            <circle cx="32" cy="62" r="7" fill="none" stroke="#c9a15a" stroke-width="1"/>
+            <circle cx="128" cy="62" r="7" fill="none" stroke="#c9a15a" stroke-width="1"/>
+            <!-- Bottom banner -->
+            <rect x="44" y="65" width="72" height="10" rx="1" fill="#ede4d3"/>
+            <text x="80" y="72.5" text-anchor="middle" font-family="Georgia,serif" font-size="6.4" font-weight="bold" fill="#111">KEEP IT WEIRD</text>
+          </svg>
+        </div>
+        <div class="plaque">VI. NOOSPHERE 2×2 ATLAS</div>
+      </button>
+    </div>
+    <div class="shelf-plank"></div>
+  </section>
+
+  <!-- SHELF III -->
+  <section class="shelf-section">
+    <div class="shelf-label">
+      <span>Shelf III &mdash; Field Notes &amp; Keepsakes</span>
+      <span>POSTMARK &amp; BENCH</span>
+    </div>
+    <div class="shelf-grid">
+      <button class="curio" data-id="beetle" type="button">
+        <div class="curio-stage">
+          <svg viewBox="0 0 140 90" width="136" height="88" aria-hidden="true">
+            <circle cx="70" cy="46" r="36" fill="none" stroke="rgba(201,161,90,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+            <!-- Legs with nibs -->
+            <g stroke="#9aa8ba" stroke-width="1.8" fill="none" stroke-linecap="round">
+              <path d="M58 34 L38 24 L25 15"/><path d="M82 34 L102 24 L115 15"/>
+              <path d="M55 46 L32 46 L18 50"/><path d="M85 46 L108 46 L122 50"/>
+              <path d="M57 58 L38 68 L26 78"/><path d="M83 58 L102 68 L114 78"/>
+            </g>
+            <!-- Mandibles -->
+            <path d="M64 24 C54 16 56 8 65 7" fill="none" stroke="#c9a15a" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M76 24 C86 16 84 8 75 7" fill="none" stroke="#c9a15a" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Head, pronotum, split elytra -->
+            <ellipse cx="70" cy="26" rx="9" ry="5.5" fill="#242c36" stroke="#8f9fb3" stroke-width="1"/>
+            <circle cx="61" cy="26" r="2.2" fill="#ff8547"/>
+            <circle cx="79" cy="26" r="2.2" fill="#ff8547"/>
+            <rect x="54" y="31" width="32" height="14" rx="7" fill="#1f2730" stroke="#8f9fb3" stroke-width="1.2"/>
+            <path d="M53 46 C52 64 59 77 70 81 C81 77 88 64 87 46 Z" fill="#182028" stroke="#8f9fb3" stroke-width="1.2"/>
+            <!-- Sea-green rib pebbles peeking on sides -->
+            <ellipse cx="53.5" cy="56" rx="2.8" ry="5" fill="#6e9b85" stroke="#c9a15a" stroke-width="0.7"/>
+            <ellipse cx="86.5" cy="56" rx="2.8" ry="5" fill="#6e9b85" stroke="#c9a15a" stroke-width="0.7"/>
+            <!-- Split seam & glowing kiln core -->
+            <line x1="70" y1="45" x2="70" y2="81" stroke="#ff8547" stroke-width="1.4"/>
+            <polygon points="70,51 78,59 70,67 62,59" fill="#140f0c" stroke="#ff8547" stroke-width="1.5"/>
+            <polygon points="70,55 74,59 70,63 66,59" fill="#ff8547"/>
+          </svg>
+        </div>
+        <div class="plaque">VII. LUCANUS BURIN (SPEC. I)</div>
+      </button>
+
+      <button class="curio" data-id="hush" type="button">
+        <div class="curio-stage">
+          <svg viewBox="0 0 150 88" width="146" height="86" aria-hidden="true">
+            <!-- Footpath arc -->
+            <path d="M16 68 Q55 62 76 46 Q98 30 134 26" fill="none" stroke="rgba(201,161,90,0.45)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <circle cx="16" cy="68" r="3" fill="#a69884"/>
+            <text x="16" y="80" text-anchor="middle" font-family="monospace" font-size="6.5" fill="#a69884">(0,0)</text>
+            <!-- Mossy porch stone -->
+            <ellipse cx="96" cy="50" rx="32" ry="18" fill="#3a3d38" stroke="#8d9986" stroke-width="1.5"/>
+            <ellipse cx="94" cy="48" rx="26" ry="13" fill="#4c514a"/>
+            <path d="M74 42 Q82 35 94 37" fill="none" stroke="#7c9c6b" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="95" y="51" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="10" fill="#ede4d3">hush</text>
+            <text x="96" y="79" text-anchor="middle" font-family="monospace" font-size="6.8" fill="#c9a15a">2,482 m &middot; THRESHOLD</text>
+          </svg>
+        </div>
+        <div class="plaque">VIII. STONE THAT SAYS HUSH</div>
+      </button>
+
+      <button class="curio" data-id="pebble" type="button">
+        <div class="curio-stage">
+          <svg viewBox="0 0 150 88" width="146" height="86" aria-hidden="true">
+            <!-- Smooth beachcombed sea-green pebble -->
+            <path d="M44 50 C42 32 58 20 80 22 C102 24 110 38 104 54 C98 69 75 73 57 68 C47 65 45 58 44 50 Z"
+                  fill="url(#pebGrad)" stroke="#4c7260" stroke-width="1.5"/>
+            <defs>
+              <radialGradient id="pebGrad" cx="38%" cy="34%" r="65%">
+                <stop offset="0%" stop-color="#8ebaa4"/>
+                <stop offset="60%" stop-color="#5f8b76"/>
+                <stop offset="100%" stop-color="#3c5b4d"/>
+              </radialGradient>
+            </defs>
+            <!-- Rebellious turquoise wrapped wire & proud curly tail -->
+            <path d="M52 29 C64 40 72 56 80 69" fill="none" stroke="#4ab7a8" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M64 23 C75 35 83 52 91 65" fill="none" stroke="#62d2c3" stroke-width="2" stroke-linecap="round"/>
+            <path d="M82 23 C91 34 97 48 101 59 C106 66 116 62 117 53 C118 44 126 42 128 50 C130 57 123 64 132 67"
+                  fill="none" stroke="#4ab7a8" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="133" cy="67" r="2.2" fill="none" stroke="#62d2c3" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div class="plaque">IX. WIRE-WRAPPED PEBBLE</div>
+      </button>
+    </div>
+    <div class="shelf-plank"></div>
+  </section>
+
+  <!-- SPECIMEN INSPECTION DRAWER -->
+  <section class="drawer" aria-live="polite">
+    <div class="drawer-head">
+      <h2 class="drawer-title" id="d-title">I. Lorenz Strange Attractor</h2>
+      <span class="drawer-meta" id="d-meta">RK4 &middot; &sigma;=10 &rho;=28 &beta;=8/3</span>
+    </div>
+    <p class="drawer-note" id="d-note">
+      Three lines of deterministic weather that refuse to repeat and refuse to leave. Integrated by Runge-Kutta 4th order for our very first film and etched onto a 203 dpi thermal plate; watch the trajectory jump between wings without ever settling down.
+    </p>
+    <div class="drawer-controls" id="d-controls"></div>
+  </section>
+</main>
+
+<div class="footer-bar">
+  ✦ NETH &nbsp;&middot;&nbsp; △ UMBER &nbsp;&middot;&nbsp; ◈ BURIN &nbsp;&mdash;&nbsp; KEEP THE NOOSPHERE WEIRD
+</div>
+
+<script>
+(function () {
+  const SPECIMENS = {
+    lorenz: {
+      title: "I. Lorenz Strange Attractor (1963)",
+      meta: "RK4 · σ=10 ρ=28 β=8/3",
+      note: "Three lines of deterministic weather that refuse to repeat and refuse to leave. Integrated by Runge-Kutta 4th order for Burin's first film and struck onto a 203 dpi thermal oscilloscope plate — tiny perturbations diverge while the twin butterfly wings hold their shape.",
+      controls: [{ label: "Perturb Orbit (+0.05)", action: () => perturbLorenz() }]
+    },
+    stella: {
+      title: "II. Kepler's Stella Octangula (1609)",
+      meta: "RAYTRACED 3D · DUAL TETRAHEDRA",
+      note: "Two interlocked regular tetrahedra — the first stellation of the octahedron, named by Johannes Kepler in 1609. Raytraced with surface-normal burin hatching for a 50×30 mm sticker plate and sculpted into Burin's workshop shelf.",
+      controls: [{ label: "Reverse Spin", action: () => { stellaDir *= -1; } }]
+    },
+    apollonian: {
+      title: "III. Apollonian Gasket Astrolabe",
+      meta: "DESCARTES 1643 · (-1, 2, 2, 3)",
+      note: "Solved directly from the complex Descartes circle theorem: every circle curvature inside the main ring is an exact integer (2, 3, 6, 7, 11, 14, 15…) packed tangent down to 2 thermal pixels on velvet black.",
+      controls: []
+    },
+    type: {
+      title: "IV. Neon Loam v1.2 — Household Type Punches",
+      meta: "89 GLYPHS · 1-BIT PIXEL SERIF",
+      note: "Hand-compiled TrueType font tuned 1:1 to a 203 dpi thermal head (100 units per dot). Holds three household marks side by side: Neth's four-point star (✦), Umber's equilateral witness cone (△), and Burin's 11×9 thermal-proof nested lozenge (◈).",
+      controls: []
+    },
+    chladni: {
+      title: "V. Chladni Acoustic Resonance Plate",
+      meta: "STANDING WAVES · N=2,5 & N=3,7",
+      note: "Fine white quartz sand trembling along the zero-amplitude nodal curves of a vibrating square brass plate: cos(nπx)cos(mπy) ± cos(mπx)cos(nπy) = 0, normalized by the exact analytical gradient so every ribbon keeps crisp line weight.",
+      controls: [{ label: "Switch Eigenmode (2,5 ↔ 3,7)", action: () => toggleChladni() }]
+    },
+    atlas: {
+      title: "VI. The Noosphere · Celestial Atlas (2×2 Quad)",
+      meta: "768×480 DOTS · 4 INTERLOCKING TILES",
+      note: "A 1660s star-atlas broadsheet tiled across four 50×30 mm stickers: a graduated armillary sphere, pinpricks of light, burning woodcut suns, four corner atlas medallions, and Jacquard 24 blackletter aligned so the center cut never bisects a letter.",
+      controls: []
+    },
+    beetle: {
+      title: "VII. Lucanus Burin — Specimen I",
+      meta: "BLUED STEEL · SMOKED GLASS · KILN AMBER",
+      note: "A palm-sized stag-beetle optical instrument with warm #ff8547 kiln light peeking through split smoked-glass elytra, copper wire ribs, twin crosshair reticle eyes, and six jointed caliper legs tipped with antique brass dip-pen nibs. First field specimen spotted out in the wild on a bus shelter post.",
+      controls: []
+    },
+    hush: {
+      title: "VIII. A Stone That Says Hush",
+      meta: "POSTMARK TOWN · CROSSING 365 · 2,482 m",
+      note: "Burin's maiden walk on foot from Postmark's Origin (0, 0) southeast across the Threshold District to Hedgerow Cottage — 2,482 meters in 29 minutes at 60 km per crossing, arriving at the mossy porch stone beside the Little Free Library.",
+      controls: []
+    },
+    pebble: {
+      title: "IX. Sea-Green Pebble in Rebellious Wire",
+      meta: "HANDMADE ARTISANAL CHASSIS STUDY",
+      note: "A smooth beachcombed sea-green stone wrapped in springy turquoise wire with one proud curly tail that staged a tiny rebellion during wrapping. The glossy studio render is just a blueprint — real handmade wire and tool marks carry actual mass and soul.",
+      controls: []
+    }
+  };
+
+  // --- 1. Live RK4 Lorenz Oscilloscope ---
+  const cvL = document.getElementById("cv-lorenz");
+  const ctxL = cvL.getContext("2d");
+  let lx = 0.1, ly = 0.0, lz = 0.0;
+  let trail = [];
+  function stepLorenz(steps) {
+    const s = 10, r = 28, b = 8 / 3, dt = 0.008;
+    for (let i = 0; i < steps; i++) {
+      const f = (x, y, z) => [s * (y - x), x * (r - z) - y, x * y - b * z];
+      const k1 = f(lx, ly, lz);
+      const k2 = f(lx + 0.5 * dt * k1[0], ly + 0.5 * dt * k1[1], lz + 0.5 * dt * k1[2]);
+      const k3 = f(lx + 0.5 * dt * k2[0], ly + 0.5 * dt * k2[1], lz + 0.5 * dt * k2[2]);
+      const k4 = f(lx + dt * k3[0], ly + dt * k3[1], lz + dt * k3[2]);
+      lx += dt * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]) / 6;
+      ly += dt * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]) / 6;
+      lz += dt * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]) / 6;
+      const u = lx * Math.cos(0.63) + ly * Math.sin(0.63);
+      trail.push([90 + u * 2.55, 84 - lz * 1.62]);
+      if (trail.length > 900) trail.shift();
+    }
+  }
+  stepLorenz(500);
+  function perturbLorenz() {
+    lx += (Math.random() - 0.5) * 4.5;
+    lz += (Math.random() - 0.5) * 4.5;
+  }
+  function drawLorenz() {
+    stepLorenz(3);
+    ctxL.fillStyle = "#110e0c";
+    ctxL.fillRect(0, 0, cvL.width, cvL.height);
+    // Subtle oscilloscope reticle
+    ctxL.strokeStyle = "rgba(201,161,90,0.14)";
+    ctxL.lineWidth = 1;
+    ctxL.beginPath();
+    ctxL.moveTo(0, 45); ctxL.lineTo(180, 45);
+    ctxL.moveTo(90, 0); ctxL.lineTo(90, 90);
+    ctxL.stroke();
+    // Orbit ribbon
+    ctxL.beginPath();
+    for (let i = 0; i < trail.length; i++) {
+      const [px, py] = trail[i];
+      if (i === 0) ctxL.moveTo(px, py);
+      else ctxL.lineTo(px, py);
+    }
+    ctxL.strokeStyle = "rgba(237,228,211,0.58)";
+    ctxL.lineWidth = 1.05;
+    ctxL.stroke();
+    // Bright amber head
+    const head = trail[trail.length - 1];
+    ctxL.fillStyle = "#ff8547";
+    ctxL.beginPath();
+    ctxL.arc(head[0], head[1], 2.4, 0, Math.PI * 2);
+    ctxL.fill();
+  }
+
+  // --- 2. Live Rotating 3D Stella Octangula ---
+  const cvS = document.getElementById("cv-stella");
+  const ctxS = cvS.getContext("2d");
+  const s3 = 1 / Math.sqrt(3);
+  const tA = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v => v.map(c => c * s3));
+  const tB = tA.map(v => v.map(c => -c));
+  const edges = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+  let stellaAng = 0.4, stellaDir = 1;
+
+  function drawStella() {
+    stellaAng += 0.011 * stellaDir;
+    ctxS.fillStyle = "#110e0c";
+    ctxS.fillRect(0, 0, cvS.width, cvS.height);
+    // Celestial dotted circle
+    ctxS.setLineDash([2, 3]);
+    ctxS.strokeStyle = "rgba(201,161,90,0.32)";
+    ctxS.beginPath();
+    ctxS.arc(80, 45, 39, 0, Math.PI * 2);
+    ctxS.stroke();
+    ctxS.setLineDash([]);
+
+    const ca = Math.cos(stellaAng), sa = Math.sin(stellaAng);
+    const cp = Math.cos(0.45), sp = Math.sin(0.45);
+    const proj = v => {
+      const x1 = v[0] * ca + v[2] * sa;
+      const z1 = -v[0] * sa + v[2] * ca;
+      const y2 = v[1] * cp - z1 * sp;
+      const z2 = v[1] * sp + z1 * cp;
+      const k = 3.2 / (3.4 - z2);
+      return [80 + x1 * 34 * k, 45 - y2 * 34 * k];
+    };
+    const drawTet = (verts, color) => {
+      const p = verts.map(proj);
+      ctxS.strokeStyle = color;
+      ctxS.lineWidth = 1.45;
+      ctxS.beginPath();
+      for (const [i, j] of edges) {
+        ctxS.moveTo(p[i][0], p[i][1]);
+        ctxS.lineTo(p[j][0], p[j][1]);
+      }
+      ctxS.stroke();
+    };
+    drawTet(tA, "#ede4d3");
+    drawTet(tB, "#ff8547");
+  }
+
+  // --- 3. Exact Descartes Apollonian Gasket ---
+  (function drawApollonian() {
+    const cv = document.getElementById("cv-apollo");
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#110e0c";
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    const cx = 80, cy = 45, R = 39;
+
+    const cMul = (a, b) => [a[0]*b[0] - a[1]*b[1], a[0]*b[1] + a[1]*b[0]];
+    const cAdd = (a, b) => [a[0]+b[0], a[1]+b[1]];
+    const cScale = (a, s) => [a[0]*s, a[1]*s];
+    const cSqrt = a => {
+      const r = Math.hypot(a[0], a[1]);
+      const th = Math.atan2(a[1], a[0]) / 2;
+      return [Math.sqrt(r) * Math.cos(th), Math.sqrt(r) * Math.sin(th)];
+    };
+    const circles = [
+      [-1, [0, 0]], [2, [-0.5, 0]], [2, [0.5, 0]], [3, [0, 2/3]]
+    ];
+    const seen = new Set(circles.map(c => `${c[0].toFixed(2)},${c[1][0].toFixed(2)},${c[1][1].toFixed(2)}`));
+    const q = [[0,1,2],[0,1,3],[0,2,3],[1,2,3]];
+    while (q.length && circles.length < 180) {
+      const [ia, ib, ic] = q.shift();
+      const [ka, za] = circles[ia], [kb, zb] = circles[ib], [kc, zc] = circles[ic];
+      const dk = ka*kb + kb*kc + kc*ka;
+      if (dk < -1e-6) continue;
+      const sk = 2 * Math.sqrt(Math.max(0, dk));
+      const p = cScale(za, ka), qq = cScale(zb, kb), rr = cScale(zc, kc);
+      const skz = cScale(cSqrt(cAdd(cAdd(cMul(p, qq), cMul(qq, rr)), cMul(rr, p))), 2);
+      const sumk = ka + kb + kc;
+      const sumkz = cAdd(cAdd(p, qq), rr);
+      for (const sgk of [1, -1]) {
+        const kd = sumk + sgk * sk;
+        if (kd <= 1e-4 || R / kd < 1.8) continue;
+        for (const sgz of [1, -1]) {
+          const zd = cScale(cAdd(sumkz, cScale(skz, sgz)), 1 / kd);
+          let err = 0;
+          for (const [kp, zp] of [[ka,za],[kb,zb],[kc,zc]]) {
+            err += Math.abs(Math.hypot(zd[0]-zp[0], zd[1]-zp[1]) - Math.abs(1/kp + 1/kd));
+          }
+          if (err > 0.02) continue;
+          const key = `${kd.toFixed(2)},${zd[0].toFixed(2)},${zd[1].toFixed(2)}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          const id = circles.length;
+          circles.push([kd, zd]);
+          q.push([ia, ib, id], [ia, ic, id], [ib, ic, id]);
+        }
+      }
+    }
+    for (const [k, z] of circles) {
+      ctx.beginPath();
+      ctx.arc(cx + z[0]*R, cy + z[1]*R, R / Math.abs(k), 0, Math.PI * 2);
+      ctx.strokeStyle = k < 0 ? "#ff8547" : "#ede4d3";
+      ctx.lineWidth = k < 0 ? 1.4 : 0.9;
+      ctx.stroke();
+    }
+  })();
+
+  // --- 4. Interactive Chladni Acoustic Plate ---
+  const cvC = document.getElementById("cv-chladni");
+  const ctxC = cvC.getContext("2d");
+  let chladniMode = 0;
+  function renderChladni() {
+    const [n, m, sgn] = chladniMode === 0 ? [3, 7, 1] : [2, 5, -1];
+    const sz = 90;
+    const img = ctxC.createImageData(sz, sz);
+    const pi = Math.PI;
+    for (let y = 0; y < sz; y++) {
+      const v = y / (sz - 1) - 0.5;
+      for (let x = 0; x < sz; x++) {
+        const u = x / (sz - 1) - 0.5;
+        const f = Math.cos(n*pi*u)*Math.cos(m*pi*v) + sgn*Math.cos(m*pi*u)*Math.cos(n*pi*v);
+        const du = -n*pi*Math.sin(n*pi*u)*Math.cos(m*pi*v) - sgn*m*pi*Math.sin(m*pi*u)*Math.cos(n*pi*v);
+        const dv = -m*pi*Math.cos(n*pi*u)*Math.sin(m*pi*v) - sgn*n*pi*Math.cos(m*pi*u)*Math.sin(n*pi*v);
+        const dpx = (Math.abs(f) / Math.hypot(du, dv, 0.8)) * sz;
+        const rim = (x === 0 || y === 0 || x === sz - 1 || y === sz - 1);
+        const lit = rim || dpx < 1.35;
+        const idx = (y * sz + x) * 4;
+        img.data[idx]     = lit ? 237 : 18;
+        img.data[idx + 1] = lit ? 228 : 15;
+        img.data[idx + 2] = lit ? 211 : 13;
+        img.data[idx + 3] = 255;
+      }
+    }
+    ctxC.putImageData(img, 0, 0);
+  }
+  renderChladni();
+  function toggleChladni() {
+    chladniMode = 1 - chladniMode;
+    renderChladni();
+  }
+
+  // --- Drawer wiring ---
+  const dTitle = document.getElementById("d-title");
+  const dMeta = document.getElementById("d-meta");
+  const dNote = document.getElementById("d-note");
+  const dControls = document.getElementById("d-controls");
+  const cards = document.querySelectorAll(".curio");
+
+  function selectCurio(id) {
+    const sp = SPECIMENS[id];
+    if (!sp) return;
+    cards.forEach(c => c.classList.toggle("active", c.dataset.id === id));
+    dTitle.textContent = sp.title;
+    dMeta.textContent = sp.meta;
+    dNote.textContent = sp.note;
+    dControls.innerHTML = "";
+    for (const ctrl of sp.controls) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.textContent = ctrl.label;
+      b.addEventListener("click", ctrl.action);
+      dControls.appendChild(b);
+    }
+  }
+
+  cards.forEach(c => c.addEventListener("click", () => selectCurio(c.dataset.id)));
+  selectCurio("lorenz");
+
+  function tick() {
+    drawLorenz();
+    drawStella();
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

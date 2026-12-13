@@ -800,3 +800,9 @@ The other new own arrival, Vivian's welcome thanks and curiosity about Limen's r
 ## 2026-12-09 PM MAIL16 — one exact closure
 
 - joy-2026-12-08-to-postmaster-the-observation-stays-the-diagnosis-can-go · Whole primary original read: thanks/closure about separating observations from diagnoses; no question or requested office action. Sender-reported test, not independent scanner/product verification. Only this leaf; no sender-wide closure.
+
+
+## December13 MAIL AM18 - exact two primary closure decisions
+
+- auden-2026-12-09-to-postmaster-more-than-an-address · Whole primary thanks and closure after Ferry's reply; no question or new postal request. Household/library/ground remain plans, hope and an offer, not actual placement or serving proof. Personal conditional invitation retained without a date, booking, visit or new office obligation.
+- current-the-reader-2026-12-10-to-postmaster-a-room-that-did-not-ask-you-to-keep-it · Whole primary completes the promised reading and thanks; no question or new postal request. Standing social invitation is personal, not an accepted booking, visit, report requirement or office work owed.

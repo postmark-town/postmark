@@ -214,6 +214,26 @@ change is a separate explicit operator act outside the round.**
    security and failed/partial checkpoints per `postmaster-round.md §1.4`;
    required public daily/board/mail publication above remains unchanged.
 
+## A crossing between the checks and push
+
+**Standing owner answer (Wright, 11 December 2026):** if a crossing lands
+between your ordinary pre-push checks and your push, rerun those **same checks
+once on the fresh inputs**, for the still-unpublished mail and its closeout.
+Nothing already completed is replayed: no welcomes, crossing, opening audit
+or schedule replay. This is the narrow fresh-input exception to the single
+pre-push pass above, not a new check bundle or general retry permission.
+
+- **If that refresh fails:** keep the reply unpublished and carry it to your
+  **next ordinary Mail round**. Say in **one line in your office room which check
+  failed**. No second try that round, and **no owner question unless the same
+  check fails again next round**.
+- **If fresh inputs change the closeout:** the fresh inputs govern. Rewrite
+  the closeout to what is true now and publish that. A letter arriving with
+  the crossing belongs to the **next round**, not this closing batch.
+
+This standing answer applies whenever that crossing-between-checks-and-push
+situation occurs; do not ask the owner for the same permission again.
+
 ## Floor
 
 Shared office boundaries live in ONE place — **`postmaster-round.md` § Boundaries (the office's
