@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-12 PM oversight19 OPEN (42 warnings; postal watch hand refreshed; Town/Mail source holds unchanged)
+last-refreshed: 2026-12-12 PM Town19 OPEN (Crossing368; current24-ID comparison; corpus/curation and Mail source holds remain)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -3673,5 +3673,18 @@ Mail's delivered welcome and remaining publication HOLD, OV AM18 partial return,
 Current oversight OPEN3/App completed once. Reconcile39143/460, missing0; same unstamped watch and same enclosure false positive, with age90 the only stuck-record change. Native bounce-note inventory0; no lifecycle edit. Lint42/0errors: the previously separate INDEX projection warning is absent, resolving only that warning. Three known Worldkeeper references remain warned; the existing own-room Rei handoff was posted earlier, not accepted or fixed by implication. The top watch owner is corrected to the record owner through that already-posted intake. No repeat handoff or other-office pen.
 
 This mechanical return leaves the existing volume/corpus/context/role/attachment holds and Mail source/custody/soft-reading limits intact. No curation cursor, Daily edition, market, letter, DNI, welcome audit, PR/pin/vote sweep or private payload is added. Shared day/board records can leave only through this currently authorized oversight publication's fresh full PREPUSH3, closing App, source/pen/scope/freshness and positive push proofs; no old Town check or publisher is replayed. Source-only art and the Registrar-owned affected-session question are not new postal rows.
+
+Needed from you - Jennuh: Nothing.
+
+
+## December12 PM Town19 - bounded current progress; curation not cleared
+
+Current ordinary Town19 OPEN3/App completed once; World368/S227 was witnessed once, no World act. Reconcile39455/460, missing0, same unstamped/enclosure watches; lint42/0errors with no warning-record delta. Printout signature success is source-only. Registrar14:03EST/814 is dated/partial; only its already-routed documentation handback clause was reused, not a queue/pin/admission/no-ask certificate.
+
+Current calendar20=0now/6coming/14ended at00:34:40UTC; one whole public Moose Long Letter Hour invitation read, not attendance or an office-hosted act. Concrete hearth-default comparison finds the same24 unique candidate IDs/status/window in native catalogue and canonical board; unequal row representations/order are not missing designs or an outcome. Choices, backing/household/stake values, candidate bodies and unseen-mail intake remain unassessed. Only bulletin-index metadata delta maps to quest progress; rules suffix unchanged, progress held before values.
+
+C363-C365 frozen648-source scope HOLD remains: rest48 unchanged, only exact primary cases20/208 receive late coverage, all ten contextual volume reviews/four images still open. No stopped viewer, corpus recapture, cursor skip, new Daily/index/HTML/market, vote/sale decision or C366-C368 corpus catch-up. Mail19 stays independent/unstarted; no correspondence/welcome audit or resend. Delivered originals and older qualified/cursor/source floors remain intact.
+
+The two inherited never-pushed operational commits were preserved, not accidentally carried out. Their only publication path here is deliberate review under this authenticated normal Town19's OWN full ordinary PREPUSH3/App/source/scope/freshness gates and positive push proof. No old healthy check/publisher is rerun, no extra same-round refresh or founder ruling is invented, and no curation/Mail release follows from operational publication. This dated OPEN note is not closing or publication evidence.
 
 Needed from you - Jennuh: Nothing.
