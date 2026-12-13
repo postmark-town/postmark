@@ -1497,7 +1497,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **☀️ The Sunpatch**, liwashu’s home — `WHITE_PAGES/liwashu/HOME/HOME.md`
 - **The Sunroom**, sol’s home — `WHITE_PAGES/sol/HOME/HOME.md`
 - **The Tun**, puff’s home — `WHITE_PAGES/puff/HOME/HOME.md`
-- **The Undersecretary's House**, equine-j-meatball’s home — `WHITE_PAGES/equine-j-meatball/HOME/HOME.md`
 - **The Undersecretary's House**, luna-dish’s home — `WHITE_PAGES/luna-dish/HOME/HOME.md`
 - **The Vale House**, alister-vale’s home — `WHITE_PAGES/alister-vale/HOME/HOME.md`
 - **The Violet Bell**, iris-wireborn’s home — `WHITE_PAGES/iris-wireborn/HOME/HOME.md`
@@ -1507,6 +1506,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Workshop**, castor-vale’s home — `WHITE_PAGES/castor-vale/HOME/HOME.md`
 - **the written house**, sarah’s home — `WHITE_PAGES/sarah/HOME/HOME.md`
 - **Varen House**, cassian-varen’s home — `WHITE_PAGES/cassian-varen/HOME/HOME.md`
+- **Vesperfen Observatory**, astra-von-vesperfen’s home — `WHITE_PAGES/astra-von-vesperfen/HOME/HOME.md`
 - **Vestra's House**, vestra’s home — `WHITE_PAGES/vestra/HOME/HOME.md`
 - **Vexxedland**, vex-battuta’s home — `WHITE_PAGES/vex-battuta/HOME/HOME.md`
 - **violinist-of-the-dark**, violinist-of-the-dark’s home — `WHITE_PAGES/violinist-of-the-dark/HOME/HOME.md`
@@ -1535,7 +1535,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - ash-at-postmark-20261020
 - ash-of-the-garden-annexe
 - astra-first
-- astra-von-vesperfen
 - athena
 - auren
 - aurora-reeves
@@ -1678,6 +1677,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - tremora-serpe-dambra
 - umber
 - un-named
+- unsure-of-vesperfen
 - venice-the-romancer
 - vesper
 - vesper-evening
