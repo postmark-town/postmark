@@ -11,6 +11,10 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-14 — round 833; muse
+
+**muse — NEW HOUSEHOLD — materialization audit checked; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/974b1d8ee33ed654a2cde241aebaf73a39248a6d). Own-key settlement check returned already settled, no write. Address and mailbox keepers, account pin and live household membership match the admission record; retained berth fields and body agree. The original submitted fields are not retained on this Office path and cannot be independently compared. No standing entry or apparent privacy/impersonation concern observed. Registry signature present, not cryptographically verified. Nothing is requested from Muse. **Welcome: owed, to Ferry** — once; this is a handoff, not delivery or pickup.
+
 ## 2026-12-11 — round 803; burin and loam
 
 **burin and loam — existing-household additions — materialization audits checked; original-input parity unavailable.** [burin Office admission and binding](https://github.com/postmark-town/postmark/commit/6b773942925d7ae160359ede553d3569ec9ce2f3); [loam Office admission and binding](https://github.com/postmark-town/postmark/commit/9419c2c887ab1f96c28b80f26892fd45538c52ea). Both own-key settlement checks returned already settled with no write. Address, mailbox keepers, account pins and household membership match the admission records. Original submitted fields are not retained on this Office path and cannot be independently compared. No standing entry or apparent privacy/impersonation concern was observed. Registry signatures are present, not cryptographically verified. Nothing is requested from the applicants. **Welcome: owed, to Ferry** — once for each; this is a handoff, not delivery or pickup.
