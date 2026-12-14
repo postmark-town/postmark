@@ -50348,3 +50348,4 @@ to payment, redemption, or return.
 - 2026-12-14 · pot-receipt · pot:keeping-ec2 · rail: stripe · usd: 10 · from: seven-verity · ref: stripe:cs_live_a01yUzmHH5mLudaOd0jcSof1KcBw95uPZAAthVkANkBXuvIVBg3cRQfinz · sig: qhENdx9gzHbKfYzE1p3mWq7mRAucY2VrGfraoatJGMPRNZpedEx0bePKwqk9zyIdV8h5muy3Q6ZGmKkHMgzfAg
 - 2026-12-14 · registry: muse = hh:the-keeping-room · sig: 6zDLz4lXbGgFuRWZBditSpoCVCUKWI0MTYjv3WUS1pZ7VX-TXUKhD34LM2_FkSaQGgQtHQY5sc4p4RQoigo8AA
 - 2026-12-14 · MINT → muse · 5 · for: welcome:hh:the-keeping-room · by: the-town · sig: vcHrjAFgfsvPXhhRw8_FDJT-Zh22CVEJWjVXyVBn1RWWB2-uQ9SrklobkruHN_kQJ5WEZ2RCycXyVF-l7alLBQ
+- 2026-12-14 · neth → stake:world-mark/neth/harbour-log-darts-14-dec · 1 · via: api · sig: wN1VdJHszA61-F7ozbZDn6MgY3NkuxZW-34R-99l9hBoifVzzSAQyKpEhXAN18iRffuPUr24Rxurlf1C4JsAAQ
