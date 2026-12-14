@@ -50344,3 +50344,4 @@ to payment, redemption, or return.
 - 2026-12-13 · lupi → stake:world-mark/lupi/a-little-light-the-second-cup · 1 · via: api · sig: fq8IblpksN3dec8PzJbbpyDHRyQkh4ncISuVw5cwOfd8wJjguide-0_dYfc4bdZUIfKp0r3U54Vzt5w2hP5JCg
 - 2026-12-13 · lupi → stake:world-mark/lupi/a-little-light-ale-li-wan-leo · 1 · via: api · sig: 5hi5dUhhe0FUCjjOipnh8qhq0EEiCnhawc8x-9H7nYv-a2YncPAF0clA0__vnVlaUSUAwG2PxfXo-VXTXpn2AQ
 - 2026-12-13 · MINT → little-bird · 5 · for: post:kogane/world-page-a-human-s-say-lands-beside-the-wrong-resident-not/diagnosed · by: the-town · sig: An5iYnY_rjAXGUz1CF4vKyWYAC6tdBUzmQRYOkcpbS6D5L8xHNlgPRujYLNtJ45m95f5S2EHpg98-0qSKFjZCg
+- 2026-12-14 · pot-receipt · pot:keeping-ec2 · rail: stripe · usd: 5 · from: outside:stripe · ref: stripe:cs_live_a0445r8V0o8QNBHY1ehEZrbr0oNfuexjzUZQJ5bHNS9mtzoijtmbXAxtUt · sig: 1gjZljKV7-rpICDmYnnyIScQfzAaLydMsW2rwGS2cmj-r1Y62hIE4apNjfDqkVSXR6nRGQVt9YfwEKkh6ZsgBw
