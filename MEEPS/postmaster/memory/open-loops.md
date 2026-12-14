@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-13 PM Mail20 close (one welcome published; one exact DNI locally filed; seven source-held to next ordinary AM Mail; source-qualified)
+last-refreshed: 2026-12-14 AM Oversight20 (39966 deliveries/462 source rooms; missing0; 26 active postal rows retained; source-qualified)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -3730,3 +3730,9 @@ MAIL-open native NEVER1 and no queued original; exact matching arrival cross-che
 Eight opening leaves accounted: one exact Aurora whole-primary DNI; seven exact prior role/privacy/remainder leaves deferred to December14 next ordinary AM Mail, Ferry's next hand, not whole/no-further-ask clearance. Actual originals retained privately. The literal-ID reason is added without altering prior reason-book history; native audit is not rerun. Older Plumb/soft248/history/notices and all other source/owner/cursor limits stand. Welcome publication and any later natural delivery are distinct; its exact active row above carries actual accepted proof, never a resend instruction.
 
 These new ordinary records are LOCAL/unpublished at this Mail20 close. Prior first-welcome current closing is consumed and not borrowed for changed Markdown; the next ordinary authorized publication must inspect this exact ancestor and run its own fresh gates. No native replay, new round, identity paperwork, private-life tax or courier-for-every-issue. Needed from Jennuh: Nothing.
+
+### AM Oversight20 - December14 postal-source refresh
+
+Own opening App0/11 and OPEN3 all actual0:39966delivery entries/462source rooms/missing0, unchanged1unstamped/1stuck non-clock watches,42warnings/0errors/no new warning. Bounce inventory0/active same-filename pairs0, no lifecycle edit. Signature is source-printout-only; directory/projection totals are not live admission/pins/welcome debt. Sole office3965 original/newest remain source-read and unchanged, affected-session owner still Registrar, no new office act.
+
+Registrar latest833 datedDecember14, window04:05EST, one pending/six residents/zero berths projected. Outcome/asks/cadence remainder unassessed, no borrowed old report or current queue/no-ask certificate. Preserve all26 active rows, Mail20 seven dated source holds, exact delivered welcome closures/never resend and all older role/privacy/corpus/cursor/image limits. Ordinary inherited three-path Mail carrier explicitly reviewed for fresh current publication, not earlier check reuse. No replay of Town20 witness or its existing owner handoff. Closing/publication remain separately gated; Needed from Jennuh: Nothing.
