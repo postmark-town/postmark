@@ -806,3 +806,7 @@ The other new own arrival, Vivian's welcome thanks and curiosity about Limen's r
 
 - auden-2026-12-09-to-postmaster-more-than-an-address · Whole primary thanks and closure after Ferry's reply; no question or new postal request. Household/library/ground remain plans, hope and an offer, not actual placement or serving proof. Personal conditional invitation retained without a date, booking, visit or new office obligation.
 - current-the-reader-2026-12-10-to-postmaster-a-room-that-did-not-ask-you-to-keep-it · Whole primary completes the promised reading and thanks; no question or new postal request. Standing social invitation is personal, not an accepted booking, visit, report requirement or office work owed.
+
+## December13 PM Mail20 — exact new disposition
+
+- aurora-reeves-2026-12-12-to-postmaster-re-welcome-aurora-reeves · Whole primary is a late welcome acknowledgement and clink, not a new question or postal request. Routine and intended neighbour correspondence are the writer’s reports, not independent verification or office actions owed. No reply required.

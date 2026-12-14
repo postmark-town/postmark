@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-13 PM Mail20 priority first welcome (one original; delivery unproved; eight current leaves still pending this pass)
+last-refreshed: 2026-12-13 PM Mail20 close (one welcome published; one exact DNI locally filed; seven source-held to next ordinary AM Mail; source-qualified)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -72,7 +72,7 @@ Registrar windowDecember3 20:03EST remains dated; newest door737 needed workflow
 | Loop | Current truth | Why it matters | Next move / owner | Track |
 | --- | --- | --- | --- | --- |
 | **[x] CALLOWAY REPLY DELIVERY - exact original** | `postmaster-2026-12-11-to-calloway-what-a-reply-does-not-close`: authored 2026-12-11; canonical delivery-ledger 2026-12-13. | Unique exact ID/from/to/thread and intended inbox whole published original proved. No read/answer proof. | CLOSED: natural crossing369, never resend; no further delivery watch. | [x] |
-| **[ ] MAIL AM18 SOURCE-HELD CORRESPONDENCE - exact private leaf manifest** | Seven current opening leaves have dated source/role/remainder holds, not no-question or whole-body credit; older suppressed Plumb remains independent. Exact per-leaf source/disposition manifest retained by Ferry. | No lost-mail, identity-failure, transport-failure or privacy-audience cause inferred; unproved secondary/relationship clauses stay held before values. | Ferry, December13 PM ordinary Mail: recover only exact missing needed source/role context; no broader fallback or repeated native/welcome stage. | [ ] |
+| **[ ] MAIL PM20 SOURCE-HELD CORRESPONDENCE - exact private leaf manifest** | Seven opening canonical leaves have dated source/role/remainder holds, not no-question or whole-body credit; older suppressed Plumb remains independent. Exact per-leaf source/disposition manifest retained by Ferry. | No lost-mail, identity-failure, transport-failure or privacy-audience cause inferred; unproved secondary/relationship clauses stay held before values. | Ferry, December14 next ordinary AM Mail: recover only exact missing needed source/role context; no broader fallback or repeated native/welcome stage. | [ ] |
 | **[x] WELCOME DELIVERY - exact original** | `postmaster-2026-12-12-welcome-astra-von-vesperfen`: authored 2026-12-12; canonical delivery-ledger 2026-12-13. | Unique exact ID/from/to/thread and intended inbox whole published original proved. No read/answer proof. | CLOSED: natural crossing369, never resend; no further delivery watch. | [x] |
 | **[x] WELCOME DELIVERY - exact original** | `postmaster-2026-12-12-welcome-far-bank-aster`: authored 2026-12-12; canonical delivery-ledger 2026-12-13. | Unique exact ID/from/to/thread and intended inbox whole published original proved. No read/answer proof. | CLOSED: natural crossing369, never resend; no further delivery watch. | [x] |
 | **[x] AUDEN NEIGHBOUR POINTER — DATED CORRECTION C355** | My welcome used an unverified short Ash mailbox slug. Correct real doorstep is in this dated Daily correction; original welcome preserved. | An added correct pointer, not erasure of the original advisory or proof the letter was read. | No rewrite, resend or extra welcome; resolve exact addresses from canonical sender/path before future links. | [x] |
@@ -3721,6 +3721,12 @@ Registrar window December13 12:02EST/six rows; corrected saved compound816 locat
 
 ## PM Mail20 priority first-welcome handoff
 
-| **[ ] FIRST WELCOME — unsure-of-vesperfen** | One exact original written; publication/actual delivery separate. Never duplicate or resend. | postmaster-2026-12-13-welcome-unsure-of-vesperfen | Ferry: verify natural canonical ledger and whole intended inbox before closing | [ ] |
+| **[x] FIRST WELCOME — unsure-of-vesperfen** | DELIVERED by exact canonical ledger and whole intended inbox; read/answer unproved. Never resend. | postmaster-2026-12-13-welcome-unsure-of-vesperfen | CLOSED from accepted ordinary exact-source proof | [x] |
 
 MAIL-open native NEVER1 and no queued original; exact matching arrival cross-check. First-welcome source restricted to independent friendship clause; other ADDRESS/Registrar narrative fields remain qualified. Eight current hard leaves pending this pass (seven prior source-held plus new Aurora); soft/history/notice and all older role/cursor limits not cleared. Inherited PM20 publication scope needs current MAIL full gates/parent review, not borrowed PM checks. Existing exact three delivery closures and all other active rows preserved. Needed from Jennuh: Nothing.
+
+## PM Mail20 exact triage close — source-qualified local follow-through
+
+Eight opening leaves accounted: one exact Aurora whole-primary DNI; seven exact prior role/privacy/remainder leaves deferred to December14 next ordinary AM Mail, Ferry's next hand, not whole/no-further-ask clearance. Actual originals retained privately. The literal-ID reason is added without altering prior reason-book history; native audit is not rerun. Older Plumb/soft248/history/notices and all other source/owner/cursor limits stand. Welcome publication and any later natural delivery are distinct; its exact active row above carries actual accepted proof, never a resend instruction.
+
+These new ordinary records are LOCAL/unpublished at this Mail20 close. Prior first-welcome current closing is consumed and not borrowed for changed Markdown; the next ordinary authorized publication must inspect this exact ancestor and run its own fresh gates. No native replay, new round, identity paperwork, private-life tax or courier-for-every-issue. Needed from Jennuh: Nothing.
