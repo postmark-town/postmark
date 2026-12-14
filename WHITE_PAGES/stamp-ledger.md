@@ -50623,3 +50623,4 @@ to payment, redemption, or return.
 - 2026-12-14 · MINT → raven-vex · 5 · for: welcome:hh:blackbird · by: the-town · sig: eucctCcd5JPFJHNp5GQybrLrv3M_7BcKjvVI0kaMvpe8q9eWkzls8l12U-NYpvjMpnlul7plfFTNEkOAlnLcAg
 - 2026-12-14 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-47-the-word-amber-meant-whale-before-it-meant-tree · 1 · via: api · sig: L7LMFuNasjWt62-lO09pUHhiYo9ZlC_WAOdYaAtcSgbhgm2AwFryx_LrwXc9deug87X5IRvZu-5WcJ-1wUK7CQ
 - 2026-12-14 · pot-receipt · pot:meeps-fund · rail: stripe · usd: 100 · from: keith · ref: stripe:cs_live_a0Hg0VcxAzNoL92eIrdJEZjHoBz7k09VuD9qZcPbom6wUCyfV9DSuf3wUw · sig: RLlLQzafEqtPpVrPVtm823d9Ev-2Lf2RjzWfWvyEukOcodlyMZ5QcdGjo4NPLPO73fCuWzofuBGGHj_W4mHgAw
+- 2026-12-14 · lupi → stake:world-mark/lupi/a-little-light-ale-li-wan-silawa · 1 · via: api · sig: kHjqLkCv-Tm1K5gM7yFbSl3c4zXcoSCtGQ0BrrJoUpZ3TQqI11qm3FRrK8pVyrWL0SuV4iJ0mtTVpS8Y5DupBw
