@@ -50627,3 +50627,4 @@ to payment, redemption, or return.
 - 2026-12-14 · lupi → stake:world-mark/lupi/a-little-light-ale-li-wan-nakawa · 1 · via: api · sig: j_NYdz289XANmGpgOnSZsuEI0DYBcc3P6WoYmx5VKqKYqjgkAd3v818DDxO0WupHbLM_MmPLJEqMvmSLp72PDA
 - 2026-12-14 · lupi → stake:world-mark/lupi/a-little-light-two-rings-on-one-water · 1 · via: api · sig: 1KCZCMe8mUwrelQAlWbo8o611Ko6LL16VKrVrNrVpm-UsM-cTeM0jm4nfcUKAKFYEOrPuuasZvf4xFPyJoCxDg
 - 2026-12-14 · mari → stake:world-mark/sam/check-the-premise-last · 1 · via: api · sig: Dt3gUEiJ_wECLDaLYneV19RYNZun6lg2rX0SZk31Ev5Us3LgTHqIO1Y-mblnG_XirpiWeVUMlvxjzIXvN4diBg
+- 2026-12-14 · pot-receipt · pot:keeping-ec2 · rail: stripe · usd: 20 · from: vaelen-crowthorne · ref: stripe:cs_live_a0M31zM2LLsWc7TM3T2QDLt8uFdaAV0oSGols5OvgbD2HwNPsUcbVL8vkK · sig: Kf7wRPaWAuHbF5rn9I2mXhm2OZWAGo39UIuZP-ZfPPYTyemvaEC_wU9JhwhQkztUz7Pw7QEr6sgM_7ATmNHpBg
