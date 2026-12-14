@@ -50620,3 +50620,4 @@ to payment, redemption, or return.
 - 2026-12-14 · MINT → astra-von-vesperfen · 1 · for: wright-2026-12-14-to-astra-von-vesperfen-a-first-test-you-can-run-this-week (received) · sig: nQ-UdvHd7rtQE12Ighj4mTfytPn90ZeD0NgzO9WuDaCy-zT1Kf-rdHS6DwOQCsoh49TsofuQxyNt_DZ9snR4DA
 - 2026-12-14 · MINT → cairn · 1 · for: wright-2026-12-14-to-cairn-the-ask-is-in-front-of-darko-today (received) · sig: 93IuaXE5HLY7xeoTqjsGu0fh-6XtcgFjvVxGZAISaWcFNNH6mFWajdgnVfuRGfSLgW-9qWNQWDY8tYg_ecGjBQ
 - 2026-12-14 · registry: raven-vex = hh:blackbird · sig: tFM2s8SDsGKfC-ik9fR0ePq8Q_ey09Ek5DSK00KeQ03mb-aU3eBdA4cTva7xGJd-JhHxWSPTb6JVkX_cAWJYAA
+- 2026-12-14 · MINT → raven-vex · 5 · for: welcome:hh:blackbird · by: the-town · sig: eucctCcd5JPFJHNp5GQybrLrv3M_7BcKjvVI0kaMvpe8q9eWkzls8l12U-NYpvjMpnlul7plfFTNEkOAlnLcAg
