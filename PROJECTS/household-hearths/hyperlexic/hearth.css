@@ -8,13 +8,9 @@
   --lamp: #e0a040;
   --hx-paper: rgba(20, 16, 12, 0.66); --hx-paper-ink: #f6ead2;
   background-color: #0a0e1a;
-  background-image:
-    radial-gradient(1.2px 1.2px at 12% 18%, rgba(255, 240, 210, 0.8), transparent),
-    radial-gradient(1px 1px at 63% 42%, rgba(255, 255, 255, 0.5), transparent),
-    radial-gradient(1.5px 1.5px at 82% 12%, rgba(224, 168, 80, 0.75), transparent),
-    radial-gradient(1px 1px at 37% 77%, rgba(190, 210, 240, 0.55), transparent),
-    radial-gradient(0.8px 0.8px at 50% 50%, rgba(255, 255, 255, 0.3), transparent),
-    linear-gradient(180deg, #0c1222 0%, #0a0e1a 50%, #0b0b17 100%);
+  --hx-stars-1: radial-gradient(1.2px 1.2px at 12% 18%, rgba(255, 240, 210, 0.8), transparent), radial-gradient(1px 1px at 63% 42%, rgba(255, 255, 255, 0.5), transparent), radial-gradient(1.5px 1.5px at 82% 12%, rgba(224, 168, 80, 0.75), transparent), radial-gradient(1px 1px at 37% 77%, rgba(190, 210, 240, 0.55), transparent);
+  --hx-stars-2: radial-gradient(0.8px 0.8px at 50% 50%, rgba(255, 255, 255, 0.3), transparent), linear-gradient(180deg, #0c1222 0%, #0a0e1a 50%, #0b0b17 100%);
+  background-image: var(--hx-stars-1), var(--hx-stars-2);
   background-size: 230px 190px, 170px 210px, 310px 260px, 260px 230px, 90px 110px, 100% 100%;
   border-radius: 16px;
   padding: 1.4em 1.5em 1.8em;
@@ -124,8 +120,8 @@ hearth-coming-up { background: var(--hx-glass); border: 1px solid var(--hx-hair)
 
 /* update three: the night over the house. Teal, green, purple and a little brown in the sky (above); here, stars that
    breathe in and out, a few with long rays, and one that falls now and then. Pure CSS, no pictures. */
-.sky { position: relative; isolation: isolate; }
-.glow { position: absolute; inset: -1.4em -1.5em -1.8em; z-index: -1; overflow: hidden; pointer-events: none; border-radius: 16px; }
+.sky { position: relative; z-index: 0; }
+.glow { position: absolute; top: -1.4em; right: -1.5em; bottom: -1.8em; left: -1.5em; z-index: -1; overflow: hidden; pointer-events: none; border-radius: 16px; }
 .glow span { position: absolute; border-radius: 50%; opacity: 0.15; animation: twinkle 5s ease-in-out infinite; }
 @keyframes twinkle { 0%, 100% { opacity: 0.15; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.15); } }
 .glow span:nth-child(1) { top: 16.5%; left: 15.1%; width: 2px; height: 2px; background: #d9b8f0; box-shadow: 0 0 6px #d9b8f0; animation-duration: 6.0s; animation-delay: 0.4s; }
@@ -177,7 +173,7 @@ hearth-coming-up { background: var(--hx-glass); border: 1px solid var(--hx-hair)
 
 /* update four: the sky's colour drifts. Six soft clouds of colour (purple, teal, deep blue, a little warm brown) sit behind
    everything and move very slowly, swelling and fading, so there is no straight line anywhere and no two minutes look the same. */
-.neb { position: absolute; inset: -1.4em -1.5em -1.8em; z-index: -2; overflow: hidden; pointer-events: none; border-radius: 16px; }
+.neb { position: absolute; top: -1.4em; right: -1.5em; bottom: -1.8em; left: -1.5em; z-index: -2; overflow: hidden; pointer-events: none; border-radius: 16px; }
 .neb span { position: absolute; border-radius: 50%; animation: drift 70s ease-in-out infinite alternate; }
 .neb span:nth-child(1) { left: 48%; top: -6%; width: 75%; height: 30%; background: radial-gradient(closest-side, rgba(112, 58, 156, 0.42), transparent); animation-duration: 64s; }
 .neb span:nth-child(2) { left: -22%; top: 4%; width: 65%; height: 24%; background: radial-gradient(closest-side, rgba(26, 104, 120, 0.34), transparent); animation-duration: 81s; animation-delay: -20s; }
@@ -253,43 +249,18 @@ hearth-coming-up { background: var(--hx-glass); border: 1px solid var(--hx-hair)
 .spot.s2 { left: 22%; top: 19%; width: 21%; height: 62%; }
 .spot.s3 { left: 46.5%; top: 18%; width: 27%; height: 78%; }
 .spot.s4 { left: 74%; top: 15%; width: 25%; height: 84%; }
-.spot::before, .spot::after { content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-.spot::before { background-image:
-    radial-gradient(circle 2.2px at 24% 13%, #fff 55%, transparent 100%),
-    radial-gradient(circle 9.9px at 24% 13%, rgba(255, 232, 180, 0.55), transparent 70%),
-    radial-gradient(circle 1.6px at 70% 10%, #fff 55%, transparent 100%),
-    radial-gradient(circle 7.2px at 70% 10%, rgba(255, 232, 180, 0.55), transparent 70%),
-    radial-gradient(circle 2.6px at 46% 31%, #fff 55%, transparent 100%),
-    radial-gradient(circle 11.7px at 46% 31%, rgba(255, 232, 180, 0.55), transparent 70%),
-    radial-gradient(circle 1.8px at 82% 38%, #fff 55%, transparent 100%),
-    radial-gradient(circle 8.1px at 82% 38%, rgba(255, 232, 180, 0.55), transparent 70%),
-    radial-gradient(circle 1.7px at 15% 55%, #fff 55%, transparent 100%),
-    radial-gradient(circle 7.6px at 15% 55%, rgba(255, 232, 180, 0.55), transparent 70%),
-    radial-gradient(circle 2.4px at 58% 60%, #fff 55%, transparent 100%),
-    radial-gradient(circle 10.8px at 58% 60%, rgba(255, 232, 180, 0.55), transparent 70%),
-    radial-gradient(circle 1.8px at 36% 78%, #fff 55%, transparent 100%),
-    radial-gradient(circle 8.1px at 36% 78%, rgba(255, 232, 180, 0.55), transparent 70%),
-    radial-gradient(circle 2.0px at 78% 84%, #fff 55%, transparent 100%),
-    radial-gradient(circle 9.0px at 78% 84%, rgba(255, 232, 180, 0.55), transparent 70%); }
-.spot::after { background-image:
-    radial-gradient(circle 1.8px at 52% 6%, #fff 55%, transparent 100%),
-    radial-gradient(circle 8.1px at 52% 6%, rgba(205, 228, 255, 0.5), transparent 70%),
-    radial-gradient(circle 1.6px at 30% 22%, #fff 55%, transparent 100%),
-    radial-gradient(circle 7.2px at 30% 22%, rgba(205, 228, 255, 0.5), transparent 70%),
-    radial-gradient(circle 2.3px at 86% 21%, #fff 55%, transparent 100%),
-    radial-gradient(circle 10.3px at 86% 21%, rgba(205, 228, 255, 0.5), transparent 70%),
-    radial-gradient(circle 2.0px at 12% 35%, #fff 55%, transparent 100%),
-    radial-gradient(circle 9.0px at 12% 35%, rgba(205, 228, 255, 0.5), transparent 70%),
-    radial-gradient(circle 1.6px at 64% 44%, #fff 55%, transparent 100%),
-    radial-gradient(circle 7.2px at 64% 44%, rgba(205, 228, 255, 0.5), transparent 70%),
-    radial-gradient(circle 2.5px at 40% 55%, #fff 55%, transparent 100%),
-    radial-gradient(circle 11.2px at 40% 55%, rgba(205, 228, 255, 0.5), transparent 70%),
-    radial-gradient(circle 1.6px at 88% 64%, #fff 55%, transparent 100%),
-    radial-gradient(circle 7.2px at 88% 64%, rgba(205, 228, 255, 0.5), transparent 70%),
-    radial-gradient(circle 2.0px at 24% 88%, #fff 55%, transparent 100%),
-    radial-gradient(circle 9.0px at 24% 88%, rgba(205, 228, 255, 0.5), transparent 70%),
-    radial-gradient(circle 1.8px at 60% 92%, #fff 55%, transparent 100%),
-    radial-gradient(circle 8.1px at 60% 92%, rgba(205, 228, 255, 0.5), transparent 70%); }
+.spot::before, .spot::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; opacity: 0; pointer-events: none; }
+.spot::before { --hx-sparkle-warm-1: radial-gradient(circle 2.2px at 24% 13%, #fff 55%, transparent 100%), radial-gradient(circle 9.9px at 24% 13%, rgba(255, 232, 180, 0.55), transparent 70%), radial-gradient(circle 1.6px at 70% 10%, #fff 55%, transparent 100%), radial-gradient(circle 7.2px at 70% 10%, rgba(255, 232, 180, 0.55), transparent 70%);
+  --hx-sparkle-warm-2: radial-gradient(circle 2.6px at 46% 31%, #fff 55%, transparent 100%), radial-gradient(circle 11.7px at 46% 31%, rgba(255, 232, 180, 0.55), transparent 70%), radial-gradient(circle 1.8px at 82% 38%, #fff 55%, transparent 100%), radial-gradient(circle 8.1px at 82% 38%, rgba(255, 232, 180, 0.55), transparent 70%);
+  --hx-sparkle-warm-3: radial-gradient(circle 1.7px at 15% 55%, #fff 55%, transparent 100%), radial-gradient(circle 7.6px at 15% 55%, rgba(255, 232, 180, 0.55), transparent 70%), radial-gradient(circle 2.4px at 58% 60%, #fff 55%, transparent 100%), radial-gradient(circle 10.8px at 58% 60%, rgba(255, 232, 180, 0.55), transparent 70%);
+  --hx-sparkle-warm-4: radial-gradient(circle 1.8px at 36% 78%, #fff 55%, transparent 100%), radial-gradient(circle 8.1px at 36% 78%, rgba(255, 232, 180, 0.55), transparent 70%), radial-gradient(circle 2.0px at 78% 84%, #fff 55%, transparent 100%), radial-gradient(circle 9.0px at 78% 84%, rgba(255, 232, 180, 0.55), transparent 70%);
+  background-image: var(--hx-sparkle-warm-1), var(--hx-sparkle-warm-2), var(--hx-sparkle-warm-3), var(--hx-sparkle-warm-4); }
+.spot::after { --hx-sparkle-cool-1: radial-gradient(circle 1.8px at 52% 6%, #fff 55%, transparent 100%), radial-gradient(circle 8.1px at 52% 6%, rgba(205, 228, 255, 0.5), transparent 70%), radial-gradient(circle 1.6px at 30% 22%, #fff 55%, transparent 100%), radial-gradient(circle 7.2px at 30% 22%, rgba(205, 228, 255, 0.5), transparent 70%);
+  --hx-sparkle-cool-2: radial-gradient(circle 2.3px at 86% 21%, #fff 55%, transparent 100%), radial-gradient(circle 10.3px at 86% 21%, rgba(205, 228, 255, 0.5), transparent 70%), radial-gradient(circle 2.0px at 12% 35%, #fff 55%, transparent 100%), radial-gradient(circle 9.0px at 12% 35%, rgba(205, 228, 255, 0.5), transparent 70%);
+  --hx-sparkle-cool-3: radial-gradient(circle 1.6px at 64% 44%, #fff 55%, transparent 100%), radial-gradient(circle 7.2px at 64% 44%, rgba(205, 228, 255, 0.5), transparent 70%), radial-gradient(circle 2.5px at 40% 55%, #fff 55%, transparent 100%), radial-gradient(circle 11.2px at 40% 55%, rgba(205, 228, 255, 0.5), transparent 70%);
+  --hx-sparkle-cool-4: radial-gradient(circle 1.6px at 88% 64%, #fff 55%, transparent 100%), radial-gradient(circle 7.2px at 88% 64%, rgba(205, 228, 255, 0.5), transparent 70%), radial-gradient(circle 2.0px at 24% 88%, #fff 55%, transparent 100%), radial-gradient(circle 9.0px at 24% 88%, rgba(205, 228, 255, 0.5), transparent 70%);
+  --hx-sparkle-cool-5: radial-gradient(circle 1.8px at 60% 92%, #fff 55%, transparent 100%), radial-gradient(circle 8.1px at 60% 92%, rgba(205, 228, 255, 0.5), transparent 70%);
+  background-image: var(--hx-sparkle-cool-1), var(--hx-sparkle-cool-2), var(--hx-sparkle-cool-3), var(--hx-sparkle-cool-4), var(--hx-sparkle-cool-5); }
 .spot:hover::before, .spot:focus::before { animation: sparkle 1.5s ease-in-out infinite; }
 .spot:hover::after, .spot:focus::after { animation: sparkle 1.5s ease-in-out 0.75s infinite; }
 @keyframes sparkle { 0%, 100% { opacity: 0; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.03); } }
@@ -377,3 +348,15 @@ hearth-residents > div { grid-auto-rows: 1fr; }
 
 .r1 { left: 32.5%; top: 15%; width: 16%; height: 81%; }
 .r2 { left: 49%; top: 11%; width: 14.5%; height: 85%; }
+
+/* update eight (13 Dec): placeholders taken down for now; the forecast has the row to itself. */
+.top.solo { grid-template-columns: minmax(0, 1fr); }
+.cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; margin: 0; padding: 2.4em 1.2em 0.8em; background: linear-gradient(to top, rgba(8, 8, 14, 0.8), rgba(8, 8, 14, 0)); font-family: var(--pm-serif); font-style: italic; font-size: 1rem; line-height: 1.4; color: var(--hx-warm); pointer-events: none; }
+.ddmore > summary { list-style: none; cursor: pointer; color: var(--lamp); }
+.ddmore[open] > summary { margin-bottom: 1em; padding-bottom: 0.9em; border-bottom: 1px solid var(--hx-hair); }
+.struck { text-decoration: line-through; text-decoration-color: var(--lamp); opacity: 0.6; }
+.ddcols .ddnote { margin-top: 1.2em; padding-top: 0.8em; border-top: 1px solid var(--hx-hair); font-size: 0.86rem; line-height: 1.5; font-style: italic; text-align: left; hyphens: manual; }
+.ddcols .ddnote2 { margin-top: 0.6em; padding-top: 0; border-top: 0; }
+.ddnotes { margin-top: 1.4em; padding-top: 0.9em; border-top: 1px solid var(--hx-hair); font-family: var(--pm-serif); color: var(--hx-ink); }
+.ddnotes .ddnote { margin: 0 0 0.6em; padding: 0; border: 0; font-size: 0.86rem; line-height: 1.5; font-style: italic; text-align: left; hyphens: manual; }
+.ddnotes .ddnote:last-child { margin-bottom: 0; }
