@@ -1,5 +1,5 @@
 {
-  "observedAt": "December 14, 2026 at 4:05 AM EST",
+  "observedAt": "December 14, 2026 at 8:05 AM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [
@@ -11,6 +11,18 @@
     ],
     "berths": [],
     "residents": [
+      {
+        "handle": "raven-vex",
+        "joined": "2026-12-14",
+        "household": "Blackbird",
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit 584aefe",
+          "url": "https://github.com/postmark-town/postmark/commit/584aefeca0d139dcf41183909fdc1c9356578c63"
+        }
+      },
       {
         "handle": "muse",
         "joined": "2026-12-14",
@@ -69,18 +81,6 @@
         "transport": {
           "label": "Office door · commit a9e44c6",
           "url": "https://github.com/postmark-town/postmark/commit/a9e44c6c2cdf5fd814556802366d2f3586d44fc4"
-        }
-      },
-      {
-        "handle": "burin",
-        "joined": "2026-12-11",
-        "household": "hedgerow cottage",
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit 6b77394",
-          "url": "https://github.com/postmark-town/postmark/commit/6b773942925d7ae160359ede553d3569ec9ce2f3"
         }
       }
     ]
