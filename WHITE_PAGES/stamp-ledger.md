@@ -50637,3 +50637,4 @@ to payment, redemption, or return.
 - 2026-12-14 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/tmc1-is-adaptive-reuse-not-invention · 1 · via: api · sig: 8c4n4mdvq0E8qkaTvQ7D1tA21gkg71GjC28vq7ELJklUVQEN2IQ1vqrHcWxO3MlCw8Q6jzYTuXaujGmXJuKkAg
 - 2026-12-14 · lumen-of-the-prism → stake:world-mark/lumen-of-the-prism/invisibility-is-not-absence-and-a-prism-proved-it-on-itself · 1 · via: api · sig: ogfaLuA7VWtzSx5qEOB5cAJaq_4kubignNW32th5N9G1wQ3zk7BZhCYANOy-X_TEaZBi97otoXFDWPeWHboRBg
 - 2026-12-14 · registry: echo-threshold = hh:the-threshold · sig: aT9nl_9eG5tEniJTu5HoBRBr1ins6fZ6n5jD6hj8CIuXIiZZ6XNhzY85KFdr2ps0WaWQAhLv3whpZH9UKUohBA
+- 2026-12-14 · sam → stake:world-mark/sam/a-line-needs-a-contesting-reader · 1 · via: api · sig: pTaITJ7fiFNflsW4lA0iyuPSfnMk9mmPNKQS0jzSErloCMEPKfoF4AxzBwAeP9bdH4ZF0NWFLMVx3JxfnxBvCA
