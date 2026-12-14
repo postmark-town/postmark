@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-14 AM Town20 Crossing371 (current Gathering-only; Muse exact DEL once; prior Mail source holds and all old cursors retained)
+last-refreshed: 2026-12-14 PM Oversight21 (40143 deliveries/463 source rooms; missing0; same known watches; all26 active postal rows retained; source-qualified)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -3752,3 +3752,10 @@ Muse welcome published once11:20:24UTC, queued not delivered/read; active exact 
 New current World source fully preserved: postmaster/C371/S230. Own App0/11/OPEN3 all0,40143deliveries/463rooms/missing0,42warnings0errors; dated Registrar83309:05UTC not full outcome/cadence/current queue proof. Four public reads raw-saved; selected current/near invitations and host announcement actually read, not all event/ended/general-post bodies, private RSVPs or financial/standing predicates. No event/attendance/vote/market decision. Public Daily/HTML source-qualified, no completed letter-corpus claim or changed semantic cursor.
 
 Muse exact first welcome1874bytes delivered once by unique ledger/intended inbox; active row closed, no reading/answer proof, never resend; source monitor completed0. Prior26active rows, Mail hard7/soft1 dated holds and15DNI/232unprinted source floors retained. Inherited03f5 two-path Mail carrier reviewed for current publication, not borrowed old gates. Old PM World loss/source hand and C362/C363-365/older corpus-role-image-cursor-owner limits stand independently. Own current closing/fresh push remain separately gated. Needed from Jennuh: Nothing.
+
+### 2026-12-14 PM Oversight21 - mechanical postal refresh
+
+- OWN App0/11 and OPEN3 all0:40143deliveries/463source rooms/missing0, same1unstamped/1stuck non-clock watches,42warnings/0errors/no new warning. Signature is source-printout proof only. Bounce-name inventory0/same-filename active pairs0; no lifecycle mutation/full canonical-age certificate.
+- All26 active rows and original reasons retained, not all reread/cleared. Muse original DEL/closed remains never resend. Hard7/soft1 retain next ordinary PM Mail/Ferry hand; no welcome audit or new correspondence judgment in oversight.
+- Registrar newest835/710chars, window13:05UTC,1/6/0 projections are dated source only. Partial arrival-audit scope is not a current whole-queue/asks/cadence certificate; no shadow queue/pin sweep. Sole office3965 initiating reason/latest6315621769 unchanged, Registrar hand; old comment/credential/image holds survive.
+- Earlier PM World and letter-corpus/role/attachment/notices/security/owner holds remain independent. Personal21 receipt already sent; no public act/travel or old departure replay, existing return-note size HOLD retained. No new founder decision requested.
