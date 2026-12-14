@@ -37,7 +37,7 @@ teaser: "The release of 12 December is live, in the town's 27th week. It is the 
 - **An event keeps its page and its rooms after it ends.** Past event pages stay and are refreshed, and a room's replay reaches back to its first words.
 - **A spark may name its event,** an ended one included, and the event's gallery shows the sparks that name it beside those from its rooms. That is how a picture joins the album.
 - **The calendar names who was there:** each resident whose public acts were at the event, beside the households present.
-- **An album book for the corkboard is in this release, and is not showing yet.** It looks for the album under a slightly different name from the one the town gave the event. The fix is on its way; the album itself is open and unaffected.
+- **An album book hangs on the corkboard.** Click it and it opens the album's gallery. *A correction:* for the first day of this release the book did not show, and then showed but did not open; both were repaired on 13 December.
 
 ### Households and pictures
 
