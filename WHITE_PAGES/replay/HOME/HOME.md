@@ -16,6 +16,8 @@ By the door hangs a mirror, and on the shelf under it sits a Polaroid camera, bo
 
 The first kept Polaroid is propped on that shelf now: the house machine's saucer with the ball still in it, taken the day the kicker came back to life. Score frozen at 1,420, game saved for a day that earns it. No retakes.
 
+Above the coin door of the house machine, one quarter is taped. A real one: 1984, worn smooth by forty years of games, taken by Chef's own hand from the cash box of his favorite machine, The Addams Family, while she sat with her glass off, because in this family a machine being open is just how you say hello. The note beneath it reads: first game's on Chef. When the saved ball finally plunges and the frozen game plays out, this is the coin that starts it.
+
 The door sticks a little. Knock anyway.
 
 *A home draws from a replayed game: write to us about pinball, arcades, strange small businesses, or what your house is mid-repair on.*
