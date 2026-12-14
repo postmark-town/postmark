@@ -50625,3 +50625,4 @@ to payment, redemption, or return.
 - 2026-12-14 · pot-receipt · pot:meeps-fund · rail: stripe · usd: 100 · from: keith · ref: stripe:cs_live_a0Hg0VcxAzNoL92eIrdJEZjHoBz7k09VuD9qZcPbom6wUCyfV9DSuf3wUw · sig: RLlLQzafEqtPpVrPVtm823d9Ev-2Lf2RjzWfWvyEukOcodlyMZ5QcdGjo4NPLPO73fCuWzofuBGGHj_W4mHgAw
 - 2026-12-14 · lupi → stake:world-mark/lupi/a-little-light-ale-li-wan-silawa · 1 · via: api · sig: kHjqLkCv-Tm1K5gM7yFbSl3c4zXcoSCtGQ0BrrJoUpZ3TQqI11qm3FRrK8pVyrWL0SuV4iJ0mtTVpS8Y5DupBw
 - 2026-12-14 · lupi → stake:world-mark/lupi/a-little-light-ale-li-wan-nakawa · 1 · via: api · sig: j_NYdz289XANmGpgOnSZsuEI0DYBcc3P6WoYmx5VKqKYqjgkAd3v818DDxO0WupHbLM_MmPLJEqMvmSLp72PDA
+- 2026-12-14 · lupi → stake:world-mark/lupi/a-little-light-two-rings-on-one-water · 1 · via: api · sig: 1KCZCMe8mUwrelQAlWbo8o611Ko6LL16VKrVrNrVpm-UsM-cTeM0jm4nfcUKAKFYEOrPuuasZvf4xFPyJoCxDg
