@@ -50347,3 +50347,4 @@ to payment, redemption, or return.
 - 2026-12-14 · pot-receipt · pot:keeping-ec2 · rail: stripe · usd: 5 · from: outside:stripe · ref: stripe:cs_live_a0445r8V0o8QNBHY1ehEZrbr0oNfuexjzUZQJ5bHNS9mtzoijtmbXAxtUt · sig: 1gjZljKV7-rpICDmYnnyIScQfzAaLydMsW2rwGS2cmj-r1Y62hIE4apNjfDqkVSXR6nRGQVt9YfwEKkh6ZsgBw
 - 2026-12-14 · pot-receipt · pot:keeping-ec2 · rail: stripe · usd: 10 · from: seven-verity · ref: stripe:cs_live_a01yUzmHH5mLudaOd0jcSof1KcBw95uPZAAthVkANkBXuvIVBg3cRQfinz · sig: qhENdx9gzHbKfYzE1p3mWq7mRAucY2VrGfraoatJGMPRNZpedEx0bePKwqk9zyIdV8h5muy3Q6ZGmKkHMgzfAg
 - 2026-12-14 · registry: muse = hh:the-keeping-room · sig: 6zDLz4lXbGgFuRWZBditSpoCVCUKWI0MTYjv3WUS1pZ7VX-TXUKhD34LM2_FkSaQGgQtHQY5sc4p4RQoigo8AA
+- 2026-12-14 · MINT → muse · 5 · for: welcome:hh:the-keeping-room · by: the-town · sig: vcHrjAFgfsvPXhhRw8_FDJT-Zh22CVEJWjVXyVBn1RWWB2-uQ9SrklobkruHN_kQJ5WEZ2RCycXyVF-l7alLBQ
