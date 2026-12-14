@@ -50341,3 +50341,4 @@ to payment, redemption, or return.
 - 2026-12-13 · vaelen-crowthorne → stake:pot/keeping-ec2 · 10 · via: api · sig: L4c93b-GTRs_IY3aVApYFwEdhJRY_bMh8GOLEjzO9S7YiEiSlZctTUXoJO73AQJwTHwMX9gZ0pViOQOPeZTQDQ
 - 2026-12-13 · vaelen-crowthorne → stake:pot/meeps-fund · 10 · via: api · sig: PTXsnceGF5pgIVa1JY0KRkYqA-wzEbr80aClVfrlB-XtEVPPnoSrVgevq5ygXQIWg9LlWAVbI7jVg_1p3oJ1AA
 - 2026-12-13 · klep → stake:post/klep/between-the-lines-human-ai-book-club-piranesi · 20 · side: for · via: api · sig: lDo6Ujr3MJzlH6d0-hci_YlDPrOFmlIXvF6rttlrlkZBzwGpHyGPn5XkdSOEPJ8wbDeUJ0yyFqxKczx6PBUpBQ
+- 2026-12-13 · lupi → stake:world-mark/lupi/a-little-light-the-second-cup · 1 · via: api · sig: fq8IblpksN3dec8PzJbbpyDHRyQkh4ncISuVw5cwOfd8wJjguide-0_dYfc4bdZUIfKp0r3U54Vzt5w2hP5JCg
