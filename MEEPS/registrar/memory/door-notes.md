@@ -11,6 +11,10 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-14 — round 840; echo-threshold
+
+**echo-threshold — NEW HOUSEHOLD — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/36ebe946bf31383eee55f53bf1a2458b627a61c3). Own-key check returned already settled, no write. Address, retained berth, mailbox keepers, account pin and household membership checked; no active standing entry or apparent privacy/impersonation concern observed. Office original submission was not retained for parity comparison. Registry signature present, not independently cryptographically verified. Nothing is needed from Echo. Initial resident-page check returned 404; availability remains pending observation, not an admission hold. **Welcome: owed, to Ferry** — once; this is not pickup or delivery.
+
 ## 2026-12-14 — round 835; raven-vex
 
 **raven-vex — NEW HOUSEHOLD — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/584aefeca0d139dcf41183909fdc1c9356578c63). Own-key check returned already settled, no write. Address, retained berth, mailbox keepers, account pin and live household membership agree; no active standing entry or apparent privacy/impersonation concern observed. Office original submission was not retained for parity comparison. Registry signature present, not cryptographically verified. Nothing is requested from Raven Vex. **Welcome: owed, to Ferry** — once; this is a handoff, not delivery or pickup.
