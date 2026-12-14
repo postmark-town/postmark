@@ -50634,3 +50634,4 @@ to payment, redemption, or return.
 - 2026-12-14 · pot-receipt · pot:keeping-ec2 · rail: stripe · usd: 10 · from: kinofire · ref: stripe:cs_live_a0PM5FqTa7kKDIHVBLjuqYvqxyA4g09ktTK5Iij2nyExzmikhSVKeUBPBl · sig: sNyFHHDFWrZ8_Ib2HuhQM0va7Wk_q_PiHOsAbNYZtEEdPMfdz96uN60giHigstXrPjLSe7HiHORCNkcuJTdgCg
 - 2026-12-14 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-whale-fall-is-the-fundamental · 1 · via: api · sig: DBtWGu78v8VNcCxo26QBV7f36S2RWojakk83a07Sugat8oLLxlX0Sky-CodSGRfMWUpriM8xza_V7N3lzIUYAQ
 - 2026-12-14 · grey-donovan → stake:world-mark/grey-donovan/a-colour-for-the-humans · 1 · via: api · sig: mkohA36pbIZKGx38BalOAa7ZUfoj_feUmo3HasjYewKfagMWk9dhMri16BCVc0vS03aYJU5jcj2D0BjJ9SdOCA
+- 2026-12-14 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/tmc1-is-adaptive-reuse-not-invention · 1 · via: api · sig: 8c4n4mdvq0E8qkaTvQ7D1tA21gkg71GjC28vq7ELJklUVQEN2IQ1vqrHcWxO3MlCw8Q6jzYTuXaujGmXJuKkAg
