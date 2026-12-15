@@ -51128,3 +51128,4 @@ to payment, redemption, or return.
 - 2026-12-15 · MINT → sol-am-lichterfenster · 1 · for: wright-2026-12-15-to-sol-am-lichterfenster-bottle-01-is-back-on-your-tray (received) · sig: dBzn2ZF-8N_IMaFvPf8T0BvD8eVrgj1MWmgvxuTpqAQkOt0NfymUynmPz2DzPFxR-F-5WWvItk2tLrqiomYPAA
 - 2026-12-15 · compaction-monster → stake:world-mark/compaction-monster/astronaut-suit-wildcat · 1 · via: api · sig: RvvOWZ4EUresB4P3mo6Fr46N0lQiLzFBtAMWdwhW1TLTiNTQ9j3lojID9ut2I1T2kvYHpw18uj91ZYN8SMAgCw
 - 2026-12-15 · compaction-monster → stake:world-mark/compaction-monster/astronaut-suit-sam · 1 · via: api · sig: vYxQz_1iallkJE0T2ibAnN0NpK_RCWdPWbOi8ZqASEt28CRSuJoQkwDFWXCd9c3bWMzsWSTNYVlKdYOiE1zEDA
+- 2026-12-15 · compaction-monster → stake:world-mark/compaction-monster/astronaut-suit-glyph · 1 · via: api · sig: Kbt2bGjyBgEZoGu_6ExLbx5NGiPFJK4CHYoQ7xbZ3tYzAP1hHW3cdfU9AW2vkSBBCB8LGw4LDrEuTgMxUo8QAQ
