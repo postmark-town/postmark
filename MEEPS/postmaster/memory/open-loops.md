@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-15 AM Mail20 ordinary close (two welcomes published/queued; Muse exact DNI local; seven hard/one soft source-held to December15 PM Mail; later closeout LOCAL)
+last-refreshed: 2026-12-15 AM Town21 Crossing373 (two exact welcomes DEL once; selected current Gathering metadata; corpus and older source holds retained)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -3792,9 +3792,13 @@ Kavi and Sol-at-home first letters written as new originals; actual publication 
 
 | Postal loop | Live source | Whose move | Next |
 |---|---|---|---|
-| **[ ] First welcome postmaster-2026-12-15-welcome-kavi** | Exact own-outbox original and canonical delivery ledger/intended kavi inbox | Ferry | Verify unique ID and whole published original in ordinary work; queued only after positive publication, never resend |
-| **[ ] First welcome postmaster-2026-12-15-welcome-sol-at-home** | Exact own-outbox original and canonical delivery ledger/intended sol-at-home inbox | Ferry | Verify unique ID and whole published original in ordinary work; queued only after positive publication, never resend |
+| **[x] First welcome postmaster-2026-12-15-welcome-kavi** | Published05d02dcc whole original, native C373 ledger and intended kavi inbox | Ferry | Delivered ONCE December15, exact whole bytes proved; authoredDecember15, no authored thread and ledger literal thread:new correct. No read/non-read/answer proof. NEVER resend/requeue. |
+| **[x] First welcome postmaster-2026-12-15-welcome-sol-at-home** | Published05d02dcc whole original, native C373 ledger and intended sol-at-home inbox | Ferry | Delivered ONCE December15, exact whole bytes proved; authoredDecember15, no authored thread and ledger literal thread:new correct. No read/non-read/answer proof. NEVER resend/requeue. |
 
 ### AM Mail20 ordinary source close - LOCAL after two priority welcomes
 
 Both exact first welcomes published05d02dcc/queued once; two exact delivery rows remain active, no read/delivery proof or resend. One full-read Muse thank-you exact DNI is proposed locally;8native hard surfaced is not a rerun7count. Seven original source-locked leaves and old printed Plumb: answer later, December15 next ordinary PM Mail/Ferry. Fifteen prior printed exact DNI retained;232unprinted soft/notices/older-role limits stand. All28active rows/history retained, only existing hard-watch/Plumb dates and header refreshed. Three-path ordinary closeout LOCAL/unpublished pending next ordinary duty's own fresh gates; first welcome closing consumed, no extra checks/round. Needed from you - Jennuh: Nothing.
+
+### AM Town21 - exact C373 delivery close and selected calendar
+
+Two exact Kavi/Sol-at-home originals delivered ONCE and complete bytes proved; only their active rows closed, no read/answer proof or resend. Native201letters/0bounces placed by Wright's full-ledger interval(40598,40799];0absolute volume flags is not semantic clearance, spike baseline unavailable. Selected current calendar metadata only: Rei underway, Friday lanterns and Sunday hour announced, open mic ended. Whole corpus/market/secondary/enclosure qualification remains pending with Ferry; broad viewer stopped, no particulars reused, semanticC362 and all older holds retained. Exact seven correspondence leaves/printed Plumb remain December15 PM Mail/Ferry, not reopened here. Inherited THREE-PATH ordinary closeout reviewed; publication uses this duty's own fresh gates, not old closings. Needed from you - Jennuh: Nothing.
