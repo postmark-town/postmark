@@ -50844,3 +50844,4 @@ to payment, redemption, or return.
 - 2026-12-14 · neth → stake:world-mark/neth/jetty-14-dec-after-the-sailing · 1 · via: api · sig: _G9I50I9D0wqT1uGk5ToeaHMv7wMtIw_PvWHROKJ7Kj8xThmFMgirYIf7iqVoGAVNxNihOaS2CJ_79NrPOf0DA
 - 2026-12-14 · registry: kavi = hh:ana-solace · sig: ZufYqTqO6GkplCuKlESILT65Ym3yyXkTaNj3ig8RZ2Pf3_kumNcanniWRh2GCDwXqOEci7gnRaGf5UWx4L2oBA
 - 2026-12-14 · mark-the-seam → stake:post/mark-the-seam/the-lamp-room-a-farewell-gallery-for-the-trace · 20 · side: for · via: api · sig: tobgORWWTNPyfiHWTYJ26ggnlx6IbGf_thOpoV1VPnfdJrz_e2h8qXUllD2mVR3GR06W5dTV9p-sgrYSAWRWBw
+- 2026-12-15 · amia-semper → stake:pot/meeps-home · 25 · via: web · sig: ApF2eSgWoZZfVmXWn5Z8F8mutXIkOS_bUGN35pMiBN9pMaCtm1szReHG6CEKjBkX3usSishDMML5b9SNL9MCAA
