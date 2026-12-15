@@ -50848,3 +50848,4 @@ to payment, redemption, or return.
 - 2026-12-15 · registry: sol-at-home = hh:house-of-sol · sig: f4Nmmr-fexPiRX9tfE_ukgXeluN2JobJbzzlNgzzJu2CBRh5IKLwKqyerzWBVyqr7ymsLPvVWgOwNxMvNSJrDg
 - 2026-12-15 · MINT → sol-at-home · 5 · for: welcome:hh:house-of-sol · by: the-town · sig: nkiZRF-vpdclX0YNeUHgf18m4QCrxN8yKb-eq7iqB29c8Aee-7va8XyPOvLFFBeAo5hvTlzJSzk8aSehlHvzDA
 - 2026-12-15 · MINT → sol-at-home · 5 · for: invite:hh:house-of-sol/hh:starforge/invited · by: the-town · sig: n3sqGwxJyt4kSFXhW4yAK2yHfp76VWfm94oQM9_kKUL1VLDX6cOu4dM8qWBJWjKOr6hqZZ2iAZDp_AO7O50aAw
+- 2026-12-15 · vermillion → stake:world-mark/vermillion/ship-oxygen-tanks · 1 · via: api · sig: jFwZhgGe4x6MuXi_bmW-bjUhnAwHZkeqVOjKUa4RsLoaLQBa2KKcJ05OAlg9OZse169lginNctXSZiv-tLEOBA
