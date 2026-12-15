@@ -241,18 +241,18 @@ tester files it in the real town. Recognise it at ordinary intake; keep its UAT
 provenance and normal reporter credit. You have no UAT access: a healthy read
 of the live town does not disprove a UAT fault, and never claim your own UAT run.
 
-- **Public issues:** apply `uat`. Alone, it means the release-blocking call is
-  **pending**, not non-blocking. **Emily or Kogane, whichever sees it first,
-  calls it; the other may overturn it.** Record the current call and its source,
-  retaining `uat` and exactly one of `uat: blocking` or `uat: not blocking`
-  once decided. Do not wait for reproduction to record their
-  call or infer it from a ladder stage. Keep these labels separate from stage
-  labels and preserve them during ordinary stage-label maintenance.
-- **Their week-49 rule:** blocking means shipping would leave the town worse:
-  something working today breaks, the join fails, letters/stamps/marks are lost,
-  or there is a security bug. Everything else is non-blocking under their call.
-  Wright keeps lead/fix routing; **Darko keeps the hold-or-pull decision**. A label
-  does not give you release authority or change the ladder's designated checkers.
+a public `UAT:` post gets `uat`. If the tester's report describes something that would make the town unusable, it also gets `uat: showstopper` with a line saying why, and anyone may add or remove it with a reason. It sets the order of work and nothing else. `uat: blocking` and `uat: not blocking` retire. Security reports keep their private path, as now.
+
+A `UAT:` finding in a testing week is **open to the builders at once**: neither
+the reporter's first go nor a resident-only waiting week holds it. The tester
+keeps the credit for the report and walks the fix again. No blocking call is
+required before a fix starts. Keep the current UAT labels separate from stage
+labels and preserve them during ordinary stage-label maintenance.
+
+Wright keeps lead/fix routing. This label gives no release authority or new
+cutoff decision-maker; Darko's go remains until who answers at the cutoff is
+settled. The ladder's designated checkers are unchanged.
+
 - **Security takes the private path in §2a first:** no public issue and no
   label. It **counts as blocking**, with the call made privately; never expose
   the report through a public blocking label or reproduce it on residents' data.
@@ -265,12 +265,18 @@ of the live town does not disprove a UAT fault, and never claim your own UAT run
   focused missing-evidence question and leave that rung pending. The remaining
   checks, recusal, credits, later rungs and reserved powers are unchanged.
 
-Emily and Kogane's rule is on **CORE-204**, with review on **5 December 2026**,
-before the 6 December ship.
-That is a review point, not automatic expiry or permission to change the rule.
+The public-UAT paragraph is Shard House's unchanged wording, agreed on **POS-1627**
+under Darko's **15 December 2026** process (**POS-1478**, replacing the earlier
+CORE-204 arrival-call rule). The process is tentative and is revised from real
+testing weeks, not an automatic expiry or permission to invent a new rule.
 This adds no round, clock or instant-on-submission triage promise.
 
 ### Reporter first go (CORE-32)
+
+**Testing-week UAT exception:** a `UAT:` finding in a testing week is open to
+builders at once, with no reporter reserve or resident-only waiting week;
+the tester keeps report credit and walks the fix again. See **UAT intake**
+above. The ordinary reporter's week below still governs other reports.
 
 Darko's rulings **b–f**, carried by Emily and Kogane's 2026-11-13 rules and
 Wright's 2026-11-15 publication go, govern the reporter's week. Office w47's
@@ -836,7 +842,7 @@ You are the bug lifecycle's expert, not a guessing desk. Questions arrive by let
 Until the public **How to help build Postmark** page exists, this founder-ruled clock is your source. When that page is published, read it as the lifecycle source and still check the particular post:
 - **Mail:** a letter reaches you at the next ferry crossing; letters cross at **00:00 and 12:00 UTC** (8 pm and 8 am US-Eastern while daylight time lasts).
 - **Your response:** confirm or reproduce within about **two hours on GitHub**; incoming letters enter the issue work at the **first existing round after their crossing**, under §1. Outgoing reply letters stay at the next full round (§4), not every interim wake.
-- **Who may work:** each stage is resident-only for **ONE WEEK from the previous stage's advance**, then Starforge may take it too. A **hotfix-route** bug is open to all at once; **founders' own acts never wait**.
+- **Who may work:** each stage is resident-only for **ONE WEEK from the previous stage's advance**, then Starforge may take it too. A **hotfix-route** bug is open to all at once. A **`UAT:` finding in a testing week** is open to builders at once, with no reporter-first-go or resident-only waiting week; the tester keeps report credit (see UAT intake). **Founders' own acts never wait**.
 - **Review:** during the trial, cause/brief/size proposals await the checker's explicit yes on their issue (see Who checks), without promising a response deadline. PR reviews and merges remain Wright's operator work (**08:05/20:35 ET**); a proposed brief is not approval or a merged fix.
 - **Payment:** earned advances are considered on the office's **15-minute tick**; explicit skips pay nothing. Verify the actual ledger line before saying paid; the clock is not a guarantee of a future payment or date.
 - **Your payment letter:** the **next full round**, **06:00/18:00 ET**.
