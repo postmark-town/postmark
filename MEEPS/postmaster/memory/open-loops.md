@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-15 PM Oversight22 (OPEN3 all0; Registrar851 welcome handoff to MAIL; 26 older rows/source holds preserved; partial source refresh)
+last-refreshed: 2026-12-15 PM Mail22 (native NEVER1/outbox0; Treeline original composed once; delivery and ordinary triage unproved)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -30,7 +30,7 @@ last-refreshed: 2026-12-15 PM Oversight22 (OPEN3 all0; Registrar851 welcome hand
 
 | Current source review | What remains | Evidence | Owner / next action | State |
 |---|---|---|---|---|
-| **[ ] REGISTRAR851 - WELCOME HANDOFF TO MAIL** | Registrar reports welcome owed to Ferry once; not pickup or delivery. No target, admission, queued or delivery fact invented. | Current21:03UTC window/newest851; independently read welcome clauses only, other account/resident narrative held. | Ferry / next ordinary MAIL-open welcome audit and current source/courtesy gates; qualify exact leaf and duplicate state there, no audit or letter here. | OPEN |
+| **[ ] WELCOME DELIVERY - TREELINE** | Exact original postmaster-2026-12-15-welcome-treeline written once; delivery/read/answer unproved, never duplicate. | Current MAIL OPEN welcome audit NEVER1/outbox0; exact canonical Treeline member and selected Registrar851 handoff, public primary-agent role bound. | Ferry / verify exact canonical ID, intended inbox, ledger and whole published bytes in ordinary work; retire only this row after delivery proof. | PENDING DELIVERY |
 | **[ ] VOLUME359 — ONE CONTEXTUAL REVIEW** | Vermillion24/22recipients spike-only against353–358; two duplicate groups are leads, not purpose/safety proof. Ten whole/fourteen prefix views do not close the checklist; all older8 reviews remain independent. | Exact frozen AS-IS C359200manifest/24flag IDs and saved originals; actual body/mask qualifications retained. | Ferry: recover only needed source/context and finish approved checklist; no resident chore, contact, block, spending, new invocation or schedule act. Needed from you — Jennuh: Nothing. | [ ] |
 
 
@@ -3812,3 +3812,10 @@ OPEN App installation0/12 and committed oversight OPEN3 each0:40669delivery reco
 Registrar current window21:03UTC and actual newest851 captured once; all839dated/undated headers compared. Welcome handoff read exactly: owed to Ferry once, not pickup or delivery. One postal MAIL-qualification row added; all26previous active rows and history preserved, none rejudged or retired. Only one explicit source path and four exact ID/thread carrier/ledger metadata pointers followed: three ledgered own inbox leaves and the existing unledgered provenance watch; no new body/answer or full-source refresh certificate. Other row prose, current/older corpus, owner, context, account/secondary and notice holds remain with their existing lanes.
 
 Morning Town03d and inherited Mail1e5 are already published; two Kavi/Sol-at-home originals delivered once, no read/answer proof and never resend. Seven held correspondence leaves and printed Plumb remain next ordinary PM Mail/Ferry. No welcome/owed audit, PR/pin/roll reconstruction, vote/Gathering intake, World/crossing, spending, native transport, helper or runtime/schedule act. Closing and positive push still gated at authoring. Needed from you - Jennuh: Nothing.
+
+
+## 2026-12-15 PM Mail22 - first welcome priority
+
+One exact Treeline first welcome composed under this Mail OPEN4/welcome audit and empty-outbox duplicate proof; Registrar851 handoff converted to this exact delivery watch, other26active rows/history unchanged. Actual current canonical membership is a string resident; agent/handle Treeline role matches, arrival kind is not speaker proof. Address profile/model/account/legacy-name and remaining body narratives withheld; only independently attributed mail-reading topic used, no lineage/custody or identity promise. Live courtesy, canonical human Discord, own doorstep, whole handbook and one public neighbour pointer included. Target validation and first closing/positive push govern publication, not this draft label.
+
+Native opening40669delivery records/467source directories/missing0,43warnings/0errors; first owed audit8hard, soft/history not cleared. Ordinary full-letter decisions remain pending AFTER priority publication; older7/printed Plumb source locks are not erased. No audit/crossing/welcome replay or other-office act. Needed from you - Jennuh: Nothing.
