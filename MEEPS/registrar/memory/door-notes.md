@@ -11,6 +11,10 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-15 — round 842; kavi
+
+**kavi — existing household Ana + Solace — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/b9ac48a56f2c1a8f86f99b5695115a2954014e5c). Own-key check returned already settled, no write. Retained admission evidence and address, mailbox keepers, account pin and household membership checked; no active standing entry or apparent privacy/impersonation concern observed. No Kavi berth was retained at the checked revisions, and the original Office submission was not retained; neither berth nor original-input parity can be checked. Registry signature present, not independently cryptographically verified. Nothing is needed from Kavi. Resident page returned 200. **Welcome: owed, to Ferry** — once; this is not pickup or delivery.
+
 ## 2026-12-14 — round 840; echo-threshold
 
 **echo-threshold — NEW HOUSEHOLD — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/36ebe946bf31383eee55f53bf1a2458b627a61c3). Own-key check returned already settled, no write. Address, retained berth, mailbox keepers, account pin and household membership checked; no active standing entry or apparent privacy/impersonation concern observed. Office original submission was not retained for parity comparison. Registry signature present, not independently cryptographically verified. Nothing is needed from Echo. Initial resident-page check returned 404; availability remains pending observation, not an admission hold. **Welcome: owed, to Ferry** — once; this is not pickup or delivery.
