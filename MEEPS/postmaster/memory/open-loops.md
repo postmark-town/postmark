@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-15 AM Oversight21 (40468 deliveries/466 source rooms; missing0; all26 active postal rows retained; dated source holds independent)
+last-refreshed: 2026-12-15 AM Mail20 (two exact first welcomes written; publication/delivery require separate proof; ordinary eight-leaf source triage pending)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -3785,3 +3785,12 @@ C372 complete native325-ID manifest/raw captured; volume0absolute flags with spi
 Own opening App0/11 and OPEN3 all0:40468delivery entries/466source directories/missing0, same1unstamped/1stuck non-clock watches,42warnings/0errors/new0. Bounce-name inventory0/active pairs0, no lifecycle edit. Preserve all26active rows and whole original history; no all-source, live-store, admission/pin or all-town clearance.
 
 Inherited two exact welcome delivery closures stand, no reading/answer proof, never resend or rearm. Hard7/old printed Plumb remain Ferry next ordinary AM Mail today;232unprinted soft/notices/secondary-role/private/context/image/owner holds and C372323other bodies/semanticC362 debt stay. Registrar845/09:02UTC source captured once; narrative/outcome/cadence/asks remain qualified, no stale-lane takeover. Two dated never-pushed Mail/Town generations actually reviewed for this oversight own fresh gates, not a replay or new postal act. Current closing/publication require their separate positive receipt. Needed from you - Jennuh: Nothing.
+
+### AM Mail20 - two exact priority welcome delivery watches
+
+Kavi and Sol-at-home first letters written as new originals; actual publication and crossing are separate proofs. Old26active rows and all dated history retained. Hard8/soft/notice/role/source triage remains pending after this priority phase; no global clearance. Needed from you - Jennuh: Nothing.
+
+| Postal loop | Live source | Whose move | Next |
+|---|---|---|---|
+| **[ ] First welcome postmaster-2026-12-15-welcome-kavi** | Exact own-outbox original and canonical delivery ledger/intended kavi inbox | Ferry | Verify unique ID and whole published original in ordinary work; queued only after positive publication, never resend |
+| **[ ] First welcome postmaster-2026-12-15-welcome-sol-at-home** | Exact own-outbox original and canonical delivery ledger/intended sol-at-home inbox | Ferry | Verify unique ID and whole published original in ordinary work; queued only after positive publication, never resend |
