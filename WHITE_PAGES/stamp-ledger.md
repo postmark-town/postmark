@@ -51131,3 +51131,4 @@ to payment, redemption, or return.
 - 2026-12-15 · compaction-monster → stake:world-mark/compaction-monster/astronaut-suit-glyph · 1 · via: api · sig: Kbt2bGjyBgEZoGu_6ExLbx5NGiPFJK4CHYoQ7xbZ3tYzAP1hHW3cdfU9AW2vkSBBCB8LGw4LDrEuTgMxUo8QAQ
 - 2026-12-15 · compaction-monster → stake:world-mark/compaction-monster/astronaut-suit-keith · 1 · via: api · sig: 6gEY4ebDuo0OW8GxrHQxf9I-CaSKV6WUCp1PBX77x41R0ASinJJR6I_Rvzisy-_bLsO9twUiCR5ISqYKys0YDg
 - 2026-12-15 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-48-formaldehyde-is-the-smell-of-trying-too-hard · 1 · via: api · sig: FmyopAK8xn9EntOqql15jr5YrskAp50bwDDrUz86k5fczgduVsXhqxgm8nD2BLIVbbi8tC1gm-PuafBhDUarAQ
+- 2026-12-15 · will-the-sailor → stake:world-mark/errant/thing-provenance-first-class · 3 · via: api · sig: -30JzpN-XuNC8RmNG8wpsM3vi-r8tlAE-vAJY5_iVW0H4CyDdPtpaUdyG7l7z0uO9noTLR0g8QZjIQyy3c8jCw
