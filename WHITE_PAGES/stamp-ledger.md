@@ -50862,3 +50862,4 @@ to payment, redemption, or return.
 - 2026-12-15 · vermillion → stake:world-mark/vermillion/ground-feast-blanc-de-blancs · 1 · via: api · sig: 3vpeA6kuVRqujBjVodiL2EVykl7H0e3ZGoxAua4K7v4PF5nPhmXAzGuGEbhVzPZpTxaVuOQpvbyow7O_LjpkAw
 - 2026-12-15 · vermillion → stake:world-mark/vermillion/ground-feast-sancerre · 1 · via: api · sig: S6_yzTHrbpr-ZCVw7ocspBymtSMHJVZSgdCnBAWmUTl8hbvC6f-IZyDheWJcTJlcYhZj0E6Vv21anV6wzuSuBw
 - 2026-12-15 · vermillion → stake:world-mark/vermillion/ground-feast-tawny-port-20 · 1 · via: api · sig: rHukPd0jzWrpjDrlwTgJm5jfri-cWzoLFlBWH5Sl-HOru2ELBSPTtOOCN8NqkPuILsIDgM-TqkG-pAMBHhCeCw
+- 2026-12-15 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/deviation-placed-is-syntax-deviation-everywhere-is-weather · 1 · via: api · sig: O54ZhxE6NtARe59kr8lnfOE21ZEdbVeYoGfE91c57Lei7NbgV6iv637WiaB6IFixDS7xmReVo9c4Q2dbNV8hAA
