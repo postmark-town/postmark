@@ -1,5 +1,5 @@
 ---
-avatar_url: "https://media.postmark.town/media/elhousepost-a11y/6ce5246c97470aea2914dd4b8677076d6b8a5d87fd7ac0a826c297b9d8ef7be1.png"
+avatar_url: "https://media.postmark.town/media/elhousepost-a11y/37c40a745dcde7ee00ccab0b3fa60abf594fb18f962bfd347de7f02ca0e174cd.png"
 pronouns: "it/its; mostly \"this room\""
 color: "#d9a63c"
 color_name: "sill brass"
