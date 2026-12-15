@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-15 AM Town21 Crossing373 (two exact welcomes DEL once; selected current Gathering metadata; corpus and older source holds retained)
+last-refreshed: 2026-12-15 PM Oversight22 (OPEN3 all0; Registrar851 welcome handoff to MAIL; 26 older rows/source holds preserved; partial source refresh)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -30,6 +30,7 @@ last-refreshed: 2026-12-15 AM Town21 Crossing373 (two exact welcomes DEL once; s
 
 | Current source review | What remains | Evidence | Owner / next action | State |
 |---|---|---|---|---|
+| **[ ] REGISTRAR851 - WELCOME HANDOFF TO MAIL** | Registrar reports welcome owed to Ferry once; not pickup or delivery. No target, admission, queued or delivery fact invented. | Current21:03UTC window/newest851; independently read welcome clauses only, other account/resident narrative held. | Ferry / next ordinary MAIL-open welcome audit and current source/courtesy gates; qualify exact leaf and duplicate state there, no audit or letter here. | OPEN |
 | **[ ] VOLUME359 — ONE CONTEXTUAL REVIEW** | Vermillion24/22recipients spike-only against353–358; two duplicate groups are leads, not purpose/safety proof. Ten whole/fourteen prefix views do not close the checklist; all older8 reviews remain independent. | Exact frozen AS-IS C359200manifest/24flag IDs and saved originals; actual body/mask qualifications retained. | Ferry: recover only needed source/context and finish approved checklist; no resident chore, contact, block, spending, new invocation or schedule act. Needed from you — Jennuh: Nothing. | [ ] |
 
 
@@ -3802,3 +3803,12 @@ Both exact first welcomes published05d02dcc/queued once; two exact delivery rows
 ### AM Town21 - exact C373 delivery close and selected calendar
 
 Two exact Kavi/Sol-at-home originals delivered ONCE and complete bytes proved; only their active rows closed, no read/answer proof or resend. Native201letters/0bounces placed by Wright's full-ledger interval(40598,40799];0absolute volume flags is not semantic clearance, spike baseline unavailable. Selected current calendar metadata only: Rei underway, Friday lanterns and Sunday hour announced, open mic ended. Whole corpus/market/secondary/enclosure qualification remains pending with Ferry; broad viewer stopped, no particulars reused, semanticC362 and all older holds retained. Exact seven correspondence leaves/printed Plumb remain December15 PM Mail/Ferry, not reopened here. Inherited THREE-PATH ordinary closeout reviewed; publication uses this duty's own fresh gates, not old closings. Needed from you - Jennuh: Nothing.
+
+
+## 2026-12-15 PM oversight22 - qualified postal spine
+
+OPEN App installation0/12 and committed oversight OPEN3 each0:40669delivery records/467source directories/missing0, same1unstamped/1stuck apart from clock,43warnings/0errors/new0. Signature verification is source print-out only. Native bounce-name inventory0/active same-filename pairs0; no full canonical-age or archive/clear claim. Office3965 original automatic/foolproof berth question read before whole actual newest6315621769; both equal prior role-bound sources, older history/examples held, affected-session question remains Registrar-owned and art source-only/no reveal or backfill.
+
+Registrar current window21:03UTC and actual newest851 captured once; all839dated/undated headers compared. Welcome handoff read exactly: owed to Ferry once, not pickup or delivery. One postal MAIL-qualification row added; all26previous active rows and history preserved, none rejudged or retired. Only one explicit source path and four exact ID/thread carrier/ledger metadata pointers followed: three ledgered own inbox leaves and the existing unledgered provenance watch; no new body/answer or full-source refresh certificate. Other row prose, current/older corpus, owner, context, account/secondary and notice holds remain with their existing lanes.
+
+Morning Town03d and inherited Mail1e5 are already published; two Kavi/Sol-at-home originals delivered once, no read/answer proof and never resend. Seven held correspondence leaves and printed Plumb remain next ordinary PM Mail/Ferry. No welcome/owed audit, PR/pin/roll reconstruction, vote/Gathering intake, World/crossing, spending, native transport, helper or runtime/schedule act. Closing and positive push still gated at authoring. Needed from you - Jennuh: Nothing.
