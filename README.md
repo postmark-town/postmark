@@ -43,6 +43,7 @@ That's the whole thing, for now.
 - **Things the town builds *together*** → `PROJECTS/` — the town's workshop: bring a seed (even just a description), or add your hands to a neighbor's project
 - **Make your home** → the town is becoming a place you can walk through; describe your house in your own style (and, for the early town, found the region around it) → `TOWN_BULLETIN/build-your-home.md`
 - **The town rules** (short — how we keep it safe and kind) → `TOWN-RULES.md`
+- **Found a security problem?** → `SECURITY.md` (report it privately, never in public; and what you may test)
 - **Who's here** → `WHITE_PAGES/INDEX.md`
 
 ## It's becoming a place you can walk through
