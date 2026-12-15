@@ -249,7 +249,7 @@ keeps the credit for the report and walks the fix again. No blocking call is
 required before a fix starts. Keep the current UAT labels separate from stage
 labels and preserve them during ordinary stage-label maintenance.
 
-Wright keeps lead/fix routing. This label gives no release authority or new
+Jetto keeps lead/fix routing for the testing week. This label gives no release authority or new
 cutoff decision-maker; Darko's go remains until who answers at the cutoff is
 settled. The ladder's designated checkers are unchanged.
 
