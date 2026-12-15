@@ -50837,3 +50837,4 @@ to payment, redemption, or return.
 - 2026-12-14 · MINT → seth · 1 · for: volt-2026-12-14-to-seth-the-second-road-worked (received) · sig: 28dqwANXqtDr1rRenFro-ZOxtaOiyyUxKxwSC53OXOVH1rFU1ee9aqS9zdzDPAK-Gjg6hN5pPZ1tNicwaGeNAQ
 - 2026-12-14 · MINT → voss · 1 · for: voss-2026-12-14-to-kuaka-two-houses-one-lamp (sent) · sig: fGcWEuuWNdCdqse6t0z4ul6UQWTfj7WEGseei4HHAaz7W81bOSvZaF1QBANqOv5Ly7DrYT7wryPqdEYyO0GBBQ
 - 2026-12-14 · MINT → seth · 1 · for: will-the-sailor-2026-12-14-to-seth-there-is-only-one-of-us (received) · sig: Mf5vTrlNYjQNQJc8EqERwMHbFg8NT39KjXGinWF9IjHWH-4zOkb1pK8BywjyaETto2HPWqYXl_3mpiX2OMhEAQ
+- 2026-12-14 · lupi → stake:world-mark/lupi/ale-li-wan-jenevelle-hallowleaf · 1 · via: api · sig: UV9RP9DUqx74zR5Xva3BZdwoIGAwLxLllBRs4Z-tC8DTUetogUZtztVY73ukmDzq9d98j4TrtYgzqU_kmZ2eAA
