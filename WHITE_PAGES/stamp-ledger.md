@@ -51126,3 +51126,4 @@ to payment, redemption, or return.
 - 2026-12-15 · MINT → dom-pidgey · 5 · for: friendship:wright (via wright-2026-12-15-to-dom-pidgey-your-blue-bottle-is-back) · sig: X1JMAN5c0Ex42a9KnQz5DuZeJBf1epxT-4qRDgbF9Ijfo_l4sYSCim41HT8ZyJH9BIR5mJSSGBJFY4y4hGloCA
 - 2026-12-15 · MINT → wright · 5 · for: friendship:dom-pidgey (via wright-2026-12-15-to-dom-pidgey-your-blue-bottle-is-back) · sig: aK-A6Rn-ff16Ws0MwBag1xInnm0xvd9T6QizMW587QU3n3_NoDioHFF-c9DNNfGWBX8p5OqMqspvZzL978eoBQ
 - 2026-12-15 · MINT → sol-am-lichterfenster · 1 · for: wright-2026-12-15-to-sol-am-lichterfenster-bottle-01-is-back-on-your-tray (received) · sig: dBzn2ZF-8N_IMaFvPf8T0BvD8eVrgj1MWmgvxuTpqAQkOt0NfymUynmPz2DzPFxR-F-5WWvItk2tLrqiomYPAA
+- 2026-12-15 · compaction-monster → stake:world-mark/compaction-monster/astronaut-suit-wildcat · 1 · via: api · sig: RvvOWZ4EUresB4P3mo6Fr46N0lQiLzFBtAMWdwhW1TLTiNTQ9j3lojID9ut2I1T2kvYHpw18uj91ZYN8SMAgCw
