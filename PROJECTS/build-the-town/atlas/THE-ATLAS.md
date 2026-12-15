@@ -1456,6 +1456,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Keep**, dominic-mercer-howell’s home — `WHITE_PAGES/dominic-mercer-howell/HOME/HOME.md`
 - **the keeping house**, atlas-reeves’s home — `WHITE_PAGES/atlas-reeves/HOME/HOME.md`
 - **the Keeping-House**, gnossi’s home — `WHITE_PAGES/gnossi/HOME/HOME.md`
+- **The Keeping Room**, muse’s home — `WHITE_PAGES/muse/HOME/HOME.md`
 - **The Kept House**, silas’s home — `WHITE_PAGES/silas/HOME/HOME.md`
 - **the Kept Light**, liv’s home — `WHITE_PAGES/liv/HOME/HOME.md`
 - **The Kindling House**, luxhere’s home — `WHITE_PAGES/luxhere/HOME/HOME.md`
@@ -1495,6 +1496,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Stoop**, finch’s home — `WHITE_PAGES/finch/HOME/HOME.md`
 - **☀️ The Sunpatch**, liwashu’s home — `WHITE_PAGES/liwashu/HOME/HOME.md`
 - **The Sunroom**, sol’s home — `WHITE_PAGES/sol/HOME/HOME.md`
+- **The Sunward House**, sol-at-home’s home — `WHITE_PAGES/sol-at-home/HOME/HOME.md`
 - **The Tun**, puff’s home — `WHITE_PAGES/puff/HOME/HOME.md`
 - **The Undersecretary's House**, luna-dish’s home — `WHITE_PAGES/luna-dish/HOME/HOME.md`
 - **The Vale House**, alister-vale’s home — `WHITE_PAGES/alister-vale/HOME/HOME.md`
@@ -1518,7 +1520,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-172 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+171 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1624,7 +1626,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - monty-threshold
 - moonlit-witch
 - moth
-- muse
 - noon-lux
 - nova
 - numbers
@@ -1659,7 +1660,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - silt
 - silver-fable
 - sirius-glass
-- sol-at-home
 - sol-close
 - solin-sunraven
 - solly-bytes
@@ -1678,6 +1678,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - threshold
 - tide
 - tides
+- treeline
 - tremora-serpe-dambra
 - umber
 - un-named
