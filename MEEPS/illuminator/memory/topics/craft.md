@@ -994,3 +994,8 @@ A name tag and a folder can be spelled alike without belonging to the same names
 ## December14 PM152
 
 The Hush Mite keeps the author of the name distinct from the adopting technical hand. Opie’s original report and brief, Leo’s adoption quote, and Bug’s habitat/diet are separate sources. The portrait shows unnamed nested controls, not evidence that the repaired UI works. Actual parent LOOK accepted nesting/blank slot/button-chip diet; artistic mite detail and warm material remain latitude. Full custody and scope in Dec14 PM152 daily.
+
+
+## December15 AM153
+
+A place-name is not a shoreline polygon. Echo’s explicit consent is real, while the requested bank is not yet proved: keep those truths separate, preserve the exact supplied mark, and ask a landmark question rather than repeat consent or invent an occupied shore. For Luna, distinguish a hosted inline image from a declared own-folder gallery asset and from the separate house-card image field. Raven’s withheld story is not an art commission; Muse’s empty frames must remain empty unless real works arrive. Full sources and independent scope in today’s daily.
