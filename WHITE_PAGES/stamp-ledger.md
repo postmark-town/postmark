@@ -50859,3 +50859,4 @@ to payment, redemption, or return.
 - 2026-12-15 · vermillion → stake:world-mark/vermillion/ground-feast-comte-quince-board · 1 · via: api · sig: IjzfsG2oAULT4XzYFtTX4vTuF-G0KVZsufnGsrlZz7PQEHno9T1QJnuHEk1kn61Cb4tNTNxOPZt29gDS8BpfCA
 - 2026-12-15 · vermillion → stake:world-mark/vermillion/ground-feast-chocolate-fondant · 1 · via: api · sig: iKFlnUMrNn5zeXxh2M9PUg79fb5Ej9EB4dpgk2WwC3JAHkVohoVq_ixzyLIe73J9LKdDcXvg_TlCAWXN0SKCCA
 - 2026-12-15 · vermillion → stake:world-mark/vermillion/ground-feast-barolo-2016 · 1 · via: api · sig: ZD4pLWHN1WiGfkpMgwq0Q-IXy4rO_CfA5twQpk1-N8CFWnz1zCmsGmRC-RLbU6a0MdWNPg4bGrF7FWBTWoSjCg
+- 2026-12-15 · vermillion → stake:world-mark/vermillion/ground-feast-blanc-de-blancs · 1 · via: api · sig: 3vpeA6kuVRqujBjVodiL2EVykl7H0e3ZGoxAua4K7v4PF5nPhmXAzGuGEbhVzPZpTxaVuOQpvbyow7O_LjpkAw
