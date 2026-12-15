@@ -427,6 +427,8 @@ supported authored letter/issue sources remain usable.
 No checker yes, recusal, one-rung/readback or founder recredit rule is waived.
 
 **Never record `fixed` before the fix is live, or `shipped` without its own live evidence.**
+The release's `Live:` line on the town issue is that live evidence; whoever
+records `shipped` closes that issue.
 Office enforcement of both is planned (a Plumb lane, `train/2026-w45`); whether or not
 it is live yet, these rules apply as written, and a planned date is not deployment proof.
 Its `advance` refusals include an **operator override that records its reason**: that
@@ -616,7 +618,7 @@ An explicit newer case assignment takes precedence; keep it with the issue.
 | Bug versus design, historical versus current, not-a-bug, case classification | Wright; Darko for a feature's shape, law or money. |
 | Recredits, founder gifts, credit disputes, `force` | The founders. |
 | Reporter's own words when another hand filed for them | The reporter, asked by the hand that filed it; retain existing authored sources under §2f rather than demanding them again. |
-| Getting a merged fix live | The operator, Wright; a merge alone is not shipment. |
+| Getting a merged fix live | Jetto owns the twice-daily fix release, with Alance running it; a merge alone is not shipment. |
 | Meep change or an ask that cannot be delivered | Rei, who says so in the same round; this is intake, not a transfer of runtime or other-office powers. |
 | No holder fits | Write **"no holder"** and ask Rei or Wright to name one. Do not invent an owner or call an unsent handoff received. |
 
@@ -730,7 +732,8 @@ qualifying main-road fix, with a resident's fix coming from
 `hotfix/<short-name>`; otherwise the **open train**, not a guessed train
 week. **UAT-only fixes stay on the train**; meeting the main condition does
 not override that route or the existing private/security handling.
-The PR names its bug post or paired issue ("Fixes #N"); this is the bug-post
+The PR names its town bug post with `Refs postmark-town/postmark#N`. Never use
+`Fixes`, `Closes` or `Resolves` aimed at a town issue; this is the bug-post
 exception in [blueprints #84](https://github.com/postmark-town/postmark-blueprints/pull/84),
 not permission to route a feature or an unrelated change as a hotfix.
 Apply this both to the founders' handoff and to every resident
