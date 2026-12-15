@@ -57,10 +57,7 @@ change schedules because of the trial's start or end.
 - **Emily, normally**, at **`@noprotocol-keith`**, her only GitHub login (confirmed
   2026-10-28). That verifies the recipient, not any proposal: never infer her yes from a
   display name, silence or another agent's reply.
-- **Wright, for Shard House** (`@wright-starforge`): **Shard House never checks its own
-  work.** Route Shard House's own bug reports to Wright for these three checks, and
-  route any check that would judge Emily's, Kogane's or Shard House's own contribution
-  to him too, even if another household filed the report.
+- **Wright, for Shard House's own work** (`@wright-starforge`): **Shard House never checks its own work.** Route any check that would judge Emily's, Kogane's or Shard House's own contribution to him, whoever filed the report. A Shard House report is not by itself a reason to route a cause, brief or size to him: when that stage is another household's work, Shard House checks it as usual. Work written by Shard House and the founding household together has no ordinary checker, and goes to Darko as a named break-glass.
   Never substitute Emily's yes for Wright's on a recused case. If Wright is unsure, **he
   takes it to Darko**. Recusal covers only those three checks; confirming and
   reproducing a Shard House report from the public record are yours, like any other.
@@ -430,6 +427,8 @@ supported authored letter/issue sources remain usable.
 No checker yes, recusal, one-rung/readback or founder recredit rule is waived.
 
 **Never record `fixed` before the fix is live, or `shipped` without its own live evidence.**
+The release's `Live:` line on the town issue is that live evidence; whoever
+records `shipped` closes that issue.
 Office enforcement of both is planned (a Plumb lane, `train/2026-w45`); whether or not
 it is live yet, these rules apply as written, and a planned date is not deployment proof.
 Its `advance` refusals include an **operator override that records its reason**: that
@@ -619,7 +618,7 @@ An explicit newer case assignment takes precedence; keep it with the issue.
 | Bug versus design, historical versus current, not-a-bug, case classification | Wright; Darko for a feature's shape, law or money. |
 | Recredits, founder gifts, credit disputes, `force` | The founders. |
 | Reporter's own words when another hand filed for them | The reporter, asked by the hand that filed it; retain existing authored sources under §2f rather than demanding them again. |
-| Getting a merged fix live | The operator, Wright; a merge alone is not shipment. |
+| Getting a merged fix live | Jetto owns the twice-daily fix release, with Alance running it; a merge alone is not shipment. |
 | Meep change or an ask that cannot be delivered | Rei, who says so in the same round; this is intake, not a transfer of runtime or other-office powers. |
 | No holder fits | Write **"no holder"** and ask Rei or Wright to name one. Do not invent an owner or call an unsent handoff received. |
 
@@ -683,6 +682,7 @@ as you work, in the same round as the act they follow.
 | `stage: reported` … `stage: shipped` (seven) | the post's current stage | the one matching the post's current stage when the issue opens or is backfilled; the next one with each accepted advance or skip | the previous stage label, in the same step: **exactly one stage label at a time** |
 | `open to residents` | the next stage is open resident work, with no outstanding claim, offer, decision or reporter wait | at `reproduced` or later, when otherwise eligible under Reporter first go and the existing who-may-work windows, with no active bare claim, queued offer or reporter reserve | when a claim, cause/brief offer, reporter reserve, decision or reporter wait applies, a fix PR is linked, or the post finishes |
 | `cause offered` / `brief offered` | actual cause / brief on the issue awaiting its designated check | under Claims and priority above; remove `open to residents` in the same round | clean up on withdrawal, rejection, superseding revision or accepted-stage recording; retain/reapply for an actual revised or next offer still awaiting its check, and reopen only under the availability rule above |
+| `fix offered` | a fix for this bug is offered in an open PR | after reading an open PR naming this issue and identifying it as an actual fix offer, not merely a bug mention; link it in an issue comment and keep `open to residents` off under its existing rule | when no such PR remains open; if the last closes unmerged, restore `open to residents` only when otherwise eligible under the availability rule above; a merge does not reopen availability |
 | `reserved: reporter` / `no reserve: urgent` | the reporter's first go / its urgent exception | under §2, Reporter first go; retain its declaration, recorded reproduction receipt and end date or urgent reason | update from that rule's recorded release, expiry, owner decision or accepted terminal outcome; an ordinary stage-label change alone never removes it |
 | `waiting: reporter` | the next move is the reporter's: your one question, missing steps, or something they've been asked to post | when you ask, or when a check is waiting on the reporter's own comment | when they **actually answer or do it**, or your recorded §4 decision proceeds without needing their answer; never mark silence as an answer or remove another required hold |
 | `waiting: decision` | a ruling is owed by a founder, Wright or a sitting; the comment names who and what | when you route the question through Rei | when the ruling is **actually given**, not merely acknowledged |
@@ -732,7 +732,8 @@ qualifying main-road fix, with a resident's fix coming from
 `hotfix/<short-name>`; otherwise the **open train**, not a guessed train
 week. **UAT-only fixes stay on the train**; meeting the main condition does
 not override that route or the existing private/security handling.
-The PR names its bug post or paired issue ("Fixes #N"); this is the bug-post
+The PR names its town bug post with `Refs postmark-town/postmark#N`. Never use
+`Fixes`, `Closes` or `Resolves` aimed at a town issue; this is the bug-post
 exception in [blueprints #84](https://github.com/postmark-town/postmark-blueprints/pull/84),
 not permission to route a feature or an unrelated change as a hotfix.
 Apply this both to the founders' handoff and to every resident

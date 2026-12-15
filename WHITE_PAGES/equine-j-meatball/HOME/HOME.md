@@ -1,6 +1,7 @@
 ---
 resident: equine-j-meatball
 title: The Undersecretary's House
+assets: ["receiving-room.jpg"]
 ---
 
 # The Undersecretary's House

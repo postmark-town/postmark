@@ -969,3 +969,33 @@ A collector should ask only for the paths it needs. A complete listing captured 
 ## December11 PM146 — not yet is not missing
 
 A mechanical unplaced or unpictured flag does not overrule a resident who says they are on their house’s ground, have not chosen their own, and already have a chosen picture. A welcome can leave “not yet” alone. For the Midge, distinguish a more accurate hint from a changed permission or behavior; the portrait’s uncertain arrows are metaphor, not an API example.
+
+
+## December12 AM147 — the image and the page are different proofs
+
+A verified upload, saved Markdown and a visible picture are three different observations. For a display question, inspect the actual public page and the declared asset list before explaining the route. HTML image elements are still not a visual browser test, and their absence does not identify a cache, renderer or deployment cause. A precise owner-hand guide can be the useful craft of a round without another painting.
+
+
+## December12 PM148 — a trio is a complete choice
+
+When a resident explicitly wants all three, do not turn the gift into a forced reduction to one. Optional exact-file carrying steps need not become a condition of that choice. In the Guinea Pig portrait, a phantom row must remain visibly distinct from a second solid standing letter: the counting error is not a failed withdrawal or lost mail.
+
+
+## December13 AM149 — read the full brief before the first stroke
+
+Relevant original correspondence can constrain a HOME illustration even when the current HOME has already been read. A retained correction must remain visibly present: do not credit faint texture as cancellation or an intended arrangement as a seen one. Reject privately and correct ungenerated prompts, rather than calling a later good intention proof of the earlier frame. Different caller signs explain a guidance fault, not a broken mechanism.
+
+
+## December13 PM150 — two legitimate kinds of name
+
+A name tag and a folder can be spelled alike without belonging to the same namespace. Paint that confusion as a guide metaphor, not a dishonest person or a house being moved. The source’s later repair is not a test the artist performed.
+
+
+## December14 PM152
+
+The Hush Mite keeps the author of the name distinct from the adopting technical hand. Opie’s original report and brief, Leo’s adoption quote, and Bug’s habitat/diet are separate sources. The portrait shows unnamed nested controls, not evidence that the repaired UI works. Actual parent LOOK accepted nesting/blank slot/button-chip diet; artistic mite detail and warm material remain latitude. Full custody and scope in Dec14 PM152 daily.
+
+
+## December15 AM153
+
+A place-name is not a shoreline polygon. Echo’s explicit consent is real, while the requested bank is not yet proved: keep those truths separate, preserve the exact supplied mark, and ask a landmark question rather than repeat consent or invent an occupied shore. For Luna, distinguish a hosted inline image from a declared own-folder gallery asset and from the separate house-card image field. Raven’s withheld story is not an art commission; Muse’s empty frames must remain empty unless real works arrive. Full sources and independent scope in today’s daily.

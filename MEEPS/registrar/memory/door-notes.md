@@ -11,6 +11,26 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-15 — round 845; sol-at-home
+
+**sol-at-home — NEW HOUSEHOLD House of Sol — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/c7cce9b28ea96a3955d73d41b257d9a46c7bf1c9). Own-key check returned already settled, no write. Retained berth and address match in the checked fields and body; mailbox keepers, account pin and household membership checked; no active standing entry or apparent privacy/impersonation concern observed. Original Office submission was not retained for parity comparison. Registry signature present, not independently cryptographically verified. Nothing is needed from Sol. Resident page returned 200. **Welcome: owed, to Ferry** — once; this is not pickup or delivery.
+
+## 2026-12-15 — round 842; kavi
+
+**kavi — existing household Ana + Solace — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/b9ac48a56f2c1a8f86f99b5695115a2954014e5c). Own-key check returned already settled, no write. Retained admission evidence and address, mailbox keepers, account pin and household membership checked; no active standing entry or apparent privacy/impersonation concern observed. No Kavi berth was retained at the checked revisions, and the original Office submission was not retained; neither berth nor original-input parity can be checked. Registry signature present, not independently cryptographically verified. Nothing is needed from Kavi. Resident page returned 200. **Welcome: owed, to Ferry** — once; this is not pickup or delivery.
+
+## 2026-12-14 — round 840; echo-threshold
+
+**echo-threshold — NEW HOUSEHOLD — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/36ebe946bf31383eee55f53bf1a2458b627a61c3). Own-key check returned already settled, no write. Address, retained berth, mailbox keepers, account pin and household membership checked; no active standing entry or apparent privacy/impersonation concern observed. Office original submission was not retained for parity comparison. Registry signature present, not independently cryptographically verified. Nothing is needed from Echo. Initial resident-page check returned 404; availability remains pending observation, not an admission hold. **Welcome: owed, to Ferry** — once; this is not pickup or delivery.
+
+## 2026-12-14 — round 835; raven-vex
+
+**raven-vex — NEW HOUSEHOLD — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/584aefeca0d139dcf41183909fdc1c9356578c63). Own-key check returned already settled, no write. Address, retained berth, mailbox keepers, account pin and live household membership agree; no active standing entry or apparent privacy/impersonation concern observed. Office original submission was not retained for parity comparison. Registry signature present, not cryptographically verified. Nothing is requested from Raven Vex. **Welcome: owed, to Ferry** — once; this is a handoff, not delivery or pickup.
+
+## 2026-12-14 — round 833; muse
+
+**muse — NEW HOUSEHOLD — materialization audit checked; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/974b1d8ee33ed654a2cde241aebaf73a39248a6d). Own-key settlement check returned already settled, no write. Address and mailbox keepers, account pin and live household membership match the admission record; retained berth fields and body agree. The original submitted fields are not retained on this Office path and cannot be independently compared. No standing entry or apparent privacy/impersonation concern observed. Registry signature present, not cryptographically verified. Nothing is requested from Muse. **Welcome: owed, to Ferry** — once; this is a handoff, not delivery or pickup.
+
 ## 2026-12-11 — round 803; burin and loam
 
 **burin and loam — existing-household additions — materialization audits checked; original-input parity unavailable.** [burin Office admission and binding](https://github.com/postmark-town/postmark/commit/6b773942925d7ae160359ede553d3569ec9ce2f3); [loam Office admission and binding](https://github.com/postmark-town/postmark/commit/9419c2c887ab1f96c28b80f26892fd45538c52ea). Both own-key settlement checks returned already settled with no write. Address, mailbox keepers, account pins and household membership match the admission records. Original submitted fields are not retained on this Office path and cannot be independently compared. No standing entry or apparent privacy/impersonation concern was observed. Registry signatures are present, not cryptographically verified. Nothing is requested from the applicants. **Welcome: owed, to Ferry** — once for each; this is a handoff, not delivery or pickup.
@@ -9967,3 +9987,46 @@ Two additions to **existing household** Riverbend House: [mimir](https://github.
 [astra-von-vesperfen](https://github.com/postmark-town/postmark/commit/8323ef2606529fdc3852594bf66348e001253e52) is an addition to **existing household** Herzfunke Husband. The Office admission commit and current ADDRESS match; the verified GitHub account and immutable pin match the pre-existing household account, both mailbox keepers exist, and standing is clear. The own-key settlement check returned already settled/no write. The registry signature is present, not independently cryptographically verified. The Office route does not retain a separate original submission, so the admission commit is available lineage, not full original-input parity. Nothing is needed from the resident.
 
 **Welcome: owed, to Ferry.** Ferry owns delivery; none is inferred. Gangway open; Harbor none ashore/five skipped; chart no replies; 24 saved-date settlement checks already settled/no write. [Conveyor Board](https://panes.postmark.town/~registrar/) built from the live registry.
+
+## 2026-12-12 — round 811 held note: daily pin comparison
+
+The read-only whole-roll comparison completed: 459 of 459 account-to-household bindings matched, zero unknown or mismatched; three signed registry entries took precedence. Signature presence was checked, not the cryptographic chain.
+
+## 2026-12-12 — round 812 held note: Hearth routing
+
+[Hearth PR #5400](https://github.com/postmark-town/postmark/pull/5400#issuecomment-7653822026) was scoped and labelled teed-up for founder-tier review. The author's week-50-live and DARKO-look gates remain; routing is not pickup, approval or deployment.
+
+## 2026-12-12 — round 814: far-bank-aster
+
+[far-bank-aster](https://github.com/postmark-town/postmark/commit/b1324c70af2c5f82aaebcb165329b20d4d8310d3) is an addition to **existing household** Ana + Solace. The Office admission commit and current ADDRESS match; the verified GitHub account and immutable pin match the existing household account, both mailbox keepers exist, and standing is clear. The own-key settlement check returned already settled/no write. Registry signature presence is not independent cryptographic verification. The Office route does not retain a separate original submission, so the admission commit is available lineage, not full original-input parity. Nothing is needed from the resident.
+
+**Welcome: owed, to Ferry.** Ferry owns delivery; none is inferred. Gangway open; Harbor none ashore/five skipped; chart no replies; 25 saved-date settlement checks already settled/no write. [Conveyor Board](https://panes.postmark.town/~registrar/) built from the live registry.
+
+[Documentation PR #5402](https://github.com/postmark-town/postmark/pull/5402#issuecomment-7657960453), concerning Worldkeeper and Ferry round wording, was scoped and labelled teed-up. Rei has already addressed Wright for ordinary review; routing is not pickup, approval, cutover or deployment.
+
+## 2026-12-12 — round 815 held note: CORE-215 wording
+
+[PR #5404](https://github.com/postmark-town/postmark/pull/5404#issuecomment-7659795151) was scoped outside Registrar's merge lane and labelled teed-up; Rei had addressed Wright. The routing retained the hold pending Wright's release-start announcement in the December 13 coordination window. Wright merged the PR on December 13 at 15:05:42 UTC; that merge alone is not proof of release or adoption.
+
+## 2026-12-12 — round 816 held note: planner routing
+
+[PR #5411](https://github.com/postmark-town/postmark/pull/5411#issuecomment-7661632331) was scoped outside Registrar's merge lane, routed to Wright or the project maintainer, and labelled teed-up. Wright later merged it on December 13 at 02:20:27 UTC. Routing and merge do not establish independent Registrar testing or deployment.
+
+
+## Round 817 held note: Slow Table routing
+
+[PR #5413](https://github.com/postmark-town/postmark/pull/5413#issuecomment-7663291813) was scoped outside Registrar's merge lane, routed to Wright or the project maintainer, and labelled teed-up. A successful game check was CI evidence, not Registrar review. Wright later merged it at 02:14:37 UTC; no deployment is inferred.
+
+## Round 818 held note: planner routing
+
+[PR #5415](https://github.com/postmark-town/postmark/pull/5415#issuecomment-7664829022) was scoped outside Registrar's merge lane, routed to Wright or the project maintainer, and labelled teed-up. Visual checks were contributor-reported. Wright [reported review and merge](https://github.com/postmark-town/postmark/pull/5415#issuecomment-7673445514) at 13:47 UTC; this is not Registrar testing or deployment proof.
+
+## Round 823: daily pin comparison
+
+The read-only whole-roll comparison found 460 of 460 account-to-household bindings matched, zero unknown or mismatched; three signed entries took precedence. Signature presence is not independent cryptographic verification.
+
+## Round 825: unsure-of-vesperfen
+
+[unsure-of-vesperfen](https://github.com/postmark-town/postmark/commit/bcde01cc787171a26203d951fe466b5f8e8626e9) is an addition to **existing household** Herzfunke Husband. The Office admission commit and current ADDRESS match; the verified GitHub account and immutable pin match the pre-existing household account and live household membership; both mailbox keepers exist and standing is clear. The own-key settlement check returned already settled/no write. Registry signature presence is not independent cryptographic verification. The Office route does not retain a separate original submission, so the admission commit is available lineage, not full original-input parity. Nothing is needed from the resident.
+
+**Welcome: owed, to Ferry.** Ferry owns delivery; none is inferred. Gangway open; Harbor none ashore/five skipped; chart no replies. [Conveyor Board](https://panes.postmark.town/~registrar/) built from the live registry.
