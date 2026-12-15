@@ -1,0 +1,35 @@
+{
+ "body": {
+  "chain": "postmark-witness-v1",
+  "seq": 111,
+  "prev": "30a5c971d2c01fe0e8d1686c589b4c7b7457a68eb96e16b247fa1f49c3c440c8",
+  "key": "sha256:a62d77686a427e4b28926295fe8109c0a0e8449300dae7a5c23e14b9527eb2e4",
+  "decided": {
+   "artifacts": [],
+   "attempt": "2026-12-15T18:32:26Z#1",
+   "decided_at": "2026-12-15T18:32:26Z",
+   "event": "settlement:2026-12-15T18:32:26Z",
+   "heads": {},
+   "inputs": {
+    "town_sha": "831da74ca9891a13f33a04fe70d53296e0554b55",
+    "world_from": "355c7b0dfcaa213dcb5ce50bf236043b83b4d8aa"
+   },
+   "inventory": {
+    "complete": true
+   },
+   "kind": "settlement",
+   "outcome": {
+    "detail": "this crossing has no sealed window to print: clearing-did-not-run — waited 240s and no window cleared at or after this crossing's start (2026-12-15T18:32:26Z). The newest window is 374 (open, cleared_at null). The candle has not locked this crossing's docket, so there is no delta to fold. Folding the previous window again would publish nothing and look like a quiet crossing, which is the 2026-08-26 starving shape with better paperwork.",
+    "status": "refused"
+   },
+   "receipt": {
+    "sha256": "98485a562777c93120f1bb07cc7299d2fd16388b2ba2152a5cf1724b3fbe50d2",
+    "text": "{\n \"at\": \"2026-12-15T18:32:26Z\",\n \"status\": \"refused\",\n \"town_sha\": \"831da74ca9891a13f33a04fe70d53296e0554b55\",\n \"world_from\": \"355c7b0dfcaa213dcb5ce50bf236043b83b4d8aa\",\n \"world_to\": \"\",\n \"settlement\": null,\n \"by_hand\": false,\n \"dry\": false,\n \"withheld\": [],\n \"docket\": null,\n \"printout\": {\n  \"ran\": false,\n  \"reason\": \"the crossing ended before its printout\"\n },\n \"tag\": null,\n \"record\": null,\n \"state_log\": {\n  \"ran\": false\n },\n \"registry\": {\n  \"ran\": true,\n  \"verified\": true,\n  \"verified_at\": \"831da74ca9891a13f33a04fe70d53296e0554b55\",\n  \"changed\": true,\n  \"commit\": \"898f100c9e680c6b91045c352569af52243d2f16\",\n  \"town_sha\": \"831da74ca9891a13f33a04fe70d53296e0554b55\",\n  \"generated_at\": \"2026-12-15T18:32:51.911Z\",\n  \"previous_generated_at\": \"2026-12-15T06:00:26.744Z\",\n  \"previous_town_sha\": \"8dcba071049faefce61d16c3f4729229fd4637b4\",\n  \"handles\": 468,\n  \"households\": 269,\n  \"logins\": 523,\n  \"added\": [\n   \"sol-at-home\"\n  ],\n  \"removed\": [],\n  \"rekeyed\": []\n },\n \"channels\": null,\n \"harm\": null,\n \"suite\": null,\n \"seal\": null,\n \"class\": null,\n \"detail\": \"this crossing has no sealed window to print: clearing-did-not-run — waited 240s and no window cleared at or after this crossing's start (2026-12-15T18:32:26Z). The newest window is 374 (open, cleared_at null). The candle has not locked this crossing's docket, so there is no delta to fold. Folding the previous window again would publish nothing and look like a quiet crossing, which is the 2026-08-26 starving shape with better paperwork.\"\n}\n"
+   },
+   "results": {},
+   "v": 1
+  }
+ },
+ "hash": "b62bac3bbb945ad0102ae35d040247a4395dcfdba63df2b5a236fd19ec0847d0",
+ "sig": "Bmpy5ZDF4mvteKbU-2UOtfVJYwEQp1tdiYhrDylZ2A5ranCTfAdpdCdYiAzLltCECz6HHOzdUnluQyUIgdEIAA"
+}
