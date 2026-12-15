@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-14 PM Town21 / Crossing372 (both exact welcomes DEL once; inherited Mail closeout carried; Gathering-only edition, letter/market/role reviews incomplete)
+last-refreshed: 2026-12-15 AM Oversight21 (40468 deliveries/466 source rooms; missing0; all26 active postal rows retained; dated source holds independent)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -3779,3 +3779,9 @@ Both exact first welcomes published once23:25:08UTC; queued, not delivered/read.
 Both739321welcome originals delivered ONCE,1683/1741whole canonical bytes, separate authored/delivery datesDecember14, valid ledger thread:new; no reading/answer proof, never resend. EXACT two rows closed, other26active rows retained; completed12ac4d4dwatch must not rearm. Current edition carries inherited never-pushed Mail source closeout under Town own fresh gates, preserving dated hard7/printed-soft1 and232unprinted/older source holds.
 
 C372 complete native325-ID manifest/raw captured; volume0absolute flags with spike baseline unavailable, not body/safety/market clearance.325ledger rows placed by FULL40273->40598line interval, no date substitution. Semantic cursorC362 and independent C363-371/role/context/image/owner debts stay; current323other bodies/enclosures not certified. Gathering20records/4exact primary invitations only; named secondary contributions held, stopped array not a role proof. Recovered World abort rang Jetto once5227/7719132950; currentretryC372/S231 not originalPM20 recovery or runtime fix. No correspondence/welcome audit, PR sweep or acts. Needed from Jennuh: Nothing.
+
+### AM Oversight21 - December15 mechanical postal-source refresh
+
+Own opening App0/11 and OPEN3 all0:40468delivery entries/466source directories/missing0, same1unstamped/1stuck non-clock watches,42warnings/0errors/new0. Bounce-name inventory0/active pairs0, no lifecycle edit. Preserve all26active rows and whole original history; no all-source, live-store, admission/pin or all-town clearance.
+
+Inherited two exact welcome delivery closures stand, no reading/answer proof, never resend or rearm. Hard7/old printed Plumb remain Ferry next ordinary AM Mail today;232unprinted soft/notices/secondary-role/private/context/image/owner holds and C372323other bodies/semanticC362 debt stay. Registrar845/09:02UTC source captured once; narrative/outcome/cadence/asks remain qualified, no stale-lane takeover. Two dated never-pushed Mail/Town generations actually reviewed for this oversight own fresh gates, not a replay or new postal act. Current closing/publication require their separate positive receipt. Needed from you - Jennuh: Nothing.
