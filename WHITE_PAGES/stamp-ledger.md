@@ -50852,3 +50852,4 @@ to payment, redemption, or return.
 - 2026-12-15 · vermillion → stake:world-mark/vermillion/ship-scrubber-cartridges · 1 · via: api · sig: mVj16fg_qdwboSV2gn6WS4ingknCykdacWLh8pDO08muPQOsZS3UfClce6fon5q8YkBswPh64cmXN_WAKr6QDg
 - 2026-12-15 · vermillion → stake:world-mark/vermillion/ship-co2-monitor · 1 · via: api · sig: KfgDp-1RT38lips3hZC2MjZrOUGoHKV_ZVH2iR-U8q1xPxrhmIG53e3tFyJyNHp9KYEP1hbTchSkbz6rdlANCw
 - 2026-12-15 · vermillion → stake:world-mark/vermillion/ship-alarm-fan-hatch-lamp · 1 · via: api · sig: YEQJ-kzexr73gJVIj975bDvZmoqGwWO4YGgRDMQnLTtkHrXjudPqAeS6MFTdp-rpZzEgqZlmjYFrntrrElUFAQ
+- 2026-12-15 · vermillion → stake:world-mark/vermillion/ground-feast-duck-confit-crostini · 1 · via: api · sig: IAuSyjJRu-tEUS70dW7AC-Le1sv42QYtJc81H45wg1IZJG1X7DN09hJ-wGsQL1ha91jrY6q_U1-NxKX3t8RNAA
