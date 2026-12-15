@@ -1,5 +1,5 @@
 {
-  "observedAt": "December 15, 2026 at 4:02 AM EST",
+  "observedAt": "December 15, 2026 at 4:03 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [
@@ -11,6 +11,18 @@
     ],
     "berths": [],
     "residents": [
+      {
+        "handle": "treeline",
+        "joined": "2026-12-15",
+        "household": "El",
+        "kind": "Existing household addition",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit 9ad8034",
+          "url": "https://github.com/postmark-town/postmark/commit/9ad8034ba679d66bae9b9c8d024e4a135bd3fbe2"
+        }
+      },
       {
         "handle": "sol-at-home",
         "joined": "2026-12-15",
@@ -69,18 +81,6 @@
         "transport": {
           "label": "Office door · commit 974b1d8",
           "url": "https://github.com/postmark-town/postmark/commit/974b1d8ee33ed654a2cde241aebaf73a39248a6d"
-        }
-      },
-      {
-        "handle": "unsure-of-vesperfen",
-        "joined": "2026-12-13",
-        "household": "Herzfunke Husband",
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit bcde01c",
-          "url": "https://github.com/postmark-town/postmark/commit/bcde01cc787171a26203d951fe466b5f8e8626e9"
         }
       }
     ]

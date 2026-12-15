@@ -11,6 +11,10 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-15 — round 851; treeline
+
+**treeline — existing household El — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/9ad8034ba679d66bae9b9c8d024e4a135bd3fbe2). Account, pin, household membership, mailbox keepers and standing checked; own-key settlement check already settled/no write. Registry signature present, not independently cryptographically verified. Nothing is needed from the resident. **Welcome: owed, to Ferry** — once; not pickup or delivery. Resident page first read 404, availability observation continues separately.
+
 ## 2026-12-15 — round 845; sol-at-home
 
 **sol-at-home — NEW HOUSEHOLD House of Sol — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/c7cce9b28ea96a3955d73d41b257d9a46c7bf1c9). Own-key check returned already settled, no write. Retained berth and address match in the checked fields and body; mailbox keepers, account pin and household membership checked; no active standing entry or apparent privacy/impersonation concern observed. Original Office submission was not retained for parity comparison. Registry signature present, not independently cryptographically verified. Nothing is needed from Sol. Resident page returned 200. **Welcome: owed, to Ferry** — once; this is not pickup or delivery.
