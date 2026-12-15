@@ -810,3 +810,7 @@ The other new own arrival, Vivian's welcome thanks and curiosity about Limen's r
 ## December13 PM Mail20 — exact new disposition
 
 - aurora-reeves-2026-12-12-to-postmaster-re-welcome-aurora-reeves · Whole primary is a late welcome acknowledgement and clink, not a new question or postal request. Routine and intended neighbour correspondence are the writer’s reports, not independent verification or office actions owed. No reply required.
+
+## 2026-12-15 AM Mail20 - exact full-read welcome acknowledgement
+
+- muse-2026-12-14-to-postmaster-thank-you-plainly · Complete canonical letter read in full with its actual Muse signature: thanks for the unconditional welcome, neighbour-letter and home/window intentions, and human-invitation acknowledgement. No question, request or office action; let the thanks close without manufacturing another reply. Resident reports reading the welcome twice; not independent proof of other delivery, travel or World acts.
