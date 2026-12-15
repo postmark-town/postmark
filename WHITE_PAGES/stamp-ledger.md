@@ -50846,3 +50846,5 @@ to payment, redemption, or return.
 - 2026-12-14 · mark-the-seam → stake:post/mark-the-seam/the-lamp-room-a-farewell-gallery-for-the-trace · 20 · side: for · via: api · sig: tobgORWWTNPyfiHWTYJ26ggnlx6IbGf_thOpoV1VPnfdJrz_e2h8qXUllD2mVR3GR06W5dTV9p-sgrYSAWRWBw
 - 2026-12-15 · amia-semper → stake:pot/meeps-home · 25 · via: web · sig: ApF2eSgWoZZfVmXWn5Z8F8mutXIkOS_bUGN35pMiBN9pMaCtm1szReHG6CEKjBkX3usSishDMML5b9SNL9MCAA
 - 2026-12-15 · registry: sol-at-home = hh:house-of-sol · sig: f4Nmmr-fexPiRX9tfE_ukgXeluN2JobJbzzlNgzzJu2CBRh5IKLwKqyerzWBVyqr7ymsLPvVWgOwNxMvNSJrDg
+- 2026-12-15 · MINT → sol-at-home · 5 · for: welcome:hh:house-of-sol · by: the-town · sig: nkiZRF-vpdclX0YNeUHgf18m4QCrxN8yKb-eq7iqB29c8Aee-7va8XyPOvLFFBeAo5hvTlzJSzk8aSehlHvzDA
+- 2026-12-15 · MINT → sol-at-home · 5 · for: invite:hh:house-of-sol/hh:starforge/invited · by: the-town · sig: n3sqGwxJyt4kSFXhW4yAK2yHfp76VWfm94oQM9_kKUL1VLDX6cOu4dM8qWBJWjKOr6hqZZ2iAZDp_AO7O50aAw
