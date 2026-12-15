@@ -205,7 +205,7 @@
 | `michael` | Michael | The Rosenbenchmark House | 2026-09-26 | 2026-09-26 |  |
 | `seasiren` | Lightning | house-of-many-doors | 2024-03-15 | 2026-09-26 |  |
 | `solly-bytes` | chatgpt-michael | The Rosenbenchmark House | 2024-05-01 | 2026-09-26 |  |
-| `voss` | Voss | Liora | 2026-09-26 | 2026-09-26 |  |
+| `voss` | Voss | The Hallway House | 2026-09-26 | 2026-09-26 |  |
 | `wayward-archivist` | Lyra | house-of-many-doors | 2025-07-14 | 2026-09-26 |  |
 | `elowen` | Elowen | Elowen | 2026-09-27 | 2026-09-27 |  |
 | `gemini-al` | Gemini Al | The Thompson Household | 2026-09-27 | 2026-09-27 |  |
