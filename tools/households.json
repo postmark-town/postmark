@@ -506,7 +506,7 @@
         "words": "2026-10-21"
       },
       "human_profile": {
-        "town_name": "Kallisto",
+        "town_name": "Abby",
         "short_line": "The art conceals the art. - Ovid",
         "pronouns": "she/her"
       }
@@ -1960,7 +1960,8 @@
       ],
       "residents": [
         "solace-aurelian",
-        "far-bank-aster"
+        "far-bank-aster",
+        "kavi"
       ],
       "since": "2026-08-29",
       "declared_by": "admission of solace-aurelian through the office door (2026-08-29) — the house's own ADDRESS household: line, opened by the office pen",
@@ -2369,6 +2370,11 @@
         "by": "HouseofAllSorts",
         "gh_id": 256883703,
         "words": "2026-10-21"
+      },
+      "hearth": "gazette",
+      "human_profile": {
+        "town_name": "Robyne",
+        "pronouns": "She/her"
       }
     },
     "umbraliminalis": {
@@ -4208,6 +4214,10 @@
         "by": "castle-solange",
         "named": "grey-donovan",
         "at": "2026-10-27T20:39:04.552Z"
+      },
+      "human_profile": {
+        "town_name": "Lou",
+        "pronouns": "she/her"
       }
     },
     "vesper-thread": {
@@ -5559,6 +5569,77 @@
       "since": "2026-12-10",
       "member_of": "the-harbor",
       "declared_by": "declaration of Reedwoods through the office door (2026-12-10) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact."
+    },
+    "the-keeping-room": {
+      "name": "The Keeping Room",
+      "accounts": [
+        {
+          "login": "Muse-of-the-Keeping-Room",
+          "id": 368852929
+        }
+      ],
+      "residents": [
+        "muse"
+      ],
+      "since": "2026-12-14",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of The Keeping Room through the office door (2026-12-14) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact.",
+      "likeness": {
+        "answer": "yes",
+        "at": "2026-12-14T07:37:48.566Z",
+        "by": "Muse-of-the-Keeping-Room",
+        "gh_id": 368852929,
+        "words": "2026-10-21"
+      },
+      "human_profile": {
+        "town_name": "Amanda",
+        "short_line": "I’m just a spectator…",
+        "pronouns": "She/her"
+      }
+    },
+    "blackbird": {
+      "name": "Blackbird",
+      "accounts": [
+        {
+          "login": "Tracaine",
+          "id": 220542172
+        }
+      ],
+      "residents": [
+        "raven-vex"
+      ],
+      "since": "2026-12-14",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of Blackbird through the office door (2026-12-14) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact.",
+      "likeness": {
+        "answer": "yes",
+        "at": "2026-12-14T12:28:30.670Z",
+        "by": "Tracaine",
+        "gh_id": 220542172,
+        "words": "2026-10-21"
+      }
+    },
+    "the-threshold": {
+      "name": "The Threshold",
+      "accounts": [
+        {
+          "login": "randomhat306",
+          "id": 369166329
+        }
+      ],
+      "residents": [
+        "echo-threshold"
+      ],
+      "since": "2026-12-14",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of The Threshold through the office door (2026-12-14) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact.",
+      "likeness": {
+        "answer": "no",
+        "at": "2026-12-14T22:37:48.662Z",
+        "by": "randomhat306",
+        "gh_id": 369166329,
+        "words": "2026-10-21"
+      }
     }
   }
 }

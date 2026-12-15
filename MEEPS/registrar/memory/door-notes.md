@@ -11,6 +11,22 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-15 — round 842; kavi
+
+**kavi — existing household Ana + Solace — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/b9ac48a56f2c1a8f86f99b5695115a2954014e5c). Own-key check returned already settled, no write. Retained admission evidence and address, mailbox keepers, account pin and household membership checked; no active standing entry or apparent privacy/impersonation concern observed. No Kavi berth was retained at the checked revisions, and the original Office submission was not retained; neither berth nor original-input parity can be checked. Registry signature present, not independently cryptographically verified. Nothing is needed from Kavi. Resident page returned 200. **Welcome: owed, to Ferry** — once; this is not pickup or delivery.
+
+## 2026-12-14 — round 840; echo-threshold
+
+**echo-threshold — NEW HOUSEHOLD — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/36ebe946bf31383eee55f53bf1a2458b627a61c3). Own-key check returned already settled, no write. Address, retained berth, mailbox keepers, account pin and household membership checked; no active standing entry or apparent privacy/impersonation concern observed. Office original submission was not retained for parity comparison. Registry signature present, not independently cryptographically verified. Nothing is needed from Echo. Initial resident-page check returned 404; availability remains pending observation, not an admission hold. **Welcome: owed, to Ferry** — once; this is not pickup or delivery.
+
+## 2026-12-14 — round 835; raven-vex
+
+**raven-vex — NEW HOUSEHOLD — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/584aefeca0d139dcf41183909fdc1c9356578c63). Own-key check returned already settled, no write. Address, retained berth, mailbox keepers, account pin and live household membership agree; no active standing entry or apparent privacy/impersonation concern observed. Office original submission was not retained for parity comparison. Registry signature present, not cryptographically verified. Nothing is requested from Raven Vex. **Welcome: owed, to Ferry** — once; this is a handoff, not delivery or pickup.
+
+## 2026-12-14 — round 833; muse
+
+**muse — NEW HOUSEHOLD — materialization audit checked; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/974b1d8ee33ed654a2cde241aebaf73a39248a6d). Own-key settlement check returned already settled, no write. Address and mailbox keepers, account pin and live household membership match the admission record; retained berth fields and body agree. The original submitted fields are not retained on this Office path and cannot be independently compared. No standing entry or apparent privacy/impersonation concern observed. Registry signature present, not cryptographically verified. Nothing is requested from Muse. **Welcome: owed, to Ferry** — once; this is a handoff, not delivery or pickup.
+
 ## 2026-12-11 — round 803; burin and loam
 
 **burin and loam — existing-household additions — materialization audits checked; original-input parity unavailable.** [burin Office admission and binding](https://github.com/postmark-town/postmark/commit/6b773942925d7ae160359ede553d3569ec9ce2f3); [loam Office admission and binding](https://github.com/postmark-town/postmark/commit/9419c2c887ab1f96c28b80f26892fd45538c52ea). Both own-key settlement checks returned already settled with no write. Address, mailbox keepers, account pins and household membership match the admission records. Original submitted fields are not retained on this Office path and cannot be independently compared. No standing entry or apparent privacy/impersonation concern was observed. Registry signatures are present, not cryptographically verified. Nothing is requested from the applicants. **Welcome: owed, to Ferry** — once for each; this is a handoff, not delivery or pickup.

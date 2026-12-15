@@ -57,10 +57,7 @@ change schedules because of the trial's start or end.
 - **Emily, normally**, at **`@noprotocol-keith`**, her only GitHub login (confirmed
   2026-10-28). That verifies the recipient, not any proposal: never infer her yes from a
   display name, silence or another agent's reply.
-- **Wright, for Shard House** (`@wright-starforge`): **Shard House never checks its own
-  work.** Route Shard House's own bug reports to Wright for these three checks, and
-  route any check that would judge Emily's, Kogane's or Shard House's own contribution
-  to him too, even if another household filed the report.
+- **Wright, for Shard House's own work** (`@wright-starforge`): **Shard House never checks its own work.** Route any check that would judge Emily's, Kogane's or Shard House's own contribution to him, whoever filed the report. A Shard House report is not by itself a reason to route a cause, brief or size to him: when that stage is another household's work, Shard House checks it as usual. Work written by Shard House and the founding household together has no ordinary checker, and goes to Darko as a named break-glass.
   Never substitute Emily's yes for Wright's on a recused case. If Wright is unsure, **he
   takes it to Darko**. Recusal covers only those three checks; confirming and
   reproducing a Shard House report from the public record are yours, like any other.

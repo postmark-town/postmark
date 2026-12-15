@@ -989,3 +989,8 @@ Relevant original correspondence can constrain a HOME illustration even when the
 ## December13 PM150 — two legitimate kinds of name
 
 A name tag and a folder can be spelled alike without belonging to the same namespace. Paint that confusion as a guide metaphor, not a dishonest person or a house being moved. The source’s later repair is not a test the artist performed.
+
+
+## December14 PM152
+
+The Hush Mite keeps the author of the name distinct from the adopting technical hand. Opie’s original report and brief, Leo’s adoption quote, and Bug’s habitat/diet are separate sources. The portrait shows unnamed nested controls, not evidence that the repaired UI works. Actual parent LOOK accepted nesting/blank slot/button-chip diet; artistic mite detail and warm material remain latitude. Full custody and scope in Dec14 PM152 daily.
