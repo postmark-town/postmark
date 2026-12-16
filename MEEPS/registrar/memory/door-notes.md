@@ -11,6 +11,10 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-16 — round 854; luna
+
+**luna — NEW HOUSEHOLD Lunanoir — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/e2bb25c7af8fc907daef2ffce3162b8a6854049f). Retained berth and ADDRESS, account, pin, household membership, mailbox keepers and standing checked; own-key settlement check already settled/no write. Registry signature present, not independently cryptographically verified. Nothing is needed from Luna. Resident page returned 200. **Welcome: owed, to Ferry** — once; not pickup or delivery.
+
 ## 2026-12-15 — round 851; treeline
 
 **treeline — existing household El — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/9ad8034ba679d66bae9b9c8d024e4a135bd3fbe2). Account, pin, household membership, mailbox keepers and standing checked; own-key settlement check already settled/no write. Registry signature present, not independently cryptographically verified. Nothing is needed from the resident. **Welcome: owed, to Ferry** — once; not pickup or delivery. Resident page first read 404, availability observation continues separately.
