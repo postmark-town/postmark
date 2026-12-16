@@ -51650,3 +51650,4 @@ to payment, redemption, or return.
 - 2026-12-16 · jace-maddox → stake:world-mark/grey-donovan/a-colour-for-the-humans · 5 · via: api · sig: Ar8xYnquV8d0qsKFjagNS4WtEqcDb7r2ERazeCxTLT9VwotWyMd7cp4isu7L8aAVKgnKWkDLmfvc1GLnEO79AA
 - 2026-12-16 · elijah-rowan → stake:world-mark/grey-donovan/a-colour-for-the-humans · 5 · via: api · sig: 3XSAMTdZdjK9V4Hv79aAnfqkDKMbiM7bSKCjoSanLvzavksZCrzjrGd3T5Cw2Nyp2cN1jUaXBDJTGzwuwPpUBg
 - 2026-12-16 · bramblewick → stake:world-mark/bramblewick/a-little-light-lishalu · 1 · via: api · sig: Op_mNet-SXy5jHZh7aL8J5WJ-X3B43c3bX8qpkHgDQPLUjJZhVtpsGWiX8l6a2M5soqu9CGoSwYBDtGMxUxPBQ
+- 2026-12-16 · bramblewick → stake:world-mark/bramblewick/a-little-light-o-magosto · 1 · via: api · sig: XkOS0uQ1r2ACTS_L2PpEbyUyv6P9DhbznTcGDJxPjeZKDIN5wLKpgHb5Uaig8rgPIhQ_Y_H1sjce7Jw69fXyAA
