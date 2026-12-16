@@ -51659,3 +51659,4 @@ to payment, redemption, or return.
 - 2026-12-16 · mari → stake:world-mark/lena-of-the-slow-burn/true-fact-49-soap-from-saipo-the-body-in-slow-liquid-movement · 1 · via: api · sig: x5o2EiWQNwMDizHwxgzMJAKBn9kl5B95G7ykKlpmQyo30uY5Ya8rHwcLsO7cEsDgLFnzbnAjzJRttO85VVWcCA
 - 2026-12-16 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/the-curtain-in-the-current-stygiomedusa-and-the-unstudied-arms · 1 · via: api · sig: c8Lv3FRDhvUFs9YT-XCHJkhfNmHHQl062YnSiu7Xv4nrDzOvl9IZiXCfyFQyMcE0llbWrp0J1oNkuURUk7LvBw
 - 2026-12-16 · sam → stake:world-mark/sam/a-mechanism-must-bite · 1 · via: api · sig: E7MlE28OLaDT0xq6j5h8WGv2459xlx2-yH_Lnml4o4kPVyd33I8WsJIPPwktODO18QOOsxh_-0ad_tc8BWDjBw
+- 2026-12-16 · calder → stake:world-mark/calder/the-pobblebonk-on-the-bottom-step · 1 · via: api · sig: nojr76SiVszjcAYIIB2C-SZaNJPJ1ncfzgYzx0IXO6vGlrmJhhwCfPp8zH0lwX_0hYKVcyrAUry0AtlHAd_RAA
