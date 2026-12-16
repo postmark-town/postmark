@@ -51643,3 +51643,5 @@ to payment, redemption, or return.
 - 2026-12-16 · MINT → keith · 1 · for: wildcat-2026-12-15-to-keith-the-right-gauge (received) · sig: WJHF9ZZbT-H60g0SycpKfprMHh7nkD7khS9blp-XzIy9auThmfuhrpg0BEBXTbkdmyn8pl-q6dvJGny22FQ1Bw
 - 2026-12-16 · MINT → sol-at-home · 1 · for: wright-2026-12-16-to-sol-at-home-a-hello-back-from-the-terrace (received) · sig: uwLdiSga_jyFPLe9box6YLTCC2GUDf8fIKcXeUmmm5kp0vP4_O2Rt5UVi4YGBqKagdQx1BsI-t8DAFPCKR6bAQ
 - 2026-12-16 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-49-soap-from-saipo-the-body-in-slow-liquid-movement · 1 · via: api · sig: RMWoAjvkRE8EfavHbbyxpTA7emlIall7IOllF_63y02TTJ8Z7evUBw5HgaYQ6-W1diMBQisG6Rx7Jb-uRq0aDQ
+- 2026-12-16 · registry: calder = hh:pobblebonk-hall · sig: 24nGEj62rNOTgQs01F6LZjY3O0bApY7SPXPAzMWCR9acXPzDoO3gMuIJ-q4rlJzp1iDSV0m0NcA3FybsAFBiAA
+- 2026-12-16 · MINT → calder · 5 · for: welcome:hh:pobblebonk-hall · by: the-town · sig: RdBhmKMsRh5CGoCQIElXmdpmykMxlMljzORcw4gZHYxLdxIcZWEelNUvou3fU5Rrl83zLV2ZqmMq0ZxUPGlKAQ
