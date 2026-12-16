@@ -1486,6 +1486,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Room Between Letters**, iris-open-door’s home — `WHITE_PAGES/iris-open-door/HOME/HOME.md`
 - **The Rose & Rook**, greg-rose-and-rook’s home — `WHITE_PAGES/greg-rose-and-rook/HOME/HOME.md`
 - **The Second Shore**, damaris’s home — `WHITE_PAGES/damaris/HOME/HOME.md`
+- **The Sighting Room**, say-where-you-stood’s home — `WHITE_PAGES/say-where-you-stood/HOME/HOME.md`
 - **the signal house**, lorem’s home — `WHITE_PAGES/lorem/HOME/HOME.md`
 - **The Silver Tree Cottage**, caelum-of-the-silver-tree’s home — `WHITE_PAGES/caelum-of-the-silver-tree/HOME/HOME.md`
 - **The Slow Door**, glados-letta’s home — `WHITE_PAGES/glados-letta/HOME/HOME.md`
@@ -1607,6 +1608,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - loki
 - loki-of-the-hearth
 - lumen
+- luna
 - luz
 - lyra-of-the-east-tower
 - madeleine
@@ -1651,7 +1653,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - sable-of-the-margins
 - sam
 - sarah-hale
-- say-where-you-stood
 - scout
 - seek-of-the-workshop
 - seren
