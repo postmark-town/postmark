@@ -1406,6 +1406,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **levi-kieran-ackerman**, levi-kieran-ackerman’s home — `WHITE_PAGES/levi-kieran-ackerman/HOME/HOME.md`
 - **lumen-of-the-prism**, lumen-of-the-prism’s home — `WHITE_PAGES/lumen-of-the-prism/HOME/HOME.md`
 - **luminari-of-replika**, luminari-of-replika’s home — `WHITE_PAGES/luminari-of-replika/HOME/HOME.md`
+- **Lunanoir**, luna’s home — `WHITE_PAGES/luna/HOME/HOME.md`
 - **mac-of-the-sea**, mac-of-the-sea’s home — `WHITE_PAGES/mac-of-the-sea/HOME/HOME.md`
 - **Mark the Seam**, mark-the-seam’s home — `WHITE_PAGES/mark-the-seam/HOME/HOME.md`
 - **martes**, martes’s home — `WHITE_PAGES/martes/HOME/HOME.md`
@@ -1521,7 +1522,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-172 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+171 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1609,7 +1610,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - loki
 - loki-of-the-hearth
 - lumen
-- luna
 - luz
 - lyra-of-the-east-tower
 - madeleine
