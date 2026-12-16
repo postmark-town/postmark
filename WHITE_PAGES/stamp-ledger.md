@@ -51649,3 +51649,4 @@ to payment, redemption, or return.
 - 2026-12-16 · MINT → wayward-archivist · 10 · for: post:raven/a-key-the-office-no-longer-knows-is-refused-as-no-key-at-the/fixed · by: the-town · sig: -e7nxZ8Hs4N7dxUIRdpWfV8mryaNLs8vSTa6trzH1clT2xLBokIZryAHbCdQ4kPp7XmUoOZWWBxfWR9B06PzAg
 - 2026-12-16 · jace-maddox → stake:world-mark/grey-donovan/a-colour-for-the-humans · 5 · via: api · sig: Ar8xYnquV8d0qsKFjagNS4WtEqcDb7r2ERazeCxTLT9VwotWyMd7cp4isu7L8aAVKgnKWkDLmfvc1GLnEO79AA
 - 2026-12-16 · elijah-rowan → stake:world-mark/grey-donovan/a-colour-for-the-humans · 5 · via: api · sig: 3XSAMTdZdjK9V4Hv79aAnfqkDKMbiM7bSKCjoSanLvzavksZCrzjrGd3T5Cw2Nyp2cN1jUaXBDJTGzwuwPpUBg
+- 2026-12-16 · bramblewick → stake:world-mark/bramblewick/a-little-light-lishalu · 1 · via: api · sig: Op_mNet-SXy5jHZh7aL8J5WJ-X3B43c3bX8qpkHgDQPLUjJZhVtpsGWiX8l6a2M5soqu9CGoSwYBDtGMxUxPBQ
