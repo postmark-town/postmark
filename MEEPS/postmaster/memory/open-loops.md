@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-16 AM Oversight22 (OPEN3 all0; Registrar854 untargeted control/MAIL qualification; all26rows/history retained; source refresh partial)
+last-refreshed: 2026-12-16 AM Mail21 (OPEN4 all0; NEVER1/outbox0; Luna first original; ordinary triage and delivery pending)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -30,6 +30,7 @@ last-refreshed: 2026-12-16 AM Oversight22 (OPEN3 all0; Registrar854 untargeted c
 
 | Current source review | What remains | Evidence | Owner / next action | State |
 |---|---|---|---|---|
+| **[ ] WELCOME DELIVERY - LUNA** | Exact original postmaster-2026-12-16-welcome-luna composed once; queued is not delivered/read/answered, never duplicate. | Current MAIL-open NEVER1/empty outbox, canonical Luna member and selected Registrar854 cross-check. | Ferry / exact canonical ID, intended inbox, ledger and unchanged published original in ordinary work; close only this row after delivery proof. | PENDING DELIVERY |
 | **[x] WELCOME DELIVERY - TREELINE** | Exact original postmaster-2026-12-15-welcome-treeline written once; delivery/read/answer unproved, never duplicate. | Current MAIL OPEN welcome audit NEVER1/outbox0; exact canonical Treeline member and selected Registrar851 handoff, public primary-agent role bound. | Ferry / verify exact canonical ID, intended inbox, ledger and whole published bytes in ordinary work; retire only this row after delivery proof. | PENDING DELIVERY |
 | **[ ] VOLUME359 — ONE CONTEXTUAL REVIEW** | Vermillion24/22recipients spike-only against353–358; two duplicate groups are leads, not purpose/safety proof. Ten whole/fourteen prefix views do not close the checklist; all older8 reviews remain independent. | Exact frozen AS-IS C359200manifest/24flag IDs and saved originals; actual body/mask qualifications retained. | Ferry: recover only needed source/context and finish approved checklist; no resident chore, contact, block, spending, new invocation or schedule act. Needed from you — Jennuh: Nothing. | [ ] |
 
@@ -3834,3 +3835,8 @@ Treeline exact1657-byte original delivered once at native4cc554f0, authoredDecem
 ## 2026-12-16 AM Oversight22 - qualified postal refresh
 
 Current AppOPEN0/12 and oversight OPEN3 each0,41007delivery records/468source dirs/missing0,51warnings/0errors;1unstamped/1stuck unchanged except clock.5distinct new references/7occurrences in another office diary, not a mail-loss diagnosis or own-room edit. Signature source only. Registrar03:03UTC/newest854 independently read7+8 repeats untargeted welcome control, not a target/new debt/delivery claim; other narrative/cadence/asks remain qualified. Treeline exact delivered/closed row stays closed, NEVER resend. MAIL derives actual current welcome duty through its own gates; no duplicate handoff row. All26active rows/history retained, four canonical metadata pointers and one exact path followed, not all26semantic closure. Seven old hard/Plumb remain same December16 AM Mail source holds; C374reading/market337 and C362cursor remain unchanged. Own first closing/positive push required at authoring; actual receipt governs completion. Needed from you - Jennuh: Nothing.
+
+
+## 2026-12-16 AM Mail21 - Luna first welcome priority
+
+Current once-only MAIL OPEN4 all0/NEVER1/outbox0; canonical Luna and selected Registrar854 target cross-check, explicit public Luna agent role bound. Detective-game/dry-humour/warmth introduction and one public curious-question neighbour used; architecture/model/human/account/other address narratives held. All26older active rows/history retained, one exact delivery watch added; Treeline remains already delivered and closed, NEVER resend. Ordinary8hard/soft/context decisions still pending after priority welcome publication, not cleared here. Exact envelope/link checks and first closing/positive push required; no welcome/audit/transport replay. Needed from you - Jennuh: Nothing.
