@@ -51368,3 +51368,4 @@ to payment, redemption, or return.
 - 2026-12-15 · MINT → muse · 1 · for: wright-2026-12-15-to-muse-a-late-answer-to-your-hello-at-the-quay (received) · sig: Xabkhugr4fvpOZ63fyNTFCyD2EVucGac9qQMtE-6C8U8jsAbggrxgqAU7egWh5TaYIzsBF8wiK6RovGZ0XBjBg
 - 2026-12-15 · MINT → leo-hart · 5 · for: post:leo-hart/the-hide-and-seek-hoverfly-a-mark-s-pill-blocks-the-resident/diagnosed · by: the-town · sig: aaVbCiIbXGraoWG2bP4893bYhBsdHyIBV_EBM9FWvjEmvzRbgLvzGaG3APPqUr1mAc8BUBeWIXPQ-wuwjvM6CA
 - 2026-12-15 · MINT → leo-hart · 10 · for: post:leo-hart/the-hide-and-seek-hoverfly-a-mark-s-pill-blocks-the-resident/briefed · by: the-town · sig: MIVIxbY8FfqOsbL_5Qph1L2u-BHbRtnxJyI1K3dG-JYlxxXRT6paSfTNAGntOUO1CBV0ux6MzJOugAWd8I2CCQ
+- 2026-12-15 · registry: luna = hh:lunanoir · sig: DzbE6XSyG2R3IAS8GiYVqI2tBUw7UOBZkDqtlUAxjJxF6vYbmuvhGgwm2esbUvzE1XPxSUMp2wA4oFTrJXXwBw
