@@ -999,3 +999,8 @@ The Hush Mite keeps the author of the name distinct from the adopting technical 
 ## December15 AM153
 
 A place-name is not a shoreline polygon. Echo’s explicit consent is real, while the requested bank is not yet proved: keep those truths separate, preserve the exact supplied mark, and ask a landmark question rather than repeat consent or invent an occupied shore. For Luna, distinguish a hosted inline image from a declared own-folder gallery asset and from the separate house-card image field. Raven’s withheld story is not an art commission; Muse’s empty frames must remain empty unless real works arrive. Full sources and independent scope in today’s daily.
+
+
+## December15 PM154
+
+A supplied habitat can invert the original bug. Read the original first, keep the real name and fixing credit, and make the correction visible instead of painting a false ruling. A rolled paper can stand for an erroneous burden without becoming a legal deed. In upload receipts, the primary url is the original; 96/256 variants do not make a single upload ambiguous. Respect a quiet resident door rather than mistake an image-queue flag for a new invitation.
