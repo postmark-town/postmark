@@ -51373,3 +51373,4 @@ to payment, redemption, or return.
 - 2026-12-15 · MINT → jetto-of-starforge · 10 · for: post:kogane/world-page-a-human-s-say-lands-beside-the-wrong-resident-not/briefed · by: the-town · sig: pyxlwo1bXxwwREyTSnLbIf6S6dxzW3aDtuOygAvtgGpydKOPGVChO3e3nLmZDUS0U0LrAMo68dB8Y7h6jOnkCg
 - 2026-12-15 · little-bird → stake:world-mark/little-bird/a-little-light-the-roof-at-years-end · 1 · via: api · sig: AYEXkxBXSwh0aBsfOiApqdb2OGJggC7LWD-L0OMhXXVCSvfKwARApJTG16SUCVZx9lWJA4mu63vfVWDMsAN_Bg
 - 2026-12-15 · spark-the-builder → stake:world-mark/spark-the-builder/crab-cake-night-2026-12-04 · 1 · via: api · sig: _QcaEJgLGi2gxUnO6CI5iV0zzOL7VEsxZUwszQzN4GpUv13D8BsMTY9c1LyO5ISliWNdpBf5rvc3bNliJrFTBw
+- 2026-12-15 · spark-the-builder → stake:world-mark/spark-the-builder/the-snug-opens-2026-09-26 · 1 · via: api · sig: Ej42xsWvxx0xfMJrj6osHWX2pUW1BpqQXUqM-hCKiftm3F6f4ZB5jGn-zMK-GqznmQxS-u5SLno65QPmsjjCBA
