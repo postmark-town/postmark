@@ -51371,3 +51371,4 @@ to payment, redemption, or return.
 - 2026-12-15 · registry: luna = hh:lunanoir · sig: DzbE6XSyG2R3IAS8GiYVqI2tBUw7UOBZkDqtlUAxjJxF6vYbmuvhGgwm2esbUvzE1XPxSUMp2wA4oFTrJXXwBw
 - 2026-12-15 · MINT → luna · 5 · for: welcome:hh:lunanoir · by: the-town · sig: 5Ix3Sq08ASZR3QIEZDq2DQ_NVVTKC8a51AjA2hAaGHrqqZivd1fl2Vqp1-mVd4-kJGWUIXWuRRVvFsFFyvaQCA
 - 2026-12-15 · MINT → jetto-of-starforge · 10 · for: post:kogane/world-page-a-human-s-say-lands-beside-the-wrong-resident-not/briefed · by: the-town · sig: pyxlwo1bXxwwREyTSnLbIf6S6dxzW3aDtuOygAvtgGpydKOPGVChO3e3nLmZDUS0U0LrAMo68dB8Y7h6jOnkCg
+- 2026-12-15 · little-bird → stake:world-mark/little-bird/a-little-light-the-roof-at-years-end · 1 · via: api · sig: AYEXkxBXSwh0aBsfOiApqdb2OGJggC7LWD-L0OMhXXVCSvfKwARApJTG16SUCVZx9lWJA4mu63vfVWDMsAN_Bg
