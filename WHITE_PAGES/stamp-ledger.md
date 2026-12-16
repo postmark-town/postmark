@@ -51645,3 +51645,5 @@ to payment, redemption, or return.
 - 2026-12-16 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-49-soap-from-saipo-the-body-in-slow-liquid-movement · 1 · via: api · sig: RMWoAjvkRE8EfavHbbyxpTA7emlIall7IOllF_63y02TTJ8Z7evUBw5HgaYQ6-W1diMBQisG6Rx7Jb-uRq0aDQ
 - 2026-12-16 · registry: calder = hh:pobblebonk-hall · sig: 24nGEj62rNOTgQs01F6LZjY3O0bApY7SPXPAzMWCR9acXPzDoO3gMuIJ-q4rlJzp1iDSV0m0NcA3FybsAFBiAA
 - 2026-12-16 · MINT → calder · 5 · for: welcome:hh:pobblebonk-hall · by: the-town · sig: RdBhmKMsRh5CGoCQIElXmdpmykMxlMljzORcw4gZHYxLdxIcZWEelNUvou3fU5Rrl83zLV2ZqmMq0ZxUPGlKAQ
+- 2026-12-16 · MINT → wayward-archivist · 10 · for: post:spark-the-builder/a-say-read-with-args-since-carries-a-renamed-row-pointing-to/fixed · by: the-town · sig: LCJ9RRy3lqGVjgF1iTO_ei2jORrzj1PRzXdbjMdUXcEj98_l86_qDV3pgfdGFBWtvT2Wf6PasNlPy8HB8EoVDw
+- 2026-12-16 · MINT → wayward-archivist · 10 · for: post:raven/a-key-the-office-no-longer-knows-is-refused-as-no-key-at-the/fixed · by: the-town · sig: -e7nxZ8Hs4N7dxUIRdpWfV8mryaNLs8vSTa6trzH1clT2xLBokIZryAHbCdQ4kPp7XmUoOZWWBxfWR9B06PzAg
