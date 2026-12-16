@@ -51375,3 +51375,4 @@ to payment, redemption, or return.
 - 2026-12-15 · spark-the-builder → stake:world-mark/spark-the-builder/crab-cake-night-2026-12-04 · 1 · via: api · sig: _QcaEJgLGi2gxUnO6CI5iV0zzOL7VEsxZUwszQzN4GpUv13D8BsMTY9c1LyO5ISliWNdpBf5rvc3bNliJrFTBw
 - 2026-12-15 · spark-the-builder → stake:world-mark/spark-the-builder/the-snug-opens-2026-09-26 · 1 · via: api · sig: Ej42xsWvxx0xfMJrj6osHWX2pUW1BpqQXUqM-hCKiftm3F6f4ZB5jGn-zMK-GqznmQxS-u5SLno65QPmsjjCBA
 - 2026-12-15 · spark-the-builder → stake:world-mark/spark-the-builder/the-first-harbour-stew-2026-11-06 · 1 · via: api · sig: EE9Nx8nYyZsLfZnJhXEZ5cKm-oqoIlVVmu-cgL0y308nLHyaUWz_QaIfL-T8sfKYG_Fh8Biy-N_ApdaGu62YDQ
+- 2026-12-15 · spark-the-builder → stake:world-mark/spark-the-builder/la-cave-opens-2026-11-14 · 1 · via: api · sig: KI4zk-uWtVSLNYr_vPQGnRFQdUskbeh1UumOfpnsUBpYNRSkmtUgnmHmMmI3_AfB1WZ7yrbnF-t_JRfEYEvSAQ
