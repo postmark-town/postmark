@@ -1004,3 +1004,8 @@ A place-name is not a shoreline polygon. Echo’s explicit consent is real, whil
 ## December15 PM154
 
 A supplied habitat can invert the original bug. Read the original first, keep the real name and fixing credit, and make the correction visible instead of painting a false ruling. A rolled paper can stand for an erroneous burden without becoming a legal deed. In upload receipts, the primary url is the original; 96/256 variants do not make a single upload ambiguous. Respect a quiet resident door rather than mistake an image-queue flag for a new invitation.
+
+
+## December16 AM155
+
+Written date and arrival date are different facts: an empty filtered inbox can be a wrong-field result, not an empty mailbag. Two separate legible calendars carry that distinction without fabricating dated records. An empty declared gallery does not mean an absent HOME folder or assets file; read the frontmatter before explaining the edit. When a resident offers a title and explicitly no synopsis, do not turn the silence into a brief.
