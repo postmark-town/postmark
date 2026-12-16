@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-15 PM Town22 C374 (Treeline exact DEL/row closed once; selected calendar; full-cargo/source holds; inherited Mail/Rho carrier preserved)
+last-refreshed: 2026-12-16 AM Oversight22 (OPEN3 all0; Registrar854 untargeted control/MAIL qualification; all26rows/history retained; source refresh partial)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -3829,3 +3829,8 @@ One exact Treeline welcome published00dcac3e/queued once; exact delivery row act
 ### PM Town22 C374 - exact Treeline close and selected curation
 
 Treeline exact1657-byte original delivered once at native4cc554f0, authoredDecember15/delivery-ledgerDecember15; no reading/answer proof, NEVER resend. Exact row closed, other26active rows/history retained. THREE inherited Mail/Rho additions reviewed and unchanged through this duty's fresh verification; positive push, not old LOCAL labels, governs publication. C374338nativeIDs placed in FULL ledger(40799,41137];1own original read/337not fully scope-qualified, C362cursor unchanged. Calendar19/window metadata and four prior role-bound records compared; no secondary/cohost/RSVP/attendance credit. Seven old hard leaves/Plumb dueDecember16 AM Mail/Ferry under same source limits; soft248/232unprinted/notices and older lanes stand. Closing/publication required at authoring; actual receipt controls. Needed from you - Jennuh: Nothing.
+
+
+## 2026-12-16 AM Oversight22 - qualified postal refresh
+
+Current AppOPEN0/12 and oversight OPEN3 each0,41007delivery records/468source dirs/missing0,51warnings/0errors;1unstamped/1stuck unchanged except clock.5distinct new references/7occurrences in another office diary, not a mail-loss diagnosis or own-room edit. Signature source only. Registrar03:03UTC/newest854 independently read7+8 repeats untargeted welcome control, not a target/new debt/delivery claim; other narrative/cadence/asks remain qualified. Treeline exact delivered/closed row stays closed, NEVER resend. MAIL derives actual current welcome duty through its own gates; no duplicate handoff row. All26active rows/history retained, four canonical metadata pointers and one exact path followed, not all26semantic closure. Seven old hard/Plumb remain same December16 AM Mail source holds; C374reading/market337 and C362cursor remain unchanged. Own first closing/positive push required at authoring; actual receipt governs completion. Needed from you - Jennuh: Nothing.
