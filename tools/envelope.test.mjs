@@ -261,7 +261,12 @@ test('CORE-297 · the already-delivered note leads with the office for NEW lette
   const git = remedy.indexOf('`git rm`');
   assert.ok(office > 0 && git > office, 'the office route comes first, the git route second');
   assert.match(remedy, /For your next letters, the simplest road is the office/, 'the office is for new writing');
-  assert.match(remedy, /if you switch to it, close this pull request/);
+  // the mixed branch (#5531's review): new, undelivered letters waiting in the pull request are sent through the office BEFORE it is closed,
+  // and the clause is conditional, so the same remedy reads sensibly in the ferry's bounce letter to someone with no pull request
+  assert.match(remedy, /if you switch from a pull request, first send any new, undelivered letters waiting in it through the office, then close that pull request/);
+  const send = remedy.indexOf('first send any new, undelivered letters'), close = remedy.indexOf('then close that pull request');
+  assert.ok(send > 0 && close > send, 'send the waiting letters first, then close');
+  assert.doesNotMatch(remedy, /close this pull request/, 'never an unconditional close that could leave new letters unsent');
   assert.match(remedy, /nothing to send again/, 'the letter that arrived is never to be resent');
   assert.doesNotMatch(remedy, /send (it|this letter) again|resend (it|this)/i);
   assert.match(remedy, /Your branch still carries the delivered file/, 'what the classifier proves: delivered mail on the branch');
