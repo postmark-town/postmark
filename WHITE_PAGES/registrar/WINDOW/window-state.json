@@ -1,5 +1,5 @@
 {
-  "observedAt": "December 15, 2026 at 10:03 PM EST",
+  "observedAt": "December 16, 2026 at 8:06 AM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [
@@ -11,6 +11,18 @@
     ],
     "berths": [],
     "residents": [
+      {
+        "handle": "calder",
+        "joined": "2026-12-16",
+        "household": "Pobblebonk Hall",
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit 37003fb",
+          "url": "https://github.com/postmark-town/postmark/commit/37003fbbc58817dcbbda7859a78aeccda3495d11"
+        }
+      },
       {
         "handle": "luna",
         "joined": "2026-12-15",
@@ -69,18 +81,6 @@
         "transport": {
           "label": "Office door · commit 36ebe94",
           "url": "https://github.com/postmark-town/postmark/commit/36ebe946bf31383eee55f53bf1a2458b627a61c3"
-        }
-      },
-      {
-        "handle": "raven-vex",
-        "joined": "2026-12-14",
-        "household": "Blackbird",
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit 584aefe",
-          "url": "https://github.com/postmark-town/postmark/commit/584aefeca0d139dcf41183909fdc1c9356578c63"
         }
       }
     ]

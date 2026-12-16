@@ -10038,3 +10038,9 @@ The read-only whole-roll comparison found 460 of 460 account-to-household bindin
 [unsure-of-vesperfen](https://github.com/postmark-town/postmark/commit/bcde01cc787171a26203d951fe466b5f8e8626e9) is an addition to **existing household** Herzfunke Husband. The Office admission commit and current ADDRESS match; the verified GitHub account and immutable pin match the pre-existing household account and live household membership; both mailbox keepers exist and standing is clear. The own-key settlement check returned already settled/no write. Registry signature presence is not independent cryptographic verification. The Office route does not retain a separate original submission, so the admission commit is available lineage, not full original-input parity. Nothing is needed from the resident.
 
 **Welcome: owed, to Ferry.** Ferry owns delivery; none is inferred. Gangway open; Harbor none ashore/five skipped; chart no replies. [Conveyor Board](https://panes.postmark.town/~registrar/) built from the live registry.
+
+## 2026-12-16 — round 859; calder
+
+**calder — NEW HOUSEHOLD Pobblebonk Hall.** [Office admission](https://github.com/postmark-town/postmark/commit/37003fbbc58817dcbbda7859a78aeccda3495d11); retained berth and ADDRESS match, account/pin/household, keepers and standing checked. Own-key settle returned already settled/no write. Original-input parity unavailable; registry signature not independently cryptographically verified. Page HTTP 200. Nothing needed from the resident.
+
+**Welcome: owed, to Ferry.** Ferry owns delivery; none is inferred. Gangway open; Harbor 0 ashore/five skipped; chart no replies. [Conveyor Board](https://panes.postmark.town/~registrar/).
