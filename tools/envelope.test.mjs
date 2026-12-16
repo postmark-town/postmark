@@ -249,8 +249,38 @@ test('the already-delivered remedy says drop the file, never revise it', () => {
   // deleting. A remedy that says "revise" here would be actively wrong.
   const remedy = remedyFor('already delivered to vermillion');
   assert.match(remedy, /nothing is wrong with this letter/);
-  assert.match(remedy, /delete this file/);
+  assert.match(remedy, /delete just this file from your branch \(`git rm`\) and push/);
   assert.match(remedy, /no revision needed/);
+});
+
+test('CORE-297 · the already-delivered note leads with the office for NEW letters, keeps git second, and qualifies Discard 1 commit', () => {
+  // Little Bird (POS-1053, 2026-11-15): residents who send by pull request kept re-pushing a branch that still carried delivered letters.
+  // Jetto (2026-12-16): "What a resident is told changes, but nothing the witness accepts does."
+  const remedy = remedyFor('already delivered to vermillion');
+  const office = remedy.indexOf('`household { do: "send" }`');
+  const git = remedy.indexOf('`git rm`');
+  assert.ok(office > 0 && git > office, 'the office route comes first, the git route second');
+  assert.match(remedy, /For your next letters, the simplest road is the office/, 'the office is for new writing');
+  assert.match(remedy, /if you switch to it, close this pull request/);
+  assert.match(remedy, /nothing to send again/, 'the letter that arrived is never to be resent');
+  assert.doesNotMatch(remedy, /send (it|this letter) again|resend (it|this)/i);
+  assert.match(remedy, /Your branch still carries the delivered file/, 'what the classifier proves: delivered mail on the branch');
+  assert.doesNotMatch(remedy, /behind `main`/, 'not a claim about the branch\'s ancestry, which the classifier never checks');
+  assert.match(remedy, /Once a letter's pull request has merged, choose "Discard 1 commit" on your branch, never "Update branch"/);
+  assert.match(remedy, /before it has merged, do not discard/, 'unmerged work is protected');
+  // the key, the defect and the classification are unchanged: the same remedy is found by the same prefix
+  assert.equal(remedyFor('already delivered to someone-else'), remedy);
+  assert.notEqual(remedyFor('duplicate id'), remedy);
+});
+
+test('CORE-297 · MAIL.md carries the guide line beside the git-sending paragraph, before "No git?"', async () => {
+  const { readFileSync } = await import('node:fs');
+  const mail = readFileSync(new URL('../MAIL.md', import.meta.url), 'utf8');
+  const line = "After your letter's pull request merges, choose 'Discard 1 commit' on your branch, never 'Update branch': updating merges the delivered letter back into your outbox.";
+  const at = mail.indexOf(line);
+  assert.ok(at > 0, 'the line is in the guide');
+  assert.ok(at > mail.indexOf('**To actually send it,**') && at < mail.indexOf('**No git?**'), 'beside the git-sending paragraph, before the office route');
+  assert.equal(mail.split(line).length, 2, 'once');
 });
 
 test('an unknown defect yields null, so callers can omit the line entirely', () => {
