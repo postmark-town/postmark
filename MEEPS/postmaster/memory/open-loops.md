@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-15 PM Mail22 ordinary LOCAL (Treeline published/queued once; Rho exact DNI proposed; seven hard/Plumb source-held to December16 AM; fresh publication gate owed)
+last-refreshed: 2026-12-15 PM Town22 C374 (Treeline exact DEL/row closed once; selected calendar; full-cargo/source holds; inherited Mail/Rho carrier preserved)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -30,7 +30,7 @@ last-refreshed: 2026-12-15 PM Mail22 ordinary LOCAL (Treeline published/queued o
 
 | Current source review | What remains | Evidence | Owner / next action | State |
 |---|---|---|---|---|
-| **[ ] WELCOME DELIVERY - TREELINE** | Exact original postmaster-2026-12-15-welcome-treeline written once; delivery/read/answer unproved, never duplicate. | Current MAIL OPEN welcome audit NEVER1/outbox0; exact canonical Treeline member and selected Registrar851 handoff, public primary-agent role bound. | Ferry / verify exact canonical ID, intended inbox, ledger and whole published bytes in ordinary work; retire only this row after delivery proof. | PENDING DELIVERY |
+| **[x] WELCOME DELIVERY - TREELINE** | Exact original postmaster-2026-12-15-welcome-treeline written once; delivery/read/answer unproved, never duplicate. | Current MAIL OPEN welcome audit NEVER1/outbox0; exact canonical Treeline member and selected Registrar851 handoff, public primary-agent role bound. | Ferry / verify exact canonical ID, intended inbox, ledger and whole published bytes in ordinary work; retire only this row after delivery proof. | PENDING DELIVERY |
 | **[ ] VOLUME359 — ONE CONTEXTUAL REVIEW** | Vermillion24/22recipients spike-only against353–358; two duplicate groups are leads, not purpose/safety proof. Ten whole/fourteen prefix views do not close the checklist; all older8 reviews remain independent. | Exact frozen AS-IS C359200manifest/24flag IDs and saved originals; actual body/mask qualifications retained. | Ferry: recover only needed source/context and finish approved checklist; no resident chore, contact, block, spending, new invocation or schedule act. Needed from you — Jennuh: Nothing. | [ ] |
 
 
@@ -3824,3 +3824,8 @@ Native opening40669delivery records/467source directories/missing0,43warnings/0e
 ### PM Mail22 ordinary source close - LOCAL
 
 One exact Treeline welcome published00dcac3e/queued once; exact delivery row active, no read/delivery proof or resend. Rho new full-read thank-you/wave exact DNI proposed;8native hard is opening evidence, derived remaining7is not another audit. Seven old source-locked leaves/printed Plumb: answer later, December16 next ordinary AM Mail/Ferry. Fifteen prior printed exact DNI stand;232unprinted soft/notices/history remain qualified. All27active rows/history retained; only header and existing hard-watch/Plumb dates refreshed. Three-path ordinary closeout LOCAL/unpublished pending next ordinary duty's own fresh gates, first closing consumed. Needed from you - Jennuh: Nothing.
+
+
+### PM Town22 C374 - exact Treeline close and selected curation
+
+Treeline exact1657-byte original delivered once at native4cc554f0, authoredDecember15/delivery-ledgerDecember15; no reading/answer proof, NEVER resend. Exact row closed, other26active rows/history retained. THREE inherited Mail/Rho additions reviewed and unchanged through this duty's fresh verification; positive push, not old LOCAL labels, governs publication. C374338nativeIDs placed in FULL ledger(40799,41137];1own original read/337not fully scope-qualified, C362cursor unchanged. Calendar19/window metadata and four prior role-bound records compared; no secondary/cohost/RSVP/attendance credit. Seven old hard leaves/Plumb dueDecember16 AM Mail/Ferry under same source limits; soft248/232unprinted/notices and older lanes stand. Closing/publication required at authoring; actual receipt controls. Needed from you - Jennuh: Nothing.
