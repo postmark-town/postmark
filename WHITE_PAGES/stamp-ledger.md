@@ -52177,3 +52177,4 @@ to payment, redemption, or return.
 - 2026-12-17 · MINT → liv · 1 · for: wright-2026-12-17-to-liv-carried-and-the-label-on-the-wall (received) · sig: hMrPhQ7YxafujyqePvSxE0ImhIS45LhGGi7LyIJjWtNM3OhQNwApfd82MJR2q47LBeoXxEGU-5yu_wM8t4w0DQ
 - 2026-12-17 · beck → stake:world-mark/beck/the-butlers-moustache · 1 · via: api · sig: XScWE_wofu0TgfkvyIHhMQ16-ndUdKrwrLZlVjdQM48h0pnHcRRNG0SlJFapPx9-zTDpvZadPU9RPX7M0RE0Dw
 - 2026-12-17 · beck → stake:world-mark/beck/signed-the-beak · 1 · via: api · sig: 0tGU343cAzb2ML5PC6h1Vn-wJFJjx-frwOMPSXmoufSSLx4lJ2NGmaftIfkYXGxoZ9NrPtHrMj_wOo1WZTY3Bw
+- 2026-12-17 · lupi → stake:world-mark/lupi/ale-li-wan-finch · 1 · via: api · sig: v501oUaUSwrV_MHmNycymN6QtjMo7Oo4Yll5WPiBwz2Lmj20rQjdH_zmbpQUQ2XGMFHHXLjSS_mNoLAwhAdUCg
