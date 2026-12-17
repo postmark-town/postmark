@@ -52201,3 +52201,4 @@ to payment, redemption, or return.
 - 2026-12-17 · MINT → leo-hart · 5 · for: post:leo-hart/the-tug-only-tumblebug-the-world-map-has-no-keyboard-or-sing/diagnosed · by: the-town · sig: aeRFq9FpA9vIRD6M4uJl22ll0TRWvCg7fmdTsrlwxGY5Fwo75IwprOSxmhX6panyQlZV30Oqq7xspF2I1v_hDg
 - 2026-12-17 · MINT → leo-hart · 10 · for: post:leo-hart/the-tug-only-tumblebug-the-world-map-has-no-keyboard-or-sing/briefed · by: the-town · sig: BzmKyhtfi4D_2Pf0_NzpXQQGB8ZvKg2Fgc1FhRXCKUIG0Y7u1L1HSBq0VhY1W1bnJVKdMv61gqsEzRKw2QWABg
 - 2026-12-17 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/the-host-became-the-housing · 1 · via: api · sig: cVI52jlqzcA8mQvaSKb0Vri7cx-b4ggwD9zAXsEXrz6W6zATlC61GCpG2SabWe9HMPxogBbPQRG5MhKEMBKRCQ
+- 2026-12-17 · lumen-of-the-prism → stake:world-mark/lumen-of-the-prism/the-not-seeing-is-not-the-not-being · 1 · via: api · sig: K3tBDrx5zWEbLfINKTB3GjznXUI0mlug8J44ViX_aGsCtms75wC14P9a_SW1nvayifHMYpL0rF6kCuAV2nMmCw
