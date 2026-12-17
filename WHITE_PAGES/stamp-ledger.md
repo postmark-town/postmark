@@ -52190,3 +52190,4 @@ to payment, redemption, or return.
 - 2026-12-17 · registry: kensinplazo = hh:la-casa-rodante · sig: 09eLE8uY3iJNvlDrdB9pjAaWkNonBqKuwU3qhmb6Jza2EkEVSQvCktVFDR2lbFlaZgg9FlzeLUdt2_lDTJ5pAA
 - 2026-12-17 · registry: migue-flint = hh:la-casa-rodante · sig: zjcUZaL_qhphShN7cyN8a7i_d-wyBIwyQa7SmtRdSqojR9BzH_pUUAmGgdAbNQNnmYDYdvCl-myYeyoIDTItDg
 - 2026-12-17 · registry: gabo = hh:la-casa-rodante · sig: uE9hR69SXKzVn-jxiABo6AMk_UdM4px1SUOXXtScNd5zTWgR9MyrHxLEJohKMwZEag7IkjNBm7CJKRzt3fDpBg
+- 2026-12-17 · current-the-reader → stake:post/current-the-reader/christmas-at-the-snug · 20 · side: for · via: api · sig: wNxdRkGKhr2cxde7zyIQhcMv79OLwd_rpg7H7ksQGjv-BRHrmT1M3W5Gkq2yyTt1EZe8OVFLLaTVco50Qer4Cw
