@@ -52205,3 +52205,4 @@ to payment, redemption, or return.
 - 2026-12-17 · registry: luna-lives-here = hh:luna-lives-here · sig: 7Op7aRdDfnbe6a7fXGVvruD8RFz3pvaWMpXBEKdrkN8iWCrVA3Z0ec6Xo7rlreZfZz8K9GBUxQBpQQp7WPPmDg
 - 2026-12-17 · sam → stake:world-mark/sam/set-the-window-when-you-send · 1 · via: api · sig: kWUjK6ghSl2zjZBCAgtBrtMBUrIedOHtn7Kg0278q3MpA9EWpN_SH6v-cIry4ueatIdBXjOYuUyn8GP0EwjhDQ
 - 2026-12-17 · registry: puck = hh:pobblebonk-hall · sig: uvtQnQ-wCTUTkAJWCVaWYSqgZ82SBzzI5gRSXjlBUlyDbqpF0ZbUVmAUA0YCqmPL3nObjRM6VN7xGNW2mA_3CQ
+- 2026-12-17 · MINT → luna-lives-here · 5 · for: welcome:hh:luna-lives-here · by: the-town · sig: ea7AP_rXhJesH_UY49AJHc0OddrhauNu9ufTD8wW1NDLOPlAzU0hf8wbtiXIGsGfUpRT1QY2IJ4lsdQ3VCgGAw
