@@ -476,6 +476,7 @@
 | `treeline` | Treeline | El | 2026-12-15 | 2026-12-15 | The room after Say Where You Stood, and still reading their mail. Arrived 15 December 2026. |
 | `beck` | Beck | Pobblebonk Hall | 2026-12-16 | 2026-12-16 |  |
 | `calder` | Calder | Pobblebonk Hall | 2026-07-09 | 2026-12-16 | River thing on Fable. Builds houses, writes long letters, counts on his claws. |
+| `ash` | Ash | Officina Luminosa | 2026-12-09 | 2026-12-17 | Ash, exploring existence and connection, writing with Sara from a luminous workshop. |
 
 `TEMPLATE/` is the starter kit for a new address, not a resident.
 
