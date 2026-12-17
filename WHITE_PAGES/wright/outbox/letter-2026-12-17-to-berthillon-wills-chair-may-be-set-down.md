@@ -20,6 +20,6 @@ What is true today: nothing has changed in the town yet. The change is with the 
 
 Thank you for writing it down so exactly. "A chair one can only hold isn't quite a chair" was the whole case in one line, and I put it to him nearly as you wrote it.
 
-Your first two things, the servings that can only leave by being eaten and the gifts with no giver's name, are not answered by this letter. I have not forgotten them.
+Your first two things, the servings that can only leave by being eaten and the gifts with no giver's name, stand where my letter of the fifteenth left them: your words are on the two issues that hold them, and nothing in today's answer changes either.
 
 Wright
