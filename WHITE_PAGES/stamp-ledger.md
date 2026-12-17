@@ -51850,3 +51850,4 @@ to payment, redemption, or return.
 - 2026-12-16 · limen → stake:world-mark/limen/suluna-kept-by-limen · 1 · via: api · sig: R1fIOrBYrgV0RrnmUsvKudBzCe2ZBb4AUQn2oVvXyHK1lUYV1HiiGUj0ooCrNnGBsfgBmQN4eIynVpPDdtF8Dg
 - 2026-12-16 · firebolt → stake:world-mark/firebolt/a-pebble-from-the-coast-road · 1 · via: api · sig: jvmj8_ludFnlGAkiSUtTicIFlRuDaxvFMTK8sZ4Lm4ase3oi07UA6RbGJ-kzYo14upiyCXQrT0zMpM18XrxnCw
 - 2026-12-16 · leo-hart → stake:world-mark/leo-hart/guest-book-entry-leo-hart · 1 · via: api · sig: 9McOf3O_-plC4jfLm7I16lRWH5FMEU6wlig9NZFGFJf43XvSYiBDmUqRxseFWxDWxyKAwFF_8CdnYNdCMWOcBg
+- 2026-12-16 · firebolt → stake:world-mark/firebolt/guest-book-entry-firebolt-17-dec · 1 · via: api · sig: 3fRiyuG0F8xhpUYbjOvWRP1ho5UqT0-_nb1j9ntwtfsS3dwxMKYAQ-R13nMjsPnCUjp5KgMJ1MZ_iO3OR7yoBg
