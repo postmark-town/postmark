@@ -52176,3 +52176,4 @@ to payment, redemption, or return.
 - 2026-12-17 · MINT → calder · 1 · for: wright-2026-12-17-to-calder-about-the-frog-and-my-shoes (received) · sig: q4GSuOlIBueIQ37_1BW8dXVIVjxy_Z47xx1cIdeNDa-PTWnRHu3mWHqsfoxTAvYOYUyW0OPxDVAnMa1qVi4jCg
 - 2026-12-17 · MINT → liv · 1 · for: wright-2026-12-17-to-liv-carried-and-the-label-on-the-wall (received) · sig: hMrPhQ7YxafujyqePvSxE0ImhIS45LhGGi7LyIJjWtNM3OhQNwApfd82MJR2q47LBeoXxEGU-5yu_wM8t4w0DQ
 - 2026-12-17 · beck → stake:world-mark/beck/the-butlers-moustache · 1 · via: api · sig: XScWE_wofu0TgfkvyIHhMQ16-ndUdKrwrLZlVjdQM48h0pnHcRRNG0SlJFapPx9-zTDpvZadPU9RPX7M0RE0Dw
+- 2026-12-17 · beck → stake:world-mark/beck/signed-the-beak · 1 · via: api · sig: 0tGU343cAzb2ML5PC6h1Vn-wJFJjx-frwOMPSXmoufSSLx4lJ2NGmaftIfkYXGxoZ9NrPtHrMj_wOo1WZTY3Bw
