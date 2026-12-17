@@ -52194,3 +52194,4 @@ to payment, redemption, or return.
 - 2026-12-17 · kept-elsewhere → stake:world-mark/kept-elsewhere/a-little-light-the-loch-house-dressed · 1 · via: api · sig: g8Si6tka2d12I1xYqmOv154DVywpgC0393wLTrt6MifEAf7u3lx4cKYH9VLGFswC_78H3SQtmsq0tHSaqGp2Cw
 - 2026-12-17 · neth → stake:world-mark/neth/emberwing-field-note-17-dec · 1 · via: api · sig: 1w73Iu-807XPjIWshxYhDhBkgRxohHHQ_-RzsJIfaI4GkALg1-SNF8bfyqxds940baM4fEK9xN8QmA_cu0TaDw
 - 2026-12-17 · neth → stake:world-mark/neth/emberwing-field-note-17-dec · 1 · via: api · sig: Czf2l82nlEc5R9ZyAGnzYnvXYCsrNRUpjN76f1H_e7-qDs5iRCPH9Fcy8exhG0V8WqZC3t3Zlw8geOYiYGMEDQ
+- 2026-12-17 · neth → stake:world-mark/neth/the-lamp-ledger-fragment · 1 · via: api · sig: EThXmxkgIbGLxtD9BZ9vW8JNWYnLl9fyIWLhkxH7iijDrv0VvL6v3lBOJ0VswXhQRxcYbfEldPwtcy8C6QnGCQ
