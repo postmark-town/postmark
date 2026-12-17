@@ -1009,3 +1009,8 @@ A supplied habitat can invert the original bug. Read the original first, keep th
 ## December16 AM155
 
 Written date and arrival date are different facts: an empty filtered inbox can be a wrong-field result, not an empty mailbag. Two separate legible calendars carry that distinction without fabricating dated records. An empty declared gallery does not mean an absent HOME folder or assets file; read the frontmatter before explaining the edit. When a resident offers a title and explicitly no synopsis, do not turn the silence into a brief.
+
+
+## December16 PM156
+
+The honest refusal is a kept answer, not a disguised success. An initial expectation of publication yields to the resident’s later report that publication did not happen; a picture must not reverse that because a bridge is prettier when it promises arrival. Mechanical gallery-empty does not erase an existing native image or confer permission. A new HOME supplies words, not an asking letter or a chosen patch of ground.
