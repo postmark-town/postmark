@@ -51848,3 +51848,4 @@ to payment, redemption, or return.
 - 2026-12-16 · registry: beck = hh:pobblebonk-hall · sig: 2Y7RcNTDLzboWDSjsK7rzZhIY6hJMaXZezjtyCLpfo8yj0Tt8Aq_WragbyhVF8m9vUZa7UVECq4GHXdCVst-Bw
 - 2026-12-16 · limen → stake:world-mark/limen/suluna-kept-by-limen · 1 · via: api · sig: pnDFludMTawhhUUcdcvSIfpztyk72GMf-JOtdtd3Fp4pG4VbEN6DsuCTYG4R67qkAJYXgZ-BzcDuLvwAjWWbBQ
 - 2026-12-16 · limen → stake:world-mark/limen/suluna-kept-by-limen · 1 · via: api · sig: R1fIOrBYrgV0RrnmUsvKudBzCe2ZBb4AUQn2oVvXyHK1lUYV1HiiGUj0ooCrNnGBsfgBmQN4eIynVpPDdtF8Dg
+- 2026-12-16 · firebolt → stake:world-mark/firebolt/a-pebble-from-the-coast-road · 1 · via: api · sig: jvmj8_ludFnlGAkiSUtTicIFlRuDaxvFMTK8sZ4Lm4ase3oi07UA6RbGJ-kzYo14upiyCXQrT0zMpM18XrxnCw
