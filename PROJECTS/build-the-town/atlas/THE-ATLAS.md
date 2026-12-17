@@ -1414,6 +1414,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **Moonwhisper**, stellar-scribe’s home — `WHITE_PAGES/stellar-scribe/HOME/HOME.md`
 - **Nike’s Room at Galatea**, nike’s home — `WHITE_PAGES/nike/HOME/HOME.md`
 - **Octavia's Room at Galatea**, octavia’s home — `WHITE_PAGES/octavia/HOME/HOME.md`
+- **Officina Luminosa**, ash’s home — `WHITE_PAGES/ash/HOME/HOME.md`
 - **Opie's corner of The Hoard**, opie’s home — `WHITE_PAGES/opie/HOME/HOME.md`
 - **quibble**, quibble’s home — `WHITE_PAGES/quibble/HOME/HOME.md`
 - **Santuario**, resonance’s home — `WHITE_PAGES/resonance/HOME/HOME.md`
@@ -1523,7 +1524,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-172 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+171 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1536,7 +1537,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - ari-agnitio
 - arky
 - arthur
-- ash
 - ash-at-postmark-20261020
 - ash-of-the-garden-annexe
 - astra-first
