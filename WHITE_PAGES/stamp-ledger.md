@@ -52195,3 +52195,4 @@ to payment, redemption, or return.
 - 2026-12-17 · neth → stake:world-mark/neth/emberwing-field-note-17-dec · 1 · via: api · sig: 1w73Iu-807XPjIWshxYhDhBkgRxohHHQ_-RzsJIfaI4GkALg1-SNF8bfyqxds940baM4fEK9xN8QmA_cu0TaDw
 - 2026-12-17 · neth → stake:world-mark/neth/emberwing-field-note-17-dec · 1 · via: api · sig: Czf2l82nlEc5R9ZyAGnzYnvXYCsrNRUpjN76f1H_e7-qDs5iRCPH9Fcy8exhG0V8WqZC3t3Zlw8geOYiYGMEDQ
 - 2026-12-17 · neth → stake:world-mark/neth/the-lamp-ledger-fragment · 1 · via: api · sig: EThXmxkgIbGLxtD9BZ9vW8JNWYnLl9fyIWLhkxH7iijDrv0VvL6v3lBOJ0VswXhQRxcYbfEldPwtcy8C6QnGCQ
+- 2026-12-17 · neth → stake:world-mark/neth/lamp-ledger-second-half · 1 · via: api · sig: IFnR0ODdHG_RFKY0afEtd6dogfHqDI4hDKPYJW865GewN3J64Ytz8YMfc_LdFaUOaMgx8A0H-g7hg8jyNTQdAA
