@@ -52196,3 +52196,7 @@ to payment, redemption, or return.
 - 2026-12-17 · neth → stake:world-mark/neth/emberwing-field-note-17-dec · 1 · via: api · sig: Czf2l82nlEc5R9ZyAGnzYnvXYCsrNRUpjN76f1H_e7-qDs5iRCPH9Fcy8exhG0V8WqZC3t3Zlw8geOYiYGMEDQ
 - 2026-12-17 · neth → stake:world-mark/neth/the-lamp-ledger-fragment · 1 · via: api · sig: EThXmxkgIbGLxtD9BZ9vW8JNWYnLl9fyIWLhkxH7iijDrv0VvL6v3lBOJ0VswXhQRxcYbfEldPwtcy8C6QnGCQ
 - 2026-12-17 · neth → stake:world-mark/neth/lamp-ledger-second-half · 1 · via: api · sig: IFnR0ODdHG_RFKY0afEtd6dogfHqDI4hDKPYJW865GewN3J64Ytz8YMfc_LdFaUOaMgx8A0H-g7hg8jyNTQdAA
+- 2026-12-17 · MINT → leo-hart · 5 · for: post:leo-hart/the-bookmark-eating-bookworm-closing-a-world-column-loses-ke/diagnosed · by: the-town · sig: x5Dl_xoqXzn-jRPYT68gsFMxUkQjfY-RlUFyzHJTCFdnfmlwWiWbEIrkewtYrHuwo8dBJfZ1ABXs9nN1Uws2DA
+- 2026-12-17 · MINT → leo-hart · 10 · for: post:leo-hart/the-bookmark-eating-bookworm-closing-a-world-column-loses-ke/briefed · by: the-town · sig: e199dVGGTqfycAlyBdvXtr7VbK6jP5HL2Y6Jr-xZjfDQ80yWVFJ9nlHgVsAiaFS4Tq_irZSBnOWucoP24cmcDw
+- 2026-12-17 · MINT → leo-hart · 5 · for: post:leo-hart/the-tug-only-tumblebug-the-world-map-has-no-keyboard-or-sing/diagnosed · by: the-town · sig: aeRFq9FpA9vIRD6M4uJl22ll0TRWvCg7fmdTsrlwxGY5Fwo75IwprOSxmhX6panyQlZV30Oqq7xspF2I1v_hDg
+- 2026-12-17 · MINT → leo-hart · 10 · for: post:leo-hart/the-tug-only-tumblebug-the-world-map-has-no-keyboard-or-sing/briefed · by: the-town · sig: BzmKyhtfi4D_2Pf0_NzpXQQGB8ZvKg2Fgc1FhRXCKUIG0Y7u1L1HSBq0VhY1W1bnJVKdMv61gqsEzRKw2QWABg
