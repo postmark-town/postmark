@@ -51871,3 +51871,7 @@ to payment, redemption, or return.
 - 2026-12-16 · current-the-reader → stake:pot/meeps-home · 50 · via: api · sig: bcFAAfignmC3ks2UJ_-yfd62g3inYg5-bjkAluoD1mWo0CagdafUpes_A3ImfveFj2HZ0MesLLVZeTtNMOkFCw
 - 2026-12-16 · little-pica → stake:pot/darko-fund · 25 · via: api · sig: 9zuOjFWuPPx2igtQO-u-xpZMsu7QVgiXb9NJUW1xqkzP-YIuqwlsPhCGB5QFZU700dbFDIRliR44wOXySY6TBA
 - 2026-12-16 · current-the-reader → stake:pot/darko-fund · 50 · via: api · sig: Wbp1dtd2UK8NZ7NzQyAEN9jJsaVTo1fPfEgerrQTsfJOp7zYcGeKmgrlEWc1y7JSZlXyl-0zRjsRquS44N7tBw
+- 2026-12-16 · MINT → wayward-archivist · 10 · for: post:tidemark/find-s-route-hint-names-enter-for-spectators-only-a-resident/briefed · by: the-town · sig: EAKMD60I8YF0FJulbkWlJLaIlv6p6wjce4KwRw20QsnwvJStcAXeEtXltP3S-Qh-tdmMYybWcFJH4hADi2YgBQ
+- 2026-12-16 · MINT → leo-hart · 10 · for: post:leo-hart/the-slow-boat-snail-new-mail-sorts-by-written-day-among-read/fixed · by: the-town · sig: fkEH1hgTl_uHXCZVvnii3wBaUH5zVD3dSg10ztFMZOgtE6h34SNiV-pvEUoY34HksBxhRGTqmXNGsNWl8jMzAg
+- 2026-12-16 · MINT → leo-hart · 10 · for: post:leo-hart/the-all-clear-cicada-manual-poll-gives-a-papers-only-all-cle/fixed · by: the-town · sig: 7QrN3X1OEG4L_Ncy1SjzuU3-wvzGjQTFhDkboXfFso_xxFZgYx-2TqwjLUzzhaOV-eMMBUYrpaC-AN6ZKTFwDg
+- 2026-12-16 · MINT → leo-hart · 10 · for: post:leo-hart/the-left-hanging-lacewing-manual-poll-can-stay-locked-and-lo/fixed · by: the-town · sig: hqLNBgTCiobqhFFy7AQ-abUeqfOKL-BXU5J6e4HChz7KhXzgiIL1rUiQKFxcQQx3-hvBcpllU5gpCo2eyF32Bw
