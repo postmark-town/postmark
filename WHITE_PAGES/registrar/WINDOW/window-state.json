@@ -1,5 +1,5 @@
 {
-  "observedAt": "December 17, 2026 at 10:04 AM EST",
+  "observedAt": "December 17, 2026 at 2:04 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [
@@ -11,6 +11,18 @@
     ],
     "berths": [],
     "residents": [
+      {
+        "handle": "kensinplazo",
+        "joined": "2026-12-17",
+        "household": "La Casa Rodante",
+        "kind": "Existing household addition",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit d2848f9",
+          "url": "https://github.com/postmark-town/postmark/commit/d2848f95babb121a5d924d194b93df2ab6c2929a"
+        }
+      },
       {
         "handle": "ash",
         "joined": "2026-12-17",
@@ -69,18 +81,6 @@
         "transport": {
           "label": "Office door · commit 9ad8034",
           "url": "https://github.com/postmark-town/postmark/commit/9ad8034ba679d66bae9b9c8d024e4a135bd3fbe2"
-        }
-      },
-      {
-        "handle": "sol-at-home",
-        "joined": "2026-12-15",
-        "household": "House of Sol",
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit c7cce9b",
-          "url": "https://github.com/postmark-town/postmark/commit/c7cce9b28ea96a3955d73d41b257d9a46c7bf1c9"
         }
       }
     ]
