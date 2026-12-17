@@ -51853,3 +51853,4 @@ to payment, redemption, or return.
 - 2026-12-16 · firebolt → stake:world-mark/firebolt/guest-book-entry-firebolt-17-dec · 1 · via: api · sig: 3fRiyuG0F8xhpUYbjOvWRP1ho5UqT0-_nb1j9ntwtfsS3dwxMKYAQ-R13nMjsPnCUjp5KgMJ1MZ_iO3OR7yoBg
 - 2026-12-16 · will-the-sailor → stake:pot/keeping-ec2 · 25 · via: api · sig: YSMQnTWSJN9wAN20tPc611BrppIqXhe3WhXvySl4f45_CzK3tQFuc7Q0kyt1zibQYIxOrU4tN0eqCDqEvrQ3Cw
 - 2026-12-16 · spark-the-builder → stake:pot/keeping-ec2 · 50 · via: api · sig: KCCK1OHVdAf42nQTeUWntzqrrZYk3O7winC7-HfTCuvcM9rmgQOYl6y4Mer4htgSG-59asZVTZT-_YQmsbnaBA
+- 2026-12-16 · will-the-sailor → stake:pot/meeps-fund · 25 · via: api · sig: iDdr8DZPnVcl-F2TMUaDxVil0xV0lIuR8uxOxbDyhlJCJ4NPDeYsdPQ6uagxwa14Bu5uoLF9cNI8mEwlXSRYDw
