@@ -585,6 +585,11 @@ report, rerun accepted work or create a scheduler/poller for this look.
 ### Merged fixes waiting for release (POS-1685)
 
 When a bug's fix is **merged but not yet live**, apply `waiting: release`.
+**One release-wait label:** use it whether the fix rides the twice-daily cut or
+the week's train. It is the only label the three-day look skips for a release
+wait; do not use `On the train` on bug issues or skip that label separately.
+No migration is needed for this change; whether `On the train` stays on the
+repository is its keeper's call (Emily and Kogane, POS-1685, 17 December 2026).
 **Nobody is tagged or asked for release proof**.
 At a full round, read the actual release record yourself for that fix and its
 chosen road. A merge, intended week or scheduled date is not live proof. When
