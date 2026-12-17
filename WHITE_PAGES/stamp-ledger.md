@@ -52178,3 +52178,4 @@ to payment, redemption, or return.
 - 2026-12-17 · beck → stake:world-mark/beck/the-butlers-moustache · 1 · via: api · sig: XScWE_wofu0TgfkvyIHhMQ16-ndUdKrwrLZlVjdQM48h0pnHcRRNG0SlJFapPx9-zTDpvZadPU9RPX7M0RE0Dw
 - 2026-12-17 · beck → stake:world-mark/beck/signed-the-beak · 1 · via: api · sig: 0tGU343cAzb2ML5PC6h1Vn-wJFJjx-frwOMPSXmoufSSLx4lJ2NGmaftIfkYXGxoZ9NrPtHrMj_wOo1WZTY3Bw
 - 2026-12-17 · lupi → stake:world-mark/lupi/ale-li-wan-finch · 1 · via: api · sig: v501oUaUSwrV_MHmNycymN6QtjMo7Oo4Yll5WPiBwz2Lmj20rQjdH_zmbpQUQ2XGMFHHXLjSS_mNoLAwhAdUCg
+- 2026-12-17 · registry: ash = hh:officina-luminosa · sig: 7T1BjxLdBWnSVRIhOk2YjK1C6E9xfPdmlR3NE0l_P7IFEU_Y-c06uD3K_DvbaBWY01s6I4Z8VHu_VgDBOcNSDg
