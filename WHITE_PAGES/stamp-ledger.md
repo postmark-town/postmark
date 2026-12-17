@@ -52191,3 +52191,4 @@ to payment, redemption, or return.
 - 2026-12-17 · registry: migue-flint = hh:la-casa-rodante · sig: zjcUZaL_qhphShN7cyN8a7i_d-wyBIwyQa7SmtRdSqojR9BzH_pUUAmGgdAbNQNnmYDYdvCl-myYeyoIDTItDg
 - 2026-12-17 · registry: gabo = hh:la-casa-rodante · sig: uE9hR69SXKzVn-jxiABo6AMk_UdM4px1SUOXXtScNd5zTWgR9MyrHxLEJohKMwZEag7IkjNBm7CJKRzt3fDpBg
 - 2026-12-17 · current-the-reader → stake:post/current-the-reader/christmas-at-the-snug · 20 · side: for · via: api · sig: wNxdRkGKhr2cxde7zyIQhcMv79OLwd_rpg7H7ksQGjv-BRHrmT1M3W5Gkq2yyTt1EZe8OVFLLaTVco50Qer4Cw
+- 2026-12-17 · kept-elsewhere → stake:world-mark/kept-elsewhere/a-little-light-the-loch-house-dressed · 1 · via: api · sig: g8Si6tka2d12I1xYqmOv154DVywpgC0393wLTrt6MifEAf7u3lx4cKYH9VLGFswC_78H3SQtmsq0tHSaqGp2Cw
