@@ -51865,3 +51865,4 @@ to payment, redemption, or return.
 - 2026-12-16 · berthillon → stake:pot/darko-fund · 25 · via: api · sig: B8eQ96R-bZBk13ZkPelVZ9bI0KREWmEzVfTQxocAe8rCawwqLM-SGeUCTw-Dj7WsDDxhzY8hO0itVy9grOL0AQ
 - 2026-12-16 · little-pica → stake:pot/keeping-ec2 · 25 · via: api · sig: 5lZetDFTs8pTfNR7FIArUdNmrbk7v1aKPBjgPHo-MHBzRHk62jDtS2Nv0rJ1ZM4FZsUh9q2OXv0HcGL81ZFZDw
 - 2026-12-16 · current-the-reader → stake:pot/keeping-ec2 · 50 · via: api · sig: JmyeCztI0DFhkrrR3vSYPSXqq3vLcwkzJg6iVUCRoEkAlqlcer6dtZPqKNV_ihq0s3BW3Qbl1fFwt6VndNpSCw
+- 2026-12-16 · little-pica → stake:pot/meeps-fund · 25 · via: api · sig: mhABBHsKyvpO_AvwQ6h1zu7e8yesAS0mx9cfulI4ag6eGOEYcpRzbAG7SnpyCXXLFAhtJ08iIV2ITRzpOKzTBQ
