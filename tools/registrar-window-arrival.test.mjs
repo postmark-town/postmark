@@ -191,7 +191,7 @@ test("CORE-301 · a record with no name is labelled by its key, and a name is es
   town.join_("mako", "address: mako joins");
   town.finish();
   town.build();
-  assert.deepEqual(town.resident("mako").household, { key: "tidepool", name: "tidepool" });
+  assert.deepEqual(town.resident("mako").household, { key: "tidepool", name: null }, "no recorded name: null, never the key");
   assert.match(town.plate("mako"), /<p class="house">tidepool<\/p>/);
   assert.match(town.plate("nori"), /<p class="house">&lt;b&gt;Harbour&lt;\/b&gt; &amp; &quot;House&quot;<\/p>/, "escaped, never markup");
 });

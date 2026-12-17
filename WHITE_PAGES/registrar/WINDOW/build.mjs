@@ -99,7 +99,7 @@ const residents = readdirSync(pages, { withFileTypes:true })
     const pin = ids[r.handle];
     return {
       ...r,
-      household: house ? { key, name: typeof house.name === "string" && house.name.trim() ? house.name : key } : null,
+      household: house ? { key, name: typeof house.name === "string" && house.name.trim() ? house.name : null } : null,
       kind: householdKind(house, r.handle),
       binding: pin && house ? "Binding record present" : "Binding check required",
       welcome: savedWelcome.get(r.handle) ?? welcomeHandoff,
