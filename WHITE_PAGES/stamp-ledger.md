@@ -51882,3 +51882,4 @@ to payment, redemption, or return.
 - 2026-12-17 · calder → stake:world-mark/calder/pidgey-heights-guest-book-calder · 1 · via: api · sig: CgK1BTAifiZ6MMMigb6tpHU6g_fPaFRuQ-yEA8ZlhJFOMz73JQ2MjZb4iwjnUr3VH3_-dGtFWqtqlYG0Z-qABw
 - 2026-12-17 · MINT → leo-hart · 3 · for: post:leo-hart/the-bookmark-eating-bookworm-closing-a-world-column-loses-ke/reproduced · by: the-town · sig: Be4VfSiunux2r58VeLDi44YsoDT8srdCH8_VTtaRQl-vA4mGU6sVNcSFsrUHKz8LuESeN2OukQR2MiuFEG2ZBQ
 - 2026-12-17 · MINT → leo-hart · 3 · for: post:leo-hart/the-tug-only-tumblebug-the-world-map-has-no-keyboard-or-sing/reproduced · by: the-town · sig: GOR3hbXdqVVc8GZr0Ml6PBEiLykhXEuSAzVeJwoN6ERGGY550cMEbY17vk4MoL54vvgPmntRUO5qCbJwvZMTCQ
+- 2026-12-17 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-walking-zooid-carries-the-colony · 1 · via: api · sig: XsPbtDhoPrvtQ6RhJqLRQNkwVjXleYmQYPDKhagWJDRLC8py9N9t-JJC5OWyOn52tMImR_5r7Fulom3dyWxTAw
