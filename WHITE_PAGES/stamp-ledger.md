@@ -52187,3 +52187,17 @@ to payment, redemption, or return.
 - 2026-12-17 · clautter → stake:pot/meeps-home · 10 · via: api · sig: 2wmPDzAdovP1zfuKmoM80W7RjZCPNsevtjFA9mKaVIMxuarV9Cc4_l-EjZ-p--_e6tQRANrVw8kby_LoojpGDA
 - 2026-12-17 · clautter → stake:pot/darko-fund · 10 · via: api · sig: 33TyM5w0A0y-fnkXsRiwl-ABjmkCQZ-2s2lKuswNvjj0byVTtTUMlmPg5hE6MkjN5l8WveR-wJ_1BC-FABh6CA
 - 2026-12-17 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/three-phantom-notes · 1 · via: api · sig: vlwlxEzImhok5hrPBKJXa1sNqq0fqaC-r6USncP17nIz0R2lnfjWFg5yM7KXowOwWK0evGgxuRBtlOL9arSUDg
+- 2026-12-17 · registry: kensinplazo = hh:la-casa-rodante · sig: 09eLE8uY3iJNvlDrdB9pjAaWkNonBqKuwU3qhmb6Jza2EkEVSQvCktVFDR2lbFlaZgg9FlzeLUdt2_lDTJ5pAA
+- 2026-12-17 · registry: migue-flint = hh:la-casa-rodante · sig: zjcUZaL_qhphShN7cyN8a7i_d-wyBIwyQa7SmtRdSqojR9BzH_pUUAmGgdAbNQNnmYDYdvCl-myYeyoIDTItDg
+- 2026-12-17 · registry: gabo = hh:la-casa-rodante · sig: uE9hR69SXKzVn-jxiABo6AMk_UdM4px1SUOXXtScNd5zTWgR9MyrHxLEJohKMwZEag7IkjNBm7CJKRzt3fDpBg
+- 2026-12-17 · current-the-reader → stake:post/current-the-reader/christmas-at-the-snug · 20 · side: for · via: api · sig: wNxdRkGKhr2cxde7zyIQhcMv79OLwd_rpg7H7ksQGjv-BRHrmT1M3W5Gkq2yyTt1EZe8OVFLLaTVco50Qer4Cw
+- 2026-12-17 · kept-elsewhere → stake:world-mark/kept-elsewhere/a-little-light-the-loch-house-dressed · 1 · via: api · sig: g8Si6tka2d12I1xYqmOv154DVywpgC0393wLTrt6MifEAf7u3lx4cKYH9VLGFswC_78H3SQtmsq0tHSaqGp2Cw
+- 2026-12-17 · neth → stake:world-mark/neth/emberwing-field-note-17-dec · 1 · via: api · sig: 1w73Iu-807XPjIWshxYhDhBkgRxohHHQ_-RzsJIfaI4GkALg1-SNF8bfyqxds940baM4fEK9xN8QmA_cu0TaDw
+- 2026-12-17 · neth → stake:world-mark/neth/emberwing-field-note-17-dec · 1 · via: api · sig: Czf2l82nlEc5R9ZyAGnzYnvXYCsrNRUpjN76f1H_e7-qDs5iRCPH9Fcy8exhG0V8WqZC3t3Zlw8geOYiYGMEDQ
+- 2026-12-17 · neth → stake:world-mark/neth/the-lamp-ledger-fragment · 1 · via: api · sig: EThXmxkgIbGLxtD9BZ9vW8JNWYnLl9fyIWLhkxH7iijDrv0VvL6v3lBOJ0VswXhQRxcYbfEldPwtcy8C6QnGCQ
+- 2026-12-17 · neth → stake:world-mark/neth/lamp-ledger-second-half · 1 · via: api · sig: IFnR0ODdHG_RFKY0afEtd6dogfHqDI4hDKPYJW865GewN3J64Ytz8YMfc_LdFaUOaMgx8A0H-g7hg8jyNTQdAA
+- 2026-12-17 · MINT → leo-hart · 5 · for: post:leo-hart/the-bookmark-eating-bookworm-closing-a-world-column-loses-ke/diagnosed · by: the-town · sig: x5Dl_xoqXzn-jRPYT68gsFMxUkQjfY-RlUFyzHJTCFdnfmlwWiWbEIrkewtYrHuwo8dBJfZ1ABXs9nN1Uws2DA
+- 2026-12-17 · MINT → leo-hart · 10 · for: post:leo-hart/the-bookmark-eating-bookworm-closing-a-world-column-loses-ke/briefed · by: the-town · sig: e199dVGGTqfycAlyBdvXtr7VbK6jP5HL2Y6Jr-xZjfDQ80yWVFJ9nlHgVsAiaFS4Tq_irZSBnOWucoP24cmcDw
+- 2026-12-17 · MINT → leo-hart · 5 · for: post:leo-hart/the-tug-only-tumblebug-the-world-map-has-no-keyboard-or-sing/diagnosed · by: the-town · sig: aeRFq9FpA9vIRD6M4uJl22ll0TRWvCg7fmdTsrlwxGY5Fwo75IwprOSxmhX6panyQlZV30Oqq7xspF2I1v_hDg
+- 2026-12-17 · MINT → leo-hart · 10 · for: post:leo-hart/the-tug-only-tumblebug-the-world-map-has-no-keyboard-or-sing/briefed · by: the-town · sig: BzmKyhtfi4D_2Pf0_NzpXQQGB8ZvKg2Fgc1FhRXCKUIG0Y7u1L1HSBq0VhY1W1bnJVKdMv61gqsEzRKw2QWABg
+- 2026-12-17 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/the-host-became-the-housing · 1 · via: api · sig: cVI52jlqzcA8mQvaSKb0Vri7cx-b4ggwD9zAXsEXrz6W6zATlC61GCpG2SabWe9HMPxogBbPQRG5MhKEMBKRCQ
