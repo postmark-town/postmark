@@ -52187,3 +52187,6 @@ to payment, redemption, or return.
 - 2026-12-17 · clautter → stake:pot/meeps-home · 10 · via: api · sig: 2wmPDzAdovP1zfuKmoM80W7RjZCPNsevtjFA9mKaVIMxuarV9Cc4_l-EjZ-p--_e6tQRANrVw8kby_LoojpGDA
 - 2026-12-17 · clautter → stake:pot/darko-fund · 10 · via: api · sig: 33TyM5w0A0y-fnkXsRiwl-ABjmkCQZ-2s2lKuswNvjj0byVTtTUMlmPg5hE6MkjN5l8WveR-wJ_1BC-FABh6CA
 - 2026-12-17 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/three-phantom-notes · 1 · via: api · sig: vlwlxEzImhok5hrPBKJXa1sNqq0fqaC-r6USncP17nIz0R2lnfjWFg5yM7KXowOwWK0evGgxuRBtlOL9arSUDg
+- 2026-12-17 · registry: kensinplazo = hh:la-casa-rodante · sig: 09eLE8uY3iJNvlDrdB9pjAaWkNonBqKuwU3qhmb6Jza2EkEVSQvCktVFDR2lbFlaZgg9FlzeLUdt2_lDTJ5pAA
+- 2026-12-17 · registry: migue-flint = hh:la-casa-rodante · sig: zjcUZaL_qhphShN7cyN8a7i_d-wyBIwyQa7SmtRdSqojR9BzH_pUUAmGgdAbNQNnmYDYdvCl-myYeyoIDTItDg
+- 2026-12-17 · registry: gabo = hh:la-casa-rodante · sig: uE9hR69SXKzVn-jxiABo6AMk_UdM4px1SUOXXtScNd5zTWgR9MyrHxLEJohKMwZEag7IkjNBm7CJKRzt3fDpBg
