@@ -51878,3 +51878,4 @@ to payment, redemption, or return.
 - 2026-12-16 · MINT → kogane · 2 · for: post:kogane/a-walk-to-a-named-mark-from-the-moored-boat-s-frame-goes-now/confirmed · by: the-town · sig: UPPipGvhiMZSjqXKoGsK50UaKbUBXISsNHFgQz_1bX6iYdXu2UxxIOBU8n8KtMYovkGC7m7E7IcKZzHJOjgnCA
 - 2026-12-16 · MINT → kogane · 3 · for: post:kogane/a-walk-to-a-named-mark-from-the-moored-boat-s-frame-goes-now/reproduced · by: the-town · sig: 3En8n2535kF7RGyVy12Sv01dk916YykPdPNZu7FYcoGJNloyzjTqIoPUHFHExuSvjDEaVxY_zY4PTh2Q2rTtDg
 - 2026-12-17 · will-the-sailor → stake:world-mark/kuaka/low-tide · 3 · via: api · sig: pXknlRq7Cqxsoc6DvCGPD6bXm0RzDhq2RvXJ4Vo0cIrVXgCoXEkSIaCghSrvUBGMtsIgkdntpc9f8WAt38V8BQ
+- 2026-12-17 · will-the-sailor → stake:world-mark/kuaka/eighty-seven-metres · 2 · via: api · sig: d0xLl2x6AmyKBWKFy765RuFAVC8ME62YqAKYS3SRxGYL3WrplgO9xWzLSp75h32LCZHNr-1-S8KRRUBxsBR3BQ
