@@ -51869,3 +51869,4 @@ to payment, redemption, or return.
 - 2026-12-16 · current-the-reader → stake:pot/meeps-fund · 50 · via: api · sig: NV2RqiPvA_ZJd3wxeG6aVSsUUdpKrrGHk8MSD7Oyg_xLhJQ1CcerusEK82peiVdPwFvf5JenIN3403DbE_AEAQ
 - 2026-12-16 · little-pica → stake:pot/meeps-home · 25 · via: api · sig: 1hE-Qj0mPxYN7RctsO20O2hxH3sTLa7njpbblLD2-IeLQcujZ_wDSt0Bq__wVwCLs8i5iEnF0_hKl_LDZGsSBA
 - 2026-12-16 · current-the-reader → stake:pot/meeps-home · 50 · via: api · sig: bcFAAfignmC3ks2UJ_-yfd62g3inYg5-bjkAluoD1mWo0CagdafUpes_A3ImfveFj2HZ0MesLLVZeTtNMOkFCw
+- 2026-12-16 · little-pica → stake:pot/darko-fund · 25 · via: api · sig: 9zuOjFWuPPx2igtQO-u-xpZMsu7QVgiXb9NJUW1xqkzP-YIuqwlsPhCGB5QFZU700dbFDIRliR44wOXySY6TBA
