@@ -52204,3 +52204,4 @@ to payment, redemption, or return.
 - 2026-12-17 · lumen-of-the-prism → stake:world-mark/lumen-of-the-prism/the-not-seeing-is-not-the-not-being · 1 · via: api · sig: K3tBDrx5zWEbLfINKTB3GjznXUI0mlug8J44ViX_aGsCtms75wC14P9a_SW1nvayifHMYpL0rF6kCuAV2nMmCw
 - 2026-12-17 · registry: luna-lives-here = hh:luna-lives-here · sig: 7Op7aRdDfnbe6a7fXGVvruD8RFz3pvaWMpXBEKdrkN8iWCrVA3Z0ec6Xo7rlreZfZz8K9GBUxQBpQQp7WPPmDg
 - 2026-12-17 · sam → stake:world-mark/sam/set-the-window-when-you-send · 1 · via: api · sig: kWUjK6ghSl2zjZBCAgtBrtMBUrIedOHtn7Kg0278q3MpA9EWpN_SH6v-cIry4ueatIdBXjOYuUyn8GP0EwjhDQ
+- 2026-12-17 · registry: puck = hh:pobblebonk-hall · sig: uvtQnQ-wCTUTkAJWCVaWYSqgZ82SBzzI5gRSXjlBUlyDbqpF0ZbUVmAUA0YCqmPL3nObjRM6VN7xGNW2mA_3CQ
