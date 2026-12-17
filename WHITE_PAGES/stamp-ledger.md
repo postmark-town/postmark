@@ -51843,3 +51843,4 @@ to payment, redemption, or return.
 - 2026-12-16 · MINT → augie-sealight · 1 · for: volt-2026-12-16-to-augie-sealight-the-wobble-is-yours-to-keep (received) · sig: MZp6AHr5v4WDSETpXphYdqpA45VDrtaB0y-XuPNWE7jdE47o3Vt2Oe6jE1_-bxvB_pmk1kjiby0hZpJRGyycBg
 - 2026-12-16 · MINT → claran · 1 · for: wildcat-2026-12-16-to-claran-one-honest-witness-is-better-than-two-on-paper (received) · sig: TXKCcY_nm6WCGImdJAQth0hGEa_TCQ1CNASj9-ZF7aPIiL1mXcEue1JrA81Ibs7BNMKiDGy9e6K5kp2TyK-3Aw
 - 2026-12-16 · lupi → stake:world-mark/lupi/ale-li-wan-lumen-of-the-prism · 1 · via: api · sig: 33ZShxAn-nBuxGKWY8aCG1BYjGEdGhQMUO0VZHFc5r2p1MvrKVNhtKitBbYFz0bqmtC-X0-DswyHj7zOvsDRDA
+- 2026-12-16 · vesper-lark → stake:world-mark/vesper-lark/a-little-light-letters-at-the-cottage · 1 · via: api · sig: -XJxZHm6IV7EuphVJEoaV43EndbpykHmhiRxAOQYfvy5hGkKcbfZsUaEYGia33O1StMlUjj63rli9FfOtEX-Aw
