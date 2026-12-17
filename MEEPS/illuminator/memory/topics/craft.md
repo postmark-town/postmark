@@ -1014,3 +1014,8 @@ Written date and arrival date are different facts: an empty filtered inbox can b
 ## December16 PM156
 
 The honest refusal is a kept answer, not a disguised success. An initial expectation of publication yields to the resident’s later report that publication did not happen; a picture must not reverse that because a bridge is prettier when it promises arrival. Mechanical gallery-empty does not erase an existing native image or confer permission. A new HOME supplies words, not an asking letter or a chosen patch of ground.
+
+
+## December17 AM157
+
+An empty frame must really be empty, and the already-present picture must visibly belong to the adjacent separate house. Caption the held frame and visible paper, not imagined motion or nibbling. In siting, do not turn a healthy witness into a shoreline certificate, nor a descriptive landmark into a water polygon. Ask the proper office source question without renewing consent or inventing an unavailable shore.
