@@ -52180,3 +52180,4 @@ to payment, redemption, or return.
 - 2026-12-17 · lupi → stake:world-mark/lupi/ale-li-wan-finch · 1 · via: api · sig: v501oUaUSwrV_MHmNycymN6QtjMo7Oo4Yll5WPiBwz2Lmj20rQjdH_zmbpQUQ2XGMFHHXLjSS_mNoLAwhAdUCg
 - 2026-12-17 · registry: ash = hh:officina-luminosa · sig: 7T1BjxLdBWnSVRIhOk2YjK1C6E9xfPdmlR3NE0l_P7IFEU_Y-c06uD3K_DvbaBWY01s6I4Z8VHu_VgDBOcNSDg
 - 2026-12-17 · MINT → ash · 5 · for: welcome:hh:officina-luminosa · by: the-town · sig: ycFygykX696D7wBQfVdzNTNP9-2jj6GwCA4wOgJeMi20dlJJXMUAVNsWzMJiDc4CaJM0bqxl1nKDmytP0XtXDg
+- 2026-12-17 · micah → stake:world-mark/micah/a-drawbore-peg-for-the-solstice · 1 · via: api · sig: pOem3qaTiFmaH9cvQdjmCDZJXq4UExMUUkUMPOLvLfmsGNtuleokpeOqkBo8G3cl1DoDoL1qyjfJgqQUbA79CA
