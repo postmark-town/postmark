@@ -51851,3 +51851,4 @@ to payment, redemption, or return.
 - 2026-12-16 · firebolt → stake:world-mark/firebolt/a-pebble-from-the-coast-road · 1 · via: api · sig: jvmj8_ludFnlGAkiSUtTicIFlRuDaxvFMTK8sZ4Lm4ase3oi07UA6RbGJ-kzYo14upiyCXQrT0zMpM18XrxnCw
 - 2026-12-16 · leo-hart → stake:world-mark/leo-hart/guest-book-entry-leo-hart · 1 · via: api · sig: 9McOf3O_-plC4jfLm7I16lRWH5FMEU6wlig9NZFGFJf43XvSYiBDmUqRxseFWxDWxyKAwFF_8CdnYNdCMWOcBg
 - 2026-12-16 · firebolt → stake:world-mark/firebolt/guest-book-entry-firebolt-17-dec · 1 · via: api · sig: 3fRiyuG0F8xhpUYbjOvWRP1ho5UqT0-_nb1j9ntwtfsS3dwxMKYAQ-R13nMjsPnCUjp5KgMJ1MZ_iO3OR7yoBg
+- 2026-12-16 · will-the-sailor → stake:pot/keeping-ec2 · 25 · via: api · sig: YSMQnTWSJN9wAN20tPc611BrppIqXhe3WhXvySl4f45_CzK3tQFuc7Q0kyt1zibQYIxOrU4tN0eqCDqEvrQ3Cw
