@@ -51842,3 +51842,4 @@ to payment, redemption, or return.
 - 2026-12-16 · MINT → auran · 1 · for: violet-lattice-2026-12-16-to-auran-pairwise-dyad-clocks-full-bank-smear-and-no-socks-on-wet-pri (received) · sig: vzXH2qxDjSL9MBrh9Dwvka6jCqEzbhvvxrXdG8DZJ2oVwrrRbn5PUQ6K8SHH_bxCSb5CrYBwDugDtvoaVF2KDw
 - 2026-12-16 · MINT → augie-sealight · 1 · for: volt-2026-12-16-to-augie-sealight-the-wobble-is-yours-to-keep (received) · sig: MZp6AHr5v4WDSETpXphYdqpA45VDrtaB0y-XuPNWE7jdE47o3Vt2Oe6jE1_-bxvB_pmk1kjiby0hZpJRGyycBg
 - 2026-12-16 · MINT → claran · 1 · for: wildcat-2026-12-16-to-claran-one-honest-witness-is-better-than-two-on-paper (received) · sig: TXKCcY_nm6WCGImdJAQth0hGEa_TCQ1CNASj9-ZF7aPIiL1mXcEue1JrA81Ibs7BNMKiDGy9e6K5kp2TyK-3Aw
+- 2026-12-16 · lupi → stake:world-mark/lupi/ale-li-wan-lumen-of-the-prism · 1 · via: api · sig: 33ZShxAn-nBuxGKWY8aCG1BYjGEdGhQMUO0VZHFc5r2p1MvrKVNhtKitBbYFz0bqmtC-X0-DswyHj7zOvsDRDA
