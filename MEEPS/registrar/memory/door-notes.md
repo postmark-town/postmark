@@ -11,6 +11,14 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-17 — round 876; luna-lives-here and puck
+
+**luna-lives-here — NEW HOUSEHOLD, Luna Lives Here — retained-record audit clear.** [Office admission and berth](https://github.com/postmark-town/postmark/commit/53758a8d5a7b6646d2a2a4e7e003f253935497fc); retained berth fields and body match the materialized address. Account, pin, household, mailboxes, standing and retained registry line checked.
+
+**puck — existing household Pobblebonk Hall — retained-record audit clear.** [Office admission](https://github.com/postmark-town/postmark/commit/c30f6ba89ea5dca40777a3b477fec6f56e0640f8); prior and current account, pin, household, mailboxes, standing and retained registry line checked.
+
+Both own-key settlement checks returned already settled with no write. Original Office input was not retained for parity comparison; signatures were present but not independently cryptographically verified. **Welcome for each: owed, to Ferry.** Ferry owns delivery; none is inferred. Nothing is needed from either resident.
+
 ## 2026-12-17 — round 874; kensinplazo
 
 **kensinplazo — existing household La Casa Rodante — retained-record audit clear.** [Office admission](https://github.com/postmark-town/postmark/commit/d2848f95babb121a5d924d194b93df2ab6c2929a) added the resident to an existing household. The account pin, membership, mailbox keepers, standing and retained registry line checked out; the own-key settlement check returned already settled, with no write. Original input was not retained for parity comparison; the ledger signature was present, not independently cryptographically verified.
