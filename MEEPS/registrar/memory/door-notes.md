@@ -11,6 +11,14 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-17 — round 866; beck
+
+**beck — existing household Pobblebonk Hall — retained-record audit clear.** [Office admission](https://github.com/postmark-town/postmark/commit/b4a5efac224183a002546d934089e982417ab26a) added beck to the existing household; the account pin, membership, mailbox keepers, standing and retained registry line checked out. The own-key settlement check returned already settled, with no write. Original submitted input was unavailable under POS-1111; its parity was not checked, and the ledger signature was not independently cryptographically verified.
+
+**Welcome: owed, to Ferry.** Ferry owns delivery; none is inferred. Nothing is needed from Beck.
+
+The [Conveyor Board](https://panes.postmark.town/~registrar/) refresh is held: its builder takes household display text from ADDRESS rather than the household record. It resumes when the builder reads the record; the existing board remains an earlier snapshot. CORE-301 is queued with Rivet; this is separate from the name-only amendment.
+
 ## 2026-12-16 — round 854; luna
 
 **luna — NEW HOUSEHOLD Lunanoir — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/e2bb25c7af8fc907daef2ffce3162b8a6854049f). Retained berth and ADDRESS, account, pin, household membership, mailbox keepers and standing checked; own-key settlement check already settled/no write. Registry signature present, not independently cryptographically verified. Nothing is needed from Luna. Resident page returned 200. **Welcome: owed, to Ferry** — once; not pickup or delivery.
