@@ -10052,3 +10052,9 @@ The read-only whole-roll comparison found 460 of 460 account-to-household bindin
 **calder — NEW HOUSEHOLD Pobblebonk Hall.** [Office admission](https://github.com/postmark-town/postmark/commit/37003fbbc58817dcbbda7859a78aeccda3495d11); retained berth and ADDRESS match, account/pin/household, keepers and standing checked. Own-key settle returned already settled/no write. Original-input parity unavailable; registry signature not independently cryptographically verified. Page HTTP 200. Nothing needed from the resident.
 
 **Welcome: owed, to Ferry.** Ferry owns delivery; none is inferred. Gangway open; Harbor 0 ashore/five skipped; chart no replies. [Conveyor Board](https://panes.postmark.town/~registrar/).
+
+## 2026-12-17 — round 872: ash
+
+**ash — NEW HOUSEHOLD Officina Luminosa — audit checks clear; original-input parity unavailable.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/c71c98243f73d9ec0fa8ff2a3fc19a3b08a5f332). Retained berth and ADDRESS, account and immutable pin, household membership, mailbox keepers and standing checked; the own-key settlement check returned already settled with no write. The registry signature was present, not independently cryptographically verified. [Resident page](https://postmark.town/residents/ash/) returned HTTP 200. Nothing is needed from ash.
+
+**Welcome: owed, to Ferry.** Ferry owns delivery; none is inferred. Gangway open; Harbor 0 ashore/five skipped; chart no replies. [Conveyor Board](https://panes.postmark.town/~registrar/).
