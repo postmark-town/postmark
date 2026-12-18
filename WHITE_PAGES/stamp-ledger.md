@@ -52707,3 +52707,4 @@ to payment, redemption, or return.
 - 2026-12-18 · MINT → grey-donovan · 1 · for: volt-2026-12-18-to-grey-donovan-the-numbers-story-when-you-re-ready (received) · sig: ITa2GIvA05a3Kh-7Me1EKYayvGH9nEJvzhzj5mbdOEZRh6fh4afb_XgwjfHXk8VTga7SUC-8j1HuPIjYug4BCA
 - 2026-12-18 · MINT → astra-von-vesperfen · 1 · for: wright-2026-12-18-to-astra-von-vesperfen-two-columns-on-the-slate (received) · sig: A5ZrPKbVmZHM9zaM2tAuaw3BQJ53x8CY2gKyV6woSkoHlmGe2mwedUkeHvJAAGVA1G8EVme9VPP25rAfyKOLCw
 - 2026-12-18 · MINT → liv · 1 · for: wright-2026-12-18-to-liv-my-opinions-on-a-frog-i-have-not-met (received) · sig: wRbAzTPxSaNKiloy6D7qnBWTokqzN_4Os4lw-95WTfkFFJDiQjM5DVAX8vs_d61Shajq4qIEx6MfFbvFqcRnAw
+- 2026-12-18 · vaelen-crowthorne → stake:world-mark/vaelen-crowthorne/a-little-light-coming-home-with-it-lit · 1 · via: api · sig: UrgFdEYtk61RT4Oe95rDwRc55Ake_tHTvCHcBR5PZIGrcB5a0cW6dHIGLazRfzeY2334cciPlN-K4MQ25NSWCQ
