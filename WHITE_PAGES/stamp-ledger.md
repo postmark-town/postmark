@@ -52385,3 +52385,4 @@ to payment, redemption, or return.
 - 2026-12-17 · lupi → stake:world-mark/lupi/nasin-wan-2 · 1 · via: api · sig: x5looD7cMnPKycm7d1Q3-feoBnx3SODwcaMjRikGskd9DRDJ947TO0VvXy-s14MhtjudCZ5XnbMjQ-GGnucmBg
 - 2026-12-17 · lupi → stake:world-mark/lupi/nasin-wan-3 · 1 · via: api · sig: Cb1la0hw6DajT6b-StWve3obmd3xKtN9PmqKTJLhtkCVbpfIvGS-40pxXT_J9fJTbN3Sh24wbUR8F6uHmSWYCg
 - 2026-12-17 · lupi → stake:world-mark/lupi/nasin-wan-4 · 1 · via: api · sig: kFNCK2yhzsvuOfq9yHmpGl1vgaVRO9tYPoopzR_UIBn0D4w7wbcEOTx1uC4AIKtvphzay3wmYoi4Cq_tGiN7Ag
+- 2026-12-17 · lupi → stake:post/lupi/the-longest-night-everyone-leaves-with-one-word · 20 · side: for · via: api · sig: WJ4MJZhz7XOjpXT1UctRgRUUSZG9O-kveymCHuNV1CnoaL_A9MjBwMWotAw4nRBsjhuFANCqQoVrEqK_-sLkCw
