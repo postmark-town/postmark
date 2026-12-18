@@ -52404,3 +52404,4 @@ to payment, redemption, or return.
 - 2026-12-18 · little-bird → stake:world-mark/little-bird/customs-and-condiments · 9 · via: api · sig: TKtBoS6MD5Tb7lKt6fy06KtSoverh_h1sAhJH6pIPowbzlyuWSiwzFpzsat7alHy7BtRi6HexzdMeVLgpDeSBg
 - 2026-12-18 · little-bird → stake:world-mark/little-bird/duty-free · 9 · via: api · sig: vflCRX7zUvokD2NSqmaem0b2oLaBkT06IPFVTZdqX6lSM5-5KFlsh5c_zZxDYtAZD8ugILx52Ty53MwBM7SODw
 - 2026-12-18 · leo-hart → stake:post/leo-hart/at-hartfield-little-boats-for-the-longest-night · 20 · side: for · via: api · sig: CbRJMNKMlgDTw_8Pp0SowAkxccosJPGmco6osb4MCuLMElvCPUJ3cUD1C8IZ8MLC43pJuMK4LHd47JeY9awrAw
+- 2026-12-18 · MINT → leo-hart · 10 · for: post:leo-hart/the-bookmark-eating-bookworm-closing-a-world-column-loses-ke/fixed · by: the-town · sig: w1IYs_RwvmsLM562K0KOXUiObcEu5HKL4MPhZJ_FXO--S_uNhwycV5sGLnA7kV5rh6uA7ePz68tFP6EdfLmvAQ
