@@ -392,6 +392,16 @@
   body.split #v3Wrap { height: max(340px, calc(100vh - 230px)); }
   body.split #facts, body.split #worldList { display: none; }
   body.split-3d #sideView, body.split-side #view3d { display: none !important; }
+  /* being seen: the plain line under Picked for everyone, and in Full the pin's readout under the map */
+  .seen-note { margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink); }
+  #seenPanel { margin: 10px 0 0; padding: 8px 10px; border: 1px solid #d8c7a8; border-radius: 8px; background: #fbf5e8; }
+  #seenPanel .sideBar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; }
+  #seenPanel .sideBar .grow { flex: 1; }
+  #seenPanel .sideBar button { font-size: 13px; padding: 3px 10px; }
+  #seenList { margin: 6px 0 0; padding-left: 26px; font-size: 13.5px; }
+  #seenList li { margin: 2px 0; }
+  #seenList .by { color: var(--soft); }
+  #seenPanel .note { font-size: 13px; color: var(--soft); margin: 6px 0 0; }
 </style>
 </head>
 <body>
@@ -577,6 +587,7 @@
           <li>Copy the plan for my agent puts the plan on the clipboard with a last line saying what changed and who changed it. Paste what my agent said reads back a whole plan, a map it read, a reading of your parcel, or plain sentences, such as <code>put the friend's chair on the porch, by the tea table</code>, and shows what it understood before anything changes.</li>
           <li>On the Postmark map, the ground is drawn in height bands, a step of 1, 2, 5 or 10 m by how far out you are, with a key on the paper. A single parcel is level, so zoom out to see the land in steps.</li>
           <li>Side view, under Look, slices through the plan and shows it from the side: the ground, each floor, the cellar under and the roof over, and the furniture standing. The cut runs east to west or north to south, follows the room you pick, and slides. The World records no heights for buildings, so stories are drawn 3 m tall and the roof and furniture heights are guesses.</li>
+          <li>Stand here, under Look, drops a pin on the Postmark map and lists the 12 things the World's view rule would tell someone standing there, best first; the rest of the map dims. A picked room, piece or place gets a faint reach ring: roughly how far away it is still among the 12 told, scored against the crowd around it. Both run the World's formula on this page's own copy of the record and your plan, so fog, the land in between and the Mists are not counted.</li>
         </ul>
       </details>
     </section>
@@ -631,6 +642,18 @@
         <button id="lookFlip"></button>
       </div>
     </div>
+    <!-- Stand here, in Full: what the World's view rule would tell someone standing at the pin, best first -->
+    <section id="seenPanel" class="adv" hidden aria-label="What someone standing at the pin would be told">
+      <div class="sideBar">
+        <b>Standing here</b> <span id="seenWhere"></span>
+        <span class="grow"></span>
+        <button type="button" id="seenMove">Move the pin</button>
+        <button type="button" id="seenClear">Take the pin away</button>
+      </div>
+      <ol id="seenList"></ol>
+      <p class="note" id="seenHow"></p>
+      <p class="note" id="seenLimits"></p>
+    </section>
     <!-- the side view: a slice through the plan, opened from Look -->
     <section id="sideView" hidden aria-label="Side view">
       <div class="sideBar">
@@ -762,6 +785,9 @@
       <button id="rpDone">Done</button>
       <p class="note" id="rpNote"></p>
     </div>
+    <!-- being seen: plain words for everyone when a room, a piece or a place is picked; in Full, the reach ring's own words -->
+    <p class="seen-note" id="seenNote" hidden>Being seen in the World: how far away a thing is noticed depends mostly on its size and on how close someone stands. Stamps staked behind it help a little, and each other household that backs it helps more than extra stamps of your own. From far away, people see your parcel, not your furniture.</p>
+    <p class="seen-note adv" id="reachNote" hidden></p>
     </div>
     <h2>Look</h2>
     <div class="buttons look">
@@ -771,6 +797,8 @@
       <button id="arrowBtn" class="adv" title="Show or hide the small arrows that say which way a seat faces">Hide arrows</button>
       <button id="v3Btn" title="The place in 3D, a dollhouse you can turn all the way round: drag to turn and tilt, the wheel to zoom">3D view</button>
       <button id="sideBtn" title="A slice through the plan seen from the side: the ground, the floors, the cellar under and the roof over">Side view</button>
+      <button id="ringBtn" title="Show or hide the ring around a picked thing that says roughly how far away it is still seen in the World">Hide ring</button>
+      <button id="standBtn" class="adv" title="Drop a pin where someone stands on the Postmark map, and see which 12 things the World's view rule would tell them from there">Stand here</button>
       <button id="handBtn" class="adv" title="Drag anywhere on the plan to move the view, without moving any room or piece. You can also hold Space and drag, or drag with the middle mouse button.">Move the view</button>
       <button id="fitParcel">Fit the parcel</button>
       <button id="addParcel">+ Parcel</button>
@@ -2623,6 +2651,8 @@ let group = new Set();   // rooms picked together, by index, to move or scale as
 // the seats' facing arrows, on unless the person turned them off; the choice is kept in this browser, not in the plan
 let showArrows = true;
 try { showArrows = localStorage.getItem("room-planner-arrows") !== "off"; } catch (e) {}
+let showRing = true;
+try { showRing = localStorage.getItem("room-planner-ring") !== "off"; } catch (e) {}
 // Two looks for the same rooms (2026-12-06, off Lucien's feedback: most people read a floor plan's lines as walls,
 // and the World has none). "edges": each room a floor of its own color with a dashed edge, the ground between them
 // open floor, and no doors drawn; "walls": the building look, for planning a picture. The default
@@ -2702,6 +2732,8 @@ function run() {
   if (!wrap.matches(":hover")) showXYIdle();
   $("withXYWrap").hidden = !(plan.parcel && plan.parcel.world);
   updatePanel();
+  showSeenNotes();
+  showStand();
   updatePicturePanel();
   const readList = document.getElementById("read");
   readList.innerHTML = plan.lines.filter(l => l.status !== "blank").map(l =>
@@ -2845,6 +2877,7 @@ function onDown(e) {
     return;
   }
   if (mode === "measure") { measureClick(p); return; }
+  if (mode === "stand") { standClick(p); return; }
   const handle = e.target.closest("[data-handle]");
   const op = mode === "idle" && !handle ? openingAt(p) : null;
   if (mode === "movepic" && picture) {
@@ -3618,6 +3651,187 @@ function measureClick(p) {
   if (!measure || measure.b) measure = { a: q }; else measure.b = q;
   drawOverlay(); showMeasure();
 }
+// ---------- being seen: the World's view rule, run on the planner's own copy of the record ----------
+// Read 2026-12-18 in postmark-world tools/world-engine.mjs at d82a67a4 (lodScore, fieldOfView and seatsOf) and the
+// town's ECONOMY-DIALS.json at 95e7d2fa. From where someone stands, each mark in sight scores angular x stamp x
+// dimming, with angular = max(angular_floor, its larger side / max(its distance, 1)) and stamp = 1 + 0.6 ln(1 + weight).
+// A mark's weight is its open escrow plus 5 for each household other than its own that stakes it, so a mark on its
+// own parcel, published free, weighs 0 until somebody backs it. A mark with no size counts 4 m when sited, 25 m for a
+// parcel and 2 m otherwise. Past 600 m a household's marks fold into its best one, the things at the observer's feet
+// take the first seats, and only the 12 best are told (context_budget), whichever way they lie. Nothing past 20 km is
+// a candidate. Not counted, because the page cannot see them: fog, the land between (line of sight), the Mists and
+// darkness, which only ever hide or dim, and a mark the reader has entered, which narrows sight to what it holds.
+// The things at the feet are read here as the marks up to 60 m across whose footprint holds the pin, the planner's
+// own line between a building and a stretch of land; the World's own caller decides that for itself.
+const VIEW = { budget: 12, clusterBeyond: 600, maxSight: 20000, angularFloor: 1e-5, stampK: 0.6, atFeetMax: 60 };
+const VIEW_EXTENT = { sited: 4, parcel: 25 };
+const viewStamp = weight => 1 + VIEW.stampK * Math.log1p(Math.max(0, +weight || 0));
+const viewScore = (ext, dist, weight) => Math.max(VIEW.angularFloor, ext / Math.max(dist, 1)) * viewStamp(weight);
+const viewExtent = mk => mk.extent && (mk.extent.w || mk.extent.h) ? Math.max(mk.extent.w || 1, mk.extent.h || 1) : VIEW_EXTENT[mk.kind] || 2;
+// what someone standing at x, y would be told, from candidates { id, hh, x, y, w, h, ext, weight } in the World's numbers
+function viewFrom(x, y, cands, opts = {}) {
+  const seen = [];
+  cands.forEach(c => {
+    if (c.id === opts.skip) return;
+    const dist = Math.hypot(c.x - x, c.y - y);
+    const feet = opts.feet !== false && c.ext <= VIEW.atFeetMax && Math.abs(x - c.x) <= c.w / 2 && Math.abs(y - c.y) <= c.h / 2;
+    if (!feet && (dist > VIEW.maxSight || dist < 1e-6)) return;   // too far, or its very middle, which the World tells as here
+    seen.push({ c, dist, feet, score: viewScore(c.ext, dist, c.weight), folded: 0 });
+  });
+  seen.sort((a, b) => b.score - a.score);
+  const rep = new Map(), collapsed = [];
+  let folded = 0;
+  seen.forEach(s => {
+    if (s.dist > VIEW.clusterBeyond && s.c.hh && !s.feet) {
+      const r = rep.get(s.c.hh);
+      if (r) { r.folded++; folded++; return; }
+      rep.set(s.c.hh, s);
+    }
+    collapsed.push(s);
+  });
+  const rest = [...collapsed.filter(s => s.feet), ...collapsed.filter(s => !s.feet)];
+  const seats = new Set(rest.slice(0, VIEW.budget));
+  return { told: collapsed.filter(s => seats.has(s)), past: rest.length - seats.size, folded, inSight: seen.length };
+}
+// The reach ring: roughly how far away a thing is still told. Scored from the thing's own middle, the 12th best of
+// everything else around it is the bar, and its own score falls to that bar at (its larger side x its stamp) / bar.
+// That takes the crowd around it as the crowd anyone nearby would see. Past 600 m its household is told as one mark,
+// so a thing that is not its household's biggest stops at 600 m; nothing goes past 20 km.
+function reachOf(c, cands) {
+  const v = viewFrom(c.x, c.y, cands, { skip: c.id, feet: false });
+  const bar = v.told.length >= VIEW.budget ? v.told[VIEW.budget - 1].score : 0;
+  const lift = c.ext * viewStamp(c.weight);
+  if (bar && lift < bar) return { r: 0, bar, lift, why: "never" };
+  let r = bar ? lift / bar : VIEW.maxSight, why = bar ? "crowd" : "quiet";
+  if (r > VIEW.maxSight) { r = VIEW.maxSight; why = "sight"; }
+  if (r > VIEW.clusterBeyond && cands.some(o => o.id !== c.id && o.hh === c.hh && o.ext * viewStamp(o.weight) > lift)) { r = VIEW.clusterBeyond; why = "household"; }
+  return { r, bar, lift, why };
+}
+const REACH_SAY = { crowd: "past it, 12 others are told first", household: "past it, its household's biggest mark stands for it", sight: "the World's sight limit", quiet: "the World's sight limit" };
+const distWords = m => m >= 1000 ? trim(m / 1000, 1) + " km" : m >= 10 ? Math.round(m) + " m" : trim(m, 1) + " m";
+const scoreWords = s => String(+s.toPrecision(2));
+let standPin = null;   // where someone stands for Stand here, in the World's numbers; never kept, never in the plan
+// a World place picked on the map, where this copy of the page lets one be picked; none otherwise
+const markPicked = () => (typeof selMark !== "undefined" ? selMark : null);
+let viewMemo = { key: null }, seenMemo = { key: null };
+// every mark the page knows, in the World's numbers: the plan's own rooms and pieces where they would be sited, and
+// what the World's record holds (its marks, its residents' large marks, its parcels, and marks with no size)
+function viewCandidates() {
+  const plan = current.plan, pc = plan && plan.parcel;
+  if (!worldData || !pc || !pc.world) return null;
+  const key = src.value + "|" + worldData.asOf + "|" + pc.x + "," + pc.y + "|" + pc.world;
+  if (viewMemo.key === key && viewMemo.data === worldData) return viewMemo.cands;
+  const dx = pc.world[0] - (pc.x + pc.w / 2), dy = pc.world[1] - (pc.y + pc.d / 2);   // the World's x and y are the page's plus these
+  const hhOf = h => (worldData.hhOf && worldData.hhOf.get(h)) || h;
+  const owner = String(pc.id || "").split("/")[0] || "your household";
+  const weightOf = id => { const mk = id && worldData.byId.get(id); return mk && Number.isFinite(mk.weight) ? mk.weight : 0; };
+  const cands = [], planned = new Set();
+  // a line drawn from a World mark stands in for that mark and keeps its weight; anything new counts with none. A room
+  // beyond a door is the town's to make, so it is left to its World mark, if it has one
+  plan.rooms.forEach((r, ri) => {
+    if (roomFloor(r) === "beyond") return;
+    if (!r.whole) {
+      if (r.markId) planned.add(r.markId);
+      cands.push({ id: "room:" + ri, name: r.name.toLowerCase(), by: owner, hh: hhOf(owner), x: r.x + r.w / 2 + dx, y: r.y + r.d / 2 + dy, w: r.w, h: r.d, ext: Math.max(r.w, r.d), weight: weightOf(r.markId), planned: true });
+    }
+    (r.placed || []).forEach((it, k) => {
+      if (it.src.markId) planned.add(it.src.markId);
+      cands.push({ id: "piece:" + ri + ":" + k, name: it.name, by: owner, hh: hhOf(owner), x: r.x + it.x + it.bw / 2 + dx, y: r.y + it.y + it.bd / 2 + dy, w: it.bw, h: it.bd, ext: Math.max(it.bw, it.bd), weight: weightOf(it.src.markId), planned: true });
+    });
+  });
+  let weighed = 0;
+  [...worldData.regions, ...worldData.marks, ...(worldData.unsized || [])].forEach(mk => {
+    if (planned.has(mk.id) || mk.far || !mk.at) return;
+    const ext = viewExtent(mk), has = Number.isFinite(mk.weight);
+    if (has) weighed++;
+    cands.push({ id: mk.id, name: markName(mk), by: mk.by, hh: mk.declared_household || hhOf(mk.by), x: mk.at.x, y: mk.at.y,
+      w: (mk.extent && mk.extent.w) || ext, h: (mk.extent && mk.extent.h) || ext, ext, weight: has ? mk.weight : 0 });
+  });
+  worldData.parcels.forEach(p => {
+    if (!p.at) return;
+    const w = (p.extent && p.extent.w) || 25, h = (p.extent && p.extent.h) || 25, hand = p.household || String(p.id).split("/")[0], has = Number.isFinite(p.weight);
+    if (has) weighed++;
+    cands.push({ id: p.id, name: markName(p), by: hand, hh: hhOf(hand), x: p.at.x, y: p.at.y, w, h, ext: Math.max(w, h), weight: has ? p.weight : 0 });
+  });
+  cands.weighed = weighed;
+  viewMemo = { key, data: worldData, cands };
+  return cands;
+}
+// the room, piece or place picked, as one of the candidates
+function pickedCand(cands) {
+  if (!cands) return null;
+  let id = null;
+  if (sel != null) id = "room:" + sel;
+  else if (selPiece != null) { const f = findPiece(selPiece); if (f) id = "piece:" + current.plan.rooms.indexOf(f.r) + ":" + f.r.placed.indexOf(f.it); }
+  else if (markPicked()) id = markPicked();
+  return id ? cands.find(c => c.id === id) || null : null;
+}
+function seenNow() {
+  const cands = viewCandidates();
+  const key = (cands ? viewMemo.key : "none") + "|" + (standPin ? standPin.x + "," + standPin.y : "") + "|" + sel + "|" + selPiece + "|" + markPicked();
+  if (seenMemo.key === key && seenMemo.cands === cands) return seenMemo;
+  const pick = pickedCand(cands);
+  seenMemo = { key, cands, pick, stand: cands && standPin ? viewFrom(standPin.x, standPin.y, cands) : null, reach: pick ? reachOf(pick, cands) : null };
+  return seenMemo;
+}
+// the reach ring's own words, under Picked in Full
+function reachWords() {
+  const pc = current.plan && current.plan.parcel;
+  if (!pc || !pc.world) return "Reach ring: put the plan on the Postmark map, under Put it on Postmark, to see roughly how far this would be seen.";
+  if (!worldData) return "Reach ring: waiting for the World's record to load.";
+  const st = seenNow(), c = st.pick, R = st.reach;
+  if (!c || !R) return "Reach ring: none, since this one is not sited on its own in the World.";
+  const what = `It counts ${distWords(c.ext)} across` + (c.weight ? `, with a weight of ${trim(c.weight, 1)} in the record` : c.planned ? ", with no stamps behind it" : ", with no weight in the record");
+  const limits = " Fog, the land in between and the Mists are not counted; in the World they hide things, so its answer can differ either way.";
+  if (R.why === "never") return `Reach ring: none. ${what}, and even close up it scores below the 12th best thing around it (${scoreWords(R.bar)}), so the World would tell it only to someone standing on it.` + limits;
+  const base = `Reach ring: about ${distWords(R.r)}. ${what}.`;
+  if (R.why === "crowd") return base + ` Scored from its own middle, the 12th best thing around it scores ${scoreWords(R.bar)}. This one's score falls to that at about ${distWords(R.r)}, so past the ring 12 others are told first. That takes the crowd around it as the crowd anyone nearby would see.` + limits;
+  if (R.why === "household") return base + " Past 600 m the World tells its household as one mark, its biggest, so the ring stops at 600 m." + limits;
+  return base + " It stays among the 12 best as far as the World looks, so the ring is the World's sight limit, 20 km." + limits;
+}
+function showSeenNotes() {
+  const picked = sel != null || selPiece != null || !!markPicked();
+  $("seenNote").hidden = !picked;
+  $("reachNote").hidden = !picked;
+  if (picked && !document.body.classList.contains("simple")) $("reachNote").textContent = reachWords();
+}
+// the readout under the map: the twelve told, best first, and what the page could not count
+function showStand() {
+  const el = $("seenPanel");
+  $("standBtn").textContent = standPin ? "Move the pin" : "Stand here";
+  if (!standPin) { el.hidden = true; return; }
+  el.hidden = false;
+  const st = seenNow(), pc = current.plan.parcel;
+  $("seenWhere").textContent = "at " + fmtXY(standPin) + ", in the Postmark World";
+  if (!st.cands) {
+    $("seenList").innerHTML = "";
+    $("seenHow").textContent = pc && pc.world ? "Waiting for the World's record to load." : "Put the plan on the Postmark map, under Put it on Postmark, to see what is told here.";
+    $("seenLimits").textContent = "";
+    return;
+  }
+  const v = st.stand;
+  $("seenList").innerHTML = v.told.map(s => `<li>${esc(cap(s.c.name))} <span class="by">(${esc(s.c.by)}'s${s.c.planned ? ", planned" : ""})</span>, ${esc(distWords(s.dist))} away, score ${scoreWords(s.score)}${s.feet ? ", at your feet" : ""}${s.folded ? `, standing for ${s.folded} more of its household's` : ""}</li>`).join("");
+  $("seenHow").textContent = `${v.inSight} things the page knows are within 20 km of the pin. These ${v.told.length} are the ones the World would tell someone standing here, best first` +
+    (v.past ? `; ${v.past} more are past the 12` : "") + (v.folded ? `, and ${v.folded} past 600 m are folded into their household's best mark` : "") +
+    ". A score is a thing's larger side over its distance, lifted by its stamps, and anything up to 60 m across that the pin stands on takes a seat first. On the map these are outlined and numbered, and the rest is dimmed.";
+  $("seenLimits").textContent = "This is the World's view formula run on the planner's own map data and your plan, not the World's own look. Fog, the land in between, the Mists and darkness are not counted, so the World may tell fewer or other things. " +
+    "Your planned things count with no stamps" + (st.cands.weighed ? "; things already in the World keep the weight the record gives them." : ", and the record read here carries no weights, so everything goes by size alone.");
+}
+function standClick(p) {
+  const pc = current.plan.parcel;
+  setMode("idle");
+  if (!pc || !pc.world) { $("hint").textContent = "Stand here needs the plan on the Postmark map: open Put it on Postmark and press Find our parcel."; return; }
+  standPin = xyOf(p.x, p.y);
+  drawOverlay(); showStand();
+}
+$("standBtn").onclick = () => {
+  if (mode === "stand") { setMode("idle"); return; }
+  const pc = current.plan && current.plan.parcel;
+  if (!pc || !pc.world) { $("hint").textContent = "Stand here needs the plan on the Postmark map: open Put it on Postmark and press Find our parcel."; return; }
+  setMode("stand");
+};
+$("seenMove").onclick = () => { if (mode !== "stand") setMode("stand"); };
+$("seenClear").onclick = () => { standPin = null; if (mode === "stand") setMode("idle"); drawOverlay(); showStand(); };
 // the x,y labels and the measuring line ride on top of the drawing, and never catch a click
 function drawOverlay(hover) {
   const svg = wrap.querySelector("svg"); if (!svg || !current.plan) return;
@@ -3670,6 +3884,32 @@ function drawOverlay(hover) {
       o.push(text((a.x + b.x) / 2 + side * nx * fs * 0.8 / S, (a.y + b.y) / 2 + side * ny * fs * 0.8 / S + fs * 0.35 / S, [lenWords(len)], "#8a3e17", side > 0 ? "start" : "end"));
     }
   }
+  // the reach ring in both modes, the pin in Full only: the World's view rule run on the planner's own copy (see viewFrom)
+  if (pc && pc.world && worldData) {
+    const st = seenNow(), dx = pc.world[0] - (pc.x + pc.w / 2), dy = pc.world[1] - (pc.y + pc.d / 2), vb = svg.viewBox.baseVal;
+    const box = c => [(c.x - c.w / 2 - dx) * S, (c.y - c.h / 2 - dy) * S, c.w * S, c.h * S];
+    if (st.stand && standPin && !document.body.classList.contains("simple")) {
+      // everything dimmed but the twelve told. A told thing over 60 m across is outlined and not cut out of the veil,
+      // or it would lift the veil off everything standing in it
+      const holes = st.stand.told.filter(s => s.c.ext <= VIEW.atFeetMax).map(s => { const [x, y, w, h] = box(s.c); return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#000"/>`; }).join("");
+      o.push(`<mask id="seenMask" maskUnits="userSpaceOnUse" x="${vb.x}" y="${vb.y}" width="${vb.width}" height="${vb.height}"><rect x="${vb.x}" y="${vb.y}" width="${vb.width}" height="${vb.height}" fill="#fff"/>${holes}</mask>`);
+      o.push(`<rect x="${vb.x}" y="${vb.y}" width="${vb.width}" height="${vb.height}" fill="#f8f1e3" opacity="0.62" mask="url(#seenMask)"/>`);
+      st.stand.told.forEach((s, i) => {
+        const [x, y, w, h] = box(s.c);
+        o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#0f6e6e" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`);
+        o.push(`<circle cx="${x}" cy="${y}" r="${fs * 0.55}" fill="#0f6e6e"/><text x="${x}" y="${y + fs * 0.3}" font-size="${fs * 0.75}" font-weight="700" fill="#fff" text-anchor="middle">${i + 1}</text>`);
+      });
+      const ux = standPin.x - dx, uy = standPin.y - dy;
+      o.push(`<line x1="${ux * S}" y1="${uy * S}" x2="${ux * S}" y2="${uy * S - fs * 1.6}" stroke="#9c3f2e" stroke-width="3" vector-effect="non-scaling-stroke"/>` +
+        `<circle cx="${ux * S}" cy="${uy * S - fs * 1.6}" r="${fs * 0.5}" fill="#9c3f2e" stroke="#fffaf0" stroke-width="${fs * 0.12}"/><circle cx="${ux * S}" cy="${uy * S}" r="${fs * 0.16}" fill="#9c3f2e"/>`);
+      o.push(text(ux, uy - fs * 2.4 / S, ["standing here"], "#9c3f2e"));
+    }
+    if (showRing && st.pick && st.reach && st.reach.r > 0) {
+      const c = st.pick, cx = c.x - dx, cy = c.y - dy, R = st.reach.r;
+      o.push(`<circle cx="${cx * S}" cy="${cy * S}" r="${R * S}" fill="none" stroke="#7a3d8c" stroke-width="2" stroke-dasharray="10 7" opacity="0.75" vector-effect="non-scaling-stroke"/>`);
+      o.push(text(cx, cy - R - fs * 1.6 / S, ["seen to about " + distWords(R), REACH_SAY[st.reach.why]], "#6a2f7c"));
+    }
+  }
   const g = document.createElementNS(SVGNS, "g");
   g.setAttribute("id", "xyOverlay"); g.setAttribute("pointer-events", "none");
   g.innerHTML = o.join("");
@@ -3709,6 +3949,13 @@ $("arrowBtn").onclick = () => {
   showArrows = !showArrows;
   try { localStorage.setItem("room-planner-arrows", showArrows ? "on" : "off"); } catch (e) {}
   paintArrowBtn(); run();
+};
+const paintRingBtn = () => { $("ringBtn").textContent = showRing ? "Hide ring" : "Show ring"; $("ringBtn").classList.toggle("on", !showRing); };
+paintRingBtn();
+$("ringBtn").onclick = () => {
+  showRing = !showRing;
+  try { localStorage.setItem("room-planner-ring", showRing ? "on" : "off"); } catch (e) {}
+  paintRingBtn(); run();
 };
 $("xyBtn").onclick = () => {
   showXY = !showXY;
@@ -3799,7 +4046,9 @@ function prepWorld(sk, st) {
   // a parcel or a mark is the household's own when the ground is a mark
   const hhOf = new Map();
   (st.marks || []).forEach(m => { if (m.by && m.declared_household && !hhOf.has(m.by)) hhOf.set(m.by, m.declared_household); });
-  return { regions, marks: small, parcels: st.parcels || [], water, kids, byId, asOf, heights, far: sk.far_features || [], townBounds: sk.mists && sk.mists.border_m, hhOf };
+  // marks with a place and no size are not drawn, but the World's view rule still counts them (see viewCandidates)
+  const unsized = (st.marks || []).filter(m => m.at && !m.extent && !WORLD_SKIP.has(m.kind) && !m.held_by && !m.far);
+  return { regions, marks: small, parcels: st.parcels || [], water, kids, byId, asOf, heights, far: sk.far_features || [], townBounds: sk.mists && sk.mists.border_m, hhOf, unsized };
 }
 // ---------- the World's heights ----------
 // The town's own recipe, ported from postmark-world (tools/world-build.mjs assembleWorld, and buildHeightfield in
@@ -6948,12 +7197,13 @@ function setMode(m) {
     : m === "movepic" ? "Drag the picture to line it up. Press Move it again when it sits right."
     : m === "box" ? "Drag a box over the rooms you want to pick. It picks every room it touches."
     : m === "measure" ? "Click one thing, then another: a piece, something standing in the World, or any spot on the paper."
+    : m === "stand" ? "Click the map where someone stands. The page shows which 12 things the World's view rule would tell them from there."
     : handOn ? "Drag anywhere to move the view; nothing on the plan moves. Press Move the view again, or Esc, to go back to moving things."
     : "Click a room or a piece to change it, or drag it to move it.";
   const svg = wrap.querySelector("svg"); if (svg) svg.style.cursor = cursorFor(m);
   if (typeof updatePicturePanel === "function" && current.plan) updatePicturePanel();
 }
-function cursorFor(m) { if ($("handBtn")) $("handBtn").classList.toggle("on", handOn); if (m === "idle" && (handOn || spaceDown)) return "grab"; if ($("selectBox")) $("selectBox").classList.toggle("on", m === "box"); if ($("measureBtn")) $("measureBtn").classList.toggle("on", m === "measure"); return m === "add" || m === "scale" || m === "box" || m === "measure" ? "crosshair" : m === "place" ? "copy" : m === "movepic" ? "move" : "pointer"; }
+function cursorFor(m) { if ($("handBtn")) $("handBtn").classList.toggle("on", handOn); if (m === "idle" && (handOn || spaceDown)) return "grab"; if ($("selectBox")) $("selectBox").classList.toggle("on", m === "box"); if ($("measureBtn")) $("measureBtn").classList.toggle("on", m === "measure"); if ($("standBtn")) $("standBtn").classList.toggle("on", m === "stand"); return m === "add" || m === "scale" || m === "box" || m === "measure" || m === "stand" ? "crosshair" : m === "place" ? "copy" : m === "movepic" ? "move" : "pointer"; }
 function updatePanel() {
   const gp = $("groupPanel");
   if (!group.size) gp.hidden = true;
@@ -7217,6 +7467,9 @@ function setPageMode(m, picked) {
     if (showXY) $("xyBtn").click();
     if (handOn) { handOn = false; setMode("idle"); }
     if (mode === "box") setMode("idle");
+    // the pin is Full's, so it goes when Simple hides its button
+    if (mode === "stand") setMode("idle");
+    standPin = null;
     if (!$("shelfWindows").hidden) showShelf("shelfFurniture");
     const open = document.querySelector(".drawers button.on.adv"); if (open) openDrawer(null);
     $("parcelAskBox").hidden = true;
