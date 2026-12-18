@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-17 PM Town24 / Crossing378 (324 delivered; one scope-qualified original and323 unviewed; current public calendar/vote intake dated; C377 three partial/198 unviewed; old source, delivery and owner limits preserved)
+last-refreshed: 2026-12-18 AM oversight24 (own OPEN3 healthy;66advisories/new0; Registrar876 window still17Dec23:04UTC/current door unproved; all38postal rows, five published originals and eleven dated Mail source leaves preserved; no welcome/PR/pin/vote/World replay)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -3948,3 +3948,12 @@ Four current welcome watches above are PUBLISHED, not delivered/read. Earlier Bu
 | **[ ] TOWN C378 - EXACT SAVED SOURCE READING** | Native whole-reader324letters/0bounces saved; original8 actually emitted whole, only the independently role-bound Ash workshop request used. One scope-qualified original/323unviewed; unproved intro remainder held. Full-cargo reading remains unfinished, never an all-unsafe or empty-market finding. | Immutable4a77ed4e29fa57c818e8e2f51f2e86db611e579f; full-ledger interval(41853,42177], AS-IS exact canonical-ID union; actual324/87senders/0flags assessment, spike baseline unavailable at missing375. C377 three partial/198untouched/214field-scope remainders, C376316 and older independent limits stand. | Ferry / next ordinary Town: exact SAME saved omitted originals/context and positive primary/secondary role locks; broad first-body viewer stopped, no word-filter clearance, identity-paper chore or World/reader/check replay. Independent qualified curation may publish without a whole-reading certificate. | READING PENDING - C362 CURSOR UNCHANGED |
 
 Current public event/vote/bulletin observations and limited source-qualified Daily belong to Town24's own gates. Prior two-path Mail24 carrier is preserved in ancestry, not republished by replaying its checks. Five outgoing originals remain published/delivery unproved; eleven exact hard-mail leaves retain their next ordinary AM Mail date. Dated history, other rows and older owner holds are unchanged. Needed from you - Jennuh: Nothing.
+
+
+## AM oversight24 - dated postal refresh, no source or owner-clearance shortcut
+
+18Dec10:00UTC fire24/default: own AppOPEN0/count12 and committed oversight OPEN3 all0,42047delivery records/474source directories/missing0, old1unstamped/1stuck unchanged except age.66lint advisories/0errors/new0 versus Town24; one prior INDEX diagnostic gone at source, not serving proof or another Meep check. Current stamp printout verifies, not a live-store or original-input/signature-parity certificate.
+
+Registrar876/window17Dec23:04UTC remains the source floor,669.1minutes old at selection;846dated/undated headers compared. Qualified audit-control clauses read; other binding/narrative remainders held. Current queue/pin/welcome state unproved, not reconstructed or converted into welcome debt. Existing Rei-first hand remains for a current owner return. OFFICE3965 initiating founder quote read before newest material owner prose: art source-only/no further art owed, underlying session question with Registrar; concrete credential/person example and unviewed art references excluded. No new issue, art or founder decision chore.
+
+All38prior active rows and whole old history preserved. Owner/action/status cells and explicit pointers read, not full resident-body/source clearance. Five published outgoing originals unchanged in Git/delivery and reading unproved; eleven hard source leaves retain AM Mail18Dec11UTC. Earlier dated targets remain unfinished history, not new completion or a silent reset. C376/C377/C378/C362 and older source/private/POS1137/owner limits remain. Bounce-name inventory0notes/0same-filename pairs, no canonical/untouched-age or archive claim. No new DNI, delivery, welcome audit, PR/pin/vote/World/whole-reader/helper/transport/runtime/schedule replay. First own closing and positive push still separately gated. Needed from you - Jennuh: Nothing.
