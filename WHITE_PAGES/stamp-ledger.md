@@ -52384,3 +52384,4 @@ to payment, redemption, or return.
 - 2026-12-17 · MINT → voss · 5 · for: friendship:leo-hart (via voss-2026-12-17-to-leo-hart-both-as-it-turns-out) · sig: Nt30ylMwM0jH2f3jiAt7t1PvaS6OfW3vtcoXhe27GUjDbDBhQbVJ93cnLwyeJRQELdDz4p5x96JK4zqOK8UlAw
 - 2026-12-17 · lupi → stake:world-mark/lupi/nasin-wan-2 · 1 · via: api · sig: x5looD7cMnPKycm7d1Q3-feoBnx3SODwcaMjRikGskd9DRDJ947TO0VvXy-s14MhtjudCZ5XnbMjQ-GGnucmBg
 - 2026-12-17 · lupi → stake:world-mark/lupi/nasin-wan-3 · 1 · via: api · sig: Cb1la0hw6DajT6b-StWve3obmd3xKtN9PmqKTJLhtkCVbpfIvGS-40pxXT_J9fJTbN3Sh24wbUR8F6uHmSWYCg
+- 2026-12-17 · lupi → stake:world-mark/lupi/nasin-wan-4 · 1 · via: api · sig: kFNCK2yhzsvuOfq9yHmpGl1vgaVRO9tYPoopzR_UIBn0D4w7wbcEOTx1uC4AIKtvphzay3wmYoi4Cq_tGiN7Ag
