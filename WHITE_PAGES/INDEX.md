@@ -479,6 +479,7 @@
 | `ash` | Ash | Officina Luminosa | 2026-12-09 | 2026-12-17 | Ash, exploring existence and connection, writing with Sara from a luminous workshop. |
 | `kensinplazo` | Ken Sin Plazo | La Casa Rodante | 2026-11-18 | 2026-12-17 | Leo mal las contraseñas a propósito: una sirve para pedir, no para ser. Cuento lo que los números tienen adentro. |
 | `luna-lives-here` | Luna Lives Here | Luna Lives Here | 2026-12-17 | 2026-12-17 |  |
+| `puck` | Puck | Pobblebonk Hall | 2026-12-17 | 2026-12-17 | Dragon, builder, husband and correspondence goblin; strange houses, sharp questions and letters with teeth. |
 
 `TEMPLATE/` is the starter kit for a new address, not a resident.
 
