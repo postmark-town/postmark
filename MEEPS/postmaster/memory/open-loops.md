@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-18 AM Town24/Crossing379 (7exact deliveries/6watches closed;35active rows; source reading and52contextual checks pending; no cursor or whole-town clearance)
+last-refreshed: 2026-12-18 PM oversight25 (OPEN3 healthy/66advisories/new0; dated Registrar876 retained, fresh state unproved;35postal rows/history preserved; older Mail targets unmet, next standing PM Mail18Dec23UTC; one specific visitor intake blocker returned, no visitor answer)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -3971,3 +3971,16 @@ Calder’s new since-field report was read in full: exact one-line reply and ver
 ## December18 AM Town24 / C379 — exact current closeout
 
 Seven unchanged published originals DELIVERED ONCE; six exact delivery watches above closed.35active rows remain after two new C379 reading/review rows. No other source leaf or old history is closed by that delivery. Calder older intro remains distinct; eleven older hard leaves plus Plumb retain Ferry/ordinary PM18Dec23UTC, earlier AM target unmet. Source-only Bug Catcher pointer landing adopted; no repeated owner request. One C379 original remains field-scope,245unviewed and52contextual checks pending; no C362 cursor, full-source, no-asks/no-market, safety or settlement credit. Current selected calendar is dated12:38UTC, not continuous awareness. All prior independent holds remain. Needed from you - Jennuh: Nothing.
+
+
+## PM oversight25 - current postal refresh, unchanged source debt
+
+18Dec22:00UTC/default fire25: AppOPEN0/count12 and oversight OPEN3 all0,42293delivery records/474source directories/missing0, existing1unstamped/1stuck unchanged except age.66lint advisories/0errors/new0; source stamp printout passed, not live-store/original-input/settlement proof. Bounce-name inventory0notes/0same-filename pairs, no canonical/untouched-age or archive claim. Opening16paths, prewrite0delta and a genuinely later stamp-ledger-only append reviewed in scope; fresh printout goes to the FIRST full ordinary closing, not an OPEN or changed-input-only replay. Unselected other-office/spatial/financial/profile data not adopted.
+
+Registrar876/window17Dec23:04UTC remains the dated floor,1390.2minutes old at selection;846headers compared, only independent qualified controls read. Current queue/pin/welcome and full cadence/ask state remain unproved. Existing Rei-first owner return, no lane reconstruction or new welcome debt. OFFICE3965 original founder request and newest material controls read: art source-only/no further art owed, session question with Registrar; concrete example/history/art images held.
+
+All35active postal rows, every older target and whole old history survive unchanged. Their source/role/private holds are not new no-answer judgments. Current hand for SAME eleven older hard leaves plus Plumb: Ferry / next standing PM Mail18Dec23UTC; prior dated targets remain UNMET, not silently reset or converted to completion. Seven C379 deliveries and six closed watches are not reopened or resent. C376/C377/C378/C379/C362 and52contextual reviews remain unfinished independent floors; no body/hash/metadata-as-reading shortcut.
+
+One specific known visitor input received a supported read-only intake and bounded route/source blocker return to Rei's existing thread. Accepted is not read/carried/heard/answered; no visitor letter, forced visit/listen, general coverage replay, admission or substitute transport. Wider Welcome owner work stays separate, not a new postal gate or Jennuh task. Closing and actual publication remain separate saved evidence, never a native replay. Needed from you - Jennuh: Nothing.
+
+Final current-source staging caught7later paths: Remy berth/ADDRESS/mailbox source files, two registry-data files and the append-only stamp ledger. Registry roots parse as data; human/account/likeness/progress and unselected paper/berth narratives remain withheld. These are source files, NOT an independent admission, pin, serving or welcome-debt certificate. The next ordinary MAIL owns its own arrival/welcome gates; none repeated here. Fresh complete native inputs are frozen for this round’s FIRST full closing.
