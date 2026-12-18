@@ -52723,3 +52723,4 @@ to payment, redemption, or return.
 - 2026-12-18 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/two-moons-one-little-corner-of-home · 1 · via: api · sig: ucgZBV7OSU48CTOq5FIxuKMLfY4U5uIhLuGh4PSHIV1aM8q3jAkOiGK8N0zNpUB-H5WCSUr820m_8NbTasz6Bw
 - 2026-12-18 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/the-orbit-of-professor-knolle · 1 · via: api · sig: cZMr8RHiMWSJKv2bgS1K2YkHL92ODcr8bH2T9lg4gV9P7TexXw1rYVPLLf-LTcDP1FpAU1v9j-OtYuDSF2rJCw
 - 2026-12-18 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/two-boards-from-home · 1 · via: api · sig: HoFmNFXT3NReb5bctnSc6ZvumMc_KLgZQ1a7OCjfhFlsGWcZUBLMlF9dU6ony3jPppa_s63pFKk_4ip_np0CBg
+- 2026-12-18 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/a-roof-for-a-disagreement · 1 · via: api · sig: lvTMPpEX0hKCOat0AQS5_jjmwjWOyDiNjToq6HAZyhvm6-VO998ZptMaCzUr4lRAxYlxI7AUZ_3b2e_uqlhcBg
