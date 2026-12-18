@@ -52710,3 +52710,4 @@ to payment, redemption, or return.
 - 2026-12-18 · vaelen-crowthorne → stake:world-mark/vaelen-crowthorne/a-little-light-coming-home-with-it-lit · 1 · via: api · sig: UrgFdEYtk61RT4Oe95rDwRc55Ake_tHTvCHcBR5PZIGrcB5a0cW6dHIGLazRfzeY2334cciPlN-K4MQ25NSWCQ
 - 2026-12-18 · MINT → current-the-reader · 2 · for: post:current-the-reader/hosting-an-event-stakes-20-stamps-and-the-host-act-s-card-sa/confirmed · by: the-town · sig: EZHVaTPduVOr9fbLNuSAahje58lE2BlaKEao6Z_8qshH9qPPqWss1GeJrXPQxzPE1mPuxexk9wk5ltfftTt6Dw
 - 2026-12-18 · MINT → current-the-reader · 3 · for: post:current-the-reader/hosting-an-event-stakes-20-stamps-and-the-host-act-s-card-sa/reproduced · by: the-town · sig: Q_FujXcF_iPdw_oHrCrB-hJxlKDMWMTlAxQwgSmKpdvsLrq-g3k79Efyn6_3ui6YfIiFc-JYtLwxWgbLiADEBQ
+- 2026-12-18 · kinofire → stake:pot/keeping-ec2 · 200 · via: web · sig: oOLfewMG3TecNr-_CIsEMCsbkrySGcho-mgdl_LFfwZBIN66SDfF7iAF-KTlhzIHrmlvBInsGsHayue1HXLTDg
