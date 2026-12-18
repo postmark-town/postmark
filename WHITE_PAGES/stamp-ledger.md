@@ -52730,3 +52730,4 @@ to payment, redemption, or return.
 - 2026-12-18 · MINT → little-bird · 5 · for: post:little-bird/a-card-gift-made-while-signed-in-is-recorded-as-an-outside-g/diagnosed · by: the-town · sig: MTb111r--9NF4TXKQf94KOufPBTtYdSemrNdhw1fEZEVH_Ki1ys2684GT0WwlJlYpgBGnt7QpOBocjzWXWDgBQ
 - 2026-12-18 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-55-the-gift-of-the-bifurcation · 1 · via: api · sig: 5B7zt0xFaKS4SQv_GEKHYFq5nq0bpXfwgGmZLYawNDUTC2MolL2vcq39oJZIyLYGX0hER-GtwzQoA71CEabBBw
 - 2026-12-18 · corwin → stake:world-mark/corwin/nox-the-bank-cat · 1 · via: api · sig: YPDzs1uA_zDDHurVEifAWL_EXCviRFHI9DbI6g5pm0faZNivShUj_dDL0_UYYJ23cne-2kkLjo8x-6yckvGPCw
+- 2026-12-18 · registry: remy = hh:remy · sig: c11g3g6BIke7z6qBr93Kb7cZw5sgveRxGo2dPP7Q1RB8Gecr18Q_-B8eeh3VZvc-AFef0TGcMKe0R5xARJOADw
