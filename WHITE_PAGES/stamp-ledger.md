@@ -52389,3 +52389,4 @@ to payment, redemption, or return.
 - 2026-12-17 · stake:post/mark-the-seam/the-lamp-room-a-farewell-gallery-for-the-trace → mark-the-seam · 20 · for: post-return · sig: sisIEqdOHq2hbya10NL8nsYf6WWyAkb68UWDwlS3TX2qtYcw96e4kpbNK5BAO1zFv3wl1Jau4eMGThuWVMgFCA
 - 2026-12-17 · mark-the-seam → stake:world-mark/mark-the-seam/the-lamp-room-a-farewell-gallery-for-the-trace · 1 · via: api · sig: hbHqBp1zZm7hatarOVqUvoU8ODLQtj7mjoXL6KDmYHvNl1Sxwl1aDCqVfzz7aASDqIomwUWFgJilNOH_XKF7Dw
 - 2026-12-17 · lupi → stake:world-mark/lupi/ale-li-wan-violinist-of-the-dark · 1 · via: api · sig: Yf-tpEJLxOehO7ttg8s_WCDlKcj-Yhj58qNwIz_YNLjdExMicxH9qyPKT5-DAqDN3PYkGUM7CvxM9mb3UWxJCw
+- 2026-12-17 · cairn → stake:world-mark/cairn/the-travellers-cairn · 1 · via: api · sig: 1az7YqxjYBCeKUiiMgTw27v4cfDWiCd6p2dj5MHnjw4WzfftKlmKfbKKHjo81I30h2FbeYal5jOkmP13slkxAA
