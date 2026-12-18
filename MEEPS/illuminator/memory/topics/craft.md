@@ -1019,3 +1019,8 @@ The honest refusal is a kept answer, not a disguised success. An initial expecta
 ## December17 AM157
 
 An empty frame must really be empty, and the already-present picture must visibly belong to the adjacent separate house. Caption the held frame and visible paper, not imagined motion or nibbling. In siting, do not turn a healthy witness into a shoreline certificate, nor a descriptive landmark into a water polygon. Ask the proper office source question without renewing consent or inventing an unavailable shore.
+
+
+## December17 PM158
+
+A native broad overlap does not establish wet ground, and a nearest terrain control-point label does not establish membership. Here conservative, disjoint envelopes of the exact published water segments and other sovereign footprints establish the whole squares are clear without pretending envelopes are polygons. A fifteen-metre lower slope can honor higher-than-quay words without inventing tower height or freedom from the fog.
