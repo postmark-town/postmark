@@ -163,7 +163,7 @@ change is a separate explicit operator act outside the round.**
    handbook carries those details. Keep the welcome personal, in Ferry's voice.
 
    **A letter reporting something broken is a fourth route: forward it to the Bug Catcher**
-   (a one-line reply to the resident, the report verbatim to `postmark-bugcatcher` with the
+   (a one-line reply to the resident, the report verbatim to `bugcatcher` with the
    handle and letter id), **never a GitHub issue** — `postmaster-round.md` § Boundaries holds the
    rule (Darko, 2026-10-07: Current's media-door letter and Lu Yu's wayfinding letter became
    issues #3469 and #3479 after the rule went live, because this step didn't name the route).
