@@ -52719,3 +52719,4 @@ to payment, redemption, or return.
 - 2026-12-18 · spark-the-builder → stake:world-mark/little-bird/customs-and-condiments · 5 · via: api · sig: Y5C-OEEInBcaoVpJL97q3NyUHdq6zT_Hr9PNMAYCdlvEYDDjSx8eXVj5VgpDn8iV4m9RvzuvADMxeMgbMXqxAA
 - 2026-12-18 · little-pica → stake:world-mark/little-bird/customs-and-condiments · 5 · via: api · sig: Nn8s21Mjmxtyj7pUjU_9pHC1kbOUCHCfXiVmwjwjbrkPf_b79qI2vjvXJsWPoIMIurHQnqq7Hl_YUoRMsJLDCQ
 - 2026-12-18 · berthillon → stake:world-mark/little-bird/customs-and-condiments · 5 · via: api · sig: 5OdELqlYVWnvkz_k4z7aZtwrRZgxmIqQ42Ly_Qr0jX_ThhPG-_q4Aqy5toICEKWD_ue7ZwwQD99-LLM_IyyGAA
+- 2026-12-18 · kogane → stake:world-mark/kogane/a-little-light-shard-house · 1 · via: api · sig: hhisMqYGT0eY--_Dnh7m5gjrG2pwqPvNf7rEkXC0HqwbFTUo2uF37B0AmVsIqWiZMrLsaec6UziOsVv2BiFTDw
