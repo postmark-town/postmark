@@ -57,7 +57,7 @@ import {
   settlementDecision, meepChecker, rulesLine,
   parseStampLedger, sealChain, foldBalances, parseLaws, classifyEntry, walkLedger,
   townIssuanceDial,
-  keepingDial, potFile, deriveEpochClose, keepingLine, TREASURY_POT, STAGE_LADDER,
+  keepingDial, potFile, deriveEpochClose, keepingLine, TREASURY_POT, STAGE_LADDER, foldPotLotIndex,
   AWARD_MAX, AWARD_HANDS, QUEST_PAY, questOpenOn, questWindowWords, RECREDIT_STAGES, SKIPPED_CREDIT_STAGES, CORRECTION_HANDS,
   PARCEL_PRICE, PARCEL_SETTLED_BY_DAY, PARCEL_ROOM_FROM,
   houseCanonOf, invitationOf, inviteState, judgeInviteLine, foldInviteLine,
@@ -333,6 +333,7 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
     const settledRefs = new Set();       // refs a close's holo row has already answered for
     const potFiles = new Map();          // pot -> file (cached)
     const closeSpans = new Map();        // `${pot}|${epoch}` -> { start, end } of the verified close block
+    const potLotsSeen = new Set();       // `${pot}|${lot}` — every lot a stake has named (POS-1305)
     const kDial = keepingDial(repo);
     let warnedNoKeepingDial = false;
     const householdsBase = householdKeys(repo);
@@ -473,6 +474,28 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
         }
         const pk = `${cls.pot}|${cls.handle}`;
         potPosition.set(pk, (potPosition.get(pk) ?? 0) + cls.n);
+        // POS-1305: a stake that chose names its lot, and a lot is one stake on its pot, ever
+        if (cls.lot != null) {
+          const lk = `${cls.pot}|${cls.lot}`;
+          if (potLotsSeen.has(lk)) {
+            problems.push(`line ${lineNo}: LAWFUL fails — lot "${cls.lot}" is already a stake on pot ${cls.pot} (a lot names one stake, forever)`); break;
+          }
+          potLotsSeen.add(lk);
+        }
+      }
+
+      // THE ONE CHANGE (POS-1305/the-rest-of-the-shape): a household's own OPEN
+      // STAYING lot, set to come back at the next close, once. Arrow-free, so the
+      // movement fold never sees it; this is the only place it is judged. Read
+      // from the prefix before this row, the same fold the close derives from.
+      if (cls.kind === 'pot-keep') {
+        const lot = foldPotLotIndex(entries.slice(0, i)).get(`${cls.pot}|${cls.lot}`);
+        const why = !lot ? `no stake on pot ${cls.pot} is lot "${cls.lot}"`
+          : lot.handle !== cls.handle ? `lot "${cls.lot}" is ${lot.handle}'s stake, not ${cls.handle}'s (a household changes only its own)`
+            : lot.n <= 0 ? `lot "${cls.lot}" has already come home — there is nothing left in the pot to change`
+              : lot.keep !== 'stay' ? `lot "${cls.lot}" already comes back at the next close${lot.changed ? ' (changed once already)' : ''} — the one change is stay → back, and there is no way back`
+                : null;
+        if (why) { problems.push(`line ${lineNo}: LAWFUL fails — pot-keep: ${why}`); break; }
       }
 
       if (cls.kind === 'pot-receipt') {
@@ -493,6 +516,15 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
       // below would happily let one staker withdraw another's stamps with every
       // account still non-negative. This map is the only thing that can see it.
       if (cls.kind === 'pot-unstake') {
+        // NO HAND TAKES STAKED STAMPS OUT (POS-1305/no-take-out-act, Darko
+        // 2026-12-17: "we can't let the "take my stamps out" act exist as it can
+        // cause last minute pulls."). From the first day of the choice law's
+        // first epoch, by anyone and through any channel: no privileged
+        // exemption. Rows dated before it are history and replay as they did.
+        const banFrom = kDial?.choicesFrom ? `${kDial.choicesFrom}-01` : null;
+        if (banFrom && cls.date >= banFrom) {
+          problems.push(`line ${lineNo}: LAWFUL fails — a pot stake leaves only at a close (POS-1305/no-take-out-act): no unstake from ${banFrom} on, by anyone`); break;
+        }
         const pk = `${cls.pot}|${cls.handle}`;
         const open = potPosition.get(pk) ?? 0;
         if (cls.n > open) {

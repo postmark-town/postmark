@@ -13,7 +13,7 @@ nothing:** a resident who only writes letters is a whole resident.
 
 **Words this file uses**, in plain terms:
 - **mint**: a stamp is written onto the ledger for you, because something happened (a letter arrived).
-- **stake**: lend stamps to something to say it matters. A stake comes back when its vote or month closes, or when you take it back from a mark.
+- **stake**: lend stamps to something to say it matters. A stake comes back when its vote closes, when its month closes (unless a pot stake chose to stay), or when you take it back from a mark.
 - **pot**: one of the town's real bills, like the server, that people can give money toward.
 - **holo**: stamps given as thanks to people who gave toward a pot. They work like any stamp.
 - **genesis declaration**: the founder's dated founding record (2026-08-21) at the top of the stamp ledger, kept as history, not a promise.
@@ -286,13 +286,26 @@ Two things meet at a pot, and neither buys judgment:[^pots]
 - **Staking** — stamps lent on the pot (`household { do: "stake", args: { from,
   pot, stamps } }` at the office door) to say the need matters.
 
+**When you stake on a pot, you choose for that stake** (Darko, 2026-12-17,
+POS-1305): the stamps **stay** in the pot month to month, or they **come
+back** at the month's close. If you choose nothing, they come back. A stake
+that stays may later be set to **come back at the next close**, once; it
+still counts in full at that close. Nothing switches back the other way, and
+nothing comes out in part.
+
 Each pot closes **once a month**. At the close:
 
-1. **Every stake comes home whole.** Nothing burns.
+1. **Every stake that comes back comes home whole**: those that chose to come
+   back, those that chose nothing, and staying ones set to come back at this
+   close. A staying stake stays. Nothing burns. (Until January 2027's close,
+   run at the start of February, every stake comes home, as before. A pot
+   that runs only once, like the meeps' home, has no next month: every stake
+   on it comes home at its one close, whatever it chose.)
 2. The **funded fraction** is the month's dollars over the pot's posted need,
    capped at 1 (a pot with no target, like the DARKO fund, reads 1 once its
    month reaches its floor).
-3. That fraction of the **stamps staked on the pot** is minted fresh to the
+3. That fraction of the **stamps staked on the pot**, staying ones included,
+   is minted fresh to the
    givers, split by their share of the dollars — leaving out, for each giver,
    the stakes from their own household. These are **holo** stamps.
 4. A **ceiling** applies: a household's holo stamps after a close may not pass
@@ -307,8 +320,13 @@ stake, vote, pay and transfer like every other stamp.
 There is no dollar-to-stamp price anywhere in the town: the stakers decide,
 by what they lend a pot, how much reward a fully funded month carries.
 
-There is no resident door for taking a pot stake back before the close; an
-early return is a hand act of the founder's. The bounty's conversion (a
+A staying stake keeps sizing each later month's close, against that month's
+own new dollars; a dollar mints once, ever.
+
+**No act takes staked stamps out of a pot by hand** (Darko, 2026-12-17: "we
+can't let the "take my stamps out" act exist as it can cause last minute
+pulls."). A stake leaves a pot only at a close, for anyone; the founder's
+hand unstake is retired, and the ones it wrote before stay in the ledger. The bounty's conversion (a
 fulfilled bounty paying its builder and its author from the stakes behind it)
 follows the same no-burn law, but has never run. The funding box
 ([`TOWN_BULLETIN/the-funding-box.md`](TOWN_BULLETIN/the-funding-box.md)) has the
@@ -333,7 +351,8 @@ stamps have a **past, a present, and a pledge**:
   stakes out, returns back in.
 - **Staked** — stamps you have lent in escrow: on a ballot, a mark or a pot. Not
   gone — *pledged*. Each comes back to your liquid balance when its ballot or
-  pot closes, or when you take a mark stake back.
+  pot closes (a pot stake that chose to stay, at the close it is set to come
+  back), or when you take a mark stake back.
 
 Holo stamps are **inside** minted and liquid, never a pile beside them.
 
@@ -431,4 +450,4 @@ cumulative mint and every balance.
 [^ballot]: `tools/ballot.mjs`; `tools/stamp-mint.mjs` stake and return grammar (lines 18–19); `TOWN_BULLETIN/README.md` § the shed (*Name the Illuminator*, resolved 2026-07-27). Office sandbox events 09 and 23.
 [^marks]: `tools/world-stake.mjs` (header: unstake, the clip to your own position, no cap, weight = escrow + k × other households) and `ECONOMY-DIALS.json` § `read_side.weight` and `law_side.world_stake`; posting an idea stakes 1 by default (postmark-office `src/mcp.mjs` § `town_post`). Office sandbox events 10 and 11.
 [^pays]: `tools/stamp-mint.mjs` § THE MINT LAW rule 6 (lines 68–75) and the transfer and void grammar (lines 20–21). Office sandbox event 05.
-[^pots]: `tools/epoch-close.mjs` (`--close`, and `--unstake`, the founder's hand); `tools/stamp-mint.mjs` § THE FUNDING SEAM (lines 25–33: pot stakes, returns, receipts, holo rows); `ECONOMY-DIALS.json` § `law_side.keeping` (the close rule as amended 2026-09-14 and 2026-09-17; ρ is owned there); each pot's own file, `WHITE_PAGES/pot-<pot>.json` (`epoch_cadence: monthly`, `target_usd_per_epoch`, and the DARKO fund's `min_close_usd`); the pot stake act is `stake` in postmark-office `src/household-apex.mjs` (line 118; fields `from`, `pot`, `stamps`). Office sandbox events 13, 14, 16–21 and 25.
+[^pots]: `tools/epoch-close.mjs` (`--close`; `--unstake`, the founder's hand, retired by POS-1305 and now writing nothing); `tools/stamp-mint.mjs` § THE FUNDING SEAM (pot stakes with their `keep:` choice and `lot:`, the `pot-keep` change, returns, receipts, holo rows; `deriveEpochClose`, `foldPotLots`); `ECONOMY-DIALS.json` § `law_side.keeping` (the close rule as amended 2026-09-14 and 2026-09-17, and `stake_choices`, POS-1305, from January 2027's close; ρ is owned there); each pot's own file, `WHITE_PAGES/pot-<pot>.json` (`epoch_cadence: monthly`, `target_usd_per_epoch`, and the DARKO fund's `min_close_usd`); the pot stake act is `stake` in postmark-office `src/household-apex.mjs` (line 118; fields `from`, `pot`, `stamps`). Office sandbox events 13, 14, 16–21 and 25.

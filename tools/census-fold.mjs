@@ -244,8 +244,23 @@ const POT_RECEIPT_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · pot-recei
 // omission: a correction that tried to move dollars or repoint a pot could not
 // be WRITTEN. Immutability by inexpressibility beats a rule someone must remember.
 const POT_CORRECTION_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · pot-correction · ref: (\S+) · from (\S+) to (\S+) · (\S+) · by: (\S+)$`);
-const POT_STAKE_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · (\S+) → stake:pot\/(${POT_ID_CLASS}) · ([1-9]\d*) · via: (\S+)$`);
-const POT_RETURN_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · stake:pot\/(${POT_ID_CLASS}) → (\S+) · ([1-9]\d*) · for: pot-return:(${EPOCH_CLASS})$`);
+// THE STAKE'S CHOICE (POS-1305, Darko 2026-12-17; CORE-306): a stake may close
+// on ` · keep: <stay|back> · lot: <lot>`, its household's choice and its own
+// name, and a close's return of one lot on ` · lot: <lot>`. Both tails are
+// OPTIONAL and AFTER everything an old line holds, so every line written before
+// matches as it did and classifies to the same object, byte for byte: the
+// `keep`/`lot` keys appear only on a line that carries them. `via: (\S+)` cannot
+// swallow the tail, which begins with a space.
+const LOT_CLASS = String.raw`[a-z0-9][a-z0-9-]{0,63}`;
+const POT_STAKE_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · (\S+) → stake:pot\/(${POT_ID_CLASS}) · ([1-9]\d*) · via: (\S+)(?: · keep: (stay|back) · lot: (${LOT_CLASS}))?$`);
+const POT_RETURN_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · stake:pot\/(${POT_ID_CLASS}) → (\S+) · ([1-9]\d*) · for: pot-return:(${EPOCH_CLASS})(?: · lot: (${LOT_CLASS}))?$`);
+// THE ONE CHANGE A STAKE MAY TAKE (POS-1305/the-rest-of-the-shape, "Agreed on
+// both."): a household's own staying lot set to come back at the next close.
+// ARROW-FREE, like the receipt and the correction: it speaks about a stake and
+// moves nothing, so no fold keyed on `<from> → <to> · <n> ·` can ever count it
+// as money. `keep: back` is the only word it can say: a reverse switch (`keep:
+// stay`) or a part of a lot has no way to be written, and parses as unknown.
+const POT_KEEP_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · pot-keep · pot:(${POT_ID_CLASS}) · lot: (${LOT_CLASS}) · by: (\S+) · keep: back · via: (\S+)$`);
 // RESIDENT-INITIATED UNSTAKE (ruled 2026-09-17: "just unstake it by hand please,
 // we don't need a whole engine for it"). Until now a keeping stake had exactly
 // one way out — the epoch close — so a stake placed by mistake could not be
@@ -321,9 +336,11 @@ export function classifyEntry(canonical) {
   // can collide with nothing that moves, so their order only needs to precede
   // `unknown`.
   if ((m = POT_STAKE_RE.exec(canonical)))
-    return { kind: 'pot-stake', date: m[1], handle: m[2], pot: m[3], n: Number(m[4]), via: m[5] };
+    return { kind: 'pot-stake', date: m[1], handle: m[2], pot: m[3], n: Number(m[4]), via: m[5], ...(m[6] ? { keep: m[6], lot: m[7] } : {}) };
   if ((m = POT_RETURN_RE.exec(canonical)))
-    return { kind: 'pot-return', date: m[1], pot: m[2], handle: m[3], n: Number(m[4]), epoch: m[5] };
+    return { kind: 'pot-return', date: m[1], pot: m[2], handle: m[3], n: Number(m[4]), epoch: m[5], ...(m[6] ? { lot: m[6] } : {}) };
+  if ((m = POT_KEEP_RE.exec(canonical)))
+    return { kind: 'pot-keep', date: m[1], pot: m[2], lot: m[3], handle: m[4], keep: 'back', via: m[5] };
   if ((m = POT_UNSTAKE_RE.exec(canonical)))
     return { kind: 'pot-unstake', date: m[1], pot: m[2], handle: m[3], n: Number(m[4]), via: m[5] };
   // The post trio sits above TRANSFER with the world and pot pairs: a post stake

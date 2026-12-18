@@ -32,6 +32,9 @@
 //               is NOT a close: it names no epoch, so the pot's epoch is still
 //               open afterwards and the close that eventually runs is unaffected.
 //               --dry-run prints the line and appends nothing.
+//               RETIRED (POS-1305/no-take-out-act, Darko 2026-12-17): it now
+//               refuses and writes nothing. A stake leaves a pot only at a close;
+//               the rows it wrote before replay as they did.
 //   --holo-held read any household's holo — how much of its mint came from the
 //               funding seam. Since 2026-09-17 this is a SOURCE readout, not a
 //               separate holding: those stamps are in the balance and in the
@@ -65,7 +68,7 @@ import {
   deriveMints, deriveFriendshipMints, combineDerived, deriveTransfers, walkLedger,
   classifyEntry, appendSigned,
   keepingDial, potFile, deriveEpochClose, keepingLine, intakeCheck,
-  potReceiptLine, potUnstakeLine, foldPotReceipts, foldPotPositions,
+  potReceiptLine, foldPotReceipts, potTakesOnce,
   foldHolo, foldKeepingMint,
   foldOwnership,
   KEEPING_RAILS, TREASURY_POT, canonicalRef,
@@ -166,7 +169,9 @@ function refreshReceived(repo, pot, entries) {
 // `closes_at_fill` OR `epoch_cadence: "once"`, so a file edited back to open
 // with closes_at_fill false still cannot take its need a second time.
 const closesAtFill = (meta) => meta?.closes_at_fill === true;
-const takesOnce = (meta) => closesAtFill(meta) || meta?.epoch_cadence === 'once';
+// the one law's own reading (stamp-mint.mjs § potTakesOnce): the close derives
+// a once-only pot's final return from the same test this tool gates with
+const takesOnce = potTakesOnce;
 const closedEver = (entries, pot) => [...foldClosedEpochs(entries)].some((k) => String(k).split('|')[0] === pot);
 
 function closeAtFill(repo, pot, { date, ref, received, target }) {
@@ -373,40 +378,17 @@ function main() {
     return;
   }
 
+  // THE HAND UNSTAKE IS RETIRED (POS-1305/no-take-out-act, Darko 2026-12-17:
+  // "we can't let the "take my stamps out" act exist as it can cause last
+  // minute pulls."). A stake leaves a pot only at a close; this writer wrote the
+  // one row that did otherwise, so it writes nothing now, for anyone, key or no
+  // key, dry run or not: there is no privileged exemption. The rows it wrote
+  // before (2026-09-17) stay in the ledger and replay as they did. What a
+  // household may do instead is the one change: a staying stake set to come
+  // back at the next close (a `pot-keep` row, the Office's door).
   if (has('--unstake')) {
-    const pot = arg('--pot'); const handle = arg('--handle'); const date = arg('--date');
-    const n = Number(arg('--n')); const via = arg('--via') ?? 'hand';
-    if (!pot || !handle || !date || !arg('--n'))
-      die('--unstake needs --pot <id> --handle <handle> --n N --date YYYY-MM-DD [--via <channel>] [--key FILE | --dry-run]');
-    if (!POT_ID_RE.test(pot)) die(`--pot must be kebab-case ([a-z0-9-], got "${pot}")`);
-    if (!DATE_RE.test(date)) die(`--date must be YYYY-MM-DD (got "${date}")`);
-    if (!Number.isInteger(n) || n < 1) die(`--n must be a whole number of stamps ≥ 1 (got ${arg('--n')})`);
-    if (/\s|·/.test(handle) || /\s|·/.test(via)) die('--handle and --via may not contain whitespace or the "·" field separator');
-    if (pot === TREASURY_POT) die(`"${TREASURY_POT}" is the reserved direct-to-town pot — it never takes stakes, so it has none to give back`);
-    if (!potFile(repo, pot)) die(`no pot file WHITE_PAGES/pot-${pot}.json — an unstake needs the pot it draws from`);
-    // THE CLIP, and it is the whole safety of this verb. The escrow account is
-    // per POT, so the ledger's generic conservation fold cannot tell one
-    // staker's stamps from another's; only the per-(pot, handle) position can.
-    // Refused here at the line-builder so an unlawful line is never written —
-    // the verifier's identical check is the second net, not the first.
-    const open = foldPotPositions(entries).get(`${pot}|${handle}`) ?? 0;
-    if (open <= 0) die(`${handle} holds no open stake on pot "${pot}" — there is nothing to take back`);
-    if (n > open) die(`${handle} holds ${open} on pot "${pot}", so ${n} cannot come out — an unstake draws only from your own open position`);
-    const canonical = potUnstakeLine({ date, pot, handle, n, via });
-    console.log(`── unstake · pot ${pot} · ${handle} · ${date} ──`);
-    console.log(`open position:        ${open}`);
-    console.log(`taking back:          ${n}  (${open - n} left staked on this pot)`);
-    console.log(`not a close:          pot "${pot}" keeps its open epoch — this row names none`);
-    console.log(`row:\n  ${canonical}`);
-    const pem = readKey();
-    if (has('--dry-run') || !pem) {
-      console.log(has('--dry-run') ? 'dry run — nothing appended' : 'no --key — nothing appended (pass --key FILE to seal the unstake)');
-      return;
-    }
-    requireSettledTail(repo, entries, date);
-    appendSigned(repo, [canonical], pem);
-    console.log(`stamp-ledger: unstaked\n  ${canonical}`);
-    return;
+    die('--unstake is retired (POS-1305/no-take-out-act): a stake leaves a pot only at a close, and no hand takes staked stamps out. ' +
+      'A staying stake may be set to come back at the NEXT close (pot-keep); it still counts in full there. Nothing was written.');
   }
 
   if (has('--close')) {
@@ -451,7 +433,12 @@ function main() {
       ? `funded fraction:      100.0%  (an elastic pot's need IS the $${report.dollarsFunding} that arrived)`
       : `funded fraction:      ${(report.fundedFraction * 100).toFixed(1)}%  ($${report.dollarsFunding} ÷ $${report.potTarget}, capped at 100%)`);
     console.log(`stakes open:          ${report.stakesOpen}`);
-    console.log(`returned WHOLE:       ${report.returned}  (every open stake comes home — a stake is weight lent; nothing burns)`);
+    if (!report.choiceLaw) console.log(`returned WHOLE:       ${report.returned}  (every open stake comes home — a stake is weight lent; nothing burns)`);
+    else {
+      // POS-1305: each stake's own choice, from the dial's from_epoch on
+      console.log(`returned WHOLE:       ${report.returned}  (${report.finalClose ? "the pot's one close: every stake comes home, whatever it chose" : 'the stakes that come back: chose back, chose nothing, or were changed to come back; each lot whole, once'})`);
+      console.log(`staying:              ${report.staying}  (chose to stay: still in the pot, open, and sizing this close and the next)`);
+    }
     console.log(`the mass sizes:       ${report.fundingMintSized}  (floor of the funded fraction × the staked mass — the givers' mint before exclusions, floors and the cap)`);
     console.log(`  minted to givers:   ${report.fundingMint}  (holo rows — liquid, by dollar share of the roll, own household's stakes excluded, clipped to the room left under each household's holdings cap)`);
     console.log(`  un-minted:          ${report.unmintedRemainder}  (the seam keeps the change)`);
@@ -486,7 +473,7 @@ function main() {
     return;
   }
 
-  console.error('usage: epoch-close.mjs --correct-hand --ref <ref> --from <old> --to <new> --reason <token> --by <who> --date D --key FILE | --receipt --pot <id> --rail stripe|usdc|paypal|grant --usd N --from <payer> --ref <ref> --date D --key FILE | --grant --patron <name> --usd N --ref <ref> --date D --key FILE | --close --pot <id> --epoch YYYY-MM --date D [--key FILE | --dry-run] | --unstake --pot <id> --handle <handle> --n N --date D [--via <channel>] [--key FILE | --dry-run] | --holo-held [handle] | --keeping-held [handle] | --ownership [handle]  [--repo PATH]');
+  console.error('usage: epoch-close.mjs --correct-hand --ref <ref> --from <old> --to <new> --reason <token> --by <who> --date D --key FILE | --receipt --pot <id> --rail stripe|usdc|paypal|grant --usd N --from <payer> --ref <ref> --date D --key FILE | --grant --patron <name> --usd N --ref <ref> --date D --key FILE | --close --pot <id> --epoch YYYY-MM --date D [--key FILE | --dry-run] | --holo-held [handle] | --keeping-held [handle] | --ownership [handle]  [--repo PATH]');
   process.exit(1);
 }
 
