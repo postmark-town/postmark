@@ -1024,3 +1024,8 @@ An empty frame must really be empty, and the already-present picture must visibl
 ## December17 PM158
 
 A native broad overlap does not establish wet ground, and a nearest terrain control-point label does not establish membership. Here conservative, disjoint envelopes of the exact published water segments and other sovereign footprints establish the whole squares are clear without pretending envelopes are polygons. A fifteen-metre lower slope can honor higher-than-quay words without inventing tower height or freedom from the fog.
+
+
+## December18 AM159
+
+Read before paint, then look before any offer. A source-ready prompt is not an image, and a model-refresh 401 alongside an independently working direct Town client must be reported with that scope. Do not repair credentials or choose a fallback just to meet a count.
