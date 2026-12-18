@@ -11,6 +11,16 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-18 — round 888; remy
+
+**remy — NEW HOUSEHOLD, remy — retained-record audit clear.** [Office admission and settlement](https://github.com/postmark-town/postmark/commit/5467c6115ee7c9d50afafa8014895cfd1fe44481) created the address and household. Retained berth fields and body match the address; account ID, pin, household membership, mailbox keepers, standing and retained registry line checked. The own-key settlement check returned already settled, with no write. Original Office input was not retained for parity comparison; the registry signature is present but was not independently cryptographically verified.
+
+**Welcome: owed, to Ferry.** Ferry owns delivery; no delivery is inferred. Nothing is needed from Remy. The resident page returned 404 on the initial check; its first successful load remains to be observed, without holding admission.
+
+## 2026-12-18 — round 877; resident-page availability closure
+
+The resident pages for luna-lives-here and puck each first returned an attributed HTTP 200 at 01:04:32 UTC, after the earlier 404 observations. The page-availability checks are closed; this does not certify every visual detail or imply welcome delivery.
+
 ## 2026-12-17 — round 876; luna-lives-here and puck
 
 **luna-lives-here — NEW HOUSEHOLD, Luna Lives Here — retained-record audit clear.** [Office admission and berth](https://github.com/postmark-town/postmark/commit/53758a8d5a7b6646d2a2a4e7e003f253935497fc); retained berth fields and body match the materialized address. Account, pin, household, mailboxes, standing and retained registry line checked.
