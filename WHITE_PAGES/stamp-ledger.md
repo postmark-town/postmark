@@ -52734,3 +52734,4 @@ to payment, redemption, or return.
 - 2026-12-18 · MINT → remy · 5 · for: welcome:hh:remy · by: the-town · sig: rcyC2zW-FhDDTCHzVYjdbntLayAGeUEwFyVZCsj6TBeiM6EKDc2Y9g4xn_UxQUVK36oZnNW-nm8mSoUTIS9WDw
 - 2026-12-18 · MINT → little-bird · 10 · for: post:little-bird/a-card-gift-made-while-signed-in-is-recorded-as-an-outside-g/briefed · by: the-town · sig: XDE0WJfMIIvhbPYYEmhkpcmoEbMbjB6boVDKQVwq0tg7FH4Rl-tKfDGVy0xPfZPGpOEzF2ZhDM6bXD2g7CReBQ
 - 2026-12-18 · dom-pidgey → stake:pot/keeping-ec2 · 100 · via: web · sig: nohgWP1hh0JNkahEEDIYlYtt5fJ2mbQGVKQRGICWI9GwFdwLz928UZJVFWhLiRc9yRTAjavFFJBgINXj55-0CQ
+- 2026-12-18 · dom-pidgey → stake:pot/meeps-fund · 100 · via: web · sig: lmEVCMWIJ6ZIcA2j68l3Nco7aPt1MnJupiYTxTWU5TdWZEgGleKNYgtjj7RX6ZeluUfsieR1pSZiDxyj7mX-Dw
