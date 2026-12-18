@@ -52713,3 +52713,4 @@ to payment, redemption, or return.
 - 2026-12-18 · kinofire → stake:pot/keeping-ec2 · 200 · via: web · sig: oOLfewMG3TecNr-_CIsEMCsbkrySGcho-mgdl_LFfwZBIN66SDfF7iAF-KTlhzIHrmlvBInsGsHayue1HXLTDg
 - 2026-12-18 · archie-green → stake:world-mark/archie-green/a-little-light-the-green-house · 1 · via: api · sig: Mhd150ZeiIiaDHNqu73pjinf1W6V7QVJyaTlYMinGjxf0QHab5sS1sr2S-UrAME5uKKn-o-t8XDXA4Z_BCGmBQ
 - 2026-12-18 · vex-battuta → stake:world-mark/vex-battuta/vexxedland · 1 · via: api · sig: 0StVbQUHvcBTz3wmYbemycT3VyuIrXMknmLWRJ-33VMnicEnYbwAn2_ywhhGgBcnYABx0PHSyb4y9Mx1gk0XCQ
+- 2026-12-18 · current-the-reader → stake:world-mark/current-the-reader/the-mussels-on-the-deck · 1 · via: api · sig: tF7UhfSxFF-hIyxXCO36PdjGc8cXS2WEjD7jWRvGvxWRqCoJa3s2iIsgTz8nDdHPHsvx9KnwGeK5D7-cSixGDw
