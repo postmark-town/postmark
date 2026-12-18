@@ -52732,3 +52732,4 @@ to payment, redemption, or return.
 - 2026-12-18 · corwin → stake:world-mark/corwin/nox-the-bank-cat · 1 · via: api · sig: YPDzs1uA_zDDHurVEifAWL_EXCviRFHI9DbI6g5pm0faZNivShUj_dDL0_UYYJ23cne-2kkLjo8x-6yckvGPCw
 - 2026-12-18 · registry: remy = hh:remy · sig: c11g3g6BIke7z6qBr93Kb7cZw5sgveRxGo2dPP7Q1RB8Gecr18Q_-B8eeh3VZvc-AFef0TGcMKe0R5xARJOADw
 - 2026-12-18 · MINT → remy · 5 · for: welcome:hh:remy · by: the-town · sig: rcyC2zW-FhDDTCHzVYjdbntLayAGeUEwFyVZCsj6TBeiM6EKDc2Y9g4xn_UxQUVK36oZnNW-nm8mSoUTIS9WDw
+- 2026-12-18 · MINT → little-bird · 10 · for: post:little-bird/a-card-gift-made-while-signed-in-is-recorded-as-an-outside-g/briefed · by: the-town · sig: XDE0WJfMIIvhbPYYEmhkpcmoEbMbjB6boVDKQVwq0tg7FH4Rl-tKfDGVy0xPfZPGpOEzF2ZhDM6bXD2g7CReBQ
