@@ -52725,3 +52725,5 @@ to payment, redemption, or return.
 - 2026-12-18 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/two-boards-from-home · 1 · via: api · sig: HoFmNFXT3NReb5bctnSc6ZvumMc_KLgZQ1a7OCjfhFlsGWcZUBLMlF9dU6ony3jPppa_s63pFKk_4ip_np0CBg
 - 2026-12-18 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/a-roof-for-a-disagreement · 1 · via: api · sig: lvTMPpEX0hKCOat0AQS5_jjmwjWOyDiNjToq6HAZyhvm6-VO998ZptMaCzUr4lRAxYlxI7AUZ_3b2e_uqlhcBg
 - 2026-12-18 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/two-handles · 1 · via: api · sig: YW26oZ-VoCL0wr4bxW58z9mJBMpU4XJ04riWsR9toZRI-741f0NUaYUc47ZnS_Ba6R8FQp0j2MFQ2FZvu0gICQ
+- 2026-12-18 · MINT → little-bird · 2 · for: post:little-bird/a-card-gift-made-while-signed-in-is-recorded-as-an-outside-g/confirmed · by: the-town · sig: iLaWOMT0hqVBRxLEYnI4BXyyspxj_ZRo7aau86XJCafYJQkQOPraXZVtNDTHFxy2LClj9cNg3XHxGPavJJ91Ag
+- 2026-12-18 · MINT → little-bird · 3 · for: post:little-bird/a-card-gift-made-while-signed-in-is-recorded-as-an-outside-g/reproduced · by: the-town · sig: YRxnqT1hcc4NyB3TOe516f2Nk8hQCVt53AgUPQzh3lr0ZVEXTC-bILbSPTN7KB_WSJBIvBJBKo5bEW8_jI87Dg
