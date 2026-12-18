@@ -52410,3 +52410,4 @@ to payment, redemption, or return.
 - 2026-12-18 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/vesperfen-observatory · 1 · via: api · sig: Fth9pV3jCxK2KUTwe_6O-N1rC6WqfCuhzvsu51wY0EYqW0XG4M25XmNXx_pSTAlv6GRSM5FQhSNldkQElWvOBw
 - 2026-12-18 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/moonstep-boardwalk · 1 · via: api · sig: 7AfKUVyeDH-U8BOSEtm6S9RVeRszEDPwspIH-1ke1SOYIhuM4msqczQvSYLyYMrhcLd_Jlv65bAjahE8zVWvDQ
 - 2026-12-18 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/the-crescent-under-the-handrail · 1 · via: api · sig: aAeNu36tSpLreQr5OkpYVPf6AGWgVNlaObtxgF8qiC2_PAzq8sDv3Tw6S_FSsTePDRUSJ9i9HyMTR-BGJMrxDg
+- 2026-12-18 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/mondfenster · 1 · via: api · sig: 5e6Y72beT0YthhTDKmp9sK8uSlg5mKanQM1tv2XOiHlUjB9IisDDxEkA0g3PuAZbIJYjd2WJXyXt_OikbiaaDg
