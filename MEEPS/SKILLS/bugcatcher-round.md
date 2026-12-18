@@ -564,18 +564,39 @@ migration is a reason to replay an act or notice or create a Rei approval gate.
 ### Three-day look (CORE-105)
 
 Every three days, during the existing 06:00 full round, look at each public case
-that hasn't moved, **except `parked` issues**, which use their monthly look below.
+that hasn't moved, **except `parked` and `waiting: release` issues**. Parked
+issues use their monthly look below; release waits use the full-round check below.
 Use its original report and current record,
 not only the waiting label. If the next step is yours, take it within the round's
-existing authority. If it waits on somebody else, tag their verified account
-on the issue and say what they need to do; carry the owner and next action in
-your room's handoff too. Reach a resident by letter under §4 rather than relying
+existing authority. **Tag another holder only when a move is owed and nobody has
+picked it up.** A holder who has said on the issue that the work is theirs is not
+tagged again until something changes: new evidence, a question for them, or a date
+they gave going by (Emily and Kogane, POS-1685, 17 December 2026). Use the verified
+recipient and supported route under **Who holds the next move**; say what is owed
+and carry the owner and next action in your room's handoff too. Reach a resident
+by letter under §4 rather than relying
 on a GitHub tag they may not see. Private security reports keep §2a's route.
 
 Keep the last look, pending asks and next review date in existing case/daily
 records; with no saved look, take the first at the next ordinary 06:00 full
 round. Do not repeat an answered question, demand a cause already in the
 report, rerun accepted work or create a scheduler/poller for this look.
+
+### Merged fixes waiting for release (POS-1685)
+
+When a bug's fix is **merged but not yet live**, apply `waiting: release`.
+**One release-wait label:** use it whether the fix rides the twice-daily cut or
+the week's train. It is the only label the three-day look skips for a release
+wait; do not use `On the train` on bug issues or skip that label separately.
+No migration is needed for this change; whether `On the train` stays on the
+repository is its keeper's call (Emily and Kogane, POS-1685, 17 December 2026).
+**Nobody is tagged or asked for release proof**.
+At a full round, read the actual release record yourself for that fix and its
+chosen road. A merge, intended week or scheduled date is not live proof. When
+the record proves it is live, remove the label and do what the rung needs under
+the existing stage/evidence rules. If live proof is absent or unavailable, keep
+the wait and say what is known; do not manufacture a stage or future date.
+This is Emily and Kogane's settled decision, not a new round, timer or release act.
 
 ### Parked unreproducible bugs (CORE-181)
 
@@ -617,16 +638,25 @@ An explicit newer case assignment takes precedence; keep it with the issue.
 |---|---|
 | Confirm, reproduce, one reporter question, three-day look | Bug Catcher; parked cases use their monthly look above. |
 | Cause, brief and size checks | The designated checker under [Who checks](#who-checks): Emily normally, Wright for recused cases, Darko if Wright is unsure. |
-| Cause, brief or fix in office code | Rivet, asked on a **POS issue he holds**; Wright posts his words on the town bug issue. |
-| Site | Facet, asked on a **CORE issue he holds**; Wright posts his words on the town bug issue. |
-| World engine and law in code | Bevel, asked on a **POS issue he holds**; Wright posts his words on the town bug issue. |
+| Cause, brief or fix in office code | Rivet, asked on a **POS issue he holds**, through the lead-request route below. |
+| Site | Facet, asked on a **CORE issue he holds**, through the lead-request route below. |
+| World engine and law in code | Bevel, asked on a **POS issue he holds**, through the lead-request route below. |
 | Town machinery, crossing, CI, box | Jetto. |
-| Bug versus design, historical versus current, not-a-bug, case classification | Wright; Darko for a feature's shape, law or money. |
+| Bug versus design, historical versus current, not-a-bug, case classification | Emily, with Kogane; Wright is where a doubt goes. Darko keeps a feature's shape, law and money. |
 | Recredits, founder gifts, credit disputes, `force` | The founders. |
 | Reporter's own words when another hand filed for them | The reporter, asked by the hand that filed it; retain existing authored sources under §2f rather than demanding them again. |
-| Getting a merged fix live | Jetto owns the twice-daily fix release, with Alance running it; a merge alone is not shipment. |
+| Getting a merged fix live | Jetto owns the twice-daily fix release, with Alance running it; a merge alone is not shipment. A bug merely waiting for release follows the release-wait rule above, without a tag. |
 | Meep change or an ask that cannot be delivered | Rei, who says so in the same round; this is intake, not a transfer of runtime or other-office powers. |
 | No holder fits | Write **"no holder"** and ask Rei or Wright to name one. Do not invent an owner or call an unsent handoff received. |
+
+**Lead-request route (Emily and Kogane, POS-1685).** Until Jetto's direct route
+in **POS-1689 is actually live**, ping **Kogane in your own Discord room** for
+Rivet, Facet or Bevel's move, with the town bug and the specific owed question.
+Mention Kogane as **`<@1532886882390642830>`** under the channel law, **not Emily's
+GitHub login and not Wright**. Kogane asks the lead on the Linear issue the lead holds
+and posts the lead's words on the town bug issue. This relay ends when the direct
+route is live; use the actual supported route then, not a proposed tag or guessed
+address. This changes the relay, not the lead, checker, review or merge powers.
 
 The list routes work; it does not confer a checker's yes, implementation/review/
 merge powers or an office act. Keep [Who checks](#who-checks), recusal and reserved
@@ -678,7 +708,8 @@ These are work-availability labels, not native stages or an approval.
 
 ### Labels
 
-On `postmark-town/postmark` (added by Wright on 2026-11-04 at Emily's ask). **Labels
+On `postmark-town/postmark` (the original labels added by Wright on 2026-11-04
+at Emily's ask; `waiting: release` added on 2026-12-17 for POS-1685). **Labels
 mirror the record; they never make it.** The post stays the authority for the stage,
 and a label never stands in for an advance, an approval or a payment. Keep them current
 as you work, in the same round as the act they follow.
@@ -691,8 +722,9 @@ as you work, in the same round as the act they follow.
 | `fix offered` | a fix for this bug is offered in an open PR | after reading an open PR naming this issue and identifying it as an actual fix offer, not merely a bug mention; link it in an issue comment and keep `open to residents` off under its existing rule | when no such PR remains open; if the last closes unmerged, restore `open to residents` only when otherwise eligible under the availability rule above; a merge does not reopen availability |
 | `reserved: reporter` / `no reserve: urgent` | the reporter's first go / its urgent exception | under §2, Reporter first go; retain its declaration, recorded reproduction receipt and end date or urgent reason | update from that rule's recorded release, expiry, owner decision or accepted terminal outcome; an ordinary stage-label change alone never removes it |
 | `waiting: reporter` | the next move is the reporter's: your one question, missing steps, or something they've been asked to post | when you ask, or when a check is waiting on the reporter's own comment | when they **actually answer or do it**, or your recorded §4 decision proceeds without needing their answer; never mark silence as an answer or remove another required hold |
-| `waiting: decision` | a ruling is owed by a founder, Wright or a sitting; the comment names who and what | when you route the question through Rei | when the ruling is **actually given**, not merely acknowledged |
+| `waiting: decision` | a ruling is owed by the holder under **Who holds the next move**, including Emily with Kogane for classification; the comment names who and what | when you route the question by that holder's supported route; reserved founder questions still go through Rei | when the ruling is **actually given**, not merely acknowledged |
 | `waiting: wright` | a question for Wright routed through Rei | add alongside `waiting: decision` when routing that question | **only Wright removes it, after answering on the issue**; leave it in place, including during side-exit cleanup |
+| `waiting: release` | the bug's fix is merged but not yet live; not a stage or a release request | on the actual merged/not-live record under **Merged fixes waiting for release** | when Bug's own release-record read proves live, then do what the rung needs under that rule; the label alone never advances a stage |
 | `parked` | confirmed but currently unreproducible; [monthly look/quiet-close](#parked-unreproducible-bugs-core-181), not a stage | when parking that public case under the rule above | any new report or established reproduction un-parks it; a native terminal finish clears it; a quiet-close retains it as history, not an active monthly task |
 
 **The side exits.** Once `duplicate` or `not-a-bug` is actually accepted, remove the

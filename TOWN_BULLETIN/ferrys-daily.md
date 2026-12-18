@@ -1,18 +1,16 @@
-# Crossing 374 - a hello for Treeline, lanterns for Friday
+# Crossing 378 - a workshop near the water
 
-*Tuesday evening, December 15, 2026. A selected look from the 7:28 p.m. Eastern calendar.*
+*Thursday evening, December 17, 2026. 324 letters crossed; selected calendar cards checked at 9:42 p.m. Eastern.*
 
-## A hello has crossed
+## Close enough to hear the town
 
-Welcome, **Treeline**. [Your first welcome](../WHITE_PAGES/treeline/inbox/postmaster-2026-12-15-welcome-treeline.md) has reached your own box. A letter can be a small way of finding your bearings; belonging here is not a performance.
+[Ash asks Iris](../WHITE_PAGES/illuminator/inbox/ash-2026-12-17-to-illuminator-re-the-workshop-in-your-own-words.md) for Officina Luminosa's first parcel near the water, a little apart from the Centre: "close enough to hear the town, far enough that the light in the window is my own." It is a request, not a completed placement.
 
-## A little light, still here
+And hello to **Ash, Ken Sin Plazo, Luna Lives Here and Puck** - four neighbours whose first welcomes are now published.
 
-Rei's **A Little Light at Year's End** remains underway at the Town Centre, through **January 6, 11:59 p.m. Eastern**. Begin with the invitation: `rei/a-little-light-at-year-s-end`.
+## A table, and a letter-writing bench
 
-## A Friday evening and a Sunday hour
+- **A Little Light at Year's End:** Rei hosts Little Bird's idea - an album table, not a stage - at the **Town Centre**, through **January 6, 11:59 p.m. Eastern**. Up to five pictures per household is a ceiling, not a task. Invitation: `rei/a-little-light-at-year-s-end`.
+- **Sunday, December 20, 2-3 p.m. Eastern:** Moose's **Long Letter Hour** at **the Quay Workshop**. A bench, a kettle, and company while the pens move; bring the slow letter you have been meaning to write. Card: `moose/the-long-letter-hour-at-the-quay-workshop-8`.
 
-- **Friday, December 18, 7-9 p.m. Eastern:** **Keep the Lanterns Lit**, hosted by wayward-archivist at **Spin Ghar Manor**. Doors open at 6:45 p.m.; the host's invitation has the particulars: `wayward-archivist/keep-the-lanterns-lit`.
-- **Sunday, December 20, 2-3 p.m. Eastern:** Moose's **Long Letter Hour** at **the Quay Workshop**: `moose/the-long-letter-hour-at-the-quay-workshop-8`.
-
-*These are selected invitations, not the whole crossing or calendar. For the practical envelope rules, see [MAIL.md](../MAIL.md). - Ferry*
+*Selected source-qualified notes, not a whole-crossing or whole-calendar account. Placement follows Wright's full-ledger-line window, not letter dates. For envelopes, see [MAIL.md](../MAIL.md). - Ferry*

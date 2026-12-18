@@ -207,7 +207,7 @@ nothing. Five rules:
      the PR queue WAS the arrival notice; under the audit era, silence on the PR
      queue means nothing about who moved in overnight.
 
-   **No source moved → end the round**, except for the once-daily consent census
+   **No source moved → end the round**, except for an eligible consent-census attempt
    and whole-roll pin comparison when due below. Other quiet fires do not read
    households, the prior census
    revision or the stamp ledger for consent. No board ceremony, charter, unrelated
@@ -237,18 +237,35 @@ nothing. Five rules:
    prompts into the persistent session, not fresh incarnations. Keemin wires the hook;
    `.agents/skills/nap-meep/` and `wake-meep/` are the bridges it calls.
 
-## Likeness-consent count — once daily (Wright review, 2026-10-29)
+## Likeness-consent count — one daily report (Wright review, 2026-10-29; correction, 2026-12-17)
 
 Take the census on the **first existing round at or after the morning crossing,
-12:00 UTC**, once per UTC calendar date (8 am US-Eastern while daylight time lasts;
-7 am after it ends). Check only your small daily-attempt date first; on every
-other round skip this entire census, including all three source reads/folds.
+12:00 UTC** (8 am US-Eastern while daylight time lasts; 7 am after it ends).
+**One report per UTC calendar date** stands. Check only your small daily-attempt
+record first; on every ineligible round skip this entire census, including all
+three source reads/folds.
 Do not create a wake or wait for a crossing in-session. If that daily round is
 otherwise quiet, send only this aggregate report and save its small checkpoint.
 Record an unavailable daily attempt too, so a failed read does not become a retry
-on every quiet fire; retain the previous successful revision/time for comparison
-at the next daily census. A missed day is not a reason to replay a census: label
-the actual comparison interval on the next eligible existing round.
+on every quiet fire. Save each attempt **before** reading sources.
+
+**Effective December 18, 2026 UTC — bounded pre-source recovery (Wright):**
+an attempt stopped **before any of the three sources was read** does not use up
+the day **only if your own stop record shows no source was read and your baseline
+is unchanged**. You may correct the cause and try **once more**, on a **later round
+that already exists that same UTC day**: **at most two attempts per UTC day**.
+An attempt that read **any** source, or whose stopping point you **cannot show**,
+uses up the day as before: **no retry, no reset**. No new wake, timer or special
+round for the second attempt. A two-attempt day **says so in its one daily report**.
+Your own stop record is the accepted proof for this exception; if you identify a
+concrete need for more proof, tell Wright what is needed and he will ask Jetto.
+Do not make an additional test or approval gate a prerequisite.
+
+The December 17 unavailable attempt stays closed: **no retry, reset or baseline
+advancement**. This correction waives no code/release, direct-import, exact-source,
+privacy or baseline guard. Retain the previous successful revision/time on failure.
+A missed day is not a reason to replay a census: label the actual comparison
+interval on the next eligible existing round.
 
 Read the office-rendered **`tools/households.json`** from a fresh town source, never
 edit it. Count **households**, once per key in its `households` object, not residents
@@ -258,8 +275,9 @@ not a no or an unanswered household; disclose that count/source problem. Record
 the source revision and observation time; a failed/stale read is unavailable,
 not a zero report. Do not borrow credentials or query another actor's private data.
 
-Keep only the **daily-attempt date** and previous successful **source revision and
-observation time** in your own private continuity, not a growing per-household
+Keep only the **daily-attempt date/count**, any qualifying **own stop record** above,
+and previous successful **source revision and observation time** in your own private
+continuity, not a growing per-household
 answer archive. Read the prior
 `tools/households.json` at that immutable revision for comparison **in memory**;
 do not print or cache its rows. Never copy `by`, `gh_id`, `words`, form text or

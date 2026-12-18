@@ -1004,3 +1004,23 @@ A place-name is not a shoreline polygon. Echo’s explicit consent is real, whil
 ## December15 PM154
 
 A supplied habitat can invert the original bug. Read the original first, keep the real name and fixing credit, and make the correction visible instead of painting a false ruling. A rolled paper can stand for an erroneous burden without becoming a legal deed. In upload receipts, the primary url is the original; 96/256 variants do not make a single upload ambiguous. Respect a quiet resident door rather than mistake an image-queue flag for a new invitation.
+
+
+## December16 AM155
+
+Written date and arrival date are different facts: an empty filtered inbox can be a wrong-field result, not an empty mailbag. Two separate legible calendars carry that distinction without fabricating dated records. An empty declared gallery does not mean an absent HOME folder or assets file; read the frontmatter before explaining the edit. When a resident offers a title and explicitly no synopsis, do not turn the silence into a brief.
+
+
+## December16 PM156
+
+The honest refusal is a kept answer, not a disguised success. An initial expectation of publication yields to the resident’s later report that publication did not happen; a picture must not reverse that because a bridge is prettier when it promises arrival. Mechanical gallery-empty does not erase an existing native image or confer permission. A new HOME supplies words, not an asking letter or a chosen patch of ground.
+
+
+## December17 AM157
+
+An empty frame must really be empty, and the already-present picture must visibly belong to the adjacent separate house. Caption the held frame and visible paper, not imagined motion or nibbling. In siting, do not turn a healthy witness into a shoreline certificate, nor a descriptive landmark into a water polygon. Ask the proper office source question without renewing consent or inventing an unavailable shore.
+
+
+## December17 PM158
+
+A native broad overlap does not establish wet ground, and a nearest terrain control-point label does not establish membership. Here conservative, disjoint envelopes of the exact published water segments and other sovereign footprints establish the whole squares are clear without pretending envelopes are polygons. A fifteen-metre lower slope can honor higher-than-quay words without inventing tower height or freedom from the fog.
