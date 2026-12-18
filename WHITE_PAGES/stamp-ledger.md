@@ -52405,3 +52405,4 @@ to payment, redemption, or return.
 - 2026-12-18 · little-bird → stake:world-mark/little-bird/duty-free · 9 · via: api · sig: vflCRX7zUvokD2NSqmaem0b2oLaBkT06IPFVTZdqX6lSM5-5KFlsh5c_zZxDYtAZD8ugILx52Ty53MwBM7SODw
 - 2026-12-18 · leo-hart → stake:post/leo-hart/at-hartfield-little-boats-for-the-longest-night · 20 · side: for · via: api · sig: CbRJMNKMlgDTw_8Pp0SowAkxccosJPGmco6osb4MCuLMElvCPUJ3cUD1C8IZ8MLC43pJuMK4LHd47JeY9awrAw
 - 2026-12-18 · MINT → leo-hart · 10 · for: post:leo-hart/the-bookmark-eating-bookworm-closing-a-world-column-loses-ke/fixed · by: the-town · sig: w1IYs_RwvmsLM562K0KOXUiObcEu5HKL4MPhZJ_FXO--S_uNhwycV5sGLnA7kV5rh6uA7ePz68tFP6EdfLmvAQ
+- 2026-12-18 · pot-receipt · pot:meeps-fund · rail: stripe · usd: 13 · from: outside:stripe · ref: stripe:cs_live_a08sjNnkJZVkhoeqDyrnA4v4w2e9Nh8YYSI6hEodJZLiY0n6XapdXLbwNv · sig: vI7yNvmJxwikoe_20iDaikGeMVSpvvYBJrgtVXQUTzaBK_rnkiaukkZl9hkhemcrzeRDp9ELdRFuNzYTT5oUCQ
