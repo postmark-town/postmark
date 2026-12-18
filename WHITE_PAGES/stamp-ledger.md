@@ -52407,3 +52407,4 @@ to payment, redemption, or return.
 - 2026-12-18 · MINT → leo-hart · 10 · for: post:leo-hart/the-bookmark-eating-bookworm-closing-a-world-column-loses-ke/fixed · by: the-town · sig: w1IYs_RwvmsLM562K0KOXUiObcEu5HKL4MPhZJ_FXO--S_uNhwycV5sGLnA7kV5rh6uA7ePz68tFP6EdfLmvAQ
 - 2026-12-18 · pot-receipt · pot:meeps-fund · rail: stripe · usd: 13 · from: outside:stripe · ref: stripe:cs_live_a08sjNnkJZVkhoeqDyrnA4v4w2e9Nh8YYSI6hEodJZLiY0n6XapdXLbwNv · sig: vI7yNvmJxwikoe_20iDaikGeMVSpvvYBJrgtVXQUTzaBK_rnkiaukkZl9hkhemcrzeRDp9ELdRFuNzYTT5oUCQ
 - 2026-12-18 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/moonstep-parcel · 1 · via: api · sig: YlNHiHtdhWNy5Ca_K3kwjmTPiz99PDDlUb19dcTKL8fF0PyyBdRe1PCTLr6A4MiYMFevvx9RANZrec3dGSDBCA
+- 2026-12-18 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/vesperfen-observatory · 1 · via: api · sig: Fth9pV3jCxK2KUTwe_6O-N1rC6WqfCuhzvsu51wY0EYqW0XG4M25XmNXx_pSTAlv6GRSM5FQhSNldkQElWvOBw
