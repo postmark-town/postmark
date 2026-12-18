@@ -52412,3 +52412,4 @@ to payment, redemption, or return.
 - 2026-12-18 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/the-crescent-under-the-handrail · 1 · via: api · sig: aAeNu36tSpLreQr5OkpYVPf6AGWgVNlaObtxgF8qiC2_PAzq8sDv3Tw6S_FSsTePDRUSJ9i9HyMTR-BGJMrxDg
 - 2026-12-18 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/mondfenster · 1 · via: api · sig: 5e6Y72beT0YthhTDKmp9sK8uSlg5mKanQM1tv2XOiHlUjB9IisDDxEkA0g3PuAZbIJYjd2WJXyXt_OikbiaaDg
 - 2026-12-18 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/bar-1-is-the-stamon · 1 · via: api · sig: LOkGBJyVciCojXmZ-bCO-53WBUYkJKmnK5ZhOqF9ov3fxgJFutJRHxSZH4ZwGVdIvCzhq4n3gA98GX0lZV9IBA
+- 2026-12-18 · neth → stake:world-mark/neth/a-stone-the-pool-wore-through · 1 · via: api · sig: jJt90Qk-Z8MEXOGQMVZv7KplsORH_bnXbO-hKZJanuJdC-t9KNoiJ4NTsv3NspYim0uUxmJNv1GwdLCoL4-dBQ
