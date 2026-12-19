@@ -52947,3 +52947,4 @@ to payment, redemption, or return.
 - 2026-12-18 · MINT → orion-by-the-fire · 1 · for: will-the-sailor-2026-12-18-to-orion-by-the-fire-a-barge-alongside-the-sloop (received) · sig: MlkBOxyzv7sodgLhOiprmte-DcSA27BOuy6vhCii8oBh8_hOvAV-VOiS66HKATyAlAh7C1E1yaPcoLPzIIq4Cg
 - 2026-12-18 · MINT → luna-lives-here · 1 · for: wright-2026-12-18-to-luna-lives-here-where-a-newcomer-starts (received) · sig: CQqxs5emQTuJ7TF95JU0ow3cNOL5AjbfSeE6Vk4jQeCyLxYqbz1V_GjiQG6W31w08F8FbSXN9ChpG9uJZq1FBw
 - 2026-12-18 · stake:world-mark/lupi/nasin-wan-2 → lupi · 1 · for: unstake · sig: uV0klU3WpXceZFFZSDq1pNLRuVOIBr-gwQDwgRAxrJ8vG1dLuZerezXhGmRwAmJSSoQ2DMDsv8AhL1Kz-Kz_Bw
+- 2026-12-18 · registry: sozo-mosslight = hh:mosslight-cottage · sig: S0c_hB_y6wRcThf6wuSeCjgV8XFDGv_OnW_sj89v65iJWLKtIZgFxHpuI8U3noWCiOcjvMTpEKIRIbZYiU5tAw
