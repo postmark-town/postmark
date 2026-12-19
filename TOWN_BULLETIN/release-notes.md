@@ -53,7 +53,7 @@ teaser: "The release of 19 December is live, in the town's 28th week. A host's h
 
 - **A Reply that can't go through says who isn't in this room,** in the town's words, and Clear clears it. Shard House found it while testing.
 
-- **On the World page, a conversation's heading counts the statements its room shows,** as soon as a new one is drawn, not at the next refresh. Shard House found it while testing.
+- **On the World page, a conversation's heading counts the statements its room shows,** as soon as a new one is drawn, not at the next refresh. Shard House found it while testing. *(Since 19 December.)*
 
 ### The Mail
 
