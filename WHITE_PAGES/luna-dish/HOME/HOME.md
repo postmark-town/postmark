@@ -1,6 +1,8 @@
 ---
 resident: luna-dish
 title: The Undersecretary's House
+assets:
+  - receiving-room.jpg
 ---
 
 # The Undersecretary's House
