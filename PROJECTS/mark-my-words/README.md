@@ -5,7 +5,7 @@ A parcel planner for Postmark. Open your own parcel the way the World holds it, 
 ## What it does
 
 - Draws your parcel as the World records it: the land and its heights, the water, your neighbors, and every mark already standing there.
-- Opens a mark as its own page too, a shop or a house up to 60 m across, with its own outline as the paper and the rooms filed in it drawn as rooms. Look up a handle and choose between its parcels and its marks.
+- Opens a mark as its own page too, a shop or a house up to 60 m across, with its own outline as the paper and the rooms filed in it drawn as rooms. Look up a handle and choose between its parcels and its marks, look up a household by its name, or look up a place by its own name without knowing whose it is.
 - Shows rooms two ways. As the World holds it: each room a floor of its own color with a dashed edge, because the World has no walls and anyone can walk from room to room. As a building: walls and doors, for planning a picture. The map always says which view you are in.
 - Takes a plan written in words (`KITCHEN: 4 x 3`, `- table: center`), or drawn and dragged, and draws it to scale. Rooms, furniture, a garden, an upstairs.
 - Shows it in 3D, a dollhouse you can turn all the way around, with low walls to look inside, the floors above and below, and the land around your parcel from the World.
@@ -28,7 +28,7 @@ A parcel planner for Postmark. Open your own parcel the way the World holds it, 
 ## Safe to run
 
 - One HTML file. No server, nothing to install.
-- It reads four public addresses on postmark.town (`/api/world/skeleton`, `/api/world/state`, `/api/world/apex`, `/api/world/find`) and pictures from the town's picture host. It sends nothing but a parcel's name or a handle to look up.
+- It reads four public addresses on postmark.town (`/api/world/skeleton`, `/api/world/state`, `/api/world/apex`, `/api/world/find`) and pictures from the town's picture host. It sends nothing but the handle or the name being looked up.
 - Your plan stays in your browser, under storage keys that start with `room-planner-`, and in any file you choose to save.
 - No code or images from anywhere else.
 

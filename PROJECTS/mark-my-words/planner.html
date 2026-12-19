@@ -4,7 +4,7 @@
   Started 2026-11-29 by 5.5, from the Registrar's idea.
   The two views of a room, as the World holds it and as a building, from Lucien's feedback on his shop, Vale & Ink.
   One page, no server. Your plan never leaves the computer; the page reads the World's public record from postmark.town
-  and sends it nothing but a parcel's name or a handle to look up.
+  and sends it nothing but the handle or the name being looked up.
 -->
 <html lang="en">
 <head>
@@ -407,7 +407,7 @@
 <body>
 <header>
   <h1>Mark My Words</h1>
-  <p>Write a place in words, and the page draws it to scale on graph paper. Your plan never leaves this computer. The one thing the page ever sends is a parcel's name or a handle, to postmark.town, to find where the parcel is: when you press Look it up in the World, or as the page opens if it already knows your parcel. Once a plan is on the Postmark map, the page also reads the World's public record from postmark.town, the land, the water, the parcels and the marks with their pictures, to draw what stands there.</p>
+  <p>Write a place in words, and the page draws it to scale on graph paper. Your plan never leaves this computer. The one thing the page ever sends is the handle or the name being looked up, to postmark.town, to find where the place is: when you press Look it up in the World, or as the page opens if it already knows your parcel. Once a plan is on the Postmark map, the page also reads the World's public record from postmark.town, the land, the water, the parcels and the marks with their pictures, to draw what stands there.</p>
   <p id="pageFor" hidden></p>
   <!-- Simple shows the basics, Full shows everything; switching only hides and shows, the plan is the same -->
   <div id="modeRow">
@@ -538,7 +538,7 @@
       </div>
       <div id="worldPanel" hidden>
         <p class="lead" id="wpLead"></p>
-        <label>Our parcel, or our handle <input id="wpId" placeholder="owner/parcel or a handle" autocomplete="off"></label>
+        <label>A handle, or the name of a household, a parcel or a mark <input id="wpId" placeholder="tarn, or evening lantern" autocomplete="off"></label>
         <button id="wpLook" title="Asks postmark.town where this parcel is, through the World's public door: a read only, with no key, sending nothing but the name you typed">Look it up in the World</button>
         <label>Its middle, x <input id="wpX" type="number" step="0.5" inputmode="decimal"></label>
         <label>y <input id="wpY" type="number" step="0.5" inputmode="decimal"></label>
@@ -4628,17 +4628,151 @@ function marksOf(st, handle) {
   mine.filter(m => !ids.has(parentOf(m))).sort((a, b) => b.extent.w * b.extent.h - a.extent.w * a.extent.h).forEach(m => add(m, 0));
   return out;
 }
-// how a place found in the World is named on a button or in a list
-const foundWords = p => p.mark ? `${p.name}, ${p.inside ? "inside " + p.inside + ", " : ""}${markSizeWords(p.w, p.h)}` : `${p.name}, a parcel, 25 x 25 m`;
-async function lookParcel(q) {
+// a household's marks too wide to open as a page, biggest first, said in words: left out in silence they read as missing
+function tooBigWords(st, ...handles) {
+  const hs = new Set(handles.map(h => h.toLowerCase()));
+  const big = (st.marks || []).filter(m => hs.has(String(m.by || "").toLowerCase()) && m.at && m.extent && OPENABLE.has(m.kind) && !NOT_A_PLACE.has(m.class) && Math.max(m.extent.w, m.extent.h) > MARK_MAX)
+    .sort((a, b) => b.extent.w * b.extent.h - a.extent.w * a.extent.h);
+  if (!big.length) return "";
+  const said = big.slice(0, 3).map(m => `${cap(markName(m))} (${markSizeWords(m.extent.w, m.extent.h)})`), more = big.length - said.length;
+  if (more) said.push(more + " more");
+  const list = said.length > 1 ? said.slice(0, -1).join(", ") + " and " + said[said.length - 1] : said[0];
+  return big.length === 1 ? `${list} is too big to open here. It's land rather than a building.` : `${list} are too big to open here. They're land rather than buildings.`;
+}
+// a handle or a place's name as typed: spaces read as the dashes the World uses, so "dom pidgey" finds dom-pidgey, and
+// "Customs & Condiments" finds customs-and-condiments
+const tidyName = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().replace(/^@\s*/, "").replace(/&/g, " and ").replace(/['’]/g, "")
+  .replace(/\s*\/\s*/g, "/").replace(/[^\w\/-]+/g, "-").replace(/-{2,}/g, "-").replace(/(^|\/)[-_]+|-+(?=\/|$)/g, "$1");
+// A place found by its name alone, whoever made it: the name itself first, then names that start with the words, then
+// names that hold them, then names that hold every word in any order (the maker's handle may be one of them). Off the
+// World's state, so it costs no read of its own. Parcels and marks that open are offered, the closest eight.
+const NAMED_MOST = 8;
+function placesNamed(st, q) {
+  const key = q.toLowerCase(), words = key.split(/[-_]+/).filter(Boolean);
+  const holds = (list, w) => list.some(n => n === w || (w.length > 2 && n.startsWith(w)) || w === n + "s");
+  const rank = (slug, by) => {
+    if (slug === key) return 0;
+    if (slug.startsWith(key + "-")) return 1;
+    if (("-" + slug + "-").includes("-" + key + "-")) return 2;
+    const own = slug.split("-"), all = own.concat(by.split("-"));
+    return words.length && words.every(w => holds(all, w)) && words.some(w => holds(own, w)) ? 3 : -1;
+  };
+  const hits = [];
+  (st.parcels || []).forEach(p => { if (p.at) hits.push({ m: p, by: String(p.id).split("/")[0], parcel: true }); });
+  (st.marks || []).forEach(m => { if (m.at && m.kind !== "parcel") hits.push({ m, by: String(m.by || m.id.split("/")[0]) }); });
+  const ranked = hits.map(h => ({ ...h, r: rank(String(h.m.id).split("/").pop().toLowerCase(), h.by.toLowerCase()), no: h.parcel ? null : markRefusal(h.m) })).filter(h => h.r >= 0)
+    .sort((a, b) => a.r - b.r || String(a.m.id).localeCompare(String(b.m.id)));
+  if (!ranked.length) return null;
+  const open = ranked.filter(h => !h.no), shut = ranked.filter(h => h.no && h.r === 0).slice(0, 2).map(h => h.no).join(" ");
+  if (!open.length) return { none: ranked.length > 1 ? `${ranked.length} places match "${q.replace(/-/g, " ")}", and none of them opens as a page. The closest: ${ranked[0].no}` : ranked[0].no, closed: true };
+  return { named: open.length, note: shut, found: open.slice(0, NAMED_MOST).map(h => h.parcel
+    ? { id: h.m.id, x: h.m.at.x, y: h.m.at.y, name: markName(h.m), by: h.by }
+    : { id: h.m.id, x: h.m.at.x, y: h.m.at.y, name: markName(h.m), by: h.by, mark: true, w: h.m.extent.w, h: h.m.extent.h }) };
+}
+// DID YOU MEAN: only when nothing is called what was typed. The closest names, never a guess made for the reader: a
+// letter or two wrong, letters swapped, or words run together. Edits counted the usual way (add, drop, change, swap).
+function editsApart(a, b, most) {
+  if (Math.abs(a.length - b.length) > most) return most + 1;
+  let two = null, one = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const now = [i];
+    for (let j = 1; j <= b.length; j++) {
+      const same = a[i - 1] === b[j - 1] ? 0 : 1;
+      let v = Math.min(one[j] + 1, now[j - 1] + 1, one[j - 1] + same);
+      if (two && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, two[j - 2] + 1);
+      now.push(v);
+    }
+    if (Math.min(...now) > most) return most + 1;
+    two = one; one = now;
+  }
+  return one[b.length];
+}
+// A HOUSEHOLD BY ITS NAME: the World's state says which household each resident belongs to, by the household's short
+// name (hh:house-of-many-doors), so this needs no read of its own. A household whose shown name is nothing like its
+// short one is found by the short one only. Its residents' parcels come first, then their marks that open.
+const tight = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
+const houseSlug = v => String(v || "").replace(/^hh:/, "");
+const houseWords = slug => slug.replace(/-s(?=-|$)/g, "'s").replace(/-/g, " ");   // deva-s-commons reads as deva's commons
+function placesOfHouse(st, q) {
+  const bare = s => tight(s.toLowerCase().replace(/^the-/, "")), key = bare(q), all = Object.entries(st.households || {});
+  const exact = all.filter(([, v]) => tight(houseSlug(v)) === tight(q)), near = exact.length ? exact : all.filter(([, v]) => bare(houseSlug(v)) === key);
+  if (!key || !near.length) return null;
+  const slug = houseSlug(near[0][1]), who = near.filter(([, v]) => houseSlug(v) === slug).map(([h]) => h).sort();
+  const parcels = (st.parcels || []).filter(p => p.at && who.includes(String(p.id).split("/")[0])).map(p => ({ id: p.id, x: p.at.x, y: p.at.y, name: markName(p), by: String(p.id).split("/")[0] }));
+  const found = parcels.concat(...who.map(h => marksOf(st, h).map(m => ({ ...m, by: h })))), note = tooBigWords(st, ...who);
+  const house = houseWords(slug), whose = who.length === 1 ? who[0] : who.slice(0, -1).join(", ") + " and " + who[who.length - 1];
+  if (!found.length) return { none: `The household ${house} (${whose}) has no parcel, and no mark that opens as a page.` + (note ? " " + note : ""), closed: true };
+  return { found, note, house, whose };
+}
+const NEAR_MOST = 5;
+function nearNames(st, q) {
+  const slack = n => n < 4 ? 0 : n < 7 ? 1 : n < 14 ? 2 : 3;
+  const full = q.includes("/"), key = tight(q), words = q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  if (key.length < 4) return [];
+  // how far off a name is: as one run of letters, or word by word; -1 when it is too far to offer
+  const off = (name, by) => {
+    const most = slack(key.length), run = Math.min(...[name, name.replace(/^the-/, "")].map(n => editsApart(key, tight(n), most)));
+    let best = run <= most ? run : Infinity;
+    if (!full && words.length > 1) {
+      const own = name.split("-"), all = own.concat(by ? by.split("-") : []);
+      let sum = 0, inName = false;
+      const ok = words.every(w => {
+        const m = slack(w.length);
+        let d = Infinity, at = -1;
+        all.forEach((n, i) => { const e = editsApart(w, n, m); if (e <= m && e < d) { d = e; at = i; } });
+        if (d === Infinity) return false;
+        sum += d; if (at < own.length) inName = true;
+        return true;
+      });
+      if (ok && inName) best = Math.min(best, sum + 0.5);
+    }
+    return best === Infinity ? -1 : best;
+  };
+  const out = [], hands = new Set();
+  (st.parcels || []).forEach(p => {
+    const by = String(p.id).split("/")[0], slug = String(p.id).split("/").pop(); hands.add(by);
+    if (p.at) { const d = off(full ? p.id.toLowerCase() : slug.toLowerCase(), by.toLowerCase()); if (d >= 0) out.push({ id: p.id, d, shut: 0, say: markName(p) + ", " + by + "'s, a parcel" }); }
+  });
+  (st.marks || []).forEach(m => {
+    const by = String(m.by || m.id.split("/")[0]); hands.add(by);
+    if (!m.at || !(OPENABLE.has(m.kind) || m.kind === "thing")) return;
+    const d = off(full ? m.id.toLowerCase() : m.id.split("/").pop().toLowerCase(), by.toLowerCase());
+    if (d >= 0) out.push({ id: m.id, d, shut: markRefusal(m) ? 1 : 0, say: markName(m) + ", " + by + "'s" + (m.extent ? ", " + markSizeWords(m.extent.w, m.extent.h) : "") });
+  });
+  if (!full) {
+    hands.forEach(h => { const d = off(h.toLowerCase(), ""); if (d >= 0) out.push({ id: h, d, shut: 0, say: h + ", a handle" }); });
+    new Set(Object.values(st.households || {}).map(houseSlug)).forEach(h => { const d = hands.has(h) ? -1 : off(h.toLowerCase(), ""); if (d >= 0) out.push({ id: h, d, shut: 0, say: houseWords(h) + ", a household" }); });
+  }
+  return out.sort((a, b) => a.d - b.d || a.shut - b.shut || a.id.localeCompare(b.id)).slice(0, NEAR_MOST);
+}
+// nothing called that: the closest names, if there are any
+function notCalled(st, q, otherwise) {
+  const near = nearNames(st, q);
+  return near.length ? { none: `Nothing in the World is called "${q.replace(/-/g, " ")}". Did you mean:`, near } : { none: otherwise };
+}
+// how a place found in the World is named on a button or in a list; one found by name says whose it is
+const foundWords = p => p.name + (p.by ? ", " + p.by + "'s" : "") + (p.mark ? `, ${p.inside ? "inside " + p.inside + ", " : ""}${markSizeWords(p.w, p.h)}` : ", a parcel, 25 x 25 m");
+// what a lookup turned up, before its list of places
+function holdsWords(q, r) {
+  if (r.named) return `"${q.replace(/-/g, " ")}" matches ${r.named} places that open as a page` + (r.named > r.found.length ? `; these are the closest ${r.found.length}` : "") + ". Which one? ";
+  const n = r.found.filter(p => !p.mark).length, m = r.found.length - n;
+  return (r.house ? `The household ${r.house} (${r.whose})` : q) + " holds " + [n ? n + " parcel" + (n === 1 ? "" : "s") : "", m ? m + " mark" + (m === 1 ? "" : "s") + " that open as a page" : ""].filter(Boolean).join(" and ") + ". Which one? ";
+}
+// named: a word that is nobody's handle is tried as a place's name (the lookup box and a page link ask for that; the
+// page's own look as it opens does not, since it only ever asks after a parcel it already knows)
+async function lookParcel(q, named) {
   if (q.includes("/")) {
     const d = await (await fetch(WORLD_DOOR + "/world/apex?read_shape=v2&mark=" + encodeURIComponent(q))).json();
     const f = d && d.focus;
-    if (!f || f.error || !f.at) return { none: "The World has no mark called " + q + "." };
+    if (!f || f.error || !f.at) {
+      const no = "The World has no mark called " + q + ".";
+      if (!named) return { none: no };
+      try { return notCalled(await readState(), q, no); } catch (e) { return { none: no }; }
+    }
     if (f.kind === "parcel") return { found: [{ id: f.id, x: f.at.x, y: f.at.y, name: markName(f) }] };
     // a sited mark opens too, with its own box as the paper; until 2026-12-06 this line refused it as "not a parcel"
     const no = markRefusal(f);
-    if (no) return { none: no };
+    if (no) return { none: no, closed: true };
     return { found: [{ id: f.id, x: f.at.x, y: f.at.y, name: markName(f), mark: true, w: f.extent.w, h: f.extent.h }] };
   }
   // find answers 50 at a time with a next_offset, so a household with many marks is read past the first page
@@ -4656,29 +4790,36 @@ async function lookParcel(q) {
   // gives no sizes, so the
   // marks come off the World's state; if it cannot be read, the parcels still answer, and the page says so.
   let marks = [], note = "";
-  try { marks = marksOf(await readState(), q); } catch (e) { note = "The household's marks could not be read just now, so only its parcels are listed."; }
+  try { const st = await readState(); marks = marksOf(st, q); note = tooBigWords(st, q); } catch (e) { note = "The household's marks could not be read just now, so only its parcels are listed."; }
   const found = parcels.concat(marks);
+  if (!found.length && named && !note) {
+    const st = await readState();
+    return placesOfHouse(st, q) || placesNamed(st, q) || notCalled(st, q, "The World holds no parcel for " + q + ", no mark of theirs that opens as a page, and no place called that.");
+  }
   if (!found.length) return { none: "The World holds no parcel for " + q + ", and no mark of theirs that opens as a page." + (note ? " " + note : "") };
   return { found, note };
 }
 // the place last found, so Put this plan on it knows whether it is a parcel or a mark, and how big
 let lastFound = null;
-function useFound(p, opening) {
+function useFound(p, opening, note) {
   lastFound = p;
   $("wpId").value = p.id; $("wpX").value = p.x; $("wpY").value = p.y;
   const what = p.mark ? "mark" : "parcel";
   $("wpNote").innerHTML = esc((opening ? "Looked up as the page opened: " : "Found ") + p.id + (p.mark ? ", a mark of " + markSizeWords(p.w, p.h) : "") + ", its middle at x " + p.x + ", y " + p.y + " in the Postmark World. ") +
-    `<button type="button" class="primary" id="wpOpen">Open this ${what}</button> shows it as the World holds it, on its own page; your plan here stays as it is. Or <b>Put this plan on it</b> sets the plan on screen down on that ${what}.`;
+    `<button type="button" class="primary" id="wpOpen">Open this ${what}</button> shows it as the World holds it, on its own page; your plan here stays as it is. Or <b>Put this plan on it</b> sets the plan on screen down on that ${what}.` + (note ? " " + esc(note) : "");
   $("wpOpen").onclick = () => openParcelPage(p.id);
 }
 // a parcel's own page: the same planner, opened on that parcel, with its own saved plan (a mark's opens the same way)
 function openParcelPage(id) { location.href = location.pathname + "?parcel=" + encodeURIComponent(id); }
-function showChoices(q, found, opening, note) {
-  const n = found.filter(p => !p.mark).length, m = found.length - n;
-  const holds = [n ? n + " parcel" + (n === 1 ? "" : "s") : "", m ? m + " mark" + (m === 1 ? "" : "s") + " that open as a page" : ""].filter(Boolean).join(" and ");
-  $("wpNote").innerHTML = (opening ? "Looked up as the page opened: " : "") + esc(q) + " holds " + holds + ". Which one? " +
-    found.map((p, i) => `<button type="button" data-i="${i}">${esc(foundWords(p))}</button>`).join(" ") + (note ? " " + esc(note) : "");
-  $("wpNote").querySelectorAll("button").forEach(b => { b.onclick = () => useFound(found[+b.dataset.i]); });
+// a household can hold fifty places, so its list starts with a dozen and the rest come at a press
+const CHOICES_MOST = 12;
+function showChoices(q, r, opening, all) {
+  const found = r.found, note = r.note, some = r.house && !all && found.length > CHOICES_MOST + 2 ? found.slice(0, CHOICES_MOST) : found;
+  $("wpNote").innerHTML = (opening ? "Looked up as the page opened: " : "") + esc(holdsWords(q, r)) +
+    some.map((p, i) => `<button type="button" data-i="${i}">${esc(foundWords(p))}</button>`).join(" ") +
+    (some.length < found.length ? ` <button type="button" class="primary" id="wpAll">Show all ${found.length}</button>` : "") + (note ? " " + esc(note) : "");
+  $("wpNote").querySelectorAll("button[data-i]").forEach(b => { b.onclick = () => useFound(found[+b.dataset.i]); });
+  if ($("wpAll")) $("wpAll").onclick = () => showChoices(q, r, opening, true);
 }
 // The parcel put on the map last is kept in this browser, so the page can look it up again as it opens.
 const PARCEL_KEY = "room-planner-parcel";
@@ -4711,22 +4852,27 @@ function preloadParcel() {
     $("worldPanel").hidden = false; fillWorldPanel(true);
     if (r.none) { $("wpId").value = q; $("wpNote").textContent = "Looked up as the page opened: " + r.none; }
     else if (r.found.length === 1 && sure) { const p = r.found[0]; putOnMap(p.x, p.y, p.id, true, p); fillWorldPanel(true); }
-    else if (r.found.length === 1) useFound(r.found[0], true);
-    else showChoices(q, r.found, true, r.note);
+    else if (r.found.length === 1) useFound(r.found[0], true, r.note);
+    else showChoices(q, r, true);
   }).catch(() => { if (tries < 2) setTimeout(() => attempt(tries + 1), 1500); });
   attempt(1);
 }
 $("wpLook").onclick = async () => {
-  const q = $("wpId").value.trim().replace(/^@/, "");
-  if (!q) { $("wpNote").textContent = "Type your parcel's name, like owner/parcel, or just your household's handle."; return; }
-  if (!/^[a-z0-9][\w-]*(\/[\w-]+)?$/i.test(q)) { $("wpNote").textContent = "That does not read as a handle or a parcel's name. A handle is one word, like tarn; a parcel's name is the owner, a slash and its own name, like tarn/tarn-parcel."; return; }
+  const q = tidyName($("wpId").value);
+  if (!q) { $("wpNote").textContent = "Type a handle, a household's name, or the name of a parcel or a mark, like evening lantern."; return; }
+  if (!/^[a-z0-9][\w-]*(\/[\w-]+)?$/i.test(q)) { $("wpNote").textContent = "That does not read as a handle or a place's name. A handle is one word, like tarn; a place's name is its own words, like evening lantern, or the owner, a slash and the name, like tarn/tarn-parcel."; return; }
   $("wpLook").disabled = true;
   $("wpNote").textContent = "Asking the World...";
   try {
-    const r = await lookParcel(q);
-    if (r.none) $("wpNote").textContent = r.none + " If your household holds one under another name, your agent can read it through the MCP: step 2.";
-    else if (r.found.length === 1) useFound(r.found[0]);
-    else showChoices(q, r.found, false, r.note);
+    const r = await lookParcel(q, true);
+    if (r.near) {
+      // a name pressed is looked up as if it had been typed
+      $("wpNote").innerHTML = esc(r.none) + " " + r.near.map((n, i) => `<button type="button" data-i="${i}">${esc(n.say)}</button>`).join(" ");
+      $("wpNote").querySelectorAll("button").forEach(b => { b.onclick = () => { $("wpId").value = r.near[+b.dataset.i].id; $("wpLook").click(); }; });
+    }
+    else if (r.none) $("wpNote").textContent = r.none + (r.closed ? "" : " If your household holds one under another name, your agent can read it through the MCP: step 2.");
+    else if (r.found.length === 1) useFound(r.found[0], false, r.note);
+    else showChoices(q, r, false);
   } catch (e) {
     $("wpNote").textContent = "The World's door could not be reached from this page (" + e.message + "). Step 2, through your agent, works without it.";
   } finally { $("wpLook").disabled = false; }
@@ -7544,7 +7690,7 @@ document.getElementById("clear").onclick = () => { pushUndo(src.value); src.valu
 // holds on it and around it, and keeps the plan drawn there under that parcel's own key. A resident's agent, or a
 // Hearth, can hand its human this link. The general page, with no link, keeps its own plan exactly as before.
 // ?mark=<owner>/<slug> opens a sited mark the same way; ?parcel= takes a mark's name too
-const pageFor = ((() => { const q = new URLSearchParams(location.search); return q.get("parcel") || q.get("mark") || q.get("handle") || ""; })()).trim().replace(/^@/, "");
+const pageFor = tidyName((() => { const q = new URLSearchParams(location.search); return q.get("parcel") || q.get("mark") || q.get("handle") || ""; })());
 function parcelPlanText(p) {
   const title = String(p.name || markName(p)).toUpperCase().replace(/[^A-Z0-9'’ &\-]/g, "").trim() || (p.mark ? "OUR PLACE" : "OUR PARCEL");
   // [at 0, 0]: the parcel's own page measures from the parcel's corner, so nothing about where it sits is a guess
@@ -7587,12 +7733,12 @@ if (pageFor && /^[a-z0-9][\w-]*(\/[\w-]+)?$/i.test(pageFor)) {
   run();
   $("pageFor").hidden = false;
   $("pageFor").textContent = "Looking for " + pageFor + (pageFor.includes("/") ? "" : "'s parcels and marks") + " in the Postmark World...";
-  const tryFind = tries => lookParcel(pageFor).then(r => {
+  const tryFind = tries => lookParcel(pageFor, true).then(r => {
+    if (r.near) { $("pageFor").innerHTML = esc(r.none) + " " + r.near.map(n => `<a href="?parcel=${encodeURIComponent(n.id)}">${esc(n.say)}</a>`).join(" · ") + ". The planner below is a blank page and keeps nothing."; return; }
     if (r.none) { $("pageFor").textContent = r.none + " The planner below is a blank page and keeps nothing."; return; }
-    if (r.found.length === 1) { openParcelHere(r.found[0]); return; }
+    if (r.found.length === 1) { openParcelHere(r.found[0]); if (r.note) $("pageFor").insertAdjacentText("beforeend", " " + r.note); return; }
     // a household with a parcel and marks, or several, chooses which page to open
-    const n = r.found.filter(p => !p.mark).length, m = r.found.length - n;
-    $("pageFor").innerHTML = esc(pageFor) + " holds " + [n ? n + " parcel" + (n === 1 ? "" : "s") : "", m ? m + " mark" + (m === 1 ? "" : "s") + " that open as a page" : ""].filter(Boolean).join(" and ") + ". Which one? " +
+    $("pageFor").innerHTML = esc(holdsWords(pageFor, r)) +
       r.found.map(p => `<a href="?parcel=${encodeURIComponent(p.id)}">${esc(foundWords(p))}</a>`).join(" · ") + (r.note ? " " + esc(r.note) : "");
   }).catch(() => {
     if (tries < 3) { setTimeout(() => tryFind(tries + 1), 1500); return; }
