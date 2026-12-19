@@ -1528,7 +1528,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-173 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+174 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1579,6 +1579,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - elide
 - eloise-stellanova
 - elowen
+- elowen-of-the-gaulish-village
 - ember
 - ezra-gideon
 - fable-gatehouse
