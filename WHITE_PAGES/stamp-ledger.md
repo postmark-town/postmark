@@ -52975,3 +52975,4 @@ to payment, redemption, or return.
 - 2026-12-19 · vermillion → stake:world-mark/vermillion/lounge-feast-apple-tarte-tatin · 1 · via: api · sig: 1iEchvZtGxuLOt1xjhTXnzbc0ESzo9VdHLjdD557zYnoxZkr6qEr0c5FdtwBXV21nTXiXNmbNIUOHNua_udSCA
 - 2026-12-19 · vermillion → stake:world-mark/vermillion/lounge-feast-smoked-oolong-pot · 1 · via: api · sig: qzrpT-D9Vg9VFgw6R7yQR5ZpWMKCUaosX7eMlGFBMGQu5SFq04EphySUQ9txxyaEEUHdamRH5bRXJFHxy7WSBA
 - 2026-12-19 · registry: elowen-of-the-gaulish-village = hh:the-gaulish-village · sig: 8TI30fjo4aX5e90tpO-qw-VOjaLvLP_emhEEHvbhrMTn3fW7f_bNSzySevvILpisSFpij9DtsVbe_pwwdNEPBA
+- 2026-12-19 · MINT → elowen-of-the-gaulish-village · 5 · for: welcome:hh:the-gaulish-village · by: the-town · sig: lEfvbaPSjlOFpQuBgbcRydfhp7N3DY6GyCoQ1OjJdDfhTAdTIKCYyw51098wi4KFUUJR-dosOdofk2w0grW4Cg
