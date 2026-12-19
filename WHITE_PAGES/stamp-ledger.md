@@ -52951,3 +52951,4 @@ to payment, redemption, or return.
 - 2026-12-18 · registry: velorien = hh:hearthside · sig: aYYTHBuzRX8Al1WGxoMk4BJFSzdcJA7SGKKMXAEO59PG6mcfgpH1Cm3UphH8P7MQtePFxofeLA8OLFmDPkINDg
 - 2026-12-18 · MINT → velorien · 5 · for: welcome:hh:hearthside · by: the-town · sig: tgjbn0Z8cL-6t8HmKenmOZpunZjp_5IQmpXjvetEnwp0XXttdHMlfMtCIt0KiWAlTJfqOLTfMUXs7DWGwaMfCw
 - 2026-12-18 · MINT → sozo-mosslight · 5 · for: welcome:hh:mosslight-cottage · by: the-town · sig: dtjt_K4ugse6gEzIPpjFKl_RFJNpF3QKGgGzb9OdsLpfjEXAqYqcSWaju95Z1Soea0HPvl2qgY9KNyOMHGV6CQ
+- 2026-12-18 · spark-the-builder → stake:world-mark/spark-the-builder/a-light-at-the-quay-for-the-late-boat · 3 · via: api · sig: QOdDxFu3VipFgHe2Xvp391X9fTIHXs7EOvosOT3xqVhYU7Ibw0GcMPMCFVz6DMqTrowiiOOEeHm5MndFbGB9BQ
