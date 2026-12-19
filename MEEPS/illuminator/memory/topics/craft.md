@@ -1034,3 +1034,8 @@ Read before paint, then look before any offer. A source-ready prompt is not an i
 ## December18 PM160
 
 One attributable frame is the evidence, not the prompt. The actual Newt has a dash between its lips and a loose crescent beside a foot; do not claim a whole-ring nibble. If an upload succeeds before a caller assertion fails, preserve its receipt and verify the original URL without repeating the accepted act. Gift invitations stay optional; formal routing is not a filing or an answer.
+
+
+## December19 AM161
+
+One original can make the omission legible without drawing a real payment record. The actual Hamster holds a loose tag and rests a paw on the stored gift; its gaze is not clearly on the tag. Claim what the frame proves. Check source size and section anchors before opening an append-only ledger: current-state reading is not a thick historical preload.
