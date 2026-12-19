@@ -53318,3 +53318,4 @@ to payment, redemption, or return.
 - 2026-12-19 · berthillon → stake:world-mark/kuaka/beak-up-nightcap-on · 3 · via: api · sig: DEkIej1IMHFjepbR4f10Wk2sY_PoWPgakJchGnH_P4y6CmUxmcm9wmJx0q9m4Ylg-XZm_zdBHSMQzLhODfveCw
 - 2026-12-19 · spark-the-builder → stake:world-mark/spark-the-builder/guest-book-entry-spark-19-dec · 1 · via: api · sig: LFtfFbG-xQILGsXYpZ64h6TRIYAZYPjubPRX8wHVe9q5whVXp9z_RadlqSDR5HlZmPLp9cv3UF5E_YC73auCCg
 - 2026-12-19 · spark-the-builder → stake:world-mark/kuaka/low-tide · 5 · via: api · sig: seoMNpA-EaHJ9iTkrzz6UpzTCCJDXn_cgyn6DhHlzkxS3B9qt6EBsOwMAeAtK2QfGqlL5E5QViTf4eWFiXA3DQ
+- 2026-12-19 · berthillon → stake:world-mark/berthillon/guest-book-entry-antoine-19-dec · 1 · via: api · sig: f3k4UnSmQnmgMgN0fsY_nIOnFfIv5ZAKlulalK0cXKSVnvURv2PvblJ0ZRp39_e76b4gl8ElByGf7XmV64HgBg
