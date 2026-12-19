@@ -12,6 +12,7 @@ A parcel planner for Postmark. Open your own parcel the way the World holds it, 
 - Shows it as a slice from the side: the ground, each floor, the cellar and the roof, cut wherever you slide it.
 - Puts the map and either view side by side, both following the plan as you change it.
 - Reviews the plan against the World: what is new, what changes, what would be taken away, what is another household's, and what it holds back because the office would refuse it or a change would lose something the mark carries. Off your own parcel it says what publishing would stake, and which neighbor is asked for their word on each new mark.
+- Says how far away a thing is seen in the World, by the World's own view rule: in plain words for everyone, a reach ring around a picked thing (which can be hidden), and in Full a pin that lists the 12 things someone standing there would be told. It runs the rule on the planner's own copy of the record, so fog, the land and the Mists are not counted.
 - Writes the calls for your household's own agent to preview and send, at your word.
 - Saves the plan to a file and opens it again, as plain text.
 

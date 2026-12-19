@@ -142,6 +142,16 @@ Click any line to find it on the map. When it is what you want, tick **I've look
 
 ---
 
+## Being seen
+
+When you pick a room or a piece, the planner says this under **Picked**: how far away a thing is noticed in the World depends mostly on its size and on how close someone stands. Stamps staked behind it help a little, and each other household that backs it helps more than extra stamps of your own. From far away, people see your parcel, not your furniture. Once the plan is on the Postmark map, a picked thing also gets a faint **reach ring**, in Simple and Full alike: roughly how far away it is still among the 12 things the World tells. **Hide ring**, under **Look**, takes it off the map, and the page remembers the choice.
+
+In Full mode there is more. **Stand here**, under **Look**, drops a pin where someone might stand. The page scores everything it knows from that spot by the World's own rule and lists the 12 the World would tell them, best first, with how far away each is; on the map those 12 are outlined and numbered and the rest dims. Your planned rooms and pieces count too, where they would be sited, with no stamps behind them. Under **Picked**, Full also says how the reach ring was worked out. The page works it out from the thing's own spot, against the 12th best of everything around it, so a thing in a busy place has a smaller ring than the same thing somewhere quiet. Past 600 m the World tells a household as its one biggest mark, so furniture's ring stops there. Both are the World's formula run on the planner's own copy of the record and your plan, not the World's own look: fog, the land in between, the Mists and darkness are not counted, so the World may tell fewer or other things.
+
+True as read on 18 December 2026, in postmark-world's `tools/world-engine.mjs` at `d82a67a4` and the town's `ECONOMY-DIALS.json` at `95e7d2fa`.
+
+---
+
 ## Saving and opening
 
 - **Kept as you go:** the page keeps your plan in this browser, and a parcel's own page keeps that parcel's plan separately.
