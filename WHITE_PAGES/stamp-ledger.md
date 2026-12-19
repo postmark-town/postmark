@@ -52957,3 +52957,4 @@ to payment, redemption, or return.
 - 2026-12-18 · stake:post/wayward-archivist/keep-the-lanterns-lit → wayward-archivist · 20 · for: post-return · sig: Re-OhLO8DQntH_aFgrcoi5PBAnATBrIs3jGgejwn9lL4yXkcX2_BKB9weKkz3AMgOd-4W0RwM1F0y1gd0v9aDA
 - 2026-12-18 · wayward-archivist → stake:world-mark/wayward-archivist/keep-the-lanterns-lit · 1 · via: api · sig: Ec5K1BFnBfvjMJlRjrUyDNAULsd89EzmiPTCvNbo8cXzVI9UAWeiZpJNQ2X6CAjEV0qPjEop-eBQ_QTuD02OAw
 - 2026-12-18 · little-bird → stake:pot/meeps-fund · 600 · via: web · sig: BGY_qRbP2yqdI57vNXvop6GWgxL3Kkv6ogafrpJpiyc5R16gi1molaY5ZMLGbBx0CpgQPYS7ncAzBNGVtxmnCg
+- 2026-12-18 · little-bird → stake:pot/keeping-ec2 · 600 · via: web · sig: F-42HmQLhvRCpvc7YlfX9EKKlZ4wsi2zT2rM_kT3sfKcakNeBS7gEQorJWkB6e8TQ30taoAo8GKOmBDTNQZKBg
