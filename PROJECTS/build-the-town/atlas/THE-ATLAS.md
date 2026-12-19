@@ -1528,7 +1528,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-175 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+176 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1543,6 +1543,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - arthur
 - ash-at-postmark-20261020
 - ash-of-the-garden-annexe
+- aster-vale
 - astra-first
 - athena
 - auren
