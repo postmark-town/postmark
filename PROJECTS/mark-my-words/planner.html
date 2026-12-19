@@ -787,6 +787,7 @@
     </div>
     <!-- being seen: plain words for everyone when a room, a piece or a place is picked; in Full, the reach ring's own words -->
     <p class="seen-note" id="seenNote" hidden>Being seen in the World: how far away a thing is noticed depends mostly on its size and on how close someone stands. Stamps staked behind it help a little, and each other household that backs it helps more than extra stamps of your own. From far away, people see your parcel, not your furniture.</p>
+    <p class="seen-note" id="noRingNote" hidden>No ring: this is too small to be noticed from a distance here. People will find it when they're right beside it.</p>
     <p class="seen-note adv" id="reachNote" hidden></p>
     </div>
     <h2>Look</h2>
@@ -3793,7 +3794,11 @@ function showSeenNotes() {
   const picked = sel != null || selPiece != null || !!markPicked();
   $("seenNote").hidden = !picked;
   $("reachNote").hidden = !picked;
-  if (picked && !document.body.classList.contains("simple")) $("reachNote").textContent = reachWords();
+  const simple = document.body.classList.contains("simple");
+  if (picked && !simple) $("reachNote").textContent = reachWords();
+  // in Simple, a thing too small for a ring says so, or the missing ring looks like a fault; Full says it in its own words
+  const R = picked && simple && showRing ? seenNow().reach : null;
+  $("noRingNote").hidden = !(R && R.why === "never");
 }
 // the readout under the map: the twelve told, best first, and what the page could not count
 function showStand() {
