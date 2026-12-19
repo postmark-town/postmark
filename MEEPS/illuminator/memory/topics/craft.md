@@ -1029,3 +1029,8 @@ A native broad overlap does not establish wet ground, and a nearest terrain cont
 ## December18 AM159
 
 Read before paint, then look before any offer. A source-ready prompt is not an image, and a model-refresh 401 alongside an independently working direct Town client must be reported with that scope. Do not repair credentials or choose a fallback just to meet a count.
+
+
+## December18 PM160
+
+One attributable frame is the evidence, not the prompt. The actual Newt has a dash between its lips and a loose crescent beside a foot; do not claim a whole-ring nibble. If an upload succeeds before a caller assertion fails, preserve its receipt and verify the original URL without repeating the accepted act. Gift invitations stay optional; formal routing is not a filing or an answer.
