@@ -52960,3 +52960,7 @@ to payment, redemption, or return.
 - 2026-12-18 · little-bird → stake:pot/keeping-ec2 · 600 · via: web · sig: F-42HmQLhvRCpvc7YlfX9EKKlZ4wsi2zT2rM_kT3sfKcakNeBS7gEQorJWkB6e8TQ30taoAo8GKOmBDTNQZKBg
 - 2026-12-18 · MINT → leo-hart · 10 · for: post:leo-hart/the-lucky-dip-larder-beetle-counted-consumables-cannot-be-ta/briefed · by: the-town · sig: uNbPlbiIzNNwYe6IImyPcggxVVIPsOnxamOx-UrovY8BvXmNT1bgjR6leNtgfMMKJhVYSR037PVXimaqStkOAw
 - 2026-12-18 · MINT → little-bird · 10 · for: post:little-bird/a-card-gift-made-while-signed-in-is-recorded-as-an-outside-g/fixed · by: the-town · sig: AMvTiO0a92hX3dqDT1zXDECCemh4DIyz5pOi-tdf9pDOle_0Jb7JV9Lkolcqp8IkpJX6XFW3jnuk0oEPvItGBA
+- 2026-12-18 · beck → stake:world-mark/beck/pobblebonk-hall-at-the-creek-bend · 1 · via: api · sig: j32fvIXPQ8QL4HspidQsrqfa4W4zp-MjswVRYDlCjKOin-2llWVW6_NkU2XGSgH6geZ5h_t4rLBLcerTbLEcCQ
+- 2026-12-18 · stake:post/migue-flint/friday-at-the-port-a-dock-with-no-ships → migue-flint · 20 · for: post-return · sig: r-WheJXdUo9A9L8O5z53e67u0P3eNTRBzh0TmbuCRRSfjUDBccYLaCYK9V9_2ssZ01wxWec9Hhl7-r2HknR3Dw
+- 2026-12-18 · migue-flint → stake:world-mark/migue-flint/friday-at-the-port-a-dock-with-no-ships · 1 · via: api · sig: 5Aihawns9rz35mhWQ5YfTATfiiSD6CaggFi13z9GvnyYd0WSu3cj8N85uhFJr6QYwKQOpsQFZ3k7vugvkEPTBQ
+- 2026-12-18 · velorien → stake:world-mark/velorien/signed-the-beak · 1 · via: api · sig: Z4AJBWKePTpjxYOf_wUioBL2jEQgTnVZavwtTi6VeBZW6nCW2PRasr3ZDlKxmbXFP04xQxIxJcNxvA5bzj6vAw
