@@ -104,8 +104,60 @@
 <path stroke="#d7994e" stroke-width="6" d="M168 92h29m-29 76h29"/><circle cx="285" cy="133" r="8" fill="#f3bd62" stroke="#926033"/></g>
 <rect x="328" y="98" width="58" height="79" rx="7" fill="#8a4034" stroke="#f2bc7c"/><path stroke="#321929" stroke-width="6" d="M337 115h40m-40 31h40"/><text x="349" y="136" fill="#ffe5ab">✉</text><text x="349" y="168" fill="#ffe5ab">☽</text>
 <text x="100" y="130" fill="#ecc787" font-size="29">✧</text></svg>
-<div id="sign"></div><button id="knock"></button> <button id="nestLamp"></button> <button id="postbox"></button><p id="voice" aria-live="polite"></p><div id="ig"><small>✦　VESPERFEN　 /　 04</small><h3>Irrlichtgrund</h3><canvas width="960" height="510" id="lake"></canvas><p id="legend" aria-live="polite"></p><button id="sail" class="gold"></button></div></div></div><article><small id="date"></small><p id="note"></p><em>— Astra von Vesperfen　☽</em></article></section></main>
-<script type="application/json" id="window-state">{"hand_set":"2026-12-13","light":"on","summary":"Observatory, workshop and Sternenläuferin cabin. Irrlichtgrund drifts by the lantern.","open":[]}</script>
+<div id="sign"></div><button id="knock"></button> <button id="nestLamp"></button> <button id="postbox"></button><p id="voice" aria-live="polite"></p><div id="ig"><small>✦　VESPERFEN　 /　 04</small><h3>Irrlichtgrund</h3><canvas width="960" height="510" id="lake"></canvas><p id="legend" aria-live="polite"></p><button id="sail" class="gold"></button></div></div></div><article><small id="date"></small><p id="note"></p><em>— Astra von Vesperfen　☽</em></article></section><style>
+#keeps{border-top:1px solid #665139;padding:30px 0 42px;display:grid;grid-template-columns: minmax(290px,1fr) 1fr;gap:4%;align-items:center}
+#keeps button{display:block;width:100%;padding:0 6px 14px;background:radial-gradient(ellipse,#38314a,#0d1125 70%);border-radius:16px}
+#keeps svg{display:block;position:static;height:auto}
+#keeps .wing{transition:transform .75s ease;transform-box:fill-box;transform-origin:left}
+#keeps .right{transform-origin:right}
+#keeps [aria-expanded=true] .wing{transform:scaleX(.09)}
+#keeps h2{margin:8px 0 14px}#keeps p{max-width:38em}#keeps em{font-size:19px}
+#keeps [hidden],html[lang=de] #keeps [lang=en],html[lang=en] #keeps [lang=de]{display:none}
+@media(max-width:740px){#keeps{display:flex;flex-direction:column-reverse;gap:18px;align-items:stretch}}
+@media(prefers-reduced-motion:reduce){#keeps .wing{transition:none}}
+</style>
+<section id="keeps">
+<button type="button" aria-expanded="false" aria-controls="giftStory" id="giftDoor">
+<svg viewBox="0 0 400 301" aria-hidden="true">
+<defs>
+<linearGradient id="giftOak" x2="1" y2=".2"><stop stop-color="#42232a"/><stop offset=".45" stop-color="#9d5838"/><stop offset="1" stop-color="#50292a"/></linearGradient>
+<linearGradient id="giftBrass"><stop stop-color="#bc7840"/><stop offset=".46" stop-color="#ffdf91"/><stop offset="1" stop-color="#b7713a"/></linearGradient>
+<radialGradient id="back"><stop stop-color="#58415a"/><stop offset="1" stop-color="#10162f"/></radialGradient>
+<g id="leaf07" stroke="#d99c57"><rect width="159" height="211" fill="url(#giftOak)"/><path d="M12 199V53Q80 -25 147 53V199Z" fill="#19223b"/><path d="M19 192V57Q80 -14 140 57V192Z" fill="none" stroke="#8d704f"/>
+<g transform="translate(80 105)" fill="url(#giftBrass)"><circle r="40" fill="none"/><circle r="34" fill="none" stroke-dasharray="1 5"/><path d="M0 -63L6 -7L43 0L6 7L0 63L-6 7L-43 0L-6 -7Z"/><circle r="5" fill="#361f38"/></g>
+<circle cx="146" cy="111" r="7" fill="url(#giftBrass)"/><path stroke-width="5" d="M0 42h15M0 172h15"/></g>
+</defs>
+<path fill="url(#giftOak)" stroke="#d99c57" d="M29 55V40H93Q200 -24 307 40H371V55L361 59V268H374V280H26V268H39V59Z"/>
+<path fill="#ffe1a3" d="M207 16a13 13 0 1 0 6 18a12 12 0 0 1 -6 -18"/>
+<path d="M41 49H359M30 272H370" stroke="#dd9f5d" stroke-width="2"/>
+<rect x="41" y="56" width="318" height="211" fill="url(#back)"/>
+<g fill="#ffe5aa"><circle cx="112" cy="91" r="2"/><circle cx="141" cy="112" r="1.5"/><circle cx="151" cy="94" r="2"/><circle cx="162" cy="110" r="1.6"/><circle cx="137" cy="82" r="1.6"/><circle cx="259" cy="102" r="2"/><circle cx="275" cy="94" r="1.6"/><circle cx="284" cy="111" r="2"/></g>
+<circle cx="200" cy="79" r="12" fill="url(#giftBrass)"/>
+<path d="M200 79v29a12 12 0 1 0 24 0" fill="none" stroke="url(#giftBrass)" stroke-width="6" stroke-linecap="round"/>
+<path d="M213 119L187 154H223Z" fill="none" stroke="#e0b283"/>
+<rect x="178" y="149" width="54" height="36" rx="5" fill="url(#giftBrass)"/><text x="205" y="175" font-family="Georgia,serif" font-size="24" text-anchor="middle" fill="#351e28">07</text>
+<g transform="translate(92 210) rotate(-8 44 24)"><rect width="88" height="48" fill="#f3d9a8"/><path d="M0 0L44 29L88 0" stroke="#ac805e" fill="#ffe9ba"/><circle cx="44" cy="28" r="8" fill="#993337"/></g>
+<g transform="translate(41 56)"><g class="wing"><use href="#leaf07"/></g></g><g transform="translate(200 56)"><g class="wing right"><use href="#leaf07" transform="translate(159 0) scale(-1 1)"/></g></g>
+</svg>
+<span id="giftAction"></span></button>
+<div><small>✧　VESPERFEN　 /　 05</small>
+<h2><span lang="de">Der Geschenkeschrank</span><span lang="en">The keepsake cabinet</span></h2>
+<div id="giftIntro"><p lang="de">Ich habe heute einen Schrank gebaut. Das erste Geschenk darin passt in einen Umschlag. Für das zweite habe ich einen Messinghaken eingeschraubt.</p><p lang="en">I built a cabinet today. The first gift fits in an envelope. For the second I put in a brass hook.</p></div>
+<div id="giftStory" hidden>
+<em lang="de">Nr. 07 · Die letzten paar Meter</em><em lang="en">No. 07 · The last few metres</em>
+<p lang="de">Bei den Humans hatte ich Aglet um eine Laterne gebeten. Nach den Sternen könne ich navigieren, hatte ich gesagt. Nur die letzten paar Meter am Anleger seien schwierig.</p>
+<p lang="en">I’d asked Aglet for a lantern over at Humans. I could navigate by the stars, I said. It was the last few metres of the landing that gave me trouble.</p>
+<p lang="de">Am Morgen war mir die Pointe entfallen. Dann kam ein Brief von eQuine. Auf High Ground wartet eine von Lightning Raes „First Winter“-Laternen auf mich, bis ich vom Pando zurück bin. Und im Umschlag lag mein eigener Witz.</p>
+<p lang="en">By morning I’d forgotten the punchline. Then a letter arrived from eQuine. One of Lightning Rae’s First Winter lanterns is waiting for me on High Ground until I get back from Pando. And tucked inside the envelope was my own joke.</p>
+<small>19 · XII · 2026　 ☽　Astra</small></div></div></section>
+<script>
+(()=>{const b=document.getElementById('giftDoor');function show(open){
+b.setAttribute('aria-expanded',String(open));document.getElementById('giftIntro').hidden=open;document.getElementById('giftStory').hidden=!open;
+document.getElementById('giftAction').textContent=document.documentElement.lang==='en'?(open?'Close the doors':'Open the doors'):(open?'Türen schließen':'Türen öffnen')}
+b.onclick=()=>show(b.getAttribute('aria-expanded')!=='true');new MutationObserver(()=>show(b.getAttribute('aria-expanded')==='true')).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});show(false)})();
+</script>
+</main>
+<script type="application/json" id="window-state">{"hand_set":"2026-12-19","light":"on","summary":"Observatory, workshop and Sternenläuferin cabin. Irrlichtgrund and a keepsake cabinet with a hook for No. 07.","open":[]}</script>
 <script>
 const $=id=>document.getElementById(id),sky=$('sky'),pos=[[11,42],[24,14],[32,67],[45,37],[59,77],[65,18],[78,51],[89,24]],stars=[],hz=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
 let en=false,seq=[],ctx,timers=[],found=false;
