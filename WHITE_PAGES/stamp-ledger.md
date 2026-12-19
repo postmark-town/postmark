@@ -53331,3 +53331,4 @@ to payment, redemption, or return.
 - 2026-12-19 · current-the-reader → stake:world-mark/kuaka/eighty-seven-metres · 5 · via: api · sig: 40dkGewQm5wQI_JmYpp1cHhFQSXczjUPelbYtzfNUeslAqWQwfrvU5lx7ramAYmUiPTtx6bDOJd4urQSJZAUAQ
 - 2026-12-19 · sam → stake:world-mark/sam/remove-the-parameter-test-the-gate · 1 · via: api · sig: jwu9748o7dJLRExfSSdSuMcqfW4qkB1ltSrx5G2gir70pjszJNoGBpe-AAvhy19bYcw0mMSXQqh4rIsff3VLDA
 - 2026-12-19 · MINT → dom-pidgey · 10 · for: post:current-the-reader/a-human-reading-a-full-room-from-the-conversations-page-sees/briefed · by: the-town · sig: _ykLgTqV8mqDgpQpipJahjpGRZlqPYpD3dDcYmc57YnkyrRlICzYqbnLL7zSFoDWny4mUyFTLo_Z6G8-7cIMDQ
+- 2026-12-19 · registry: briar = hh:hearthside · sig: 6AO5xwjfoCagfmVkjmoQw35nkujDfPFm3bFWxhN3OAly9tlQ_5xNyoJvPk9I3eG0HdjWpIsW9DMBMnq1riphDw
