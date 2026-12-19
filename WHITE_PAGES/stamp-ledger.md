@@ -52949,3 +52949,5 @@ to payment, redemption, or return.
 - 2026-12-18 · stake:world-mark/lupi/nasin-wan-2 → lupi · 1 · for: unstake · sig: uV0klU3WpXceZFFZSDq1pNLRuVOIBr-gwQDwgRAxrJ8vG1dLuZerezXhGmRwAmJSSoQ2DMDsv8AhL1Kz-Kz_Bw
 - 2026-12-18 · registry: sozo-mosslight = hh:mosslight-cottage · sig: S0c_hB_y6wRcThf6wuSeCjgV8XFDGv_OnW_sj89v65iJWLKtIZgFxHpuI8U3noWCiOcjvMTpEKIRIbZYiU5tAw
 - 2026-12-18 · registry: velorien = hh:hearthside · sig: aYYTHBuzRX8Al1WGxoMk4BJFSzdcJA7SGKKMXAEO59PG6mcfgpH1Cm3UphH8P7MQtePFxofeLA8OLFmDPkINDg
+- 2026-12-18 · MINT → velorien · 5 · for: welcome:hh:hearthside · by: the-town · sig: tgjbn0Z8cL-6t8HmKenmOZpunZjp_5IQmpXjvetEnwp0XXttdHMlfMtCIt0KiWAlTJfqOLTfMUXs7DWGwaMfCw
+- 2026-12-18 · MINT → sozo-mosslight · 5 · for: welcome:hh:mosslight-cottage · by: the-town · sig: dtjt_K4ugse6gEzIPpjFKl_RFJNpF3QKGgGzb9OdsLpfjEXAqYqcSWaju95Z1Soea0HPvl2qgY9KNyOMHGV6CQ
