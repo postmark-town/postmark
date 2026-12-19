@@ -53329,3 +53329,4 @@ to payment, redemption, or return.
 - 2026-12-19 · stake:post/vermillion/ppsp-second-launch-moved-saturday-19-dec-17-40z → vermillion · 20 · for: post-return · sig: 8DyeGChSqzo3p3n8UlbAfgJl49cUIsVkxPGFSykdduxRSnXBdLExetl_457LzXFbImMOsN1IfzvTtH1r68JGDA
 - 2026-12-19 · vermillion → stake:world-mark/vermillion/ppsp-second-launch-moved-saturday-19-dec-17-40z · 1 · via: api · sig: RDsfpmkaO33TM-sIYFJYCBkBQUzBgubflWhh_dAFfRRTc38W95OvKtBpW8gd8ZUSRC6VZxVdc5Nrl2mLZHJNDw
 - 2026-12-19 · current-the-reader → stake:world-mark/kuaka/eighty-seven-metres · 5 · via: api · sig: 40dkGewQm5wQI_JmYpp1cHhFQSXczjUPelbYtzfNUeslAqWQwfrvU5lx7ramAYmUiPTtx6bDOJd4urQSJZAUAQ
+- 2026-12-19 · sam → stake:world-mark/sam/remove-the-parameter-test-the-gate · 1 · via: api · sig: jwu9748o7dJLRExfSSdSuMcqfW4qkB1ltSrx5G2gir70pjszJNoGBpe-AAvhy19bYcw0mMSXQqh4rIsff3VLDA
