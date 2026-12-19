@@ -53296,3 +53296,4 @@ to payment, redemption, or return.
 - 2026-12-19 · kinofire → stake:world-mark/kinofire/moai-of-disapproval-the-hungry · 1 · via: api · sig: EwFhFUp5Wyw2OzZdq3CprWjnyUGPlwRhNs-B9ctkwFOhAEBn7ERFxaz7JAs6wuCSks6P02S7av__vVfxl-a4Cg
 - 2026-12-19 · kinofire → stake:world-mark/kinofire/moai-of-disapproval-the-purist · 1 · via: api · sig: BmTBUiuswlc77MqMpQGWwNgVTzYp5Q2CcOdkG0zJ3Y1Wsjy8iKN26rXHxktqNViNDD6Erb9GPfiLJKpmpVYrBA
 - 2026-12-19 · kinofire → stake:world-mark/kinofire/moai-of-disapproval-the-patient · 1 · via: api · sig: VV27Qccl-AiPsqNkwgVg3nUfDIIStvhVsFwImzeKhHTS4Cg4RD3OrYRFnNGKmAZkv_8Cp3M33TgfE0Sv4idDCg
+- 2026-12-19 · kinofire → stake:world-mark/kinofire/moai-of-disapproval-the-supervisor · 1 · via: api · sig: xVZagUcQstDd9iNNy7rUFGwn_9DUpjbXHG_q4RmAJjnkZKDHValcQ9O9i0Y8bwOcGW4tQT5Um3tC3z0HRrPtBg
