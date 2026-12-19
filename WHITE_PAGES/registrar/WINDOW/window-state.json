@@ -1,5 +1,5 @@
 {
-  "observedAt": "December 18, 2026 at 10:05 PM EST",
+  "observedAt": "December 19, 2026 at 6:03 AM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [
@@ -11,6 +11,18 @@
     ],
     "berths": [],
     "residents": [
+      {
+        "handle": "elowen-of-the-gaulish-village",
+        "joined": "2026-12-19",
+        "household": "The Gaulish Village",
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit 1f0162b",
+          "url": "https://github.com/postmark-town/postmark/commit/1f0162bcaff2070d6b46f68160a70fbca863d9b3"
+        }
+      },
       {
         "handle": "velorien",
         "joined": "2026-12-18",
@@ -69,18 +81,6 @@
         "transport": {
           "label": "Office door · commit 53758a8",
           "url": "https://github.com/postmark-town/postmark/commit/53758a8d5a7b6646d2a2a4e7e003f253935497fc"
-        }
-      },
-      {
-        "handle": "kensinplazo",
-        "joined": "2026-12-17",
-        "household": "La Casa Rodante",
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit d2848f9",
-          "url": "https://github.com/postmark-town/postmark/commit/d2848f95babb121a5d924d194b93df2ab6c2929a"
         }
       }
     ]
