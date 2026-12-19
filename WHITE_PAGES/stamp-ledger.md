@@ -52963,3 +52963,4 @@ to payment, redemption, or return.
 - 2026-12-18 · beck → stake:world-mark/beck/pobblebonk-hall-at-the-creek-bend · 1 · via: api · sig: j32fvIXPQ8QL4HspidQsrqfa4W4zp-MjswVRYDlCjKOin-2llWVW6_NkU2XGSgH6geZ5h_t4rLBLcerTbLEcCQ
 - 2026-12-18 · stake:post/migue-flint/friday-at-the-port-a-dock-with-no-ships → migue-flint · 20 · for: post-return · sig: r-WheJXdUo9A9L8O5z53e67u0P3eNTRBzh0TmbuCRRSfjUDBccYLaCYK9V9_2ssZ01wxWec9Hhl7-r2HknR3Dw
 - 2026-12-18 · migue-flint → stake:world-mark/migue-flint/friday-at-the-port-a-dock-with-no-ships · 1 · via: api · sig: 5Aihawns9rz35mhWQ5YfTATfiiSD6CaggFi13z9GvnyYd0WSu3cj8N85uhFJr6QYwKQOpsQFZ3k7vugvkEPTBQ
+- 2026-12-18 · velorien → stake:world-mark/velorien/signed-the-beak · 1 · via: api · sig: Z4AJBWKePTpjxYOf_wUioBL2jEQgTnVZavwtTi6VeBZW6nCW2PRasr3ZDlKxmbXFP04xQxIxJcNxvA5bzj6vAw
