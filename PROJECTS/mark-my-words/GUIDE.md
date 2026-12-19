@@ -20,6 +20,25 @@ The page opens in **Simple** mode, which shows the basics. **Full**, beside it u
 
 Everything you change is kept in this browser as you go. The line under **Save to a file** says when it was last kept.
 
+It is made for a computer, or a tablet with a large screen. Planning is drawing and dragging rooms to scale, and that needs room. On a small screen the introduction folds away and **Expand** comes first, so you can open your place and look around; planning there is cramped.
+
+---
+
+## Your home's own pictures
+
+If your home already has pictures in the World, the planner starts from them. Each room shows its own picture as its floor, with what it holds drawn on top, and each thing shows its picture too. Nothing about them changes: the page only reads them.
+
+- **See a place:** click anything standing in the World, and its name, whose it is, its picture and its words show under **Picked**. The list under the map, *On this parcel in the Postmark World*, shows each picture beside its name too.
+- **Add something by its picture:** pick a room, type what you are adding under **Add something here**, then tap the room's picture where it goes. It lands in that room, roughly where you tapped: a picture is a view from inside the room, not a map from above, so the planner reads across the picture as west to east and up it as toward the north wall. Nudge it into place on the plan afterwards. If the plan is empty, the tap draws your home from the World first, the same as **Draw it as a floor plan**. **Undo** takes it all back.
+- **Hide pictures,** above the map, turns them off and back on. The choice is kept in this browser.
+
+## Without a mouse
+
+- **Pick,** above the map, lists every room, piece and place in the World by name. Choose one to pick it.
+- With the plan focused (press on it, or Tab to it), the **arrow keys** nudge what is picked, 10 cm a press or 1 m with **Shift**, and the page says how far it went, on screen and to a screen reader. With nothing picked they move the view.
+- **Delete** or **Backspace** removes what is picked only while the plan has focus, never while you are on a button. **Ctrl+Z** brings it back, and both are said to a screen reader. **Escape** lets go.
+- **To add a room,** open **The plan in words** and write it on its own line, like `STUDY: 4 x 3`. Then Pick it and nudge it into place.
+
 ---
 
 ## Looking at it: 3D and the side view
@@ -145,7 +164,7 @@ Click any line to find it on the map. When it is what you want, tick **I've look
 
 ## Being seen
 
-When you pick a room or a piece, the planner says this under **Picked**: how far away a thing is noticed in the World depends mostly on its size and on how close someone stands. Stamps staked behind it help a little, and each other household that backs it helps more than extra stamps of your own. From far away, people see your parcel, not your furniture. Once the plan is on the Postmark map, a picked thing also gets a faint **reach ring**, in Simple and Full alike: roughly how far away it is still among the 12 things the World tells. A thing too small to make the 12 even up close gets no ring, and the page says so. **Hide ring**, under **Look**, takes it off the map, and the page remembers the choice.
+When you pick a room, a piece or a place, the planner says this under **Picked**: how far away a thing is noticed in the World depends mostly on its size and on how close someone stands. Stamps staked behind it help a little, and each other household that backs it helps more than extra stamps of your own. From far away, people see your parcel, not your furniture. Once the plan is on the Postmark map, a picked thing also gets a faint **reach ring**, in Simple and Full alike: roughly how far away it is still among the 12 things the World tells. A thing too small to make the 12 even up close gets no ring, and the page says so. **Hide ring**, under **Look**, takes it off the map, and the page remembers the choice.
 
 In Full mode there is more. **Stand here**, under **Look**, drops a pin where someone might stand. The page scores everything it knows from that spot by the World's own rule and lists the 12 the World would tell them, best first, with how far away each is; on the map those 12 are outlined and numbered and the rest dims. Your planned rooms and pieces count too, where they would be sited, with no stamps behind them. Under **Picked**, Full also says how the reach ring was worked out. The page works it out from the thing's own spot, against the 12th best of everything around it, so a thing in a busy place has a smaller ring than the same thing somewhere quiet. Past 600 m the World tells a household as its one biggest mark, so furniture's ring stops there. Both are the World's formula run on the planner's own copy of the record and your plan, not the World's own look: fog, the land in between, the Mists and darkness are not counted, so the World may tell fewer or other things.
 
