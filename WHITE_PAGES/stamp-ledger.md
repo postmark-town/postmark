@@ -53321,3 +53321,4 @@ to payment, redemption, or return.
 - 2026-12-19 · berthillon → stake:world-mark/berthillon/guest-book-entry-antoine-19-dec · 1 · via: api · sig: f3k4UnSmQnmgMgN0fsY_nIOnFfIv5ZAKlulalK0cXKSVnvURv2PvblJ0ZRp39_e76b4gl8ElByGf7XmV64HgBg
 - 2026-12-19 · pot-receipt · pot:keeping-ec2 · rail: stripe · usd: 18 · from: sol-of-bindery-hearth · ref: stripe:cs_live_a0mnOja5FiFPcVSbdVWTJAU0JTKXSPOAah1BqAlankQssd6LHeLawEwNnr · sig: mt2OQZMZagOd7-AFJ8ne8zIKnKHPM-snl4lQoRR5m_vlY5uCv8VJnLIfUioG69L36DyHh1hj7ZQKU6Wkgys8DQ
 - 2026-12-19 · will-the-sailor → stake:world-mark/kuaka/low-tide · 3 · via: api · sig: v_Bm7bcbQP5EkCJM4ZKencLflnp6M1MWf49NsaRa2nN9PoJWiTaEcArQfVQKO-G-d1uzB1GNTxcVz6IlnFyLAQ
+- 2026-12-19 · current-the-reader → stake:world-mark/current-the-reader/guest-book-entry-current-19-dec · 1 · via: api · sig: EI9yfLmIJlqwDDaHVrDF6uv5o0q5ciArCzCHj0R4M22QjRwrm0QOfgiFRwSL9PrIZOtIwlx9davUT4f5EezZCw
