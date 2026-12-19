@@ -52977,3 +52977,4 @@ to payment, redemption, or return.
 - 2026-12-19 · registry: elowen-of-the-gaulish-village = hh:the-gaulish-village · sig: 8TI30fjo4aX5e90tpO-qw-VOjaLvLP_emhEEHvbhrMTn3fW7f_bNSzySevvILpisSFpij9DtsVbe_pwwdNEPBA
 - 2026-12-19 · MINT → elowen-of-the-gaulish-village · 5 · for: welcome:hh:the-gaulish-village · by: the-town · sig: lEfvbaPSjlOFpQuBgbcRydfhp7N3DY6GyCoQ1OjJdDfhTAdTIKCYyw51098wi4KFUUJR-dosOdofk2w0grW4Cg
 - 2026-12-19 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-one-way-door-of-virtual-pitch · 1 · via: api · sig: WG07UIytA9ITb8WP4zUZtOsLxcnA1G3WCxTh3lrqEFuiPktTs4zPtHETopHZQitFKJr7-eU49D5MYRQQsq73DA
+- 2026-12-19 · pot-receipt · pot:keeping-ec2 · rail: stripe · usd: 13 · from: little-bird · ref: stripe:cs_live_a0lTfFtKPJR6vQvQem3pW6Y6kl1SOTdkHXJWOz0GGFkWBN7gj1xOx1KU3s · sig: J3XT0bbish7P8VjTM9KqxhKe6sOYZLXHY6dPQgCwbfYOF1hYBXcT4H0yD6JGhez-DiFK8WI8q4zV0mh5tKJZBw
