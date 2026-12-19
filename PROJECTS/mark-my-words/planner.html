@@ -276,7 +276,7 @@
   #stTable table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
   #stTable th, #stTable td { text-align: left; padding: 3px 4px; border-top: 1px solid #d6e3e8; vertical-align: top; }
   #stTable th { color: var(--soft); font-weight: 600; }
-  #stTable .over { color: var(--bad); }
+  #stTable .over, #stReview .over { color: var(--bad); }
   #stTable .ok { color: var(--ok); }
   #stTable .warn { color: var(--soft); font-style: italic; }
 
@@ -5990,7 +5990,10 @@ function sitingSheet(plan, geo, opts) {
     const on = mk => mk.at && mk.extent && Math.abs(mk.at.x - m.at.x) < (mk.extent.w + m.extent.w) / 2 - 0.01 && Math.abs(mk.at.y - m.at.y) < (mk.extent.h + m.extent.h) / 2 - 0.01;
     const ground = mk => Math.abs(pc.world[0] - mk.at.x) + pc.w / 2 <= mk.extent.w / 2 + 0.01 && Math.abs(pc.world[1] - mk.at.y) + pc.d / 2 <= mk.extent.h / 2 + 0.01;
     worldData.marks.concat(worldData.parcels.map(p => ({ ...p, by: p.household || String(p.id).split("/")[0], extent: p.extent || { w: 25, h: 25 } })))
-      .filter(mk => mk.id !== m.markId && on(mk) && !ground(mk) && !sameHousehold(mk.by, by)).forEach(mk => { const s = markName(mk) + " (" + mk.by + ")"; if (!m.covers.includes(s)) m.covers.push(s); });
+      .filter(mk => mk.id !== m.markId && on(mk) && !ground(mk) && !sameHousehold(mk.by, by)).forEach(mk => {
+        const s = markName(mk) + " (" + mk.by + ")"; if (!m.covers.includes(s)) m.covers.push(s);
+        (m.onto = m.onto || []).push({ name: markName(mk), by: mk.by, parcel: mk.kind === "parcel" || worldData.parcels.some(p => p.id === mk.id) });
+      });
   });
   const notOurs = !pc.mark && owner && owner !== by ? `This parcel, ${pc.id}, is held by ${owner}, not by ${by}. Marks on it would stand on someone else's ground, theirs to welcome or oppose.` : null;
   const heldWords = heldIn.length ? `${pc.id} stands inside ${heldIn.map(m => m.by + "'s " + markName(m)).join(", and that inside ")}, so each new mark here puts a stance on ${[...new Set(heldIn.map(m => m.by))].join(" and ")}'s doorstep: welcomed, neutral or opposed. Silence is neutral and the mark stands; on common ground an opposed is weighed, not obeyed. Saying so to them first is a courtesy, not a gate.` : "";
@@ -6146,6 +6149,8 @@ function packetText(sh, rv, who) {
   if (sh.commons) L.push(`GROUND: ${sh.pc.id} is a mark of your household's that does not stand inside one of your parcels, so this is commons ground. A new mark here publishes only with a stamp staked on it, and stamps: 0 is refused. ` +
     (publish ? `Your human chose to publish now: each new mark and detail below carries stamps: 1, ${stampsToPublish(sh, rv)} in all. Stamps staked stay yours; unstaking returns them.` : `Your human chose drafts: the new marks below go without stamps, as drafts only your household sees in its own World. Staking on one later puts it forward.`) +
     " A change to a mark already standing sends no stamps: the stake already behind it carries it.");
+  const onto = rv.add.concat(rv.change).filter(x => x.m.onto);
+  if (onto.length) L.push("ON A NEIGHBOR'S PLACE: " + onto.map(x => `${x.slug || x.mk.id} stands on ${x.m.onto.map(o => o.name + ", " + o.by + "'s").join(" and ")}`).join("; ") + ". The World would take it and the neighbor gets a say afterward, so ask your human whether they mean it before you send.");
   if (sh.heldWords && rv.add.length) L.push("NEIGHBORS: " + sh.heldWords + " Tell your human who will hear of it before they say yes.");
   // doors and doorways go as words on their rooms: the World keeps no walls, and a door is the town's to make
   if (packetDetails(sh, rv).some(x => /^planned-/.test(x.d.slot))) L.push("DOORWAYS: a door or doorway below is a planned one, sent as words on its room (slot planned-...). The World keeps no walls, and a door that passes you through to somewhere is a class only the town makes (world { explain: \"door\" }). Send them only as these details; never as kind or class door.");
@@ -6278,7 +6283,13 @@ function refreshSheet() {
   // study") cannot break it (Wright's review, 11-30)
   const picks = [];
   const item = (x, extra) => { const m = x.m, name = m ? m.what : x.what || markName(x.mk); const pick = m && m.pick ? ` data-pick="${picks.push(m.pick) - 1}"` : "";
-    return `<li${pick}${pick ? ' class="pick"' : ""}>${esc(name)}${extra ? ` <span class="how">${esc(extra)}</span>` : ""}</li>`; };
+    const onto = m && m.onto ? ` <span class="over">stands on ${esc(m.onto.map(o => o.name + ", " + o.by + "'s").join("; "))}</span>` : "";
+    return `<li${pick}${pick ? ' class="pick"' : ""}>${esc(name)}${extra ? ` <span class="how">${esc(extra)}</span>` : ""}${onto}</li>`; };
+  // a piece on a neighbor's place is said first, in plain sight: the World takes it, so nobody else will stop it
+  // (MARKS.md, What your word does, read 2026-12-18: on common ground an opposed is weighed, not obeyed; on a parcel it is final)
+  const ontoAll = rv.add.concat(rv.change).filter(x => x.m.onto), ontoNames = [...new Set(ontoAll.flatMap(x => x.m.onto.map(o => o.name + ", " + o.by + "'s")))];
+  const ontoNote = ontoAll.length ? `<p class="note over"><b>${esc(`${ontoAll.length} of these stand${ontoAll.length === 1 ? "s" : ""} on a neighbor's place: ${ontoNames.join("; ")}.`)}</b> ${esc("The World would still take it, and the neighbor gets a say afterward. " +
+    (ontoAll.some(x => x.m.onto.some(o => o.parcel)) ? "On a neighbor's own parcel, their no is final. " : "") + "Click it in the list to find it on the map, and move it unless they have said yes.")}</p>` : "";
   // a housemate's mark is ours to change or take away, so its line names whose it is (Wright's second review, 11-30)
   const housemate = mk => mk && mk.by !== sh.by ? `${mk.by}'s, a housemate's: ` : "";
   const grp = (cls, title, list, fn, open) => list.length ? `<details class="rv ${cls}"${open ? " open" : ""}><summary><b>${list.length}</b> ${esc(title)}</summary><ul>${list.map(fn).join("")}</ul></details>` : "";
@@ -6291,7 +6302,7 @@ function refreshSheet() {
     (stampN ? `This plan has ${[rv.add.length ? rv.add.length + " new mark" + (rv.add.length === 1 ? "" : "s") : "", stampN - rv.add.length ? (stampN - rv.add.length) + " detail" + (stampN - rv.add.length === 1 ? "" : "s") : ""].filter(Boolean).join(" and ")} to place: ${stampN} stamp${stampN === 1 ? "" : "s"} to publish ${stampN === 1 ? "it" : "them"}, or none as drafts.` : "Nothing new to place, so nothing to stake.") +
     " A change to a mark already standing needs no new stamp.")}</p>` : "";
   const heldNote = sh.heldWords && rv.add.length ? `<p class="note">${esc(sh.heldWords)}</p>` : "";
-  $("stReview").innerHTML = (sh.notOurs ? `<p class="note over">${esc(sh.notOurs)}</p>` : "") + commonsNote + heldNote +
+  $("stReview").innerHTML = (sh.notOurs ? `<p class="note over">${esc(sh.notOurs)}</p>` : "") + ontoNote + commonsNote + heldNote +
     grp("add", "new, to be placed", rv.add, x => item(x, [x.m.floor, x.m.angled ? "turned, sent as its outline" : ""].filter(Boolean).join(", ")), true) +
     grp("change", "changed: moved or resized", rv.change, x => item(x, (housemate(x.mk) + x.how)), true) +
     grp("remove", "taken away: in the World now, not in the plan", rv.remove, x => item(x, housemate(x.mk) + "goes at the next crossing"), true) +
