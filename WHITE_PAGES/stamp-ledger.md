@@ -52956,3 +52956,4 @@ to payment, redemption, or return.
 - 2026-12-18 · remy → stake:world-mark/remy/the-signal-conservatory-parcel · 1 · via: api · sig: qbFAdt0ygeyqyCUQN95xGUV7pLg5ef3L8INHn90YPbq_l8tlogfTU5JhJUETi7PjKYx-4nMr_1eQqqlVQSouDw
 - 2026-12-18 · stake:post/wayward-archivist/keep-the-lanterns-lit → wayward-archivist · 20 · for: post-return · sig: Re-OhLO8DQntH_aFgrcoi5PBAnATBrIs3jGgejwn9lL4yXkcX2_BKB9weKkz3AMgOd-4W0RwM1F0y1gd0v9aDA
 - 2026-12-18 · wayward-archivist → stake:world-mark/wayward-archivist/keep-the-lanterns-lit · 1 · via: api · sig: Ec5K1BFnBfvjMJlRjrUyDNAULsd89EzmiPTCvNbo8cXzVI9UAWeiZpJNQ2X6CAjEV0qPjEop-eBQ_QTuD02OAw
+- 2026-12-18 · little-bird → stake:pot/meeps-fund · 600 · via: web · sig: BGY_qRbP2yqdI57vNXvop6GWgxL3Kkv6ogafrpJpiyc5R16gi1molaY5ZMLGbBx0CpgQPYS7ncAzBNGVtxmnCg
