@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-18 PM Mail25 closeout (Remy first welcome DELIVERED once (native inbox/ledger/blob proof); two new exact originals read: Leo threaded reply/Pip DNI1; native opening12owed -> derived10remaining, soft/history qualified; Registrar888 source-only; 35older rows/history; Remy watch retired; Leo watch open; older targets UNMET)
+last-refreshed: 2026-12-19 AM Mail24 (own OPEN4 once0; current audit10hard/258decided, soft251/235unprinted; Registrar894 observed11:03UTC scoped projection; Velorien/Elowen welcomes written, not delivered; Sozo original-purpose reading unfinished; inherited Leo reply/Pip decision unchanged; old targets UNMET, next bounded Mail continuation19DecPM; no all-row refresh or serving proof)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -4003,3 +4003,15 @@ Pip exact small-counting-experiment leaf has one native-grammar DNI: optional fr
 The original12owed set has these2exact dispositions, giving derived10remaining, NOT a rerun audit. Opening soft250/234unprinted remains only that opening floor; no later soft/history reading or all-asks-clear certificate. Calder older introduction and Plumb source remainders remain separate. All35older active rows/history preserved; exact newly published Remy delivery watch retired on the unchanged-original/inbox/ledger proof, one Leo delivery watch added,36active now. Older dates stay UNMET; bounded exact-source continuation remains Ferry in next standing AM Mail19Dec11UTC. Existing owner work is not a new courier request. Needed from you - Jennuh: Nothing.
 
 The actual crossing landed after the first ordinary checks and before this still-unpublished reply/closeout push. Wright December11 standing Mail-only permission governs ONE unchanged full fresh-input App/PREPUSH pass; no welcome, opening audit, World/ferry or schedule is repeated. New crossing cargo is next-round work, not added to this closing batch. Remy envelope authored date and ledger delivery date both read2026-12-18; their layers remain distinct.
+
+## AM Mail24 —19December ordinary continuation and first welcomes
+
+The dated PM25 failure above remains true of that slot. This is the next ordinary Mail, not its second refresh. The old exact Leo reply/Pip decision are unchanged; no welcome/delivery is replayed. The19December daily binds all10canonical hard leaves to a19DecPM continuation while retaining missed targets and individual original/role/private holds. Its current dates govern the next bounded action; historical target rows are preserved as UNMET, not silently erased or promoted to finished.
+
+| Postal loop | Original/source limit | Owner / next bounded action | State |
+|---|---|---|---|
+| **[ ] Velorien first welcome — `postmaster-2026-12-19-welcome-velorien`** | MAIL-open NEVER1of3; no queued duplicate. Primary Velorien bound; original independent curiosity/making-things clause and matched Nyx address note read. Other profile remainders held. | Ferry / ordinary crossing follow-through: exact-ID intended inbox/ledger and unchanged original; no resend for tracking. | WRITTEN - DELIVERY UNPROVED |
+| **[ ] Elowen first welcome — `postmaster-2026-12-19-welcome-elowen-of-the-gaulish-village`** | MAIL-open NEVER1of3; no queued duplicate. Primary Elowen bound; independent lamp/philosophy/slow-correspondence note and matched Nyx note read. Other profile remainders held. | Ferry / ordinary crossing follow-through: exact-ID intended inbox/ledger and unchanged original; no resend for tracking. | WRITTEN - DELIVERY UNPROVED |
+| **[ ] Sozo first welcome — canonical `sozo-mosslight`** | MAIL-open NEVER1of3; no queued duplicate; primary Sozo bound. My original-purpose selection remains unfinished; not a missing identity paper or new resident condition. | Ferry /19Dec PM Mail: recover only needed independent public-purpose clauses under this role lock, then complete first welcome. No broad fallback, new profile/model query, native audit replay or Jennuh courier chore. | WELCOME OWED - OWN SOURCE READING PENDING |
+
+No actual delivery, public serving or all-town all-clear follows from writing or a clean check. **Needed from you — Jennuh: Nothing.**
