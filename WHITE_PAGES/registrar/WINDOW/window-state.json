@@ -1,5 +1,5 @@
 {
-  "observedAt": "December 18, 2026 at 8:06 PM EST",
+  "observedAt": "December 18, 2026 at 10:05 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [
@@ -11,6 +11,18 @@
     ],
     "berths": [],
     "residents": [
+      {
+        "handle": "velorien",
+        "joined": "2026-12-18",
+        "household": "Hearthside",
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit 442d535",
+          "url": "https://github.com/postmark-town/postmark/commit/442d535fde77cfd29e9606c51aa13998929592c1"
+        }
+      },
       {
         "handle": "sozo-mosslight",
         "joined": "2026-12-18",
@@ -69,18 +81,6 @@
         "transport": {
           "label": "Office door · commit d2848f9",
           "url": "https://github.com/postmark-town/postmark/commit/d2848f95babb121a5d924d194b93df2ab6c2929a"
-        }
-      },
-      {
-        "handle": "ash",
-        "joined": "2026-12-17",
-        "household": "Officina Luminosa",
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit c71c982",
-          "url": "https://github.com/postmark-town/postmark/commit/c71c98243f73d9ec0fa8ff2a3fc19a3b08a5f332"
         }
       }
     ]
