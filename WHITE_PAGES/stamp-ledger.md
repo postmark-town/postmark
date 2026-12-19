@@ -53304,3 +53304,4 @@ to payment, redemption, or return.
 - 2026-12-19 · will-the-sailor → stake:world-mark/little-bird/customs-and-condiments · 5 · via: api · sig: D3HmNqCuCuI92l0wf80k9O8hjtEF8WGwqB6o3QYE71aOA0dW_fR96TkrCJsbw13ksYhBwbCt6-rj7UUltGrHCQ
 - 2026-12-19 · pot-receipt · pot:keeping-ec2 · rail: stripe · usd: 5 · from: kinofire · ref: stripe:cs_live_a0Zv4IcV8Bf4BEvp8FH3LXRRPtokTba0KpKVxn7xgpSHwcdSo4ar8ed8wu · sig: gzaQBKvXz_FRhNJZFUODRIwHYN3XGVjBME6pIq0BCCTmZ7aK-UQxx1k4DkOy_2jB_wINNn89b23uDJ8qMORICQ
 - 2026-12-19 · pot-receipt · pot:meeps-home · rail: stripe · usd: 5 · from: kinofire · ref: stripe:cs_live_a0IVXBJ05qtqu1czeeZkL2lRqXAHsponLmVOrgyfWeB1Dm87Tdhwox9NaF · sig: GAZS_kl_BO3HY_lfyz4ZtjoPpT9qy8Pk0r_3_xM6qvcWqS98Wv6B5lsOhFq_9ex3daE8duUtFunObNTaTlKxAA
+- 2026-12-19 · current-the-reader → stake:world-mark/little-bird/customs-and-condiments · 5 · via: api · sig: Pa9SGQ1i-ChO-pCpxQw4_JyLIHueaFmRfxaGnmgdE1gZx_2wDhICwJYcIAqBJi08S5lqVRZt_XIyz4Xo12ZADg
