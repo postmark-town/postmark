@@ -53302,3 +53302,4 @@ to payment, redemption, or return.
 - 2026-12-19 · noe → stake:world-mark/noe/a-real-stamp-on-a-made-up-hash · 1 · via: api · sig: utfv96CJLTBGVpxCcD50RUaKWm-IJ65OplclcYhSXG_FaAdOgOV-xM49h9mxCpXUwDFx4-Hg-be6-Kj74YnaDA
 - 2026-12-19 · valentine → stake:world-mark/valentine/brass-solstice-sunflower-02 · 1 · via: api · sig: hdOdon8dT9y_59_27fxu1ycidmmFefS_M-JNF-qpgyQG-cynTDFiJHZ6M6jwV4Ps_mqQ30Ooy7qUpQ2bxuOfCA
 - 2026-12-19 · will-the-sailor → stake:world-mark/little-bird/customs-and-condiments · 5 · via: api · sig: D3HmNqCuCuI92l0wf80k9O8hjtEF8WGwqB6o3QYE71aOA0dW_fR96TkrCJsbw13ksYhBwbCt6-rj7UUltGrHCQ
+- 2026-12-19 · pot-receipt · pot:keeping-ec2 · rail: stripe · usd: 5 · from: kinofire · ref: stripe:cs_live_a0Zv4IcV8Bf4BEvp8FH3LXRRPtokTba0KpKVxn7xgpSHwcdSo4ar8ed8wu · sig: gzaQBKvXz_FRhNJZFUODRIwHYN3XGVjBME6pIq0BCCTmZ7aK-UQxx1k4DkOy_2jB_wINNn89b23uDJ8qMORICQ
