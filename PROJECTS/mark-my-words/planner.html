@@ -576,6 +576,7 @@
           <li><code>- color: #3a7bd5</code> or a plain color name like <code>navy</code> paints the piece. Other words, like <code>dusty rose linen</code>, stay words for the picture prompt. In a prompt, a hex code is written as its nearest color word.</li>
           <li>When the PARCEL line has its <code>[world x, y]</code>, a piece can stand at an exact spot in the World: <code>- lamp: [world 427.5, 2801]</code> puts the lamp's middle there. In the World, x grows to the east and y grows to the south, in meters.</li>
           <li><code>OUTSIDE:</code> (or <code>GARDEN:</code>, <code>YARD:</code>) with no size is all the ground around the house: the parcel, or 3 m round the house when there is no parcel. It has no walls. Its pieces go <code>along the south fence</code>, in a corner, or by a room: <code>- pond: just east of the bedroom</code>, <code>- magnolia: south of the house</code>. With a size, <code>GARDEN: south, 10 x 4</code> is a patch of its own. Dropping something from the Outdoors shelf on bare ground starts it.</li>
+          <li>On a mark's own page, <code>AROUND:</code> is the ground round the mark, 12 m out on every side. What stands in it stands beside the mark: <code>- moai statue: [1 x 1] [at 8, 12]</code>, measured from that ground's northwest corner. Click or drop a piece beside the mark and the page writes it for you.</li>
           <li>Every answer from your agent, whatever it was asked, goes into the one paste box: Paste what my agent said, under Work with my agent. The other drawers' Open the paste box buttons take you there.</li>
           <li>Write the picture prompt, under Make a picture, turns the plan into a prompt for any image tool: the whole place, the outside, or one room, in a style you pick. The picture is seen from the front, so north becomes the back and west the left. Notes for the run sit under it, for checking what comes back. Copy the prompt recipe for my agent copies the plan, the recipe and the page's draft for your agent.</li>
           <li>Put it on Postmark goes in three steps. 1. Find our parcel looks it up in the World and puts the plan on it. 2. Read what stands there, through my agent, writes your agent a message: which reads to make at the World's door, and the lines to answer in. Its answer goes into the one paste box; the page shows what was read, then lays the real ground, what is near and what already stands there under your rooms, without changing a room.</li>
@@ -1191,7 +1192,10 @@ function parseParcel(seg, L, plan) {
   return pc;
 }
 
-const OUTDOOR_RE = /^(OUTSIDE|OUTDOORS|GARDEN|THE GARDEN|BACK GARDEN|FRONT GARDEN|YARD|BACKYARD|BACK YARD|FRONT YARD|GROUNDS|THE GROUNDS|LAWN)$/;
+// AROUND is for a mark's own page: the ground round it, AROUND_M out on every side, so a statue can stand beside a
+// shack. OUTSIDE on a mark's page stays the ground inside its outline, as plans already saved have it.
+const AROUND_M = 12;
+const OUTDOOR_RE = /^(AROUND|OUTSIDE|OUTDOORS|GARDEN|THE GARDEN|BACK GARDEN|FRONT GARDEN|YARD|BACKYARD|BACK YARD|FRONT YARD|GROUNDS|THE GROUNDS|LAWN)$/;
 function parseRoom(seg, L, plan) {
   const idx = seg.indexOf(":");
   const name = seg.slice(0, idx).trim();
@@ -1218,7 +1222,7 @@ function parseRoom(seg, L, plan) {
   room.outdoor = OUTDOOR_RE.test(name);
   if (room.outdoor) {
     if (room.at) { room.exact = true; return room; }
-    if (!room.size || room.size.w == null) { room.whole = true; return room; }
+    if (!room.size || room.size.w == null || name === "AROUND") { room.whole = true; room.around = name === "AROUND"; return room; }
     room.zone = findCompass(rest) || (/\b(center|centre|middle)\b/i.test(rest) ? "c" : "s");
     return room;
   }
@@ -1494,7 +1498,11 @@ function layout(plan) {
         r.w = r.size && r.size.w != null ? r.size.w : 3; r.d = r.size && r.size.d != null ? r.size.d : 3;
         r.x = r.at[0] * U; r.y = r.at[1] * U;
         L.msgs.push(r.name + ": outdoors, " + fmtBoth(r.w, r.d, U) + ", placed exactly.");
+      } else if (r.around && pc && pc.mark) {
+        r.x = pc.x - AROUND_M; r.y = pc.y - AROUND_M; r.w = pc.w + AROUND_M * 2; r.d = pc.d + AROUND_M * 2;
+        L.msgs.push(r.name + ": the ground around the mark, " + AROUND_M + " m out on every side. What stands here stands beside the mark, not in it.");
       } else if (r.whole) {
+        r.around = false;   // with no mark to go round, it is the ground outside like any other
         r.x = fr.x; r.y = fr.y; r.w = fr.w; r.d = fr.d;
         L.msgs.push(r.name + ": " + (pc ? "the parcel's open ground around the house" : "the ground around the house, 3 m out on every side, since there is no parcel") + ". Outdoors has no walls.");
       } else {
@@ -4544,8 +4552,15 @@ function worldAsPlanText() {
   return out.join("\n");
 }
 function drawWorldAsPlan() {
-  const t = worldAsPlanText();
+  let t = worldAsPlanText();
   if (!t) return;
+  // what was planned around the mark is not in the mark, so drawing its inside keeps it
+  const now = src.value.split("\n"), a = now.findIndex(l => /^\s*AROUND\s*:/i.test(l));
+  if (a >= 0) {
+    let z = a + 1; while (z < now.length && /^\s*[-*•]/.test(now[z])) z++;
+    const out = t.split("\n"), g = out.findIndex(l => /^Guesses:/.test(l));
+    out.splice(g >= 0 ? g : out.length, 0, ...now.slice(a, z), ""); t = out.join("\n");
+  }
   pushUndo(src.value); src.value = t; remember(src.value);
   sel = null; selPiece = null; group.clear(); run();
   sayDone("Drawn as a floor plan from the World's record, in the text, where it can be changed.");
@@ -5851,8 +5866,9 @@ function sitingSheet(plan, geo, opts) {
   // parcels; any other ground is commons, where a new mark publishes only with a stamp staked on it, and stamps: 0 is
   // refused (the leave-mark card, read 2026-12-06). A mark's page is the household's own ground only when the mark
   // stands wholly inside one of its parcels; Lucien's shop stands in Rei's gardens, so siting in it is commons.
-  const commons = !!pc.mark && !(worldData && worldData.parcels.some(p => p.at && sameHousehold(p.household || String(p.id).split("/")[0], by) &&
-    Math.abs(pc.world[0] - p.at.x) + pc.w / 2 <= 12.5 + 0.01 && Math.abs(pc.world[1] - p.at.y) + pc.d / 2 <= 12.5 + 0.01));
+  const ownParcel = (x, y, w, d) => !!worldData && worldData.parcels.some(p => p.at && sameHousehold(p.household || String(p.id).split("/")[0], by) &&
+    Math.abs(x - p.at.x) + w / 2 <= 12.5 + 0.01 && Math.abs(y - p.at.y) + d / 2 <= 12.5 + 0.01);
+  const commons = !!pc.mark && !ownParcel(pc.world[0], pc.world[1], pc.w, pc.d);
   // Whose older marks the ground stands in. Each new mark overlapping another household's older one puts a stance on
   // that household's doorstep, welcomed, neutral or opposed; silence is neutral and the mark stands, and on common
   // ground an opposed is weighed, not obeyed. Asking first is a courtesy and not a gate. (Wright's answers to Lucien,
@@ -5935,7 +5951,7 @@ function sitingSheet(plan, geo, opts) {
         .replace(/^(middle of the room|center|centre|middle)$/i, "in the middle");
       const onIt = p.contents.length ? ", with " + listWords(p.contents) + " on it" : "";
       const verb = /^(pond|path|flowers|rug)$/.test(it.kind) ? "lies" : "stands";
-      const lead = `${cap(noun)} ${verb} ${inIt}, ${where}`;
+      const lead = r.around && /^within /.test(where) ? `${cap(noun)} ${verb} ${where}` : `${cap(noun)} ${verb} ${inIt}, ${where}`;
       let body = lead + onIt + ".";
       const details = [];
       const SAY = { color: v => (/^#/.test(v) ? `Its color is ${colorWord(v)} (${v}).` : `Its color is ${v}.`), "made of": v => `It is made of ${v}.`, kind: v => `It is ${/^(a|an|the)\s/i.test(v) ? v : aOrAn(v) + " " + v}.`, shape: v => `It is ${v} in shape.` };
@@ -5952,10 +5968,16 @@ function sitingSheet(plan, geo, opts) {
       const ring = (() => { const cx = x + it.bw / 2, cy = y + it.bd / 2, hw = it.w / 2, hd = it.d / 2, t = it.angle * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
         const r3 = n => Math.round(n * 1000) / 1000;   // to the millimeter, so the World reads back the size it was given
         return [[-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]].map(([u, v]) => { const q = xyOf(cx + u * c - v * s, cy + u * s + v * c); return [r3(q.x), r3(q.y)]; }); })();
+      // beside a mark that stands on the household's own parcel, a piece past the parcel's fence is on commons ground and
+      // needs a stamp, while this list goes free; so it is named and left out rather than sent to be refused
+      if (r.around && !commons) {
+        const q = at(x + it.bw / 2, y + it.bd / 2);
+        if (!ownParcel(q.x, q.y, it.bw, it.bd)) { skipped.push(`${p.name}, ${where}: past your parcel's fence, on commons ground, where a mark needs a stamp. Move it inside the fence to send it with these`); return; }
+      }
       // a piece's id is its own name and nothing else, so it still reads right after its resident moves it to another room
       // (asked for, 2026-11-29); two of the same name take -2, -3, in the plan and against the World
       marks.push({ what: (p.quoted ? '"' + p.name + '"' : p.name) + ", " + inIt, slug: slugOf(p.name), kind: "thing",
-        at: at(x + it.bw / 2, y + it.bd / 2), extent: { w: r2(it.bw), h: r2(it.bd) }, body: clip150(body), inside: insideFence(x, y, it.bw, it.bd), details,
+        at: at(x + it.bw / 2, y + it.bd / 2), extent: { w: r2(it.bw), h: r2(it.bd) }, body: clip150(body), inside: insideFence(x, y, it.bw, it.bd), beside: !!r.around, details,
         angled: a % 90 !== 0, ring, guessed: it.guessed, floor: pWord, markId: p.markId || null, pick: { piece: p.line.n - 1 } });
     });
     (r.unplaced || []).forEach(u => skipped.push(`${u.name}, in the ${r.whole ? "ground outside" : r.name.toLowerCase()}: no exact place on the plan yet, so nothing to site`));
@@ -5963,6 +5985,13 @@ function sitingSheet(plan, geo, opts) {
   (plan.things || []).filter(t => t.placed && !t.home).forEach(t => skipped.push(`${t.name}: already stands in the World, so it is left as it is`));
   // every footprint is checked against what already stands, by the same box the World uses
   marks.forEach(m => { m.covers = covers(...(() => { const c = plan.parcel; const x = c.x + c.w / 2 + (m.at.x - c.world[0]) - m.extent.w / 2, y = c.y + c.d / 2 + (m.at.y - c.world[1]) - m.extent.h / 2; return [x, y, m.extent.w, m.extent.h]; })()); });
+  // beside a mark, a neighbor's place can be underfoot, so it is named too; the wide ground the whole page lies on is not
+  if (worldData) marks.filter(m => m.beside).forEach(m => {
+    const on = mk => mk.at && mk.extent && Math.abs(mk.at.x - m.at.x) < (mk.extent.w + m.extent.w) / 2 - 0.01 && Math.abs(mk.at.y - m.at.y) < (mk.extent.h + m.extent.h) / 2 - 0.01;
+    const ground = mk => Math.abs(pc.world[0] - mk.at.x) + pc.w / 2 <= mk.extent.w / 2 + 0.01 && Math.abs(pc.world[1] - mk.at.y) + pc.d / 2 <= mk.extent.h / 2 + 0.01;
+    worldData.marks.concat(worldData.parcels.map(p => ({ ...p, by: p.household || String(p.id).split("/")[0], extent: p.extent || { w: 25, h: 25 } })))
+      .filter(mk => mk.id !== m.markId && on(mk) && !ground(mk) && !sameHousehold(mk.by, by)).forEach(mk => { const s = markName(mk) + " (" + mk.by + ")"; if (!m.covers.includes(s)) m.covers.push(s); });
+  });
   const notOurs = !pc.mark && owner && owner !== by ? `This parcel, ${pc.id}, is held by ${owner}, not by ${by}. Marks on it would stand on someone else's ground, theirs to welcome or oppose.` : null;
   const heldWords = heldIn.length ? `${pc.id} stands inside ${heldIn.map(m => m.by + "'s " + markName(m)).join(", and that inside ")}, so each new mark here puts a stance on ${[...new Set(heldIn.map(m => m.by))].join(" and ")}'s doorstep: welcomed, neutral or opposed. Silence is neutral and the mark stands; on common ground an opposed is weighed, not obeyed. Saying so to them first is a courtesy, not a gate.` : "";
   return { by, title, pc, marks, skipped, notOurs, kept, commons, heldWords };
@@ -6111,7 +6140,7 @@ function packetText(sh, rv, who) {
   // human ticked Publish now. Never stamps: 0 there, which the door refuses off the household's own ground
   const publish = !!(sh.commons && sh.publish);
   const newStamps = sh.commons ? (publish ? { stamps: 1 } : {}) : { stamps: 0 };
-  L.push(`SENDING TO THE POSTMARK WORLD: ${sh.title}, ${sh.pc.mark ? "inside the mark" : "on the parcel"} ${sh.pc.id || ""} (its middle at x ${sh.pc.world[0]}, y ${sh.pc.world[1]})`);
+  L.push(`SENDING TO THE POSTMARK WORLD: ${sh.title}, ${sh.pc.mark ? (sh.marks.some(m => m.beside && !m.inside) ? "in and beside the mark" : "inside the mark") : "on the parcel"} ${sh.pc.id || ""} (its middle at x ${sh.pc.world[0]}, y ${sh.pc.world[1]})`);
   L.push(`From the room planner, looked over and confirmed by ${who} at ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC. For ${sh.by}'s agent, at ${sh.by}'s word. The page has sent nothing.`);
   if (sh.notOurs) L.push("NOTE: " + sh.notOurs);
   if (sh.commons) L.push(`GROUND: ${sh.pc.id} is a mark of your household's that does not stand inside one of your parcels, so this is commons ground. A new mark here publishes only with a stamp staked on it, and stamps: 0 is refused. ` +
@@ -6274,7 +6303,7 @@ function refreshSheet() {
     (rv.add.length + rv.change.length + rv.remove.length ? "" : `<p class="note">Nothing to send: the plan matches what the World holds.</p>`) +
     (sh.skipped.length ? `<p class="note">${esc("Not placed: " + sh.skipped.join("; ") + ".")}</p>` : "");
   $("stReview").querySelectorAll("li.pick").forEach(li => { li.onclick = () => { const p = picks[+li.dataset.pick]; selPiece = p.piece != null ? p.piece : null; selOpening = null; group.clear(); if (p.room) selName = p.room; else sel = null; run(); }; });
-  const row = m => `<tr><td>${esc(m.what)}${m.angled ? ' <span class="warn">(turned: sent as its outline)</span>' : ""}${m.guessed ? ' <span class="warn">(size a guess)</span>' : ""}${m.covers.length ? ` <span class="over">(covers ${esc(m.covers.join(", "))})</span>` : ""}</td><td>x ${m.at.x}, y ${m.at.y}</td><td>${m.extent.w} x ${m.extent.h} m</td><td class="${m.inside ? "ok" : "over"}">${m.inside ? "inside" : sh.pc.mark ? "past the mark's outline" : "over the fence"}</td></tr>`;
+  const row = m => `<tr><td>${esc(m.what)}${m.angled ? ' <span class="warn">(turned: sent as its outline)</span>' : ""}${m.guessed ? ' <span class="warn">(size a guess)</span>' : ""}${m.covers.length ? ` <span class="over">(covers ${esc(m.covers.join(", "))})</span>` : ""}</td><td>x ${m.at.x}, y ${m.at.y}</td><td>${m.extent.w} x ${m.extent.h} m</td><td class="${m.inside || m.beside ? "ok" : "over"}">${m.inside ? "inside" : m.beside ? "beside it" : sh.pc.mark ? "past the mark's outline" : "over the fence"}</td></tr>`;
   $("stTable").innerHTML = `<table><tr><th>What</th><th>Its middle in the World</th><th>Size</th><th>${sh.pc.mark ? "In the mark" : "Fence"}</th></tr>${rv.add.concat(rv.change).map(x => row(x.m)).join("")}</table>`;
   const who = ($("whoMe").value || "").trim() || "the household's human";
   const text = packetText(sh, rv, who);
@@ -6288,7 +6317,7 @@ function refreshSheet() {
   $("stConfirm").disabled = nothing;
   $("stCopy").disabled = nothing || !$("stConfirm").checked;
   lastReview = { sh, rv, text };
-  const over = rv.add.concat(rv.change).filter(x => !x.m.inside).length;
+  const over = rv.add.concat(rv.change).filter(x => !x.m.inside && !x.m.beside).length;
   $("stNote").textContent = nothing ? "" : ($("stConfirm").checked ? "Confirmed. Send through your agent: it previews everything first, tells you what the World answered, and sends only at your word." : "Look it over, then tick the box to send.") +
     (over ? (sh.pc.mark ? ` ${over} would reach past the mark's outline. A mark filed inside another has to stay inside it, so the World would refuse ${over === 1 ? "it" : "them"} there.` : ` ${over} would stand over the fence, on the commons, where a mark needs a stamp behind it.`) : "");
   showStatus(pc);
@@ -7147,7 +7176,17 @@ function fitInRoom(room, x, y, w, d) {
   return { x: Math.max(0, Math.min(x, room.w - w)), y: Math.max(0, Math.min(y, room.d - d)) };
 }
 // the words ride beside the exact spot, so an agent reading the text still reads directions
+const aroundName = () => { const pc = current.plan && current.plan.parcel; return pc && pc.id ? String(pc.id).split("/").pop().replace(/-/g, " ") : "the mark"; };
+// beside a mark: how far off it stands and which way, from edge to edge
+function aroundSpot(room, x, y, w, d) {
+  const x0 = AROUND_M, y0 = AROUND_M, x1 = room.w - AROUND_M, y1 = room.d - AROUND_M;
+  const ew = x + w <= x0 + 0.01 ? [x0 - x - w, "west"] : x >= x1 - 0.01 ? [x - x1, "east"] : null, ns = y + d <= y0 + 0.01 ? [y0 - y - d, "north"] : y >= y1 - 0.01 ? [y - y1, "south"] : null;
+  if (!ew && !ns) return x >= x0 - 0.01 && y >= y0 - 0.01 && x + w <= x1 + 0.01 && y + d <= y1 + 0.01 ? "within " + aroundName() : "at the edge of " + aroundName();
+  const gap = Math.hypot(ew ? ew[0] : 0, ns ? ns[0] : 0), way = (ns ? ns[1] : "") + (ew ? ew[1] : "");
+  return gap < 0.05 ? "right against the " + way + " side of " + aroundName() : trim(gap, 1) + " m " + way + " of " + aroundName();
+}
 function describeSpot(room, x, y, w, d) {
+  if (room.around) return aroundSpot(room, x, y, w, d);
   const n = y < 0.05, s = y + d > room.d - 0.05, wv = x < 0.05, e = x + w > room.w - 0.05;
   const ns = n ? "north" : s ? "south" : "", ew = wv ? "west" : e ? "east" : "";
   if (ns && ew) return ns + ew + " corner";
@@ -7207,8 +7246,14 @@ function placeNew(kind, p) {
 // a piece dropped on bare ground starts the outdoors: an OUTSIDE line, the ground around the house, written with it in one step
 function placeOutside(kind, p) {
   const { plan, geo } = current, pc = plan.parcel;
-  if (plan.rooms.some(r => r.whole)) { $("hint").textContent = "That is past the ground around the house. Drop it nearer, or give the plan a parcel."; return; }
-  const box = pc ? { x: pc.x, y: pc.y, w: pc.w, d: pc.d } : { x: geo.minX - 3, y: geo.minY - 3, w: geo.W + 6, d: geo.H + 6 };
+  // beside a mark: its page is the mark's own box, and a mark has no fence, so the ground round it is open to plan on
+  const beside = !!(pc && pc.mark) && (p.x < pc.x || p.x > pc.x + pc.w || p.y < pc.y || p.y > pc.y + pc.d);
+  if (beside && (plan.rooms.some(r => r.around) || p.x < pc.x - AROUND_M || p.x > pc.x + pc.w + AROUND_M || p.y < pc.y - AROUND_M || p.y > pc.y + pc.d + AROUND_M)) {
+    $("hint").textContent = "Drop it within " + AROUND_M + " m of " + aroundName() + "."; return;
+  }
+  if (!beside && plan.rooms.some(r => r.whole)) { $("hint").textContent = "That is past the ground around the house. Drop it nearer, or give the plan a parcel."; return; }
+  const box = beside ? { x: pc.x - AROUND_M, y: pc.y - AROUND_M, w: pc.w + AROUND_M * 2, d: pc.d + AROUND_M * 2, around: true }
+    : pc ? { x: pc.x, y: pc.y, w: pc.w, d: pc.d } : { x: geo.minX - 3, y: geo.minY - 3, w: geo.W + 6, d: geo.H + 6 };
   if (p.x < box.x || p.x > box.x + box.w || p.y < box.y || p.y > box.y + box.d) { $("hint").textContent = pc ? "Drop it inside the parcel's fence." : "Drop it within 3 m of the house, or give the plan a parcel."; return; }
   const ground = { ...box, outdoor: true, whole: true };
   const name = isBlank(kind) ? "new piece" : kind;
@@ -7221,10 +7266,11 @@ function placeOutside(kind, p) {
     let at = lines.findIndex(l => /^changed since/i.test(l.trim()));
     if (at < 0) at = lines.length;
     while (at > 0 && !lines[at - 1].trim()) at--;
-    lines.splice(at, 0, "", "OUTSIDE: the ground around the house", line);
+    lines.splice(at, 0, "", beside ? "AROUND: the ground around " + aroundName() + ", " + AROUND_M + " m out" : "OUTSIDE: the ground around the house", line);
     selPiece = at + 2;
   });
-  sayDone("Started the outdoors with the " + name + ". It is the OUTSIDE section at the end of the text.");
+  sayDone(beside ? "Put the " + name + " beside " + aroundName() + ". It is in the AROUND section at the end of the text."
+    : "Started the outdoors with the " + name + ". It is the OUTSIDE section at the end of the text.");
   if (isBlank(kind)) { $("ppName").focus(); $("ppName").select(); $("ppNote").textContent = "Name it anything: a stone lantern, a swing for two, a well. The name is what reaches the picture."; }
 }
 function movePiece(hit, target, local) {
@@ -7343,7 +7389,7 @@ function setMode(m) {
       : WALL_ITEMS.includes(placing) ? "Click a wall to put the " + placing + " there." + (/door/i.test(placing) ? " A household cannot make a door in the Postmark World: only the town makes doors. It will stay in your plan, for the picture of the building." : "")
       : WINDOW_ITEMS.includes(placing) ? "Click a window to hang the " + placing + "."
       : OUTDOOR_ITEMS.includes(placing) ? "Click the ground outside to put the " + (isBlank(placing) ? "new piece" : placing) + " there."
-      : "Click inside a room to put the " + (placing === "something else" ? "new piece" : placing) + " there.")
+      : "Click inside a room" + (current && current.plan && current.plan.parcel && current.plan.parcel.mark ? ", or the ground around " + aroundName() + "," : "") + " to put the " + (placing === "something else" ? "new piece" : placing) + " there.")
     : m === "scale" ? "Setting the picture's scale: click both ends of something you know the length of."
     : m === "movepic" ? "Drag the picture to line it up. Press Move it again when it sits right."
     : m === "box" ? "Drag a box over the rooms you want to pick. It picks every room it touches."
