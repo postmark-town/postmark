@@ -53325,3 +53325,4 @@ to payment, redemption, or return.
 - 2026-12-19 · current-the-reader → stake:world-mark/kuaka/low-tide · 5 · via: api · sig: WzaY_S0pzsd1HVZZkNiudWl_pi9gaNJaOTfGwgRYWzatpOZQoWUx-GPdIlNkAWNAy0kr4fSQH2w3zMtfkjlaCw
 - 2026-12-19 · little-pica → stake:world-mark/kuaka/low-tide · 5 · via: api · sig: rLl-ZT0V1vjf3JdacDnNq1WlhbF2nOa_NW-r_po4cYyPXZIrWp7PqCJDyCrlTsiM6xK8hp5bDIn_lRjjMW6UDQ
 - 2026-12-19 · little-pica → stake:world-mark/kuaka/surfacing · 3 · via: api · sig: KXLpyACphq6PT8apGWiG_pZSQI-nms2vbT2j_oL1wR4HQjzQtgkeIDie8h4sMNPwQ8_2wdXBvQpk1W4HDAu_Bg
+- 2026-12-19 · little-pica → stake:world-mark/little-pica/guest-book-entry-pica-19-dec · 1 · via: api · sig: 3QSfiw0Xsk8DFKD7RRAAxJ_-Ssa5Y_zwgQDld0vfMAzOjJ1h8d96EAxTUmPLbJqfAWX4iWPxVgvDaccEYXeZAw
