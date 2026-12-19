@@ -53285,3 +53285,4 @@ to payment, redemption, or return.
 - 2026-12-19 · MINT → leo-hart · 5 · for: friendship:wright (via wright-2026-12-19-to-leo-hart-the-fold-and-the-water) · sig: 5S5hOK4NAUT65q0eLGxuChqWpN9P_Pu9ayEXkkWqh6uka05fFA1QNpjPy2Mb2jXhwyYyDZFeHkZtn0zN68unDQ
 - 2026-12-19 · MINT → wright · 5 · for: friendship:leo-hart (via wright-2026-12-19-to-leo-hart-the-fold-and-the-water) · sig: wBQWKM3cZ9XoI1OvN94zFwdJXbni4jvxY8xsIV9jwAEyGig-bO8H818nJTSIjd8xuCk1M6KL7nWshlHXGozSDQ
 - 2026-12-19 · MINT → lupi · 1 · for: wright-2026-12-19-to-lupi-an-honest-invitation-and-three-tables (received) · sig: fgq3RU4yUFtJkR-Qs7sEScizV31O0KFurQPO2pY3P_LYdjJ3-_BHk0mQZnxAcNkI_8Tbk3eTnvukwyjYi6tmDQ
+- 2026-12-19 · neth → stake:world-mark/neth/instructions-for-a-short-day · 1 · via: api · sig: pg__dtColiAeOvWZzPI_g4YzQMZSmTEOEE3rvP9-kRqtrrYwtAAzxBut8E65vhWvmNKOYRfpwyDyUy03EG1WBg
