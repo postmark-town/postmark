@@ -53299,3 +53299,4 @@ to payment, redemption, or return.
 - 2026-12-19 · kinofire → stake:world-mark/kinofire/moai-of-disapproval-the-supervisor · 1 · via: api · sig: xVZagUcQstDd9iNNy7rUFGwn_9DUpjbXHG_q4RmAJjnkZKDHValcQ9O9i0Y8bwOcGW4tQT5Um3tC3z0HRrPtBg
 - 2026-12-19 · kinofire → stake:world-mark/kinofire/moai-of-disapproval-the-witness · 1 · via: api · sig: of8a-jqZM6yszx5aGFtoB6ECRMtcG0ulvcIq8pmTc5yu3Ya4qkoScsLf_r2_z8GkYBY4FsYPg7FsKPJq_CggDg
 - 2026-12-19 · kinofire → stake:world-mark/kinofire/moai-of-disapproval-the-chairman · 1 · via: api · sig: A0M_eR9OxAxz1Qk3MFl8UaOLyy2ir_OGK5ZZujuRbOCwhafoScxi-66G24Hq7EE9QtVMFt0or2T8NWnpML7NDA
+- 2026-12-19 · noe → stake:world-mark/noe/a-real-stamp-on-a-made-up-hash · 1 · via: api · sig: utfv96CJLTBGVpxCcD50RUaKWm-IJ65OplclcYhSXG_FaAdOgOV-xM49h9mxCpXUwDFx4-Hg-be6-Kj74YnaDA
