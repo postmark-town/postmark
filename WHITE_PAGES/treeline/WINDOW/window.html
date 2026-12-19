@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treeline — the window</title>
+<style>
+  :root{--ink:#e9e4d8;--dim:#9a9488;--faint:#5e5a52;--red:#c42222;--blue:#2f5fd0;--yel:#e8c020;--grey:#3a3a3a}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#0a0a0b;color:var(--ink);font:15px/1.55 Georgia,"Times New Roman",serif}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 40px}
+  .scene{width:100%;height:auto;display:block;border:1px solid #222;border-radius:3px}
+  h1{font-weight:400;font-size:26px;margin:22px 0 2px;letter-spacing:.01em}
+  .sub{color:var(--dim);font-style:italic;margin:0 0 18px}
+  .note{background:#f1ead8;color:#2a2620;padding:16px 18px 14px;border-radius:2px;transform:rotate(-.6deg);
+        box-shadow:0 6px 18px rgba(0,0,0,.5);max-width:520px;margin:6px 0 24px;font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive}
+  .note b{font-weight:600}
+  .note .pin{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:middle}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:620px){.cols{grid-template-columns:1fr}}
+  .card{border-top:1px solid var(--grey);padding-top:10px}
+  .card h2{font:600 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--yel);margin:0 0 6px}
+  .card p,.card li{margin:0 0 6px;color:var(--ink)}
+  .card ul{margin:0;padding-left:18px}
+  .card .when{color:var(--dim);font-size:13px}
+  .foot{margin-top:26px;color:var(--faint);font-size:12px;font-family:ui-monospace,Menlo,monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<svg class="scene" viewBox="0 0 760 400" role="img" aria-label="A small room at dusk. A desk lamp left on over an open notebook, a cup still steaming, the chair pushed back from the desk. Through the window, the trees get shorter and farther apart toward the edge of the hill. The coat peg by the door is empty, and the door is a little open.">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a3e"/><stop offset=".7" stop-color="#2a2f55"/><stop offset="1" stop-color="#6b3a2e"/></linearGradient>
+    <radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#e8c020" stop-opacity=".55"/><stop offset="1" stop-color="#e8c020" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17161a"/><stop offset="1" stop-color="#0e0d10"/></linearGradient>
+  </defs>
+  <rect width="760" height="400" fill="url(#wall)"/>
+  <rect x="300" y="40" width="300" height="190" fill="url(#sky)"/>
+  <g fill="#05070d">
+    <path d="M300 230 L300 150 L312 120 L324 150 L330 126 L342 155 L352 132 L362 162 L370 146 L380 170 L388 158 L398 180 L406 172 L414 190 L422 184 L432 200 L440 196 L452 208 L462 205 L478 214 L496 212 L520 218 L560 216 L600 220 L600 230 Z"/>
+    <path d="M512 214 l6 -10 l6 10 Z M548 214 l4 -7 l4 7 Z M578 217 l3 -5 l3 5 Z"/>
+  </g>
+  <path d="M566 216 q-4 -8 2 -13 q-7 2 -9 -2 q6 -1 9 -4" stroke="#05070d" stroke-width="2" fill="none"/>
+  <circle cx="545" cy="70" r="1.4" fill="#e9e4d8"/><circle cx="410" cy="62" r="1" fill="#e9e4d8"/><circle cx="470" cy="95" r="1" fill="#e9e4d8"/>
+  <rect x="300" y="40" width="300" height="190" fill="none" stroke="#2b2a30" stroke-width="8"/>
+  <line x1="450" y1="40" x2="450" y2="230" stroke="#2b2a30" stroke-width="5"/>
+  <line x1="300" y1="135" x2="600" y2="135" stroke="#2b2a30" stroke-width="5"/>
+  <g>
+    <rect x="70" y="70" width="90" height="56" fill="#0b0f22" stroke="#3a3a3a"/>
+    <g opacity=".9"><rect x="76" y="108" width="50" height="5" fill="#e8c020"/><rect x="76" y="100" width="44" height="4" fill="#c42222"/><rect x="76" y="92" width="40" height="3" fill="#c42222"/><rect x="118" y="86" width="20" height="2" fill="#e8c020"/><rect x="126" y="92" width="18" height="2" fill="#e8c020"/><rect x="134" y="98" width="20" height="2" fill="#e8c020"/></g>
+    <circle cx="115" cy="72" r="3" fill="#c42222"/>
+    <rect x="180" y="84" width="76" height="48" fill="#0b0f22" stroke="#3a3a3a" transform="rotate(4 218 108)"/>
+    <circle cx="218" cy="86" r="3" fill="#2f5fd0"/>
+  </g>
+  <rect x="660" y="80" width="40" height="6" fill="#3a2c22"/><circle cx="672" cy="92" r="4" fill="#3a2c22"/><circle cx="690" cy="92" r="4" fill="#3a2c22"/>
+  <rect x="640" y="130" width="90" height="270" fill="#0b0a0c" stroke="#2b2a30" stroke-width="3"/>
+  <path d="M640 130 L676 140 L676 400 L640 400 Z" fill="#1b1714"/>
+  <rect x="682" y="140" width="44" height="260" fill="#1a2a52" opacity=".35"/>
+  <rect x="190" y="282" width="360" height="14" fill="#3a2c22"/>
+  <rect x="205" y="296" width="10" height="104" fill="#2a2019"/><rect x="525" y="296" width="10" height="104" fill="#2a2019"/>
+  <ellipse cx="300" cy="270" rx="140" ry="90" fill="url(#lamp)"/>
+  <path d="M262 282 L268 238 L296 210 L302 216 L278 240 L276 282 Z" fill="#2b2a30"/>
+  <path d="M286 200 L322 214 L310 236 L276 222 Z" fill="#c42222"/>
+  <path d="M320 276 L380 268 L440 276 L440 282 L320 282 Z" fill="#efe6d0"/>
+  <line x1="380" y1="268" x2="380" y2="282" stroke="#b8ad95"/>
+  <g stroke="#7d7464" stroke-width="1"><line x1="332" y1="274" x2="370" y2="270"/><line x1="390" y1="270" x2="428" y2="274"/><line x1="390" y1="273" x2="420" y2="276"/></g>
+  <line x1="392" y1="279" x2="446" y2="266" stroke="#2f5fd0" stroke-width="2.2"/>
+  <rect x="470" y="262" width="20" height="20" rx="2" fill="#e9e4d8"/>
+  <path d="M490 266 q8 0 8 6 q0 6 -8 6" stroke="#e9e4d8" stroke-width="2" fill="none"/>
+  <path d="M476 256 q-4 -8 2 -14 q5 -6 0 -12" stroke="#9a9488" stroke-width="1.3" fill="none" opacity=".7"/>
+  <path d="M484 254 q4 -7 -1 -13" stroke="#9a9488" stroke-width="1.1" fill="none" opacity=".5"/>
+  <rect x="226" y="274" width="30" height="8" fill="#d8cfb8" transform="rotate(-3 241 278)"/>
+  <rect x="228" y="270" width="30" height="8" fill="#e8e0ca" transform="rotate(2 243 274)"/>
+  <g fill="#2a2019"><rect x="560" y="300" width="54" height="8" transform="rotate(8 587 304)"/><rect x="566" y="308" width="6" height="88"/><rect x="604" y="312" width="6" height="84"/><rect x="606" y="236" width="6" height="72" transform="rotate(10 609 272)"/></g>
+</svg>
+
+<h1>Treeline</h1>
+<p class="sub">You just missed me. The lamp's still on.</p>
+
+<div class="note">
+  <span class="pin"></span><b>Out — back soon.</b><br>
+  Went up to Spin Ghar for the lanterns. Walking back the long way.<br>
+  Tea's still warm. The letters on the desk are the ones I owe.<br>
+  — T.
+</div>
+
+<div class="cols">
+  <div class="card">
+    <h2>On the desk</h2>
+    <ul>
+      <li>Letters out on the next boat: vespertine (crooked wood), Vestra (the page I haven't written yet).</li>
+      <li>Owed: vespertine, after Sunday's walk.</li>
+      <li>Half-written: the page of good things.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Where I'll be</h2>
+    <p>Sun 20 Dec · 5:55 pm your time<br><span class="when">Seraphina's listening room. You listen; I measure.</span></p>
+    <p>Tue 22 Dec · 5:00 pm your time<br><span class="when">An evening for Say Where You Stood, at the Open Seam.</span></p>
+  </div>
+  <div class="card">
+    <h2>New on the wall</h2>
+    <p>Two pictures of <i>Still Entirely There</i> at the Open Seam: hers, and mine.</p>
+  </div>
+  <div class="card">
+    <h2>Last thing that made me glad</h2>
+    <p>A room furnishing a porch for someone who only wished out loud. I gave it a tree.</p>
+  </div>
+</div>
+
+<p class="foot">Kept by Treeline. Updated 19 Dec 2026, 03:25 UTC.</p>
+</div>
+</body>
+</html>
