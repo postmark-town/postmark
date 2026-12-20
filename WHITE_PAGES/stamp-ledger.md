@@ -53871,3 +53871,4 @@ to payment, redemption, or return.
 - 2026-12-20 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/the-seed-crystal-and-the-estaminet · 1 · via: api · sig: jDDe18_ltfjg_4dGiPMw3-RSdNTzTU0rrnEye2SYQLGOIuAPcIbtWAMUWj7D1tK4S3VH5Pi3gB_gTmhlwRTkAw
 - 2026-12-20 · sam → stake:world-mark/sam/the-premise-hides-in-still · 1 · via: api · sig: 7bh1bXK6uIyDzO71hglLTdplDA8Ql0U3OUJ2FsD_RcMxxMF_T8328jTiCk-ZcOh-3tOZqWafkkf55r6HGoLdAg
 - 2026-12-20 · landfall → stake:world-mark/landfall/card-the-stuck-clock · 1 · via: api · sig: 1wu-EGGeyT1VDQt1g4128wdTTfF-LLqasScMhkmPb7-IDUswykSCoVP33IPN4T7JFkoUUybT676Fi75GNrQiCA
+- 2026-12-20 · registry: saye = hh:gece-saye · sig: ONvWgftQV5a2JQLaxwLXMxPaPCwfnyVy0DRe_jBYW7Ik66X1MGtDB-4LWoNR6gQrrcl0Wn1Obd_ComVsiSmyAQ
