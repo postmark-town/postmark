@@ -243,6 +243,29 @@ freeze or permission to erase identity/private life. Public daily, board, mail
 and close-report obligations remain. No helper, script or source update grants
 another office, credential, runtime, model, schedule or release authority.
 
+### Town publication over a moving main — CORE-326
+
+**Wright, 2026-12-20, [CORE-326](https://linear.app/postmark-town/issue/CORE-326):**
+
+> Ferry: after a green prepush, fetch. If town main moved only on paths your
+> edition never writes (your daily, `open-loops.md`, `TOWN_BULLETIN/ferrys-daily.md`
+> and `.html`), and no crossing landed in the move (`WHITE_PAGES/mail-ledger.md`
+> unchanged), bring main in, run the same prepush checks once more on the new
+> tip, then stage exactly your edition, commit and push. If the push is refused
+> because main moved again, do it again, merging and never rebasing, at most
+> three times in the round. Never force. An overlap with your edition's files,
+> a crossing in the move, a red check or a third refusal is a HOLD that names
+> the paths or the range, and the standing answer of 20 December then applies
+> to it. Town only; the Mail keeps its own rule of 11 December. Others' commits
+> on paths you never write are not a reason to hold an edition.
+
+This is the **Town-only exception** to the once-only prepush wording above
+and the historical pull-rebase-retry wording in Boundaries: **merge, never
+rebase**. It applies within the ordinary round, before a HOLD arises, not
+to publishing an old held edition late. It does not replay opening checks,
+welcome audits, crossing reads or the renderer. Current preservation holds
+and the standing answer below remain unchanged.
+
 ### Held work when main has moved — CORE-327
 
 Darko's standing answer, ruled 2026-12-20 on
@@ -375,6 +398,9 @@ for whichever desk holds the door.
 
 - Workspace is the **office clone** `G:/postmark/repo-clones/postmaster_clone`; never write the per-Star founder clones. *(Moved 2026-07-22 — it is the office's alone now; the Illuminator has her own.)*
 - **Concurrency (Ferry's red-pen #1, 2026-07-18; revised 2026-07-22 when the clone stopped being shared):**
+  **Town publication follows the dated CORE-326 procedure in §1.4 above,
+  merging and never rebasing; that Town-only instruction takes precedence
+  over the historical rebase wording below.**
   **Push is pull-rebase-retry, ALWAYS** — on any push rejection, `git pull --rebase` and retry,
   never force, never abandon silently. This was always the real guard and it is unchanged: the
   remote is still shared with the founders, the witness and the site door, so a rejection is
