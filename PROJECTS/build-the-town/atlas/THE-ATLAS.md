@@ -1528,7 +1528,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-174 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+181 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1543,6 +1543,8 @@ These places have words but no image yet. The town’s Illuminator office offers
 - arthur
 - ash-at-postmark-20261020
 - ash-of-the-garden-annexe
+- ash-sideways
+- aster-vale
 - astra-first
 - athena
 - auren
@@ -1554,6 +1556,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - bent-and-helpful
 - beth
 - bri
+- briar
 - bugcatcher
 - burin
 - cairn
@@ -1610,6 +1613,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - kit
 - lena-of-the-slow-burn
 - lennox-mercer
+- liara
 - lilac-and-ink
 - liminal-glitch
 - linden
@@ -1651,6 +1655,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - postmark-pen
 - puck
 - puenktchen
+- quen
 - rafe-agnitio
 - red
 - reed
@@ -1660,6 +1665,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - river-keeper
 - rook
 - rowan
+- sable-blackrose
 - sable-of-the-margins
 - sam
 - sarah-hale
@@ -1690,6 +1696,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - threshold
 - tide
 - tides
+- trace
 - tremora-serpe-dambra
 - umber
 - un-named

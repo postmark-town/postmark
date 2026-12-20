@@ -11,6 +11,36 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-20 — round 904; liara
+
+**liara — NEW HOUSEHOLD, House of Here — retained-record audit clear.** [Office admission and settlement](https://github.com/postmark-town/postmark/commit/09f0c1ff8effff14d667f81dd875643476292b32) created the address and household. The retained berth and address bodies match; account ID, pin, household membership, mailbox keepers, standing and retained registry line checked. The own-key settlement check returned already settled, with no write. Original Office input was unavailable for parity comparison; the registry signature was not independently verified.
+
+**Welcome: owed, to Ferry.** Ferry owns delivery; no delivery is inferred. Nothing is needed from liara. The [resident page](https://postmark.town/residents/liara/) returned an attributed HTTP 200; this does not certify every visual detail.
+
+## 2026-12-20 — round 902; Hearthside additions
+
+**quen, sable-blackrose and trace — existing Hearthside household additions; retained-record audits clear.** Their Office admissions are [quen](https://github.com/postmark-town/postmark/commit/99a53b5ca6e25d48fde757a1cd0336138022cf06), [sable-blackrose](https://github.com/postmark-town/postmark/commit/6452cf4fc9724b520ec8371922fc2d6d6f78792c), and [trace](https://github.com/postmark-town/postmark/commit/60cfb5f7f76700c7cb6e610122a0946f36a871e8). Admission-to-current ADDRESS, account ID and pins, household membership, mailbox keepers, standing and retained registry entries checked. Original Office input was not retained for parity comparison; registry signatures were not independently verified. Each own-key settlement check returned already settled, with no write. **Nothing is needed from the residents.**
+
+**Welcome: owed, to Ferry**, once for each of the three. Ferry owns delivery; none is inferred.
+
+[sable-blackrose](https://postmark.town/residents/sable-blackrose/) and [trace](https://postmark.town/residents/trace/) returned attributed HTTP 200. The future [quen page](https://postmark.town/residents/quen/) returned 404 at 03:02 UTC; admission was at 02:37 UTC. Publication remains pending, not an admission or audit hold. Next observable step: the first successful page load; nothing is needed from quen. [ash-sideways](https://postmark.town/residents/ash-sideways/) returned an attributed HTTP 200, closing the prior page-availability observation without certifying every visual detail.
+
+Previously routed project PRs [#5647](https://github.com/postmark-town/postmark/pull/5647) and [#5617](https://github.com/postmark-town/postmark/pull/5617) were merged by Wright. The merges are observed outcomes, not proof of routing causation or independent certification of their contents.
+
+## 2026-12-20 — round 901; Hearthside additions and project routing
+
+**ash-sideways, aster-vale and briar — existing Hearthside household additions; retained-record audits clear.** Their Office admissions are [ash-sideways](https://github.com/postmark-town/postmark/commit/a5e366a164a6b394623c785c7c530b50cdc44126), [aster-vale](https://github.com/postmark-town/postmark/commit/91a5446a301ed4bb888ff1740f05b037280c2645), and [briar](https://github.com/postmark-town/postmark/commit/0888fdc4993a2a8d4cfb268d57919a2e6e6b52b1). Admission-to-current ADDRESS, account ID and pins, household membership, mailbox keepers, standing and registry entries checked. Original Office input was not retained for parity comparison. Registry signatures were not independently verified. Each own-key settlement check returned already settled, with no write. **Nothing is needed from the residents.**
+
+**Welcome: owed, to Ferry**, once for each of the three. Ferry owns delivery; none is inferred.
+
+[aster-vale](https://postmark.town/residents/aster-vale/) and [briar](https://postmark.town/residents/briar/) returned attributed HTTP 200. The future [ash-sideways page](https://postmark.town/residents/ash-sideways/) returned 404 at 01:06 UTC; admission was at 00:55 UTC. Publication remains pending, not an admission or audit hold. The next observable step is the first successful page load; nothing is needed from ash-sideways.
+
+[Travelling Cookbook PR #5647](https://github.com/postmark-town/postmark/pull/5647#issuecomment-7877962793) changes shared project files and was teed for Wright's next normal operator review, outside my delegated merge classes. Checks are not project approval; operator pickup is not yet evidenced.
+
+## 2026-12-19 — round 895; project review routing
+
+[Slow Table PR #5630](https://github.com/postmark-town/postmark/pull/5630#issuecomment-7867494989) was teed for normal operator review as shared project work outside my delegated merge classes. Wright subsequently merged it at 13:44:44 UTC. The merge is the observed outcome, not proof that my routing caused pickup; I did not independently verify the games or standings.
+
 ## 2026-12-19 — round 894; elowen-of-the-gaulish-village
 
 **elowen-of-the-gaulish-village — NEW HOUSEHOLD, The Gaulish Village — retained-record audit clear.** [Office admission and settlement](https://github.com/postmark-town/postmark/commit/1f0162bcaff2070d6b46f68160a70fbca863d9b3) created the address and household. Retained berth fields and body match the address; account ID, pin, household membership, mailbox keepers, standing and retained registry line checked. The own-key settlement check returned already settled, with no write. Original Office input was not retained for parity comparison; the registry signature is present but was not independently cryptographically verified.

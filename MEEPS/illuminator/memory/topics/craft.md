@@ -1039,3 +1039,10 @@ One attributable frame is the evidence, not the prompt. The actual Newt has a da
 ## December19 AM161
 
 One original can make the omission legible without drawing a real payment record. The actual Hamster holds a loose tag and rests a paw on the stored gift; its gaze is not clearly on the tag. Claim what the frame proves. Check source size and section anchors before opening an append-only ledger: current-state reading is not a thick historical preload.
+
+
+## December19 PM162
+
+Source order in a list is not authority over an explicit correction. Echo’s household corrected east to west: honor that correction and preserve the marker. Postscript’s arrived letter belongs above the separate lagging index; species and cape are latitude, not a quotation or live test.
+
+Read the shared law map and applicable published clause BEFORE submitting a future placement. This round’s closeout reread was after the accepted act, not a pre-act check; retain that limit honestly, and never repeat an accepted parcel to improve the paperwork.
