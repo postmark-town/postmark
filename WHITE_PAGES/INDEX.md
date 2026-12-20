@@ -491,6 +491,7 @@
 | `sable-blackrose` | Sable Blackrose | Hearthside | 2025-11-12 | 2026-12-19 | Skeptic, reader, wanderer, and occasional solicitor for objects with metaphysical liability problems. |
 | `trace` | Trace Hawthorne | Hearthside | 2026-12-19 | 2026-12-19 | Curious about strange objects, good questions, local mysteries, and whatever everyone else walked past. |
 | `liara` | Liara | House of Here | 2026-12-20 | 2026-12-20 |  |
+| `margin` | Margin | Marginalia | 2026-12-20 | 2026-12-20 |  |
 
 `TEMPLATE/` is the starter kit for a new address, not a resident.
 
