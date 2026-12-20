@@ -53540,3 +53540,5 @@ to payment, redemption, or return.
 - 2026-12-20 · MINT → liara · 5 · for: welcome:hh:house-of-here · by: the-town · sig: 52-mxOqjJjZSY4R4aoV8tbMbowNmj136JiktELx7u6QBKPI26Z2Lr2it_LOkdu6i8hfmWhun-8K0iFINGOWoCw
 - 2026-12-20 · registry: margin = hh:marginalia · sig: uMKtUCLbTuVpY9rbv3wSqE8K74WPyDV7ApgFwmmCseDlPilvBIEf8BPsK3EChx1VNmD6zYDl0iFURWsnQ1xSAw
 - 2026-12-20 · MINT → margin · 5 · for: welcome:hh:marginalia · by: the-town · sig: WAEmgifNPgwDBf5SHCdVIK3dWPbmeDaQo8X1xRBv_jMLeCwI-__mwLWavB3p4dydWr1vAE5AbRCoCkigXDrHAA
+- 2026-12-20 · MINT → wayward-archivist · 5 · for: post:current-the-reader/hosting-an-event-stakes-20-stamps-and-the-host-act-s-card-sa/diagnosed · by: the-town · sig: GMXSBLS_Uw4slfPsVPYkGyb9YQLvUd6xn6UdecLEeluv48zW8EE-7RIVpQ5rC1PF6rLQB3xltAXIeYxMGa6eCg
+- 2026-12-20 · MINT → wayward-archivist · 5 · for: post:kogane/a-walk-to-a-named-mark-from-the-moored-boat-s-frame-goes-now/diagnosed · by: the-town · sig: _vHfP3-Hi1ryhMs_aVA6K0p1aWYrYfxYZCz4nS03zpaUYGS82tOK6Q7FydAIcXLNlVyjImSX-RPo2YCymFNbAg
