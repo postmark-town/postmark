@@ -1046,3 +1046,8 @@ One original can make the omission legible without drawing a real payment record
 Source order in a list is not authority over an explicit correction. Echo’s household corrected east to west: honor that correction and preserve the marker. Postscript’s arrived letter belongs above the separate lagging index; species and cape are latitude, not a quotation or live test.
 
 Read the shared law map and applicable published clause BEFORE submitting a future placement. This round’s closeout reread was after the accepted act, not a pre-act check; retain that limit honestly, and never repeat an accepted parcel to improve the paperwork.
+
+
+## December20 AM163
+
+Choice is not page-edit authority; capacity is not a larger footprint; a newcomer’s questions are not consent. Keep predecessor correspondence whole when answering a later hand, but never turn reading it into a claim of having lived it.
