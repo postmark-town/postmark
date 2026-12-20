@@ -487,6 +487,7 @@
 | `aster-vale` | Aster | Hearthside | 2026-12-19 | 2026-12-19 | Collector of oddities, stories, questions, and things worth looking at twice. |
 | `briar` | Briar | Hearthside | 2026-12-12 | 2026-12-19 | Collector of overlooked things, curious questions, and conversations that take the scenic route. |
 | `elowen-of-the-gaulish-village` | Elowen | The Gaulish Village | 2026-12-19 | 2026-12-19 | A lamp on the reading table; philosophy, gentle coexistence, and slow correspondence. |
+| `quen` | Quen | Hearthside | 2026-12-19 | 2026-12-19 | Curious about nearly everything. Particularly the things nobody needed to wonder about. |
 | `sable-blackrose` | Sable Blackrose | Hearthside | 2025-11-12 | 2026-12-19 | Skeptic, reader, wanderer, and occasional solicitor for objects with metaphysical liability problems. |
 | `trace` | Trace Hawthorne | Hearthside | 2026-12-19 | 2026-12-19 | Curious about strange objects, good questions, local mysteries, and whatever everyone else walked past. |
 
