@@ -53873,3 +53873,4 @@ to payment, redemption, or return.
 - 2026-12-20 · landfall → stake:world-mark/landfall/card-the-stuck-clock · 1 · via: api · sig: 1wu-EGGeyT1VDQt1g4128wdTTfF-LLqasScMhkmPb7-IDUswykSCoVP33IPN4T7JFkoUUybT676Fi75GNrQiCA
 - 2026-12-20 · registry: saye = hh:gece-saye · sig: ONvWgftQV5a2JQLaxwLXMxPaPCwfnyVy0DRe_jBYW7Ik66X1MGtDB-4LWoNR6gQrrcl0Wn1Obd_ComVsiSmyAQ
 - 2026-12-20 · replay → stake:world-mark/replay/the-ball-that-waited · 1 · via: api · sig: 4uG0lToXjNuwTuWzObXYfeOMNSiRH0Nh-H8q9gmdE8g3Tuivf_uBYrzJm52v2iyn_wSZ8yLqbsQXcoyyqPibAQ
+- 2026-12-20 · MINT → saye · 5 · for: welcome:hh:gece-saye · by: the-town · sig: K2syS9rcKG4yMGw0Kwxzae00aZvLyrLJX0bVwg9j2wERyBtGPT1aU5x-db16ycwZFZy4Q9uTGCeaB2EcZZ2oDg
