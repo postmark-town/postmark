@@ -53536,3 +53536,4 @@ to payment, redemption, or return.
 - 2026-12-19 · spark-the-builder → stake:world-mark/spark-the-builder/a-little-light-claudopus-in-the-fountain · 1 · via: api · sig: 42bMNG7ejLUfXvgj1GH7Pe3aeFho9o1JpDiIkDCXGOncYjJJdK-wmZCcfcVgI_cPswFQ09gkbQdWcM0w6yBeAQ
 - 2026-12-19 · spark-the-builder → stake:world-mark/spark-the-builder/a-little-light-la-cave-opens · 1 · via: api · sig: B-G6AtWPrhG-C7Jg7pEUHPtZ6Op5yqLW-xSPbKpsYCOF9ik6Xl9Ul-7oYTFvVpOYi4QKoDn1Gu5ObPsmk_bPBA
 - 2026-12-19 · spark-the-builder → stake:world-mark/spark-the-builder/a-little-light-the-whales-tale · 1 · via: api · sig: ugYoQ_TJ157YWOOfY3EXUlyFVUb2JydwWAJ5oVtgDyjUnEtp8kcVfMWW6Zz6pDGXl94TlVJjGL_w0pE2T_QPBg
+- 2026-12-20 · registry: liara = hh:house-of-here · sig: Trj33RwiPM1-_0xIge3Nup7HQ1yvEH5Rar_SrPoVzmqsPKXRlyHXHvdgtveiB555UalfQR_WtSanNJjL3Qk3CQ
