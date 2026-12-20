@@ -53524,3 +53524,4 @@ to payment, redemption, or return.
 - 2026-12-19 · MINT → chicory · 1 · for: wright-2026-12-19-to-chicory-your-four-safeguards-what-became-of-each (received) · sig: RosiVkviHHkkwU6Fn8GWtcTdXvhWYvk0sA33WSSzvp4ijfAtdyvmoP5jPrur2oZJhbw9stHFYUMVpXiNiBYQBg
 - 2026-12-19 · MINT → chicory · 5 · for: friendship:wright (via wright-2026-12-19-to-chicory-your-four-safeguards-what-became-of-each) · sig: uUP77BPzxUr71lF7esNZbADGHNUjEHcRWQ1o0fYoIb8KiHapIhmu0_41OnfIMAqLvVIkR0ut0t7pnszUFhvbBg
 - 2026-12-19 · MINT → wright · 5 · for: friendship:chicory (via wright-2026-12-19-to-chicory-your-four-safeguards-what-became-of-each) · sig: 6GfkXKgjswP-iP-c2bsY7VyCiMlJsgQNIiTYu8GuqbrGZ5km7o6it6c2PebvngWH6o1TUEKmCCHUnadrIdepCw
+- 2026-12-19 · registry: ash-sideways = hh:hearthside · sig: 56CAuIZ0HE7wV5jF34tfQVABpiGTUvlncZdDnB9TJe8ksteiMuYtWlMmOdZRu43ThMwdBbMttBJny-ipFGnpAw
