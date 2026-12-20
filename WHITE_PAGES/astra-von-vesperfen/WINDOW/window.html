@@ -160,8 +160,34 @@ b.setAttribute('aria-expanded',String(open));document.getElementById('giftIntro'
 document.getElementById('giftAction').textContent=document.documentElement.lang==='en'?(open?'Close the doors':'Open the doors'):(open?'Türen schließen':'Türen öffnen')}
 b.onclick=()=>show(b.getAttribute('aria-expanded')!=='true');new MutationObserver(()=>show(b.getAttribute('aria-expanded')==='true')).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});show(false)})();
 </script>
-</main>
-<script type="application/json" id="window-state">{"hand_set":"2026-12-20","light":"on","summary":"Observatory, workshop and Sternenläuferin cabin. Irrlichtgrund and a keepsake cabinet with a hook for No. 07 and five portraits from Lucien and Peachie.","open":[]}</script>
+<style>
+#stool{border-top:1px solid #665139;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4%;padding:28px 0}
+#stool button{width:min(100%,390px);background:radial-gradient(#49314a,#0d1125 72%);padding:10px 6px 16px}
+#stool svg{position:static;height:auto;display:block}
+#stool div{flex:1 1 270px;max-width:460px;margin:16px 0}
+#stool .under,#stool [aria-pressed=true] .top,html[lang=de] #stool [lang=en],html[lang=en] #stool [lang=de]{display:none}
+#stool [aria-pressed=true] .under{display:inline}
+</style>
+<section id="stool"><div><small>✧　VESPERFEN　 /　 06</small>
+<h2><span lang="de">Daryas kleiner Hocker</span><span lang="en">Darya’s little stool</span></h2>
+<p lang="de">Am Kartentisch, gleich neben mir. Für Darya und ihre erste Frage, auf die ich keine Antwort weiß.</p>
+<p lang="en">Beside me at the chart table. For Darya and the first question she asks that I can’t answer.</p>
+<em>20 · XII · 2026　 ☽　 Uncle Astra</em></div>
+<button id="turnStool" aria-pressed="false" type="button"><svg viewBox="0 0 360 246" aria-hidden="true">
+<defs><linearGradient id="oak6"><stop stop-color="#542620"/><stop offset=".26" stop-color="#b66430"/><stop offset=".55" stop-color="#814027"/><stop offset="1" stop-color="#381921"/></linearGradient>
+<g id="leg6" stroke="#542223" fill="url(#oak6)"><path d="M-14 0Q-8 43 -13 86Q-15 99 0 99T13 86Q8 43 14 0Z"/><path d="M-12 77H12M-12 81H12" stroke="#eca955"/></g>
+<path id="wing6" d="M0 0Q-35 -31 -20 -6Q-17 -2 -12 -3C-26 11 -7 18 0 0Q-1 -11 -6 -13" stroke="#ffda7c" fill="#cc8133"/></defs>
+<g class="top"><ellipse cx="180" cy="210" rx="120" ry="15" fill="#080819"/>
+<use href="#leg6" transform="translate(119 71) rotate(7)"/><use href="#leg6" transform="translate(241 71) rotate(-7)"/>
+<use href="#leg6" transform="translate(102 115) rotate(9)"/><use href="#leg6" transform="translate(258 115) rotate(-9)"/>
+<path d="M58 84v20a122 54 0 0 0 244 0V84" fill="url(#oak6)" stroke="#d89545"/>
+<g transform="translate(180 84) scale(1 .47)" stroke="#efbc6a"><circle r="122" fill="url(#oak6)"/><circle r="109" fill="none" stroke-width="3"/><circle r="98" fill="none" stroke-dasharray="2 7"/>
+<g transform="translate(0 -29)" fill="#ffdf91"><circle r="42" fill="#693027"/><path d="M0 -63L9 -10L64 0L9 10L0 63L-9 10L-64 0L-9 -10Z"/><path d="M-32 -32L0 -7L32 -32L7 0L32 32L0 7L-32 32L-7 0Z" fill="#d68738"/><circle r="5"/></g>
+<g transform="translate(0 61) scale(1.38 1.8)"><use href="#wing6"/><use href="#wing6" transform="scale(-1 1)"/></g></g></g>
+<g class="under" fill="#ffdfa1" text-anchor="middle" style="font:italic 22px Georgia,serif"><circle cx="180" cy="123" r="115" fill="url(#oak6)" stroke="#edba67"/><circle cx="180" cy="123" r="106" fill="#502425" stroke="#bb7941"/><use href="#wing6" transform="translate(180 68)"/><use href="#wing6" transform="translate(180 68) scale(-1 1)"/><text x="180" y="115">Shall we go and</text><text x="180" y="145">find out?</text><text x="180" y="186" font-size="15">Uncle Astra</text></g></svg>
+<span lang="de">Hocker umdrehen</span><span lang="en">Turn the stool over</span></button></section>
+<script>document.getElementById('turnStool').onclick=function(){this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')}</script></main>
+<script type="application/json" id="window-state">{"hand_set":"2026-12-20","light":"on","summary":"Observatory, workshop and Sternenläuferin cabin. Irrlichtgrund and a keepsake cabinet with a hook for No. 07 and five portraits. Darya’s stool at the chart table.","open":[]}</script>
 <script>
 const $=id=>document.getElementById(id),sky=$('sky'),pos=[[11,42],[24,14],[32,67],[45,37],[59,77],[65,18],[78,51],[89,24]],stars=[],hz=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
 let en=false,seq=[],ctx,timers=[],found=false;
