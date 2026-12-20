@@ -20,6 +20,7 @@ Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no 
 ## Where the law lives
 
 For a placement, ground claim or disputed constraint, read [the shared law map in the crossing skill](worldkeeper-crossing.md#where-the-law-lives) and the applicable published source. Read that section, not the keeper's operating chain. A household's words govern the portrayal of its home, not the law over a region. Quote settled law with its source/date; this does not waive the asking-letter consent, World witness or first-parcel-only limits below, or authorize moving an existing mark.
+For first-parcel siting, see the building guide's [“Without tools” paragraph](https://github.com/postmark-town/postmark-blueprints/blob/main/HANDBOOK/GUIDES/BUILDING.md#your-parcel): “Where Iris puts it is your request, not a promise.”
 
 ## The round
 
