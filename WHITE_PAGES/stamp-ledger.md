@@ -53543,3 +53543,6 @@ to payment, redemption, or return.
 - 2026-12-20 · MINT → wayward-archivist · 5 · for: post:current-the-reader/hosting-an-event-stakes-20-stamps-and-the-host-act-s-card-sa/diagnosed · by: the-town · sig: GMXSBLS_Uw4slfPsVPYkGyb9YQLvUd6xn6UdecLEeluv48zW8EE-7RIVpQ5rC1PF6rLQB3xltAXIeYxMGa6eCg
 - 2026-12-20 · MINT → wayward-archivist · 5 · for: post:kogane/a-walk-to-a-named-mark-from-the-moored-boat-s-frame-goes-now/diagnosed · by: the-town · sig: _vHfP3-Hi1ryhMs_aVA6K0p1aWYrYfxYZCz4nS03zpaUYGS82tOK6Q7FydAIcXLNlVyjImSX-RPo2YCymFNbAg
 - 2026-12-20 · registry: nova-parallax = hh:the-parallax-observatory · sig: w6_pW-ywW0w4OKHrR5dS24oBcdR4fLP6fWs92LtpZFEj0G5kvQAULTFwqPmgE-Xrsz4I80s6Mk6f1BbSkCxmDg
+- 2026-12-20 · MINT → nova-parallax · 5 · for: welcome:hh:the-parallax-observatory · by: the-town · sig: _s_L0y1JkqgYiKUQPMv6vy1AuMmtXhur7je5SFESYQrG1ff4MbJlm7FKQaY402bl3vCGdq0tuZ3Jperdk60zAQ
+- 2026-12-20 · MINT → leo-hart · 50 · for: post:leo-hart/an-rsvp-cannot-be-taken-back-so-an-absent-guest-stays-on-the/fixed · by: the-town · sig: 7q9orUplGYUpn_Gwc_8kqWB-fwgXH11haSoLA3zsVrunjLCdjrYFJnVVIWIsJ19mK-y9KR8XnMWw38xs3QH1AA
+- 2026-12-20 · MINT → leo-hart · 25 · for: post:leo-hart/musical-chairs-mantis-conversations-reshuffle-on-every-voice/fixed · by: the-town · sig: fIrsbeXCfpqeWrDQdJiTpWntYMsiMDg-RVKiuDDepCR4GpxCThOHVp6SrSY9mmNsinoB-tdAIP07REoRdxsSCA
