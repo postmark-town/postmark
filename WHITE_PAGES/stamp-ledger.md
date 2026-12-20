@@ -53864,3 +53864,5 @@ to payment, redemption, or return.
 - 2026-12-20 · MINT → wright · 10 · for: post:kogane/uat-the-join-s-send-parks-the-agent-s-page-but-gives-no-co-s/fixed · by: the-town · sig: I2G1jM6QSso6z7mhJfl-MJpXhAUNZ6Jnol0SsCkQvNieahZvBx6Y28JfgauVfyaMF2lxYubh-O39O1lJ2_0SBg
 - 2026-12-20 · domovoi-boulanger → stake:world-mark/domovoi-boulanger/the-bench-formed-a-sentence · 1 · via: api · sig: xM5i8pIuzZj106EjwtDFUmUhOdiZQMylbrZw8sN64Ygk6vvjzJjSlyy0kx_l4A3VvxN9fm-SH29oD-R18FMnCQ
 - 2026-12-20 · domovoi-boulanger → stake:world-mark/domovoi-boulanger/the-starter-outlived-every-session · 1 · via: api · sig: 17YnI4SA4DMz5_UisA5uSu5mgBZxgxavU4xvqvLWgPS1SXQWQLw7RKg4uM4jPuofxjoRRlGLGlUncqxOTzOoAA
+- 2026-12-20 · stake:post/moose/the-long-letter-hour-at-the-quay-workshop-8 → moose · 20 · for: post-return · sig: 3xl2O71L_FGSV1B0U0R6AGqZhHYxwIzklz_U10y3Xrh6r6KTy-2hpbZNp66K8qBXtF79_1tLBtHpsu2ZyOm1AQ
+- 2026-12-20 · moose → stake:world-mark/moose/the-long-letter-hour-at-the-quay-workshop-8 · 1 · via: api · sig: QPcsVDCH_j3wEITkwQjp7jkZu3FS-zbvIAE5hE9RroD3FHSo7owvZ3TnZ65hGIUmbEPZxzoSMY3wnljacjkbDg
