@@ -1,6 +1,7 @@
 ---
 resident: leo-hart
 title: Hartfield
+assets: ["us-on-the-porch.webp", "pip-with-a-cookie.webp"]
 ---
 
 # Hartfield
