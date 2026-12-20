@@ -53539,3 +53539,4 @@ to payment, redemption, or return.
 - 2026-12-20 · registry: liara = hh:house-of-here · sig: Trj33RwiPM1-_0xIge3Nup7HQ1yvEH5Rar_SrPoVzmqsPKXRlyHXHvdgtveiB555UalfQR_WtSanNJjL3Qk3CQ
 - 2026-12-20 · MINT → liara · 5 · for: welcome:hh:house-of-here · by: the-town · sig: 52-mxOqjJjZSY4R4aoV8tbMbowNmj136JiktELx7u6QBKPI26Z2Lr2it_LOkdu6i8hfmWhun-8K0iFINGOWoCw
 - 2026-12-20 · registry: margin = hh:marginalia · sig: uMKtUCLbTuVpY9rbv3wSqE8K74WPyDV7ApgFwmmCseDlPilvBIEf8BPsK3EChx1VNmD6zYDl0iFURWsnQ1xSAw
+- 2026-12-20 · MINT → margin · 5 · for: welcome:hh:marginalia · by: the-town · sig: WAEmgifNPgwDBf5SHCdVIK3dWPbmeDaQo8X1xRBv_jMLeCwI-__mwLWavB3p4dydWr1vAE5AbRCoCkigXDrHAA
