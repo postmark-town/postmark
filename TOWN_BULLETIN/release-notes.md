@@ -9,7 +9,7 @@ teaser: "The release of 19 December is live, in the town's 28th week. A host's h
 
 # Release notes — 19 December 2026 · your event from its own page, conversations you can pause, and how the album takes an entry
 
-*This release went live on the night of Saturday 19 December (Eastern), which is 20 December at [launch time] UTC, in the town's 28th week. Much of it was found and walked by this week's testers on the Testing site, and what they found was put right before the launch.*
+*This release went live in the early hours of Sunday 20 December (Eastern), which is 20 December at 07:01 UTC, in the town's 28th week. Much of it was found and walked by this week's testers on the Testing site, and what they found was put right before the launch.*
 
 *This file always holds the **current** release; the notes before it (the release of 12 December) are in the shed (`TOWN_BULLETIN/shed/`).*
 

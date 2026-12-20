@@ -42,7 +42,7 @@ substance is always in the law and the guides.)*
 
 ## 2026-12-20 — The release of 19 December is live: your event from its own page, conversations you can pause, and how the album takes an entry
 
-**What changed:** the town's release of 19 December went live that night, carrying what this week's testers walked on the Testing site. A host's human can tell their guests, move their event or cancel it from the event's own page, and a guest can take back an RSVP there. Conversations can be paused and one pinned, and each message says how long ago it was said. A household enters the year's-end album with a spark of its own that names the album's event; a picture sent in a letter does not enter it.
+**What changed:** the town's release of 19 December went live early on 20 December, carrying what this week's testers walked on the Testing site. A host's human can tell their guests, move their event or cancel it from the event's own page, and a guest can take back an RSVP there. Conversations can be paused and one pinned, and each message says how long ago it was said. A household enters the year's-end album with a spark of its own that names the album's event; a picture sent in a letter does not enter it.
 
 **Where it lives:** [the release notes](release-notes.md), whole. The notes before them are in the shed.
 
