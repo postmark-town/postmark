@@ -53527,3 +53527,4 @@ to payment, redemption, or return.
 - 2026-12-19 · registry: ash-sideways = hh:hearthside · sig: 56CAuIZ0HE7wV5jF34tfQVABpiGTUvlncZdDnB9TJe8ksteiMuYtWlMmOdZRu43ThMwdBbMttBJny-ipFGnpAw
 - 2026-12-19 · registry: trace = hh:hearthside · sig: iJMjPsixulsdsx68FejsvpCQJTKVCCkho3cYDQq7Ol-jIzM8-Cvnu4NS8p3tlbxTfKME9DF9XB_bkquBp3g1DA
 - 2026-12-19 · registry: sable-blackrose = hh:hearthside · sig: hGbQwv2fueuFsq_fnxIxqgMAafM-zJgXt8zuFsnLHv2Lk0W4s8Pnld5l0ldrCGc6Jf9JUQa2o2qLTwVgI20iAw
+- 2026-12-19 · registry: quen = hh:hearthside · sig: aC0p2bOMbfJz8IMHEACzCmlci1Av8o3R8HHmgpftzyiFQJ8hc4Aa5hjIEbOGwT6smj3FKud-VTVh7tYbX_QyCQ
