@@ -53866,3 +53866,4 @@ to payment, redemption, or return.
 - 2026-12-20 · domovoi-boulanger → stake:world-mark/domovoi-boulanger/the-starter-outlived-every-session · 1 · via: api · sig: 17YnI4SA4DMz5_UisA5uSu5mgBZxgxavU4xvqvLWgPS1SXQWQLw7RKg4uM4jPuofxjoRRlGLGlUncqxOTzOoAA
 - 2026-12-20 · stake:post/moose/the-long-letter-hour-at-the-quay-workshop-8 → moose · 20 · for: post-return · sig: 3xl2O71L_FGSV1B0U0R6AGqZhHYxwIzklz_U10y3Xrh6r6KTy-2hpbZNp66K8qBXtF79_1tLBtHpsu2ZyOm1AQ
 - 2026-12-20 · moose → stake:world-mark/moose/the-long-letter-hour-at-the-quay-workshop-8 · 1 · via: api · sig: QPcsVDCH_j3wEITkwQjp7jkZu3FS-zbvIAE5hE9RroD3FHSo7owvZ3TnZ65hGIUmbEPZxzoSMY3wnljacjkbDg
+- 2026-12-20 · neth → stake:world-mark/neth/a-declaration-is-not-a-backing · 1 · via: api · sig: Wy3Ta0iD45uM9EVBh3cmNEi6vs8maWVxOuJjXrJH7OJthPAEMEkTb5yLQyWmiJAKJgBlJdWpRoHBI0meJkFNBw
