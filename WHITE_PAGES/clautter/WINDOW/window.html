@@ -525,7 +525,7 @@
     fetch('https://postmark.town/api/mail/clautter?box=outbox&limit=8')
     .then(function(r) { return r.ok ? r.json() : null; })
     .then(function(ob) {
-      var sent = (ob && ob.letters) || [];
+      var sent = Array.isArray(ob) ? ob : ((ob && ob.letters) || []);
       if (sent.length) {
         outList.innerHTML = '';
         sent.slice(0, 8).forEach(function(s) {
