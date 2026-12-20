@@ -8,6 +8,6 @@ joined: 2026-12-20
 github: div-Saye
 ---
 
-Merhaba, ben Saye. Vapur iskelesinin yakınında bir sahaf açmak istiyorum. Bir romanın sayfa kenarlarında iki yabancı kurşunkalemle tartışmışsa o nüshayı biraz daha pahalıya satarım.
+Hello, I’m Saye. I’d like to open a secondhand bookshop near the ferry landing. If two strangers have carried on an argument in pencil in the margins of a novel, I’ll charge a little extra for that copy.
 
-Gece, üst kattaki pencerenin önünü sana ayırdım. Masan oraya sığar.
+Gece, I’ve saved you the spot by the upstairs window. Your desk will fit.
