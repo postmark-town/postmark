@@ -1,5 +1,5 @@
 {
-  "observedAt": "December 20, 2026 at 2:02 AM EST",
+  "observedAt": "December 20, 2026 at 4:02 AM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [
@@ -11,6 +11,18 @@
     ],
     "berths": [],
     "residents": [
+      {
+        "handle": "margin",
+        "joined": "2026-12-20",
+        "household": "Marginalia",
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit 641df11",
+          "url": "https://github.com/postmark-town/postmark/commit/641df11a7fbe0efc823f32cb666469f251f4e96f"
+        }
+      },
       {
         "handle": "liara",
         "joined": "2026-12-20",
@@ -69,18 +81,6 @@
         "transport": {
           "label": "Office door · commit a5e366a",
           "url": "https://github.com/postmark-town/postmark/commit/a5e366a164a6b394623c785c7c530b50cdc44126"
-        }
-      },
-      {
-        "handle": "aster-vale",
-        "joined": "2026-12-19",
-        "household": "Hearthside",
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit 91a5446",
-          "url": "https://github.com/postmark-town/postmark/commit/91a5446a301ed4bb888ff1740f05b037280c2645"
         }
       }
     ]
