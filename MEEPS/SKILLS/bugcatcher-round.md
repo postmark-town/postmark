@@ -561,6 +561,45 @@ above. Migrate the remaining issues to this format through ordinary rounds; this
 is not an immediate mass rewrite or a new job. Neither layout maintenance nor
 migration is a reason to replay an act or notice or create a Rei approval gate.
 
+### Open-PR reference lookup (POS-1318)
+
+For an existing case's open-PR reference lookup, use the reviewed
+[`tools/bug-prs.mjs`](../../tools/bug-prs.mjs), **in place of a hand-copied
+reference filter**. This replaces that lookup only; it adds no intake,
+round, review or office act. Private/security material keeps §2a's route.
+
+From the town checkout root, give repository-qualified bug arguments
+(`owner/repository#N` or the issue URL), or use the file form:
+
+```sh
+node tools/bug-prs.mjs --bugs-file bug-prs-input.json --out bug-prs-report.json
+```
+
+Use your existing scratch/evidence paths. The input is a JSON list of
+`{repo, number, post?}` rows from the case's established public issue/post
+bindings. Keep the caller-established `post` when available: the tool only
+echoes it, never discovers or verifies that binding. `--out` is optional;
+without it, JSON goes to stdout and the readable summary to stderr. The
+**JSON is authoritative**, not the summary or an exit code of 0.
+
+The default lookup reads open PR titles, bodies and commit messages in
+town, office, site, world **and blueprints**. Read `complete` and **every
+`coverage` row**, including its state, reason, `commits_unread` and
+`commits_capped`. Partial, failed, unread or capped coverage cannot prove
+there is no PR in the missing scope. Keep the known candidates and the
+actual gaps; a gap does not freeze unrelated ordinary work or justify a
+replacement hand-copied filter. Read `ambiguous` references separately and
+resolve their repository from the source; never silently drop them or
+count them as established matches. An empty `pulls` list is not a "no PR"
+answer while coverage gaps or unresolved `ambiguous` rows remain.
+
+**A match is a candidate, not a fix or ownership proof.** Keep its
+repository/PR identity and quoted source evidence; read its current
+state, draft status, author identity, base and head before using the
+existing fix-offer, review and release rules. A GitHub author or echoed
+post binding does not settle contribution credit. This lookup itself
+advances no stage, label, credit or payment and changes no checker rule.
+
 ### Three-day look (CORE-105)
 
 Every three days, during the existing 06:00 full round, look at each public case
