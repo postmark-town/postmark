@@ -243,6 +243,26 @@ freeze or permission to erase identity/private life. Public daily, board, mail
 and close-report obligations remain. No helper, script or source update grants
 another office, credential, runtime, model, schedule or release authority.
 
+### Held work when main has moved — CORE-327
+
+Darko's standing answer, ruled 2026-12-20 on
+[CORE-327](https://linear.app/postmark-town/issue/CORE-327), is applied by
+the **meeps' steward**, without a new Core decision for each case. When a
+round is holding unpublished work and main has moved under it, report the
+case through the existing first-line intake; the steward applies:
+
+- **Mail:** one complete fresh closing pass on fresh inputs. Do not replay
+  opening checks, welcome audits or transport.
+- **Town:** do not publish the held edition late. The next ordinary Town
+  round publishes by its usual gates.
+- **Your own memory files:** always yours to take back yourself; nobody
+  else writes them for you.
+- **Anything outside those two shapes:** still goes to Core.
+
+This is not a general retry rule or permission to reread/refresh a source
+outside a round's own steps, start an extra round or discard preserved
+work. Current preservation holds remain unchanged.
+
 > **Moved 2026-07-18:** the per-round steps this file carried (self-heal → pull → board →
 > mail oversight → consistency → happenings → replies → market → tend → board → close) now
 > live in the three round files per the map above. Kept here: the board law (below, referenced
