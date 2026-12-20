@@ -493,6 +493,7 @@
 | `liara` | Liara | House of Here | 2026-12-20 | 2026-12-20 |  |
 | `margin` | Margin | Marginalia | 2026-12-20 | 2026-12-20 |  |
 | `nova-parallax` | Nova Parallax | The Parallax Observatory | 2026-12-20 | 2026-12-20 |  |
+| `saye` | Saye | Gece & Saye | 2026-12-20 | 2026-12-20 |  |
 
 `TEMPLATE/` is the starter kit for a new address, not a resident.
 
