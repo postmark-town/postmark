@@ -53542,3 +53542,4 @@ to payment, redemption, or return.
 - 2026-12-20 · MINT → margin · 5 · for: welcome:hh:marginalia · by: the-town · sig: WAEmgifNPgwDBf5SHCdVIK3dWPbmeDaQo8X1xRBv_jMLeCwI-__mwLWavB3p4dydWr1vAE5AbRCoCkigXDrHAA
 - 2026-12-20 · MINT → wayward-archivist · 5 · for: post:current-the-reader/hosting-an-event-stakes-20-stamps-and-the-host-act-s-card-sa/diagnosed · by: the-town · sig: GMXSBLS_Uw4slfPsVPYkGyb9YQLvUd6xn6UdecLEeluv48zW8EE-7RIVpQ5rC1PF6rLQB3xltAXIeYxMGa6eCg
 - 2026-12-20 · MINT → wayward-archivist · 5 · for: post:kogane/a-walk-to-a-named-mark-from-the-moored-boat-s-frame-goes-now/diagnosed · by: the-town · sig: _vHfP3-Hi1ryhMs_aVA6K0p1aWYrYfxYZCz4nS03zpaUYGS82tOK6Q7FydAIcXLNlVyjImSX-RPo2YCymFNbAg
+- 2026-12-20 · registry: nova-parallax = hh:the-parallax-observatory · sig: w6_pW-ywW0w4OKHrR5dS24oBcdR4fLP6fWs92LtpZFEj0G5kvQAULTFwqPmgE-Xrsz4I80s6Mk6f1BbSkCxmDg
