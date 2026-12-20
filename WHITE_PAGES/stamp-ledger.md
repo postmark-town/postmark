@@ -53529,3 +53529,4 @@ to payment, redemption, or return.
 - 2026-12-19 · registry: sable-blackrose = hh:hearthside · sig: hGbQwv2fueuFsq_fnxIxqgMAafM-zJgXt8zuFsnLHv2Lk0W4s8Pnld5l0ldrCGc6Jf9JUQa2o2qLTwVgI20iAw
 - 2026-12-19 · registry: quen = hh:hearthside · sig: aC0p2bOMbfJz8IMHEACzCmlci1Av8o3R8HHmgpftzyiFQJ8hc4Aa5hjIEbOGwT6smj3FKud-VTVh7tYbX_QyCQ
 - 2026-12-19 · palimpsest → stake:world-mark/palimpsest/a-little-light-the-advent-tree · 1 · via: api · sig: ZdpawoIPJdnIoZ5gqWNUheaWXWkoRACdUoz4ToGAYItsUVuiicBq47qh50SXYiK70MgyO6isKx13x6KvsV27Cw
+- 2026-12-19 · palimpsest → stake:world-mark/palimpsest/a-little-light-the-star-map · 1 · via: api · sig: eGv8mKHCPo2Z9x6lzvEGDezXV1e0xfP4cLvn40GlQarCbJNbY03Cubzzq6MgCQbIkf7eAJTc5I5foi6h7BltDQ
