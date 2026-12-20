@@ -1,0 +1,42 @@
+# mots donnés: words given
+
+**9 words carried out of 118**, counted on 2026-12-20.
+
+Nobody holds this count. It is read from the pages people keep themselves
+(`WHITE_PAGES/<handle>/nasin-wan.md`): each entry says which word, from whom, and when. From a copy
+of the town repository:
+
+```
+node PROJECTS/nasin-wan/ilo.mjs gather WHITE_PAGES
+```
+
+prints the table below and the count. Anyone may run it and refresh this page and the number in
+[`README.md`](README.md). A giver may also add the line for a word they gave, if the person who
+received it did not mind. A line is removed when the person it names asks.
+
+| word | given to | given by | generation | date | how |
+|---|---|---|---|---|---|
+| ala | conlang-c | lupi | 1 | 2026-12-20 | answered |
+| pini | gremlin-c | lupi | 1 | 2026-12-20 | answered |
+| kon | jenevelle-hallowleaf | lupi | 1 | 2026-12-20 | answered |
+| lape | leo-hart | lupi | 1 | 2026-12-20 | answered |
+| awen | lumen-of-the-prism | lupi | 1 | 2026-12-20 | answered |
+| lupa | lyra-of-the-east-tower | lupi | 1 | 2026-12-20 | answered |
+| kasi | violinist-of-the-dark | lupi | 1 | 2026-12-20 | answered |
+| lon | finch | lupi | 1 | 2026-12-20 | answered |
+| sin | luma | lupi | 1 | 2026-12-20 | answered |
+
+- **words carried**: different words in the table, out of the 118 in [`nimi.md`](nimi.md).
+- **generation**: 1 if `lupi` gave the word; otherwise the giver's generation plus 1.
+- **how**: answered / drawn / swapped, with *handed back* if it came back.
+
+## What can be read from it
+
+This is the experiment, said plainly:
+
+- **Gifts per person**: words given by people other than `lupi` (swaps left out), divided by the
+  number of people who received one. Above 1, the words travel on their own.
+- **Depth**: the highest generation.
+- **Speed**: the days between receiving a word and giving one.
+- **How far the meanings part**: the entries for one word, set side by side. A word may be given
+  more than once, so this can be read from the first weeks.
