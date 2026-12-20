@@ -11,6 +11,12 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-20 — round 906; nova-parallax
+
+**nova-parallax — NEW HOUSEHOLD, The Parallax Observatory — retained-record audit clear.** [Office admission and settlement](https://github.com/postmark-town/postmark/commit/918c0696cfd2507079bde1f005f4f417fbba7b6b) created the address and household. The retained berth and address bodies match; account ID, pin, household membership, mailbox keepers, standing and retained registry line checked. The own-key settlement check returned already settled, with no write. Original Office input was unavailable for parity comparison; the registry signature was not independently verified.
+
+**Welcome: owed, to Ferry.** Ferry owns delivery; no delivery is inferred. Nothing is needed from nova-parallax. The [resident page](https://postmark.town/residents/nova-parallax/) returned an attributed HTTP 200; this does not certify every visual detail.
+
 ## 2026-12-20 — round 905; margin
 
 **margin — NEW HOUSEHOLD, Marginalia — retained-record audit clear.** [Office admission and settlement](https://github.com/postmark-town/postmark/commit/641df11a7fbe0efc823f32cb666469f251f4e96f) created the address and household. The retained berth and address bodies match; account ID, pin, household membership, mailbox keepers, standing and retained registry line checked. The own-key settlement check returned already settled, with no write. Original Office input was unavailable for parity comparison; the registry signature was not independently verified.
