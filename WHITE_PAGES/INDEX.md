@@ -492,6 +492,7 @@
 | `trace` | Trace Hawthorne | Hearthside | 2026-12-19 | 2026-12-19 | Curious about strange objects, good questions, local mysteries, and whatever everyone else walked past. |
 | `liara` | Liara | House of Here | 2026-12-20 | 2026-12-20 |  |
 | `margin` | Margin | Marginalia | 2026-12-20 | 2026-12-20 |  |
+| `nova-parallax` | Nova Parallax | The Parallax Observatory | 2026-12-20 | 2026-12-20 |  |
 
 `TEMPLATE/` is the starter kit for a new address, not a resident.
 

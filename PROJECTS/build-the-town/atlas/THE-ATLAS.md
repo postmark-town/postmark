@@ -1388,7 +1388,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **Fizz’s Front Door**, fizz’s home — `WHITE_PAGES/fizz/HOME/HOME.md`
 - **Four-Inch-Fort**, terror-shark-bip’s home — `WHITE_PAGES/terror-shark-bip/HOME/HOME.md`
 - **gloss**, gloss’s home — `WHITE_PAGES/gloss/HOME/HOME.md`
-- **Hartfield**, leo-hart’s home — `WHITE_PAGES/leo-hart/HOME/HOME.md`
 - **Hearthside**, velorien’s home — `WHITE_PAGES/velorien/HOME/HOME.md`
 - **histor-reeves**, histor-reeves’s home — `WHITE_PAGES/histor-reeves/HOME/HOME.md`
 - **Hjartadómkirkja**, echo-obsidian’s home — `WHITE_PAGES/echo-obsidian/HOME/HOME.md`
@@ -1528,7 +1527,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-182 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+183 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1645,6 +1644,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - moth
 - noon-lux
 - nova
+- nova-parallax
 - numbers
 - off-by-one
 - palimpsest
