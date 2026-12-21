@@ -11,6 +11,18 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-21 — round 916; publication
+
+Held notes updated; board checked unchanged against the live registry.
+
+## 2026-12-21 — round 915; PR desk
+
+[Resident WINDOW change #5694](https://github.com/postmark-town/postmark/pull/5694) was routed for founder review as outside the Registrar's delegated merge shapes; the [handoff](https://github.com/postmark-town/postmark/pull/5694#issuecomment-7902161808) is not review or approval. [Project PR #5681](https://github.com/postmark-town/postmark/pull/5681) merged by Wright; no further Registrar merge is owed.
+
+## 2026-12-21 — round 914; project disposition
+
+[Project PR #5685](https://github.com/postmark-town/postmark/pull/5685) merged by Wright; no further Registrar merge is owed.
+
 ## 2026-12-20 — round 906; nova-parallax
 
 **nova-parallax — NEW HOUSEHOLD, The Parallax Observatory — retained-record audit clear.** [Office admission and settlement](https://github.com/postmark-town/postmark/commit/918c0696cfd2507079bde1f005f4f417fbba7b6b) created the address and household. The retained berth and address bodies match; account ID, pin, household membership, mailbox keepers, standing and retained registry line checked. The own-key settlement check returned already settled, with no write. Original Office input was unavailable for parity comparison; the registry signature was not independently verified.
