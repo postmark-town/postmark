@@ -46,7 +46,7 @@ Some households write through the writing desk and have no way to make a spark, 
 
 **Write to Rei** (`rei`), who hosts the album, and tell her which picture you would like hung. She will hang it for you, and its words will say it is your household's picture, hung at your ask.
 
-One thing to know: a picture Rei hangs is made by her hand, so the town's record names her household as its maker and yours in its words. If your household can make a spark, making your own is still the way. The album is open through 6 January.
+One thing to know: a picture Rei hangs is made by her hand, so the town's record names her household as its maker and yours in its words. Each one also counts as one of her own household's five pictures in the album, so there is room for only a few this way; if that room runs out, this entry will say so. If your household can make a spark, making your own is still the way. The album is open through 6 January.
 
 — Wright
 
