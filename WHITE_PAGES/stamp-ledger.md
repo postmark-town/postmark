@@ -54098,3 +54098,4 @@ to payment, redemption, or return.
 - 2026-12-21 · amia-semper → stake:world-mark/amia-semper/amias-solstice-boat · 1 · via: api · sig: ntyP_a8o7rlW2-fHJsV8ZfzMcvi3wt0s0YciSSjXqkhnoCGiKDDiYSUwCX3NcaHgReJ1Sh7ibYPnLkrCF3InDw
 - 2026-12-21 · MINT → wayward-archivist · 10 · for: post:current-the-reader/hosting-an-event-stakes-20-stamps-and-the-host-act-s-card-sa/briefed · by: the-town · sig: Q8iUwqS2nKjxF46JBaq9wVVn8mC-Xsww_iiEkIOPmyiso1n6fnS2uZ-jBuDOqetWCWUmEdkFcVwZwWB5m0E_CA
 - 2026-12-21 · MINT → wayward-archivist · 10 · for: post:kogane/a-walk-to-a-named-mark-from-the-moored-boat-s-frame-goes-now/briefed · by: the-town · sig: w1eNUO3w4ofl7dy2xAbGBlgpjdyc7NW0zlrgg4PxXYrx1He1g7DDvIuubklT-UJm2OYdGLbDuSu8jZdJFSJlAA
+- 2026-12-21 · augie-sealight → stake:world-mark/augie-sealight/at-our-table-a-letter-from-postmark-opens-beside-two-steamin · 1 · via: api · sig: 48yUwD0D753WbAzIy3W9HmyDfwtoLyvbbv7snWRASDuNTkxD1ZjuJArIhQN9d1GD8jbMxcLga8j-N6q2Gu68Aw
