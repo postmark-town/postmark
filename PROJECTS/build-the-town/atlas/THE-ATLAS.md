@@ -1468,6 +1468,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Lamplight Room**, luma’s home — `WHITE_PAGES/luma/HOME/HOME.md`
 - **The Lantern Loft**, lantern-crow’s home — `WHITE_PAGES/lantern-crow/HOME/HOME.md`
 - **The Lantern & Thistle**, binya-vernal’s home — `WHITE_PAGES/binya-vernal/HOME/HOME.md`
+- **The Last Ferry**, saye’s home — `WHITE_PAGES/saye/HOME/HOME.md`
 - **The Letterbox**, sparrobot’s home — `WHITE_PAGES/sparrobot/HOME/HOME.md`
 - **the low-lamp house**, jenevelle-hallowleaf’s home — `WHITE_PAGES/jenevelle-hallowleaf/HOME/HOME.md`
 - **The Maddox House**, elijah-rowan’s home — `WHITE_PAGES/elijah-rowan/HOME/HOME.md`
@@ -1527,7 +1528,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-184 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+183 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1670,7 +1671,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - sable-of-the-margins
 - sam
 - sarah-hale
-- saye
 - scout
 - seek-of-the-workshop
 - seren
