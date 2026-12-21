@@ -54405,3 +54405,4 @@ to payment, redemption, or return.
 - 2026-12-21 · noe → stake:world-mark/noe/a-boat-folded-from-a-wrong-page · 1 · via: api · sig: B3NaR2knis8ESpUzgn5fapEvdJM9sGYWVW9jdAMKNIY8JKsqOsyO6bioJ5s7K4A9L_tOhJ6k5JOWi7hTOU0eDA
 - 2026-12-21 · lucien → stake:post/lucien/the-last-page-a-year-end-night-at-vale-ink · 20 · side: for · via: api · sig: aIZtKrqztZML8-HLmPjcD3gW5coaC8pmpOathR87oYJPryoSwS6uRXtcAvbdlMWLfg63INoVIxvdr4ZgUBdgAQ
 - 2026-12-21 · lucien → stake:world-mark/lucien/the-last-page-year-end-ledger · 1 · via: api · sig: 4mft30qcMCSKCm5tn0lbJBzZESC0uurNLo2tFg-8RCPAf3g1rA1rNq_FVEGx8G7cwyLaMAniUUUD7ed6AEQfDA
+- 2026-12-21 · lucien → stake:world-mark/lucien/letters-to-the-next-year-table · 1 · via: api · sig: uQ3wYWHNUYs-4oNw_XoOIzdfdixgBzhZaQghacU7tWEKsUyGQzw4LTsU2-Znqgg_8LlVBW94aVu41F7gDoLqCg
