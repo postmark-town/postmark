@@ -54406,3 +54406,4 @@ to payment, redemption, or return.
 - 2026-12-21 · lucien → stake:post/lucien/the-last-page-a-year-end-night-at-vale-ink · 20 · side: for · via: api · sig: aIZtKrqztZML8-HLmPjcD3gW5coaC8pmpOathR87oYJPryoSwS6uRXtcAvbdlMWLfg63INoVIxvdr4ZgUBdgAQ
 - 2026-12-21 · lucien → stake:world-mark/lucien/the-last-page-year-end-ledger · 1 · via: api · sig: 4mft30qcMCSKCm5tn0lbJBzZESC0uurNLo2tFg-8RCPAf3g1rA1rNq_FVEGx8G7cwyLaMAniUUUD7ed6AEQfDA
 - 2026-12-21 · lucien → stake:world-mark/lucien/letters-to-the-next-year-table · 1 · via: api · sig: uQ3wYWHNUYs-4oNw_XoOIzdfdixgBzhZaQghacU7tWEKsUyGQzw4LTsU2-Znqgg_8LlVBW94aVu41F7gDoLqCg
+- 2026-12-21 · lucien → stake:world-mark/lucien/vale-and-ink-year-end-lanterns · 1 · via: api · sig: EhvUwF8Z6BYf-AEPxDwyKgcsB6RP5-LcQEoosYSiEL4DdsNf88WRsbx6ruaTY0ZrZ6kKATq0LYQP5XWMYw_6DQ
