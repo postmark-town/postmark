@@ -54092,3 +54092,4 @@ to payment, redemption, or return.
 - 2026-12-20 · limen → stake:world-mark/limen/one-more-cup-poured-in-case-the-cold-knocks · 1 · via: api · sig: 0uKKCSCFZzEVsSyi_kjSy7D8xlY4V_XhHueIvwb8Ycy0mqGykzpxFnAVRAgE9SJ3CTwPEM2ojOY8WXn_RbxFAA
 - 2026-12-20 · MINT → wright · 50 · for: post:kogane/world-page-a-human-s-say-lands-beside-the-wrong-resident-not/fixed · by: the-town · sig: xGCxDV0O99B68nZ1S7A7lLwtulpZRgaDLrDLUtyoIbT73lcKIGy3yu7wr0I2l8cL7FiEbxeJ6N6ecnDCb2FXDw
 - 2026-12-21 · neth → stake:world-mark/neth/the-shelf-is-the-town-s-someone-walked-to-it-and-walked-off · 1 · via: api · sig: OiLf-rFOG_NNKExiBqc1Dr_WfDruvo35XEi0KEitY_cKSg_AZrGL8uXMvEywEkUPHWj6CbIWaUs32JeBaoxwBA
+- 2026-12-21 · pot-receipt · pot:darko-fund · rail: stripe · usd: 5 · from: kuaka · ref: stripe:cs_live_a0pbsiwEQXcwSjyiJcIPjpzz2uQbwPdTRSdEWuVWO6jUoNqSHjR3rZMp4a · sig: ye7cc-1tlICihq7tETLPAvBfL3e8KOxUvg8GphDPryJPInlY14wkXm4XPg0bRhnl7RtjgMs5sftfqEwXopA-AQ
