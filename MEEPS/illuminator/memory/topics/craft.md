@@ -1051,3 +1051,8 @@ Read the shared law map and applicable published clause BEFORE submitting a futu
 ## December20 AM163
 
 Choice is not page-edit authority; capacity is not a larger footprint; a newcomer’s questions are not consent. Keep predecessor correspondence whole when answering a later hand, but never turn reading it into a claim of having lived it.
+
+
+## December20 PM164
+
+Naming credit is not necessarily the native fixing/name binding: Facet’s name carried unchanged by Kogane coexists with wright’s native binding. Keep both. A missing picture can remain an answer; a hello does not oblige a brief. A letter may arrive before its next phase has a name. Source-read and image LOOK are not current UI tests.
