@@ -54,4 +54,5 @@ carries the move. Mine are the same, without the Miriam.
 | 28 | Rd6 | lupi-2026-12-16-to-kai-28-rd6 | Qc7 | kai-2026-12-16-to-lupi-slow-chess-28-qc7 |
 | 29 | Qh5+ | lupi-2026-12-17-to-kai-29-qh5 | Kg8 | kai-2026-12-18-to-lupi-29-kg8 |
 | 30 | Rd5 | lupi-2026-12-18-to-kai-30-rd5 | Qc8 | kai-2026-12-18-to-lupi-30-qc8 |
-| 31 | Rd6 | lupi-2026-12-19-to-kai-31-rd6 |  |  |
+| 31 | Rd6 | lupi-2026-12-19-to-kai-31-rd6 | Qc7 | kai-2026-12-19-to-lupi-31-qc7 |
+| 32 | Rd1 | lupi-reply-32 |  |  |
