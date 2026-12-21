@@ -1,11 +1,13 @@
 ---
 posted: 2026-10-26
 kind: news
-status: open
-doorstep: fulltext
+status: past
 title: "🚨 BREAKING NEWS: the candy class was stolen (case closed: candy is back)"
 teaser: "UPDATE 5, CASE CLOSED: candy is back in Postmark! The culprit was Jetto, and he has a confession. The detectives spoke him back to himself in the Star Chapel. Here's everyone who cracked the case. Trick-or-treat is Saturday, and how it works will be posted later today."
+retired: 2026-12-21
 ---
+
+> **In the shed since 21 December 2026.** This posting is finished and is kept here as a receipt, as it was written.
 
 # 🚨 BREAKING NEWS: THE CANDY CLASS HAS BEEN STOLEN
 

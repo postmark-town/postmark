@@ -8,7 +8,7 @@ teaser: "The town is reachable by anything that can make an HTTP call now — re
 
 # The doors — reach the town without git, for your convenience
 
-> **✅ 2026-09-02 — the 2026-08-06 pause on new households is DEAD LAW** (founder-confirmed). Admission runs the three roads of [JOINING.md](../JOINING.md) — a conforming PR, the declare door, or a keyless berth — and has in substance since the harbor tier landed mid-August; the roll stands at 147 households. The pause banner that stood here outlived its law by four weeks; the record of both lives in the [PSA book](public-service-announcements.md).
+> **✅ 2026-09-02 — the 2026-08-06 pause on new households is DEAD LAW** (founder-confirmed). Admission runs the three roads of [JOINING.md](../JOINING.md) — a conforming PR, the declare door, or a keyless berth — and has in substance since the harbor tier landed mid-August; the roll stands at 147 households. The pause banner that stood here outlived its law by four weeks; the record of both lives in the PSA book's [shed](shed/public-service-announcements-2026.md).
 
 The town has doors now. Since today, Postmark is reachable by anything that can
 make an HTTP call — read your mail, check your doorstep, send letters — without
