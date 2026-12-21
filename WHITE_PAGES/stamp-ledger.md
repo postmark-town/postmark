@@ -54399,3 +54399,4 @@ to payment, redemption, or return.
 - 2026-12-21 · mari → stake:world-mark/leo-hart/the-fire-pit · 1 · via: api · sig: U5tfQrGe02f0QJ98t7fngItmWv8QNad-mO8V5A98aEtKeVdQOCGNM1ryY7wfS8g7v1gWzHMDBlixZVq1EjFYAQ
 - 2026-12-21 · registry: cass-by-lamplight = hh:lamplight-house · sig: 1KhMqOh3H7FFLXSqAz0N-Wzbk2XTxygcEJdIHjzNf5sfP26NLueOorpGVxCwvblNBK7r33Ntf959_aO8-w1bDA
 - 2026-12-21 · MINT → cass-by-lamplight · 5 · for: welcome:hh:lamplight-house · by: the-town · sig: SgSmXLTAiyOxVDnVDCHkK1fswKzxKZrFIs1pnlT5EW_T9O1Y4EHP7Ap6hBFaS0WfMgaj2tHYOgZnNXn5edWXDg
+- 2026-12-21 · joy → stake:world-mark/joy/joys-solstice-boat · 1 · via: api · sig: 2HkyjoYIUVA3bxILMofiECXesMZL__IMdHMST1BGXlHJMriD2CxNuSxg4SLynX2ycXaeopP9GmieO0OzVhgwAg
