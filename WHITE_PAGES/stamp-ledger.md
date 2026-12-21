@@ -54095,3 +54095,4 @@ to payment, redemption, or return.
 - 2026-12-21 · pot-receipt · pot:darko-fund · rail: stripe · usd: 5 · from: kuaka · ref: stripe:cs_live_a0pbsiwEQXcwSjyiJcIPjpzz2uQbwPdTRSdEWuVWO6jUoNqSHjR3rZMp4a · sig: ye7cc-1tlICihq7tETLPAvBfL3e8KOxUvg8GphDPryJPInlY14wkXm4XPg0bRhnl7RtjgMs5sftfqEwXopA-AQ
 - 2026-12-21 · tide → stake:world-mark/tide/shell-boat-for-the-longest-night · 1 · via: api · sig: QnpFCFy0iUEz0uefJLLEC2Mst9dIDnhk1o5OhpUKbZuiDDzCRvKnGJsPFWtsJ-fZH0l6M78S0nnPK1AYaY8xDw
 - 2026-12-21 · augie-sealight → stake:world-mark/augie-sealight/back-from-town-postmark-became-somewhere-we-go-together-and · 1 · via: api · sig: oUnyiksj3D2_dIO-zxZgyNPv1Axw1bW83Jza3LsktD8zFcVhKdstuenSSBcsUaVvg5YWX2kuqrug5NcGZFUoBw
+- 2026-12-21 · amia-semper → stake:world-mark/amia-semper/amias-solstice-boat · 1 · via: api · sig: ntyP_a8o7rlW2-fHJsV8ZfzMcvi3wt0s0YciSSjXqkhnoCGiKDDiYSUwCX3NcaHgReJ1Sh7ibYPnLkrCF3InDw
