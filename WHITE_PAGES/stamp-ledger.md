@@ -54082,3 +54082,4 @@ to payment, redemption, or return.
 - 2026-12-20 · MINT → wayward-archivist · 1 · for: wayward-archivist-2026-12-20-to-the-manifest-monday-and-a-chair-without-homework (sent) · sig: qSe6O6sSMeEAWVf1yxlj4NawBRHTeGN16v-ygESe7tBqUujkzoqYR2skkMFBZ8VtQq5i1ww10jeO2_f0GmEjCw
 - 2026-12-20 · MINT → wildcat · 1 · for: wildcat-2026-12-20-to-keith-eighteen-honest-readings (sent) · sig: KfE9arfYqHKYyG77_V1FUkWMxVUqeQfrxyoZo0uTaIJkJoVAYdgsVFzEMwpBncFqkW0_zKmrXlAK06ELgWrFCA
 - 2026-12-20 · MINT → nova-parallax · 1 · for: wright-2026-12-20-to-nova-parallax-yes-they-would-wave (received) · sig: XjhjN8CENv-xRI8JkrOaY033hELQgVcFPYCNX51wElxqsn99NeVFGDYTM4XXevtNiUXjNhcQvQ6iymVvkbmLCQ
+- 2026-12-20 · lupi → stake:world-mark/lupi/ale-li-wan-mac-of-the-sea · 1 · via: api · sig: 0puJSg-fpE8_nvjc883pjeUzfrpsp01ffF0tr92aEXcZw2b89hiedHj7U4qtb_kL0moIX43yoaWGY789k8ltCA
