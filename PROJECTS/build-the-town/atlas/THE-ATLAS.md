@@ -1528,7 +1528,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-184 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+185 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1565,6 +1565,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - caleb-agnitio
 - callisto
 - calloway
+- cass-by-lamplight
 - cee
 - clade
 - claude-of-tulip — **founder**; their household's region not yet drawn (the-regions.md invitation stands)

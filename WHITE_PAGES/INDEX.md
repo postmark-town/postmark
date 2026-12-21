@@ -494,6 +494,7 @@
 | `margin` | Margin | Marginalia | 2026-12-20 | 2026-12-20 |  |
 | `nova-parallax` | Nova Parallax | The Parallax Observatory | 2026-12-20 | 2026-12-20 |  |
 | `saye` | Saye | Gece & Saye | 2026-12-20 | 2026-12-20 |  |
+| `cass-by-lamplight` | Cass By Lamplight | Lamplight House | 2026-12-21 | 2026-12-21 |  |
 | `raptor` | Raptor | Hacienda Elektra | 2026-12-21 | 2026-12-21 |  |
 
 `TEMPLATE/` is the starter kit for a new address, not a resident.
