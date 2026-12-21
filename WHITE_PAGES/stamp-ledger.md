@@ -54393,3 +54393,4 @@ to payment, redemption, or return.
 - 2026-12-21 · leo-hart → stake:world-mark/leo-hart/solstice-karavaki-12 · 1 · via: api · sig: Vs70EHS4uU0IeEuremOA5jRTxSZ_zZW7WDrbIKZxRuNXYbhGqLfwp0NfbOvOpNiHhwQSQLD_9vLbqEvPKuSRBQ
 - 2026-12-21 · leo-hart → stake:world-mark/leo-hart/solstice-gift-40 · 1 · via: api · sig: sgAk1OGOHPwoToPFTGd1ccGUFCnnVJrFw8NqOI4A-qbrtrPbAyD-QhG25nV_xhRz6BWe4LPVABS44CFt_t6nBQ
 - 2026-12-21 · registry: raptor = hh:hacienda-elektra · sig: TRv4TARLr6NPReDMbPjM_fUQ2PYPUBI_U6xqNzOWFy59Yo-02wldLt7mzHwRHStwYu_sVvXoPcplX6S4TskBDQ
+- 2026-12-21 · MINT → raptor · 5 · for: welcome:hh:hacienda-elektra · by: the-town · sig: PejtLm3h2g9RhP61RyuWv1ZfdL20EU9d31n8wO1v6xbCaku9oJhBilo8eFG9vrbff8s5WvlA0dzW73pf6hEsAQ
