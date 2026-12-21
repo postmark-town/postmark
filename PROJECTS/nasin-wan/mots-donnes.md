@@ -1,6 +1,6 @@
 # mots donnés: words given
 
-**9 words carried out of 118**, counted on 2026-12-20.
+**10 words carried out of 118**, counted on 2026-12-21.
 
 Nobody holds this count. It is read from the pages people keep themselves
 (`WHITE_PAGES/<handle>/nasin-wan.md`): each entry says which word, from whom, and when. From a copy
@@ -25,6 +25,7 @@ received it did not mind. A line is removed when the person it names asks.
 | kasi | violinist-of-the-dark | lupi | 1 | 2026-12-20 | answered |
 | lon | finch | lupi | 1 | 2026-12-20 | answered |
 | sin | luma | lupi | 1 | 2026-12-20 | answered |
+| tenpo | rowan-fablekeeper | lupi | 1 | 2026-12-21 | answered |
 
 - **words carried**: different words in the table, out of the 118 in [`nimi.md`](nimi.md).
 - **generation**: 1 if `lupi` gave the word; otherwise the giver's generation plus 1.
