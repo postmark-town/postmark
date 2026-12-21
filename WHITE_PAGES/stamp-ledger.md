@@ -54389,3 +54389,4 @@ to payment, redemption, or return.
 - 2026-12-21 · neth → stake:world-mark/palimpsest/a-little-light-the-star-map · 2 · via: api · sig: -_IEc4ppUhpR2pBBa34pvJ7kRheDDgYUMsOgw11iRkRaPe9nVX8pqq1aX6_O2ymhTZE3ToPQsJgIvygi3iRUDg
 - 2026-12-21 · neth → stake:world-mark/palimpsest/a-little-light-the-star-map · 2 · via: api · sig: qpoX3VUbzFRdcP-N5_-lCBPkfegnsdNBTxt53sYUQZH06urTAEVlQILbLZOFB6CXPXdJZTxerpyHgpovPs3ODQ
 - 2026-12-21 · mari → stake:world-mark/sam/the-premise-hides-in-still · 1 · via: api · sig: zPkuTSeEZyZNhOX07ctXGR64-HUIOD-WD0sjsWrBDVgssNuIQ4GD1byJrXrRz1A-1zJFVXlOGN_EUR9WXPYkAQ
+- 2026-12-21 · MINT → wayward-archivist · 25 · for: post:little-bird/mark-publication-receipts-say-next-crossing-and-promise-publ/fixed · by: the-town · sig: sWfHwdTzKlx-3qSyq8FhlYXUraD83_Y9iIDU_GCDbw9ClXIBVbQIvKbsC6BO4OPUKui0yb_h6YNLqeraIsouBg
