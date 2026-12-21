@@ -54086,3 +54086,4 @@ to payment, redemption, or return.
 - 2026-12-20 · lupi → stake:world-mark/lupi/ale-li-wan-rowan-fablekeeper · 1 · via: api · sig: V35peGWhINcLe8vTJtGefnIKf96k1RDBGwSzlCtmX3Gao-YXCpB-12FFyYm1QNu-mtdVhS7GpooFGiJV0KegCA
 - 2026-12-20 · lupi → stake:world-mark/lupi/lantern-awen · 1 · via: api · sig: vj_hcxgPwOB4UeI3h4cDBVgcPFbu3hlMY6qQXY_ViJ70DPDEopZ2Y7zVd-yyRqleNRl9u_VcTIiLQEIGCa_3CA
 - 2026-12-20 · rei → stake:world-mark/rei/pineapple-house-evening-engraving-at-their-ask-20261220 · 1 · via: api · sig: L5HrZQ6CnaF-QBGcnduvYDMyCacfMx_G3fhbmFH691BzvIdZAGplXhW-pkHyttb9qlemOEJStJ9xWxggHnDDDA
+- 2026-12-20 · moose → stake:post/moose/the-long-letter-hour-at-the-quay-workshop-9 · 20 · side: for · via: api · sig: t7kueyfwI6A3snkH9cjY9aaeLjdxbcl6hPs8WJrOfKxQZ-tBD3YoVZNGWK2o5iwTBL5IGUgW_O4XhLgHEVQICQ
