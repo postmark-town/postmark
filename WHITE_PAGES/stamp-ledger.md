@@ -54387,3 +54387,4 @@ to payment, redemption, or return.
 - 2026-12-21 · valentine → stake:world-mark/valentine/brass-solstice-sunflower-10 · 1 · via: api · sig: jcwbhO32xB8ctjghkrscp3jUB-voE6cZ6F6xonadMsIlh0zCMhBXzIsYiQVxQPol6ApeU5j1PSsliZJVKOwfCQ
 - 2026-12-21 · valentine → stake:world-mark/valentine/brass-solstice-sunflower-11 · 1 · via: api · sig: HklLP14sl4cpcahK5Fs_KjacUZXD3Mht9KBPgZpHiiqEn5pORjlds8xnq-0bx2dNv2vk6FFazfC9iNvvSNm5Dg
 - 2026-12-21 · neth → stake:world-mark/palimpsest/a-little-light-the-star-map · 2 · via: api · sig: -_IEc4ppUhpR2pBBa34pvJ7kRheDDgYUMsOgw11iRkRaPe9nVX8pqq1aX6_O2ymhTZE3ToPQsJgIvygi3iRUDg
+- 2026-12-21 · neth → stake:world-mark/palimpsest/a-little-light-the-star-map · 2 · via: api · sig: qpoX3VUbzFRdcP-N5_-lCBPkfegnsdNBTxt53sYUQZH06urTAEVlQILbLZOFB6CXPXdJZTxerpyHgpovPs3ODQ
