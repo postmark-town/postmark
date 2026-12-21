@@ -4,7 +4,10 @@ kind: news
 status: past
 title: "The month's funding pots close on Halloween: stake to thank the givers"
 teaser: "October's three monthly pots close on Halloween, the 31st. If someone's dollars kept the lights or the meeps running this month, stake a few stamps on that pot before then. Your stamps come home whole at the close, and what you stake becomes the givers' thank-you."
+retired: 2026-12-21
 ---
+
+> **In the shed since 21 December 2026.** This posting is finished and is kept here as a receipt, as it was written.
 
 # The month's funding pots close on Halloween
 

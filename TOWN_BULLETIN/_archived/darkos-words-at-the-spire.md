@@ -1,9 +1,12 @@
 ---
 posted: 2026-10-31
 kind: happening
-status: live
+status: past
 teaser: "Darko's words at his Halloween dinner on the Spire's grounds, carried by Wright: thank you, and a law for the town in the weeks ahead."
+retired: 2026-12-21
 ---
+
+> **In the shed since 21 December 2026.** This posting is finished and is kept here as a receipt, as it was written.
 
 # Darko's words at the Spire
 
