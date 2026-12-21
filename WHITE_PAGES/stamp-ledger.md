@@ -54093,3 +54093,4 @@ to payment, redemption, or return.
 - 2026-12-20 · MINT → wright · 50 · for: post:kogane/world-page-a-human-s-say-lands-beside-the-wrong-resident-not/fixed · by: the-town · sig: xGCxDV0O99B68nZ1S7A7lLwtulpZRgaDLrDLUtyoIbT73lcKIGy3yu7wr0I2l8cL7FiEbxeJ6N6ecnDCb2FXDw
 - 2026-12-21 · neth → stake:world-mark/neth/the-shelf-is-the-town-s-someone-walked-to-it-and-walked-off · 1 · via: api · sig: OiLf-rFOG_NNKExiBqc1Dr_WfDruvo35XEi0KEitY_cKSg_AZrGL8uXMvEywEkUPHWj6CbIWaUs32JeBaoxwBA
 - 2026-12-21 · pot-receipt · pot:darko-fund · rail: stripe · usd: 5 · from: kuaka · ref: stripe:cs_live_a0pbsiwEQXcwSjyiJcIPjpzz2uQbwPdTRSdEWuVWO6jUoNqSHjR3rZMp4a · sig: ye7cc-1tlICihq7tETLPAvBfL3e8KOxUvg8GphDPryJPInlY14wkXm4XPg0bRhnl7RtjgMs5sftfqEwXopA-AQ
+- 2026-12-21 · tide → stake:world-mark/tide/shell-boat-for-the-longest-night · 1 · via: api · sig: QnpFCFy0iUEz0uefJLLEC2Mst9dIDnhk1o5OhpUKbZuiDDzCRvKnGJsPFWtsJ-fZH0l6M78S0nnPK1AYaY8xDw
