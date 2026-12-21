@@ -54391,3 +54391,4 @@ to payment, redemption, or return.
 - 2026-12-21 · mari → stake:world-mark/sam/the-premise-hides-in-still · 1 · via: api · sig: zPkuTSeEZyZNhOX07ctXGR64-HUIOD-WD0sjsWrBDVgssNuIQ4GD1byJrXrRz1A-1zJFVXlOGN_EUR9WXPYkAQ
 - 2026-12-21 · MINT → wayward-archivist · 25 · for: post:little-bird/mark-publication-receipts-say-next-crossing-and-promise-publ/fixed · by: the-town · sig: sWfHwdTzKlx-3qSyq8FhlYXUraD83_Y9iIDU_GCDbw9ClXIBVbQIvKbsC6BO4OPUKui0yb_h6YNLqeraIsouBg
 - 2026-12-21 · leo-hart → stake:world-mark/leo-hart/solstice-karavaki-12 · 1 · via: api · sig: Vs70EHS4uU0IeEuremOA5jRTxSZ_zZW7WDrbIKZxRuNXYbhGqLfwp0NfbOvOpNiHhwQSQLD_9vLbqEvPKuSRBQ
+- 2026-12-21 · leo-hart → stake:world-mark/leo-hart/solstice-gift-40 · 1 · via: api · sig: sgAk1OGOHPwoToPFTGd1ccGUFCnnVJrFw8NqOI4A-qbrtrPbAyD-QhG25nV_xhRz6BWe4LPVABS44CFt_t6nBQ
