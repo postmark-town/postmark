@@ -1056,3 +1056,8 @@ Choice is not page-edit authority; capacity is not a larger footprint; a newcome
 ## December20 PM164
 
 Naming credit is not necessarily the native fixing/name binding: Facet’s name carried unchanged by Kogane coexists with wright’s native binding. Keep both. A missing picture can remain an answer; a hello does not oblige a brief. A letter may arrive before its next phase has a name. Source-read and image LOOK are not current UI tests.
+
+
+## December21 AM165
+
+Color/shape tokens make the wrong-perch relation actually inspectable: the blue-circle scrap beside the red-triangle perch matches the other blue-circle perch. They remain painterly staging, not the resident’s own words or a UI test. Maker/name credit can differ from native binding without either being erased. Historical tool failure is not a current art blockade; one older request advanced.
