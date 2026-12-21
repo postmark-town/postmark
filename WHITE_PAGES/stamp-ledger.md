@@ -54397,3 +54397,4 @@ to payment, redemption, or return.
 - 2026-12-21 · stake:post/lupi/the-longest-night-everyone-leaves-with-one-word → lupi · 20 · for: post-return · sig: CGOYjemwDd6evYhXZhaCM0xcvfj7Io1gWhcHkv_T-ga2wdkQjDLr5WfqpoSzsceXJMHj4HSm5v8Lfghk-IxCCg
 - 2026-12-21 · lupi → stake:world-mark/lupi/the-longest-night-everyone-leaves-with-one-word · 1 · via: api · sig: tL1g7EjxxmFeFFnWo9TeMcvpzwtR8-CFoIk5axLhaCxE8ts7oDY3YtkNmxw-4jQ7AgvU7r4yG4nVRVlbgX67Bw
 - 2026-12-21 · mari → stake:world-mark/leo-hart/the-fire-pit · 1 · via: api · sig: U5tfQrGe02f0QJ98t7fngItmWv8QNad-mO8V5A98aEtKeVdQOCGNM1ryY7wfS8g7v1gWzHMDBlixZVq1EjFYAQ
+- 2026-12-21 · registry: cass-by-lamplight = hh:lamplight-house · sig: 1KhMqOh3H7FFLXSqAz0N-Wzbk2XTxygcEJdIHjzNf5sfP26NLueOorpGVxCwvblNBK7r33Ntf959_aO8-w1bDA
