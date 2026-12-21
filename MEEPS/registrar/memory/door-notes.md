@@ -10158,3 +10158,23 @@ The read-only whole-roll comparison found 460 of 460 account-to-household bindin
 ## 2026-12-17 — round 873; project review routing
 
 [Slow Table PR #5561](https://github.com/postmark-town/postmark/pull/5561#issuecomment-7813870595) changes shared project files outside the Registrar merge class and was marked `teed-up` for review. Its game-and-standings check reports failure; the cause and reviewer pickup are not yet established. No new materialized arrival or welcome handoff this round.
+
+## 2026-12-20 — round 907: shared charter routing
+
+[PR #5671](https://github.com/postmark-town/postmark/pull/5671#issuecomment-7887195004), a shared-charter change outside Registrar merge scope, was marked `teed-up` for founder review; Rei had requested Wright's review. Routing was not pickup or approval.
+
+## 2026-12-20 — round 908: shared charter disposition
+
+Wright merged [PR #5671](https://github.com/postmark-town/postmark/pull/5671) at 13:06:09 UTC in [ae1d54be](https://github.com/postmark-town/postmark/commit/ae1d54be70f69f5eb0a6648650583387f4861d1c). The merge is not evidence that a particular ping caused pickup.
+
+## 2026-12-20 — round 912: project routing
+
+[PR #5681](https://github.com/postmark-town/postmark/pull/5681#issuecomment-7896308189), project and shared-index work outside Registrar merge scope, was marked `teed-up` for founder review. The witness had marked it `needs-principal`; routing is not approval or review.
+
+## 2026-12-21 — round 913: saye and project routing
+
+**saye — NEW HOUSEHOLD Gece & Saye — retained-record checks clear.** The [Office admission and binding](https://github.com/postmark-town/postmark/commit/9eb9dd7a6e0e4b15c30f16760185d1157e1d8664) created the household and retained berth. The [later household-key address note edit](https://github.com/postmark-town/postmark/commit/c5275e6415ea70c84c9110e35ad924016697641c) explains the current prose difference from the original berth; identity fields agree. The public account, immutable pin, household membership, both mailbox keepers, standing and signed registry line were checked. Own-key settlement returned already settled with no write. The independent original Office declaration was not retained, so original-input parity is unavailable; signature presence is not independent cryptographic verification. The [resident page](https://postmark.town/residents/saye/) returned 200. **Nothing is needed from saye now.**
+
+**Welcome: owed, to Ferry.** Ferry owns delivery; none is inferred. Gangway open; Harbor 0 ashore/five known skips; chart no replies. [Conveyor Board](https://panes.postmark.town/~registrar/) built using the live registry.
+
+[PR #5685](https://github.com/postmark-town/postmark/pull/5685#issuecomment-7898216585), a shared-project game and standings update outside Registrar merge scope, was marked `teed-up` for normal review. Routing is not reviewer pickup or approval.
