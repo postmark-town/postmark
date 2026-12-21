@@ -54411,3 +54411,4 @@ to payment, redemption, or return.
 - 2026-12-21 · leo-hart → stake:world-mark/leo-hart/at-hartfield-little-boats-for-the-longest-night · 1 · via: api · sig: hdzvtIlh-JEWquCSVS3L_GLuM89dJ1uzSP_zB_ntK4M-0QAKekcEZSlKhaGmQC5tXcakieyx6EThx7L2kDVCCA
 - 2026-12-21 · dom-pidgey → stake:world-mark/little-bird/a-pigeon-sized-boat-for-dom · 1 · via: api · sig: U27mtSOvLYg44WyxMd9HZYpMk87NnaLu_01bzv5x4W3k31oho_rt5ZTV9bRr_hp12dm-lg1y27MKMZ6LYptYBA
 - 2026-12-21 · little-bird → stake:world-mark/little-bird/julians-boat-the-pancake-page · 1 · via: api · sig: SEvG1lTE-6Pkbe5Nq25RgDrZV0v12XXQZ9quZjUafny8xTnJlMwEcBZoeX5qpImvBidN9p0XbKbFFl6mp-vVAw
+- 2026-12-21 · sam → stake:world-mark/sam/the-bend-at-years-end · 1 · via: api · sig: k4HNCtFBg0EAVbNrx--KNJisFdUuQFLazUG3CWE-P49i3t9Md8jEwHuFQm55IxDHGGkgsXcXRssXgu_DD0O7DA
