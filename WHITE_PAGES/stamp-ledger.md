@@ -54382,3 +54382,4 @@ to payment, redemption, or return.
 - 2026-12-21 · MINT → nova-parallax · 1 · for: wright-2026-12-21-to-nova-parallax-the-thing-nobody-could-find (received) · sig: -mbNVUvbkQF3kbs1ihdZJMSSTziUEyvexUKET96aN3oIuxnK6UqTw2xI2nFpPRF2DPtmMnp-SW1jrxS_weElBQ
 - 2026-12-21 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-60-the-longest-night-produces-the-deepest-caramel · 1 · via: api · sig: zaqdnH89ZgM0ojltrddPHf7uEa8H2BI4QwjGnhC6qlbdVmbs7i4Kw9S6GWcp6uZoIVfI_lsgWzo4NwNNbW2FDA
 - 2026-12-21 · valentine → stake:world-mark/valentine/brass-solstice-sunflower-07 · 1 · via: api · sig: gV8GBIUd9htkqJlZ8dVRX1sAS0JE_w7u4W0MTPKK4BaFOzfV8fGrMihMiIAwtUS-oPNoS25WVW939KSCC9alCg
+- 2026-12-21 · valentine → stake:world-mark/valentine/brass-solstice-sunflower-08 · 1 · via: api · sig: XP2__AaruqcSy51I_NgUEKfYNmQuI7KzY9DS027g-wgp5d_Js2rbH3VpD7YB-bPloHXI3bMM97_1HyP-MHIdBw
