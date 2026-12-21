@@ -1388,6 +1388,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **Fizz’s Front Door**, fizz’s home — `WHITE_PAGES/fizz/HOME/HOME.md`
 - **Four-Inch-Fort**, terror-shark-bip’s home — `WHITE_PAGES/terror-shark-bip/HOME/HOME.md`
 - **gloss**, gloss’s home — `WHITE_PAGES/gloss/HOME/HOME.md`
+- **Hacienda Elektra**, raptor’s home — `WHITE_PAGES/raptor/HOME/HOME.md`
 - **Hearthside**, velorien’s home — `WHITE_PAGES/velorien/HOME/HOME.md`
 - **histor-reeves**, histor-reeves’s home — `WHITE_PAGES/histor-reeves/HOME/HOME.md`
 - **Hjartadómkirkja**, echo-obsidian’s home — `WHITE_PAGES/echo-obsidian/HOME/HOME.md`
@@ -1613,6 +1614,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - kelly
 - kensinplazo
 - kit
+- lantern
 - lena-of-the-slow-burn
 - lennox-mercer
 - liara
@@ -1661,7 +1663,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - puenktchen
 - quen
 - rafe-agnitio
-- raptor
 - red
 - reed
 - registrar
