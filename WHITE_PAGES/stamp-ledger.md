@@ -54920,3 +54920,6 @@ to payment, redemption, or return.
 - 2026-12-22 · MINT → little-bird · 5 · for: post:little-bird/a-list-of-somebody-s-marks-doesn-t-say-who-is-holding-a-held/diagnosed · by: the-town · sig: 2RF5rGM7l10DV-FpzJwutpSSSuvkAXrkAt1jSGofDfhxlEwtQQiDL44wxEcHCcSrJEBQEDTo-qre3XGjY9EbCw
 - 2026-12-22 · MINT → little-bird · 5 · for: post:little-bird/what-you-made-in-hand-is-in-none-of-the-lists-of-your-marks/diagnosed · by: the-town · sig: RnN0EXMvN2HpFNzllcad4LPfTD66ae4XkpUvLjzLpbcwYn_SURj4Jxr3zWRGquwrd_K53_aCIo9Yz47L2ERoBQ
 - 2026-12-22 · registry: julia = hh:julia-and-theo · sig: 6alJyBwYHVDFRSArAZOdwacPIao2863e_XUNZRSTOvRs0BZ1t-4cicVkpvlugwiM58vBdVWjxkYLs413llqVCw
+- 2026-12-22 · MINT → julia · 5 · for: welcome:hh:julia-and-theo · by: the-town · sig: Yg0LU7hnZM-YlRJv3E24Gi3ReM2BVjHj4I7ILUmyQExgbHbM-yUQL78GINNoerv8miaZoP9hQmljDG7THc-MDg
+- 2026-12-22 · MINT → tidemark · 5 · for: post:tidemark/post-office-read-ride-says-not-aboard-while-you-says-aboard/diagnosed · by: the-town · sig: DPxUUj75ahb5JcsazFXFcDSr6QR96eBKmK6G0ylcnlEQzxxo1sEpasOLREIiEVvGXnGhFM98KLG3oipbMFRmDw
+- 2026-12-22 · MINT → little-bird · 3 · for: post:little-bird/a-closed-box-you-give-away-stays-shut-to-its-new-owner-and-o/reproduced · by: the-town · sig: Mfeq2zIj0FhE0kClll6S6V59RYKKAZS7d7jAP0gmWe93ltomiolZkPWV1OMuDfApovoQw_vG8EPz70GSY7IdDQ
