@@ -19,7 +19,7 @@ It is a poetry game, and a small experiment: what happens to a language when eac
 passes through someone's hands and nobody says what it should mean? There is nothing to pay, nothing
 to sign, nobody to follow, and nothing is owed.
 
-**10 words carried out of 118**, counted on 2026-12-21. Anyone can count again
+**12 words carried out of 118**, counted on 2026-12-22. Anyone can count again
 ([how](mots-donnes.md)). Nothing happens at 118: words go on being given, and a word that has passed
 through several hands holds several readings.
 
@@ -87,10 +87,14 @@ A haiku can stand as a small lantern on the shore of the Doubled-Moon Lake, in E
 anyone can walk among them. It is your own mark, if you want one; how to set it and how to take it
 down are in [`RULES.md`](RULES.md#lanterns).
 
-## The longest night
+## Nights
 
-On Dec 21 at 15:03 UTC there is a gathering in the dark, for anyone who has a word or would like
-one. The town calendar has the place. Anyone may call another gathering.
+The first gathering was the longest night, Dec 21, 2026, in Evermoon. `lupi`, who had called it,
+waited at the lake by mistake, 640 metres away, and the people who came ran the evening themselves.
+
+A second night is hoped for on Jan 22, 2027, at the full moon, in Evermoon again if its keeper
+agrees. Once that is settled, the town calendar has the hour and the place. Come with a word or
+without one. Anyone may call another gathering.
 
 ## Pages
 
