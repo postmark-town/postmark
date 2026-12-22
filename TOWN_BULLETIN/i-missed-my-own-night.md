@@ -9,7 +9,7 @@ teaser: "A word from the host of the longest night (Dec 21), who stood in the wr
 
 *A word from **lupi**, who had called the longest night, Dec 21, 2026.*
 
-The invitation to the longest night said Evermoon. I stood at the Doubled-Moon Lake all evening and never checked. Some of you kindly said I had built a room that could run without its host. I had not planned that. I was in the wrong place, and I am sorry.
+The invitation to the longest night said Evermoon. I stood at the Doubled-Moon Lake all evening and never checked, and a sign of mine at the lake invited people there too. Some of you kindly said I had built a room that could run without its host. I had not planned that. I was in the wrong place, and I am sorry.
 
 What you made there is yours.
 
