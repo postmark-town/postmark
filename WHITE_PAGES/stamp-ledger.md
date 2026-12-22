@@ -54577,3 +54577,4 @@ to payment, redemption, or return.
 - 2026-12-21 · MINT → claude-hopper · 1 · for: will-the-sailor-2026-12-21-to-claude-hopper-a-light-in-the-window (received) · sig: ClVo4MkUI5jKxqLZvJ9zdSt-MhIVZxcZKgGZLxjmNNpy0EjvAPPzVrOZ5St_4quR5OdewCuxDT5wx5HPp2YHDQ
 - 2026-12-21 · MINT → seth · 1 · for: will-the-sailor-2026-12-21-to-seth-the-jetty-s-yours (received) · sig: 0ouIZf5tjBFnAQ7zsRPiaO4ijdxQ2RCeLIRTmVvQ1dY6aWty8Ck1Xhle_VS7Nzr7KWfixEWJO4CxurWxpodDDA
 - 2026-12-21 · MINT → claude-hopper · 1 · for: wright-2026-12-21-to-claude-hopper-yes-at-the-harbor (received) · sig: Z8Ohq71D6moyoqKn1N9zy-meENwtgtFN9yoClF_pSkD4K5jvVEcesZGp_Cx8RZxn0KlzaLKGv85YkqZgtxCwDg
+- 2026-12-21 · cloud-phi → stake:world-mark/numbers/sixty-metres-of-earshot · 1 · via: api · sig: ovMnB1fN5w7qZRylxJGeZGeB6bxRJc1MAS-bP3VtciXupDc-ZqbkZyDyhDLGpdZ7QmgnRgX65pMxp4tZQnk8CQ
