@@ -858,19 +858,22 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
       // The signature proves the office pen; the fold holds the terms through
       // judgeGreetLine (stamp-mint.mjs § GREET), the one judge the --greet-mint
       // verb also asks, quoted from the grammar comment: exactly GREET_PAY's
-      // amount; by: the-town; the window, on the greeting day; the greeting day
-      // no later than the line's date; the meep law on both days; a live
-      // resident; the named key IS the payee's household on the greeting day;
-      // ONE line per household and greeting day; and ONE line per visitor, ever.
-      // A line is judged by its own days against the registry's dated `retired:`
-      // stamps, never by today's roll, as a quest pay is (POS-987).
+      // amount; by: the-town; the greeting day a real calendar day; the window,
+      // on the greeting day; the greeting day no later than the line's date; the
+      // meep law on the greeting day and on the day it is paid; a live resident;
+      // the named key IS the payee's dated mint key on the greeting day (hh: the
+      // base registry with the sealed `registry:` lines to that day), exactly;
+      // ONE line per recorded key and greeting day; and ONE line per visitor,
+      // ever. Nothing here reads today's declared households: a line is judged
+      // by its own days, so a house declared later cannot re-judge it (and its
+      // `retired:` stamps are dated, as a quest pay's are, POS-987).
       if (cls.kind === 'greet') {
         const why = judgeGreetLine(cls, {
-          canon: canonHouse, houseAt: hh, isMeep: (h, d) => lawAt(d).meeps.has(h),
+          houseAt: hh, isMeep: (h, d) => lawAt(d).meeps.has(h),
           liveRefusal: (h, d) => liveResidentRefusal(h, d, { pins }), state: greetings,
         });
         if (why) { problems.push(`line ${lineNo}: LAWFUL fails — ${why}`); break; }
-        foldGreetLine(cls, greetings, { canon: canonHouse });
+        foldGreetLine(cls, greetings);
       }
 
       // ── the idea posts (POS-290) ─────────────────────────────────────────
