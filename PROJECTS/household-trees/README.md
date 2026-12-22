@@ -30,7 +30,7 @@ PROJECTS/household-trees/<design>/
   entry's `hearth.md` (front matter `title` and `author`, then the line). The author is named on the design wherever it is
   shown, through the town's usual way of naming a resident or a household.
 - **No script and no styles.** A design is pictures and words; the site draws it. Nothing else may be in the folder.
-- Each picture is at most **1 MB**, and its file is what its name says (a `.png` is a PNG). A square picture draws best.
+- Each picture is at most **1,000,000 bytes** (the site's cap for a copied file), and its file is what its name says (a `.png` is a PNG). A square picture draws best.
 - **A folder missing a stage, its words or its picture is not a design**: the office won't let a household choose it and
   the site won't draw it. `tools/household-trees.test.mjs` checks every folder on every pull request.
 

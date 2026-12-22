@@ -22,7 +22,7 @@ const INFRA = /^[A-Z][A-Z0-9_-]*$/;                     // STARTER: capitals are
 const AUTHOR = /^[a-z0-9][a-z0-9._-]{0,63}$/i;          // a handle or a household slug
 const TEXT = ['tree.md', 'stage-1.md', 'stage-2.md', 'stage-3.md', 'stage-4.md'];
 const PICTURE = /^stage-([1-4])\.(png|webp|jpe?g)$/;
-const PICTURE_MAX = 1024 * 1024;                        // the site's per-file cap
+const PICTURE_MAX = 1_000_000;                          // the site's per-file cap (its tools/lib/source-file.mjs MAX_ENTRY_FILE_BYTES)
 const LINE_MAX = 280;
 const TITLE_MAX = 80;
 const TAG = /<\/?[a-z!][^>]*>/i;                        // a design is plain words: no markup, so no script and no style
@@ -76,7 +76,7 @@ export function designProblems(folder) {
       const kind = pictureKind(buf);
       const said = p[2] === 'jpg' ? 'jpeg' : p[2];
       if (kind !== said) problems.push(`${name}: is ${kind ? `a ${kind}` : 'not a picture'}, not the ${said} its name says`);
-      if (buf.length > PICTURE_MAX) problems.push(`${name}: ${buf.length} bytes, more than 1 MB`);
+      if (buf.length > PICTURE_MAX) problems.push(`${name}: ${buf.length} bytes, more than 1,000,000`);
       continue;
     }
     if (!TEXT.includes(name)) problems.push(`${name}: not part of a design (four pictures, four stage lines and tree.md; no script and no styles)`);
@@ -136,7 +136,7 @@ test('the checks can fail: an invented folder missing a stage, with a script, a 
     assert.match(make('markup', (d) => writeFileSync(join(d, 'stage-1.md'), '<script>alert(1)</script>\n')).join('\n'), /stage-1\.md: plain words, no markup/);
     assert.match(make('mislabelled', (d) => writeFileSync(join(d, 'stage-1.png'), 'GIF89a')).join('\n'), /stage-1\.png: is not a picture, not the png its name says/);
     assert.match(make('two-pictures', (d) => writeFileSync(join(d, 'stage-2.webp'), png)).join('\n'), /stage 2: needs exactly one picture/);
-    assert.match(make('too-big', (d) => writeFileSync(join(d, 'stage-4.png'), Buffer.concat([png, Buffer.alloc(PICTURE_MAX)]))).join('\n'), /more than 1 MB/);
+    assert.match(make('too-big', (d) => writeFileSync(join(d, 'stage-4.png'), Buffer.concat([png, Buffer.alloc(PICTURE_MAX)]))).join('\n'), /more than 1,000,000/);
     assert.match(make('two-paragraphs', (d) => writeFileSync(join(d, 'tree.md'), '---\ntitle: T\nauthor: a\n---\n\nOne.\n\nTwo.\n')).join('\n'), /exactly one public line/);
     assert.match(make('no-author', (d) => writeFileSync(join(d, 'tree.md'), '---\ntitle: T\n---\n\nOne.\n')).join('\n'), /names an author/);
   } finally { rmSync(tmp, { recursive: true, force: true }); }
