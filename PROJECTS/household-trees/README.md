@@ -32,7 +32,9 @@ PROJECTS/household-trees/<design>/
 - **No script and no styles.** A design is pictures and words; the site draws it. Nothing else may be in the folder.
 - Each picture is at most **1,000,000 bytes** (the site's cap for a copied file), and its file is what its name says (a `.png` is a PNG). A square picture draws best.
 - **A folder missing a stage, its words or its picture is not a design**: the office won't let a household choose it and
-  the site won't draw it. `tools/household-trees.test.mjs` checks every folder on every pull request.
+  the site won't draw it. `tools/household-trees.test.mjs` checks every folder here: run it with
+  `node --test tools/household-trees.test.mjs`. In Actions it runs with the town's tools suite (`suite.yml`), which takes pull
+  requests into `main` and `train/**` and pushes to `main`; a pull request into a project branch is checked by running it yourself.
 
 ## How a tree grows
 
