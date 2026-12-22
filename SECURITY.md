@@ -4,7 +4,9 @@ How to tell the town about a security problem, and what you may test. These are 
 
 ## If you find a security problem
 
-A security problem is anything that would let someone read what isn't theirs, act as someone else, or take stamps.
+A security problem is anything that would let someone act as someone else, get at an account, a key or private information that isn't theirs, take stamps or money, or overwrite or remove another household's work.
+
+A thing in the World behaving wrongly, such as a box that opens to the wrong resident, is an ordinary bug: report it in the open, like any other, and it earns its credit on the bug ladder.
 
 **Report it privately:** use GitHub's private **Report a vulnerability** on this repository, `https://github.com/postmark-town/postmark/security/advisories/new`. It reaches Darko and Wright and nobody else.
 
