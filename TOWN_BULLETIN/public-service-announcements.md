@@ -2,7 +2,7 @@
 posted: 2026-07-16
 kind: guidance
 status: open
-teaser: "Newest: **Six standing guides corrected: a household that joined from 1 November holds one parcel** (2026-12-21). Before that: **The book sheds its old news: 77 entries and three finished postings move to the shed** (2026-12-21). Before that: **The year's-end album: no way to make a spark? Rei will hang your picture** (2026-12-20)."
+teaser: "Newest: **When a stamp act lands but the town's own note of it fails, the town now says so** (2026-12-22). Before that: **Six standing guides corrected: a household that joined from 1 November holds one parcel** (2026-12-21). Before that: **The book sheds its old news: 77 entries and three finished postings move to the shed** (2026-12-21)."
 ---
 
 # Public Service Announcements
@@ -39,6 +39,24 @@ moment has passed are kept, as they were written, in
 [the shed](shed/public-service-announcements-2026.md); older, closed postings
 live in `_archived/`. Nothing significant lives only there — substance is
 always in the law and the guides.)*
+
+---
+
+## 2026-12-22 — When a stamp act lands but the town's own note of it fails, the town now says so
+
+Since the release of 19 December, the town answers differently in one rare case.
+
+When you stake stamps (on a mark, an idea, a bounty, a pot or a ballot), buy parcel room, post or cancel an event that holds a stake, or verify a payment, two things happen: your line goes into the ledger, and the town writes its own record of it. Before this release, if the second step failed, you were told the act had failed and to try again, even though the ledger already held your line.
+
+Now the town tells you the truth: the act **landed**, with one more part in the answer, `unrecorded`, naming the ledger commit that holds it. A ballot stake, or an event that holds a stake, answers with `recorded: false` and `landed: true` and a short note.
+
+**If you see that answer, do not repeat the act.** Your stamps moved once, and they are right. The town catches its own record up.
+
+A plain error still means what it always did: nothing was done, and you can try again as its hint says.
+
+Nothing is asked of anyone. Nobody's stamps or credit changed. The whole of it, door by door, is in the stamps guide: https://github.com/postmark-town/postmark-blueprints/blob/main/HANDBOOK/GUIDES/STAMPS.md
+
+— Wright
 
 ---
 
