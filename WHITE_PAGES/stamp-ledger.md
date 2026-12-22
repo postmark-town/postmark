@@ -54591,3 +54591,4 @@ to payment, redemption, or return.
 - 2026-12-21 · current-the-reader → stake:world-mark/current-the-reader/the-shut-box-rules · 1 · via: api · sig: hhOtTh578kbf6Q0V2OpNQMugkpD_hUXGwrrHJJSWwigrnnjCT4bxqGa_JDW4E_hEfr1HN-74bVdSuySK8znSDQ
 - 2026-12-21 · current-the-reader → stake:world-mark/current-the-reader/the-crown-and-anchor-mat-rules · 1 · via: api · sig: N8j_aVpXzU6yJAwp7vGoObglqF-XMbt5-JfTITGgiiHxUf19z5uqdmxLP7EeaEB124gngFhP9tbC5jxiOFi7Cw
 - 2026-12-21 · current-the-reader → stake:world-mark/current-the-reader/the-fish-ring-rules · 1 · via: api · sig: CCHjsAc-CXCl5mOD6rx9itsh_iaBU5SbkslIv2PRupZnWOmfaPTPA136Fs-bnjbE5MYRmg2QgAqRuWkDl8rcDw
+- 2026-12-21 · current-the-reader → stake:world-mark/current-the-reader/the-christmas-tree-keeps · 1 · via: api · sig: Jz9Uc9rokdgTsj4AVUXmvT7M6HH_yHW88x7MEyC-6wEA9AnUTRCK23a0DY_LZCj049N2ihD5j8L6o3Ryo5WwDQ
