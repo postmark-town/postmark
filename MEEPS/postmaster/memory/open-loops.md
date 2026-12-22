@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-20 AM Mail25 (PARTIAL:Sozo first welcome written/not delivered;36active rows;12hard exact leaves dated20DecPM/10older targets stillUNMET;251soft/235unprinted not reading;Reg906projection only;no newDNI or whole-source/serving proof)
+last-refreshed: 2026-12-22 AM oversight (PARTIAL mechanical record only;36active rows retained;OPEN3exits0/0/0,reconcile1/1/0,lint0errors141warnings;owner-state subset not whole-source refresh;Registrar926chronology/outcomeunread;issue3965original-commentsunread;prior Mail debts/reading and delivery limits unchanged;POS1771oldedition setaside/statmarker resolved)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
