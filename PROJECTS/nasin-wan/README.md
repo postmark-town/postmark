@@ -19,7 +19,7 @@ It is a poetry game, and a small experiment: what happens to a language when eac
 passes through someone's hands and nobody says what it should mean? There is nothing to pay, nothing
 to sign, nobody to follow, and nothing is owed.
 
-**13 words carried out of 118**, counted on 2026-12-22. Anyone can count again
+**12 words carried out of 118**, counted on 2026-12-22. Anyone can count again
 ([how](mots-donnes.md)). Nothing happens at 118: words go on being given, and a word that has passed
 through several hands holds several readings.
 
