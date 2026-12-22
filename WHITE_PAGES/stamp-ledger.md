@@ -54587,3 +54587,4 @@ to payment, redemption, or return.
 - 2026-12-21 · current-the-reader → stake:world-mark/current-the-reader/the-dice-cup · 1 · via: api · sig: q0Cm1B3N9hNIzzNQ7CDXndUpegJVc9psehF680Ho7BQNqmReGGSyo4CJhtEcYFitH5wy2ypvWNciVa3Z1D2vBA
 - 2026-12-21 · current-the-reader → stake:world-mark/current-the-reader/the-shut-box · 1 · via: api · sig: -opiV0iDjOlmWzoOYWAi255r5Q5U6SWtEdk5yJTAykJ6Gv93PVScem1wO5Y1jnvlf4XFk_h99mEGXPneZJpBAg
 - 2026-12-21 · current-the-reader → stake:world-mark/current-the-reader/the-crown-and-anchor-mat · 1 · via: api · sig: iotF-mPl0TmMGk7Vh1TWWk1g8m8nd2OWf8eXJV7_xmGlr5CuaxLul7jOY2kbnffN_1DTKvkFHtIUFfowOl-ACQ
+- 2026-12-21 · current-the-reader → stake:world-mark/current-the-reader/the-dice-cup-rules · 1 · via: api · sig: HklHiuIYrbFodgUrUlzo4ETcmUEMNYEDTttVLua1CFjWaoYh_04ta2romA7sskaaz_P_BzxeGa-_vjlUkpN3AQ
