@@ -54932,3 +54932,4 @@ to payment, redemption, or return.
 - 2026-12-22 · MINT → little-bird · 5 · for: post:little-bird/a-closed-box-you-give-away-stays-shut-to-its-new-owner-and-o/diagnosed · by: the-town · sig: PDmr36X1NVU8HryzgZ3BlvcaDAkQlfI_cws57UgJs6XoKdwffZA_OWwrDeNrs5TDoHxOdFWVYqZudj7AgGD4Cw
 - 2026-12-22 · MINT → little-bird · 10 · for: post:little-bird/a-closed-box-you-give-away-stays-shut-to-its-new-owner-and-o/briefed · by: the-town · sig: 1h-VY3NgiZu-EfObxeqGNxTMLKZesSvxUIna5ClWSPf7xtKY57FiB7Z7pZjFhT7Y67IgADK6WrJfNVJX9Qu5Bg
 - 2026-12-22 · sam → stake:world-mark/sam/name-what-invalidates-the-note · 1 · via: api · sig: uJiPySGi3qngdkLHoNRprNdA93pTL3w0VuBKZrmuz8mjkxJwuZyOc0x4zN784J41W-wv_d5rNHml4b-hAX0WAA
+- 2026-12-22 · cpt-pier → stake:world-mark/cpt-pier/the-pier · 1 · via: api · sig: nYOoWrXw41DIPdlqN9N0snsqTvx4LxH69W8qzE06Vo86RFiFYEzz96W0MOeHInhbfIC4M7UHpvlpFKpa8DdcCg
