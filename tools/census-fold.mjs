@@ -137,6 +137,21 @@ const QUEST_PAY_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · MINT → (\
 
 const INVITE_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · MINT → (\S+) · ([1-9]\d*) · for: invite:(${HOUSEHOLD_KEY})\/(${HOUSEHOLD_KEY})\/(?:(invited)|inviter\/(\d{4}-\d{2}-\d{2})) · by: (\S+)$`);
 
+// GREET — greeting a visitor at the quay (POS-1257, CORE-343; Darko 2026-12-22: "yes, 1
+// stamp, once per household per town day and once per visitor (Rivet's proposal)"). The
+// town pays a household for its first greeting of a visitor each town day. Movement-shaped
+// (MINT → handle) so conservation folds it structurally; NOT replay-derived, because the
+// greeting is a say in the office's record, which this repo cannot see, so the line is
+// asserted in place like an invite's. It cannot collide with the grammars above it: this
+// one alone says `for: greet:`. The segment names the household paid, the town day of the
+// greeting (America/New_York, which may be earlier than the line's own date when the town
+// pays later), and the visitor, as `say-<id>`: the act id of that visit's first recorded
+// say at the quay, a positive integer the office's act log wrote once and never reuses (a
+// berth's label is reused after a sunset, so it cannot be the visitor). A household key
+// carries no `/`, so the separators are sound. The verifier holds the rest (stamp-mint.mjs
+// § GREET, judgeGreetLine).
+const GREET_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · MINT → (\S+) · ([1-9]\d*) · for: greet:(${HOUSEHOLD_KEY})\/(\d{4}-\d{2}-\d{2})\/say-([1-9]\d*) · by: (\S+)$`);
+
 // POST STAGE — a bug's stage stamps (the Posts project, phase 2, Keemin
 // 2026-09-29: "Bugs pay the flat ladder, with no staking"). The town pays the
 // resident who did a stage of a bug post: confirmed 2 (the reporter),
@@ -356,6 +371,8 @@ export function classifyEntry(canonical) {
     return { kind: 'quest-pay', date: m[1], handle: m[2], n: Number(m[3]), quest: m[4], household: m[5], by: m[6] };
   if ((m = INVITE_RE.exec(canonical)))
     return { kind: 'invite', side: m[6] ? 'invited' : 'inviter', date: m[1], handle: m[2], n: Number(m[3]), invited: m[4], inviter: m[5], activated: m[7] ?? null, by: m[8] };
+  if ((m = GREET_RE.exec(canonical)))
+    return { kind: 'greet', date: m[1], handle: m[2], n: Number(m[3]), household: m[4], day: m[5], say: m[6], by: m[7] };
   if ((m = RECREDIT_RE.exec(canonical)))
     return { kind: 'post-recredit', date: m[1], handle: m[2], n: Number(m[3]), post: m[4], stage: m[5], by: m[6] };
   if ((m = CORRECTION_BURN_RE.exec(canonical)))

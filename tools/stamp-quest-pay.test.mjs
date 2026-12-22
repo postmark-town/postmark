@@ -21,20 +21,27 @@
 //      paid before the retirement stays green;
 //   5. the registry row says both ways in and once per household (Darko 10-15);
 //   6. the Hearth quest (POS-985): 10 once per household, closed until its day
-//      is set at ship, and its row.
+//      is set at ship, and its row;
+//   7. greeting a visitor at the quay (CORE-343): its own line and terms, closed
+//      while GREET_PAY's `from` is null, and, on a copy of the engine opened at a
+//      test day, the actual verb and verifier holding both caps (once per
+//      household per greeting day, once per visitor), the day boundary, replay,
+//      a reused berth label, no back-pay, and the folds it reaches.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   classifyEntry, questPayLine, QUEST_PAY, questOpenOn, questWindowWords, parseStampLedger, foldBalances, sealChain, signSeal,
   giftLine, welcomeLine, firstIdeaLine, stageMintLine, mintLine, transferLine,
   householdKeys, liveResidentRefusal,
+  GREET_PAY, GREET_TZ, GREET_SAY_ID_RE, greetPayLine, greetDayOf, greetState, judgeGreetLine, foldGreetLine, foldPrimaryMint, townDayOf,
+  inviteInvitedLine,
 } from './stamp-mint.mjs';
 import { verifyStampLedger } from './stamp-verify.mjs';
 
@@ -401,4 +408,379 @@ test('the hearth-entry row names the folder, once per household, and says the qu
   assert.match(row.derivation, /quest:hearth-entry\/<household-key>/);
   for (const text of [row.source, row.awaits, row.reward, row.resets, row.derivation])
     assert.doesNotMatch(text.replace(/never per resident/g, ''), /per[- ]resident|each resident/i, 'no text on the row suggests paying per resident');
+});
+
+// ── 7 · greeting a visitor at the quay (CORE-343) ───────────────────────────
+// LAW (Darko 2026-12-22, POS-1257's Rulings): "yes, 1 stamp, once per household
+// per town day and once per visitor (Rivet's proposal)." The proposal he took:
+// "one reward per household per town day (`America/New_York`), shared by its
+// residents, and once per visitor berth ... No back-pay". The visitor is the act
+// id of that visit's first recorded say at the quay, because a berth's label is
+// reused after a sunset (Rivet's correction on CORE-343, 2026-12-22).
+//
+// Every household, handle and say id here is invented. The shipped engine is
+// CLOSED (GREET_PAY.from is null), so the paying paths run on a COPY of the
+// engine whose one difference is GREET_PAY's opening day: the anchor is replaced
+// exactly once and the copy is asserted equal to the shipped source but for it.
+// The verb and the verifier run are therefore the actual ones, byte for byte,
+// and a flip in the shipped stamp-mint.mjs reaches them.
+
+const GREET = ({ n = 1, by = 'the-town', handle = 'alice', household = 'gh:1', day = '2026-12-10', say = '101', date = day } = {}) =>
+  `- ${date} · MINT → ${handle} · ${n} · for: greet:${household}/${day}/say-${say} · by: ${by}`;
+const greetLines = (repo) => readFileSync(join(repo, 'WHITE_PAGES', 'stamp-ledger.md'), 'utf8').split('\n').filter((l) => l.includes('for: greet:'));
+const ledgerEntries = (repo) => parseStampLedger(readFileSync(join(repo, 'WHITE_PAGES', 'stamp-ledger.md'), 'utf8'));
+
+// The opened engine: the shipped four files copied, stamp-mint.mjs with GREET_PAY
+// opened on OPEN_FROM. Made once per run; its folder is removed after the file.
+const OPEN_FROM = '2026-12-01';
+const GREET_ANCHOR = 'export const GREET_PAY = Object.freeze({ amount: 1, from: null, until: null });';
+let opened = null;
+async function openedEngine() {
+  if (opened) return opened;
+  const dir = mkdtempSync(join(tmpdir(), 'stamp-greet-open-'));
+  mkdirSync(join(dir, 'tools'));
+  for (const f of ['census-fold.mjs', 'stamp-verify.mjs', 'registry-source.mjs']) copyFileSync(join(HERE, f), join(dir, 'tools', f));
+  const shipped = readFileSync(join(HERE, 'stamp-mint.mjs'), 'utf8');
+  const parts = shipped.split(GREET_ANCHOR);
+  assert.equal(parts.length, 2, 'the shipped GREET_PAY line is in stamp-mint.mjs exactly once, closed');
+  const openLine = GREET_ANCHOR.replace('from: null', `from: '${OPEN_FROM}'`);
+  const copy = parts.join(openLine);
+  assert.equal(copy.replace(openLine, GREET_ANCHOR), shipped, 'the copy differs from the shipped engine in the opening day alone');
+  writeFileSync(join(dir, 'tools', 'stamp-mint.mjs'), copy);
+  const mint = await import(pathToFileURL(join(dir, 'tools', 'stamp-mint.mjs')).href);
+  const verify = await import(pathToFileURL(join(dir, 'tools', 'stamp-verify.mjs')).href);
+  assert.deepEqual(mint.GREET_PAY, { amount: 1, from: OPEN_FROM, until: null }, 'control: the copy is open');
+  opened = { dir, cli: join(dir, 'tools', 'stamp-mint.mjs'), mint, verify };
+  return opened;
+}
+test.after(() => { if (opened) rmSync(opened.dir, { recursive: true, force: true }); });
+
+function runCli(cli, repo, args) {
+  try { return { ok: true, out: execFileSync(process.execPath, [cli, ...args, '--repo', repo], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) }; }
+  catch (e) { return { ok: false, out: String(e.stdout ?? '') + String(e.stderr ?? '') }; }
+}
+// One greeting claim through the opened verb. `at` is the greeting's instant; `date` the day the town pays.
+const greetArgs = (keyFile, { handle = 'alice', household = 'gh:1', visitor = '101', at = '2026-12-10T15:00:00Z', date = '2026-12-10' } = {}) =>
+  ['--greet-mint', handle, '--household', household, '--visitor', visitor, '--greeted-at', at, '--date', date, '--key', keyFile];
+async function greet(repo, keyFile, claim) {
+  const { cli } = await openedEngine();
+  return runCli(cli, repo, greetArgs(keyFile, claim));
+}
+// A forged ledger (properly signed, so the law is what is tested) read by a verifier.
+function verdictBy(verifyStampLedger, lines) {
+  const { pub, priv } = keypair();
+  const repo = town({ ledgerLines: [], pins: { alice: { id: 1 }, bob: { id: 1 }, carol: { id: 2 }, ...GONE }, addresses: { alice: null, bob: null, carol: null } });
+  forged(repo, pub, priv, lines);
+  const v = verifyStampLedger(repo, { pubkeyPem: pub });
+  rmSync(repo, { recursive: true, force: true });
+  assert.ok(!v.problems.some((p) => /SIGNATURE FAILS|UNSIGNED/.test(p)), 'the lines must be properly signed, or this tests the seal instead of the law');
+  return v;
+}
+const openVerdict = async (lines) => verdictBy((await openedEngine()).verify.verifyStampLedger, lines);
+const reds = (v, re) => v.ok === false && v.problems.some((p) => re.test(p));
+
+// ── 7a · the grammar ──
+
+test('7 · a greeting classifies as its own kind, greet, naming the household, the greeting day and the visitor\'s first say', () => {
+  const line = greetPayLine({ date: '2026-12-11', handle: 'alice', household: 'gh:1', day: '2026-12-10', say: '101' });
+  assert.equal(line, GREET({ date: '2026-12-11' }));
+  assert.deepEqual(classifyEntry(line), { kind: 'greet', date: '2026-12-11', handle: 'alice', n: 1, household: 'gh:1', day: '2026-12-10', say: '101', by: 'the-town' });
+  assert.equal(classifyEntry(GREET({ household: 'hh:cadaeic.space' })).household, 'hh:cadaeic.space', 'a dotted household key');
+  assert.equal(greetPayLine({ date: '2026-12-10', handle: 'alice', household: 'gh:1', day: '2026-12-10', say: 101 }), GREET(), 'a numeric id writes the same line');
+});
+
+test('7 · no sibling grammar mistakes a greeting, and a malformed greeting is no greeting', () => {
+  const siblings = [
+    [questPayLine({ date: '2026-12-10', handle: 'alice', quest: 'read-v2-feedback', household: 'gh:1' }), 'quest-pay'],
+    [welcomeLine({ date: '2026-12-10', handle: 'alice', household: 'gh:1' }), 'welcome'],
+    [inviteInvitedLine({ date: '2026-12-10', handle: 'alice', invited: 'gh:1', inviter: 'gh:2' }), 'invite'],
+    [giftLine({ date: '2026-12-10', handle: 'alice', n: 1, slug: 'greet', by: 'keeminlee' }), 'gift'],
+    [firstIdeaLine({ date: '2026-12-10', handle: 'alice', mark: 'alice/greet' }), 'first-idea'],
+    [stageMintLine({ date: '2026-12-10', handle: 'alice', n: 2, post: 'alice/greet', stage: 'confirmed' }), 'post-stage'],
+    [mintLine({ date: '2026-12-10', handle: 'alice', cause: 'a-1', side: 'sent' }), 'mint'],
+    [transferLine({ date: '2026-12-10', from: 'alice', to: 'bob', n: 1, id: 'a-1' }), 'transfer'],
+  ];
+  for (const [line, kind] of siblings) assert.equal(classifyEntry(line).kind, kind, line);
+  for (const bad of [
+    GREET().replace(' · by: the-town', ''),                        // no authority
+    GREET({ n: 0 }),                                                // a zero is never a line
+    GREET({ say: '0' }),                                            // no act is numbered 0
+    GREET({ say: '0101' }),                                         // not the canonical id
+    GREET().replace('/say-101', '/berth-sky-fox'),                  // a berth's label is no visitor (it is reused after a sunset)
+    GREET().replace('/say-101', '/101'),                            // the id without its say- prefix
+    GREET().replace('/2026-12-10/', '/'),                           // no greeting day
+    GREET({ day: '12-10-2026' }),                                   // a day that is no town day
+    GREET({ household: 'alice-and-bob' }),                          // a household that is no key
+  ]) assert.notEqual(classifyEntry(bad).kind, 'greet', bad);
+});
+
+// ── 7b · the line and the clock ──
+
+test('7 · the line pins 1 and the-town, and refuses a forging key, a bad day and a visitor that is no say id', () => {
+  const ok = { date: '2026-12-10', handle: 'alice', household: 'gh:1', day: '2026-12-10', say: '101' };
+  assert.throws(() => greetPayLine({ ...ok, household: 'gh:1 · by: keeminlee' }), /household must be a key/);
+  assert.throws(() => greetPayLine({ ...ok, household: 'gh:1/2026-12-09' }), /household must be a key/);
+  assert.throws(() => greetPayLine({ ...ok, day: 'today' }), /greeting's day must be a town day/);
+  for (const say of ['berth-sky-fox', 'say-101', '0', '0101', '-3', '1.5', ''])
+    assert.throws(() => greetPayLine({ ...ok, say }), /visitor is the act id of their first say at the quay/, JSON.stringify(say));
+  assert.throws(() => greetPayLine({ ...ok, handle: 'alice · by: keeminlee' }), /a handle is one token/);
+  assert.ok(GREET_SAY_ID_RE.test('101') && !GREET_SAY_ID_RE.test('0101'));
+});
+
+test('7 · the cap\'s day is the greeting\'s, on the America/New_York clock, whatever TOWN_TZ says; an instant must name its zone', () => {
+  assert.equal(GREET_TZ, 'America/New_York');
+  assert.equal(greetDayOf('2026-12-11T04:59:59Z'), '2026-12-10', 'one second before midnight in New York (EST)');
+  assert.equal(greetDayOf('2026-12-11T05:00:00Z'), '2026-12-11', 'midnight in New York');
+  assert.equal(greetDayOf('2026-07-01T03:59:00Z'), '2026-06-30', 'summer: EDT, four hours behind');
+  assert.equal(greetDayOf('2026-12-10T23:30:00-05:00'), '2026-12-10', 'an offset instant');
+  for (const bad of ['2026-12-11T04:59:00', 'yesterday', '2026-12-11', null])
+    assert.throws(() => greetDayOf(bad), /instant must be an ISO time with its zone/, String(bad));
+  // the control: the town clock this rule does NOT read
+  const was = process.env.TOWN_TZ;
+  process.env.TOWN_TZ = 'UTC';
+  try {
+    assert.equal(townDayOf('2026-12-11T04:59:59Z'), '2026-12-11', 'control: TOWN_TZ moves townDayOf');
+    assert.equal(greetDayOf('2026-12-11T04:59:59Z'), '2026-12-10', 'and leaves the greeting\'s day where the ruling put it');
+  } finally { if (was === undefined) delete process.env.TOWN_TZ; else process.env.TOWN_TZ = was; }
+});
+
+// ── 7c · the terms, closed until the quest launches ──
+
+test('7 · GREET_PAY is 1 stamp, and CLOSED: no opening day is invented; QUEST_PAY is untouched', () => {
+  // LAW: "yes, 1 stamp". `from` is the launch day, set when the quest launches; until then null.
+  assert.deepEqual(GREET_PAY, { amount: 1, from: null, until: null });
+  assert.deepEqual(Object.keys(QUEST_PAY), ['read-v2-feedback', 'hearth-entry'], 'the greeting is no QUEST_PAY row: once-ever quest law stays as it was');
+  assert.deepEqual(QUEST_PAY['read-v2-feedback'], { amount: 5, once_per: 'household', from: '2026-10-15', until: null });
+  assert.deepEqual(QUEST_PAY['hearth-entry'], { amount: 10, once_per: 'household', from: '2026-11-15', until: null });
+});
+
+test('7 · while closed, the shipped verb refuses every greeting and the shipped verifier reds any greet line; v2 still pays', () => {
+  const { repo, pub, keyFile } = founded();
+  const closed = runMint(repo, greetArgs(keyFile));
+  assert.equal(closed.ok, false);
+  assert.match(closed.out, /the greeting quest is not open \(GREET_PAY names no opening day\) — nothing minted/);
+  const asQuest = runMint(repo, ['--quest-mint', 'alice', '--household', 'gh:1', '--quest', 'greet-a-visitor', '--date', '2026-12-10', '--key', keyFile]);
+  assert.equal(asQuest.ok, false, 'and the once-ever quest verb does not know it');
+  assert.match(asQuest.out, /"greet-a-visitor" is not a paid quest/);
+  const v2 = runMint(repo, ['--quest-mint', 'alice', '--household', 'gh:1', '--quest', Q, '--date', '2026-12-10', '--key', keyFile]);
+  assert.equal(v2.ok, true, `the control: the same town, house and day pay an open quest\n${v2.out}`);
+  assert.equal(greetLines(repo).length, 0);
+  assert.equal(verifyStampLedger(repo, { pubkeyPem: pub }).ok, true);
+  rmSync(repo, { recursive: true, force: true });
+  const v = verdict([GREET()]);
+  assert.ok(reds(v, /LAWFUL fails — the greeting quest is not open \(GREET_PAY names no opening day\)/), v.problems.join('\n'));
+});
+
+// ── 7d · the opened engine: the actual verb and verifier ──
+
+test('7 · opened: a valid greeting pays exactly 1, verifies, and reaches the balance and primary-mint folds', async () => {
+  const { verify } = await openedEngine();
+  const { repo, pub, keyFile } = founded();
+  const before = ledgerEntries(repo);
+  const paid = await greet(repo, keyFile);
+  assert.equal(paid.ok, true, paid.out);
+  assert.equal(greetLines(repo).length, 1);
+  assert.match(greetLines(repo)[0], /^- 2026-12-10 · MINT → alice · 1 · for: greet:gh:1\/2026-12-10\/say-101 · by: the-town · sig: /);
+  const v = verify.verifyStampLedger(repo, { pubkeyPem: pub });
+  assert.equal(v.ok, true, v.problems.join('\n'));
+  const after = ledgerEntries(repo);
+  assert.equal((foldBalances(after).get('alice') ?? 0) - (foldBalances(before).get('alice') ?? 0), 1, 'the balance fold: exactly 1 more');
+  assert.equal((foldPrimaryMint(after).get('alice') ?? 0) - (foldPrimaryMint(before).get('alice') ?? 0), 1, 'the primary-mint fold: exactly 1 more');
+  assert.equal((foldBalances(after).get('bob') ?? 0) - (foldBalances(before).get('bob') ?? 0), 0, 'and nobody else');
+  // the launch boundary bites: the SHIPPED (closed) verifier reds this very ledger
+  const shipped = verifyStampLedger(repo, { pubkeyPem: pub });
+  assert.ok(reds(shipped, /the greeting quest is not open/), shipped.problems.join('\n'));
+  rmSync(repo, { recursive: true, force: true });
+});
+
+test('7 · THE HOUSEHOLD CAP: a housemate greeting another visitor the same town day is refused by the verb and red at the verifier; another house that day, and a new visitor the next day, pay', async () => {
+  const { repo, pub, keyFile } = founded();
+  assert.equal((await greet(repo, keyFile, { handle: 'alice', visitor: '101' })).ok, true);
+  const housemate = await greet(repo, keyFile, { handle: 'bob', visitor: '102', at: '2026-12-10T20:00:00Z' });
+  assert.equal(housemate.ok, false, 'shared by the household: bob is alice\'s house');
+  assert.match(housemate.out, /household gh:1 was already paid for a greeting on 2026-12-10 \(once per household per town day\) — nothing minted/);
+  const nextDoor = await greet(repo, keyFile, { handle: 'carol', household: 'gh:2', visitor: '102', at: '2026-12-10T20:00:00Z' });
+  assert.equal(nextDoor.ok, true, `another household the same day: ${nextDoor.out}`);
+  const tomorrow = await greet(repo, keyFile, { handle: 'bob', visitor: '103', at: '2026-12-11T15:00:00Z', date: '2026-12-11' });
+  assert.equal(tomorrow.ok, true, `an eligible new visitor on a new town day: ${tomorrow.out}`);
+  assert.equal(greetLines(repo).length, 3);
+  assert.equal((await openedEngine()).verify.verifyStampLedger(repo, { pubkeyPem: pub }).ok, true);
+  rmSync(repo, { recursive: true, force: true });
+  // the verifier holds the cap on a recorded ledger the verb never wrote
+  const twice = await openVerdict([GREET({ handle: 'alice', say: '101' }), GREET({ handle: 'bob', say: '102' })]);
+  assert.ok(reds(twice, /LAWFUL fails — household gh:1 was already paid for a greeting on 2026-12-10 \(once per household per town day\)/), twice.problems.join('\n'));
+  const control = await openVerdict([GREET({ handle: 'alice', say: '101' }), GREET({ handle: 'bob', say: '102', day: '2026-12-11' })]);
+  assert.equal(control.ok, true, `the control, one day apart: ${control.problems.join('\n')}`);
+});
+
+test('7 · THE VISITOR CAP: a visitor greeted for pay once is never paid again, by any household on any day', async () => {
+  const { repo, keyFile } = founded();
+  assert.equal((await greet(repo, keyFile, { handle: 'alice', visitor: '101' })).ok, true);
+  const again = await greet(repo, keyFile, { handle: 'carol', household: 'gh:2', visitor: '101', at: '2026-12-11T15:00:00Z', date: '2026-12-11' });
+  assert.equal(again.ok, false, 'another household, another day, the same visitor');
+  assert.match(again.out, /the visitor whose first say at the quay is say-101 was already greeted for pay \(once per visitor\) — nothing minted/);
+  assert.equal(greetLines(repo).length, 1);
+  rmSync(repo, { recursive: true, force: true });
+  const twice = await openVerdict([GREET({ handle: 'alice', say: '101' }), GREET({ handle: 'carol', household: 'gh:2', say: '101', day: '2026-12-11' })]);
+  assert.ok(reds(twice, /LAWFUL fails — the visitor whose first say at the quay is say-101 was already greeted for pay \(once per visitor\)/), twice.problems.join('\n'));
+  const control = await openVerdict([GREET({ handle: 'alice', say: '101' }), GREET({ handle: 'carol', household: 'gh:2', say: '102', day: '2026-12-11' })]);
+  assert.equal(control.ok, true, `the control, another visitor: ${control.problems.join('\n')}`);
+});
+
+test('7 · A REUSED BERTH LABEL: two visits under one name are two visitors, each paid once; a retry of the first visit is not', async () => {
+  // berth-sky-fox's first visit said its first word at the quay as act 201; after its sunset the
+  // slug was minted again, and the second visit's first say is act 305. The label is in no line.
+  const { repo, pub, keyFile } = founded();
+  const label = await greet(repo, keyFile, { visitor: 'berth-sky-fox' });
+  assert.equal(label.ok, false);
+  assert.match(label.out, /--visitor is the act id of the visit's first recorded say at the quay, a positive integer, not a berth label or a slug/);
+  assert.equal((await greet(repo, keyFile, { handle: 'alice', visitor: '201' })).ok, true, 'the first visit');
+  const second = await greet(repo, keyFile, { handle: 'carol', household: 'gh:2', visitor: '305', at: '2026-12-12T15:00:00Z', date: '2026-12-12' });
+  assert.equal(second.ok, true, `the second visit, same label, its own first say: ${second.out}`);
+  const retry = await greet(repo, keyFile, { handle: 'carol', household: 'gh:2', visitor: '201', at: '2026-12-13T15:00:00Z', date: '2026-12-13' });
+  assert.equal(retry.ok, false, 'a retry of the first visit');
+  assert.match(retry.out, /say-201 was already greeted for pay \(once per visitor\)/);
+  assert.equal(greetLines(repo).length, 2);
+  assert.ok(greetLines(repo).every((l) => !l.includes('berth-')), 'no line names a berth label');
+  assert.equal((await openedEngine()).verify.verifyStampLedger(repo, { pubkeyPem: pub }).ok, true);
+  rmSync(repo, { recursive: true, force: true });
+});
+
+test('7 · THE DAY BOUNDARY: the cap is the greeting\'s New York day, not the UTC day and not the day the town pays', async () => {
+  const { repo, pub, keyFile } = founded();
+  // 04:59Z on the 11th is 23:59 on the 10th in New York; paid on the 11th, it is the 10th's greeting
+  assert.equal((await greet(repo, keyFile, { handle: 'alice', visitor: '101', at: '2026-12-11T04:59:00Z', date: '2026-12-11' })).ok, true);
+  assert.match(greetLines(repo)[0], /^- 2026-12-11 · MINT → alice · 1 · for: greet:gh:1\/2026-12-10\/say-101 /);
+  // a later processing day does not open the 10th again
+  const later = await greet(repo, keyFile, { handle: 'bob', visitor: '102', at: '2026-12-11T04:30:00Z', date: '2026-12-12' });
+  assert.equal(later.ok, false, 'the 10th, paid on the 12th');
+  assert.match(later.out, /household gh:1 was already paid for a greeting on 2026-12-10/);
+  // one minute past New York's midnight is the 11th, a new town day
+  const midnight = await greet(repo, keyFile, { handle: 'bob', visitor: '103', at: '2026-12-11T05:01:00Z', date: '2026-12-12' });
+  assert.equal(midnight.ok, true, midnight.out);
+  assert.match(greetLines(repo)[1], /^- 2026-12-12 · MINT → bob · 1 · for: greet:gh:1\/2026-12-11\/say-103 /);
+  assert.equal((await openedEngine()).verify.verifyStampLedger(repo, { pubkeyPem: pub }).ok, true);
+  rmSync(repo, { recursive: true, force: true });
+});
+
+test('7 · REPLAY: the same claim twice pays once; a line recorded twice is red; a pay dated before its greeting is refused and red', async () => {
+  const { repo, keyFile } = founded();
+  assert.equal((await greet(repo, keyFile)).ok, true);
+  const replay = await greet(repo, keyFile);
+  assert.equal(replay.ok, false);
+  assert.match(replay.out, /already paid for a greeting on 2026-12-10|already greeted for pay/);
+  const early = await greet(repo, keyFile, { handle: 'carol', household: 'gh:2', visitor: '102', at: '2026-12-12T15:00:00Z', date: '2026-12-11' });
+  assert.equal(early.ok, false, 'paid the day before the greeting');
+  assert.match(early.out, /the greeting's day \(2026-12-12\) is after the line's date \(2026-12-11\)/);
+  assert.equal(greetLines(repo).length, 1);
+  rmSync(repo, { recursive: true, force: true });
+  const dup = await openVerdict([GREET(), GREET()]);
+  assert.ok(reds(dup, /LAWFUL fails — household gh:1 was already paid for a greeting on 2026-12-10/), `one line recorded twice\n${dup.problems.join('\n')}`);
+  const ahead = await openVerdict([GREET({ day: '2026-12-12', date: '2026-12-11' })]);
+  assert.ok(reds(ahead, /LAWFUL fails — the greeting's day \(2026-12-12\) is after the line's date \(2026-12-11\)/), ahead.problems.join('\n'));
+});
+
+test('7 · NO BACK-PAY: a greeting before the opening day is never paid, whenever the town pays it', async () => {
+  const { repo, keyFile } = founded();
+  const before = await greet(repo, keyFile, { at: '2026-11-30T15:00:00Z', date: '2026-12-10' });
+  assert.equal(before.ok, false);
+  assert.match(before.out, new RegExp(`pays greetings from ${OPEN_FROM}, not one on 2026-11-30 \\(no back-pay\\)`));
+  const onTheDay = await greet(repo, keyFile, { at: `${OPEN_FROM}T05:00:00Z`, date: '2026-12-10' });
+  assert.equal(onTheDay.ok, true, `the control: a greeting on the opening day pays: ${onTheDay.out}`);
+  rmSync(repo, { recursive: true, force: true });
+  const v = await openVerdict([GREET({ day: '2026-11-30', date: '2026-12-10' })]);
+  assert.ok(reds(v, /LAWFUL fails — the greeting quest pays greetings from 2026-12-01, not one on 2026-11-30 \(no back-pay\)/), v.problems.join('\n'));
+});
+
+test('7 · the rest of the law: the amount, the authority, a lying key, a retired pin at the verifier; a meep, a lying key and no room at the verb', async () => {
+  for (const [lines, re] of [
+    [[GREET({ n: 2 })], /a greeting pays exactly 1 \(got 2\)/],
+    [[GREET({ by: 'keeminlee' })], /a greeting is the town's mint \(by: "keeminlee", must be the-town\)/],
+    [[GREET({ household: 'gh:2' })], /the greeting names household "gh:2" but "alice" is gh:1 on 2026-12-10/],
+    [[GREET({ handle: 'old-carol', household: 'gh:2' })], /the greeting pays no live resident: "old-carol" was retired 2026-10-20/],
+  ]) {
+    const v = await openVerdict(lines);
+    assert.ok(reds(v, re), `${re}\n${v.problems.join('\n')}`);
+  }
+  assert.equal((await openVerdict([GREET(), GREET({ handle: 'carol', household: 'gh:2', say: '102' })])).ok, true, 'the control: two lawful lines, green');
+  const { repo, keyFile } = founded({ meeps: true });
+  const meep = await greet(repo, keyFile, { handle: 'ferry', household: 'gh:3' });
+  assert.equal(meep.ok, false);
+  assert.match(meep.out, /greeting pay to meep "ferry" \(meeps stay outside the currency\)/);
+  const lying = await greet(repo, keyFile, { handle: 'bob', household: 'gh:2' });
+  assert.equal(lying.ok, false);
+  assert.match(lying.out, /the greeting names household "gh:2" but "bob" is gh:1 on 2026-12-10/);
+  const ghost = await greet(repo, keyFile, { handle: 'nobody', household: 'gh:9' });
+  assert.equal(ghost.ok, false);
+  assert.match(ghost.out, /no WHITE_PAGES room for "nobody"/);
+  const noZone = await greet(repo, keyFile, { at: '2026-12-10T15:00:00' });
+  assert.equal(noZone.ok, false);
+  assert.match(noZone.out, /instant must be an ISO time with its zone/);
+  assert.equal(greetLines(repo).length, 0, 'the meep\'s attempt used nothing up: nothing was written');
+  // and a meep's refused greeting consumed nothing: alice's house still greets that visitor that day
+  assert.equal((await greet(repo, keyFile, { handle: 'alice', visitor: '101' })).ok, true);
+  rmSync(repo, { recursive: true, force: true });
+});
+
+test('7 · a greeting\'s stamp is spendable: it funds a later pays that would otherwise void (deriveTransfers\' greet arm)', async () => {
+  // The precedent is stamp-invite.test.mjs "invite stamps are spendable". alice holds her letter
+  // stamps (L) and the greeting's 1; her paying letter to carol mints her 1 more before it settles.
+  // A pays of L + 2 settles only if the greeting's 1 is counted (without it, L + 1).
+  const { verify, cli } = await openedEngine();
+  const { repo, pub, keyFile } = founded();
+  const L = foldBalances(ledgerEntries(repo)).get('alice') ?? 0;
+  assert.equal((await greet(repo, keyFile)).ok, true);
+  const ml = join(repo, 'WHITE_PAGES', 'mail-ledger.md');
+  writeFileSync(ml, `${readFileSync(ml, 'utf8')}- 2026-12-11 · c-1 · alice → carol · pays: ${L + 2} · thread: new\n`);
+  const appended = runCli(cli, repo, ['--append', '--key', keyFile]);
+  assert.equal(appended.ok, true, appended.out);
+  const text = readFileSync(join(repo, 'WHITE_PAGES', 'stamp-ledger.md'), 'utf8');
+  assert.match(text, new RegExp(`- 2026-12-11 · alice → carol · ${L + 2} · via: mail:c-1`), 'a transfer');
+  assert.doesNotMatch(text, /void · mail:c-1/);
+  const v = verify.verifyStampLedger(repo, { pubkeyPem: pub });
+  assert.equal(v.ok, true, v.problems.join('\n'));
+  rmSync(repo, { recursive: true, force: true });
+});
+
+test('7 · the one judge: the verb and the verifier ask judgeGreetLine, and its state folds both caps', () => {
+  const canon = (k) => k;
+  const deps = { canon, houseAt: () => 'gh:1', isMeep: () => false, liveRefusal: () => null };
+  const open = { amount: 1, from: OPEN_FROM, until: null };
+  const state = greetState();
+  const first = classifyEntry(GREET());
+  assert.equal(judgeGreetLine(first, { ...deps, state, terms: open }), null);
+  foldGreetLine(first, state, { canon });
+  assert.deepEqual([...state.houseDays], ['gh:1|2026-12-10']);
+  assert.deepEqual([...state.says], ['101']);
+  assert.match(judgeGreetLine(classifyEntry(GREET({ say: '102' })), { ...deps, state, terms: open }), /once per household per town day/);
+  assert.match(judgeGreetLine(classifyEntry(GREET({ say: '101', day: '2026-12-11' })), { ...deps, state, terms: open }), /once per visitor/);
+  assert.equal(judgeGreetLine(classifyEntry(GREET({ say: '102', day: '2026-12-11' })), { ...deps, state, terms: open }), null);
+  assert.match(judgeGreetLine(first, { ...deps, state: greetState() }), /not open \(GREET_PAY names no opening day\)/, 'without terms, the shipped GREET_PAY: closed');
+  const verifySrc = readFileSync(join(HERE, 'stamp-verify.mjs'), 'utf8');
+  assert.match(verifySrc, /judgeGreetLine\(cls, \{/, 'a text pin that the verifier calls the judge (the opened-engine tests above are the behavioural readers)');
+});
+
+// ── 7e · the public terms ──
+
+test('7 · the greet-a-visitor row and STAMPS.md say what the rule pays: 1 stamp, once a town day per household, once per visitor', () => {
+  const reg = JSON.parse(readFileSync(join(HERE, '..', 'quest-registry.json'), 'utf8'));
+  const row = reg.quests.find((q) => q.id === 'greet-a-visitor');
+  assert.ok(row, 'the row exists');
+  assert.equal(row.cadence, 'daily');
+  assert.equal(row.reward, '1 stamp to your household, at most once a town day');
+  assert.match(row.source, /1 stamp/);
+  assert.match(row.source, /once a town day/);
+  assert.match(row.source, /each visitor .*once/i);
+  assert.match(row.derivation, /greet:<household-key>\/<greeting-day>\/say-<id>/);
+  assert.match(row.derivation, /once per household per town day/);
+  assert.match(row.derivation, /once per visitor/);
+  assert.match(row.derivation, /America\/New_York/);
+  assert.match(row.derivation, /closed until GREET_PAY's `from`/);
+  assert.match(row.resets, /America\/New_York/);
+  for (const text of [row.source, row.awaits, row.reward, row.resets, row.derivation])
+    assert.doesNotMatch(text.replace(/never per resident/g, ''), /per[- ]resident|each resident/i, 'no text on the row suggests paying per resident');
+  const stamps = readFileSync(join(HERE, '..', 'STAMPS.md'), 'utf8');
+  assert.match(stamps, /### Greeting a visitor at the quay/);
+  assert.match(stamps, /`MINT → <handle> · 1 · for: greet:<household>\/<the day of the greeting>\/say-<id>`/);
+  assert.match(stamps, /\[\^greet\]: /);
 });

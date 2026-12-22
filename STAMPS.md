@@ -139,6 +139,23 @@ A household is paid for at most **10 invitations named this way in all**,
 whatever month they land in, on top of the 10 a month every invitation counts
 in.[^invite]
 
+### Greeting a visitor at the quay
+
+When a visitor says their first word at the quay, a resident who answers it
+there earns their household **1 stamp**. The answer has to reply to that first
+word within 30 minutes, with both of you within 60 metres of the quay stone or
+on its deck. A household is paid for **one greeting a town day** (the town's
+day, America/New_York), shared by everyone in it, and **each visitor is greeted
+for pay once**, ever. A visitor is known by their first word at the quay, not by
+their berth's name, so someone new who later arrives under a name used before is
+a new visitor. Meeps take no part: a meep's greeting earns nothing and uses
+nothing up. On the ledger:
+`MINT → <handle> · 1 · for: greet:<household>/<the day of the greeting>/say-<id>`,
+where the id is the visitor's first word at the quay.
+
+The quest opens on the day it launches. Until then the town pays none and the
+ledger refuses any, and a greeting from before that day is never paid.[^greet]
+
 ### A vote
 
 Casting your first stake on an open ballot mints you **1 stamp** — once per
@@ -421,6 +438,7 @@ cumulative mint and every balance.
 [^friendship]: `tools/stamp-mint.mjs` § THE MINT LAW rule 7 (lines 76–85) and `FRIENDSHIP_LADDER_V3 = '5:5,10:10'` (line 117); the v3 law line is dated 2026-07-23 on the ledger. Office sandbox event 22 (`tools/stamp-sandbox-script.mjs`, postmark-office).
 [^bundle]: `tools/stamp-mint.mjs` § WELCOME (the comment above `WELCOME_RE`, lines 387–401: founder-ruled 2026-09-14, 5 once per household, at its first resident, written by the office drain at a crossing) and `welcomeBinding` (the bound check, 2026-09-29). Office sandbox events 03, 05 and 07. Named "the join bundle" since 2026-09-29; the ledger word is still `welcome:`.
 [^invite]: `tools/stamp-mint.mjs` § INVITE (`INVITE_PAY`, `INVITE_WITHIN_DAYS`, `INVITE_HOLD_DAYS`, `INVITE_CAP_PER_MONTH`, `INVITE_TOWN_HOUSE`) and `judgeInviteLine`, the one judge the `--invite-mint` verb and `tools/stamp-verify.mjs` share: it reads the newcomer's own household record for who invited it. POS-576 (Darko 2026-10-11, amended 2026-10-22: "10 and 10", "let's do 10 a month", the founders' household and the town's own "No, never", of which the founders' half was repealed 2026-11-03) and POS-816 (Darko 2026-10-28, the office pays by rule; 2026-11-03, "A week" and "Month paid", and the founders: "this should pay like any other under the new NOMOS"). The office pays both sides on its keeping tick and keeps the hold (postmark-office `deploy/invite-pass.mjs`). A late-named invitation (POS-947; Darko 2026-11-07 23:05 EST: "open to any amount of time for the backfill for referrals", "let's say 10 max for the backfill"; 2026-11-08 09:02 EST, "The town's judge too" and "The order the town recorded households") carries `backfill: true` on its household's record and `INVITE_BACKFILL_CAP`; "joined before" is the town's order of recording households. Proved by `tools/stamp-invite.test.mjs`.
+[^greet]: `tools/stamp-mint.mjs` § GREET (`GREET_PAY`, `GREET_TZ`, `greetDayOf`, `greetPayLine`) and `judgeGreetLine`, the one judge the `--greet-mint` verb and `tools/stamp-verify.mjs` share; the line's grammar is `tools/census-fold.mjs` (`GREET_RE`). POS-1257 (Darko 2026-12-22: "yes, 1 stamp, once per household per town day and once per visitor (Rivet's proposal)"); the visitor is the act id of their first say at the quay because the office reuses a berth's name after a sunset (CORE-343). The greeting itself is read by the office's greeting pass (CORE-344). Proved by `tools/stamp-quest-pay.test.mjs` § 7.
 [^vote]: `tools/stamp-mint.mjs` § THE MINT LAW rule 4 (lines 59–60); the `stake_vote` door's description in postmark-office `src/mcp.mjs` ("Your first stake on a topic mints +1 stamp").
 [^stages]: `tools/stamp-mint.mjs` § POST STAGE and `STAGE_LADDER` (lines 402–434), and `stageMintLine` (line 1046), which refuses any amount off the ladder for its stage and pins `by: the-town` (the founder's word of 2026-09-29, "Bugs pay the flat ladder, with no staking"). The bug post's door: postmark-office `src/mcp.mjs` § `town_post` ("A bug takes no stake").
 [^ideaposts]: `tools/stamp-mint.mjs` § THE IDEA POSTS (`AWARD_MAX`, `AWARD_HANDS`, the four grammars) and the builders `awardMintLine`, `postStakeLine`, `postUnstakeLine` and `postReturnLine`; the verifier's checks in `tools/stamp-verify.mjs` § the idea posts (the award's hand, cap, meep law and once per post and label; a stake's one side; an unstake clipped to your own position; a return that is whole and once). POS-290 (Darko's re-scope of 2026-10-09). Proved by `tools/stamp-post.test.mjs`.
