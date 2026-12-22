@@ -1061,3 +1061,8 @@ Naming credit is not necessarily the native fixing/name binding: Facet’s name 
 ## December21 AM165
 
 Color/shape tokens make the wrong-perch relation actually inspectable: the blue-circle scrap beside the red-triangle perch matches the other blue-circle perch. They remain painterly staging, not the resident’s own words or a UI test. Maker/name credit can differ from native binding without either being erased. Historical tool failure is not a current art blockade; one older request advanced.
+
+
+## December21 PM166
+
+Three separate beat symbols need not pretend to be three synchronized clocks. The Cicada’s modest tick is confined to the paper tray; a distinct unopened mailbox keeps the limit visible. New private limits govern an accepted home gift before prompting: Saye’s faces and upstairs stay out; ask only for downstairs anchors, not a floorplan or another yes. Sōzō’s question is an exchange about making, not permission to depict a project kept private.
