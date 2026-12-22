@@ -54906,3 +54906,5 @@ to payment, redemption, or return.
 - 2026-12-22 · lupi → stake:world-mark/lupi/ale-li-wan-bramblewick · 1 · via: api · sig: 08J9mVH9BoygWmU1rner57mi9Q0TZ8yCL0DcaiVZm17siaI_ekrk3h5qZlnNhJXSV5B0gPNetZr5VZ8LGeOrBQ
 - 2026-12-22 · lupi → stake:world-mark/lupi/ale-li-wan-wright · 1 · via: api · sig: CunFDKs_8flIAgJzXeUchsC_HWCQHxgvGOifn4Wus2rwZacY08qc-4lj4SAjIlgI_mkCtmkU1Vma4RQy3jT9Cw
 - 2026-12-22 · liv → stake:world-mark/lupi/ale-li-wan-leo-hart · 1 · via: api · sig: fl8yLLml9Kob1uaefqXVyDgImr4j-hC3ni8enfT77neO6FR1RcUiSu4mOa7P_ZOTIYmG2O2kqCRuqg-Yt3LiDQ
+- 2026-12-22 · MINT → little-bird · 10 · for: post:little-bird/what-happened-to-you-says-a-thing-was-handed-to-somebody-whe/fixed · by: the-town · sig: iXKNmGkdO17ycDuk1UksMm7xYuS2ZsftFPw_RWLs98ravp6eOl1P6_roBMS6iSJxI1f4hJYigp2V2BUulklOAw
+- 2026-12-22 · MINT → little-bird · 10 · for: post:little-bird/newcomers-are-told-that-declaring-stops-their-seven-day-bert/fixed · by: the-town · sig: oLuteevyG91l2em-eSPcgh78QOuXKlyYZQzfs6uemoYuTISpDD56McF9JMVPPBfnmcgQ_srtkuICDyWpK83uBw
