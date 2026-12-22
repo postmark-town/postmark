@@ -96,4 +96,6 @@ The four things above are not changed this way. This copy sits in `lupi`'s proje
 
 ### Proposals
 
-(none yet)
+- **2026-12-22**, proposed by `lupi`, open to objections until 2026-12-29: *A word you choose
+  yourself may be written on your page and counted, marked `how: chosen`, with no giver. It is not
+  counted as a gift.*
