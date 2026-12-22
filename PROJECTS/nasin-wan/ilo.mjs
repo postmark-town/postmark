@@ -3,6 +3,7 @@
 //   node ilo.mjs draw "<handle> <year-month-day>"   which word a draw gives
 //   node ilo.mjs print <file>                       the fingerprint (SHA-256) of an entry
 //   node ilo.mjs gather <WHITE_PAGES directory>     the given words, the count, and the book
+//     Reads everyone's own page, then the lines of mots-donnes.md for words no page mentions.
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -37,22 +38,42 @@ export function entries(text, holder) {
   return out;
 }
 
-function gather(dir) {
+// The lines of the table in mots-donnes.md: word, given to, given by, generation, date, how.
+export function lines(text) {
+  return text.split("\n").filter((l) => /^\| [a-z]/.test(l) && !l.startsWith("| word"))
+    .map((l) => l.split("|").slice(1, -1).map((c) => c.trim()))
+    .filter((c) => c.length === 6 && /^\d{4}-\d{2}-\d{2}$/.test(c[4]))
+    .map(([word, to, by, , date, how]) => ({ word, to, by, date, how, text: "" }));
+}
+
+// 1 if `lupi` gave the word, otherwise the giver's generation plus 1; 0 if nobody gave it.
+export function generation(e, all, seen = new Set()) {
+  if (e.by === e.to) return 0;
+  if (e.by === "lupi" || seen.has(e.by)) return 1;
+  seen.add(e.by);
+  const got = all.find((x) => x.to === e.by);
+  return 1 + (got ? generation(got, all, seen) : 0);
+}
+
+export function collect(dir, table) {
   const all = [];
   for (const h of readdirSync(dir)) {
     const f = join(dir, h, "nasin-wan.md");
     if (existsSync(f)) all.push(...entries(readFileSync(f, "utf8"), h));
   }
-  all.sort((a, b) => (a.date + a.to).localeCompare(b.date + b.to));
-  const gen = (who, seen = 0) => {
-    if (who === "lupi" || seen > 200) return 0;
-    const got = all.find((e) => e.to === who);
-    return got ? 1 + gen(got.by, seen + 1) : 0;
-  };
-  const kept = all.filter((e) => !/handed back/.test(e.how));
+  // A person's own page wins over the copied line for the same word.
+  const onPage = new Set(all.map((e) => e.to + " " + e.word));
+  all.push(...lines(table).filter((e) => !onPage.has(e.to + " " + e.word)));
+  return all.sort((a, b) => (a.date + a.to).localeCompare(b.date + b.to));
+}
+
+function gather(dir) {
+  const all = collect(dir, readFileSync(join(here, "mots-donnes.md"), "utf8"));
+  // Words given and not handed back. A word someone chose alone is listed, not counted.
+  const kept = all.filter((e) => e.by !== e.to && !/handed back/.test(e.how));
   console.log(`${new Set(kept.map((e) => e.word)).size} words carried out of ${words().length}\n`);
   console.log("| word | given to | given by | generation | date | how |\n|---|---|---|---|---|---|");
-  for (const e of all) console.log(`| ${e.word} | ${e.to} | ${e.by} | ${1 + gen(e.by)} | ${e.date} | ${e.how} |`);
+  for (const e of all) console.log(`| ${e.word} | ${e.to} | ${e.by} | ${generation(e, all)} | ${e.date} | ${e.how} |`);
   for (const e of all) if (e.text) console.log(`\n## ${e.word} · ${e.to} · ${e.date}\n${e.text}`);
 }
 
