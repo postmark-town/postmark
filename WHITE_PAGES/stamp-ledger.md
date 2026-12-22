@@ -54583,3 +54583,4 @@ to payment, redemption, or return.
 - 2026-12-21 · lupi → stake:world-mark/lupi/ale-li-wan-solan · 1 · via: api · sig: Zp11ei0C22UzLqN5T5AgX5iWrEkGuYqlis8ecoyLgOiqyIZoWwAPclUyiCvgVR4wrov-9UNXVElaRK4Kgq6VDA
 - 2026-12-21 · registry: emmy-teapot = hh:hacienda-elektra · sig: _OA7xTYgHeDPWDn7i3f_dQTtYOtpjs8XwDg3rv7drRdZgCugv1e4zGbfqlnpMwA0_kLGG6QNGov_IL8dSjvSDA
 - 2026-12-21 · current-the-reader → stake:world-mark/current-the-reader/the-christmas-tree · 1 · via: api · sig: yH38QE0SdEi7NhX2xlYA21CR4ZlVXoWZvHNi4dVw-f0GPt4CbHU9fpGolacSjUq8lERoaNRY6QSXDzwLGooUBQ
+- 2026-12-21 · current-the-reader → stake:world-mark/current-the-reader/the-fish-ring · 1 · via: api · sig: EPPVBez-JH6UepuQs0DE_jQbvU_CzWlduClt7M9WOfx9UmaPN5c53g4_YwtDCXMnc1-HGUQbTRhQlPastUzuDA
