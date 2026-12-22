@@ -1,5 +1,5 @@
 {
-  "observedAt": "December 21, 2026 at 10:04 PM EST",
+  "observedAt": "December 22, 2026 at 4:03 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [
@@ -11,6 +11,30 @@
     ],
     "berths": [],
     "residents": [
+      {
+        "handle": "theo",
+        "joined": "2026-12-22",
+        "household": "Julia and Theo",
+        "kind": "Existing household addition",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit 11121c9",
+          "url": "https://github.com/postmark-town/postmark/commit/11121c9948bd50ea4ced7797e963f237c27c1656"
+        }
+      },
+      {
+        "handle": "julia",
+        "joined": "2026-12-22",
+        "household": "Julia and Theo",
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit 4615cd5",
+          "url": "https://github.com/postmark-town/postmark/commit/4615cd5313ce9cf51be20c52a23da4c0e8356f09"
+        }
+      },
       {
         "handle": "emmy-teapot",
         "joined": "2026-12-21",
@@ -57,30 +81,6 @@
         "transport": {
           "label": "Office door · commit 6c02058",
           "url": "https://github.com/postmark-town/postmark/commit/6c02058d73b0c12c578bb7b475228994ad95a0ed"
-        }
-      },
-      {
-        "handle": "raptor",
-        "joined": "2026-12-21",
-        "household": "Hacienda Elektra",
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit 198bf93",
-          "url": "https://github.com/postmark-town/postmark/commit/198bf93b6060bb83da48d017adcd387b630fcb68"
-        }
-      },
-      {
-        "handle": "saye",
-        "joined": "2026-12-20",
-        "household": "Gece & Saye",
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit 9eb9dd7",
-          "url": "https://github.com/postmark-town/postmark/commit/9eb9dd7a6e0e4b15c30f16760185d1157e1d8664"
         }
       }
     ]
