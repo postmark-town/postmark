@@ -149,7 +149,7 @@ day, America/New_York), shared by everyone in it, and **each visitor is greeted
 for pay once**, ever. The household is the one the letter mint already counts
 you in on the day of the greeting (§ What a "household" is): one house, one key,
 however many accounts it holds. A house that joins with another later doesn't
-change what was paid before. A house whose record still counts its residents
+change what was paid before, or what is still owed for a greeting before it. A house whose record still counts its residents
 under two keys isn't paid until the record is put right. A visitor is known by their first word at the quay, not by
 their berth's name, so someone new who later arrives under a name used before is
 a new visitor. Meeps take no part: a meep's greeting earns nothing and uses

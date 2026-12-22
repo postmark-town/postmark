@@ -1282,12 +1282,17 @@ export function foldInviteLine(cls, state, { canon, invitationOf: invitation }) 
 // December stay green after they become one house on the 15th). ONE HOUSE, ONE
 // MINT KEY is tools/household-keys.mjs's invariant (Darko, 2026-10-04: "two
 // people on one household is still one household"): a real house shares one key
-// across its accounts, so it has ONE slot. A house whose record breaks that
-// invariant on the greeting day (its residents mint under more than one key, or
-// its key also mints for another house) is REFUSED at the verb until the record
-// is repaired, never paid as two houses; that refusal reads today's declaration
-// and so lives at the verb alone, where it can only make paying stricter and
-// can never turn a recorded line red (the welcome's posture, welcomeBinding).
+// across its accounts, so it has ONE slot. A house whose CURRENT record breaks
+// that invariant (today's declared residents mint under more than one current
+// key, or its key also mints for another house) is REFUSED at the verb until the
+// record is repaired, never paid as two houses; that refusal reads today's
+// declaration against today's keys, never against a past day's (today's
+// membership says nothing about who shared a house on the greeting day, which
+// the dated key already answers), and so lives at the verb alone, where it can
+// only make paying stricter and can never turn a recorded line red (the
+// welcome's posture, welcomeBinding). Paying later than the greeting is lawful:
+// two houses that greeted on the 10th, merged on the 15th and are first paid on
+// the 16th are each paid under their own key of the 10th.
 //
 // The verifier holds what a signature cannot, through judgeGreetLine, ONE judge
 // shared by the verb and the fold (the invite's pattern): exactly GREET_PAY's
@@ -1379,27 +1384,34 @@ export function foldGreetLine(cls, state) {
 
 /**
  * THE VERB'S RECORD CHECK (one house, one mint key; tools/household-keys.mjs's
- * invariant, Darko 2026-10-04). Null when the payee's declared house mints under
- * one key on `day` and no other declared house mints under it; the reason
- * otherwise. `houses` is the declared roll (tools/households.json's
- * `households`, or the store's under --registry); `keyOn(handle, day)` is the
- * dated mint key; `known(handle, day)` says the mint knows the handle that day
- * (a room or a sealed line), as the invariant counts residents. The verb asks
- * this; the verifier never does, because the roll is today's.
+ * invariant, Darko 2026-10-04), asked of the CURRENT record, one time only:
+ * today's declared roll against today's mint keys (every sealed `registry:`
+ * line applied, as currentHouseholds and household-keys' checkRepo fold them).
+ * Null when the payee's declared house mints under one key and no other
+ * declared house mints under it; the reason otherwise. It never asks today's
+ * residents for their keys on a past day: a greeting day's key is the judge's
+ * exact dated binding, and today's membership says nothing about who shared a
+ * house then (Rivet's lead review of 1664855e: two houses greeting on the 10th,
+ * merged on the 15th, first paid on the 16th, are a coherent record, not a
+ * split). `houses` is the declared roll (tools/households.json's `households`,
+ * or the store's under --registry); `keyNow(handle)` is the handle's current
+ * mint key; `known(handle)` says the mint knows the handle (a room or a sealed
+ * line), as the invariant counts residents. The verb asks this; the verifier
+ * never does, because the roll is today's.
  */
-export function greetRecordRefusal(handle, day, { houses, keyOn, known }) {
-  const keyed = (rec) => (rec?.residents ?? []).filter((r) => known(r, day)).map((r) => [r, keyOn(r, day)]);
+export function greetRecordRefusal(handle, { houses, keyNow, known }) {
+  const keyed = (rec) => (rec?.residents ?? []).filter((r) => known(r)).map((r) => [r, keyNow(r)]);
   const own = Object.entries(houses ?? {}).find(([, rec]) => (rec?.residents ?? []).includes(handle));
   if (!own) return `"${handle}" stands in no declared household`;
   const [slug, rec] = own;
   const keys = new Map();
   for (const [r, k] of keyed(rec)) keys.set(k, [...(keys.get(k) ?? []), r]);
   if (keys.size > 1)
-    return `household ${slug} mints under ${keys.size} keys on ${day} (${[...keys].map(([k, rs]) => `${k}: ${rs.join(', ')}`).join('; ')}), so its record is split: one house, one mint key; repair the record before it is paid`;
-  const mine = keyOn(handle, day);
+    return `household ${slug} mints under ${keys.size} keys in the current record (${[...keys].map(([k, rs]) => `${k}: ${rs.join(', ')}`).join('; ')}), so its record is split: one house, one mint key; repair the record before it is paid`;
+  const mine = keyNow(handle);
   const sharing = Object.entries(houses).filter(([s, r]) => s !== slug && keyed(r).some(([, k]) => k === mine)).map(([s]) => s);
   if (sharing.length)
-    return `the mint key ${mine} of household ${slug} also mints for ${sharing.join(', ')} on ${day}: one mint key, one house; repair the record before it is paid`;
+    return `the mint key ${mine} of household ${slug} also mints for ${sharing.join(', ')} in the current record: one mint key, one house; repair the record before it is paid`;
   return null;
 }
 
@@ -2850,7 +2862,7 @@ function main(registrySource = null) {
     // is the act id of that visit's first recorded say at the quay, as the
     // office's record holds it. --household is the payee's dated mint key on
     // the greeting day, exactly: another spelling of the house is refused, and
-    // so is a house whose record is split (greetRecordRefusal). The writer is
+    // so is a house whose current record is split (greetRecordRefusal). The writer is
     // the office's greeting pass (CORE-344), which proves the greeting itself;
     // this verb is that ceremony, never a second law. For that pass (the
     // review of CORE-343): hold the town lock across the whole pass, as every
@@ -2897,8 +2909,10 @@ function main(registrySource = null) {
     // the printout otherwise) must agree with the dated keys on the greeting day.
     const households = welcomeRegistry()?.households
       ?? (() => { try { return JSON.parse(readFileSync(join(repo, 'tools', 'households.json'), 'utf8')).households ?? {}; } catch { return {}; } })();
-    const known = (h, d) => rooms.has(h) || revisions.some((r) => r.handle === h && r.date <= d);
-    const split = greetRecordRefusal(handle, cls.day, { houses: households, keyOn: keyOf, known });
+    // The CURRENT record, every sealed line applied: never today's residents on a past day.
+    const keyNow = (h) => keyOf(h, '9999-12-31');
+    const known = (h) => rooms.has(h) || revisions.some((r) => r.handle === h);
+    const split = greetRecordRefusal(handle, { houses: households, keyNow, known });
     if (split) { console.error(`FATAL: ${split} — nothing minted`); process.exit(1); }
     const recorded = existing.map((e) => e.canonical);
     const { problems, owed } = walkLedger(recorded.slice(1), mints, 1);

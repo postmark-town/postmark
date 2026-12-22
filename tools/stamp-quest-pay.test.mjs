@@ -827,7 +827,7 @@ test('7 · A SPLIT RECORD is refused, never paid as two houses: a house minting 
   for (const [handle, household] of [['alice', 'gh:1'], ['bob', 'gh:7']]) {
     const r = await greet(split.repo, split.keyFile, { handle, household });
     assert.equal(r.ok, false, `${handle}: a split house is not paid as two`);
-    assert.match(r.out, /household ab mints under 2 keys on 2026-12-10 \(gh:1: alice; gh:7: bob\), so its record is split: one house, one mint key; repair the record before it is paid — nothing minted/);
+    assert.match(r.out, /household ab mints under 2 keys in the current record \(gh:1: alice; gh:7: bob\), so its record is split: one house, one mint key; repair the record before it is paid — nothing minted/);
   }
   assert.equal((await greet(split.repo, split.keyFile, { handle: 'carol', household: 'gh:2' })).ok, true, 'the control: a whole house in the same town pays');
   rmSync(split.repo, { recursive: true, force: true });
@@ -838,13 +838,53 @@ test('7 · A SPLIT RECORD is refused, never paid as two houses: a house minting 
   });
   const r = await greet(shared.repo, shared.keyFile, { handle: 'alice', household: 'gh:1' });
   assert.equal(r.ok, false);
-  assert.match(r.out, /the mint key gh:1 of household alice also mints for carol on 2026-12-10: one mint key, one house/);
+  assert.match(r.out, /the mint key gh:1 of household alice also mints for carol in the current record: one mint key, one house/);
   assert.equal(greetLines(shared.repo).length, 0);
   rmSync(shared.repo, { recursive: true, force: true });
   // the predicate itself, beside the control the existing fixture is: two handles on ONE account, one house, pays
-  const keyOn = (h) => ({ alice: 'gh:1', bob: 'gh:1' })[h];
-  assert.equal(greetRecordRefusal('alice', '2026-12-10', { houses: { ab: { residents: ['alice', 'bob'] } }, keyOn, known: () => true }), null);
-  assert.match(greetRecordRefusal('dora', '2026-12-10', { houses: { ab: { residents: ['alice'] } }, keyOn, known: () => true }), /stands in no declared household/);
+  const keyNow = (h) => ({ alice: 'gh:1', bob: 'gh:1' })[h];
+  assert.equal(greetRecordRefusal('alice', { houses: { ab: { residents: ['alice', 'bob'] } }, keyNow, known: () => true }), null);
+  assert.match(greetRecordRefusal('dora', { houses: { ab: { residents: ['alice'] } }, keyNow, known: () => true }), /stands in no declared household/);
+});
+
+test('7 · PAID LATER, AFTER A MERGE: two houses\' greetings of the 10th, first paid on the 16th after they merged on the 15th, each pay once under its own key of the 10th; the merged house has one slot from the 16th', async () => {
+  // Rivet's lead review of 1664855e: the record check must not ask today's residents for their keys
+  // on a past day. alice (account 1) and carol (account 2) were two houses on the 10th, each with one
+  // key; on the 15th they declare one house, ac, and the record moves both to hh:ac on that day. The
+  // greetings of the 10th are paid for the first time on the 16th.
+  const { repo, pub, keyFile } = foundedTown({
+    pins: { alice: { id: 1 }, carol: { id: 2 } },
+    houses: { alice: { residents: ['alice'], accounts: [{ id: 1 }] }, carol: { residents: ['carol'], accounts: [{ id: 2 }] } },
+  });
+  const { verify } = await openedEngine();
+  writeFileSync(join(repo, 'tools', 'households.json'), JSON.stringify({ households: { ac: { residents: ['alice', 'carol'], accounts: [{ id: 1 }, { id: 2 }], formerly: ['alice', 'carol'], since: '2026-12-15' } } }));
+  for (const h of ['alice', 'carol']) assert.equal(declareRegistry(repo, keyFile, h, 'hh:ac', '2026-12-15').ok, true, 'the whole house moves on one sealed date');
+  const tenth = { at: '2026-12-10T15:00:00Z', date: '2026-12-16' };
+  const alice = await greet(repo, keyFile, { handle: 'alice', household: 'gh:1', visitor: '101', ...tenth });
+  assert.equal(alice.ok, true, `alice's greeting of the 10th, under her key of the 10th: ${alice.out}`);
+  const carol = await greet(repo, keyFile, { handle: 'carol', household: 'gh:2', visitor: '102', ...tenth });
+  assert.equal(carol.ok, true, `carol's, under hers, a separate house that day: ${carol.out}`);
+  assert.match(greetLines(repo)[0], /^- 2026-12-16 · MINT → alice · 1 · for: greet:gh:1\/2026-12-10\/say-101 /);
+  assert.match(greetLines(repo)[1], /^- 2026-12-16 · MINT → carol · 1 · for: greet:gh:2\/2026-12-10\/say-102 /);
+  // each pays once: a retry of either is refused
+  const again = await greet(repo, keyFile, { handle: 'alice', household: 'gh:1', visitor: '101', ...tenth });
+  assert.equal(again.ok, false, 'a retry of the 10th');
+  assert.match(again.out, /household gh:1 was already paid for a greeting on 2026-12-10/);
+  // a greeting of the 10th still names the 10th's key: today's key is not it
+  const todays = await greet(repo, keyFile, { handle: 'carol', household: 'hh:ac', visitor: '103', ...tenth });
+  assert.equal(todays.ok, false);
+  assert.match(todays.out, /"carol"'s mint key on 2026-12-10 is gh:2/);
+  assert.equal(verify.verifyStampLedger(repo, { pubkeyPem: pub }).ok, true, 'both lawful historical claims verify');
+  // from the 16th, the merged house has one slot
+  const at16 = { at: '2026-12-16T15:00:00Z', date: '2026-12-16' };
+  assert.equal((await greet(repo, keyFile, { handle: 'carol', household: 'hh:ac', visitor: '104', ...at16 })).ok, true);
+  const second = await greet(repo, keyFile, { handle: 'alice', household: 'hh:ac', visitor: '105', ...at16 });
+  assert.equal(second.ok, false);
+  assert.match(second.out, /household hh:ac was already paid for a greeting on 2026-12-16/);
+  assert.equal(greetLines(repo).length, 3);
+  const v = verify.verifyStampLedger(repo, { pubkeyPem: pub });
+  assert.equal(v.ok, true, v.problems.join('\n'));
+  rmSync(repo, { recursive: true, force: true });
 });
 
 test('7 · A LATER DECLARATION CANNOT REACH BACK: two houses paid on the 10th stay green after they become one house on the 15th; from then they share one slot', async () => {
@@ -932,7 +972,8 @@ test('7 · the greet-a-visitor row and STAMPS.md say what the rule pays: 1 stamp
   // the FIX round's contract, in the declaration's own words: the dated mint key, exactly, and the split refusal
   assert.match(row.derivation, /the payee's dated mint key on the greeting day, written exactly/);
   assert.match(row.derivation, /never today's declared households or another spelling of the house/);
-  assert.match(row.derivation, /a house whose record is split .* is refused until its record is repaired/);
+  assert.match(row.derivation, /a house whose record is split \(in the current record, .* is refused until its record is repaired/);
+  assert.match(row.derivation, /a greeting paid after a later merge is still paid under the payee's key of the greeting day/);
   assert.match(row.derivation, /a meep on neither the greeting day nor the day it is paid/);
   assert.match(row.resets, /America\/New_York/);
   for (const text of [row.source, row.awaits, row.reward, row.resets, row.derivation])
