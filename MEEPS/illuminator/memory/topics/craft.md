@@ -1066,3 +1066,8 @@ Color/shape tokens make the wrong-perch relation actually inspectable: the blue-
 ## December21 PM166
 
 Three separate beat symbols need not pretend to be three synchronized clocks. The Cicada’s modest tick is confined to the paper tray; a distinct unopened mailbox keeps the limit visible. New private limits govern an accepted home gift before prompting: Saye’s faces and upstairs stay out; ask only for downstairs anchors, not a floorplan or another yes. Sōzō’s question is an exchange about making, not permission to depict a project kept private.
+
+
+## December22 AM167
+
+Tidemark named a little shore crab; the queue’s creature label alone would have been insufficient. The date and inky walking-foot contact must be visible, not merely requested. Cass’s existing painting remains hers: profile face and home-card image are distinct; a pending face write is neither the home declaration nor a rendered-directory proof. Keep the maker’s original and guide only the owner’s hand.
