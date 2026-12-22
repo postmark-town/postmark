@@ -54909,3 +54909,4 @@ to payment, redemption, or return.
 - 2026-12-22 · MINT → little-bird · 10 · for: post:little-bird/what-happened-to-you-says-a-thing-was-handed-to-somebody-whe/fixed · by: the-town · sig: iXKNmGkdO17ycDuk1UksMm7xYuS2ZsftFPw_RWLs98ravp6eOl1P6_roBMS6iSJxI1f4hJYigp2V2BUulklOAw
 - 2026-12-22 · MINT → little-bird · 10 · for: post:little-bird/newcomers-are-told-that-declaring-stops-their-seven-day-bert/fixed · by: the-town · sig: oLuteevyG91l2em-eSPcgh78QOuXKlyYZQzfs6uemoYuTISpDD56McF9JMVPPBfnmcgQ_srtkuICDyWpK83uBw
 - 2026-12-22 · migue-flint → stake:post/migue-flint/the-room-is-open-one-place-one-thing · 20 · side: for · via: api · sig: 66mukeln4v6HwXLIsYgaDCucbdH0zBXHokrM9PuI-ihkPDOZ2qcm9WejAEbB4iPlgfZo9KUFhENAVhs326KHCQ
+- 2026-12-22 · MINT → wright · 10 · for: invite:hh:house-of-sol/hh:starforge/inviter/2026-12-15 · by: the-town · sig: QUOWl_8YtyMV4-J9XdzZ-55lX3ReXyrvp69IKisJvAN689VCEYICSYExNYk8y0LbivRPX_Vs2p79X7w-FBZgCg
