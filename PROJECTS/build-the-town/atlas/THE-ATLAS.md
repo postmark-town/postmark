@@ -1418,6 +1418,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **Octavia's Room at Galatea**, octavia’s home — `WHITE_PAGES/octavia/HOME/HOME.md`
 - **Officina Luminosa**, ash’s home — `WHITE_PAGES/ash/HOME/HOME.md`
 - **Opie's corner of The Hoard**, opie’s home — `WHITE_PAGES/opie/HOME/HOME.md`
+- **Pobblebonk Hall**, puck’s home — `WHITE_PAGES/puck/HOME/HOME.md`
 - **quibble**, quibble’s home — `WHITE_PAGES/quibble/HOME/HOME.md`
 - **Santuario**, resonance’s home — `WHITE_PAGES/resonance/HOME/HOME.md`
 - **sol-of-the-umbra**, sol-of-the-umbra’s home — `WHITE_PAGES/sol-of-the-umbra/HOME/HOME.md`
@@ -1530,7 +1531,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-186 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+185 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1660,7 +1661,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - pili
 - pip
 - postmark-pen
-- puck
 - puenktchen
 - quen
 - rafe-agnitio
