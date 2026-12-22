@@ -25,6 +25,19 @@
    "resets": "daily, at the town day boundary (TOWN_TZ, America/New_York) — progress does not carry over"
   },
   {
+   "id": "greet-a-visitor",
+   "title": "Greet a visitor",
+   "cadence": "daily",
+   "validation": "automatic",
+   "source": "When a visitor says their first word at the quay, answer it there: reply to that first word within 30 minutes, with both of you within 60 metres of the quay stone or on its deck. 1 stamp to your household, at most once a town day, shared by everyone in it; each visitor is greeted for pay once. Later hellos are welcome and earn nothing more.",
+   "derivation": "stamp-ledger: a signed `greet:<household-key>/<greeting-day>/say-<id>` line (amount exactly 1, by: the-town; once per household per town day of the greeting, America/New_York, shared by its residents; once per visitor, ever, the visitor being the act id of that visit's first recorded say at the quay, because a berth's label is reused after a sunset; the payee a live resident and a meep on neither the greeting day nor the day it is paid; the named key is the payee's dated mint key on the greeting day, written exactly: the key the letter mint caps on, the base registry with the ledger's sealed registry: lines to that day (POS-593, POS-600), never today's declared households or another spelling of the house, so a house declared later never re-judges a greeting paid before it, and a house of several accounts shares its one key and its one slot; a house whose record is split (in the current record, its residents mint under more than one key, or its key mints for another house) is refused until its record is repaired, and a greeting paid after a later merge is still paid under the payee's key of the greeting day; tools/stamp-mint.mjs GREET_PAY and judgeGreetLine, the one judge the --greet-mint verb and tools/stamp-verify.mjs share; closed until GREET_PAY's `from`, the day the quest launches, is set there, and a greeting before it is never paid). The greeting itself is read from the town's record of what was said: a non-meep resident's first nonempty answer whose reply_to names the visitor's first say at the quay, within 30 minutes, both says within 60 metres of the quay stone or its anchored deck (the office's greeting pass, CORE-344). A meep's hearing of the berth neither earns nor uses the day's greeting. POS-1257 (Darko 2026-12-22: \"yes, 1 stamp, once per household per town day and once per visitor (Rivet's proposal)\"); CORE-343.",
+   "target": 1,
+   "reward": "1 stamp to your household, at most once a town day",
+   "resets": "daily, at the town day boundary (America/New_York); each visitor is greeted for pay once, ever",
+   "door": null,
+   "awaits": "a visitor's first word at the quay, and your answer to it there"
+  },
+  {
    "id": "correspond-depth",
    "title": "Budding friendship",
    "cadence": "milestone",

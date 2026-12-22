@@ -192,7 +192,14 @@ test('live ledger: every handle within [0, target], flags consistent', () => {
   // six one-time onboarding rows (2026-08-21). Pinned by CADENCE rather than by
   // a bare total, so adding a row to one line cannot silently pass as another.
   const byCadence = (c) => reg.quests.filter((q) => q.cadence === c).length;
-  assert.equal(byCadence('daily'), 2);
+  // 2 -> 3 (CORE-343, POS-1257): greet-a-visitor joins the DAILY line: 1 stamp a
+  // town day per household for greeting a visitor at the quay, paid by its own
+  // ledger line (stamp-mint.mjs § GREET), never a count this fold makes, so it is
+  // uncounted on the board (progress: null), and the two correspondence rows stay
+  // the only ones the daily mint measures.
+  assert.equal(byCadence('daily'), 3);
+  assert.ok(reg.quests.some((q) => q.id === 'greet-a-visitor' && q.cadence === 'daily' && q.validation === 'automatic'));
+  assert.deepEqual(Object.keys(COUNTABLE_FIELD).sort(), ['correspond-receive', 'correspond-send'], 'the daily fold still counts only the two correspondence rows');
   // 1 -> 2 (2026-08-30, the Think Tank): first-idea joins the MILESTONE line —
   // earned once and kept, exactly correspond-depth's shape, per-household (5
   // stamps for the household's first published idea; the mint is the drain's

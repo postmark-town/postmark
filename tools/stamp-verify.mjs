@@ -61,6 +61,7 @@ import {
   AWARD_MAX, AWARD_HANDS, QUEST_PAY, questOpenOn, questWindowWords, RECREDIT_STAGES, SKIPPED_CREDIT_STAGES, CORRECTION_HANDS,
   PARCEL_PRICE, PARCEL_SETTLED_BY_DAY, PARCEL_ROOM_FROM,
   houseCanonOf, invitationOf, inviteState, judgeInviteLine, foldInviteLine,
+  greetState, judgeGreetLine, foldGreetLine,
   liveResidentRefusal, registryPins,
 } from './stamp-mint.mjs';
 
@@ -308,6 +309,9 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
     // and the fold's running state for the one judge the verb also uses.
     const invitation = invitationOf(declaredHouseholds);
     const invites = inviteState();
+    // Greeting a visitor at the quay (CORE-343): the households paid per greeting
+    // day and the visitors already greeted, for the one judge the verb also uses.
+    const greetings = greetState();
     // Each declared house's declaration day, as the registry wrote it (`since`,
     // a town-time date string, never the day it came ashore), keyed by its
     // canonical `hh:<slug>`: the parcel purchase is lawful only for a house
@@ -848,6 +852,28 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
           problems.push(`line ${lineNo}: LAWFUL fails — quest:${cls.quest} is paid twice to household ${houseKey} (one line per quest and household, ever)`); break;
         }
         paidQuests.add(k);
+      }
+
+      // ── greeting a visitor at the quay (CORE-343) ─────────────────────────
+      // The signature proves the office pen; the fold holds the terms through
+      // judgeGreetLine (stamp-mint.mjs § GREET), the one judge the --greet-mint
+      // verb also asks, quoted from the grammar comment: exactly GREET_PAY's
+      // amount; by: the-town; the greeting day a real calendar day; the window,
+      // on the greeting day; the greeting day no later than the line's date; the
+      // meep law on the greeting day and on the day it is paid; a live resident;
+      // the named key IS the payee's dated mint key on the greeting day (hh: the
+      // base registry with the sealed `registry:` lines to that day), exactly;
+      // ONE line per recorded key and greeting day; and ONE line per visitor,
+      // ever. Nothing here reads today's declared households: a line is judged
+      // by its own days, so a house declared later cannot re-judge it (and its
+      // `retired:` stamps are dated, as a quest pay's are, POS-987).
+      if (cls.kind === 'greet') {
+        const why = judgeGreetLine(cls, {
+          houseAt: hh, isMeep: (h, d) => lawAt(d).meeps.has(h),
+          liveRefusal: (h, d) => liveResidentRefusal(h, d, { pins }), state: greetings,
+        });
+        if (why) { problems.push(`line ${lineNo}: LAWFUL fails — ${why}`); break; }
+        foldGreetLine(cls, greetings);
       }
 
       // ── the idea posts (POS-290) ─────────────────────────────────────────

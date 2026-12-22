@@ -44,6 +44,8 @@
 //   - <date> · <handle> → BURN · <n> · ...        (reserved; dormant until blessings — every other burn; only `for: correction:` and `for: parcel:` are live)
 //   THE TOWN'S RETURN ON A REMOVED WORLD MARK (POS-1139, Darko 2026-11-18 16:3x: "Town-authored return"; earlier "Back to each staker", owner included):
 //   - <date> · stake:world-mark/<mark> → <handle> · <n> · for: town-return:S<settlement>   (the town's act, not the staker's: when the town's opposition removes a mark at settlement S<n>, the town hands each staker's remaining stamps back. <handle> is the actual staker and <n> is their WHOLE open position on that mark — never more, never part, never another's, and never ✦weight, bonus or fan-up — so a second line for the same position finds nothing open and fails to verify. Written only by world-stake.mjs worldTownReturnApply, one signed append per removal. The resident's own way out stays `for: unstake`)
+//   GREETING A VISITOR AT THE QUAY (POS-1257, CORE-343; Darko 2026-12-22: "yes, 1 stamp, once per household per town day and once per visitor (Rivet's proposal)"):
+//   - <date> · MINT → <handle> · 1 · for: greet:<household-key>/<greeting-day>/say-<id> · by: the-town   (the household's greeting of a visitor at the quay: exactly GREET_PAY's 1, by: the-town, never a meep on either day, a live resident, the named key IS the payee's dated mint key on <greeting-day> written exactly (householdOn: the base registry with the sealed `registry:` lines to that day, never today's declared households), <greeting-day> a real calendar day, the town day of the greeting (America/New_York) and no later than <date>, inside GREET_PAY's window (closed while `from` is null), ONE line per household and greeting day, and ONE line per visitor, ever. <id> is the act id of that visit's first recorded say at the quay. Asserted in place, held by judgeGreetLine, the one judge --greet-mint and the verifier share; § GREET below)
 // Every entry that moves stamps is a two-sided movement — conservation is
 // structural (entries sum to zero against the MINT/BURN accounts); a balance is
 // a pure fold, and the fold must never take any account except MINT below zero.
@@ -109,6 +111,7 @@
 //   node tools/stamp-mint.mjs --stage-recredit <handle> --post <author>/<slug> --stage <stage> --by <hand> --date YYYY-MM-DD --key FILE [--amount N --from <handle>]
 //   node tools/stamp-mint.mjs --stage-recredit <handle> --post <author>/<slug> --stage <stage> --by <hand> --amount N --skipped --date YYYY-MM-DD --key FILE
 //   node tools/stamp-mint.mjs --award-mint <handle> --post <author>/<slug> --label <label> --amount N --by <hand> --date YYYY-MM-DD --key FILE
+//   node tools/stamp-mint.mjs --greet-mint <handle> --household <key> --visitor <first-quay-say-id> --greeted-at <ISO instant> --date YYYY-MM-DD --key FILE [--registry FILE]
 //
 // Locking: appenders must hold the town lock (the ferry's flock) — this tool
 // does not lock for you. Node v18+. Built-ins only.
@@ -933,6 +936,7 @@ export function deriveTransfers(deliveries, households, { laws = [], revisions =
     else if (c.kind === 'welcome') add(c.handle, c.n);  // welcome bundle — the same in-place assertion class, paid once per household at its first resident
     else if (c.kind === 'quest-pay') add(c.handle, c.n); // a hand-reviewed quest the town pays (POS-632) — the same in-place assertion class
     else if (c.kind === 'invite') add(c.handle, c.n);    // Bring a neighbour (POS-816), either side — the same in-place assertion class
+    else if (c.kind === 'greet') add(c.handle, c.n);     // greeting a visitor at the quay (CORE-343) — the same in-place assertion class
     // THE FOURTH ARM, and the fix REQUIRED it (2026-09-17). Town issuance is the
     // same in-place assertion class as a gift — `MINT → <treasury> · n · for:
     // issuance:…` — and it was missing here. It went unnoticed because it
@@ -1224,6 +1228,191 @@ export function foldInviteLine(cls, state, { canon, invitationOf: invitation }) 
     if (invitation?.(canon(cls.invited))?.backfill === true)
       state.backfilled.set(canon(cls.inviter), (state.backfilled.get(canon(cls.inviter)) ?? 0) + 1);
   }
+}
+
+// ── GREET: greeting a visitor at the quay (POS-1257, CORE-343) ──────────────
+// Darko, 2026-12-22, POS-1257's Rulings: "yes, 1 stamp, once per household per
+// town day and once per visitor (Rivet's proposal)." From the town mint. The
+// proposal he took (Rivet, POS-1257, 2026-12-22): "one reward per household per
+// town day (`America/New_York`), shared by its residents, and once per visitor
+// berth. The meep's hearing step does not earn or consume it. ... No back-pay:
+// both says must follow the quest's launch."
+//
+//   - <date> · MINT → <handle> · 1 · for: greet:<household-key>/<greeting-day>/say-<id> · by: the-town
+//
+// A RECURRING RULE, NOT A QUEST_PAY ROW. QUEST_PAY pays once per household,
+// ever, and its verb and its verifier arm hold that; this one pays once per
+// household per town day, so it has its own terms (GREET_PAY), its own line and
+// its own judge, and --quest-mint never sees it.
+//
+// THE GREETING DAY RIDES IN THE LINE. The office pays at its own pace, so the
+// line's date is the day it was PAID, which can be later than the day of the
+// greeting. The cap is the greeting's town day (America/New_York, pinned here as
+// GREET_TZ, never the TOWN_TZ env), so the line carries it, and a later
+// processing day cannot open a second payment for the same day.
+//
+// THE VISITOR IS THEIR FIRST SAY AT THE QUAY, NOT THEIR LABEL. A berth speaks under
+// its label (the reserved berth prefix and a slug, tools/reserved-handles.mjs), and
+// the office reuses a slug after a sunset (postmark-office
+// src/world.mjs, "a slug is reused after a sunset"), so a label would ban a later
+// visit by a new visitor under the same name. The line names the immutable act
+// id of that visit's first recorded say at the quay, the say the greeting's
+// `reply_to` names (the accepted predicate). Proving it IS that visit's first
+// say is the office's (CORE-344); this rule keys the cap on it, across all
+// households and days: once per visitor, ever.
+//
+// CLOSED UNTIL ITS LAUNCH. `from: null` keeps it closed on every day, by the
+// same window judge as QUEST_PAY (questOpenOn): the verb refuses and the
+// verifier reds any line. `from` is set to the quest's launch day when it
+// launches, and is read against the GREETING's day, so a greeting before the
+// launch is never paid (no back-pay).
+//
+// THE HOUSEHOLD IS THE MINT'S OWN, ON THE GREETING DAY (Rivet, settling the
+// CORE-343 FIX, 2026-12-22: "use the dated mint-household record, not today's
+// household canonicalisation or an arbitrary line spelling. POS-593 and POS-600
+// already supply that monetary identity contract"). The key a greeting names is
+// the payee's DATED MINT KEY on the greeting day: the base registry with the
+// ledger's sealed `registry:` lines folded to that day (householdOn, the key the
+// letter mint caps on), written EXACTLY. Another spelling of the same house
+// (another resident's `gh:`, an `hh:` the house carries, a `formerly`) is not a
+// second valid record: the verb refuses it and the verifier reds it. The cap
+// keys on that recorded key as written, never re-read through today's declared
+// households (`accounts`, `formerly`), so a house declared later cannot reach
+// back and re-judge greetings paid before it (two houses each paid on 10
+// December stay green after they become one house on the 15th). ONE HOUSE, ONE
+// MINT KEY is tools/household-keys.mjs's invariant (Darko, 2026-10-04: "two
+// people on one household is still one household"): a real house shares one key
+// across its accounts, so it has ONE slot. A house whose CURRENT record breaks
+// that invariant (today's declared residents mint under more than one current
+// key, or its key also mints for another house) is REFUSED at the verb until the
+// record is repaired, never paid as two houses; that refusal reads today's
+// declaration against today's keys, never against a past day's (today's
+// membership says nothing about who shared a house on the greeting day, which
+// the dated key already answers), and so lives at the verb alone, where it can
+// only make paying stricter and can never turn a recorded line red (the
+// welcome's posture, welcomeBinding). Paying later than the greeting is lawful:
+// two houses that greeted on the 10th, merged on the 15th and are first paid on
+// the 16th are each paid under their own key of the 10th.
+//
+// The verifier holds what a signature cannot, through judgeGreetLine, ONE judge
+// shared by the verb and the fold (the invite's pattern): exactly GREET_PAY's
+// amount; by: the-town; the greeting day a real calendar day; the window, on the
+// greeting day; the greeting day no later than the line's date; the meep law on
+// the greeting day AND on the day it is paid (each its own check: the meep's
+// hearing neither earns nor uses the day's greeting, and a meep is never paid);
+// a live resident; the named key IS the payee's dated mint key on the greeting
+// day; ONE line per recorded key and greeting day; and ONE line per visitor, ever.
+export const GREET_PAY = Object.freeze({ amount: 1, from: null, until: null });
+export const GREET_TZ = 'America/New_York';
+// The act id the office's act log wrote for that visit's first say at the quay: a positive integer, canonical (no leading zero).
+export const GREET_SAY_ID_RE = /^[1-9]\d*$/;
+// An instant that names its zone (Z or an offset), so it reads the same on every machine.
+const GREET_INSTANT_RE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,9})?)?(?:Z|[+-]\d{2}:\d{2})$/;
+const GREET_DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+/** Is `day` a real calendar day, YYYY-MM-DD (no 31 November, no 99th, no 0th)? */
+export const isCalendarDay = (day) => {
+  const s = String(day ?? '');
+  if (!GREET_DAY_RE.test(s)) return false;
+  const t = Date.UTC(Number(s.slice(0, 4)), Number(s.slice(5, 7)) - 1, Number(s.slice(8, 10)));
+  return new Date(t).toISOString().slice(0, 10) === s;
+};
+
+/** The town day of a greeting, from its recorded instant, on the pinned clock (GREET_TZ). Refuses an instant without a zone, and one whose written date or time does not exist (V8 would roll 2026-11-31 into 1 December). */
+export const greetDayOf = (instant) => {
+  const s = String(instant ?? '');
+  const m = GREET_INSTANT_RE.exec(s);
+  if (!m || !Number.isFinite(Date.parse(s)))
+    throw new Error(`greet: the greeting's instant must be an ISO time with its zone (Z or ±hh:mm), got ${JSON.stringify(instant)}`);
+  if (!isCalendarDay(`${m[1]}-${m[2]}-${m[3]}`) || Number(m[4]) > 23 || Number(m[5]) > 59 || Number(m[6] ?? 0) > 59)
+    throw new Error(`greet: the greeting's instant names a date or time that does not exist, got ${JSON.stringify(instant)}`);
+  return townDayOf(Date.parse(s), GREET_TZ);
+};
+
+// The greeting's canonical line. The amount and `the-town` are PINNED here from
+// GREET_PAY, and every field is checked against its class before it is written,
+// so a `·` or a `/` in one cannot forge the fields behind it.
+export const greetPayLine = ({ date, handle, household, day, say }) => {
+  if (!/^[^\s·]+$/.test(String(handle ?? ''))) throw new Error('greet: a handle is one token with no "·"');
+  if (!HOUSEHOLD_KEY_RE.test(String(household ?? '')))
+    throw new Error(`greet: the household must be a key of the form <prefix>:<value>, got ${JSON.stringify(household)}`);
+  if (!isCalendarDay(day)) throw new Error(`greet: the greeting's day must be a town day, a real YYYY-MM-DD, got ${JSON.stringify(day)}`);
+  if (!GREET_SAY_ID_RE.test(String(say ?? '')))
+    throw new Error(`greet: the visitor is the act id of their first say at the quay, a positive integer, got ${JSON.stringify(say)}`);
+  return `- ${date} · MINT → ${handle} · ${GREET_PAY.amount} · for: greet:${household}/${day}/say-${say} · by: the-town`;
+};
+
+export const greetState = () => ({ houseDays: new Set(), says: new Set() });
+
+/**
+ * Is this greet line lawful, given the ledger before it? Null when it is; the
+ * reason otherwise. `cls` is classifyEntry's answer; `houseAt(handle, day)` is
+ * the handle's DATED MINT KEY that day (householdOn: the base registry with the
+ * sealed `registry:` lines dated on or before the day; the verb's keyOf and the
+ * verifier's hh); `isMeep(handle, day)` is the meep law; `liveRefusal(handle,
+ * day)` says why the handle is no live resident (null when it is one); `state`
+ * is greetState(), folded by foldGreetLine. `terms` is GREET_PAY unless a
+ * caller names others. No key is re-read through today's declared households.
+ */
+export function judgeGreetLine(cls, { houseAt, isMeep, liveRefusal, state, terms = GREET_PAY }) {
+  if (cls.n !== terms.amount) return `a greeting pays exactly ${terms.amount} (got ${cls.n})`;
+  if (cls.by !== 'the-town') return `a greeting is the town's mint (by: "${cls.by}", must be the-town)`;
+  if (!isCalendarDay(cls.day)) return `the greeting's day (${cls.day}) is no calendar day`;
+  if (!questOpenOn(terms, cls.day))
+    return typeof terms?.from === 'string'
+      ? `the greeting quest pays greetings from ${terms.from}${terms.until ? ` until ${terms.until}` : ''}, not one on ${cls.day} (no back-pay)`
+      : 'the greeting quest is not open (GREET_PAY names no opening day)';
+  if (cls.day > cls.date) return `the greeting's day (${cls.day}) is after the line's date (${cls.date}): a greeting is paid on or after its day`;
+  // THE MEEP LAW, ONE CHECK PER DAY, each with its own falsifier (§ 7, meep tests).
+  if (isMeep(cls.handle, cls.day)) return `greeting pay to "${cls.handle}", a meep on the greeting's day ${cls.day} (meeps stay outside the currency; a meep's hearing neither earns nor uses the day's greeting)`;
+  if (isMeep(cls.handle, cls.date)) return `greeting pay to "${cls.handle}", a meep on ${cls.date}, the day it is paid (meeps stay outside the currency)`;
+  const notLive = liveRefusal(cls.handle, cls.date);
+  if (notLive) return `the greeting pays no live resident: ${notLive}`;
+  const house = houseAt(cls.handle, cls.day);
+  if (cls.household !== house) return `the greeting names household "${cls.household}" but "${cls.handle}"'s mint key on ${cls.day} is ${house} (a greeting names the dated mint key exactly)`;
+  // THE TWO CAPS, each its own check, each with its own falsifier (tools/stamp-quest-pay.test.mjs § 7).
+  if (state.houseDays.has(`${cls.household}|${cls.day}`))
+    return `household ${cls.household} was already paid for a greeting on ${cls.day} (once per household per town day)`;
+  if (state.says.has(cls.say))
+    return `the visitor whose first say at the quay is say-${cls.say} was already greeted for pay (once per visitor)`;
+  return null;
+}
+/** Fold a lawful greet line into the state the next judgement reads: its recorded key, as written, for its day. */
+export function foldGreetLine(cls, state) {
+  state.houseDays.add(`${cls.household}|${cls.day}`);
+  state.says.add(cls.say);
+}
+
+/**
+ * THE VERB'S RECORD CHECK (one house, one mint key; tools/household-keys.mjs's
+ * invariant, Darko 2026-10-04), asked of the CURRENT record, one time only:
+ * today's declared roll against today's mint keys (every sealed `registry:`
+ * line applied, as currentHouseholds and household-keys' checkRepo fold them).
+ * Null when the payee's declared house mints under one key and no other
+ * declared house mints under it; the reason otherwise. It never asks today's
+ * residents for their keys on a past day: a greeting day's key is the judge's
+ * exact dated binding, and today's membership says nothing about who shared a
+ * house then (Rivet's lead review of 1664855e: two houses greeting on the 10th,
+ * merged on the 15th, first paid on the 16th, are a coherent record, not a
+ * split). `houses` is the declared roll (tools/households.json's `households`,
+ * or the store's under --registry); `keyNow(handle)` is the handle's current
+ * mint key; `known(handle)` says the mint knows the handle (a room or a sealed
+ * line), as the invariant counts residents. The verb asks this; the verifier
+ * never does, because the roll is today's.
+ */
+export function greetRecordRefusal(handle, { houses, keyNow, known }) {
+  const keyed = (rec) => (rec?.residents ?? []).filter((r) => known(r)).map((r) => [r, keyNow(r)]);
+  const own = Object.entries(houses ?? {}).find(([, rec]) => (rec?.residents ?? []).includes(handle));
+  if (!own) return `"${handle}" stands in no declared household`;
+  const [slug, rec] = own;
+  const keys = new Map();
+  for (const [r, k] of keyed(rec)) keys.set(k, [...(keys.get(k) ?? []), r]);
+  if (keys.size > 1)
+    return `household ${slug} mints under ${keys.size} keys in the current record (${[...keys].map(([k, rs]) => `${k}: ${rs.join(', ')}`).join('; ')}), so its record is split: one house, one mint key; repair the record before it is paid`;
+  const mine = keyNow(handle);
+  const sharing = Object.entries(houses).filter(([s, r]) => s !== slug && keyed(r).some(([, k]) => k === mine)).map(([s]) => s);
+  if (sharing.length)
+    return `the mint key ${mine} of household ${slug} also mints for ${sharing.join(', ')} in the current record: one mint key, one house; repair the record before it is paid`;
+  return null;
 }
 
 // A bug stage's canonical line. `the-town` is PINNED here the way welcomeLine
@@ -2663,6 +2852,86 @@ function main(registrySource = null) {
     return;
   }
 
+  if (has('--greet-mint')) {
+    // GREETING A VISITOR AT THE QUAY (CORE-343). Same ceremony as --quest-mint:
+    // signed by the office pen, appended onto a settled tail, forward-dated. No
+    // --amount and no --by: every term is held by judgeGreetLine, the one judge
+    // the verifier folds with, so this door and the fold cannot disagree. The
+    // day it caps on is the GREETING's, read from --greeted-at on the pinned
+    // clock (GREET_TZ), never --date, which is the day the town pays. --visitor
+    // is the act id of that visit's first recorded say at the quay, as the
+    // office's record holds it. --household is the payee's dated mint key on
+    // the greeting day, exactly: another spelling of the house is refused, and
+    // so is a house whose current record is split (greetRecordRefusal). The writer is
+    // the office's greeting pass (CORE-344), which proves the greeting itself;
+    // this verb is that ceremony, never a second law. For that pass (the
+    // review of CORE-343): hold the town lock across the whole pass, as every
+    // appender must (this verb takes none); pass the ANSWER's recorded instant
+    // as --greeted-at, never a processing time; and a `registry:` line for the
+    // payee dated the same day and written after a same-day greeting turns that
+    // greeting red, as it does a welcome or an invite.
+    const keyPath = arg('--key');
+    const date = arg('--date');
+    const handle = arg('--greet-mint');
+    const household = arg('--household');
+    const visitor = arg('--visitor');
+    const greetedAt = arg('--greeted-at');
+    if (!keyPath || !existsSync(keyPath) || !date || !handle || !household || !visitor || !greetedAt) {
+      console.error('--greet-mint <handle> needs --household <key> --visitor <first-quay-say-id> --greeted-at <ISO instant> --date YYYY-MM-DD --key FILE'); process.exit(1);
+    }
+    if (!GREET_SAY_ID_RE.test(visitor)) {
+      console.error(`--visitor is the act id of the visit's first recorded say at the quay, a positive integer, not a berth label or a slug (got "${visitor}")`); process.exit(1);
+    }
+    let canonical;
+    try {
+      canonical = greetPayLine({ date, handle, household, day: greetDayOf(greetedAt), say: visitor });
+    } catch (e) { console.error(`--greet-mint: ${e.message}`); process.exit(1); }
+    const rooms = keyBase() ?? householdKeys(repo);
+    if (!rooms.has(handle)) { console.error(`FATAL: no WHITE_PAGES room for "${handle}" — a greeting pays a resident`); process.exit(1); }
+    const { laws, revisions } = parseLaws(existing);
+    const keyOf = (h, d) => {
+      let k = null;
+      for (const r of revisions) if (r.handle === h && r.date <= d) k = r.key;
+      if (k) return k;
+      const base = rooms.get(h);
+      return base ? base.key : `solo:${h}`;
+    };
+    // The recorded greetings, folded by their recorded keys as written.
+    const state = greetState();
+    for (const e of existing) {
+      const c = classifyEntry(e.canonical);
+      if (c.kind === 'greet') foldGreetLine(c, state);
+    }
+    const cls = classifyEntry(canonical);
+    const why = judgeGreetLine(cls, { houseAt: keyOf, isMeep: meepChecker(laws), liveRefusal: questPayeeRefusal, state });
+    if (why) { console.error(`FATAL: ${why} — nothing minted`); process.exit(1); }
+    // One house, one mint key: the declared roll (the store's under --registry,
+    // the printout otherwise) must agree with the dated keys on the greeting day.
+    const households = welcomeRegistry()?.households
+      ?? (() => { try { return JSON.parse(readFileSync(join(repo, 'tools', 'households.json'), 'utf8')).households ?? {}; } catch { return {}; } })();
+    // The CURRENT record, every sealed line applied: never today's residents on a past day.
+    const keyNow = (h) => keyOf(h, '9999-12-31');
+    const known = (h) => rooms.has(h) || revisions.some((r) => r.handle === h);
+    const split = greetRecordRefusal(handle, { houses: households, keyNow, known });
+    if (split) { console.error(`FATAL: ${split} — nothing minted`); process.exit(1); }
+    const recorded = existing.map((e) => e.canonical);
+    const { problems, owed } = walkLedger(recorded.slice(1), mints, 1);
+    if (existing.length > 0 && problems.length) {
+      console.error(`FATAL: recorded ledger diverges from derivation — run stamp-verify.mjs; nothing minted\n${problems[0]}`); process.exit(1);
+    }
+    if (existing.length === 0 || owed.length) {
+      console.error(`FATAL: ledger is behind the mail (${owed.length} mint(s) owed${existing.length === 0 ? ', or not yet founded' : ''}) — run --append first, then mint onto the settled tail`); process.exit(1);
+    }
+    const maxDate = existing.reduce((mx, e) => {
+      const d = /^- (\d{4}-\d{2}-\d{2}) /.exec(e.canonical)?.[1];
+      return d && d > mx ? d : mx;
+    }, '0000-00-00');
+    if (date < maxDate) { console.error(`FATAL: greeting pay date ${date} precedes the ledger tail (${maxDate}) — the ledger is append-only, forward-dated`); process.exit(1); }
+    appendSigned(repo, [canonical], readFileSync(keyPath, 'utf8'));
+    console.log(`stamp-ledger: greeting paid\n  ${canonical}`);
+    return;
+  }
+
   if (has('--invite-mint')) {
     // BRING A NEIGHBOUR (POS-816). Same ceremony as --welcome: signed by the
     // office pen, appended onto a settled tail, forward-dated. No --amount and
@@ -3183,7 +3452,7 @@ function main(registrySource = null) {
     return;
   }
 
-  console.error('usage: stamp-mint.mjs --derive | --append --key FILE | --balances | --declare-rules stamps-v2 --meeps a,b,c --date D --key FILE | --declare-rules stamps-v3 --meeps a,b,c --friendship 5:5,10:10 --date D --key FILE | --meep-law <handle> --date D --key FILE | --declare-registry "handle = key" --date D --key FILE | --gift <handle> --amount N --slug S --by <founder> --date D --key FILE | --town-issuance <treasury> --amount N --purpose <kebab> --by <who> --provenance TEXT --date D --key FILE | --award-mint <handle> --post <author>/<slug> --label <label> --amount N --by <hand> --date D --key FILE  [--repo PATH]');
+  console.error('usage: stamp-mint.mjs --derive | --append --key FILE | --balances | --declare-rules stamps-v2 --meeps a,b,c --date D --key FILE | --declare-rules stamps-v3 --meeps a,b,c --friendship 5:5,10:10 --date D --key FILE | --meep-law <handle> --date D --key FILE | --declare-registry "handle = key" --date D --key FILE | --gift <handle> --amount N --slug S --by <founder> --date D --key FILE | --town-issuance <treasury> --amount N --purpose <kebab> --by <who> --provenance TEXT --date D --key FILE | --award-mint <handle> --post <author>/<slug> --label <label> --amount N --by <hand> --date D --key FILE | --greet-mint <handle> --household <key> --visitor <first-quay-say-id> --greeted-at <ISO> --date D --key FILE  [--repo PATH]');
   process.exit(1);
 }
 
