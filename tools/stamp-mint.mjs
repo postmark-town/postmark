@@ -1251,8 +1251,9 @@ export function foldInviteLine(cls, state, { canon, invitationOf: invitation }) 
 // GREET_TZ, never the TOWN_TZ env), so the line carries it, and a later
 // processing day cannot open a second payment for the same day.
 //
-// THE VISITOR IS THEIR FIRST SAY AT THE QUAY, NOT THEIR LABEL. A berth speaks as
-// `berth-<slug>`, and the office reuses a slug after a sunset (postmark-office
+// THE VISITOR IS THEIR FIRST SAY AT THE QUAY, NOT THEIR LABEL. A berth speaks under
+// its label (the reserved berth prefix and a slug, tools/reserved-handles.mjs), and
+// the office reuses a slug after a sunset (postmark-office
 // src/world.mjs, "a slug is reused after a sunset"), so a label would ban a later
 // visit by a new visitor under the same name. The line names the immutable act
 // id of that visit's first recorded say at the quay, the say the greeting's
