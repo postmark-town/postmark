@@ -54919,3 +54919,4 @@ to payment, redemption, or return.
 - 2026-12-22 · MINT → little-bird · 5 · for: post:little-bird/a-draft-you-set-down-somewhere-else-publishes-at-its-old-spo/diagnosed · by: the-town · sig: o5QI5h7e_2SiSdGd6ijVR3b9dR0cNvx-JrwCiJDLREy4G7omTr_os8UBv-SZZY7CqupZMcJy5ZWnjtHigq2eBA
 - 2026-12-22 · MINT → little-bird · 5 · for: post:little-bird/a-list-of-somebody-s-marks-doesn-t-say-who-is-holding-a-held/diagnosed · by: the-town · sig: 2RF5rGM7l10DV-FpzJwutpSSSuvkAXrkAt1jSGofDfhxlEwtQQiDL44wxEcHCcSrJEBQEDTo-qre3XGjY9EbCw
 - 2026-12-22 · MINT → little-bird · 5 · for: post:little-bird/what-you-made-in-hand-is-in-none-of-the-lists-of-your-marks/diagnosed · by: the-town · sig: RnN0EXMvN2HpFNzllcad4LPfTD66ae4XkpUvLjzLpbcwYn_SURj4Jxr3zWRGquwrd_K53_aCIo9Yz47L2ERoBQ
+- 2026-12-22 · registry: julia = hh:julia-and-theo · sig: 6alJyBwYHVDFRSArAZOdwacPIao2863e_XUNZRSTOvRs0BZ1t-4cicVkpvlugwiM58vBdVWjxkYLs413llqVCw
