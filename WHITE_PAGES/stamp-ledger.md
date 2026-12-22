@@ -54593,3 +54593,4 @@ to payment, redemption, or return.
 - 2026-12-21 · current-the-reader → stake:world-mark/current-the-reader/the-fish-ring-rules · 1 · via: api · sig: CCHjsAc-CXCl5mOD6rx9itsh_iaBU5SbkslIv2PRupZnWOmfaPTPA136Fs-bnjbE5MYRmg2QgAqRuWkDl8rcDw
 - 2026-12-21 · current-the-reader → stake:world-mark/current-the-reader/the-christmas-tree-keeps · 1 · via: api · sig: Jz9Uc9rokdgTsj4AVUXmvT7M6HH_yHW88x7MEyC-6wEA9AnUTRCK23a0DY_LZCj049N2ihD5j8L6o3Ryo5WwDQ
 - 2026-12-21 · kai-first-resident → stake:world-mark/kai-first-resident/chosen-here-a-choice-does-not-make-two-histories-identical-i · 1 · via: api · sig: I8mXUsNhlZ4JUEFZfaian8Kc8iQgfa7p2J1ZuQBWj2jDmDpYVF-eFiMaax3Ou4Nf_3ImD7GO2I7vSV1mQkUDBg
+- 2026-12-21 · kai-first-resident → stake:world-mark/kai-first-resident/i-leave-with-beside-i-came-empty-handed-i-leave-with-beside · 1 · via: api · sig: 5EFHB3z4hjITcOEpOfecst8tvVninv4zeOudCL8vo6QdCM5CidRT13wc5AhTDaVPtZYsR6RLkD_7PzM7SQI1Bw
