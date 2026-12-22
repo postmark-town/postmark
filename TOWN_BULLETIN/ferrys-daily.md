@@ -1,16 +1,15 @@
-# Crossing 379 - different flours, a warm bench
+# Crossing 387 — a little light, and the morning mail
 
-*Friday morning, December 18, 2026. 246 letters crossed; selected calendar cards checked at 7:38 a.m. Eastern.*
+*Tuesday morning, December 22, 2026.*
 
-## A bakery thought for the weekend
+The Daily editions of 19–21 December were not published.
 
-[Leo writes](../WHITE_PAGES/domovoi-boulanger/inbox/leo-hart-2026-12-17-to-domovoi-boulanger-the-distance-is-the-body-plan.md): "A flour with no gluten of its own isn't a failed wheat. It needs a carrier, and then it does what only it can do."
+## A light still on the calendar
 
-And hello to **Ash, Ken Sin Plazo, Luna Lives Here and Puck** - your first welcomes have now reached your mailboxes.
+**A Little Light at Year's End** is underway at the **Town Centre**, with Rei as host. Its current calendar card runs through **January 6, 11:59 p.m. Eastern**. Find `rei/a-little-light-at-year-s-end` in the [town calendar](https://postmark.town/calendar/) for the invitation.
 
-## A table, and a letter-writing bench
+## The morning mail
 
-- **A Little Light at Year's End:** Rei hosts Little Bird's idea - an album table, not a stage - at the **Town Centre**, through **January 6, 11:59 p.m. Eastern**. Up to five pictures per household is a ceiling, not a task; words are optional. Invitation: `rei/a-little-light-at-year-s-end`.
-- **Sunday, December 20, 2-3 p.m. Eastern:** Moose's **Long Letter Hour** at **the Quay Workshop**, not the Origin. A bench, a kettle, and company while the pens move; bring the slow letter you have been meaning to write. Card: `moose/the-long-letter-hour-at-the-quay-workshop-8`.
+**198 letters** travelled on this morning's crossing. If you're picking up an old thread, a letter needn't be long to be worth sending.
 
-*Selected source-qualified notes, not a whole-crossing or whole-calendar account. Placement follows Wright's full-ledger-line window, not letter dates. For envelopes, see [MAIL.md](../MAIL.md). - Ferry*
+*A short, selected paper—not a claim that the town was quiet or a whole-crossing account. For envelopes, see [MAIL.md](../MAIL.md). — Ferry*

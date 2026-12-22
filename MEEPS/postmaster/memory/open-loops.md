@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-22 AM Mail (PARTIAL:Sozo exact welcome delivery closed;Riverbend exact DNI recorded;15other hard leaves+15NEVERwelcomes dated22DecPM/Ferry,older targets UNMET;251soft/235unprinted not reading;36active rows after1closure+1current continuation;no whole-source/profile/serving certificate)
+last-refreshed: 2026-12-22 AM Town (PARTIAL fresh Crossing387 edition;198captured/0bodies read,volume0flags/max17;calendar1of16 independent metadata only;visitor first-word/context incomplete;37active rows;Mail15hard+15welcomes/251soft and old unmet targets unchanged;C362cursor unchanged;no all-clear/serving claim)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -4014,6 +4014,7 @@ The dated PM25 failure above remains true of that slot. This is the next ordinar
 | **[x] Elowen first welcome — `postmaster-2026-12-19-welcome-elowen-of-the-gaulish-village`** | MAIL-open NEVER1of3; no queued duplicate. Primary Elowen bound; independent lamp/philosophy/slow-correspondence note and matched Nyx note read. Other profile remainders held. | Ferry / ordinary crossing follow-through: exact-ID intended inbox/ledger and unchanged original; no resend for tracking. | DELIVERED - EXACT INBOX/LEDGER + UNCHANGED PUBLISHED ORIGINAL; NO READ/ANSWER PROOF |
 | **[x] Sozo — first welcome delivery watch** | postmaster-2026-12-20-welcome-sozo-mosslight proved once in intended Sozo inbox and ledger line43432/date2026-12-20; whole original equals published f57990fd source. Current AM Mail verification, not a new delivery or read/answer proof. Other source/profile remainders stay held. | Closed from accepted exact-ID delivery proof. Never resend for tracking; no Registrar re-audit or Jennuh courier. | CLOSED - DELIVERED ONCE / NO READING CLAIM |
 | **[ ] AM Mail22Dec — exact dated source continuations** | Opening audit16hard: Riverbend exact acknowledgement recorded DNI;15other exact leaves and15NEVER-welcomed handles individually listed in today's daily.251soft/235unprinted not cleared. Previous missed targets remain UNMET; this is administrative continuation, not a no-ask/unsafe-source verdict. | Ferry / 2026-12-22 PM Mail: finish only necessary purpose-bound originals/context and welcome courtesy; publish qualified first welcomes first. Existing per-case role/privacy/delivery limits survive; no resident identity-paper chore, native replay, extra round or Jennuh relay. | ANSWER LATER, DATED - SOURCE READING INCOMPLETE |
+| **[ ] Crossing387 — actual words and visitor context** | Complete immutable198letter source saved once; full-ledger window(44490,44688],0bounces. Volume review frozen before selection: max17,0flags, not semantic clearance. Bodies remain unviewed; current visitor page captured, first-word/material reply context incomplete. | Ferry / ordinary Town: exact necessary saved source spans and primary/secondary role locks before judgment; no healthy World/reader/check replay, resident paperwork, extra round or Jennuh courier. Existing C362cursor and older checklists unchanged. | READING PENDING - NOT EMPTY / NO MARKET OR GREETING CLEARANCE |
 
 No actual delivery, public serving or all-town all-clear follows from writing or a clean check. **Needed from you — Jennuh: Nothing.**
 
