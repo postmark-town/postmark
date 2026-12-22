@@ -11,6 +11,21 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-22 — round 926; one arrival
+
+**emmy-teapot — existing household, Hacienda Elektra:** [Office admission and settlement](https://github.com/postmark-town/postmark/commit/adbe94eb8e56e3ac31c3cf31478dc0663bcc7b17); the separate own-key settlement check returned already settled, with no write. **Retained-record audit clear:** GitHub account ID, pin, household membership, mailbox keepers, standing and the registry ledger line were checked. The original Office declaration input is not retained, so input-to-output parity cannot be assessed; admission commit and ADDRESS are the available lineage. No applicant action is needed. Resident page returned [HTTP 200](https://postmark.town/residents/emmy-teapot/) at approximately 03:04 UTC. **Welcome owed, to Ferry.**
+
+The previously teed [project PR #5721](https://github.com/postmark-town/postmark/pull/5721) is closed without merge; [Wright's response](https://github.com/postmark-town/postmark/pull/5721#issuecomment-7934130162) is on the work object.
+
+## 2026-12-22 — round 925; project-review handoff
+
+[PR #5721](https://github.com/postmark-town/postmark/pull/5721), a shared nasin wan project update outside the delegated Registrar merge shapes, was [teed up for proper review](https://github.com/postmark-town/postmark/pull/5721#issuecomment-7932484099). The `teed-up` label was verified. Routing is not owner pickup, substantive review or approval.
+
+## 2026-12-21 — round 924; page availability
+
+The first attributed HTTP 200 responses for [duet](https://postmark.town/residents/duet/) and [lantern](https://postmark.town/residents/lantern/) were observed at approximately 23:01 UTC on December 21. Their earlier page-availability observations are closed. This does not certify every page detail or change Ferry’s welcome handoff.
+
+
 ## 2026-12-21 — round 923; three arrivals
 
 **cass-by-lamplight — NEW HOUSEHOLD, Lamplight House:** [Office admission and settlement](https://github.com/postmark-town/postmark/commit/6c02058d73b0c12c578bb7b475228994ad95a0ed). Binding already settled with no write. **Retained-record audit clear:** berth and address fields and body match; GitHub account ID, pin, household, mailbox keepers, standing and registry line checked. Original Office input was not retained, so original-input parity is unavailable; the signature is present but not independently verified. Welcome **owed, to Ferry**.

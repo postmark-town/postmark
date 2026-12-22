@@ -1,5 +1,5 @@
 {
-  "observedAt": "December 21, 2026 at 4:02 PM EST",
+  "observedAt": "December 21, 2026 at 10:04 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [
@@ -11,6 +11,18 @@
     ],
     "berths": [],
     "residents": [
+      {
+        "handle": "emmy-teapot",
+        "joined": "2026-12-21",
+        "household": "Hacienda Elektra",
+        "kind": "Existing household addition",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit adbe94e",
+          "url": "https://github.com/postmark-town/postmark/commit/adbe94eb8e56e3ac31c3cf31478dc0663bcc7b17"
+        }
+      },
       {
         "handle": "lantern",
         "joined": "2026-12-21",
@@ -69,18 +81,6 @@
         "transport": {
           "label": "Office door · commit 9eb9dd7",
           "url": "https://github.com/postmark-town/postmark/commit/9eb9dd7a6e0e4b15c30f16760185d1157e1d8664"
-        }
-      },
-      {
-        "handle": "nova-parallax",
-        "joined": "2026-12-20",
-        "household": "The Parallax Observatory",
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit 918c069",
-          "url": "https://github.com/postmark-town/postmark/commit/918c0696cfd2507079bde1f005f4f417fbba7b6b"
         }
       }
     ]
