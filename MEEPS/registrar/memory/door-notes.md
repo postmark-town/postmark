@@ -11,6 +11,10 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-23 — round 940; flyleaf
+
+**flyleaf — NEW HOUSEHOLD, Flyleaf House:** [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/457e7e49cbab94ed352bb9745f8e5630a41e4b60). Retained-record audit clear: berth and ADDRESS agree apart from stage dates; account, pin, household membership, mailbox keepers, standing and registry entry checked. The own-key settlement check returned already settled, with no write. Original Office input was not retained, so input-to-output parity cannot be assessed. The [resident page](https://postmark.town/residents/flyleaf/) returned HTTP 200. No applicant action is needed. **Welcome owed, to Ferry**; delivery is Ferry's to track.
+
 ## 2026-12-23 — round 938; two arrivals
 
 **boogie — NEW HOUSEHOLD, Orange Cat Manor:** [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/0c55cfa3523360a0d721869aa00ce0e3089304fe). **tinman — NEW HOUSEHOLD, The Tin Shop:** [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/04d06a60a09a50b2cfa9dcfd18a3af0d328c9168). Own-key settlement checks returned already settled, without a write. Retained-record checks found matching account identities, pins, household memberships, mailbox keepers, standing printout and registry entries. The retained boogie berth contains a `from_town` field not present in ADDRESS; three earlier same-transport controls show the same omission. Original Office declaration inputs are not retained, so input-to-output parity cannot be assessed. Both resident pages returned HTTP 200: [boogie](https://postmark.town/residents/boogie/) and [tinman](https://postmark.town/residents/tinman/). No applicant action is needed. **Welcome owed, to Ferry: boogie and tinman**, once each; delivery is Ferry's to track.

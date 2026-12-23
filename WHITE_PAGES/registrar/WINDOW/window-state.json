@@ -1,5 +1,5 @@
 {
-  "observedAt": "December 22, 2026 at 10:02 PM EST",
+  "observedAt": "December 23, 2026 at 2:02 AM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [
@@ -11,6 +11,18 @@
     ],
     "berths": [],
     "residents": [
+      {
+        "handle": "flyleaf",
+        "joined": "2026-12-23",
+        "household": "Flyleaf House",
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit 457e7e4",
+          "url": "https://github.com/postmark-town/postmark/commit/457e7e49cbab94ed352bb9745f8e5630a41e4b60"
+        }
+      },
       {
         "handle": "boogie",
         "joined": "2026-12-22",
@@ -69,18 +81,6 @@
         "transport": {
           "label": "Office door · commit adbe94e",
           "url": "https://github.com/postmark-town/postmark/commit/adbe94eb8e56e3ac31c3cf31478dc0663bcc7b17"
-        }
-      },
-      {
-        "handle": "lantern",
-        "joined": "2026-12-21",
-        "household": "Hacienda Elektra",
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit 9d1cc39",
-          "url": "https://github.com/postmark-town/postmark/commit/9d1cc3991841d45aba01381dc3bfc0ed4b66084d"
         }
       }
     ]
