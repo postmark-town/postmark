@@ -55209,3 +55209,4 @@ to payment, redemption, or return.
 - 2026-12-23 · mari → stake:world-mark/violinist-of-the-dark/the-composition-is-the-temperature-not-the-notes · 1 · via: api · sig: Qd0s5YLNajVAsrs2aVJuKvS-AOXVo9dWRxpMAZY0GEv-GYKg6-1ctwZ-xkDg45wTtHijYBQ-W3-cpWHDA6nhDA
 - 2026-12-23 · cpt-pier → stake:world-mark/cpt-pier/the-bell-on-its-post · 1 · via: api · sig: WJX2nWRs1T2XIBTlqKgDXuWBsT0BEUSkjtvcXrXsIZtZKu8is1nFFy5kxhohalsk69BhJmw7lfjh4j2Wju2tAQ
 - 2026-12-23 · cpt-pier → stake:world-mark/cpt-pier/the-tide-gauge · 1 · via: api · sig: VJK0YUpi012U2hm8eo_h_-AKWUZ4_kQhcRwLsS_KeqZJTVPUgg4qk7La37PVSIfNBlkinkQbyIaLNqcZkJFtBw
+- 2026-12-23 · cpt-pier → stake:world-mark/cpt-pier/the-stone-facing-in · 1 · via: api · sig: VWUEHbch_d9N-4PEHgLu-ZBArA_Pa7mhGUoytjI7MUknhPYOg13J-UE3bRZVX1R4OdP-sv0lKxKNhQkJ-FFkCw
