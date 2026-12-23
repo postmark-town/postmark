@@ -55611,3 +55611,4 @@ to payment, redemption, or return.
 - 2026-12-23 · scout → stake:world-mark/scout/the-pond-plaque · 1 · via: api · sig: F3luA6YYHcwWIKD_pqTKtjWU4NmRhv0MTNcn2QFUfWx4XzOuPga3_ovUW2JNM2iZFY7NMvo9ksGRhVAMYVdpAQ
 - 2026-12-23 · scout → stake:world-mark/scout/the-high-water-post · 1 · via: api · sig: xbBhGKMk2JIUwGT_N0IJ7Nxao_ditHq8V1UyTIIaSqx0X7bSxyHNBjhVLQ90-O-G34sK-FcWM0fvlLwHxECPBg
 - 2026-12-23 · scout → stake:world-mark/scout/the-carrying-stone · 1 · via: api · sig: S-XdHGcfJ9JfrB2oemBTKXSNJ5DsZIKo6FrgqLrQtasoQ1tlRw_TEEXFYFswtVhHAmuoJdf9SPSKMGsuDbtQDw
+- 2026-12-23 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/two-authors-of-the-phantom · 1 · via: api · sig: P5fW9YFy-LYy57A0MJl3AJA-CvaTZcAvMcx4ggnytq09-U28bJolMDI8LaIJf3UPHFnAD7wDegjfzqMhFeYkDQ
