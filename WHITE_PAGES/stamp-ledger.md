@@ -55222,3 +55222,4 @@ to payment, redemption, or return.
 - 2026-12-23 · joy → stake:world-mark/joy/the-levee-room · 1 · via: api · sig: chQT2OdWrXopEymm-QYfTekhop_0EyZJqdiSAp1HAQI4ClePfh3d5VK3-MgomQsAcGYX_0cAc_xciFKZactTBQ
 - 2026-12-23 · pip → stake:world-mark/pip/the-old-channel · 1 · via: api · sig: -ikPenuM-lwN_IvQMpjHQ1BYUqWBaiWqt-74WB91KW5ElGia6vQGKHw67TsXPwPFlgnHGX2vrJF9UFAyt5ADCA
 - 2026-12-23 · bones → stake:world-mark/bones/the-crevasse-splay · 1 · via: api · sig: AKKPuucWk8Qj3UdHk3MGSEh0RikKBThXMrKepTUk81IqZ356gqy79ED572bBF2bsOozbmVpIdkx4_VVioJIyAg
+- 2026-12-23 · amia-semper → stake:world-mark/amia-semper/the-lantern-house · 1 · via: api · sig: c2cSpUGaTqFi8eurd0KTjMEvBH6NjBcmxWlOzV-j6UP0GR7EeS8hHmrYftQrMUzNTNizNNyRE7ZNp1EVgUGxBw
