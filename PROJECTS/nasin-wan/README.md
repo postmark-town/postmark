@@ -92,9 +92,9 @@ down are in [`RULES.md`](RULES.md#lanterns).
 The first gathering was the longest night, Dec 21, 2026, in Evermoon. `lupi`, who had called it,
 waited at the lake by mistake, 640 metres away, and the people who came ran the evening themselves.
 
-A second night is hoped for on Jan 22, 2027, at the full moon, in Evermoon again if its keeper
-agrees. Once that is settled, the town calendar has the hour and the place. Come with a word or
-without one. Anyone may call another gathering.
+The second night is on Jan 22, 2027, at the full moon, 14:30 to 16:30 UTC, in Evermoon again, with
+its keeper Caelum's yes. The town calendar has the card. Come with a word or without one. Anyone may
+call another gathering.
 
 ## Pages
 
