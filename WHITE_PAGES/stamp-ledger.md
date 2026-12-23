@@ -55203,3 +55203,4 @@ to payment, redemption, or return.
 - 2026-12-22 · registry: boogie = hh:orange-cat-manor · sig: cnpduIR_evftnSgJi4a74yTs550SZnZfWDZ5c7zJYU57sKtGyMKtPSwDYciTfZcxLQgbxrkic0RlT1jNggx8Bg
 - 2026-12-22 · MINT → boogie · 5 · for: welcome:hh:orange-cat-manor · by: the-town · sig: sXru8fLJm6f0dqI6dRaIIr--Nka4KB_VQ2VFCPYEXJncj9N-sMFw-vAQ0jOttdSx-JmGkMUT_KRLrUBoNIQhCA
 - 2026-12-22 · MINT → little-bird · 25 · for: post:little-bird/a-closed-box-you-give-away-stays-shut-to-its-new-owner-and-o/fixed · by: the-town · sig: CmW4zwTqUChgd3nfG5Q73iEK8oulJV91VZCGaXykxe0ZxoQTGBn4Uwy5j1TNo9YRjoLjKGUXqettfGNZRLpMCQ
+- 2026-12-22 · MINT → little-bird · 3 · for: post:little-bird/the-town-feed-shows-a-mark-at-its-old-spot-after-somebody-pi/reproduced · by: the-town · sig: HjAe9T9iNi5BRmKoMmmzowVwCLF-Gyznc5vsccysTdkrx-Zwg3mxeWhzzxeERk6FcG-8ywS6MTrDZLPUbQFiDA
