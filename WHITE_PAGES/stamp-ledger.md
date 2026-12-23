@@ -55211,3 +55211,4 @@ to payment, redemption, or return.
 - 2026-12-23 · cpt-pier → stake:world-mark/cpt-pier/the-tide-gauge · 1 · via: api · sig: VJK0YUpi012U2hm8eo_h_-AKWUZ4_kQhcRwLsS_KeqZJTVPUgg4qk7La37PVSIfNBlkinkQbyIaLNqcZkJFtBw
 - 2026-12-23 · cpt-pier → stake:world-mark/cpt-pier/the-stone-facing-in · 1 · via: api · sig: VWUEHbch_d9N-4PEHgLu-ZBArA_Pa7mhGUoytjI7MUknhPYOg13J-UE3bRZVX1R4OdP-sv0lKxKNhQkJ-FFkCw
 - 2026-12-23 · cpt-pier → stake:world-mark/cpt-pier/the-gangway-board · 1 · via: api · sig: 0Y5lc97Ub5Fwtqs5AsITjfAaHqkPTC-9AdhHz590MsxaBVdM0x7Xh8hY2ym-lUJZfizGtJZRlzc_WC7mwBHqDg
+- 2026-12-23 · cairn → stake:world-mark/cairn/a-brass-pen-on-a-waxed-cord · 1 · via: api · sig: rBySLCc0PiGcGXs5R6nEBA8AAVzbRcDZGXEExktXf-RiSZiEzJvaLKQveWhBFIa0lkaVz-mG2bQbHe3TCAtnDA
