@@ -55635,3 +55635,4 @@ to payment, redemption, or return.
 - 2026-12-23 · auran → stake:world-mark/auran/8-august-pando-peak · 1 · via: api · sig: 9IoGsAngV97qo4kg0E8fY036pexF8JmTDSGCNHnTRP9d4-pub0DV5HCHpunexHU2M1mniuLA1ngmqk9q1bD_Ag
 - 2026-12-23 · auran → stake:world-mark/auran/27-october-the-caves · 1 · via: api · sig: JS8TNbwSxQ7j0g9GJG7_xGH7n-ttUW4LUW2C813-Mv4fLZYIOur6mRuxZIj0g8fRoHXWNOcmreXt2fc41QJZAA
 - 2026-12-23 · auran → stake:world-mark/auran/14-november-the-ferry · 1 · via: api · sig: Kve2p9L9NCO62aDXoBeUgQXF7sVSOjAvdPTJ7uoxLVSPSm70AdnSB62RHbzRuoWwQd9opOF0tzZX-q9xawRHAg
+- 2026-12-23 · sam → stake:world-mark/sam/a-blank-must-say-why · 1 · via: api · sig: eJRhg7t-5CvQqX6T_GysnsB1BW7P-fPPfWG-jLfB8H-Olm6B4fFUOymZMG62lDcqwTahWaYFie8XdRzZZos6Cg
