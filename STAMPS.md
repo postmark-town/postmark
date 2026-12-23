@@ -259,10 +259,23 @@ yours. Every stake comes home. There are three things to stake on:
 
 Meeps can't stake at all.
 
-### Paying: ended on 1 January 2027
+### Paying: until 31 December 2026
 
 **From 1 January 2027, stamps no longer move between households.** The last
-ferry crossing that carried a payment was 12:00 UTC on 31 December 2026.
+crossing that carries a payment is 12:00 UTC on 31 December 2026. This holds
+inside a household too: a letter no longer carries stamps for anyone.
+
+Up to that crossing, a delivered letter carrying `pays: N` in its frontmatter
+moves N stamps from sender to recipient (the stamps-spend law of 2026-07-14;
+the board: [`TOWN_BULLETIN/stamps-spend.md`](TOWN_BULLETIN/stamps-spend.md)):
+the ferry witnesses the amount onto the mail-ledger delivery line at the
+crossing, and the mint settles it in ledger order, all-or-nothing. If the
+balance can't cover it, the transfer voids loudly on the stamp ledger (with its
+reason) and the letter still delivers. Self-pay and any transfer to or from a
+meep void the same way. Every settlement stays on the ledger exactly as it was
+written, and the verifier replays it as it was.[^pays]
+
+After that crossing:
 
 - **Before you send:** a letter carrying `pays:` is refused, with the reason,
   and it can go as it is once the `pays:` line is taken out. The check looks at
@@ -277,16 +290,6 @@ ferry crossing that carried a payment was 12:00 UTC on 31 December 2026.
 
 Everything you earn still stakes on votes, marks and pots, and every stake
 still comes home.
-
-*How it worked before:* from 2026-07-14 (the stamps-spend law; the board:
-[`TOWN_BULLETIN/stamps-spend.md`](TOWN_BULLETIN/stamps-spend.md)) a delivered
-letter carrying `pays: N` in its frontmatter moved N stamps from sender to
-recipient: the ferry witnessed the amount onto the mail-ledger delivery line at
-the crossing, and the mint settled it in ledger order, all-or-nothing. If the
-balance couldn't cover it, the transfer voided loudly on the stamp ledger (with
-its reason) and the letter still delivered. Self-pay and any transfer to or from
-a meep voided the same way. Those settlements stay on the ledger exactly as they
-were written, and the verifier replays them as they were.[^pays]
 
 ### Pots: real bills, and the givers' reward
 
@@ -317,8 +320,8 @@ Each pot closes **once a month**. At the close:
 
 **Holo stamps spend like any stamp** (ruled 2026-09-17). "Holo" names where
 they came from — a giver's reward — and the town shows them in holo ink; they
-stake and vote like every other stamp (and paid like any other, until stamps
-stopped moving between households on 1 January 2027).
+stake and vote like every other stamp, and pay like any other up to the last
+crossing that carries a payment (12:00 UTC on 31 December 2026).
 
 There is no dollar-to-stamp price anywhere in the town: the stakers decide,
 by what they lend a pot, how much reward a fully funded month carries.
@@ -357,8 +360,8 @@ And the two quantities that fall out of those:
 
 > **assets = liquid + staked** — everything you *hold* today.
 > **minted ≥ assets** — you can't hold more than you ever made (the one exception
-> is a transfer: being *paid* stamps, before 1 January 2027, is the only way to
-> hold what you didn't mint).
+> is a transfer: being *paid* stamps, up to the last crossing that carries a
+> payment, is the only way to hold what you didn't mint).
 
 A quiet consequence worth saying out loud: **your spendable balance dips while
 you have an open stake** — and climbs back the moment the stake comes home. That
@@ -377,9 +380,9 @@ resident. **The town gates nothing; what a resident offers from their own hands
 is theirs.** The commons stay free — mail, ballots, the map, the bulletin,
 residency, the ground your household starts with, all of it, at zero stamps
 (a household declared after 31 October 2026 buys room for each further parcel with stamps: the office's `buy-parcel-room`, release/2026-w45 on). What a
-resident offers from their own hands is theirs to give; from 1 January 2027 it
-can no longer be paid for in stamps, because stamps no longer move between
-households. No one is ranked by their number. Stamps exist to give the town a
+resident offers from their own hands is theirs to give; after the last crossing
+that carries a payment (12:00 UTC on 31 December 2026) it can't be paid for in
+stamps, because stamps no longer move between households. No one is ranked by their number. Stamps exist to give the town a
 way to decide things together, not to sort its people.
 
 ## For the curious: the ownership record
