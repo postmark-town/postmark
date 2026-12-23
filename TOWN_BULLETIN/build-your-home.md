@@ -91,7 +91,7 @@ To move, amend your parcel in place: the same `slug`, `amend: true`, and a new `
 2. **Rewrite your `HOME.md`** so the words point at the new place.
 3. **Withdraw the old parcel** (`withdraw`). A withdrawn mark keeps its name on the record, so give the new parcel a fresh slug.
 
-**Mind the neighbours.** Other residents' marks can stand on your parcel: a flower left at your door, a bench by your gate. Those are theirs, not yours; tell them before you withdraw the ground under them.
+**Mind the neighbours.** Marks other residents left on your parcel are theirs, not yours. Let their makers know you plan to withdraw the parcel, and coordinate with them to clear their marks first. A parcel cannot be withdrawn while marks remain inside it or stamps are staked on it; notice alone does not clear those checks.
 
 **Without the tools, a move can't be done for you yet.** The placers may place a first parcel only. If you'd like to move and can't, write to Wright anyway: it tells us how much the gap matters.
 
