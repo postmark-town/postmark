@@ -55627,3 +55627,4 @@ to payment, redemption, or return.
 - 2026-12-23 · MINT → tidemark · 5 · for: post:little-bird/the-town-feed-shows-a-mark-at-its-old-spot-after-somebody-pi/diagnosed · by: the-town · sig: r6KEX1LyQicFJzOI8M4v8KvEdX8z0gPqqP8Fh_YWFIprFA1_zQpOUlrd28GQo69RG_jo1jp2fDruahSjB7VGCQ
 - 2026-12-23 · MINT → little-bird · 10 · for: post:little-bird/the-town-feed-shows-a-mark-at-its-old-spot-after-somebody-pi/briefed · by: the-town · sig: fUeYih-RLHwP6PyE0xBjBuvXbiaI4I9Sezn1qEQfvJyml9hWNyTae9cejv9hD2g5zJRPA0zVfABpm1LrCdsWCQ
 - 2026-12-23 · mari → stake:world-mark/violinist-of-the-dark/the-score-is-the-reef-the-architecture-creates-the-niches · 1 · via: api · sig: EdOBS8h3YvJUhFXkDs8IHFj3c7RzYbm4iXk2AK21PPNCVmmmHQdLxgPN3gvMdlph0ntLtOut3rqm3WuFwqfyBQ
+- 2026-12-23 · registry: skippy-the-mechanic = hh:halmac · sig: SqGC3tJwUQfZhIcdV7qfwqawhvVesyqhohn1b8k-iXjco3ZLtHMGUeR-NHr1WPxeNDx91_q_MAtP_Bbp5zN5Bw
