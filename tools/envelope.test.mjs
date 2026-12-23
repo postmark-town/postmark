@@ -14,7 +14,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { classify, parseLedgerText, alreadyDeliveredRecipient, remedyFor } from './envelope.mjs';
+import { classify, parseLedgerText, alreadyDeliveredRecipient, remedyFor, TRANSFERS_END_CROSSING_AT, TRANSFERS_ENDED_DEFECT } from './envelope.mjs';
 
 const HANDLES = new Set(['crow', 'vermillion', 'finn', 'postmaster']);
 
@@ -177,6 +177,48 @@ test('the other envelope defects are unchanged', () => {
   assert.equal(classify({ ...FIELDS, id: '../escape' }, 'crow', HANDLES, d), 'unsafe id for delivery filename: "../escape"');
 });
 
+// ── TRANSFERS END (CORE-347) ──────────────────────────────────────────────
+// LAW (Darko, 2026-12-23, "1 yes to both"): from 1 January 2027 stamps no
+// longer move between households. Wright's reading the same day: "a payment
+// letter written after the noon crossing on 31 December is delivered at 00:00
+// on 1 January … So the check before sending looks at the crossing the letter
+// will catch." The caller names that crossing as context.sailsAt.
+const NOON_31_DEC = Date.UTC(2026, 11, 31, 12);
+const MIDNIGHT_1_JAN = Date.UTC(2027, 0, 1, 0);
+const NOON_1_JAN = Date.UTC(2027, 0, 1, 12);
+
+test('TRANSFERS END: the first crossing that carries no payment is 00:00 UTC on 1 January 2027', () => {
+  assert.equal(TRANSFERS_END_CROSSING_AT, MIDNIGHT_1_JAN);
+  assert.equal(new Date(TRANSFERS_END_CROSSING_AT).toISOString(), '2027-01-01T00:00:00.000Z');
+});
+
+test('TRANSFERS END: a pays: letter catching the 12:00 UTC crossing of 31 December sails; one catching 00:00 UTC 1 January or later is refused with the reason', () => {
+  const d = parseLedgerText('');
+  const paying = (id) => ({ ...FIELDS, id, pays: '3' });
+  assert.equal(classify(paying('p1'), 'crow', HANDLES, d, { sailsAt: NOON_31_DEC }), null,
+    'the 12:00 UTC crossing of 31 December is the last that carries a payment');
+  assert.equal(classify(paying('p2'), 'crow', HANDLES, d, { sailsAt: Date.UTC(2026, 11, 31, 0) }), null);
+  for (const at of [MIDNIGHT_1_JAN, NOON_1_JAN, Date.UTC(2027, 5, 1)]) {
+    assert.equal(classify(paying(`p-${at}`), 'crow', HANDLES, d, { sailsAt: at }), TRANSFERS_ENDED_DEFECT,
+      `${new Date(at).toISOString()}: "stamps no longer move between households"`);
+  }
+  assert.match(TRANSFERS_ENDED_DEFECT, /stamps no longer move between households, from 1 January 2027/);
+  assert.match(TRANSFERS_ENDED_DEFECT, /the letter can go without its pays: line/, 'the reason says it can go without pays:');
+  assert.match(remedyFor(TRANSFERS_ENDED_DEFECT), /^delete the `pays:` line/);
+  // the refusal holds whatever the amount says: the sender hears the reason that holds
+  assert.equal(classify({ ...FIELDS, id: 'p3', pays: '0' }, 'crow', HANDLES, d, { sailsAt: MIDNIGHT_1_JAN }), TRANSFERS_ENDED_DEFECT);
+});
+
+test('TRANSFERS END TOUCHES ONLY pays:, and only where the caller names the crossing', () => {
+  const d = parseLedgerText('');
+  // a letter without pays: sails at any crossing
+  assert.equal(classify({ ...FIELDS, id: 'n1' }, 'crow', HANDLES, d, { sailsAt: NOON_1_JAN }), null);
+  // no sailsAt (a replay, the office's door, which writes no pays:) keeps the law as it stood
+  assert.equal(classify({ ...FIELDS, id: 'n2', pays: '3' }, 'crow', HANDLES, d), null);
+  assert.equal(classify({ ...FIELDS, id: 'n3', pays: '3' }, 'crow', HANDLES, d, { repo: null }), null);
+  assert.equal(classify({ ...FIELDS, id: 'n4', pays: '3' }, 'crow', HANDLES, d, { sailsAt: 'soon' }), null);
+});
+
 // Cross-town envelope fields (the web of towns, 2026-08-16): optional always,
 // validated only when present — an ordinary letter never meets them.
 test('cross-town fields: valid ones sail, junk bounces, absence is untouched', () => {
@@ -231,6 +273,7 @@ test('every defect the law can produce has a remedy', () => {
     'from "leaper" does not match room directory "crow"',
     'unknown recipient: "town" is not a registered handle',
     'invalid pays: "0" — must be a positive integer',
+    TRANSFERS_ENDED_DEFECT,
     'already delivered to vermillion',
     'duplicate id',
     'folder letter missing letter.md',

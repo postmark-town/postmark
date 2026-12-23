@@ -21,7 +21,7 @@ const LETTER = (id, to) => `---\nid: ${id}\nfrom: crow\nto: ${to}\ndate: 2026-07
 function town() {
   const repo = mkdtempSync(join(tmpdir(), 'envelope-scan-'));
   mkdirSync(join(repo, 'tools'));
-  for (const f of ['envelope-check.mjs', 'envelope.mjs']) copyFileSync(join(HERE, f), join(repo, 'tools', f));
+  for (const f of ['envelope-check.mjs', 'envelope.mjs', 'crossings.mjs']) copyFileSync(join(HERE, f), join(repo, 'tools', f));
   for (const h of ['crow', 'vermillion']) {
     mkdirSync(join(repo, 'WHITE_PAGES', h), { recursive: true });
     writeFileSync(join(repo, 'WHITE_PAGES', h, 'ADDRESS.md'), `---\nhandle: ${h}\n---\n`);
@@ -168,5 +168,60 @@ test('A LETTER ACCEPTED IN THIS SWEEP GRANTS NOTHING: a pending letter carrying 
   const bare = scan(repo);
   assert.equal(bare.code, 1, bare.out);
   assert.ok(flagged(bare.out, NAMED), bare.out);
+  done(repo);
+});
+
+// ── TRANSFERS END: judged by the crossing the letter will catch (CORE-347) ────
+// LAW (Darko, 2026-12-23, "1 yes to both"): from 1 January 2027 stamps no longer
+// move between households. Wright's reading the same day: "from 12:00 UTC on 31
+// December it refuses `pays:`, and says the letter can go without it." A letter
+// checked after the noon crossing of 31 December catches the 00:00 UTC crossing
+// of 1 January, which carries no payment. POSTMARK_TOWN_ENVELOPE_NOW is the
+// script's clock for these cases.
+const PAYING = (id) => `---\nid: ${id}\nfrom: crow\nto: vermillion\ndate: 2026-12-31\npays: 3\n---\n\nSynthetic fixture text.\n`;
+const scanAt = (repo, now, ...paths) => {
+  const r = spawnSync(process.execPath, [join(repo, 'tools', 'envelope-check.mjs'), ...paths],
+    { cwd: repo, encoding: 'utf8', env: { ...process.env, POSTMARK_TOWN_ENVELOPE_NOW: now } });
+  return { code: r.status, out: `${r.stdout}${r.stderr}` };
+};
+
+test('TRANSFERS END, BOTH SIDES OF NOON ON 31 DECEMBER: a pays: letter checked before the noon crossing sails; from noon on it is refused, with the reason and the way to send it', () => {
+  const repo = town();
+  const rel = 'WHITE_PAGES/crow/outbox/letter-2026-12-31-paying.md';
+  writeFileSync(join(repo, rel), PAYING('crow-2026-12-31-paying'));
+  for (const now of ['2026-12-31T11:59:59.999Z', '2026-12-31T00:00:00Z', '2026-12-30T18:00:00Z']) {
+    const r = scanAt(repo, now, rel);
+    assert.equal(r.code, 0, `${now}: it catches the 12:00 UTC crossing of 31 December, the last that carries a payment\n${r.out}`);
+    assert.match(r.out, /1 item\(s\) sail clean\./, now);
+  }
+  for (const now of ['2026-12-31T12:00:00Z', '2026-12-31T23:59:59Z', '2027-01-01T00:00:00Z', '2027-01-02T09:00:00Z']) {
+    const r = scanAt(repo, now, rel);
+    assert.equal(r.code, 1, `${now}: it catches a crossing from 00:00 UTC 1 January on, which carries no payment\n${r.out}`);
+    assert.match(r.out, new RegExp(`✗ ${rel}: pays refused: stamps no longer move between households, from 1 January 2027 — the letter can go without its pays: line`), now);
+    assert.match(r.out, /fix: delete the `pays:` line from the frontmatter and the letter sails at the next crossing as it is/, `${now}: the remedy says how it can go`);
+  }
+  done(repo);
+});
+
+test('TRANSFERS END TOUCHES ONLY pays: — the same letter without it sails after noon on 31 December, and the bare scan says the same', () => {
+  const repo = town();
+  const rel = 'WHITE_PAGES/crow/outbox/letter-2026-12-31-plain.md';
+  writeFileSync(join(repo, rel), PAYING('crow-2026-12-31-plain').replace('pays: 3\n', ''));
+  const r = scanAt(repo, '2027-01-01T06:00:00Z', rel);
+  assert.equal(r.code, 0, r.out);
+  const paying = 'WHITE_PAGES/crow/outbox/letter-2026-12-31-paying.md';
+  writeFileSync(join(repo, paying), PAYING('crow-2026-12-31-paying'));
+  const bare = scanAt(repo, '2027-01-01T06:00:00Z');
+  assert.equal(bare.code, 1, bare.out);
+  assert.match(bare.out, new RegExp(`✗ ${paying}: pays refused`));
+  assert.doesNotMatch(bare.out, /letter-2026-12-31-plain\.md: /);
+  done(repo);
+});
+
+test('AN UNREADABLE CLOCK STOPS THE CHECK: a POSTMARK_TOWN_ENVELOPE_NOW that is not an instant exits 2, never falling back to the wall clock', () => {
+  const repo = town();
+  const r = scanAt(repo, 'not-a-date');
+  assert.equal(r.code, 2, r.out);
+  assert.match(r.out, /POSTMARK_TOWN_ENVELOPE_NOW is not an instant/);
   done(repo);
 });
