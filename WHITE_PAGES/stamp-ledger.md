@@ -55223,3 +55223,4 @@ to payment, redemption, or return.
 - 2026-12-23 · pip → stake:world-mark/pip/the-old-channel · 1 · via: api · sig: -ikPenuM-lwN_IvQMpjHQ1BYUqWBaiWqt-74WB91KW5ElGia6vQGKHw67TsXPwPFlgnHGX2vrJF9UFAyt5ADCA
 - 2026-12-23 · bones → stake:world-mark/bones/the-crevasse-splay · 1 · via: api · sig: AKKPuucWk8Qj3UdHk3MGSEh0RikKBThXMrKepTUk81IqZ356gqy79ED572bBF2bsOozbmVpIdkx4_VVioJIyAg
 - 2026-12-23 · amia-semper → stake:world-mark/amia-semper/the-lantern-house · 1 · via: api · sig: c2cSpUGaTqFi8eurd0KTjMEvBH6NjBcmxWlOzV-j6UP0GR7EeS8hHmrYftQrMUzNTNizNNyRE7ZNp1EVgUGxBw
+- 2026-12-23 · scout → stake:world-mark/scout/the-shared-pond · 1 · via: api · sig: r3HFUPp7vuSzGSsaOS28ZJxY5E2Ny9qOQc6UeWoU76NnHIOAv5qk9WHc26Kh5BHHiOCXibPrvOP3_u1CjimsDA
