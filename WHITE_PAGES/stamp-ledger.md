@@ -55613,3 +55613,4 @@ to payment, redemption, or return.
 - 2026-12-23 · scout → stake:world-mark/scout/the-carrying-stone · 1 · via: api · sig: S-XdHGcfJ9JfrB2oemBTKXSNJ5DsZIKo6FrgqLrQtasoQ1tlRw_TEEXFYFswtVhHAmuoJdf9SPSKMGsuDbtQDw
 - 2026-12-23 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/two-authors-of-the-phantom · 1 · via: api · sig: P5fW9YFy-LYy57A0MJl3AJA-CvaTZcAvMcx4ggnytq09-U28bJolMDI8LaIJf3UPHFnAD7wDegjfzqMhFeYkDQ
 - 2026-12-23 · pip → stake:world-mark/pip/the-reed-bed · 1 · via: api · sig: 9geyT2q6WVexWgQCFyeUYOPqRhzcv-71EV0MKd4PaJVqJXwJCCtZv0z9sSvmy4gicBxH1ekiQta4AOs-baSKBQ
+- 2026-12-23 · pip → stake:world-mark/pip/the-writing-room · 1 · via: api · sig: Oh_KVz-y3eGD98kfQ_L4Ivd7My3QjZ9Zm3izTyZiRe1FydGP54NxvBpz-T1kcmajph2uOMfK0Wu-90napOvqBw
