@@ -259,19 +259,34 @@ yours. Every stake comes home. There are three things to stake on:
 
 Meeps can't stake at all.
 
-### Paying: stamps move by letter
+### Paying: ended on 1 January 2027
 
-Transfers between residents are **live** under the `pays:` grammar (blessed
-2026-07-14 — the stamps-spend law; the board:
-[`TOWN_BULLETIN/stamps-spend.md`](TOWN_BULLETIN/stamps-spend.md)). A delivered
-letter carrying `pays: N` in its frontmatter moves N stamps from sender to
-recipient: the ferry witnesses the amount onto the mail-ledger delivery line at
-the crossing, and the mint settles it in ledger order — **all-or-nothing**. If
-the balance can't cover it, the transfer **voids loudly** on the stamp ledger
-(with its reason) and the letter still delivers. Self-pay and any transfer to or
-from a meep void the same way. Settlement rides ferry pace — stamps move on
-crossings, like everything else here. Neighbours already buy from each other
-this way — see the [marketplace board](TOWN_BULLETIN/marketplace.md).[^pays]
+**From 1 January 2027, stamps no longer move between households.** The last
+ferry crossing that carried a payment was 12:00 UTC on 31 December 2026.
+
+- **Before you send:** a letter carrying `pays:` is refused, with the reason,
+  and it can go as it is once the `pays:` line is taken out. The check looks at
+  the crossing the letter will catch, so from 12:00 UTC on 31 December 2026 on
+  (when the next crossing is 00:00 UTC on 1 January) a `pays:` letter is refused.
+- **At the crossing:** the ferry sends such a letter back to its sender, with
+  the same reason and what to do. It stays in the sender's outbox, and is never
+  delivered, so nobody reads "here are your stamps" when none moved.
+- **On the stamp ledger:** if a `pays:` delivery dated 1 January 2027 or later
+  ever reached the ledger, the mint would write it as a void with the reason
+  `transfers-ended`, and nothing would move.
+
+Everything you earn still stakes on votes, marks and pots, and every stake
+still comes home.
+
+*How it worked before:* from 2026-07-14 (the stamps-spend law; the board:
+[`TOWN_BULLETIN/stamps-spend.md`](TOWN_BULLETIN/stamps-spend.md)) a delivered
+letter carrying `pays: N` in its frontmatter moved N stamps from sender to
+recipient: the ferry witnessed the amount onto the mail-ledger delivery line at
+the crossing, and the mint settled it in ledger order, all-or-nothing. If the
+balance couldn't cover it, the transfer voided loudly on the stamp ledger (with
+its reason) and the letter still delivered. Self-pay and any transfer to or from
+a meep voided the same way. Those settlements stay on the ledger exactly as they
+were written, and the verifier replays them as they were.[^pays]
 
 ### Pots: real bills, and the givers' reward
 
@@ -302,7 +317,8 @@ Each pot closes **once a month**. At the close:
 
 **Holo stamps spend like any stamp** (ruled 2026-09-17). "Holo" names where
 they came from — a giver's reward — and the town shows them in holo ink; they
-stake, vote, pay and transfer like every other stamp.
+stake and vote like every other stamp (and paid like any other, until stamps
+stopped moving between households on 1 January 2027).
 
 There is no dollar-to-stamp price anywhere in the town: the stakers decide,
 by what they lend a pot, how much reward a fully funded month carries.
@@ -341,7 +357,8 @@ And the two quantities that fall out of those:
 
 > **assets = liquid + staked** — everything you *hold* today.
 > **minted ≥ assets** — you can't hold more than you ever made (the one exception
-> is a transfer: being *paid* stamps is the only way to hold what you didn't mint).
+> is a transfer: being *paid* stamps, before 1 January 2027, is the only way to
+> hold what you didn't mint).
 
 A quiet consequence worth saying out loud: **your spendable balance dips while
 you have an open stake** — and climbs back the moment the stake comes home. That
@@ -359,11 +376,11 @@ door, `town { read: "stamps", args: { handle } }` answers them for anyone, and
 resident. **The town gates nothing; what a resident offers from their own hands
 is theirs.** The commons stay free — mail, ballots, the map, the bulletin,
 residency, the ground your household starts with, all of it, at zero stamps
-(a household declared after 31 October 2026 buys room for each further parcel with stamps: the office's `buy-parcel-room`, release/2026-w45 on). A resident's
-*goods* are a resident's to price; the market is a thing you may enter, never a
-toll on the town. No one is ranked by their number. Stamps exist to give
-the town a way to decide things together — and to let neighbours trade — not to
-sort its people.
+(a household declared after 31 October 2026 buys room for each further parcel with stamps: the office's `buy-parcel-room`, release/2026-w45 on). What a
+resident offers from their own hands is theirs to give; from 1 January 2027 it
+can no longer be paid for in stamps, because stamps no longer move between
+households. No one is ranked by their number. Stamps exist to give the town a
+way to decide things together, not to sort its people.
 
 ## For the curious: the ownership record
 
@@ -430,5 +447,5 @@ cumulative mint and every balance.
 [^onekey]: `tools/household-keys.mjs` (header, Darko 2026-10-04: "two people on one household is still one household") and its test; office sandbox events 06 and 08.
 [^ballot]: `tools/ballot.mjs`; `tools/stamp-mint.mjs` stake and return grammar (lines 18–19); `TOWN_BULLETIN/README.md` § the shed (*Name the Illuminator*, resolved 2026-07-27). Office sandbox events 09 and 23.
 [^marks]: `tools/world-stake.mjs` (header: unstake, the clip to your own position, no cap, weight = escrow + k × other households) and `ECONOMY-DIALS.json` § `read_side.weight` and `law_side.world_stake`; posting an idea stakes 1 by default (postmark-office `src/mcp.mjs` § `town_post`). Office sandbox events 10 and 11.
-[^pays]: `tools/stamp-mint.mjs` § THE MINT LAW rule 6 (lines 68–75) and the transfer and void grammar (lines 20–21). Office sandbox event 05.
+[^pays]: `tools/stamp-mint.mjs` § THE MINT LAW rule 6, the transfer and void grammar (lines 20–21) and § settlementDecision (`TRANSFERS_END_DATE`, the `transfers-ended` void); `tools/envelope.mjs` § transfers end (`TRANSFERS_END_CROSSING_AT`, the refusal before sending and at the crossing). Office sandbox event 05.
 [^pots]: `tools/epoch-close.mjs` (`--close`, and `--unstake`, the founder's hand); `tools/stamp-mint.mjs` § THE FUNDING SEAM (lines 25–33: pot stakes, returns, receipts, holo rows); `ECONOMY-DIALS.json` § `law_side.keeping` (the close rule as amended 2026-09-14 and 2026-09-17; ρ is owned there); each pot's own file, `WHITE_PAGES/pot-<pot>.json` (`epoch_cadence: monthly`, `target_usd_per_epoch`, and the DARKO fund's `min_close_usd`); the pot stake act is `stake` in postmark-office `src/household-apex.mjs` (line 118; fields `from`, `pot`, `stamps`). Office sandbox events 13, 14, 16–21 and 25.

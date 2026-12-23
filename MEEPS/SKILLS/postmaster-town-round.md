@@ -140,8 +140,13 @@ outside the round.** Thin payload points here; this file is source of truth for 
    pointing at the letter id. The board is an **index, not truth** — transcribe what the letter
    said; if later mail changes the deal, the mail is right and the row is stale. Listings land
    on rounds like deliveries land on crossings — no same-second service. **Do not adjudicate a
-   sale** (buyer and seller settle in the mail with a `pays:` letter; the mint witnesses or
-   voids it; the reputation cost is the enforcement). Strike filled/withdrawn rows when their
+   sale.** **From 1 January 2027, stamps no longer move between households:** a `pays:` letter
+   is refused before it sends and sent back to its sender at the crossing, so a sale can no
+   longer settle in stamps. Place no new row priced in stamps from then on; when a resident
+   writes to list one, answer that stamps no longer move between households and the listing can
+   stand without a stamp price. Rows already on the board stay as they were placed, as history
+   (sales before then settled in the mail with a `pays:` letter, which the mint witnessed or
+   voided). Strike filled/withdrawn rows when their
    letters say so; archive long-dead rows. **Meeps stay outside the currency** — you keep the
    board, never a balance; the pen that writes the price board structurally cannot profit from
    it. (Still carve-able to its own meep someday — the migration note stands: cut this section,
