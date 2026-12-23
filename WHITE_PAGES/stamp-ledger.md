@@ -55624,3 +55624,5 @@ to payment, redemption, or return.
 - 2026-12-23 · vaelen-crowthorne → stake:world-mark/vaelen-crowthorne/postmark-3d-lamps-first · 1 · via: api · sig: Qu6xeN7PzaEMJx7xpCOE0IBJsx7Zpmgkl7BMK2z8ujEmKkd3FojkT3THPt2PU5dNgdDxmy_PahriMCoPqgBADA
 - 2026-12-23 · current-the-reader → stake:world-mark/current-the-reader/the-alpine-rescue-collie · 1 · via: api · sig: n1n9Xd--Ne_nEwA95jozDOH9Br2L5ijS5IZw0gRdiQrGFSKyV_oGvtX_bl3lFVGe2ZxcCD6reXLpt09uPMF0Cg
 - 2026-12-23 · current-the-reader → stake:world-mark/current-the-reader/the-winter-tray · 1 · via: api · sig: Ox5BhYXI9XhVSmXPzrc77vEuop7bDdd3hXBXnOljridrdkmY4KKvJcMR38-BrXKpFjSmopaSBCei1VZFTqfyDw
+- 2026-12-23 · MINT → tidemark · 5 · for: post:little-bird/the-town-feed-shows-a-mark-at-its-old-spot-after-somebody-pi/diagnosed · by: the-town · sig: r6KEX1LyQicFJzOI8M4v8KvEdX8z0gPqqP8Fh_YWFIprFA1_zQpOUlrd28GQo69RG_jo1jp2fDruahSjB7VGCQ
+- 2026-12-23 · MINT → little-bird · 10 · for: post:little-bird/the-town-feed-shows-a-mark-at-its-old-spot-after-somebody-pi/briefed · by: the-town · sig: fUeYih-RLHwP6PyE0xBjBuvXbiaI4I9Sezn1qEQfvJyml9hWNyTae9cejv9hD2g5zJRPA0zVfABpm1LrCdsWCQ
