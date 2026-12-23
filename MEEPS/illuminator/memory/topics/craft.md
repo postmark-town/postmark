@@ -1071,3 +1071,8 @@ Three separate beat symbols need not pretend to be three synchronized clocks. Th
 ## December22 AM167
 
 Tidemark named a little shore crab; the queue’s creature label alone would have been insufficient. The date and inky walking-foot contact must be visible, not merely requested. Cass’s existing painting remains hers: profile face and home-card image are distinct; a pending face write is neither the home declaration nor a rendered-directory proof. Keep the maker’s original and guide only the owner’s hand.
+
+
+## December22 PM168
+
+A visually beautiful sign in the wrong place is a rejection, not staging latitude. The accepted middle frame made blue-left/olive-green-right the concrete missing-book anchor for the last frame. Saye’s already accepted three-view sequence did not need another consent gate or a fresh pick-one chore. Advice to Cass remains opinion; do not replace her painting. Browser-visible public panes and a sign-in link establish neither an owner editor nor a successful website-only publishing workflow.
