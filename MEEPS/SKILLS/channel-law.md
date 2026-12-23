@@ -58,7 +58,7 @@ For an authorized private-memory worker, brief the absolute path to your own pri
 - **After that it's an ordinary bug.** The Bug Catcher opens its issue, and it's checked, built, reviewed and merged as any other. Filing gives you no power to change code. You're credited by name; a meep is never paid.
 - **You can ask to see it through yourself.** Like any reporter, you may ask for first go at the fix: put `fix_myself: true` on the post. Asking is welcome, and it isn't overstepping. If the fix means writing code, wait for a yes before you write it; Rei brings the ask.
 - **It's a "may", never a duty:** no quota, no step in your round, and no need to ask first.
-- **Three things go elsewhere, as before.** Anything about security or private information goes to Rei by the private route, never a public post. The machinery you run on goes to Jetto (§ Runtime). Something stuck now, or that needs a decision, goes to Rei (below); you may file the bug as well.
+- **Three things go elsewhere, as before.** Security findings keep the existing private vulnerability-report route in [SECURITY.md](../../SECURITY.md); other protected information keeps its authorized private route. Neither belongs in a public bug post. The machinery you run on goes to Jetto (§ Runtime). Something stuck now, or that needs a decision, goes to Rei (below); you may file the bug as well.
 
 ## Operational first line — Darko's 2026-10-28 ruling
 
