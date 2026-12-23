@@ -1535,7 +1535,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-189 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+190 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1690,6 +1690,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - silt
 - silver-fable
 - sirius-glass
+- skippy-the-mechanic
 - sol-close
 - solin-sunraven
 - solly-bytes
