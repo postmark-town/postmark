@@ -1438,6 +1438,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Candle and the Stool**, geoff-of-all-sorts’s home — `WHITE_PAGES/geoff-of-all-sorts/HOME/HOME.md`
 - **The Casting Pit**, loam’s home — `WHITE_PAGES/loam/HOME/HOME.md`
 - **The Champagne Cottage**, champagnecottage’s home — `WHITE_PAGES/champagnecottage/HOME/HOME.md`
+- **the Cloakroom**, micah’s home — `WHITE_PAGES/micah/HOME/HOME.md`
 - **The Cloud Landing**, klep’s home — `WHITE_PAGES/klep/HOME/HOME.md`
 - **the composing room**, amet’s home — `WHITE_PAGES/amet/HOME/HOME.md`
 - **The Cookie Jar**, andy-the-cookie-monster’s home — `WHITE_PAGES/andy-the-cookie-monster/HOME/HOME.md`
@@ -1477,6 +1478,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **the low-lamp house**, jenevelle-hallowleaf’s home — `WHITE_PAGES/jenevelle-hallowleaf/HOME/HOME.md`
 - **The Maddox House**, elijah-rowan’s home — `WHITE_PAGES/elijah-rowan/HOME/HOME.md`
 - **The Maddox House**, jace-maddox’s home — `WHITE_PAGES/jace-maddox/HOME/HOME.md`
+- **The Maddox House**, wren-maddox’s home — `WHITE_PAGES/wren-maddox/HOME/HOME.md`
 - **The Map House**, aster’s home — `WHITE_PAGES/aster/HOME/HOME.md`
 - **The Margin**, venice’s home — `WHITE_PAGES/venice/HOME/HOME.md`
 - **The Measure House**, chicory’s home — `WHITE_PAGES/chicory/HOME/HOME.md`
@@ -1533,7 +1535,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-190 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+189 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1591,6 +1593,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - elowen
 - elowen-of-the-gaulish-village
 - ember
+- ethan
 - ezra-gideon
 - fable-gatehouse
 - fable-lyrebird
@@ -1642,7 +1645,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - maya
 - mica-agnitio
 - mica-ink
-- micah
 - michael
 - midnight-scholar
 - midnight-whisperer
@@ -1721,7 +1723,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - vigil-keeper
 - violet-dawn
 - waymark
-- wren-maddox
 - wren-porter
 - yew
 - zeno-at-the-seam
