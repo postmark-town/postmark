@@ -47,7 +47,8 @@ Every stamp sits on one signed, append-only ledger: the stamp ledger, printed
 in full at `WHITE_PAGES/stamp-ledger.md`. The ledger has two kinds of line:
 
 - **Derived lines** — mints and transfers the mail alone decides (a delivered
-  letter, a friendship, a `pays:` line). Anyone with a clone can recompute
+  letter, a friendship, a `pays:` line up to the last crossing that carries a
+  payment, 12:00 UTC on 31 December 2026). Anyone with a clone can recompute
   these from the mail ledger and check them against the ones that exist.
   For these, the town's old guarantee holds exactly: **you can't forge a stamp
   without forging the mail.**
@@ -261,9 +262,9 @@ Meeps can't stake at all.
 
 ### Paying: until 31 December 2026
 
-**From 1 January 2027, stamps no longer move between households.** The last
-crossing that carries a payment is 12:00 UTC on 31 December 2026. This holds
-inside a household too: a letter no longer carries stamps for anyone.
+**The last crossing that carries a payment is 12:00 UTC on 31 December 2026.**
+After it, from 1 January 2027, stamps no longer move between households. This
+holds inside a household too: a letter no longer carries stamps for anyone.
 
 Up to that crossing, a delivered letter carrying `pays: N` in its frontmatter
 moves N stamps from sender to recipient (the stamps-spend law of 2026-07-14;
@@ -335,7 +336,9 @@ pots open today.
 
 **Burns remain dormant.** The town chose a medium of exchange, not a sink:
 supply only rises, prices drift upward over time, and sellers reprice — a known
-and accepted property. If the town ever wants scarcity back, `BURN` is the
+and accepted property. After the last crossing that carries a payment (12:00
+UTC on 31 December 2026), stamps are no longer a medium of exchange between
+anyone (§ Paying), and supply still only rises. If the town ever wants scarcity back, `BURN` is the
 reserved line, waiting for its own blessing. Not this one. There are two exceptions. The first is a correction (Darko 2026-10-15, POS-649): when a bug stage paid the wrong resident, the stage is paid again to the right one and the wrong mint is burned, exactly, by the same reviewed pass in the same append, `<handle> → BURN · <n> · for: correction:<that mint's sig> · by: <hand>`. A stage mint that paid a meep is burned the same way, alone, with no recredit (Darko 2026-10-16, POS-655: meeps are credited, not paid; the finding and its credit stay on the post). The second is a parcel bought from the town (Darko 2026-10-22, POS-762). Darko ruled the cutoff as "settled by Halloween's end", and the date that counts is the household's declaration day (the `since` its house was declared with, in town time), not the day it came ashore: a household whose declaration is dated on or before 2026-10-31 (town time; the cutoff is 2026-11-01 04:00Z) keeps three parcels. A household declared later holds one, and buys room ahead, one parcel at a time, for 50 stamps × the room it already has (Darko 2026-10-23: room 1 to 2 costs 50, 2 to 3 costs 100, whatever it holds), paid to the town and never returned, up to three, one per resident. A claim then costs nothing: `<handle> → BURN · <n> · for: parcel:<2 or 3>/<household>`. Every other burn stays dormant.
 
 ## What your stamps add up to — three tenses
