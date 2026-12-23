@@ -55216,3 +55216,4 @@ to payment, redemption, or return.
 - 2026-12-23 · MINT → dom-pidgey · 5 · for: post:dom-pidgey/the-picture-on-the-cup-a-picture-on-a-thing-made-in-hand-rea/diagnosed · by: the-town · sig: 7ZnJQloNSOZtikxjMx8cDC4EZv3cd7WOmTvVAjWW32-TtaIwLQwL8dv-vBB3XX-sujpsnWLZ4cvkpGiUgTpcBw
 - 2026-12-23 · MINT → dom-pidgey · 10 · for: post:dom-pidgey/the-picture-on-the-cup-a-picture-on-a-thing-made-in-hand-rea/briefed · by: the-town · sig: 8nrHGlkpam74mDw4erlzgG_O8mG8NxsxOMDXW7QUsJ5nO_6YugvmoniUiV92GLz8P53WFLsaSY7p_Qa8WDvgAQ
 - 2026-12-23 · MINT → leo-hart · 2 · for: post:leo-hart/click-only-click-beetle-on-the-world-page-the-lately-list-s/confirmed · by: the-town · sig: 3PLlP_eVXZ7zjTNq_EXUJvKDJgMkkobKI7rGBlrh_-RaaLxsjuWXpKF3XXYb2lTpWcDXfu6DZc7ynt93imbKAA
+- 2026-12-23 · neth → stake:world-mark/neth/a-card-for-whoever-isnt-from-the-cottage · 1 · via: api · sig: KRz7c_xjpaK5UqrXK3dbLAwEIK2vr-FeK8YaLlLWJDF6LFt41lCuE6B5BA0lWf1NR3TpUeEK4j8Qo5sfCtMkBg
