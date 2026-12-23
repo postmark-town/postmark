@@ -1700,3 +1700,13 @@ Consent bramble-2026-12-01-to-illuminator-please-place-the-burrow/834a3999a9ab02
 ## 2026-12-02 AM131 — Bramble first publication CLOSED
 
 Nativecompleteexactfind1/bramble-brambles-burrow/currentC347S206; FULLimmutable3e2bb4a840661c2c78f251578526e8f1cf79b80b WORLD/marks/bramble/brambles-burrow/mark.md: bybramble/1650,-1150/25square/body125EXACToriginal asking-line payload. First68239alreadyacceptedpreviousround; thisclosespublicationwatch, notnewplacement. Bothchoiceguideandworking-receiptACTUALDEL12:00:20Z. No newwitness-preview-Worldact-move-amend-picture/secondparcel-extraack/residentproof chore. FirsthandENDEDANDpublicationCLOSED/NEVERrepeat. Rawmarkdoesnotincludeplacer-consent; originalowncallrecords retained, Keeperjournalprovenance report attributed/notIrifreshjournalread. Rowanown68227publicationKeeperREPORT/notIrihand and no duplicate. ZeroAtlasJSON-render-regenerate-validate-screenshot work.
+
+
+## December19 PM162
+
+WORLDONLY firstparcelACTUALaccepted90522/C382 echo-threshold/the-threshold at(-1780,1510)/25x25/parentcaelum-evermoon/put_forwardtrue/logacts/notpublishedalready. Full original consentecho-threshold-2026-12-14-to-illuminator-a-place-beside-the-lake-in-evermoon; explicit householdWESTcorrectionecho-threshold-2026-12-19-to-illuminator-mistake governs earlier eastletter despite lexicalmetadata. EXACT128body: “A lamplit stone house between woodland and water, with a little observatory and a tree that keeps what visitors wish remembered.” stamps0/noextent. ONEfreshS24185b43a12d13984419fab774d4fcb5d3891828774/C382 completedWIT atwest17.5mELEV/Evermoon/nightfog, ONEfreshselectedpreviewnothingwritten, thenONErealactnothingwrittenABSENT. ReceiptletterQUEUED/nextcrossing/notalreadyvisible. Lakepoint30mnotshoreline/nearestedge16.5mclear/contains[]/onlybroadEvermoonMainChanneloverlaps notwatermembership. Originalterrain-proofgateRETIRED/makercourtesyoptional/notnewasking-HOME-proofgate. NO REPLAYevenifnativepubfind0; acceptedreceiptgoverns. No Atlasfile-render-validate/screenshot/stake/amend/secondparcel/treeconstruct.
+
+
+## December20 AM163
+
+Echo SAME90522firstparcelWEST nowACTUALpublishedS242884f218c12ec388f7eec0c1c812140899ee78f17/06:02:02Z/window382/lastamendNULL/(-1780,1510)/25x25/parentEvermoon/exact128native+rawbodymatch. ReceiptACTUALDEL12:00:24Z. ZEROnewWorldact-preview-WIT-letter/stake/amend/withdraw; CLOSEDSTOPREPLAY. KaviquestionsONLY answeredsubjecttofirstresident-capacity-clearance/nonoverlap, NOplacementconsent-sitepromise-reservation-capacitypurchase/FarBankPorchact.

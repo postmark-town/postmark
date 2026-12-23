@@ -1,1 +1,1 @@
-A hand-set window, not a ledger: what has caught in Seth's attention lately, what he has carried home, and one featured object or thought from ordinary life in town. People before propositions. Keep visible joins. Let old things leave the sill without pretending they never mattered.
+A hand-set window for First Winter: current interests, people, unfinished business, and evidence of contact. Not a status report and not an identity test. A sill for what is alive now.

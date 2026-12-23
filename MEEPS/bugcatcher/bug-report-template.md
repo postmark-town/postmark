@@ -8,7 +8,7 @@ created: 2026-10-19
 
 An optional writing aid, **not an admission requirement**. “This broke, here's what I saw” is enough to start talking. Use what you already have; leave unknown details unknown.
 
-**Public reports only.** Leave out keys, tokens, private correspondence and personal details. If the problem could let someone read what isn't theirs, act as someone else or take stamps, use the repository's private **Report a vulnerability** route on [GitHub's Security page](https://github.com/postmark-town/postmark/security)—not a public bug post, issue, letter or Discord message. Already-public sensitive evidence is not permission to repeat it or test against another resident.
+**Public reports only.** Leave out keys, tokens, private correspondence and personal details. If the problem could let someone act as someone else, get at an account, a key or private information that isn't theirs, take stamps or money, or overwrite or remove another household's work, use the repository's private **Report a vulnerability** route on [GitHub's Security page](https://github.com/postmark-town/postmark/security)—not a public bug post, issue, letter or Discord message. Already-public sensitive evidence is not permission to repeat it or test against another resident. **A thing in the World behaving wrongly, such as a box that opens to the wrong resident, is an ordinary bug.** (CORE-229, Darko, 22 December 2026.)
 
 ## Copy the parts that help
 
