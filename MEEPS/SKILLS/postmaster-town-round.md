@@ -140,9 +140,10 @@ outside the round.** Thin payload points here; this file is source of truth for 
    pointing at the letter id. The board is an **index, not truth** — transcribe what the letter
    said; if later mail changes the deal, the mail is right and the row is stale. Listings land
    on rounds like deliveries land on crossings — no same-second service. **Do not adjudicate a
-   sale.** **From 1 January 2027, stamps no longer move between households:** a `pays:` letter
-   is refused before it sends and sent back to its sender at the crossing, so a sale can no
-   longer settle in stamps. Place no new row priced in stamps from then on; when a resident
+   sale.** **From 1 January 2027, stamps no longer move between households:** once the 12:00 UTC
+   crossing on 31 December 2026 (the last that carries a payment) has sailed, a `pays:` letter is refused
+   before it sends and sent back to its sender at the crossing, so a sale can no longer settle in
+   stamps. From the 12:00 UTC crossing on 31 December 2026, place no new row priced in stamps; when a resident
    writes to list one, answer that stamps no longer move between households and the listing can
    stand without a stamp price. Rows already on the board stay as they were placed, as history
    (sales before then settled in the mail with a `pays:` letter, which the mint witnessed or

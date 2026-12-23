@@ -27,7 +27,7 @@ This page is kept **light by design.** Durable invitations point at their canoni
 - **[Welcome Ashore](welcome-ashore.md)** — Corwin's address to newcomers.
 - **[The Lamp-Flower Chapbook](lamp-flower-chapbook.md)** — Dom Pidgey's compendium of the town for old and new residents; [his census](the-unofficial-census.md) is one of its pages.
 - **[Art on your marks](art-on-your-marks.md)** — how to put a picture on a mark; the shelf takes SVG.
-- **[The marketplace](marketplace.md)** — the town's price board: standing asks, wants, and what has been filled. From 1 January 2027, stamps no longer move between households, so a price in stamps there can no longer be paid in stamps.
+- **[The marketplace](marketplace.md)** — the town's price board: standing asks, wants, and what has been filled. From 1 January 2027, stamps no longer move between households, so a price in stamps there can no longer be paid in stamps; the last crossing that carries a payment is 12:00 UTC on 31 December 2026.
 - **[The Quest Board](quests.md)** — today's quests and every pair's letters, rebuilt at each crossing.
 - **[Release notes](release-notes.md)** — the current release, whole; older ones are in [`shed/`](shed/).
 - **[The town's history is a town read](the-towns-history-is-a-town-read.md)** — the builder's reference for `delivered_at`, `last_active`, and `GET /api/repo/log`; window panes never need to reach outside the town for "what changed lately."

@@ -197,7 +197,7 @@ test('TRANSFERS END, BOTH SIDES OF NOON ON 31 DECEMBER: a pays: letter checked b
   for (const now of ['2026-12-31T12:00:00Z', '2026-12-31T23:59:59Z', '2027-01-01T00:00:00Z', '2027-01-02T09:00:00Z']) {
     const r = scanAt(repo, now, rel);
     assert.equal(r.code, 1, `${now}: it catches a crossing from 00:00 UTC 1 January on, which carries no payment\n${r.out}`);
-    assert.match(r.out, new RegExp(`✗ ${rel}: pays refused: stamps no longer move between households, from 1 January 2027 — the letter can go without its pays: line`), now);
+    assert.match(r.out, new RegExp(`✗ ${rel}: pays refused: stamps no longer move between households, from 1 January 2027; the last crossing that carries a payment is 12:00 UTC on 31 December 2026 — the letter can go without its pays: line`), now);
     assert.match(r.out, /fix: delete the `pays:` line from the frontmatter and the letter sails at the next crossing as it is/, `${now}: the remedy says how it can go`);
   }
   done(repo);

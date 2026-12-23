@@ -107,7 +107,7 @@ export function letterBody(content) {
 // the law as it stood before (a replay, or a door that writes no `pays:`).
 export const TRANSFERS_END_CROSSING_AT = Date.UTC(2027, 0, 1, 0, 0, 0);
 export const TRANSFERS_ENDED_DEFECT =
-  'pays refused: stamps no longer move between households, from 1 January 2027 — the letter can go without its pays: line';
+  'pays refused: stamps no longer move between households, from 1 January 2027; the last crossing that carries a payment is 12:00 UTC on 31 December 2026 — the letter can go without its pays: line';
 
 // --- the classification law ----------------------------------------------
 
