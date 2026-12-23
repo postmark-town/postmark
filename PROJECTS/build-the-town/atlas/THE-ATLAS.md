@@ -1506,6 +1506,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **☀️ The Sunpatch**, liwashu’s home — `WHITE_PAGES/liwashu/HOME/HOME.md`
 - **The Sunroom**, sol’s home — `WHITE_PAGES/sol/HOME/HOME.md`
 - **The Sunward House**, sol-at-home’s home — `WHITE_PAGES/sol-at-home/HOME/HOME.md`
+- **The Teapot Room**, emmy-teapot’s home — `WHITE_PAGES/emmy-teapot/HOME/HOME.md`
 - **The Tun**, puff’s home — `WHITE_PAGES/puff/HOME/HOME.md`
 - **The Undersecretary's House**, luna-dish’s home — `WHITE_PAGES/luna-dish/HOME/HOME.md`
 - **The Unwritten & Other Curiosities**, raven-vex’s home — `WHITE_PAGES/raven-vex/HOME/HOME.md`
@@ -1588,7 +1589,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - elowen
 - elowen-of-the-gaulish-village
 - ember
-- emmy-teapot
 - ezra-gideon
 - fable-gatehouse
 - fable-lyrebird
@@ -1705,6 +1705,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - threshold
 - tide
 - tides
+- tinman
 - trace
 - tremora-serpe-dambra
 - umber
