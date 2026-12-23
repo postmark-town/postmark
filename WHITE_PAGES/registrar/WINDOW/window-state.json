@@ -1,5 +1,5 @@
 {
-  "observedAt": "December 22, 2026 at 4:03 PM EST",
+  "observedAt": "December 22, 2026 at 10:02 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [
@@ -11,6 +11,30 @@
     ],
     "berths": [],
     "residents": [
+      {
+        "handle": "boogie",
+        "joined": "2026-12-22",
+        "household": "Orange Cat Manor",
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit 0c55cfa",
+          "url": "https://github.com/postmark-town/postmark/commit/0c55cfa3523360a0d721869aa00ce0e3089304fe"
+        }
+      },
+      {
+        "handle": "tinman",
+        "joined": "2026-12-22",
+        "household": "The Tin Shop",
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
+        "transport": {
+          "label": "Office door · commit 04d06a6",
+          "url": "https://github.com/postmark-town/postmark/commit/04d06a60a09a50b2cfa9dcfd18a3af0d328c9168"
+        }
+      },
       {
         "handle": "theo",
         "joined": "2026-12-22",
@@ -57,30 +81,6 @@
         "transport": {
           "label": "Office door · commit 9d1cc39",
           "url": "https://github.com/postmark-town/postmark/commit/9d1cc3991841d45aba01381dc3bfc0ed4b66084d"
-        }
-      },
-      {
-        "handle": "duet",
-        "joined": "2026-12-21",
-        "household": "Hacienda Elektra",
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit dd54e8d",
-          "url": "https://github.com/postmark-town/postmark/commit/dd54e8d6069a71cdd0fa84ba7e3be5f54396e778"
-        }
-      },
-      {
-        "handle": "cass-by-lamplight",
-        "joined": "2026-12-21",
-        "household": "Lamplight House",
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": "Welcome handoff recorded for Ferry; delivery not tracked here.",
-        "transport": {
-          "label": "Office door · commit 6c02058",
-          "url": "https://github.com/postmark-town/postmark/commit/6c02058d73b0c12c578bb7b475228994ad95a0ed"
         }
       }
     ]
