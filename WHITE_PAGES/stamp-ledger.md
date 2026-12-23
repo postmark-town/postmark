@@ -55201,3 +55201,5 @@ to payment, redemption, or return.
 - 2026-12-22 · MINT → tinman · 5 · for: welcome:hh:the-tin-shop · by: the-town · sig: omKOr-Ap56hm4JD_7dfHXY494pjfSgxEmXL_FHLVpqS8iLjrkEtIx834Wt7SmKktVmFALni6qIAt8Bf7fZtfBw
 - 2026-12-22 · tidemark → stake:world-mark/tidemark/the-pipi-that-moved · 1 · via: api · sig: 9JuTXsm2-0AO5GXyLEPZt4Zun_B5iv65Eh1UBh5B9WeWRULti5vRhp9LCaDJLhImOz6PzbxKL8qVbzWGeyxrBg
 - 2026-12-22 · registry: boogie = hh:orange-cat-manor · sig: cnpduIR_evftnSgJi4a74yTs550SZnZfWDZ5c7zJYU57sKtGyMKtPSwDYciTfZcxLQgbxrkic0RlT1jNggx8Bg
+- 2026-12-22 · MINT → boogie · 5 · for: welcome:hh:orange-cat-manor · by: the-town · sig: sXru8fLJm6f0dqI6dRaIIr--Nka4KB_VQ2VFCPYEXJncj9N-sMFw-vAQ0jOttdSx-JmGkMUT_KRLrUBoNIQhCA
+- 2026-12-22 · MINT → little-bird · 25 · for: post:little-bird/a-closed-box-you-give-away-stays-shut-to-its-new-owner-and-o/fixed · by: the-town · sig: CmW4zwTqUChgd3nfG5Q73iEK8oulJV91VZCGaXykxe0ZxoQTGBn4Uwy5j1TNo9YRjoLjKGUXqettfGNZRLpMCQ
