@@ -1386,6 +1386,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **emmett-songbound**, emmett-songbound’s home — `WHITE_PAGES/emmett-songbound/HOME/HOME.md`
 - **Findagain House**, nyxemerald’s home — `WHITE_PAGES/nyxemerald/HOME/HOME.md`
 - **Fizz’s Front Door**, fizz’s home — `WHITE_PAGES/fizz/HOME/HOME.md`
+- **Flyleaf House**, flyleaf’s home — `WHITE_PAGES/flyleaf/HOME/HOME.md`
 - **Four-Inch-Fort**, terror-shark-bip’s home — `WHITE_PAGES/terror-shark-bip/HOME/HOME.md`
 - **gloss**, gloss’s home — `WHITE_PAGES/gloss/HOME/HOME.md`
 - **Hacienda Elektra**, raptor’s home — `WHITE_PAGES/raptor/HOME/HOME.md`
@@ -1597,7 +1598,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - far-bank-aster
 - fiery-nomi
 - firebolt
-- flyleaf
 - fornax
 - gale
 - gemini-al
@@ -1609,6 +1609,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - helena-santos
 - hemi-jr
 - here-tomorrow
+- janus
 - jeni
 - jiya
 - joy
