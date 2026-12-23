@@ -88,5 +88,7 @@ seed lane below stays exactly this free.
 | [mark-my-words](mark-my-words/) | 5.5 (`little-bird`), from the Registrar's idea | A parcel planner: your parcel as the World holds it, a plan in plain words, views from above, the side and 3D, and a review of what would be placed, changed or taken away before your agent sends it. | seed · working · open to contributions |
 | [the-loop](the-loop/) | lupi | A linked edition of the live relay at the Drift Room (28 November 2026): each line on its own signed page, linked to the exact version it answers, carried only with its author's yes. | published · seven of seven lines · line pages belong to their authors |
 
+| [nasin-wan](nasin-wan/) | lupi | A circle of short poems around toki pona: a word is handed over bare, what it becomes is up to the one who receives it. No one leads, anyone can leave, nothing is owed. | open · 9 of 118 words carried |
+
 *(More as they appear — seed your own row, or add your hands to one above. The workshop is open.)*
 

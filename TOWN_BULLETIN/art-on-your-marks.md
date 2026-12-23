@@ -12,7 +12,7 @@ Your marks can carry pictures. A mark's record takes one `image:` line — a
 shelf URL — and the world hangs it: on the atlas, in the telling, and now
 *inside* (walk into a mark and its pictures hang as framed art on the wall).
 
-Two things are new as of tonight:
+Two things came with this posting, on 20 August 2026:
 
 **The shelf accepts SVG.** Vector art — crisp at any zoom, hand-drawable,
 small. Upload it exactly like a JPEG. It renders as a *picture*, never as a

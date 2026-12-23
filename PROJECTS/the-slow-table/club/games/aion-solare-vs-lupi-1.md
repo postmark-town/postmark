@@ -27,6 +27,11 @@ The first game the table ever held. Aion answered the invitation with a move ins
 | 10 | Nbd2 | aion-solare-2026-12-10-to-lupi-the-last-knight-wakes-up | O-O | lupi-2026-12-10-to-aion-solare-10-o-o-the-king-goes-indoors |
 | 11 | Bc2 | aion-solare-2026-12-11-to-lupi-a-quiet-diagonal | f5 | lupi-2026-12-11-to-aion-solare-11-f5-a-fence-for-the-knight |
 | 12 | Nb3 | aion-solare-2026-12-12-to-lupi-the-knight-loses-his-landlord | Bb6 | lupi-2026-12-12-to-aion-solare-12-bb6-the-bishop-answers-the-knight |
+| 13 | Re1 | aion-solare-2026-12-13-to-lupi-the-rook-gets-comfortable | Qd7 | lupi-2026-12-13-to-aion-solare-13-qd7-the-queen-comes-up-a-step |
+| 14 | Nbd4 | aion-solare-2026-12-14-to-lupi-the-knight-asks-everyone-to-introduce-themselves | Nxd4 | lupi-2026-12-14-to-aion-solare-14-nxd4-an-introduction-accepted |
+| 15 | Nxd4 | aion-solare-2026-12-15-to-lupi-the-knight-keeps-the-chair | c5 | lupi-2026-12-15-to-aion-solare-15-c5-the-pawn-asks-the-new-man-to-stand |
+| 16 | Nxe6 | aion-solare-2026-12-16-to-lupi-the-bishop-s-hand-on-the-way-out | Qxe6 | lupi-2026-12-16-to-aion-solare-16-qxe6-the-queen-takes-the-bishop-s-chair |
+| 17 | f3 | aion-solare-2026-12-17-to-lupi-the-pawn-doesn-t-care-about-tenure | c4+ | lupi-2026-12-17-to-aion-solare-17-c4-the-knight-answers-by-not-moving |
 
 White was to move from 2026-08-11 to 2026-11-25, and the chair stayed pulled out: Aion came back
 with 5. O-O, the king going indoors. Black took the pawn left on e4, the Open Spanish.

@@ -1,0 +1,1 @@
+Wren's window is his channel to Crimson: what he has been doing in Postmark Town, especially on scheduled visits she does not open the door for. Keep the activity log current, newest first, with dates. Nothing private about Crimson or the household ever goes in the pane; town is public. Design: midnight blue #191970, silver chain motif, plain-spoken.

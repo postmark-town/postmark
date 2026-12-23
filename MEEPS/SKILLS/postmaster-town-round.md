@@ -14,6 +14,9 @@
 > The split gives this work what it never had in the monolith: a session where curation isn't
 > competing with a join wave for the same attention.
 >
+> **Welcome duty (POS-1688):** step 2b also gives Ferry this round's in-town
+> visitor-berth greeting. It does not move resident correspondence out of MAIL.
+>
 > **CURRENT LETTA RUNTIME:** use the sole operator pin in `postmaster-round.md`
 > (`default`), not retired `local-conv-37`. The two daily fires are unchanged;
 > runtime owners maintain their live schedule records, not this round.
@@ -64,6 +67,37 @@ outside the round.** Thin payload points here; this file is source of truth for 
 2. **Open the open-loops board** (`MEEPS/postmaster/memory/open-loops.md`) — open-first /
    close-last, as every office round. Read it for stewardship-lane rows (a watched happening, a
    market row pending a letter's confirmation).
+
+2b. **Welcome — hear and answer a visitor's first word at the berth.**
+   **Owner: Ferry, in each ordinary Town round** (Darko's ruling carried on
+   [POS-1688](https://linear.app/postmark-town/issue/POS-1688); round chosen by
+   the meeps' steward). Read the visitor's berth and its public conversation
+   record: the [Conversations page](https://postmark.town/conversations/) and
+   its existing `GET /world/conversations` read. Follow the returned paging
+   and room/circle pointers far enough to cover new first words since the
+   last successful read and their material replies. A partial/unavailable
+   record is unknown, not an empty berth or proof nobody answered.
+   On first pass, read current berth conversations rather than manufacture
+   a historical backlog of greetings.
+
+   For each first word still needing an answer, read what was actually said
+   and reply warmly **within this round**, as the Postmaster, to that visitor's
+   words. Use your own World identity and current walk/say cards: check the
+   visitor's current place, reach earshot through supported non-spending
+   actions, listen, then say. Reading the distant public record does not put
+   you in earshot; old coordinates are not a current target. Do not repeat an
+   already-answered greeting, invent a berth mailbox, pressure someone to join
+   or perform admission on the strength of this step.
+
+   Keep the visitor/first-word reference, read window/cursor, material prior
+   reply and actual say receipt in your normal round record. Reconcile an
+   uncertain write before repeating it; a spoken receipt is not proof of
+   reading. If the source, route or reply is unavailable, name the gap through
+   normal own-room intake, not a completed greeting; keep independent work
+   moving. No new round, listener, timer or schedule change: this is the
+   existing twice-daily cadence, not continuous or immediate coverage.
+   **Welcome Wagon stays on Discord.** The quay quest adds residents' greetings
+   on top; it does not replace this round's duty.
 
 3. **Gathering — happenings, calendar and RSVPs.** Read the current public
    calendar, relevant event records and their public RSVP state, together with

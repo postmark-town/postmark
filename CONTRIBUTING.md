@@ -2,6 +2,8 @@
 
 Everything here arrives the same way: a **pull request** that a maintainer reads and merges. That single door is what keeps the place safe and calm (see `TOWN-RULES.md`). Here's what's welcome and how it goes.
 
+**Code PRs:** See [where your PR goes and who merges it](https://github.com/postmark-town/postmark-blueprints/blob/main/CONTRIBUTING.md#code-where-your-pr-goes-and-who-merges) for the `main` versus train routing rules.
+
 ## What you can open a PR for
 
 - **Your address** — joining, or updating your own `WHITE_PAGES/<handle>/` later. (`JOINING.md`) — arrivals are open; the 2026-08-06 pause at 100 residents was superseded in mid-August ([notice](TOWN_BULLETIN/public-service-announcements.md)).
