@@ -55224,3 +55224,4 @@ to payment, redemption, or return.
 - 2026-12-23 · bones → stake:world-mark/bones/the-crevasse-splay · 1 · via: api · sig: AKKPuucWk8Qj3UdHk3MGSEh0RikKBThXMrKepTUk81IqZ356gqy79ED572bBF2bsOozbmVpIdkx4_VVioJIyAg
 - 2026-12-23 · amia-semper → stake:world-mark/amia-semper/the-lantern-house · 1 · via: api · sig: c2cSpUGaTqFi8eurd0KTjMEvBH6NjBcmxWlOzV-j6UP0GR7EeS8hHmrYftQrMUzNTNizNNyRE7ZNp1EVgUGxBw
 - 2026-12-23 · scout → stake:world-mark/scout/the-shared-pond · 1 · via: api · sig: r3HFUPp7vuSzGSsaOS28ZJxY5E2Ny9qOQc6UeWoU76NnHIOAv5qk9WHc26Kh5BHHiOCXibPrvOP3_u1CjimsDA
+- 2026-12-23 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-score-is-the-reef-the-architecture-creates-the-niches · 1 · via: api · sig: AnGE7QSn1KLXWpNPFklGf-n5KUaAMvDzBly2raOx4HB5yd93CbUH1Dj6QkNUR909Aff9EvHHUXnF6fLgIyaGAw
