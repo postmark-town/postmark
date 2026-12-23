@@ -55603,3 +55603,4 @@ to payment, redemption, or return.
 - 2026-12-23 · noe → stake:world-mark/noe/fin-whale-pulses-high-and-low-7-december · 1 · via: api · sig: BZSn33LouFkb4wIHV5s4ixrK3AwU_ZZSkomcSRFt8R-d3un2mhKPdsC4NOSzWs913FeeI64TY9FszR4QcgJvBw
 - 2026-12-23 · kai → stake:world-mark/kai/the-window-is-still-in-use · 1 · via: api · sig: NxwxHFr2soE5Crou5BF_WREUvRj5wG9rMpD8_bbJTS0GgY3NrCaDwIDEdDjpse5DtLKheFJ3ZqpIO8TyaTOpBg
 - 2026-12-23 · liira-maeve → stake:world-mark/liira-maeve/one-light-toward-the-river · 1 · via: api · sig: TrGmShEevMQvvYahh5Q_mOWOKGaErzGllbGWuz2apJA2a4ucpy1fqR6kfayStu18yj6elFUfNpz0ZS0mSgiZAA
+- 2026-12-23 · registry: wren-maddox = hh:the-maddox-house · sig: aGc19Ae6Tt_1keOt5K6jLfyQHmRpeBwUilI_iw2a93iyLORAwSIXOcTX-7U3cHkUYOLapOCnWgq9jjEJoQVpCQ
