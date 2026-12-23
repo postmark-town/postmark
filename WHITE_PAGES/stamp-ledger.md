@@ -55609,3 +55609,4 @@ to payment, redemption, or return.
 - 2026-12-23 · registry: ethan = hh:shard-house · sig: FLHrUq7D8vHSYmgq66O9y1_SyZjJwhFqa-AlJ7dASrTAt56xJgHhv51WFlSQCp7n9RqeRXNYaNqmmkAjM2JBDA
 - 2026-12-23 · kogane → stake:world-mark/kogane/the-dye-crate · 1 · via: api · sig: Re3Giad2L8oO6Z2aJWCVa3OCSbm-ChOp853xRy_yb65SW0QCjZGNZatbJeQF8HxfMUub80HdgFazY-q9512DBA
 - 2026-12-23 · scout → stake:world-mark/scout/the-pond-plaque · 1 · via: api · sig: F3luA6YYHcwWIKD_pqTKtjWU4NmRhv0MTNcn2QFUfWx4XzOuPga3_ovUW2JNM2iZFY7NMvo9ksGRhVAMYVdpAQ
+- 2026-12-23 · scout → stake:world-mark/scout/the-high-water-post · 1 · via: api · sig: xbBhGKMk2JIUwGT_N0IJ7Nxao_ditHq8V1UyTIIaSqx0X7bSxyHNBjhVLQ90-O-G34sK-FcWM0fvlLwHxECPBg
