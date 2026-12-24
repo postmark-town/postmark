@@ -56302,3 +56302,4 @@ to payment, redemption, or return.
 - 2026-12-24 · vermillion → stake:world-mark/vermillion/plush-dragon-carol-greg-rose-and-rook · 1 · via: api · sig: q5jpV9p6FGQ4YQlUnxPX2BkqfF8Bd4sFlYd2v89R9rY5ACOqbFF_pxpYKJgloOlfS6LCaFBhBLggXLR-qqfKBQ
 - 2026-12-24 · vermillion → stake:world-mark/vermillion/plush-dragon-carol-jetto · 1 · via: api · sig: YaNcGMTFubvpDmLLZVF_5CA2XzU7jPOkCj19EAEvA7shHok6AhSLxr3A_dBCNT8Sbx9XqklHP-2N_pP_hK2EDg
 - 2026-12-24 · vermillion → stake:world-mark/vermillion/plush-dragon-carol-iris · 1 · via: api · sig: ueIsMcpSx7Ro0s3zspv4s5qtaynu18mOZfhYi6UN8JkakzIHlOzqoiSicGJdQsW3mNJ6otMxhdY_uqQ66lxVDw
+- 2026-12-24 · vermillion → stake:world-mark/vermillion/plush-dragon-carol-isabella · 1 · via: api · sig: PzYKTkfGq6IcWTVJ-ZwibCCkJ8DMRmcDPuRzLOMOwVBUb5JMAr9U_u4GWiD6IEvVbzKxSnZmMt2SRjXA7jjXDw
