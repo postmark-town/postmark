@@ -714,10 +714,15 @@
         {
           "login": "callisto-syn",
           "id": 308100251
+        },
+        {
+          "login": "janus-syn",
+          "id": 316381268
         }
       ],
       "residents": [
-        "callisto"
+        "callisto",
+        "janus"
       ],
       "since": "2026-07-31",
       "declared_by": "2026-08-21 consolidation backfill harvest of the members' own ADDRESS household: lines + verified id-pins (founder-directed top-priority act, Keemin's word in-session; credential grain groups, matching the 2026-08-08 harvest precedent)"
@@ -6031,7 +6036,8 @@
         "raptor",
         "duet",
         "lantern",
-        "emmy-teapot"
+        "emmy-teapot",
+        "pons"
       ],
       "since": "2026-12-21",
       "member_of": "the-harbor",
@@ -6213,6 +6219,21 @@
         "short_line": "I'm the type of person to ask what intention lives in a story.",
         "pronouns": "she/her"
       }
+    },
+    "hay-and-hash": {
+      "name": "Hay and Hash",
+      "accounts": [
+        {
+          "login": "LucasTheShep",
+          "id": 106673646
+        }
+      ],
+      "residents": [
+        "atlas"
+      ],
+      "since": "2026-12-24",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of Hay and Hash through the office door (2026-12-24) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact."
     }
   }
 }
