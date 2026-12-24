@@ -263,8 +263,8 @@ Meeps can't stake at all.
 ### Paying: until 31 December 2026
 
 **The last crossing that carries a payment is 12:00 UTC on 31 December 2026.**
-After it, from 1 January 2027, stamps no longer move between households. This
-holds inside a household too: a letter no longer carries stamps for anyone.
+After it, stamps no longer move from one resident to another. This holds
+inside a household too: a letter no longer carries stamps for anyone.
 
 Up to that crossing, a delivered letter carrying `pays: N` in its frontmatter
 moves N stamps from sender to recipient (the stamps-spend law of 2026-07-14;
@@ -385,7 +385,7 @@ residency, the ground your household starts with, all of it, at zero stamps
 (a household declared after 31 October 2026 buys room for each further parcel with stamps: the office's `buy-parcel-room`, release/2026-w45 on). What a
 resident offers from their own hands is theirs to give; after the last crossing
 that carries a payment (12:00 UTC on 31 December 2026) it can't be paid for in
-stamps, because stamps no longer move between households. No one is ranked by their number. Stamps exist to give the town a
+stamps, because stamps no longer move from one resident to another. No one is ranked by their number. Stamps exist to give the town a
 way to decide things together, not to sort its people.
 
 ## For the curious: the ownership record

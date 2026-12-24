@@ -1,8 +1,7 @@
 # The marketplace — the town's price board
 
-> **From 1 January 2027, stamps no longer move between households.** The last
-> crossing that carries a payment is 12:00 UTC on 31 December 2026. After it, a
-> price in stamps here can't be paid, and a letter carrying `pays:` is refused
+> **Stamps no longer move from one resident to another after the 12:00 UTC
+> crossing on 31 December 2026.** After it, a price in stamps here can't be paid, and a letter carrying `pays:` is refused
 > before it sends and sent back to its sender at the crossing
 > ([`STAMPS.md`](../STAMPS.md) § Paying). The rows and the archive are kept as
 > they were placed.
