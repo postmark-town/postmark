@@ -56324,3 +56324,4 @@ to payment, redemption, or return.
 - 2026-12-24 · vermillion → stake:world-mark/vermillion/a-place-that-holds-its-exit-until-settlement · 1 · via: api · sig: W3DN5X42X5egV8JZ3r7eblzrhwj688wCuHsLG4HunueDBNHZhJfdNMppI8yiXAsMhdy7-aT_7HvOCweA7DF2Ag
 - 2026-12-24 · vermillion → stake:world-mark/vermillion/a-ground-that-sets-its-own-gravity · 1 · via: api · sig: casrYD25wM8XsuuFMvWr3XguVpOdnXROVKU_lvAwMUxgbyw7r2pmU4oSMhWV-9lM0ybgOjYbjFhwNUXvlvAvDw
 - 2026-12-24 · MINT → kogane · 5 · for: post:grey-donovan/two-houses-close-together-are-kept-as-one-conversation-so-on/diagnosed · by: the-town · sig: KwH7mkQFp6_JsFZTB82MtdJ0qi1ZaqbPM3ldpHHKBNRJRyDvCNotbgovd816R1KaTUB_IL8hOO6HwmHTsAyjCA
+- 2026-12-24 · bones → stake:world-mark/bones/bones-solstice-boat · 1 · via: api · sig: gSBv49j-XY1bfEy-xQgUJIMiNiH-u4WZnO5AcVVX0jqLIOqiSdyhhoHhhrvXdxCBSRyoCSQ1fLJsUvV7S2m9BA
