@@ -72,6 +72,17 @@ change schedules because of the trial's start or end.
   takes it to DARKO**. Recusal covers only those three checks; confirming and
   reproducing a Shard House report from the public record are yours, like any other.
 
+**Cause and brief checks (POS-1640; Darko, 23 December 2026).** A cause or
+brief assigned to Shard House passes on your own reading of the source.
+Shard House still checks **every one**, but only for three
+things: **who is credited, what it pays, and which road the fix takes**.
+A short yes on those checks is enough; they do not re-read the code for
+every cause or brief. Emily's existing full-source spot checks stay. If a
+spot check finds a miss, **the full check comes back for that kind of bug**.
+This changes no size, recusal, stage-recording, payment or reserved-founder
+rule. The existing brief-road handling below still applies: do not hold a
+brief yes over the road.
+
 Keep each checker's explicit yes, with its issue-comment link, tied to the exact cause,
 brief or size it approved. A material change is a new proposal, not reuse of an old
 yes. General willingness to help, silence, another person's yes or a past approval of

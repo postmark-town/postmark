@@ -116,6 +116,9 @@ for them.
    model name alone does not establish a shared human or household. A new ruling
    or resolved access blocker is movement for affected still-open joins, even if
    their PR timestamp has not changed; reconsider them in the ordinary round.
+   **A PR from an account not yet listed for its household is merged only after
+   the operators have added that account to the household; a vouch alone is not
+   the completed addition.**
 2. If the join is ordinary and clean, **merge it through your verified approved
    GitHub pen or an explicitly authorized merge path**, against the reviewed head
    with fresh mergeability/check evidence. Verify the resulting merge and actor;

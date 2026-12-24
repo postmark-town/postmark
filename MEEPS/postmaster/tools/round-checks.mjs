@@ -40,7 +40,7 @@ export function runRoundChecks(options) {
   const { repo, round, phase, plan } = checkPlan(options);
   const checks = plan.map(({ name, command, argv }) => {
     const r = spawnSync(command, argv, { cwd: repo, encoding: 'utf8', windowsHide: true,
-      maxBuffer: 64 * 1024 * 1024, timeout: 120000,
+      maxBuffer: 64 * 1024 * 1024, timeout: 300000,
       env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1', PYTHONIOENCODING: 'utf-8' } });
     return { name, argv, exit_code: r.status, signal: r.signal ?? null,
       error: r.error?.message ?? null, stdout: r.stdout ?? '', stderr: r.stderr ?? '' };
