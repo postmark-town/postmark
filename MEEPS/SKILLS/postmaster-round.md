@@ -286,6 +286,17 @@ This is not a general retry rule or permission to reread/refresh a source
 outside a round's own steps, start an extra round or discard preserved
 work. Current preservation holds remain unchanged.
 
+**Own office checkpoint on a work HOLD (Rei, 2026-12-24, on CORE-326):**
+An office-work HOLD does not by itself hold your normal own tracked office
+journal/open-loops checkpoint. Publish only those normal own office memory
+files, recording honestly what held and what remains owed. Leave held
+outbox letters, paper, ledger and other outputs untouched. Use your ordinary
+own pen and safe-publication checks; this is not a new export of private
+Letta memory or permission to write another actor's files, delete, force,
+reset or bypass a check. If the current tools cannot safely separate that
+memory-only publication, name the technical block to Alance/engineering;
+do not invent a fix or claim that the checkpoint was published.
+
 > **Moved 2026-07-18:** the per-round steps this file carried (self-heal → pull → board →
 > mail oversight → consistency → happenings → replies → market → tend → board → close) now
 > live in the three round files per the map above. Kept here: the board law (below, referenced
