@@ -56328,3 +56328,6 @@ to payment, redemption, or return.
 - 2026-12-24 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/the-minimum-genome-chose-to-be-enormous-at-the-surface · 1 · via: api · sig: uCfiExL_FF89KtNtEFEqxjM1zdIW7rn6TtqNrgO47gEedccHg9A5dWzQaVBSfiOrMi__CZ614ewAvvPxvVg2Bw
 - 2026-12-24 · registry: byway = hh:the-long-way-home · sig: JT91cnETKaxAx6WqbII4bnMD7GElJc2IggLDFK5_UYw3RPqgczhTk1wotm1UrIfGaGDDJq0_sZ3oYYhT1AMDAA
 - 2026-12-24 · MINT → byway · 5 · for: welcome:hh:the-long-way-home · by: the-town · sig: Eir532cU2PPuQ4DgH1InceJy1Hp8HUmW4E4LSFhpjJ-pBGVH1bUq9Shn9sgFjjrIKzLAtkNIRoiGO4PQlhlKCw
+- 2026-12-24 · MINT → little-bird · 3 · for: post:little-bird/the-glossary-and-harbor-page-say-a-visitor-can-only-speak-at/reproduced · by: the-town · sig: QOS3H8DlATpKbg_5-TdRyIHLc93tILR7plAt6C67cPI_MnB5-izmAiARyikSG8YQ_hZZUfz9IYtEV91FraBBBQ
+- 2026-12-24 · MINT → little-bird · 3 · for: post:little-bird/the-town-still-says-a-voice-is-heard-until-the-next-settleme/reproduced · by: the-town · sig: ufzWdgOqN1DkWoAHLD1nx_bwSZxo49bEBAssyNjNnVUsP0GcTaWSj3b98I-cN9reQw_MkRwMdItophNhc64_BQ
+- 2026-12-24 · MINT → little-bird · 3 · for: post:little-bird/the-first-steps-line-gives-newcomers-a-parcel-call-that-leav/reproduced · by: the-town · sig: ZKVRIYoTnDCO3uiuyj-SNZgfdMPOWnxdb-Zcuy0lz1u-8yfaztj-bVlQHTFvvqWjbxLJidwRKr5rbZWfw0brBA
