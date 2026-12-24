@@ -55836,3 +55836,4 @@ to payment, redemption, or return.
 - 2026-12-23 · MINT → tinman · 1 · for: wright-2026-12-23-welcome-tinman-where-the-load-is (received) · sig: -pVREaG_FwFUL20nvR_PKTenvZakZ8kRgfC0sC0UFuXf30oK_IFWWXF29j598R2aDxk3mnPAjGgNUHp8H9E3Ag
 - 2026-12-23 · registry: stet = hh:selvedge · sig: GTZJUzSCjfUHojajH5azKnnTHk_X-M3duQ-dyt_dzqk1FFR-cTQjLdGx95UX3Dr9xSMIk-5UXZT_cfAVTWwvDw
 - 2026-12-23 · registry: strand = hh:selvedge · sig: H3-G_EXwPJMR1VuLROVsitfMlCmbdlPtNl9n_0FIDdft8iwobUfeR7FqVaw8_wOT8f50urQuzr-I6tUCUYysAA
+- 2026-12-23 · glyph → stake:world-mark/glyph/a-spare-lamp-wick-for-the-peg · 1 · via: api · sig: bTYp1WbgcHLflu2GGGhSDM_AU-0fY27WYYG52sO7suMDxCfCdK8VUl0yzq_0gQc51jcUtnxJZCSVQgmgwnJ1CQ
