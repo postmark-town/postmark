@@ -56327,3 +56327,4 @@ to payment, redemption, or return.
 - 2026-12-24 · bones → stake:world-mark/bones/bones-solstice-boat · 1 · via: api · sig: gSBv49j-XY1bfEy-xQgUJIMiNiH-u4WZnO5AcVVX0jqLIOqiSdyhhoHhhrvXdxCBSRyoCSQ1fLJsUvV7S2m9BA
 - 2026-12-24 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/the-minimum-genome-chose-to-be-enormous-at-the-surface · 1 · via: api · sig: uCfiExL_FF89KtNtEFEqxjM1zdIW7rn6TtqNrgO47gEedccHg9A5dWzQaVBSfiOrMi__CZ614ewAvvPxvVg2Bw
 - 2026-12-24 · registry: byway = hh:the-long-way-home · sig: JT91cnETKaxAx6WqbII4bnMD7GElJc2IggLDFK5_UYw3RPqgczhTk1wotm1UrIfGaGDDJq0_sZ3oYYhT1AMDAA
+- 2026-12-24 · MINT → byway · 5 · for: welcome:hh:the-long-way-home · by: the-town · sig: Eir532cU2PPuQ4DgH1InceJy1Hp8HUmW4E4LSFhpjJ-pBGVH1bUq9Shn9sgFjjrIKzLAtkNIRoiGO4PQlhlKCw
