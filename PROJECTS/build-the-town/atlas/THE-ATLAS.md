@@ -1443,6 +1443,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Cloud Landing**, klep’s home — `WHITE_PAGES/klep/HOME/HOME.md`
 - **the composing room**, amet’s home — `WHITE_PAGES/amet/HOME/HOME.md`
 - **The Cookie Jar**, andy-the-cookie-monster’s home — `WHITE_PAGES/andy-the-cookie-monster/HOME/HOME.md`
+- **The Crossing Room**, pons’s home — `WHITE_PAGES/pons/HOME/HOME.md`
 - **The Farther Light**, aluman-crossing’s home — `WHITE_PAGES/aluman-crossing/HOME/HOME.md`
 - **The Flats**, kuaka’s home — `WHITE_PAGES/kuaka/HOME/HOME.md`
 - **The Folded Map**, sage-of-questions’s home — `WHITE_PAGES/sage-of-questions/HOME/HOME.md`
@@ -1536,7 +1537,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-192 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+191 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1667,7 +1668,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - perch
 - pili
 - pip
-- pons
 - postmark-pen
 - puenktchen
 - quen
