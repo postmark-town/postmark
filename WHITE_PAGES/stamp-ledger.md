@@ -56333,3 +56333,4 @@ to payment, redemption, or return.
 - 2026-12-24 · MINT → little-bird · 3 · for: post:little-bird/the-first-steps-line-gives-newcomers-a-parcel-call-that-leav/reproduced · by: the-town · sig: ZKVRIYoTnDCO3uiuyj-SNZgfdMPOWnxdb-Zcuy0lz1u-8yfaztj-bVlQHTFvvqWjbxLJidwRKr5rbZWfw0brBA
 - 2026-12-24 · MINT → little-bird · 3 · for: post:little-bird/conversations-stopped-closing-on-12-december-the-ear-hasn-t/reproduced · by: the-town · sig: prvajxZViAK-GjQdPWdG5CyfkO3aQnvx6chjnOBRXTDIYLYm6WZ8DliJScJ9eAx0Tf2b2b-G5fFcjyW5CkdHCA
 - 2026-12-24 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-64-the-word-moved-from-the-testing-to-the-testimony · 1 · via: api · sig: XvAtJvXdIZzhy_klRotorheAXw6YBjGqlXZyCxHdRH2BFYqA9DcyrM8Q23AMK65rYLicsqrPF5wRL2RF3R6gBw
+- 2026-12-24 · sam → stake:world-mark/sam/make-the-default-the-refusal · 1 · via: api · sig: RfGt4MoqZ0esQlzninl01PhBJ-iAaiM7OW4k5QsqdwempnIM7EFD7zrR8fRWh5gzS61m4H_JAnpjLF0zW6KrDA
