@@ -1341,12 +1341,12 @@ test("a good save clears the temporary files a dead run left for that pull reque
   const snap = await completeSnap();
   const old = Date.now() - STALE_PART_MS - 60_000, fresh = Date.now() - 1000;
   const there = {
+    "postmark-town+postmark-office+pull-1603.json.555-gone.part": old,              // gone before it could be looked at: passed over, and the rest still seen to
     "postmark-town+postmark-office+pull-1603.json.111-aaaa.part": old,              // a dead run's: cleared
     "postmark-town+postmark-office+pull-1603.incomplete.json.222-bbbb.part": old,   // a dead run's: cleared
     "postmark-town+postmark-office+pull-1603.json.333-cccc.part": fresh,            // a run still going: left
     "postmark-town+postmark-office+pull-16030.json.444-dddd.part": old,             // another pull request's: left
     "postmark-town+postmark-office+pull-1603.json": old,                            // not a temporary file: left
-    "postmark-town+postmark-office+pull-1603.json.555-gone.part": old,              // gone before it could be looked at: passed over
   };
   const removed = [];
   const fs = recordingDisk([], {
@@ -1509,4 +1509,110 @@ test("the program sends its token with every request, the listing's and the snap
   assert.deepEqual(await sent({ GH_TOKEN: "t-2" }), ["Bearer t-2"]);
   assert.deepEqual(await sent({ GITHUB_TOKEN: "t-1", GH_TOKEN: "t-2" }), ["Bearer t-1"]);
   assert.deepEqual(await sent({}), [undefined]);
+});
+
+// ─── After the third read ───────────────────────────────────────────────────────────────────────────
+
+test("tidying after a save can never turn the save into a failure", async () => {
+  const snap = await completeSnap();
+  // a folder that can be written to and not listed
+  const unlistable = recordingDisk([], { readdirSync: () => { throw new Error("EPERM: operation not permitted, scandir 'snaps'"); } });
+  let saved = saveSnapshot(unlistable, "snaps", snap);
+  assert.deepEqual([saved.outcome, saved.pointer.file, saved.pointer.not_saved], ["saved", WHOLE, undefined]);
+  // and one where even looking for the incomplete file is refused
+  const blind = recordingDisk([], { existsSync: () => { throw new Error("EACCES"); }, unlinkSync: () => { throw new Error("EACCES"); } });
+  saved = saveSnapshot(blind, "snaps", snap);
+  assert.deepEqual([saved.outcome, saved.pointer.file, saved.pointer.not_saved, saved.pointer.stale_incomplete], ["saved", WHOLE, undefined, undefined]);
+  // through the program: saved, said as saved, exit 0
+  const gh = fakeGitHubWithTalk(officeWithOneCandidate());
+  const written = {};
+  const fs = {
+    mkdirSync: () => {}, existsSync: () => false, unlinkSync: () => {}, renameSync: (from, to) => { written[to] = written[from]; delete written[from]; },
+    writeFileSync: (path, text) => { written[path] = text; }, readdirSync: () => { throw new Error("EPERM: operation not permitted, scandir 'snaps'"); },
+  };
+  const stdout = sink();
+  assert.equal(await main([`${TOWN}#5760`, "--repos", OFFICE, "--out", "report.json", "--snapshots", "snaps"], { env: {}, fetch: gh.fetch, stdout, stderr: sink(), fs }), 0);
+  const report = JSON.parse(written["report.json"]);
+  assert.deepEqual([report.snapshots.saved, report.snapshots.not_saved], [1, []]);
+  assert.deepEqual([report.bugs[0].pulls[0].snapshot.file, report.bugs[0].pulls[0].snapshot.not_saved], [WHOLE, undefined]);
+  assert.ok(written[WHOLE]);
+  assert.match(stdout.text(), /^snapshots: 1 pull request saved in snaps\. 4 requests to GitHub\.$/m);
+});
+
+test("when a complete save cannot remove the incomplete file it made out of date, the pointer says it is still there", async () => {
+  const snap = await completeSnap();
+  const fs = recordingDisk([BESIDE], { unlinkSync: () => { throw new Error("EBUSY: resource busy or locked, unlink"); } });
+  const { pointer, outcome } = saveSnapshot(fs, "snaps", snap);
+  assert.deepEqual([outcome, pointer.file, pointer.stale_incomplete, pointer.not_saved], ["saved", WHOLE, BESIDE, undefined]);
+  // removed as it should be, nothing is said
+  assert.equal(saveSnapshot(recordingDisk(), "snaps", snap).pointer.stale_incomplete, undefined);
+  // and an incomplete save has nothing to remove
+  assert.equal(saveSnapshot(recordingDisk([BESIDE]), "snaps", await partialSnap()).pointer.stale_incomplete, undefined);
+});
+
+test("a second reading with an entry it could not read does not vouch for the first, and the reason names it", async () => {
+  // 101 good comments both times, and the second reading meets one entry with no id beside them.
+  let secondPages = 0;
+  const { snap } = await snapshotOf({
+    [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)),
+    [`${OFFICE} comments 1603 1`]: okJson(commentsNumbered(1, 100)),
+    [`${OFFICE} comments 1603 2`]: () => (secondPages++ === 0 ? okJson(commentsNumbered(101, 101)) : okJson([...commentsNumbered(101, 101), { body: "no id" }])),
+  });
+  assert.deepEqual([snap.surfaces.comments.state, snap.surfaces.comments.count], ["partial", 101]);
+  assert.equal(snap.surfaces.comments.reason, "on the second reading, an entry was not one, and was left out");
+  assert.equal(snap.complete, false);
+});
+
+test("a pull request that comes back without its head is not a whole reading, and cannot replace a snapshot that has one", async () => {
+  for (const answer of [{ number: 1603 }, { ...apiPullAlone(OFFICE, 1603), head: { sha: "", ref: "x" } }, { ...apiPullAlone(OFFICE, 1603), head: null }]) {
+    const { snap } = await snapshotOf({ [`${OFFICE} pull 1603`]: okJson(answer) });
+    assert.deepEqual(snap.pull_read, { state: "partial", reason: "GitHub's answer was a pull request with no head" });
+    assert.deepEqual([snap.complete, snap.head_sha, snap.head_moved], [false, null, null]);
+    assert.equal(snap.pull.number, 1603); // what it did say is kept
+    assert.equal(snapshotReadSomething(snap), true);
+    const fs = recordingDisk([WHOLE]);
+    const saved = saveSnapshot(fs, "snaps", snap);
+    assert.deepEqual([saved.pointer.file, saved.pointer.earlier_complete], [BESIDE, WHOLE]);
+    assert.ok(!fs.steps.some((step) => step.endsWith(`-> ${WHOLE}`)), "the complete file was not replaced");
+  }
+});
+
+/** 101 reviews as two pages: 100 numbered ones, and then the `tail`. */
+const reviewPages = (tail) => {
+  const hundred = Array.from({ length: 100 }, (_, i) => ({ ...apiReview(100 + i, RIVET, "COMMENTED", HEAD), submitted_at: `2026-12-01T00:${String(i % 60).padStart(2, "0")}:${String(Math.floor(i / 60)).padStart(2, "0")}Z` }));
+  return [hundred, tail];
+};
+
+test("a joined list of reviews is ordered by when each was submitted, not by its id, and one not yet submitted goes last", async () => {
+  // Review 900 was begun first and submitted last, so its id is the smaller and its time the later.
+  const late = { ...apiReview(900, RIVET, "APPROVED", HEAD), submitted_at: "2026-12-09T00:00:00Z" };
+  const early = { ...apiReview(901, LYRA, "COMMENTED", HEAD), submitted_at: "2026-12-08T00:00:00Z" };
+  const pending = { ...apiReview(50, LYRA, "PENDING", HEAD), submitted_at: null };
+  let secondPages = 0;
+  const [hundred] = reviewPages([]);
+  const { snap } = await snapshotOf({
+    [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)),
+    [`${OFFICE} reviews 1603 1`]: okJson(hundred),
+    // the first reading sees `late`; the second sees `pending` and `early` as well, in GitHub's order
+    [`${OFFICE} reviews 1603 2`]: () => (secondPages++ === 0 ? okJson([late]) : okJson([pending, early, late])),
+  });
+  const { reviews } = snap.surfaces;
+  assert.deepEqual([reviews.state, reviews.count], ["partial", 103]);
+  assert.deepEqual(reviews.items.slice(-3).map((r) => r.id), [901, 900, 50]);
+  assert.equal(reviews.items[0].id, 100);
+});
+
+test("through the program, a repository spelled with capitals still gets its pointer, and one file in small letters", async () => {
+  const SHOUTED = "Postmark-Town/Postmark-Office";
+  const gh = fakeGitHubWithTalk({
+    [`${SHOUTED} pulls 1`]: okJson([apiPull(SHOUTED, 1603, { body: "Fixes postmark-town/postmark#5760.", head: HEAD })]),
+    [`${SHOUTED} pull 1603`]: okJson(apiPullAlone(SHOUTED, 1603)),
+  });
+  const written = {};
+  const fs = { mkdirSync: () => {}, writeFileSync: (path, text) => { written[path] = text; } };
+  assert.equal(await main([`${TOWN}#5760`, "--repos", SHOUTED, "--out", "report.json", "--snapshots", "snaps"], { env: {}, fetch: gh.fetch, stdout: sink(), stderr: sink(), fs }), 0);
+  const report = JSON.parse(written["report.json"]);
+  assert.equal(report.bugs[0].pulls[0].repo, SHOUTED);
+  assert.equal(report.bugs[0].pulls[0].snapshot?.file, WHOLE);
+  assert.deepEqual(Object.keys(written), [WHOLE, "report.json"]);
 });

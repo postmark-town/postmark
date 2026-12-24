@@ -652,17 +652,32 @@ async function readSurface(door, base, shape) {
   if (first.whole && first.pages > 1) {
     const again = await listSurfaceOnce(door, base);
     const later = again.items.map(shape);
-    const same = again.whole && later.length === items.length && later.every((item, i) => JSON.stringify(item) === JSON.stringify(items[i]));
-    if (!same) {
+    const alike = later.length === items.length && later.every((item, i) => JSON.stringify(item) === JSON.stringify(items[i]));
+    // A second reading only vouches for the first when it had no trouble of its own, which a reading that
+    // did not reach the end always has, and the two say the same.
+    if (!(again.reasons.length === 0 && alike)) {
       // The later reading's copy of an entry wins, and nothing either reading saw is dropped.
       const joined = new Map(items.map((item) => [item.id, item]));
       for (const item of later) joined.set(item.id, item);
-      const when = (item) => item.created_at ?? item.submitted_at ?? "";
-      items = [...joined.values()].sort((a, b) => (when(a) < when(b) ? -1 : when(a) > when(b) ? 1 : a.id - b.id));
-      // the reason is what makes the surface partial
-      reasons.push(again.whole
-        ? "the list changed while it was being read; it was read twice and both readings are kept, the later one where they differ"
-        : `it was read a second time to check the first, and that reading did not finish (${again.reasons.join("; ")})`);
+      // Oldest first, by the time each entry carries, and by id where two carry the same. An entry with
+      // no time at all (a review not yet submitted) goes after every entry that has one.
+      const when = (item) => item.created_at ?? item.submitted_at ?? null;
+      items = [...joined.values()].sort((a, b) => {
+        const x = when(a), y = when(b);
+        if (x === y) return a.id - b.id;
+        if (x === null) return 1;
+        if (y === null) return -1;
+        return x < y ? -1 : 1;
+      });
+      // Each reason here is what makes the surface partial.
+      if (!again.whole) {
+        reasons.push(`it was read a second time to check the first, and that reading did not finish (${again.reasons.join("; ")})`);
+      } else {
+        if (!alike) reasons.push("the list changed while it was being read; it was read twice and both readings are kept, the later one where they differ");
+        for (const reason of again.reasons) {
+          if (!reasons.includes(reason)) reasons.push(`on the second reading, ${reason}`);
+        }
+      }
     }
   }
   const state = first.whole && reasons.length === 0 ? "complete" : first.pages > 0 ? "partial" : "failed";
@@ -684,8 +699,9 @@ async function readSurface(door, base, shape) {
  * stood still, so it costs two requests for each hundred entries: seven in all for 101 comments.
  *
  * `head_moved` says whether the head changed between the listing and this read: true, false, or null when
- * one of the two is not known. `complete` is true only when the pull request and all three surfaces were
- * read whole.
+ * one of the two is not known. `pull_read.state` is "complete", "partial" when the pull request came back
+ * without its head, "failed" or "unread". `complete` is true only when the pull request and all three
+ * surfaces were read whole.
  */
 export async function snapshotPull(candidate, { fetch: fetchFn = globalThis.fetch, token, now = () => new Date(), door = asker(fetchFn, token) } = {}) {
   const { repo, number } = candidate;
@@ -714,8 +730,11 @@ export async function snapshotPull(candidate, { fetch: fetchFn = globalThis.fetc
       const { body, commits, ...shown } = pullFromApi(repo, res.data);
       // Where the head lives says whose branch it is; a fork that was deleted comes back as null.
       snap.pull = { ...shown, head_ref: res.data.head?.ref ?? null, head_repo: res.data.head?.repo?.full_name ?? null, created_at: res.data.created_at ?? null };
-      snap.pull_read.state = "complete";
-      snap.head_sha = shown.head_sha;
+      // The head is what a snapshot is for. An answer without one is kept for what it does say, and is
+      // not a whole reading, so it can never replace a snapshot that has its head.
+      const hasHead = typeof shown.head_sha === "string" && shown.head_sha !== "";
+      snap.pull_read = hasHead ? { state: "complete", reason: null } : { state: "partial", reason: "GitHub's answer was a pull request with no head" };
+      snap.head_sha = hasHead ? shown.head_sha : null;
       if (snap.head_sha && snap.head_sha_when_listed) snap.head_moved = snap.head_sha !== snap.head_sha_when_listed;
     } else {
       snap.pull_read = { state: "failed", reason: res.ok ? "GitHub's answer was not a pull request" : res.reason };
@@ -784,7 +803,7 @@ export const snapshotFileName = (snap) => `${snapshotFileStem(snap)}.json`;
 export const incompleteFileName = (snap) => `${snapshotFileStem(snap)}.incomplete.json`;
 
 /** Whether a snapshot read anything at all. One that did not is never saved, since it holds nothing. */
-export const snapshotReadSomething = (snap) => snap.pull_read.state === "complete" || SNAPSHOT_SURFACES.some((name) => snap.surfaces[name].pages_read > 0);
+export const snapshotReadSomething = (snap) => ["complete", "partial"].includes(snap.pull_read.state) || SNAPSHOT_SURFACES.some((name) => snap.surfaces[name].pages_read > 0);
 
 /**
  * What the report says about a snapshot: where it is, and enough to see at a glance whether to open it.
@@ -823,6 +842,31 @@ function removeQuietly(files, file) {
 }
 
 /**
+ * After a complete save: clear what it made out of date. Nothing here can fail the save, which has
+ * already happened. Answers the incomplete file's path when it is still there and could not be removed,
+ * and null otherwise.
+ */
+function tidyAfterComplete(files, folder, snap, beside) {
+  removeQuietly(files, beside);
+  let left = null;
+  try {
+    if (files.existsSync?.(beside)) left = beside;
+  } catch { /* if it cannot be looked for, nothing is claimed about it */ }
+  // Temporary files a dead run left for this pull request. One younger than STALE_PART_MS may belong to
+  // a run that is still going, and is left alone.
+  try {
+    const stem = snapshotFileStem(snap);
+    for (const name of files.readdirSync?.(folder) ?? []) {
+      if (!name.startsWith(`${stem}.`) || !name.endsWith(".part")) continue;
+      let age = 0;
+      try { age = Date.now() - files.statSync(`${folder}/${name}`).mtimeMs; } catch { continue; }
+      if (age > STALE_PART_MS) removeQuietly(files, `${folder}/${name}`);
+    }
+  } catch { /* a folder that can be written but not listed keeps its leftovers */ }
+  return left;
+}
+
+/**
  * Save one snapshot under `folder`, and answer what the report should say about it.
  *
  * A pull request has two files at most:
@@ -832,17 +876,18 @@ function removeQuietly(files, file) {
  * A snapshot that READ NOTHING is not saved. So a run that meets the rate limit cannot destroy what an
  * earlier run gathered. Whenever this run did not write the complete file and one is still there, the
  * pointer names it as `earlier_complete`: after an incomplete run, an empty one, or a save that failed.
- * A complete snapshot that cannot be saved is dropped, and `not_saved` says so.
+ * A complete snapshot that cannot be saved is dropped, and `not_saved` says so. When a complete save
+ * could not remove the incomplete file it made out of date, the pointer names it as `stale_incomplete`.
  *
  * Answers { pointer, outcome }, with `outcome` one of "saved", "nothing read" or "not saved".
  */
 export function saveSnapshot(files, folder, snap) {
   const pointer = snapshotPointer(snap, null);
   let outcome = "saved";
-  let whole = null;
+  let whole = null, beside = null, saved = false;
   try {
     whole = `${folder}/${snapshotFileName(snap)}`;
-    const beside = `${folder}/${incompleteFileName(snap)}`;
+    beside = `${folder}/${incompleteFileName(snap)}`;
     if (!snapshotReadSomething(snap)) {
       pointer.not_saved = "nothing was read, so there was nothing to save";
       outcome = "nothing read";
@@ -851,21 +896,16 @@ export function saveSnapshot(files, folder, snap) {
       const file = snap.complete ? whole : beside;
       writeWhole(files, file, JSON.stringify(snap, null, 2) + "\n");
       pointer.file = file;
-      if (snap.complete) {
-        // The incomplete file is older than what was just saved, and so is any temporary file a dead run left.
-        removeQuietly(files, beside);
-        const stem = snapshotFileStem(snap);
-        for (const name of files.readdirSync?.(folder) ?? []) {
-          if (!name.startsWith(`${stem}.`) || !name.endsWith(".part")) continue;
-          let age = 0;
-          try { age = Date.now() - files.statSync(`${folder}/${name}`).mtimeMs; } catch { continue; }
-          if (age > STALE_PART_MS) removeQuietly(files, `${folder}/${name}`);
-        }
-      }
+      saved = true;
     }
   } catch (err) {
     pointer.not_saved = snap.complete && whole ? `${err.message}; this reading was not kept` : err.message;
     outcome = "not saved";
+  }
+  // The save is done by now, and nothing below can turn it into a failure.
+  if (saved && snap.complete) {
+    const left = tidyAfterComplete(files, folder, snap, beside);
+    if (left) pointer.stale_incomplete = left;
   }
   // Said in every case where this run did not write the complete file and one is still on the disk.
   try {
