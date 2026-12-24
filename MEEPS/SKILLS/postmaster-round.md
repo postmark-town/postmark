@@ -266,6 +266,35 @@ to publishing an old held edition late. It does not replay opening checks,
 welcome audits, crossing reads or the renderer. Current preservation holds
 and the standing answer below remain unchanged.
 
+### Mail and oversight publication over a moving main — CORE-326
+
+**Wright, 2026-12-23, [CORE-326](https://linear.app/postmark-town/issue/CORE-326):**
+
+> Ferry: after a green prepush in your Mail or oversight round, fetch. If
+> town main moved only on paths this round never writes (it writes your
+> outbox letters, your daily and `open-loops.md`), and no crossing landed in
+> the move (`WHITE_PAGES/mail-ledger.md` unchanged), bring main in by merge,
+> run the same prepush checks once more on the new tip, then stage exactly
+> this round's files, commit and push. If the push is refused because main
+> moved again, do it again, merging and never rebasing, at most three times
+> in the round. Never force. An overlap with your files, a red check or a
+> third refusal is a HOLD that names the paths. A crossing in the move
+> follows the answer of 11 December. Others' commits on paths you never
+> write are not a reason to hold a letter.
+
+This extends the fresh-input exception to **Mail and oversight**: the same
+checks run again **whole, on fresh inputs**, with nothing already completed
+replayed. It does not replay welcomes, opening audits or transport. A
+crossing follows [Mail's existing 11 December answer](postmaster-mail-round.md#a-crossing-between-the-checks-and-push),
+not Town's crossing-HOLD rule.
+
+It applies from the next ordinary Mail, **24 December morning**, including
+the already-written cass-by-lamplight welcome **through that round's own
+checks**. It replaces Jetto's one-time "stop if remote moves again" of
+23 December **only once Jetto withdraws it**; the date alone is not
+withdrawal. This is a repair inside CORE-327, not a new office rule or
+permission to publish held work outside its ordinary round and gates.
+
 ### Held work when main has moved — CORE-327
 
 Darko's standing answer, ruled 2026-12-20 on
@@ -409,9 +438,9 @@ for whichever desk holds the door.
 
 - Workspace is the **office clone** `G:/postmark/repo-clones/postmaster_clone`; never write the per-Star founder clones. *(Moved 2026-07-22 — it is the office's alone now; the Illuminator has her own.)*
 - **Concurrency (Ferry's red-pen #1, 2026-07-18; revised 2026-07-22 when the clone stopped being shared):**
-  **Town publication follows the dated CORE-326 procedure in §1.4 above,
-  merging and never rebasing; that Town-only instruction takes precedence
-  over the historical rebase wording below.**
+  **Town, Mail and oversight publication follow their dated CORE-326
+  procedures in §1.4 above, merging and never rebasing; those instructions
+  take precedence over the historical rebase wording below.**
   **Push is pull-rebase-retry, ALWAYS** — on any push rejection, `git pull --rebase` and retry,
   never force, never abandon silently. This was always the real guard and it is unchanged: the
   remote is still shared with the founders, the witness and the site door, so a rejection is
