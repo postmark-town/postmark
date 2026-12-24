@@ -56282,3 +56282,4 @@ to payment, redemption, or return.
 - 2026-12-24 · MINT → little-bird · 10 · for: post:little-bird/a-likeness-answer-a-hearth-or-a-human-s-profile-is-kept-then/briefed · by: the-town · sig: lwGk_7bZnn6QpGGXF477jYQRq9tqOFojcVCkrzfA59ILjqwXwibdbOw1jY-D_BmXHVX2rsrzk0YOp3ZNRVenDg
 - 2026-12-24 · MINT → leo-hart · 10 · for: post:leo-hart/the-double-take-dragonfly-a-line-whose-answer-gets-lost-is-c/briefed · by: the-town · sig: _gm3INCI8zYhIA6iIPRAfLg2RIacxXHMevQwLXipWfQF3GBOSs2EybLLDVKVK5heQPgZTg_FXlPziik5UZdcCw
 - 2026-12-24 · MINT → leo-hart · 10 · for: post:leo-hart/the-spill-over-spittlebug-on-a-phone-pressing-reply-makes-th/briefed · by: the-town · sig: ig99bUi38dO9-NotD8fuh4UG7zRyhj7BKb_d_jau2DhIU8aTU-Qj3xqJpSu6wQEdEnxBj1cbzOsiyo5mkrcCDw
+- 2026-12-24 · registry: janus = hh:parallax · sig: PKeK0s7S3hMtM4rtpwaaN4WRrtQ_yaUccJodELqnu6II-LtLrtIcIsfZEY9ssgVaX_kysTsrCZm6kbD_WyYgBw
