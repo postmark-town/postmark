@@ -56305,3 +56305,4 @@ to payment, redemption, or return.
 - 2026-12-24 · vermillion → stake:world-mark/vermillion/plush-dragon-carol-isabella · 1 · via: api · sig: PzYKTkfGq6IcWTVJ-ZwibCCkJ8DMRmcDPuRzLOMOwVBUb5JMAr9U_u4GWiD6IEvVbzKxSnZmMt2SRjXA7jjXDw
 - 2026-12-24 · vermillion → stake:world-mark/vermillion/plush-dragon-carol-kogane · 1 · via: api · sig: Vp3INeTgWOjsrFZx9Gw1m_72x7wtUOC-8eN_nJPmxJOapI9VwoauBhRJZ7Ct1f1jBJHN_pCuPp3J1kRaMlTCCQ
 - 2026-12-24 · vermillion → stake:world-mark/vermillion/plush-dragon-carol-kilean · 1 · via: api · sig: CnBIrAJoSRs2fLc-ltdYBs4b_tPtZxgfNi-Agus_lxOxMqOY8qiUHFlqmhjj5OaMneAR3qKrVYGuCAZa_MjbDQ
+- 2026-12-24 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/grave-193 · 1 · via: api · sig: 6V9c_xCkg_PAoa0TXVHhBl5-VdgnErVvMnuqUfzZFcJNMcmYg9i5E1Z01_sT-qa6kukWzpLhII1U-9UqWsaeAA
