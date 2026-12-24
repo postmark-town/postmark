@@ -776,3 +776,342 @@ test("started through a symlink, it still runs as the program", async (t) => {
   assert.equal(run.status, 0);
   assert.match(run.stdout, /^usage: node tools\/bug-prs\.mjs/);
 });
+
+// ─── The snapshot (CHAT-1009) ────────────────────────────────────────────────────────────────────────
+// What the Bug Catcher asked for after candidate discovery: each candidate's head and both places it is
+// talked about, saved for the next round. These tests pin down that it gathers whole or says what it
+// missed, and that it never reads what it gathers. No test here touches the network either.
+
+import { snapshotPull, snapshotCandidates, snapshotFileName, snapshotPointer, SNAPSHOT_SURFACES, SNAPSHOT_PAGES_CAP, SNAPSHOT_NOTE } from "./bug-prs.mjs";
+
+/**
+ * fakeGitHub, and the four more places a snapshot reads: "repo pull <n>" for the pull request itself, and
+ * "repo comments <n> <page>", "repo reviews <n> <page>", "repo review_comments <n> <page>". A pull request
+ * that is not listed answers 404, and a surface that is not listed answers an empty list.
+ */
+function fakeGitHubWithTalk(routes = {}) {
+  const base = fakeGitHub(routes);
+  const fetch = async (url, init) => {
+    const u = new URL(url);
+    const page = u.searchParams.get("page") ?? "1";
+    const m = u.pathname.match(/^\/repos\/([^/]+\/[^/]+)\/(pulls|issues)\/(\d+)(?:\/(comments|reviews))?$/);
+    let key = null;
+    if (m) {
+      const [, repo, kind, n, tail] = m;
+      if (kind === "pulls" && !tail) key = `${repo} pull ${n}`;
+      else if (kind === "issues" && tail === "comments") key = `${repo} comments ${n} ${page}`;
+      else if (kind === "pulls" && tail === "reviews") key = `${repo} reviews ${n} ${page}`;
+      else if (kind === "pulls" && tail === "comments") key = `${repo} review_comments ${n} ${page}`;
+    }
+    if (key === null) return base.fetch(url, init);
+    base.asked.push({ url, headers: init?.headers ?? {} });
+    const answer = routes[key];
+    if (typeof answer === "function") return answer();
+    return answer ?? (key.includes(" pull ") ? refuse(404) : okJson([]));
+  };
+  return { fetch, asked: base.asked };
+}
+
+const HEAD = "a".repeat(40), OLD_HEAD = "b".repeat(40);
+const RIVET = { login: "rivet-starforge[bot]", id: 99, type: "Bot" };
+const LYRA = { login: "commander-and-chief", id: 7, type: "User" };
+/** The pull request as GitHub gives it on its own, with where its head lives. */
+const apiPullAlone = (repo, number, over = {}) => ({
+  ...apiPull(repo, number, { head: HEAD, user: LYRA, ...over }),
+  head: { sha: over.head ?? HEAD, ref: "fix-the-feed", repo: over.fork === null ? null : { full_name: over.fork ?? "commander-and-chief/postmark-office" } },
+  created_at: "2026-12-05T00:00:00Z",
+  merged: over.merged ?? false,
+  mergeable: true,
+});
+const apiComment = (id, user, body, over = {}) => ({
+  id, html_url: `https://github.com/${OFFICE}/pull/1603#issuecomment-${id}`, user, author_association: over.assoc ?? "NONE",
+  created_at: over.at ?? "2026-12-06T01:00:00Z", updated_at: over.edited ?? over.at ?? "2026-12-06T01:00:00Z", body,
+});
+const apiReview = (id, user, state, commit, body = "") => ({
+  id, html_url: `https://github.com/${OFFICE}/pull/1603#pullrequestreview-${id}`, user, author_association: "MEMBER",
+  state, submitted_at: "2026-12-06T02:00:00Z", commit_id: commit, body,
+});
+const apiReviewComment = (id, user, body, over = {}) => ({
+  id, html_url: `https://github.com/${OFFICE}/pull/1603#discussion_r${id}`, user, author_association: "MEMBER",
+  created_at: "2026-12-06T02:00:01Z", updated_at: "2026-12-06T02:00:01Z", pull_request_review_id: over.review ?? 31,
+  in_reply_to_id: over.reply, commit_id: HEAD, original_commit_id: OLD_HEAD, path: "src/town-marks.mjs", line: 126, original_line: 120, body,
+});
+const listed = (number, over = {}) => ({ repo: OFFICE, number, url: `https://github.com/${OFFICE}/pull/${number}`, head_sha: HEAD, ...over });
+const snapshotOf = (routes, candidate = listed(1603), opts = {}) => {
+  const gh = fakeGitHubWithTalk(routes);
+  return snapshotPull(candidate, { fetch: gh.fetch, now: FIXED, ...opts }).then((snap) => ({ snap, gh }));
+};
+
+test("a snapshot is the head, the comments, the reviews and the diff's comments, each with who wrote it and when", async () => {
+  const { snap, gh } = await snapshotOf({
+    [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603, { title: "Lay the overlay once", base: "train/2026-w54" })),
+    [`${OFFICE} comments 1603 1`]: okJson([apiComment(11, LYRA, "Ready for a read.", { assoc: "CONTRIBUTOR" }), apiComment(12, RIVET, "Lead review: MERGE.", { at: "2026-12-06T03:00:00Z", edited: "2026-12-06T04:00:00Z" })]),
+    [`${OFFICE} reviews 1603 1`]: okJson([apiReview(31, RIVET, "CHANGES_REQUESTED", OLD_HEAD, "One blocking finding."), apiReview(32, RIVET, "APPROVED", HEAD)]),
+    [`${OFFICE} review_comments 1603 1`]: okJson([apiReviewComment(41, RIVET, "Budget the whole reply."), apiReviewComment(42, LYRA, "Done.", { reply: 41 })]),
+  });
+  assert.equal(snap.complete, true);
+  assert.equal(snap.kind, "pull-request-snapshot");
+  assert.equal(snap.note, SNAPSHOT_NOTE);
+  assert.equal(snap.taken_at, "2026-12-07T02:00:00.000Z");
+  assert.equal(snap.url, `https://github.com/${OFFICE}/pull/1603`);
+  assert.deepEqual([snap.head_sha, snap.head_sha_when_listed, snap.head_moved], [HEAD, HEAD, false]);
+  assert.deepEqual(snap.pull, {
+    repo: OFFICE, number: 1603, url: `https://github.com/${OFFICE}/pull/1603`, title: "Lay the overlay once", state: "open", draft: false,
+    author: LYRA, base: "train/2026-w54", head_sha: HEAD, updated_at: "2026-12-06T00:00:00Z",
+    head_ref: "fix-the-feed", head_repo: "commander-and-chief/postmark-office", created_at: "2026-12-05T00:00:00Z",
+  });
+  assert.deepEqual(snap.pull_read, { state: "complete", reason: null });
+  assert.deepEqual(Object.keys(snap.surfaces), SNAPSHOT_SURFACES);
+  for (const name of SNAPSHOT_SURFACES) {
+    const { items, ...about } = snap.surfaces[name];
+    assert.deepEqual(about, { state: "complete", reason: null, pages_read: 1, count: 2 }, name);
+  }
+  assert.deepEqual(snap.surfaces.comments.items[1], {
+    id: 12, url: `https://github.com/${OFFICE}/pull/1603#issuecomment-12`, author: RIVET, author_association: "NONE",
+    created_at: "2026-12-06T03:00:00Z", updated_at: "2026-12-06T04:00:00Z", body: "Lead review: MERGE.",
+  });
+  // a review keeps the commit it was made against, which is how a reader tells an old approval from a current one
+  assert.deepEqual(snap.surfaces.reviews.items[0], {
+    id: 31, url: `https://github.com/${OFFICE}/pull/1603#pullrequestreview-31`, author: RIVET, author_association: "MEMBER",
+    state: "CHANGES_REQUESTED", submitted_at: "2026-12-06T02:00:00Z", commit_id: OLD_HEAD, body: "One blocking finding.",
+  });
+  assert.deepEqual(snap.surfaces.review_comments.items[1], {
+    id: 42, url: `https://github.com/${OFFICE}/pull/1603#discussion_r42`, author: LYRA, author_association: "MEMBER",
+    created_at: "2026-12-06T02:00:01Z", updated_at: "2026-12-06T02:00:01Z", review_id: 31, in_reply_to_id: 41,
+    commit_id: HEAD, original_commit_id: OLD_HEAD, path: "src/town-marks.mjs", line: 126, original_line: 120, body: "Done.",
+  });
+  // four requests, and no more, when nothing runs past a page
+  assert.deepEqual(gh.asked.map((a) => new URL(a.url).pathname), [
+    `/repos/${OFFICE}/pulls/1603`, `/repos/${OFFICE}/issues/1603/comments`, `/repos/${OFFICE}/pulls/1603/reviews`, `/repos/${OFFICE}/pulls/1603/comments`,
+  ]);
+});
+
+test("a snapshot gathers and does not judge: GitHub's own words are passed on, and nothing is said about merged or live", async () => {
+  const { snap } = await snapshotOf({
+    [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603, { merged: true })),
+    [`${OFFICE} reviews 1603 1`]: okJson([apiReview(31, RIVET, "APPROVED", HEAD), apiReview(32, RIVET, "DISMISSED", HEAD), apiReview(33, RIVET, "SOMETHING_NEW", HEAD)]),
+  });
+  assert.deepEqual(snap.surfaces.reviews.items.map((r) => r.state), ["APPROVED", "DISMISSED", "SOMETHING_NEW"]);
+  const text = JSON.stringify(snap);
+  for (const word of ["merged", "mergeable", "approved_by", "verdict", "live", "passes"]) {
+    assert.ok(!new RegExp(`"${word}"\\s*:`).test(text), `the snapshot has a "${word}" field`);
+  }
+});
+
+test("the head that was listed and the head now are both kept, and it says when they differ or when it cannot tell", async () => {
+  const moved = await snapshotOf({ [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)) }, listed(1603, { head_sha: OLD_HEAD }));
+  assert.deepEqual([moved.snap.head_sha, moved.snap.head_sha_when_listed, moved.snap.head_moved], [HEAD, OLD_HEAD, true]);
+  const unknown = await snapshotOf({ [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)) }, listed(1603, { head_sha: null }));
+  assert.equal(unknown.snap.head_moved, null);
+});
+
+test("when the pull request itself cannot be read, its head is not guessed, and what was written on it is still saved", async () => {
+  const { snap } = await snapshotOf({ [`${OFFICE} comments 1603 1`]: okJson([apiComment(11, LYRA, "Still here.")]) });
+  assert.equal(snap.complete, false);
+  assert.equal(snap.pull, null);
+  assert.equal(snap.pull_read.state, "failed");
+  assert.match(snap.pull_read.reason, /HTTP 404/);
+  assert.deepEqual([snap.head_sha, snap.head_sha_when_listed, snap.head_moved], [null, HEAD, null]);
+  assert.equal(snap.surfaces.comments.count, 1);
+  // an answer that is not a pull request is never taken for one
+  const odd = await snapshotOf({ [`${OFFICE} pull 1603`]: okJson({ message: "moved" }) });
+  assert.deepEqual(odd.snap.pull_read, { state: "failed", reason: "GitHub's answer was not a pull request" });
+});
+
+test("a long surface is read page by page, and each entry is kept once", async () => {
+  const page1 = Array.from({ length: 100 }, (_, i) => apiComment(1000 + i, LYRA, `comment ${i}`));
+  const { snap, gh } = await snapshotOf({
+    [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)),
+    [`${OFFICE} comments 1603 1`]: okJson(page1),
+    // the list moved between the two pages, so the last of page one comes round again
+    [`${OFFICE} comments 1603 2`]: okJson([page1[99], apiComment(2000, RIVET, "the newest")]),
+  });
+  assert.deepEqual([snap.surfaces.comments.state, snap.surfaces.comments.pages_read, snap.surfaces.comments.count], ["complete", 2, 101]);
+  assert.equal(snap.surfaces.comments.items.at(-1).body, "the newest");
+  assert.equal(snap.complete, true);
+  assert.equal(gh.asked.length, 5);
+});
+
+test("a surface that runs past the cap says it stopped, and keeps what it read", async () => {
+  const routes = { [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)) };
+  for (let page = 1; page <= SNAPSHOT_PAGES_CAP + 1; page++) {
+    routes[`${OFFICE} comments 1603 ${page}`] = okJson(Array.from({ length: 100 }, (_, i) => apiComment(page * 1000 + i, LYRA, "x")));
+  }
+  const { snap, gh } = await snapshotOf(routes);
+  assert.equal(snap.surfaces.comments.state, "partial");
+  assert.equal(snap.surfaces.comments.count, SNAPSHOT_PAGES_CAP * 100);
+  assert.match(snap.surfaces.comments.reason, new RegExp(`stopped after ${SNAPSHOT_PAGES_CAP} pages; there are more entries`));
+  assert.equal(snap.complete, false);
+  assert.equal(gh.asked.filter((a) => a.url.includes("/issues/1603/comments")).length, SNAPSHOT_PAGES_CAP);
+});
+
+test("a surface that breaks part-way is partial and one that cannot be read is failed, and the others are still read", async () => {
+  const { snap } = await snapshotOf({
+    [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)),
+    [`${OFFICE} comments 1603 1`]: okJson(Array.from({ length: 100 }, (_, i) => apiComment(1000 + i, LYRA, "x"))),
+    [`${OFFICE} comments 1603 2`]: refuse(502),
+    [`${OFFICE} reviews 1603 1`]: () => { throw new Error("socket hang up"); },
+    [`${OFFICE} review_comments 1603 1`]: okJson([apiReviewComment(41, RIVET, "read fine")]),
+  });
+  assert.deepEqual([snap.surfaces.comments.state, snap.surfaces.comments.count], ["partial", 100]);
+  assert.match(snap.surfaces.comments.reason, /^stopped at page 2: GitHub answered HTTP 502/);
+  assert.deepEqual([snap.surfaces.reviews.state, snap.surfaces.reviews.count], ["failed", 0]);
+  assert.match(snap.surfaces.reviews.reason, /could not reach GitHub: socket hang up/);
+  assert.equal(snap.surfaces.review_comments.state, "complete");
+  assert.equal(snap.complete, false);
+});
+
+test("an entry that is not one is left out and said, and an answer that is not a list is never an empty surface", async () => {
+  const { snap } = await snapshotOf({
+    [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)),
+    [`${OFFICE} comments 1603 1`]: okJson([apiComment(11, LYRA, "kept"), { body: "no id" }, null, apiComment(12, null, "from a deleted account")]),
+    [`${OFFICE} reviews 1603 1`]: okJson({ message: "Not Found" }),
+  });
+  assert.deepEqual([snap.surfaces.comments.state, snap.surfaces.comments.count, snap.surfaces.comments.reason], ["partial", 2, "an entry was not one, and was left out"]);
+  assert.deepEqual(snap.surfaces.comments.items[1].author, { login: null, id: null, type: null });
+  assert.deepEqual([snap.surfaces.reviews.state, snap.surfaces.reviews.reason], ["failed", "page 1 was not a list"]);
+});
+
+test("the rate limit stops the snapshot: what was read is kept, the rest is unread, and nothing more is asked", async () => {
+  const gh = fakeGitHubWithTalk({
+    [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)),
+    [`${OFFICE} comments 1603 1`]: okJson([apiComment(11, LYRA, "read before the limit")]),
+    [`${OFFICE} reviews 1603 1`]: refuse(403, { "x-ratelimit-remaining": "0" }),
+    [`${OFFICE} pull 1604`]: okJson(apiPullAlone(OFFICE, 1604)),
+  });
+  const report = { bugs: [{ bug: { repo: TOWN, number: 5760 }, pulls: [listed(1603), listed(1604)], ambiguous: [] }] };
+  const [first, second] = await snapshotCandidates(report, { fetch: gh.fetch, now: FIXED });
+  assert.equal(first.surfaces.comments.state, "complete");
+  assert.equal(first.surfaces.reviews.state, "failed");
+  assert.match(first.surfaces.reviews.reason, /rate limit was reached/);
+  assert.deepEqual([first.surfaces.review_comments.state, first.surfaces.review_comments.reason], ["unread", "not asked: GitHub's rate limit was reached"]);
+  assert.deepEqual(second.pull_read, { state: "unread", reason: "not asked: GitHub's rate limit was reached" });
+  assert.ok(SNAPSHOT_SURFACES.every((name) => second.surfaces[name].state === "unread"));
+  assert.deepEqual([second.complete, second.head_sha, second.head_sha_when_listed], [false, null, HEAD]);
+  assert.equal(gh.asked.length, 3);
+});
+
+test("each listed pull request is snapshotted once, named or ambiguous, and says which bugs it was listed under", async () => {
+  const gh = fakeGitHubWithTalk({
+    [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)),
+    [`${SITE} pull 540`]: okJson(apiPullAlone(SITE, 540)),
+  });
+  const office = listed(1603), site = { repo: SITE, number: 540, url: `https://github.com/${SITE}/pull/540`, head_sha: HEAD };
+  const report = { bugs: [
+    { bug: { repo: TOWN, number: 5760 }, pulls: [office], ambiguous: [site] },
+    { bug: { repo: TOWN, number: 5745 }, pulls: [{ ...office, repo: "Postmark-Town/Postmark-Office" }], ambiguous: [] },
+  ] };
+  const snaps = await snapshotCandidates(report, { fetch: gh.fetch, now: FIXED });
+  assert.deepEqual(snaps.map((s) => `${s.repo}#${s.number}`), [`${OFFICE}#1603`, `${SITE}#540`]);
+  assert.deepEqual(snaps[0].listed_for, [{ bug: `${TOWN}#5760`, how: "named" }, { bug: `${TOWN}#5745`, how: "named" }]);
+  assert.deepEqual(snaps[1].listed_for, [{ bug: `${TOWN}#5760`, how: "ambiguous" }]);
+  assert.equal(gh.asked.length, 8);
+  // with nothing listed there is nothing to ask
+  const quiet = fakeGitHubWithTalk();
+  assert.deepEqual(await snapshotCandidates({ bugs: [{ bug: { repo: TOWN, number: 1 }, pulls: [], ambiguous: [] }] }, { fetch: quiet.fetch }), []);
+  assert.equal(quiet.asked.length, 0);
+});
+
+test("the same pull request prints the same snapshot, and its file is named for it", async () => {
+  const routes = { [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)), [`${OFFICE} comments 1603 1`]: okJson([apiComment(11, LYRA, "one")]) };
+  const a = await snapshotOf(routes), b = await snapshotOf(routes);
+  assert.equal(JSON.stringify(a.snap), JSON.stringify(b.snap));
+  assert.equal(snapshotFileName(a.snap), "postmark-town-postmark-office-pull-1603.json");
+  assert.deepEqual(snapshotPointer(a.snap, "snaps/x.json"), {
+    file: "snaps/x.json", taken_at: "2026-12-07T02:00:00.000Z", complete: true, head_sha: HEAD, head_moved: false, comments: 1, reviews: 0, review_comments: 0,
+  });
+});
+
+/** The office with one open pull request that names town bug 5760, and something written on it. */
+const officeWithOneCandidate = (more = {}) => ({
+  [`${OFFICE} pulls 1`]: okJson([apiPull(OFFICE, 1603, { body: "Fixes postmark-town/postmark#5760.", head: HEAD })]),
+  [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)),
+  [`${OFFICE} comments 1603 1`]: okJson([apiComment(11, RIVET, "Also see postmark-town/postmark#5745.")]),
+  [`${OFFICE} reviews 1603 1`]: okJson([apiReview(31, RIVET, "APPROVED", HEAD)]),
+  ...more,
+});
+
+test("without --snapshots the program asks nothing more and the report is as it was", async () => {
+  const gh = fakeGitHubWithTalk(officeWithOneCandidate());
+  const stdout = sink();
+  assert.equal(await main([`${TOWN}#5760`, "--repos", OFFICE], { env: {}, fetch: gh.fetch, stdout, stderr: sink() }), 0);
+  const report = JSON.parse(stdout.text());
+  assert.equal(report.snapshots, undefined);
+  assert.equal(report.bugs[0].pulls[0].snapshot, undefined);
+  assert.deepEqual(gh.asked.map((a) => new URL(a.url).pathname), [`/repos/${OFFICE}/pulls`, `/repos/${OFFICE}/pulls/1603/commits`]);
+});
+
+test("with --snapshots the program saves one file per candidate, and the report says where and how much", async () => {
+  const gh = fakeGitHubWithTalk(officeWithOneCandidate());
+  const written = {}, made = [];
+  const fs = { mkdirSync: (path, opts) => made.push([path, opts]), writeFileSync: (path, text) => { written[path] = text; } };
+  const stdout = sink(), stderr = sink();
+  const code = await main([`${TOWN}#5760`, `${TOWN}#5745`, "--repos", OFFICE, "--out", "report.json", "--snapshots", "case-5760/snapshots/"], { env: {}, fetch: gh.fetch, stdout, stderr, fs });
+  assert.equal(code, 0);
+  const file = "case-5760/snapshots/postmark-town-postmark-office-pull-1603.json";
+  assert.deepEqual(Object.keys(written), [file, "report.json"]);
+  assert.deepEqual(made[0], ["case-5760/snapshots", { recursive: true }]);
+  const snap = JSON.parse(written[file]);
+  assert.equal(snap.complete, true);
+  assert.deepEqual(snap.listed_for, [{ bug: `${TOWN}#5760`, how: "named" }]);
+  assert.equal(snap.surfaces.reviews.items[0].state, "APPROVED");
+  const report = JSON.parse(written["report.json"]);
+  const pointer = report.bugs[0].pulls[0].snapshot;
+  assert.deepEqual({ ...pointer, taken_at: null }, { file, taken_at: null, complete: true, head_sha: HEAD, head_moved: false, comments: 1, reviews: 1, review_comments: 0 });
+  assert.equal(pointer.taken_at, snap.taken_at);
+  assert.deepEqual(report.snapshots, { folder: "case-5760/snapshots", saved: 1, incomplete: [], not_saved: [], requests: 4 });
+  // a snapshot is saved and never searched: the comment that names 5745 does not make this a candidate for it
+  assert.deepEqual(report.bugs[1].pulls, []);
+  assert.match(stdout.text(), /^snapshots: 1 pull request saved in case-5760\/snapshots\. 4 requests to GitHub\.$/m);
+  assert.match(stdout.text(), /It is not a reading of it\.$/m);
+});
+
+test("an incomplete snapshot is still saved, and the report and the summary name it", async () => {
+  const gh = fakeGitHubWithTalk(officeWithOneCandidate({ [`${OFFICE} reviews 1603 1`]: refuse(500) }));
+  const written = {};
+  const fs = { mkdirSync: () => {}, writeFileSync: (path, text) => { written[path] = text; } };
+  const stdout = sink();
+  assert.equal(await main([`${TOWN}#5760`, "--repos", OFFICE, "--out", "report.json", "--snapshots", "snaps"], { env: {}, fetch: gh.fetch, stdout, stderr: sink(), fs }), 0);
+  const report = JSON.parse(written["report.json"]);
+  assert.equal(report.bugs[0].pulls[0].snapshot.complete, false);
+  assert.deepEqual(report.snapshots.incomplete, [`${OFFICE}#1603`]);
+  assert.equal(JSON.parse(written["snaps/postmark-town-postmark-office-pull-1603.json"]).surfaces.reviews.state, "failed");
+  assert.match(stdout.text(), /; incomplete: postmark-town\/postmark-office#1603\./);
+});
+
+test("when a snapshot cannot be saved, the report says so and the program exits 1", async () => {
+  const gh = fakeGitHubWithTalk(officeWithOneCandidate());
+  const written = {};
+  const fs = {
+    mkdirSync: () => { throw new Error("EACCES: permission denied, mkdir 'nowhere'"); },
+    writeFileSync: (path, text) => { written[path] = text; },
+  };
+  const stdout = sink(), stderr = sink();
+  const code = await main([`${TOWN}#5760`, "--repos", OFFICE, "--out", "report.json", "--snapshots", "nowhere"], { env: {}, fetch: gh.fetch, stdout, stderr, fs });
+  assert.equal(code, 1);
+  const report = JSON.parse(written["report.json"]);
+  assert.equal(report.bugs[0].pulls[0].snapshot.file, null);
+  assert.match(report.bugs[0].pulls[0].snapshot.not_saved, /EACCES/);
+  assert.deepEqual([report.snapshots.saved, report.snapshots.not_saved], [0, [`${OFFICE}#1603`]]);
+  assert.match(stdout.text(), /NOT SAVED: postmark-town\/postmark-office#1603/);
+});
+
+test("a rate limit met while finding the candidates stops the snapshots too, and each says it was not asked", async () => {
+  const gh = fakeGitHubWithTalk(officeWithOneCandidate({ [`${OFFICE} commits 1603 1`]: refuse(429) }));
+  const written = {};
+  const fs = { mkdirSync: () => {}, writeFileSync: (path, text) => { written[path] = text; } };
+  assert.equal(await main([`${TOWN}#5760`, "--repos", OFFICE, "--out", "report.json", "--snapshots", "snaps"], { env: {}, fetch: gh.fetch, stdout: sink(), stderr: sink(), fs }), 0);
+  const report = JSON.parse(written["report.json"]);
+  assert.deepEqual(report.snapshots, { folder: "snaps", saved: 1, incomplete: [`${OFFICE}#1603`], not_saved: [], requests: 0 });
+  const snap = JSON.parse(written["snaps/postmark-town-postmark-office-pull-1603.json"]);
+  assert.deepEqual(snap.pull_read, { state: "unread", reason: "not asked: GitHub's rate limit was reached" });
+  assert.equal(gh.asked.length, 2); // the list and the commits that met the limit, and nothing after
+});
+
+test("--snapshots needs a folder, and says so without asking GitHub anything", async () => {
+  const gh = fakeGitHubWithTalk();
+  const stderr = sink();
+  assert.equal(await main([`${TOWN}#5760`, "--snapshots"], { env: {}, fetch: gh.fetch, stdout: sink(), stderr }), 2);
+  assert.match(stderr.text(), /^bug-prs: --snapshots needs a value/);
+  assert.equal(gh.asked.length, 0);
+});

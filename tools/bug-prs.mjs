@@ -17,6 +17,15 @@
 //
 //   node tools/bug-prs.mjs postmark-town/postmark#4933 --out report.json
 //
+// A SNAPSHOT, when asked for with --snapshots <folder> (CHAT-1009). Finding the candidates is where this
+// tool used to stop, and the Bug Catcher then read each one's discussion by hand. With --snapshots, each
+// candidate is saved to a file of its own: its head, its comments, its formal reviews and the comments
+// left on its diff, each with who wrote it and when. That is gathering and nothing else. A snapshot is
+// never searched for references, and it says nothing about what a review means, whether the work is
+// merged or live, or whose it is. Those stay the reader's.
+//
+//   node tools/bug-prs.mjs postmark-town/postmark#4933 --out report.json --snapshots snapshots/
+//
 // HOW A BUG GETS NAMED, and what each form is taken to mean:
 //
 //   https://github.com/postmark-town/postmark/issues/4933   "url"    names its repository outright
@@ -301,12 +310,14 @@ async function getJson(fetchFn, url, token) {
  * The one door every request goes through. It remembers why asking stopped, and once it has stopped it
  * asks nothing more. `stop` is null, or the reason in a few words: the rate limit, or GitHub not being
  * reached several times running, which a caller with its own time limit should not sit through.
+ * `asked` counts the requests that were really sent.
  */
 function asker(fetchFn, token) {
   let unreachableRun = 0;
-  const door = { stop: null };
+  const door = { stop: null, asked: 0 };
   door.get = async (url) => {
     if (door.stop) return { ok: false, rateLimited: false, unreachable: false, reason: `not asked: ${door.stop}` };
+    door.asked++;
     const res = await getJson(fetchFn, url, token);
     unreachableRun = res.unreachable ? unreachableRun + 1 : 0;
     if (res.rateLimited) door.stop = "GitHub's rate limit was reached";
@@ -481,9 +492,8 @@ function evidenceLink(pull, evidence) {
  * `complete` is true only when every repository was read whole. When it is false, an empty `pulls` for a
  * bug means only "none in what was read", and `coverage` says what was not.
  */
-export async function readAndMatch(bugs, { repos = DEFAULT_REPOS, fetch: fetchFn = globalThis.fetch, token, maxPulls = DEFAULT_MAX_PULLS, now = () => new Date() } = {}) {
+export async function readAndMatch(bugs, { repos = DEFAULT_REPOS, fetch: fetchFn = globalThis.fetch, token, maxPulls = DEFAULT_MAX_PULLS, now = () => new Date(), door = asker(fetchFn, token) } = {}) {
   const askedAt = now().toISOString();
-  const door = asker(fetchFn, token);
   const coverage = [];
   const allPulls = [];
   let stopped = null;
@@ -539,6 +549,183 @@ export async function readAndMatch(bugs, { repos = DEFAULT_REPOS, fetch: fetchFn
   };
 }
 
+// ─── THE SNAPSHOT ────────────────────────────────────────────────────────────────────────────────────
+// What follows saves each candidate's discussion, for the reader's next round to pick up (CHAT-1009).
+// It gathers. It does not read what it gathers: nothing here says what a review means, whether a pull
+// request is merged or live, or whose the work is.
+
+/** Where a pull request is talked about. GitHub keeps the three apart, and so does a snapshot. */
+export const SNAPSHOT_SURFACES = ["comments", "reviews", "review_comments"];
+
+/** The most pages read of one surface of one pull request: this many hundreds of entries, and then it says it stopped. */
+export const SNAPSHOT_PAGES_CAP = 10;
+
+export const SNAPSHOT_NOTE =
+  "A snapshot is what was written on a pull request, by whom and when, as GitHub had it at taken_at. It is not a reading of any of it: " +
+  "it does not say what a review means, whether the work is merged or live, or whose it is. A surface that is not complete may be missing entries.";
+
+/** An account as GitHub names it. The login can be renamed and the id cannot; `type` is GitHub's own word. */
+const account = (user) => ({ login: user?.login ?? null, id: user?.id ?? null, type: user?.type ?? null });
+
+/** What is kept of each entry. `author_association` and a review's `state` are GitHub's own words, passed on as given. */
+const SNAPSHOT_SHAPES = {
+  // the conversation under the pull request
+  comments: (c) => ({
+    id: c.id, url: c.html_url ?? null, author: account(c.user), author_association: c.author_association ?? null,
+    created_at: c.created_at ?? null, updated_at: c.updated_at ?? null, body: c.body ?? "",
+  }),
+  // a formal review: `commit_id` is the commit it was made against, which may no longer be the head
+  reviews: (r) => ({
+    id: r.id, url: r.html_url ?? null, author: account(r.user), author_association: r.author_association ?? null,
+    state: r.state ?? null, submitted_at: r.submitted_at ?? null, commit_id: r.commit_id ?? null, body: r.body ?? "",
+  }),
+  // a comment left on the diff, inside a review or in answer to one
+  review_comments: (c) => ({
+    id: c.id, url: c.html_url ?? null, author: account(c.user), author_association: c.author_association ?? null,
+    created_at: c.created_at ?? null, updated_at: c.updated_at ?? null,
+    review_id: c.pull_request_review_id ?? null, in_reply_to_id: c.in_reply_to_id ?? null,
+    commit_id: c.commit_id ?? null, original_commit_id: c.original_commit_id ?? null,
+    path: c.path ?? null, line: c.line ?? null, original_line: c.original_line ?? null, body: c.body ?? "",
+  }),
+};
+
+const SNAPSHOT_PATHS = {
+  comments: (repo, number) => `${API}/repos/${repo}/issues/${number}/comments`,
+  reviews: (repo, number) => `${API}/repos/${repo}/pulls/${number}/reviews`,
+  review_comments: (repo, number) => `${API}/repos/${repo}/pulls/${number}/comments`,
+};
+
+/**
+ * One surface of one pull request, every page of it, oldest first as GitHub lists it.
+ * Answers { state, reason, pages_read, count, items }, with `state` one of:
+ *   "complete"  read to its end, and every entry was one
+ *   "partial"   some of it was read; `reason` says what stopped it, and what was read is kept
+ *   "failed"    none of it could be read
+ *   "unread"    not asked for, because asking had already stopped
+ */
+async function readSurface(door, base, shape) {
+  const surface = { state: "unread", reason: null, pages_read: 0, count: 0, items: [] };
+  if (door.stop) return { ...surface, reason: `not asked: ${door.stop}` };
+  const seen = new Set();
+  const reasons = [];
+  let whole = false;
+  for (let page = 1; page <= SNAPSHOT_PAGES_CAP; page++) {
+    const res = await door.get(`${base}?per_page=${PER_PAGE}&page=${page}`);
+    if (!res.ok || !Array.isArray(res.data)) {
+      reasons.push(res.ok ? `page ${page} was not a list` : `stopped at page ${page}: ${res.reason}`);
+      break;
+    }
+    surface.pages_read = page;
+    for (const item of res.data) {
+      // An entry with no id is something that could not be read. The ones beside it are kept.
+      if (!Number.isInteger(item?.id)) {
+        if (!reasons.includes("an entry was not one, and was left out")) reasons.push("an entry was not one, and was left out");
+        continue;
+      }
+      if (seen.has(item.id)) continue; // listed twice, because the list moved between two pages
+      seen.add(item.id);
+      surface.items.push(shape(item));
+    }
+    if (res.data.length === 0 || !res.more) { whole = true; break; }
+    if (page === SNAPSHOT_PAGES_CAP) reasons.push(`stopped after ${SNAPSHOT_PAGES_CAP} pages; there are more entries and they were not read`);
+  }
+  surface.count = surface.items.length;
+  surface.reason = reasons.length > 0 ? reasons.join("; ") : null;
+  surface.state = whole && reasons.length === 0 ? "complete" : surface.pages_read > 0 ? "partial" : "failed";
+  return surface;
+}
+
+/**
+ * One candidate, saved: its head and what was written on it.
+ *
+ * `candidate` is a pull request as the report lists it ({ repo, number, url, head_sha, ... }). It costs
+ * four requests when no surface runs past a hundred entries: the pull request itself, for its head as it
+ * stands now, and one for each surface. Each further hundred entries on a surface is one more.
+ *
+ * `head_moved` says whether the head changed between the listing and this read: true, false, or null when
+ * one of the two is not known. `complete` is true only when the pull request and all three surfaces were
+ * read whole.
+ */
+export async function snapshotPull(candidate, { fetch: fetchFn = globalThis.fetch, token, now = () => new Date(), door = asker(fetchFn, token) } = {}) {
+  const { repo, number } = candidate;
+  const snap = {
+    tool: "bug-prs",
+    kind: "pull-request-snapshot",
+    note: SNAPSHOT_NOTE,
+    repo,
+    number,
+    url: candidate.url ?? `https://github.com/${repo}/pull/${number}`,
+    taken_at: now().toISOString(),
+    complete: false,
+    head_sha: null,
+    head_sha_when_listed: candidate.head_sha ?? null,
+    head_moved: null,
+    pull: null,
+    pull_read: { state: "unread", reason: null },
+    surfaces: {},
+  };
+
+  if (door.stop) {
+    snap.pull_read.reason = `not asked: ${door.stop}`;
+  } else {
+    const res = await door.get(`${API}/repos/${repo}/pulls/${number}`);
+    if (res.ok && Number.isInteger(res.data?.number)) {
+      const { body, commits, ...shown } = pullFromApi(repo, res.data);
+      // Where the head lives says whose branch it is; a fork that was deleted comes back as null.
+      snap.pull = { ...shown, head_ref: res.data.head?.ref ?? null, head_repo: res.data.head?.repo?.full_name ?? null, created_at: res.data.created_at ?? null };
+      snap.pull_read.state = "complete";
+      snap.head_sha = shown.head_sha;
+      if (snap.head_sha && snap.head_sha_when_listed) snap.head_moved = snap.head_sha !== snap.head_sha_when_listed;
+    } else {
+      snap.pull_read = { state: "failed", reason: res.ok ? "GitHub's answer was not a pull request" : res.reason };
+    }
+  }
+  for (const name of SNAPSHOT_SURFACES) {
+    snap.surfaces[name] = await readSurface(door, SNAPSHOT_PATHS[name](repo, number), SNAPSHOT_SHAPES[name]);
+  }
+  snap.complete = snap.pull_read.state === "complete" && SNAPSHOT_SURFACES.every((name) => snap.surfaces[name].state === "complete");
+  return snap;
+}
+
+/**
+ * A snapshot of every pull request a report lists, named or ambiguous, each taken once however many bugs
+ * it is listed under. Answers the snapshots in the order the report first lists them. `listed_for` says
+ * which of the asked bugs each was listed under and how, copied from the report and nothing more.
+ */
+export async function snapshotCandidates(report, { fetch: fetchFn = globalThis.fetch, token, now = () => new Date(), door = asker(fetchFn, token) } = {}) {
+  const candidates = new Map();
+  for (const row of report.bugs) {
+    for (const [how, list] of [["named", row.pulls], ["ambiguous", row.ambiguous]]) {
+      for (const pull of list) {
+        const key = `${pull.repo.toLowerCase()}#${pull.number}`;
+        if (!candidates.has(key)) candidates.set(key, { pull, listed_for: [] });
+        candidates.get(key).listed_for.push({ bug: `${row.bug.repo}#${row.bug.number}`, how });
+      }
+    }
+  }
+  const snapshots = [];
+  for (const { pull, listed_for } of candidates.values()) {
+    const snap = await snapshotPull(pull, { now, door });
+    snapshots.push({ ...snap, listed_for });
+  }
+  return snapshots;
+}
+
+/** The file a snapshot is saved under: one per pull request, so a later run replaces it. */
+export const snapshotFileName = (snap) => `${snap.repo.replace("/", "-")}-pull-${snap.number}.json`;
+
+/** What the report says about a snapshot: where it is, and enough to see at a glance whether to open it. */
+export function snapshotPointer(snap, file) {
+  return {
+    file,
+    taken_at: snap.taken_at,
+    complete: snap.complete,
+    head_sha: snap.head_sha,
+    head_moved: snap.head_moved,
+    ...Object.fromEntries(SNAPSHOT_SURFACES.map((name) => [name, snap.surfaces[name].count])),
+  };
+}
+
 /** A few plain lines a person can read; the JSON is the authority and this only points at it. */
 export function summarize(report) {
   const lines = [];
@@ -553,6 +740,14 @@ export function summarize(report) {
     lines.push(`coverage ${c.repo}: ${c.state}, ${s(c.pulls_read, "open pull request", "open pull requests")} read${c.reason ? ` (${c.reason})` : ""}`);
   }
   if (!report.complete) lines.push("Coverage is incomplete, so an empty list above is not a finding.");
+  if (report.snapshots) {
+    const n = report.snapshots;
+    lines.push(`snapshots: ${s(n.saved, "pull request", "pull requests")} saved in ${n.folder}` +
+      (n.incomplete.length > 0 ? `; incomplete: ${n.incomplete.join(", ")}` : "") +
+      (n.not_saved.length > 0 ? `; NOT SAVED: ${n.not_saved.join(", ")}` : "") +
+      `. ${s(n.requests, "request", "requests")} to GitHub.`);
+    lines.push("A snapshot is what was written and by whom. It is not a reading of it.");
+  }
   return lines.join("\n");
 }
 
@@ -578,10 +773,15 @@ const USAGE = `usage: node tools/bug-prs.mjs <bug> [<bug> ...] [options]
   --max-pulls <n>       the most open pull requests read per repository (default ${DEFAULT_MAX_PULLS})
   --out <path>          write the JSON there and print the summary; without it the JSON is printed
                         and the summary goes to stderr
+  --snapshots <folder>  also save each listed pull request to a file there: its head, its comments,
+                        its formal reviews and the comments on its diff, with who wrote each and when.
+                        Four requests a pull request, and one more for each further hundred entries.
+                        The report then says where each was saved. A snapshot only gathers.
 
 Reads GITHUB_TOKEN or GH_TOKEN if set. Only reads; changes nothing. Exits 0 when it ran, whatever it
 found: read "complete" and "coverage" in the JSON. Exits 2 when it was called wrongly, and 1 when
---out could not be written, in which case the JSON is printed instead so the reading is not lost.`;
+--out could not be written, in which case the JSON is printed instead so the reading is not lost.
+Exits 1 as well when a snapshot could not be saved; the report names which.`;
 
 /** The command line. Kept apart from the reading so the reading can be tested without a process. */
 export async function main(argv, { env = process.env, fetch: fetchFn = globalThis.fetch, stdout = process.stdout, stderr = process.stderr, fs } = {}) {
@@ -601,6 +801,7 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
         if (!Number.isInteger(opts.maxPulls) || opts.maxPulls < 1) throw new Error("--max-pulls needs a whole number above zero");
       }
       else if (a === "--out") opts.out = value();
+      else if (a === "--snapshots") opts.snapshots = value();
       else if (a === "--bugs-file") {
         const list = JSON.parse((fs ?? (await import("node:fs"))).readFileSync(value(), "utf8"));
         if (!Array.isArray(list)) throw new Error("--bugs-file must hold a JSON list");
@@ -621,7 +822,39 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
     return 2;
   }
 
-  const report = await readAndMatch(bugs, { repos: opts.repos, fetch: fetchFn, token: env.GITHUB_TOKEN || env.GH_TOKEN || undefined, maxPulls: opts.maxPulls });
+  const door = asker(fetchFn, env.GITHUB_TOKEN || env.GH_TOKEN || undefined);
+  const report = await readAndMatch(bugs, { repos: opts.repos, maxPulls: opts.maxPulls, door });
+  let unsaved = false;
+  if (opts.snapshots) {
+    // Each snapshot goes to a file of its own, and the report keeps only where it is and how much is in it.
+    const files = fs ?? (await import("node:fs"));
+    const folder = opts.snapshots.replace(/[\\/]+$/, "") || opts.snapshots;
+    const before = door.asked;
+    const snapshots = await snapshotCandidates(report, { door });
+    const pointers = new Map();
+    const tally = { folder, saved: 0, incomplete: [], not_saved: [], requests: door.asked - before };
+    for (const snap of snapshots) {
+      const name = `${snap.repo}#${snap.number}`;
+      const file = `${folder}/${snapshotFileName(snap)}`;
+      const pointer = snapshotPointer(snap, file);
+      try {
+        files.mkdirSync?.(folder, { recursive: true });
+        files.writeFileSync(file, JSON.stringify(snap, null, 2) + "\n");
+        tally.saved++;
+      } catch (err) {
+        pointer.file = null;
+        pointer.not_saved = err.message;
+        tally.not_saved.push(name);
+        unsaved = true;
+      }
+      if (!snap.complete) tally.incomplete.push(name);
+      pointers.set(`${snap.repo.toLowerCase()}#${snap.number}`, pointer);
+    }
+    for (const row of report.bugs) {
+      for (const pull of [...row.pulls, ...row.ambiguous]) pull.snapshot = pointers.get(`${pull.repo.toLowerCase()}#${pull.number}`);
+    }
+    report.snapshots = tally;
+  }
   const json = JSON.stringify(report, null, 2) + "\n";
   if (opts.out) {
     try {
@@ -636,7 +869,7 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
     stdout.write(json);
     stderr.write(summarize(report) + "\n");
   }
-  return 0;
+  return unsaved ? 1 : 0;
 }
 
 // Run only when this file is the program, not when a test imports it. Started through a symlink, argv[1]
