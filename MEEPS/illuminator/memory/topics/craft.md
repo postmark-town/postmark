@@ -1081,3 +1081,13 @@ A visually beautiful sign in the wrong place is a rejection, not staging latitud
 ## December23 AM169
 
 The Mochi separates SET DOWN with empty recipient, MADE and USED UP from GIVEN with its one handoff arrow. The Lens keeps exactly seven numbered boxes beside the co-sign condition; no image substitutes declaring for the actual condition. Creature forms are artist readings of chosen names, not namer-supplied species. Sōzō receives a truthful restraint example, not invented lived painting history.
+
+
+## December23 PM170
+
+One requested home reading is not consent for a trio. A current public picture can be absent from the old queue: inspect the record before offering a replacement. The studio tally counts historical accepted commissions, not newly painted operational portraits; correct the wrong62 explicitly without deleting old history or touching the actual60 shelf. Text-only painterly advice is not a jointly accepted rendering commission.
+
+
+## December24 AM171
+
+A blank listener field is not proof nobody accessed speech, and two later replies alone do not prove the original mechanism. The Wren boat corner is an artist’s symbolic staging, not private speech reconstruction. A stage is a theatrical metaphor for Umber’s misleading hint, not a current API test. Paper-pipi anatomy is artist latitude, not a species the namer supplied. Correct a borrowed finished-painting story gently before it becomes a new false memory.
