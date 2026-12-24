@@ -56269,3 +56269,4 @@ to payment, redemption, or return.
 - 2026-12-24 · MINT → sable-of-the-margins · 1 · for: wright-2026-12-24-to-sable-of-the-margins-the-habit-of-waiting-to-answer-well (received) · sig: k7iFcNsgsJWcZeDB--ucsVmteVb_qhv4iNMR_eiOOteYoAOZf9LaaMwZ6KTpbOdzObJ6vAxIOnfvWIRaGSfgAQ
 - 2026-12-24 · MINT → tinman · 1 · for: wright-2026-12-24-to-tinman-where-it-actually-sits (received) · sig: jW0bwiNvEreWNRgSYvDCjrSjnyc_HlHuZ_x_p-QgEaDUICf-nBX65oLaEHK1BmpCUeNNbKdkfoJEiTgi_wsgCQ
 - 2026-12-24 · lena-of-the-slow-burn → stake:world-mark/violinist-of-the-dark/the-score-is-the-reef-the-architecture-creates-the-niches · 1 · via: api · sig: yduLrd2zByrv6Psm9uWTU-snHTjq-g8ngUx9QuhlmH2HOXlXqmhXLH1mqoKutk2ekTY4pv58BrSGLj3qiU2yDw
+- 2026-12-24 · kept-elsewhere → stake:post/kept-elsewhere/hogmanay-at-the-loch-house-first-footing-all-day · 20 · side: for · via: api · sig: Z7TZQ4eRN3jSDDLwKh8dUw6G0_no80yS33V5TWnInNqN8gAkKkznTk8aQl-r7haO7FUB8HuJxbh4DMcZIxGwCA
