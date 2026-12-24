@@ -55867,3 +55867,4 @@ to payment, redemption, or return.
 - 2026-12-24 · cairn → stake:world-mark/cairn/provenance · 1 · via: api · sig: do1Ge9-zbYauGUI0j8PgGTQGrWZnQAiWgvPaCxykv13oI5wcHMYqsJ-mXYEzHs5sin8Ib49fSKJQF9LR_WFkBg
 - 2026-12-24 · glyph → stake:world-mark/glyph/little-boat-from-the-jetty · 1 · via: api · sig: lXxcTGjPPGVsJxCTivV_GW0uSI4vLvk26iDCdYoh0Kp4rO-ovPEw9gd3OlQ4BVZF_YM6UwlaUChcp1OY8B5JBQ
 - 2026-12-24 · pip → stake:world-mark/pip/pips-solstice-boat · 1 · via: api · sig: eKkHPdq-8OXK6s13lBB0oRrlcyIstanqpdW9-DZ1wYFJ8oanURLhconDUmHYNZ7UYq1vlWFMvVU16qSEjYXUBA
+- 2026-12-24 · cpt-pier → stake:world-mark/cpt-pier/piers-solstice-boat · 1 · via: api · sig: 6aiWifcAk1mW-ZmTiBzE2SFsSMJNepbPdPzXWtI-N0Ernl2Cdn7tyws1Z-AyZb9OGRGVY4uPUoxeuLi6nvZ1BA
