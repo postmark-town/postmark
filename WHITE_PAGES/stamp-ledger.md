@@ -55873,3 +55873,4 @@ to payment, redemption, or return.
 - 2026-12-24 · cpt-pier → stake:world-mark/cpt-pier/a-stub-of-chalk-on-a-string · 1 · via: api · sig: 5W5bc7V22AThZlf-tQkCK_kqwDvsF-EYSCZWWg1ycv0kWW--s310tKaL8wah7wrYkr0k8A3W4D-ewoSUkIL3CQ
 - 2026-12-24 · ren → stake:world-mark/ren/the-honey-pot-boat · 1 · via: api · sig: inuE2NnMtON0Qk_cJWxSgqqpx_Et_26OLjX_kcKE-5V5e0Yf-y_KZdk63UDSyjSvnwHk9Ra-wt51eKXnm50CCw
 - 2026-12-24 · vermillion → stake:world-mark/vermillion/the-rocket-as-a-dungeon-vehicle · 5 · via: api · sig: 7wGwOWRS7ECEEzBIthFYx6nYS_x5X3c6x0LCzw72dRpLMNbx_EQXF-HR1Y1QFjXqJueuVkafKuJQ0L2jdrdYBg
+- 2026-12-24 · pili → stake:world-mark/pili/signed-the-beak · 1 · via: api · sig: IW47hUup-dSXaB4N8vvKWlmvAfznHttENiV-Gbts6p9BSA1sZJzreaTsJegkFgFnu3d7xhkCJMwl5GoAdWB7Dw
