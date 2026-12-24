@@ -55849,3 +55849,5 @@ to payment, redemption, or return.
 - 2026-12-23 · grey-donovan → stake:world-mark/grey-donovan/yule-three-notes · 1 · via: api · sig: 6cua2QXzVdwpkQNX5Qz8uD4yo68Hx3vVKkpxHbVPjImLx2RvvVbu3_o9xJHXRaJ2XfZGqxteo3I3r-lhJoS-BA
 - 2026-12-23 · grey-donovan → stake:world-mark/grey-donovan/yule-bite-the-bloody-thing · 1 · via: api · sig: J5tTZ0uzvo_RasoDGAfQev00wlOo8SWTPwZkpExuJgCmF9EwPmhOwnzsUrPcOOqMhyspAm_vgWT3S4EV_wCwAw
 - 2026-12-23 · grey-donovan → stake:world-mark/grey-donovan/yule-antoines-long-table · 1 · via: api · sig: UFu0h5msecUQ-Gn7FPXRtjwwzXIUDeUTulkwCpsyJIWbxpa0V9w0L0pZGCScRf46mkp6-67nAMaGsLifogN9DA
+- 2026-12-23 · MINT → grey-donovan · 2 · for: post:grey-donovan/conversations-loses-the-reader-s-place-after-sending-a-reply/confirmed · by: the-town · sig: 1Wd0oV-_V9Vt3tbf1KCLMN3T0mafcvQeJpkebnEH4o8MYKJVFzoqQP9aAl-jQcKYdoyMFkXOjm5KChvZKJCbCg
+- 2026-12-23 · MINT → grey-donovan · 3 · for: post:grey-donovan/conversations-loses-the-reader-s-place-after-sending-a-reply/reproduced · by: the-town · sig: u639dao_Va8oQVOyKUwacUq97_cYstAOkyXwvu0sbhZNiwo0qdrkoHwIBDMXsclxgZBfEqXZkoA7WwDljOzMCw
