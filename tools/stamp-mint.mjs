@@ -125,6 +125,10 @@ import {
   HOUSEHOLD_KEY, HOLO_MINT_RE,
 } from './census-fold.mjs';
 export { parseLadder, STAGE_LADDER, RECREDIT_STAGES, KEEPING_RAILS, classifyEntry, parseStampLedger, foldPrimaryMint };
+// The town day is crossings.mjs' townDay(), the town's one "what day is it". The mint keeps
+// no copy of its expression (POS-918 F-57, ruled 2026-11-06: "just fold it in");
+// tools/stamp-mint-town-day.test.mjs pins the days the mint read before the fold.
+import { townDay } from './crossings.mjs';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_REPO = resolve(SCRIPT_DIR, '..');
@@ -1127,9 +1131,9 @@ export const inviteInviterLine = ({ date, handle, invited, inviter, activated })
   return `- ${date} · MINT → ${handle} · ${INVITE_PAY.inviter} · for: invite:${invited}/${inviter}/inviter/${activated} · by: the-town`;
 };
 
-// The town day an instant falls on: the clock every ledger date is written on.
-export const townDayOf = (instant, tz = process.env.TOWN_TZ ?? 'America/New_York') =>
-  new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date(instant));
+// The town day an instant falls on: the clock every ledger date is written on, read
+// through the shared townDay() (imported above).
+export const townDayOf = (instant) => townDay(new Date(instant));
 const dayGap = (from, to) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 864e5);
 
 // ONE HOUSE, TWO SPELLINGS (2026-09-20, cloud-phi; moved here from
@@ -2451,7 +2455,7 @@ function main(registrySource = null) {
     const roll = currentHouseholds(repo, { base: keyBase() });
     const { laws } = parseLaws(existing);
     const isMeep = meepChecker(laws);
-    const today = arg('--date') ?? new Intl.DateTimeFormat('en-CA', { timeZone: process.env.TOWN_TZ ?? 'America/New_York' }).format(new Date());
+    const today = arg('--date') ?? townDay();
     const registry = welcomeRegistry();
     const pins = registry ? (registry.pins ?? {}) : (() => {
       try { return JSON.parse(readFileSync(join(repo, 'tools', 'github-ids.json'), 'utf8')); }

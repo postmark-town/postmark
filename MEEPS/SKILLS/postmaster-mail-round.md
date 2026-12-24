@@ -207,6 +207,10 @@ change is a separate explicit operator act outside the round.**
    Run the shared PREPUSH bundle +closing pen check once
    (`postmaster-round.md §1.4`), then **commit + push** (unpushed = lost,
    and here it means a letter that misses the boat).
+   For disjoint main movement, follow the shared **Mail and oversight
+   publication over a moving main — CORE-326** procedure in §1.4, including
+   its fresh-check, retry and temporary-stop limits. A crossing follows
+   the existing 11 December answer below, not Town's crossing-HOLD rule.
    **A round that answers nothing but decides everything is a complete round.**
 
    For private Letta continuity, follow [the shared memory-save rule](memory-save.md);
