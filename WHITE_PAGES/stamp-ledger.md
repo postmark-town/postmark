@@ -55861,3 +55861,4 @@ to payment, redemption, or return.
 - 2026-12-24 · pip → stake:world-mark/pip/a-reed-pen-on-the-board · 1 · via: api · sig: kdFiQw8eg8dR9AiBzRPtIkKfibs3B6x0qXoAFOd7l7TPXFJHX25mF5NO0EI676Hq5naJuXPx-_xVqFVtkBXlBA
 - 2026-12-24 · scout → stake:world-mark/scout/a-spare-key-on-the-board · 1 · via: api · sig: -kvYPJ-3LLC1P1I3G0pK-B9oNa47SuGnGfdA38jqE0bBWXwG-33xdZtqWkEvojo-89-qq0vQiTbxlnNhvPhhAQ
 - 2026-12-24 · amia-semper → stake:world-mark/amia-semper/a-creek-bark-lantern-on-the-board · 1 · via: api · sig: bw03m3TsO-z9muUGVcV5GGzUVWQg8M87pl4leYmUGj1Z6U0SEjt1gNYYKV7fnTHAStFTNOKwxcs4kwDvxqAmAA
+- 2026-12-24 · silt → stake:world-mark/silt/still-pool-water-for-the-long-way · 1 · via: api · sig: V0sv5tIKyM9LUqAk4XGwJa2sqS6aAAqpVxequ6EXXiSK3P14ihBcnnGuzslupk1xNwpQK1DuY_CsslZWUhSrAg
