@@ -21,7 +21,7 @@
 // tool used to stop, and the Bug Catcher then read each one's discussion by hand. With --snapshots, each
 // candidate is saved to a file of its own: its head, its comments, its formal reviews and the comments
 // left on its diff, each with who wrote it and when. A complete snapshot replaces the one before it, and
-// one that is not complete never replaces anything. That is gathering and nothing else. A snapshot is
+// one that is not complete never replaces a complete one. That is gathering and nothing else. A snapshot is
 // never searched for references, and it says nothing about what a review means, whether the work is
 // merged or live, or whose it is. Those stay the reader's.
 //
@@ -638,35 +638,40 @@ async function listSurfaceOnce(door, base) {
  *
  * A list longer than one page can move while it is being read: when an entry on the first page is
  * deleted, every later one moves up, and the one that crosses the page edge is never listed. So such a
- * list is read twice, as the list of open pull requests is. Two readings that agree stood still. Two
- * that differ are joined, so nothing either saw is lost, and the surface says partial.
+ * list is read twice, as the list of open pull requests is. Two readings that agree, entry for entry and
+ * word for word, stood still. Two that differ in any way are joined and the surface says partial: an
+ * entry both saw is kept as the later reading had it, one that only either saw is kept too, and the
+ * whole is put back in order, oldest first. A comment added or edited between the two readings is
+ * enough to make them differ, and partial is then the truth: the list was moving.
  */
 async function readSurface(door, base, shape) {
   if (door.stop) return { state: "unread", reason: `not asked: ${door.stop}`, pages_read: 0, count: null, items: [] };
-  let list = await listSurfaceOnce(door, base);
-  if (list.whole && list.pages > 1) {
+  const first = await listSurfaceOnce(door, base);
+  let items = first.items.map(shape);
+  const reasons = [...first.reasons];
+  if (first.whole && first.pages > 1) {
     const again = await listSurfaceOnce(door, base);
-    const first = new Set(list.items.map((item) => item.id));
-    const added = again.items.filter((item) => !first.has(item.id));
-    const agree = again.whole && added.length === 0 && again.items.length === list.items.length;
-    if (!agree) {
-      list = {
-        items: [...list.items, ...added],
-        pages: list.pages,
-        whole: false,
-        reasons: [...list.reasons, again.whole
-          ? "the list changed while it was being read; it was read twice and both readings are kept"
-          : `it was read a second time to check the first, and that reading did not finish (${again.reasons.join("; ")})`],
-      };
+    const later = again.items.map(shape);
+    const same = again.whole && later.length === items.length && later.every((item, i) => JSON.stringify(item) === JSON.stringify(items[i]));
+    if (!same) {
+      // The later reading's copy of an entry wins, and nothing either reading saw is dropped.
+      const joined = new Map(items.map((item) => [item.id, item]));
+      for (const item of later) joined.set(item.id, item);
+      const when = (item) => item.created_at ?? item.submitted_at ?? "";
+      items = [...joined.values()].sort((a, b) => (when(a) < when(b) ? -1 : when(a) > when(b) ? 1 : a.id - b.id));
+      // the reason is what makes the surface partial
+      reasons.push(again.whole
+        ? "the list changed while it was being read; it was read twice and both readings are kept, the later one where they differ"
+        : `it was read a second time to check the first, and that reading did not finish (${again.reasons.join("; ")})`);
     }
   }
-  const state = list.whole && list.reasons.length === 0 ? "complete" : list.pages > 0 ? "partial" : "failed";
+  const state = first.whole && reasons.length === 0 ? "complete" : first.pages > 0 ? "partial" : "failed";
   return {
     state,
-    reason: list.reasons.length > 0 ? list.reasons.join("; ") : null,
-    pages_read: list.pages,
-    count: state === "failed" ? null : list.items.length,
-    items: list.items.map(shape),
+    reason: reasons.length > 0 ? reasons.join("; ") : null,
+    pages_read: first.pages,
+    count: state === "failed" ? null : items.length,
+    items,
   };
 }
 
@@ -676,7 +681,7 @@ async function readSurface(door, base, shape) {
  * `candidate` is a pull request as the report lists it ({ repo, number, url, head_sha, ... }). It costs
  * four requests when no surface runs past a hundred entries: the pull request itself, for its head as it
  * stands now, and one for each surface. A surface that runs past a hundred is read twice, to see that it
- * stood still, so it costs two requests for each hundred entries.
+ * stood still, so it costs two requests for each hundred entries: seven in all for 101 comments.
  *
  * `head_moved` says whether the head changed between the listing and this read: true, false, or null when
  * one of the two is not known. `complete` is true only when the pull request and all three surfaces were
@@ -748,30 +753,35 @@ export async function snapshotCandidates(report, { fetch: fetchFn = globalThis.f
 }
 
 /**
- * Whether `repo` is "owner/name" as GitHub allows one to be: an owner of letters, digits and hyphens, and
- * a name of letters, digits, dots, hyphens and underscores that is not "." or "..". Anything else is not
- * a repository, and must never become part of a path.
+ * Whether `repo` is "owner/name" as GitHub allows one to be: an owner of up to 39 letters, digits,
+ * hyphens and underscores (a managed account's short code comes after an underscore), and a name of up
+ * to 100 letters, digits, dots, hyphens and underscores that is not "." or "..". Anything else is not a
+ * repository, and must never become part of a path.
  */
 export function isRepoName(repo) {
   const parts = String(repo).split("/");
   if (parts.length !== 2) return false;
   const [owner, name] = parts;
-  return /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(owner) && /^[A-Za-z0-9._-]{1,100}$/.test(name) && name !== "." && name !== "..";
+  return /^[A-Za-z0-9][A-Za-z0-9_-]{0,38}$/.test(owner) && /^[A-Za-z0-9._-]{1,100}$/.test(name) && name !== "." && name !== "..";
 }
 
 /**
- * The file a complete snapshot is saved under, one per pull request: "owner__name-pull-N.json".
- * An owner cannot hold an underscore, so the first "__" always ends the owner and no two repositories
- * share a name. Throws for anything that is not a repository and a pull request's number, so nothing a
- * caller passes in can name a file outside the folder.
+ * The name a pull request's snapshot files start with: "owner+name+pull-N", in small letters.
+ * No owner and no repository can hold a "+", so no two pull requests share a name, and GitHub does not
+ * tell "Postmark-Town" from "postmark-town", so neither does this. Throws for anything that is not a
+ * repository and a pull request's number, so nothing a caller passes in can name a file outside the folder.
  */
-export function snapshotFileName(snap) {
+export function snapshotFileStem(snap) {
   if (!isRepoName(snap.repo) || !Number.isInteger(snap.number) || snap.number < 1) {
     throw new Error(`"${snap.repo}#${snap.number}" is not a pull request that can be named as a file`);
   }
-  const [owner, name] = snap.repo.split("/");
-  return `${owner}__${name}-pull-${snap.number}.json`;
+  const [owner, name] = snap.repo.toLowerCase().split("/");
+  return `${owner}+${name}+pull-${snap.number}`;
 }
+
+/** The file a complete snapshot is saved under, and the one an incomplete snapshot is. Two at most for a pull request. */
+export const snapshotFileName = (snap) => `${snapshotFileStem(snap)}.json`;
+export const incompleteFileName = (snap) => `${snapshotFileStem(snap)}.incomplete.json`;
 
 /** Whether a snapshot read anything at all. One that did not is never saved, since it holds nothing. */
 export const snapshotReadSomething = (snap) => snap.pull_read.state === "complete" || SNAPSHOT_SURFACES.some((name) => snap.surfaces[name].pages_read > 0);
@@ -791,49 +801,76 @@ export function snapshotPointer(snap, file) {
   };
 }
 
+/** A temporary file older than this was left by a run that died, and is cleared on the next good save. */
+export const STALE_PART_MS = 60 * 60 * 1000;
+
+/** One file, written whole or not at all: to a temporary name of this run's own beside it, and then renamed. */
+function writeWhole(files, file, text) {
+  if (!files.renameSync) return files.writeFileSync(file, text);
+  const part = `${file}.${process.pid}-${Math.random().toString(36).slice(2, 10)}.part`;
+  try {
+    files.writeFileSync(part, text);
+    files.renameSync(part, file);
+  } catch (err) {
+    try { files.unlinkSync?.(part); } catch { /* nothing was left behind, or it cannot be removed */ }
+    throw err;
+  }
+}
+
+/** Remove a file if it can be removed, and say nothing if it cannot: tidying never fails a save. */
+function removeQuietly(files, file) {
+  try { files.unlinkSync?.(file); } catch { /* it stays */ }
+}
+
 /**
  * Save one snapshot under `folder`, and answer what the report should say about it.
  *
- * A COMPLETE snapshot is saved as "<owner>__<name>-pull-<N>.json" and replaces the one before it.
- * An INCOMPLETE one never replaces anything: it is saved beside it, under the time it was taken, as
- * "<owner>__<name>-pull-<N>.incomplete-<time>.json". One that READ NOTHING is not saved at all. So a run
- * that meets the rate limit cannot destroy what an earlier run gathered, and when an earlier complete
- * file is still there the pointer names it as `earlier_complete`.
+ * A pull request has two files at most:
+ *   "<stem>.json"             its last COMPLETE snapshot. Only a complete snapshot ever replaces it.
+ *   "<stem>.incomplete.json"  its last INCOMPLETE one, replaced by the next incomplete one and removed
+ *                             by the next complete save, which makes it out of date.
+ * A snapshot that READ NOTHING is not saved. So a run that meets the rate limit cannot destroy what an
+ * earlier run gathered. Whenever this run did not write the complete file and one is still there, the
+ * pointer names it as `earlier_complete`: after an incomplete run, an empty one, or a save that failed.
+ * A complete snapshot that cannot be saved is dropped, and `not_saved` says so.
  *
- * A file is written whole or not at all: to a temporary name beside it first, and then renamed.
  * Answers { pointer, outcome }, with `outcome` one of "saved", "nothing read" or "not saved".
  */
 export function saveSnapshot(files, folder, snap) {
   const pointer = snapshotPointer(snap, null);
   let outcome = "saved";
+  let whole = null;
   try {
-    const whole = `${folder}/${snapshotFileName(snap)}`;
-    const stamp = snap.taken_at.replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
-    const file = snap.complete ? whole : whole.replace(/\.json$/, `.incomplete-${stamp}.json`);
-    if (!snap.complete && files.existsSync?.(whole)) pointer.earlier_complete = whole;
+    whole = `${folder}/${snapshotFileName(snap)}`;
+    const beside = `${folder}/${incompleteFileName(snap)}`;
     if (!snapshotReadSomething(snap)) {
       pointer.not_saved = "nothing was read, so there was nothing to save";
-      return { pointer, outcome: "nothing read" };
-    }
-    files.mkdirSync?.(folder, { recursive: true });
-    const text = JSON.stringify(snap, null, 2) + "\n";
-    if (files.renameSync) {
-      const part = `${file}.part`;
-      try {
-        files.writeFileSync(part, text);
-        files.renameSync(part, file);
-      } catch (err) {
-        try { files.unlinkSync?.(part); } catch { /* nothing was left behind, or it cannot be removed */ }
-        throw err;
-      }
+      outcome = "nothing read";
     } else {
-      files.writeFileSync(file, text);
+      files.mkdirSync?.(folder, { recursive: true });
+      const file = snap.complete ? whole : beside;
+      writeWhole(files, file, JSON.stringify(snap, null, 2) + "\n");
+      pointer.file = file;
+      if (snap.complete) {
+        // The incomplete file is older than what was just saved, and so is any temporary file a dead run left.
+        removeQuietly(files, beside);
+        const stem = snapshotFileStem(snap);
+        for (const name of files.readdirSync?.(folder) ?? []) {
+          if (!name.startsWith(`${stem}.`) || !name.endsWith(".part")) continue;
+          let age = 0;
+          try { age = Date.now() - files.statSync(`${folder}/${name}`).mtimeMs; } catch { continue; }
+          if (age > STALE_PART_MS) removeQuietly(files, `${folder}/${name}`);
+        }
+      }
     }
-    pointer.file = file;
   } catch (err) {
-    pointer.not_saved = err.message;
+    pointer.not_saved = snap.complete && whole ? `${err.message}; this reading was not kept` : err.message;
     outcome = "not saved";
   }
+  // Said in every case where this run did not write the complete file and one is still on the disk.
+  try {
+    if (whole && pointer.file !== whole && files.existsSync?.(whole)) pointer.earlier_complete = whole;
+  } catch { /* if the folder cannot be looked at, nothing is claimed about it */ }
   return { pointer, outcome };
 }
 
@@ -888,11 +925,17 @@ const USAGE = `usage: node tools/bug-prs.mjs <bug> [<bug> ...] [options]
                         and the summary goes to stderr
   --snapshots <folder>  also save each listed pull request to a file there: its head, its comments,
                         its formal reviews and the comments on its diff, with who wrote each and when.
-                        Four requests a pull request, and two more for each further hundred entries.
-                        A complete snapshot replaces the one before it. An incomplete one is saved
-                        beside it under its own time, and one that read nothing is not saved, so a
-                        bad run never costs an earlier good one. The report says where each is.
-                        A snapshot only gathers.
+                        A snapshot only gathers. Two files at most for a pull request:
+                          owner+name+pull-N.json             the last complete snapshot
+                          owner+name+pull-N.incomplete.json  the last incomplete one
+                        Only a complete snapshot replaces the first, a complete save removes the
+                        second, and one that read nothing is not saved, so a bad run never costs
+                        an earlier good one. The report says where each is.
+                        What it costs: four requests a pull request. A surface past a hundred
+                        entries is read twice to see that it stood still, so 101 comments make it
+                        seven. One comment added between the two readings makes that surface
+                        partial, which is the truth. The second reading can use up the rate limit,
+                        and then the pull requests after it are not read.
 
 Reads GITHUB_TOKEN or GH_TOKEN if set. Only reads; changes nothing. Exits 0 when it ran, whatever it
 found: read "complete" and "coverage" in the JSON. Exits 2 when it was called wrongly, and 1 when

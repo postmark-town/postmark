@@ -782,7 +782,7 @@ test("started through a symlink, it still runs as the program", async (t) => {
 // talked about, saved for the next round. These tests pin down that it gathers whole or says what it
 // missed, and that it never reads what it gathers. No test here touches the network either.
 
-import { snapshotPull, snapshotCandidates, snapshotFileName, snapshotPointer, saveSnapshot, snapshotReadSomething, isRepoName, SNAPSHOT_SURFACES, SNAPSHOT_PAGES_CAP, SNAPSHOT_NOTE } from "./bug-prs.mjs";
+import { snapshotPull, snapshotCandidates, snapshotFileName, incompleteFileName, snapshotPointer, saveSnapshot, snapshotReadSomething, isRepoName, SNAPSHOT_SURFACES, SNAPSHOT_PAGES_CAP, SNAPSHOT_NOTE, STALE_PART_MS } from "./bug-prs.mjs";
 
 /**
  * fakeGitHub, and the four more places a snapshot reads: "repo pull <n>" for the pull request itself, and
@@ -1017,7 +1017,7 @@ test("the same pull request prints the same snapshot, and its file is named for 
   const routes = { [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)), [`${OFFICE} comments 1603 1`]: okJson([apiComment(11, LYRA, "one")]) };
   const a = await snapshotOf(routes), b = await snapshotOf(routes);
   assert.equal(JSON.stringify(a.snap), JSON.stringify(b.snap));
-  assert.equal(snapshotFileName(a.snap), "postmark-town__postmark-office-pull-1603.json");
+  assert.equal(snapshotFileName(a.snap), "postmark-town+postmark-office+pull-1603.json");
   assert.deepEqual(snapshotPointer(a.snap, "snaps/x.json"), {
     file: "snaps/x.json", taken_at: "2026-12-07T02:00:00.000Z", complete: true, head_sha: HEAD, head_moved: false,
     surfaces: { comments: { state: "complete", count: 1 }, reviews: { state: "complete", count: 0 }, review_comments: { state: "complete", count: 0 } },
@@ -1050,7 +1050,7 @@ test("with --snapshots the program saves one file per candidate, and the report 
   const stdout = sink(), stderr = sink();
   const code = await main([`${TOWN}#5760`, `${TOWN}#5745`, "--repos", OFFICE, "--out", "report.json", "--snapshots", "case-5760/snapshots/"], { env: {}, fetch: gh.fetch, stdout, stderr, fs });
   assert.equal(code, 0);
-  const file = "case-5760/snapshots/postmark-town__postmark-office-pull-1603.json";
+  const file = "case-5760/snapshots/postmark-town+postmark-office+pull-1603.json";
   assert.deepEqual(Object.keys(written), [file, "report.json"]);
   assert.deepEqual(made[0], ["case-5760/snapshots", { recursive: true }]);
   const snap = JSON.parse(written[file]);
@@ -1071,7 +1071,7 @@ test("with --snapshots the program saves one file per candidate, and the report 
   assert.match(stdout.text(), /It is not a reading of it\.$/m);
 });
 
-test("an incomplete snapshot is saved under its own time, and the report and the summary name it", async () => {
+test("an incomplete snapshot is saved under its own name, and the report and the summary name it", async () => {
   const gh = fakeGitHubWithTalk(officeWithOneCandidate({ [`${OFFICE} reviews 1603 1`]: refuse(500) }));
   const written = {};
   const fs = { mkdirSync: () => {}, writeFileSync: (path, text) => { written[path] = text; } };
@@ -1080,11 +1080,11 @@ test("an incomplete snapshot is saved under its own time, and the report and the
   const report = JSON.parse(written["report.json"]);
   const pointer = report.bugs[0].pulls[0].snapshot;
   assert.equal(pointer.complete, false);
-  assert.match(pointer.file, /^snaps\/postmark-town__postmark-office-pull-1603\.incomplete-\d{8}T\d{6}Z\.json$/);
+  assert.equal(pointer.file, "snaps/postmark-town+postmark-office+pull-1603.incomplete.json");
   assert.deepEqual(pointer.surfaces.reviews, { state: "failed", count: null });
   assert.deepEqual(report.snapshots.incomplete, [`${OFFICE}#1603`]);
   assert.equal(JSON.parse(written[pointer.file]).surfaces.reviews.state, "failed");
-  assert.equal(written["snaps/postmark-town__postmark-office-pull-1603.json"], undefined);
+  assert.equal(written["snaps/postmark-town+postmark-office+pull-1603.json"], undefined);
   assert.match(stdout.text(), /; incomplete: postmark-town\/postmark-office#1603\./);
 });
 
@@ -1139,7 +1139,7 @@ const noDisk = () => {
 /** Comments numbered from..to, as GitHub would list them. */
 const commentsNumbered = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => apiComment(from + i, LYRA, `comment ${from + i}`));
 
-test("a long surface that moves while it is read is read twice, joined, and called partial", async () => {
+test("a long surface that moves while it is read is read twice, joined in order, and called partial", async () => {
   // 150 comments, and the first is deleted between the two pages: the 101st moves up onto page one and
   // is never listed. One reading alone would call 149 entries complete.
   let firstPages = 0;
@@ -1150,11 +1150,64 @@ test("a long surface that moves while it is read is read twice, joined, and call
   });
   const { comments } = snap.surfaces;
   assert.deepEqual([comments.state, comments.count, comments.pages_read], ["partial", 150, 2]);
-  assert.equal(comments.reason, "the list changed while it was being read; it was read twice and both readings are kept");
-  assert.ok(comments.items.some((c) => c.id === 101), "the entry that slipped across the page edge was found");
-  assert.ok(comments.items.some((c) => c.id === 1), "and the one the first reading saw is kept");
+  assert.equal(comments.reason, "the list changed while it was being read; it was read twice and both readings are kept, the later one where they differ");
+  // every entry either reading saw is there, and the one that slipped across the page edge is back in its place
+  assert.deepEqual(comments.items.map((c) => c.id), Array.from({ length: 150 }, (_, i) => i + 1));
   assert.equal(snap.complete, false);
   assert.equal(gh.asked.filter((a) => a.url.includes("/issues/1603/comments")).length, 4);
+});
+
+test("a second reading that has every entry but never reached the end of the list has not checked the first", async () => {
+  // The second time, GitHub says there is a third page, and then will not give it.
+  let secondPages = 0;
+  const { snap } = await snapshotOf({
+    [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)),
+    [`${OFFICE} comments 1603 1`]: okJson(commentsNumbered(1, 100)),
+    [`${OFFICE} comments 1603 2`]: () => okJson(commentsNumbered(101, 105), secondPages++ === 0 ? {} : { link: '<https://api.github.com/x?page=3>; rel="next"' }),
+    [`${OFFICE} comments 1603 3`]: refuse(502),
+  });
+  assert.deepEqual([snap.surfaces.comments.state, snap.surfaces.comments.count], ["partial", 105]);
+  assert.match(snap.surfaces.comments.reason, /^it was read a second time to check the first, and that reading did not finish \(stopped at page 3: GitHub answered HTTP 502/);
+});
+
+test("an entry only the first reading saw makes the surface partial, though the second found nothing new", async () => {
+  // The last comment is deleted between the two readings. The second reading adds nothing, and is one short.
+  let secondPages = 0;
+  const { snap } = await snapshotOf({
+    [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)),
+    [`${OFFICE} comments 1603 1`]: okJson(commentsNumbered(1, 100)),
+    [`${OFFICE} comments 1603 2`]: () => (secondPages++ === 0 ? okJson(commentsNumbered(101, 102)) : okJson(commentsNumbered(101, 101))),
+  });
+  assert.deepEqual([snap.surfaces.comments.state, snap.surfaces.comments.count], ["partial", 102]);
+  assert.match(snap.surfaces.comments.reason, /^the list changed while it was being read/);
+});
+
+test("two readings that list the same entries but say different things are not called complete, and the later copy is kept", async () => {
+  // 101 reviews, and the last goes from APPROVED to DISMISSED between the two readings.
+  const reviewsNumbered = (state) => Array.from({ length: 101 }, (_, i) => apiReview(500 + i, RIVET, i === 100 ? state : "COMMENTED", HEAD));
+  let secondPages = 0;
+  const { snap } = await snapshotOf({
+    [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)),
+    [`${OFFICE} reviews 1603 1`]: okJson(reviewsNumbered("APPROVED").slice(0, 100)),
+    [`${OFFICE} reviews 1603 2`]: () => okJson(reviewsNumbered(secondPages++ === 0 ? "APPROVED" : "DISMISSED").slice(100)),
+  });
+  const { reviews } = snap.surfaces;
+  assert.deepEqual([reviews.state, reviews.count], ["partial", 101]);
+  assert.equal(reviews.items.at(-1).state, "DISMISSED");
+  assert.match(reviews.reason, /the later one where they differ$/);
+});
+
+test("when two readings differ, what the first reading had already said is still said", async () => {
+  let firstPages = 0;
+  const { snap } = await snapshotOf({
+    [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)),
+    // the first reading meets an entry that is not one, and is otherwise whole
+    [`${OFFICE} comments 1603 1`]: () => (firstPages++ === 0 ? okJson([...commentsNumbered(1, 99), { body: "no id" }]) : okJson(commentsNumbered(1, 100))),
+    [`${OFFICE} comments 1603 2`]: okJson(commentsNumbered(101, 110)),
+  }, listed(1603));
+  assert.equal(snap.surfaces.comments.reason,
+    "an entry was not one, and was left out; the list changed while it was being read; it was read twice and both readings are kept, the later one where they differ");
+  assert.equal(snap.surfaces.comments.count, 110);
 });
 
 test("when the second reading of a long surface does not finish, the first is kept and the surface is partial", async () => {
@@ -1184,21 +1237,28 @@ test("a surface that was not read has no count, in the file and in the report's 
   assert.deepEqual(snapshotPointer(quiet.snap, "f.json").surfaces.reviews, { state: "complete", count: 0 });
 });
 
-test("no two repositories share a snapshot's file name", () => {
+test("no two pull requests share a snapshot's file name, and the name does not depend on how the caller spelled the repository", () => {
   const name = (repo, number = 7) => snapshotFileName({ repo, number });
-  assert.equal(name("a-b/c"), "a-b__c-pull-7.json");
-  assert.equal(name("a/b-c"), "a__b-c-pull-7.json");
-  assert.notEqual(name("a/b__c"), name("a__b/c".replace("__", "-")));
-  assert.equal(name("a/b-pull-7", 3), "a__b-pull-7-pull-3.json");
+  assert.equal(name("a-b/c"), "a-b+c+pull-7.json");
+  assert.equal(name("a/b-c"), "a+b-c+pull-7.json");
+  // an owner can hold an underscore (a managed account's short code), so an underscore cannot be the join
+  assert.equal(name("mona_octo/repo"), "mona_octo+repo+pull-7.json");
+  assert.notEqual(name("a_b/c"), name("a/b_c"));
+  assert.notEqual(name("a/b__c"), name("a__b/c"));
+  assert.equal(name("a/b-pull-7", 3), "a+b-pull-7+pull-3.json");
+  // GitHub does not tell these apart, and a disk that does would keep two files for one pull request
+  assert.equal(name("Postmark-Town/Postmark-Office", 1603), name("postmark-town/postmark-office", 1603));
+  assert.equal(incompleteFileName({ repo: "Postmark-Town/Postmark-Office", number: 1603 }), "postmark-town+postmark-office+pull-1603.incomplete.json");
 });
 
 test("only a repository as GitHub allows one can name a file, so nothing can be saved outside the folder", async () => {
-  for (const good of ["postmark-town/postmark", "a/b", "A1/b.c_d-e", "o/.github"]) assert.equal(isRepoName(good), true, good);
-  for (const bad of ["x/../../../../repos/o/r", "a/..", "a/.", "../b", "a/b/c", "a", "", "a b/c", "a/b c", "a_b/c", "-a/b", "a\\b/c", "a/b\\c", "a/"]) {
+  for (const good of ["postmark-town/postmark", "a/b", "A1/b.c_d-e", "o/.github", "mona_octo/repo", `${"a".repeat(39)}/${"r".repeat(100)}`]) assert.equal(isRepoName(good), true, good);
+  for (const bad of ["x/../../../../repos/o/r", "a/..", "a/.", "../b", "a/b/c", "a", "", "a b/c", "a/b c", "-a/b", "_a/b", "a\\b/c", "a/b\\c", "a/", "a+b/c", "a/b+c",
+    `${"a".repeat(40)}/r`, `a/${"r".repeat(101)}`]) {
     assert.equal(isRepoName(bad), false, bad);
     assert.throws(() => snapshotFileName({ repo: bad, number: 7 }), /is not a pull request that can be named as a file/, bad);
   }
-  for (const number of [0, -1, 1.5, "7", null]) assert.throws(() => snapshotFileName({ repo: "a/b", number }), /cannot|can be named/);
+  for (const number of [0, -1, 1.5, "7", null]) assert.throws(() => snapshotFileName({ repo: "a/b", number }), /can be named as a file/);
   // and the command line refuses such a repository before it asks GitHub anything, with or without --snapshots
   for (const extra of [[], ["--snapshots", "d/e"]]) {
     const gh = fakeGitHubWithTalk();
@@ -1208,53 +1268,147 @@ test("only a repository as GitHub allows one can name a file, so nothing can be 
     assert.equal(gh.asked.length, 0);
     assert.deepEqual(fs.touched, []);
   }
+  // a managed account's owner is a repository like any other, and is asked for
+  const gh = fakeGitHubWithTalk();
+  assert.equal(await main([`${TOWN}#5760`, "--repos", "mona_octo/repo"], { env: {}, fetch: gh.fetch, stdout: sink(), stderr: sink(), fs: noDisk() }), 0);
+  assert.equal(new URL(gh.asked[0].url).pathname, "/repos/mona_octo/repo/pulls");
 });
 
-test("a snapshot is written whole or not at all: to a name beside it, and then renamed", async () => {
-  const { snap } = await snapshotOf({ [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)) });
+/** A disk that only remembers what was done to it, and holds whatever `existing` says it holds. */
+const recordingDisk = (existing = [], over = {}) => {
   const steps = [];
-  const fs = {
-    mkdirSync: () => {}, existsSync: () => false,
-    writeFileSync: (path) => steps.push(`write ${path}`), renameSync: (from, to) => steps.push(`rename ${from} -> ${to}`), unlinkSync: (path) => steps.push(`unlink ${path}`),
+  const short = (path) => path.replace(/\.\d+-[a-z0-9]+\.part$/, ".<run>.part");
+  return {
+    steps,
+    mkdirSync: () => {}, existsSync: (path) => existing.includes(path), readdirSync: () => [],
+    writeFileSync: (path) => { steps.push(`write ${short(path)}`); },
+    renameSync: (from, to) => { steps.push(`rename ${short(from)} -> ${to}`); },
+    unlinkSync: (path) => { steps.push(`unlink ${short(path)}`); },
+    ...over,
   };
-  const file = "snaps/postmark-town__postmark-office-pull-1603.json";
-  assert.deepEqual(saveSnapshot(fs, "snaps", snap).outcome, "saved");
-  assert.deepEqual(steps, [`write ${file}.part`, `rename ${file}.part -> ${file}`]);
-  // a write that fails leaves the real name untouched, clears up after itself, and says so
-  steps.length = 0;
-  const failing = { ...fs, renameSync: () => { throw new Error("EPERM: operation not permitted, rename"); } };
-  const { pointer, outcome } = saveSnapshot(failing, "snaps", snap);
-  assert.equal(outcome, "not saved");
-  assert.equal(pointer.file, null);
-  assert.match(pointer.not_saved, /EPERM/);
-  assert.deepEqual(steps, [`write ${file}.part`, `unlink ${file}.part`]);
+};
+const WHOLE = "snaps/postmark-town+postmark-office+pull-1603.json";
+const BESIDE = "snaps/postmark-town+postmark-office+pull-1603.incomplete.json";
+const completeSnap = async () => (await snapshotOf({ [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)) })).snap;
+const partialSnap = async () => (await snapshotOf({ [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)), [`${OFFICE} reviews 1603 1`]: refuse(500) })).snap;
+
+test("a snapshot is written whole or not at all: to a name of this run's own beside it, and then renamed", async () => {
+  const snap = await completeSnap();
+  const fs = recordingDisk();
+  assert.equal(saveSnapshot(fs, "snaps", snap).outcome, "saved");
+  // the complete file is written, and the incomplete one beside it, now out of date, is cleared
+  assert.deepEqual(fs.steps, [`write ${WHOLE}.<run>.part`, `rename ${WHOLE}.<run>.part -> ${WHOLE}`, `unlink ${BESIDE}`]);
+  // two runs at once never share a temporary name
+  const names = new Set();
+  for (let i = 0; i < 20; i++) saveSnapshot(recordingDisk([], { writeFileSync: (path) => { names.add(path); } }), "snaps", snap);
+  assert.equal(names.size, 20);
+  for (const name of names) assert.match(name, /^snaps\/postmark-town\+postmark-office\+pull-1603\.json\.\d+-[a-z0-9]+\.part$/);
 });
 
-test("an incomplete snapshot never replaces anything, and one that read nothing is not saved", async () => {
-  const written = [];
-  const fs = (existing) => ({ mkdirSync: () => {}, existsSync: (path) => existing.includes(path), writeFileSync: (path) => written.push(path), renameSync: (from, to) => written.push(`-> ${to}`) });
-  const whole = "snaps/postmark-town__postmark-office-pull-1603.json";
-  const partial = (await snapshotOf({ [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)), [`${OFFICE} reviews 1603 1`]: refuse(500) })).snap;
-  const beside = "snaps/postmark-town__postmark-office-pull-1603.incomplete-20261207T020000Z.json";
-  let saved = saveSnapshot(fs([whole]), "snaps", partial);
-  assert.deepEqual([saved.outcome, saved.pointer.file, saved.pointer.earlier_complete], ["saved", beside, whole]);
-  assert.deepEqual(written, [`${beside}.part`, `-> ${beside}`]);
+test("a complete snapshot that cannot be saved is dropped and said so, and the earlier file that is still there is named", async () => {
+  const snap = await completeSnap();
+  // the earlier file is open somewhere else, so the rename is refused
+  const fs = recordingDisk([WHOLE], { renameSync: () => { throw new Error("EPERM: operation not permitted, rename"); } });
+  const { pointer, outcome } = saveSnapshot(fs, "snaps", snap);
+  assert.equal(outcome, "not saved");
+  assert.deepEqual([pointer.file, pointer.earlier_complete], [null, WHOLE]);
+  assert.equal(pointer.not_saved, "EPERM: operation not permitted, rename; this reading was not kept");
+  // the temporary file is cleared, and the incomplete file beside it is left alone since nothing replaced it
+  assert.deepEqual(fs.steps, [`write ${WHOLE}.<run>.part`, `unlink ${WHOLE}.<run>.part`]);
+  // with no earlier file, none is named
+  assert.equal(saveSnapshot(recordingDisk([], { renameSync: () => { throw new Error("EPERM"); } }), "snaps", snap).pointer.earlier_complete, undefined);
+});
+
+test("through the program, a complete snapshot that cannot be saved says the earlier one was kept, in the report and the summary, and exits 1", async () => {
+  const gh = fakeGitHubWithTalk(officeWithOneCandidate());
+  const written = {};
+  const fs = {
+    mkdirSync: () => {}, existsSync: (path) => path === WHOLE, unlinkSync: () => {},
+    writeFileSync: (path, text) => { written[path.replace(/\.\d+-[a-z0-9]+\.part$/, ".part")] = text; },
+    renameSync: () => { throw new Error("EPERM: operation not permitted, rename"); },
+  };
+  const stdout = sink();
+  assert.equal(await main([`${TOWN}#5760`, "--repos", OFFICE, "--out", "report.json", "--snapshots", "snaps"], { env: {}, fetch: gh.fetch, stdout, stderr: sink(), fs }), 1);
+  const report = JSON.parse(written["report.json"]);
+  const pointer = report.bugs[0].pulls[0].snapshot;
+  assert.deepEqual([pointer.file, pointer.earlier_complete, pointer.complete], [null, WHOLE, true]);
+  assert.match(pointer.not_saved, /^EPERM.*; this reading was not kept$/);
+  assert.deepEqual([report.snapshots.saved, report.snapshots.not_saved, report.snapshots.earlier_kept, report.snapshots.incomplete], [0, [`${OFFICE}#1603`], [`${OFFICE}#1603`], []]);
+  assert.match(stdout.text(), /^snapshots: 0 pull requests saved in snaps; an earlier complete snapshot was kept for: postmark-town\/postmark-office#1603; NOT SAVED: postmark-town\/postmark-office#1603\. 4 requests to GitHub\.$/m);
+});
+
+test("a good save clears the temporary files a dead run left for that pull request, and no others", async () => {
+  const snap = await completeSnap();
+  const old = Date.now() - STALE_PART_MS - 60_000, fresh = Date.now() - 1000;
+  const there = {
+    "postmark-town+postmark-office+pull-1603.json.111-aaaa.part": old,              // a dead run's: cleared
+    "postmark-town+postmark-office+pull-1603.incomplete.json.222-bbbb.part": old,   // a dead run's: cleared
+    "postmark-town+postmark-office+pull-1603.json.333-cccc.part": fresh,            // a run still going: left
+    "postmark-town+postmark-office+pull-16030.json.444-dddd.part": old,             // another pull request's: left
+    "postmark-town+postmark-office+pull-1603.json": old,                            // not a temporary file: left
+    "postmark-town+postmark-office+pull-1603.json.555-gone.part": old,              // gone before it could be looked at: passed over
+  };
+  const removed = [];
+  const fs = recordingDisk([], {
+    readdirSync: () => Object.keys(there),
+    statSync: (path) => { const name = path.replace("snaps/", ""); if (name.includes("-gone.")) throw new Error("ENOENT"); return { mtimeMs: there[name] }; },
+    unlinkSync: (path) => { removed.push(path.replace("snaps/", "")); },
+  });
+  assert.equal(saveSnapshot(fs, "snaps", snap).outcome, "saved");
+  // the out-of-date incomplete file and the two dead temporary files, and nothing else
+  assert.deepEqual(removed.sort(), [
+    "postmark-town+postmark-office+pull-1603.incomplete.json",
+    "postmark-town+postmark-office+pull-1603.incomplete.json.222-bbbb.part", "postmark-town+postmark-office+pull-1603.json.111-aaaa.part",
+  ]);
+  // tidying that fails never fails the save
+  const stubborn = recordingDisk([], { readdirSync: () => Object.keys(there), statSync: () => ({ mtimeMs: old }), unlinkSync: () => { throw new Error("EBUSY"); } });
+  assert.equal(saveSnapshot(stubborn, "snaps", snap).outcome, "saved");
+});
+
+test("an incomplete snapshot never replaces a complete one, and one that read nothing is not saved", async () => {
+  const partial = await partialSnap();
+  let fs = recordingDisk([WHOLE]);
+  let saved = saveSnapshot(fs, "snaps", partial);
+  assert.deepEqual([saved.outcome, saved.pointer.file, saved.pointer.earlier_complete], ["saved", BESIDE, WHOLE]);
+  // it goes to its own name, which the next incomplete run will replace, and the complete file is not touched
+  assert.deepEqual(fs.steps, [`write ${BESIDE}.<run>.part`, `rename ${BESIDE}.<run>.part -> ${BESIDE}`]);
   // with no earlier file there is nothing to name
-  saved = saveSnapshot(fs([]), "snaps", partial);
-  assert.equal(saved.pointer.earlier_complete, undefined);
+  assert.equal(saveSnapshot(recordingDisk(), "snaps", partial).pointer.earlier_complete, undefined);
+  // an incomplete snapshot that cannot be saved still names the earlier file
+  saved = saveSnapshot(recordingDisk([WHOLE], { renameSync: () => { throw new Error("ENOSPC: no space left"); } }), "snaps", partial);
+  assert.deepEqual([saved.outcome, saved.pointer.file, saved.pointer.earlier_complete, saved.pointer.not_saved], ["not saved", null, WHOLE, "ENOSPC: no space left"]);
   // nothing read: nothing written, and the earlier file is named
-  written.length = 0;
   const gh = fakeGitHubWithTalk({ [`${OFFICE} pull 1603`]: refuse(429) });
   const nothing = await snapshotPull(listed(1603), { fetch: gh.fetch, now: FIXED });
   assert.equal(snapshotReadSomething(nothing), false);
-  saved = saveSnapshot(fs([whole]), "snaps", nothing);
-  assert.deepEqual([saved.outcome, saved.pointer.file, saved.pointer.earlier_complete], ["nothing read", null, whole]);
+  fs = recordingDisk([WHOLE]);
+  saved = saveSnapshot(fs, "snaps", nothing);
+  assert.deepEqual([saved.outcome, saved.pointer.file, saved.pointer.earlier_complete], ["nothing read", null, WHOLE]);
   assert.equal(saved.pointer.not_saved, "nothing was read, so there was nothing to save");
-  assert.deepEqual(written, []);
+  assert.deepEqual(fs.steps, []);
 });
 
-test("on a real disk: a complete snapshot is replaced only by a complete one, and a bad run costs nothing", async (t) => {
-  const { mkdtempSync, rmSync, readFileSync, readdirSync } = await import("node:fs");
+test("a snapshot that read anything is saved, even when the pull request itself could not be read", async () => {
+  // the pull request answers 404, and its comments are still there to read
+  const { snap } = await snapshotOf({ [`${OFFICE} comments 1603 1`]: okJson([apiComment(11, LYRA, "Still here.")]) });
+  assert.equal(snap.pull_read.state, "failed");
+  assert.equal(snapshotReadSomething(snap), true);
+  const fs = recordingDisk();
+  assert.deepEqual([saveSnapshot(fs, "snaps", snap).outcome, fs.steps.length], ["saved", 2]);
+  // read, and empty, is still something read
+  const { snap: empty } = await snapshotOf({ [`${OFFICE} pull 1603`]: refuse(500) });
+  assert.equal(snapshotReadSomething(empty), true);
+  // and so is the pull request alone, when none of the three surfaces could be read
+  const { snap: headOnly } = await snapshotOf({
+    [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)),
+    [`${OFFICE} comments 1603 1`]: refuse(500), [`${OFFICE} reviews 1603 1`]: refuse(500), [`${OFFICE} review_comments 1603 1`]: refuse(500),
+  });
+  assert.deepEqual(SNAPSHOT_SURFACES.map((name) => headOnly.surfaces[name].pages_read), [0, 0, 0]);
+  assert.equal(snapshotReadSomething(headOnly), true);
+});
+
+test("on a real disk: two files at most for a pull request, a complete one replaced only by a complete one, and a bad run costs nothing", async (t) => {
+  const { mkdtempSync, rmSync, readFileSync, readdirSync, writeFileSync, utimesSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");
   const { join } = await import("node:path");
   const dir = mkdtempSync(join(tmpdir(), "bug-prs-snap-")).replaceAll("\\", "/");
@@ -1264,10 +1418,12 @@ test("on a real disk: a complete snapshot is replaced only by a complete one, an
     const code = await main([`${TOWN}#5760`, "--repos", OFFICE, "--out", `${dir}/report.json`, "--snapshots", `${dir}/snaps/`], { env: {}, fetch: fakeGitHubWithTalk(routes).fetch, stdout, stderr: sink() });
     return { code, said: stdout.text(), report: JSON.parse(readFileSync(`${dir}/report.json`, "utf8")) };
   };
-  const name = "postmark-town__postmark-office-pull-1603.json", whole = `${dir}/snaps/${name}`, pr = `${OFFICE}#1603`;
+  const name = "postmark-town+postmark-office+pull-1603.json", beside = "postmark-town+postmark-office+pull-1603.incomplete.json";
+  const whole = `${dir}/snaps/${name}`, pr = `${OFFICE}#1603`;
+  const halfRead = { [`${OFFICE} reviews 1603 1`]: refuse(500) };
 
   // a good run: one file, whole, and nothing temporary left beside it
-  let { code, report } = await run(officeWithOneCandidate());
+  let { code, report, said } = await run(officeWithOneCandidate());
   assert.equal(code, 0);
   assert.deepEqual(readdirSync(`${dir}/snaps`), [name]);
   const good = readFileSync(whole, "utf8");
@@ -1275,7 +1431,6 @@ test("on a real disk: a complete snapshot is replaced only by a complete one, an
   assert.equal(report.bugs[0].pulls[0].snapshot.file, whole);
 
   // a run that meets the rate limit while listing reads nothing: the good file is untouched, and the report says it was kept
-  let said;
   ({ code, report, said } = await run(officeWithOneCandidate({ [`${OFFICE} commits 1603 1`]: refuse(429) })));
   assert.equal(code, 0);
   assert.match(said, /^snapshots: 0 pull requests saved in .+; nothing could be read for: postmark-town\/postmark-office#1603; an earlier complete snapshot was kept for: postmark-town\/postmark-office#1603\. 0 requests to GitHub\.$/m);
@@ -1285,20 +1440,29 @@ test("on a real disk: a complete snapshot is replaced only by a complete one, an
   assert.deepEqual([report.bugs[0].pulls[0].snapshot.file, report.bugs[0].pulls[0].snapshot.earlier_complete], [null, whole]);
 
   // a run that reads only part is saved beside the good file, never over it
-  ({ code, report } = await run(officeWithOneCandidate({ [`${OFFICE} reviews 1603 1`]: refuse(500) })));
+  ({ code, report } = await run(officeWithOneCandidate(halfRead)));
   assert.equal(readFileSync(whole, "utf8"), good);
-  const beside = readdirSync(`${dir}/snaps`).filter((f) => f !== name);
-  assert.equal(beside.length, 1);
-  assert.match(beside[0], /^postmark-town__postmark-office-pull-1603\.incomplete-\d{8}T\d{6}Z\.json$/);
-  assert.equal(JSON.parse(readFileSync(`${dir}/snaps/${beside[0]}`, "utf8")).surfaces.reviews.state, "failed");
-  assert.deepEqual([report.bugs[0].pulls[0].snapshot.file, report.bugs[0].pulls[0].snapshot.earlier_complete], [`${dir}/snaps/${beside[0]}`, whole]);
+  assert.deepEqual(readdirSync(`${dir}/snaps`).sort(), [beside, name].sort());
+  const firstHalf = readFileSync(`${dir}/snaps/${beside}`, "utf8");
+  assert.equal(JSON.parse(firstHalf).surfaces.reviews.state, "failed");
+  assert.deepEqual([report.bugs[0].pulls[0].snapshot.file, report.bugs[0].pulls[0].snapshot.earlier_complete], [`${dir}/snaps/${beside}`, whole]);
   assert.deepEqual([report.snapshots.saved, report.snapshots.incomplete, report.snapshots.earlier_kept], [1, [pr], [pr]]);
 
-  // the next good run replaces the good file
+  // however many half-read runs follow, there are still two files, and the incomplete one is the latest
+  for (let i = 0; i < 3; i++) await run(officeWithOneCandidate({ ...halfRead, [`${OFFICE} comments 1603 1`]: okJson([apiComment(20 + i, LYRA, `run ${i}`)]) }));
+  assert.deepEqual(readdirSync(`${dir}/snaps`).sort(), [beside, name].sort());
+  assert.equal(JSON.parse(readFileSync(`${dir}/snaps/${beside}`, "utf8")).surfaces.comments.items[0].body, "run 2");
+  assert.equal(readFileSync(whole, "utf8"), good);
+
+  // the next good run replaces the good file, clears the incomplete one, and clears what a dead run left
+  const dead = `${dir}/snaps/${name}.999-dead.part`, living = `${dir}/snaps/${name}.998-live.part`;
+  writeFileSync(dead, "{"); writeFileSync(living, "{");
+  const longAgo = new Date(Date.now() - STALE_PART_MS - 60_000);
+  utimesSync(dead, longAgo, longAgo);
   ({ code, report } = await run(officeWithOneCandidate({ [`${OFFICE} comments 1603 1`]: okJson([apiComment(11, RIVET, "one"), apiComment(12, LYRA, "two")]) })));
   assert.equal(JSON.parse(readFileSync(whole, "utf8")).surfaces.comments.count, 2);
   assert.equal(report.bugs[0].pulls[0].snapshot.earlier_complete, undefined);
-  assert.ok(!readdirSync(`${dir}/snaps`).some((f) => f.endsWith(".part")));
+  assert.deepEqual(readdirSync(`${dir}/snaps`).sort(), [name, `${name}.998-live.part`].sort());
 });
 
 test("an empty --snapshots is refused, since an unset shell variable would give one", async () => {
@@ -1323,7 +1487,7 @@ test("through the program, a pull request under several bugs is read once, and e
   assert.equal(await main([`${TOWN}#5760`, `${TOWN}#5762`, `${TOWN}#5745`, "--repos", OFFICE, "--out", "report.json", "--snapshots", "snaps"], { env: {}, fetch: gh.fetch, stdout: sink(), stderr: sink(), fs }), 0);
   const report = JSON.parse(written["report.json"]);
   assert.deepEqual(report.bugs.map((row) => [row.pulls.length, row.ambiguous.length]), [[1, 0], [1, 0], [0, 1]]);
-  const file = "snaps/postmark-town__postmark-office-pull-1603.json";
+  const file = "snaps/postmark-town+postmark-office+pull-1603.json";
   const pointers = [report.bugs[0].pulls[0].snapshot, report.bugs[1].pulls[0].snapshot, report.bugs[2].ambiguous[0].snapshot];
   for (const pointer of pointers) assert.equal(pointer?.file, file);
   assert.deepEqual(pointers[1], pointers[0]);
