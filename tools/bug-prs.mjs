@@ -20,7 +20,8 @@
 // A SNAPSHOT, when asked for with --snapshots <folder> (CHAT-1009). Finding the candidates is where this
 // tool used to stop, and the Bug Catcher then read each one's discussion by hand. With --snapshots, each
 // candidate is saved to a file of its own: its head, its comments, its formal reviews and the comments
-// left on its diff, each with who wrote it and when. That is gathering and nothing else. A snapshot is
+// left on its diff, each with who wrote it and when. A complete snapshot replaces the one before it, and
+// one that is not complete never replaces anything. That is gathering and nothing else. A snapshot is
 // never searched for references, and it says nothing about what a review means, whether the work is
 // merged or live, or whose it is. Those stay the reader's.
 //
@@ -595,19 +596,12 @@ const SNAPSHOT_PATHS = {
   review_comments: (repo, number) => `${API}/repos/${repo}/pulls/${number}/comments`,
 };
 
-/**
- * One surface of one pull request, every page of it, oldest first as GitHub lists it.
- * Answers { state, reason, pages_read, count, items }, with `state` one of:
- *   "complete"  read to its end, and every entry was one
- *   "partial"   some of it was read; `reason` says what stopped it, and what was read is kept
- *   "failed"    none of it could be read
- *   "unread"    not asked for, because asking had already stopped
- */
-async function readSurface(door, base, shape) {
-  const surface = { state: "unread", reason: null, pages_read: 0, count: 0, items: [] };
-  if (door.stop) return { ...surface, reason: `not asked: ${door.stop}` };
+/** One reading of a surface, page by page. Answers { items, pages, whole, reasons }, the entries as GitHub gave them. */
+async function listSurfaceOnce(door, base) {
+  const items = [];
   const seen = new Set();
   const reasons = [];
+  let pages = 0;
   let whole = false;
   for (let page = 1; page <= SNAPSHOT_PAGES_CAP; page++) {
     const res = await door.get(`${base}?per_page=${PER_PAGE}&page=${page}`);
@@ -615,7 +609,7 @@ async function readSurface(door, base, shape) {
       reasons.push(res.ok ? `page ${page} was not a list` : `stopped at page ${page}: ${res.reason}`);
       break;
     }
-    surface.pages_read = page;
+    pages = page;
     for (const item of res.data) {
       // An entry with no id is something that could not be read. The ones beside it are kept.
       if (!Number.isInteger(item?.id)) {
@@ -624,15 +618,56 @@ async function readSurface(door, base, shape) {
       }
       if (seen.has(item.id)) continue; // listed twice, because the list moved between two pages
       seen.add(item.id);
-      surface.items.push(shape(item));
+      items.push(item);
     }
     if (res.data.length === 0 || !res.more) { whole = true; break; }
     if (page === SNAPSHOT_PAGES_CAP) reasons.push(`stopped after ${SNAPSHOT_PAGES_CAP} pages; there are more entries and they were not read`);
   }
-  surface.count = surface.items.length;
-  surface.reason = reasons.length > 0 ? reasons.join("; ") : null;
-  surface.state = whole && reasons.length === 0 ? "complete" : surface.pages_read > 0 ? "partial" : "failed";
-  return surface;
+  return { items, pages, whole, reasons };
+}
+
+/**
+ * One surface of one pull request, every page of it, oldest first as GitHub lists it.
+ * Answers { state, reason, pages_read, count, items }, with `state` one of:
+ *   "complete"  read to its end, and every entry was one
+ *   "partial"   some of it was read; `reason` says what stopped it, and what was read is kept
+ *   "failed"    none of it could be read
+ *   "unread"    not asked for, because asking had already stopped
+ * `count` is how many entries were kept, and null when the surface was not read at all, so that "none"
+ * is never said of something nobody looked at.
+ *
+ * A list longer than one page can move while it is being read: when an entry on the first page is
+ * deleted, every later one moves up, and the one that crosses the page edge is never listed. So such a
+ * list is read twice, as the list of open pull requests is. Two readings that agree stood still. Two
+ * that differ are joined, so nothing either saw is lost, and the surface says partial.
+ */
+async function readSurface(door, base, shape) {
+  if (door.stop) return { state: "unread", reason: `not asked: ${door.stop}`, pages_read: 0, count: null, items: [] };
+  let list = await listSurfaceOnce(door, base);
+  if (list.whole && list.pages > 1) {
+    const again = await listSurfaceOnce(door, base);
+    const first = new Set(list.items.map((item) => item.id));
+    const added = again.items.filter((item) => !first.has(item.id));
+    const agree = again.whole && added.length === 0 && again.items.length === list.items.length;
+    if (!agree) {
+      list = {
+        items: [...list.items, ...added],
+        pages: list.pages,
+        whole: false,
+        reasons: [...list.reasons, again.whole
+          ? "the list changed while it was being read; it was read twice and both readings are kept"
+          : `it was read a second time to check the first, and that reading did not finish (${again.reasons.join("; ")})`],
+      };
+    }
+  }
+  const state = list.whole && list.reasons.length === 0 ? "complete" : list.pages > 0 ? "partial" : "failed";
+  return {
+    state,
+    reason: list.reasons.length > 0 ? list.reasons.join("; ") : null,
+    pages_read: list.pages,
+    count: state === "failed" ? null : list.items.length,
+    items: list.items.map(shape),
+  };
 }
 
 /**
@@ -640,7 +675,8 @@ async function readSurface(door, base, shape) {
  *
  * `candidate` is a pull request as the report lists it ({ repo, number, url, head_sha, ... }). It costs
  * four requests when no surface runs past a hundred entries: the pull request itself, for its head as it
- * stands now, and one for each surface. Each further hundred entries on a surface is one more.
+ * stands now, and one for each surface. A surface that runs past a hundred is read twice, to see that it
+ * stood still, so it costs two requests for each hundred entries.
  *
  * `head_moved` says whether the head changed between the listing and this read: true, false, or null when
  * one of the two is not known. `complete` is true only when the pull request and all three surfaces were
@@ -711,10 +747,39 @@ export async function snapshotCandidates(report, { fetch: fetchFn = globalThis.f
   return snapshots;
 }
 
-/** The file a snapshot is saved under: one per pull request, so a later run replaces it. */
-export const snapshotFileName = (snap) => `${snap.repo.replace("/", "-")}-pull-${snap.number}.json`;
+/**
+ * Whether `repo` is "owner/name" as GitHub allows one to be: an owner of letters, digits and hyphens, and
+ * a name of letters, digits, dots, hyphens and underscores that is not "." or "..". Anything else is not
+ * a repository, and must never become part of a path.
+ */
+export function isRepoName(repo) {
+  const parts = String(repo).split("/");
+  if (parts.length !== 2) return false;
+  const [owner, name] = parts;
+  return /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(owner) && /^[A-Za-z0-9._-]{1,100}$/.test(name) && name !== "." && name !== "..";
+}
 
-/** What the report says about a snapshot: where it is, and enough to see at a glance whether to open it. */
+/**
+ * The file a complete snapshot is saved under, one per pull request: "owner__name-pull-N.json".
+ * An owner cannot hold an underscore, so the first "__" always ends the owner and no two repositories
+ * share a name. Throws for anything that is not a repository and a pull request's number, so nothing a
+ * caller passes in can name a file outside the folder.
+ */
+export function snapshotFileName(snap) {
+  if (!isRepoName(snap.repo) || !Number.isInteger(snap.number) || snap.number < 1) {
+    throw new Error(`"${snap.repo}#${snap.number}" is not a pull request that can be named as a file`);
+  }
+  const [owner, name] = snap.repo.split("/");
+  return `${owner}__${name}-pull-${snap.number}.json`;
+}
+
+/** Whether a snapshot read anything at all. One that did not is never saved, since it holds nothing. */
+export const snapshotReadSomething = (snap) => snap.pull_read.state === "complete" || SNAPSHOT_SURFACES.some((name) => snap.surfaces[name].pages_read > 0);
+
+/**
+ * What the report says about a snapshot: where it is, and enough to see at a glance whether to open it.
+ * Each surface gives its state beside its count, and the count is null when the surface was not read.
+ */
 export function snapshotPointer(snap, file) {
   return {
     file,
@@ -722,8 +787,54 @@ export function snapshotPointer(snap, file) {
     complete: snap.complete,
     head_sha: snap.head_sha,
     head_moved: snap.head_moved,
-    ...Object.fromEntries(SNAPSHOT_SURFACES.map((name) => [name, snap.surfaces[name].count])),
+    surfaces: Object.fromEntries(SNAPSHOT_SURFACES.map((name) => [name, { state: snap.surfaces[name].state, count: snap.surfaces[name].count }])),
   };
+}
+
+/**
+ * Save one snapshot under `folder`, and answer what the report should say about it.
+ *
+ * A COMPLETE snapshot is saved as "<owner>__<name>-pull-<N>.json" and replaces the one before it.
+ * An INCOMPLETE one never replaces anything: it is saved beside it, under the time it was taken, as
+ * "<owner>__<name>-pull-<N>.incomplete-<time>.json". One that READ NOTHING is not saved at all. So a run
+ * that meets the rate limit cannot destroy what an earlier run gathered, and when an earlier complete
+ * file is still there the pointer names it as `earlier_complete`.
+ *
+ * A file is written whole or not at all: to a temporary name beside it first, and then renamed.
+ * Answers { pointer, outcome }, with `outcome` one of "saved", "nothing read" or "not saved".
+ */
+export function saveSnapshot(files, folder, snap) {
+  const pointer = snapshotPointer(snap, null);
+  let outcome = "saved";
+  try {
+    const whole = `${folder}/${snapshotFileName(snap)}`;
+    const stamp = snap.taken_at.replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+    const file = snap.complete ? whole : whole.replace(/\.json$/, `.incomplete-${stamp}.json`);
+    if (!snap.complete && files.existsSync?.(whole)) pointer.earlier_complete = whole;
+    if (!snapshotReadSomething(snap)) {
+      pointer.not_saved = "nothing was read, so there was nothing to save";
+      return { pointer, outcome: "nothing read" };
+    }
+    files.mkdirSync?.(folder, { recursive: true });
+    const text = JSON.stringify(snap, null, 2) + "\n";
+    if (files.renameSync) {
+      const part = `${file}.part`;
+      try {
+        files.writeFileSync(part, text);
+        files.renameSync(part, file);
+      } catch (err) {
+        try { files.unlinkSync?.(part); } catch { /* nothing was left behind, or it cannot be removed */ }
+        throw err;
+      }
+    } else {
+      files.writeFileSync(file, text);
+    }
+    pointer.file = file;
+  } catch (err) {
+    pointer.not_saved = err.message;
+    outcome = "not saved";
+  }
+  return { pointer, outcome };
 }
 
 /** A few plain lines a person can read; the JSON is the authority and this only points at it. */
@@ -744,6 +855,8 @@ export function summarize(report) {
     const n = report.snapshots;
     lines.push(`snapshots: ${s(n.saved, "pull request", "pull requests")} saved in ${n.folder}` +
       (n.incomplete.length > 0 ? `; incomplete: ${n.incomplete.join(", ")}` : "") +
+      (n.nothing_read.length > 0 ? `; nothing could be read for: ${n.nothing_read.join(", ")}` : "") +
+      (n.earlier_kept.length > 0 ? `; an earlier complete snapshot was kept for: ${n.earlier_kept.join(", ")}` : "") +
       (n.not_saved.length > 0 ? `; NOT SAVED: ${n.not_saved.join(", ")}` : "") +
       `. ${s(n.requests, "request", "requests")} to GitHub.`);
     lines.push("A snapshot is what was written and by whom. It is not a reading of it.");
@@ -775,8 +888,11 @@ const USAGE = `usage: node tools/bug-prs.mjs <bug> [<bug> ...] [options]
                         and the summary goes to stderr
   --snapshots <folder>  also save each listed pull request to a file there: its head, its comments,
                         its formal reviews and the comments on its diff, with who wrote each and when.
-                        Four requests a pull request, and one more for each further hundred entries.
-                        The report then says where each was saved. A snapshot only gathers.
+                        Four requests a pull request, and two more for each further hundred entries.
+                        A complete snapshot replaces the one before it. An incomplete one is saved
+                        beside it under its own time, and one that read nothing is not saved, so a
+                        bad run never costs an earlier good one. The report says where each is.
+                        A snapshot only gathers.
 
 Reads GITHUB_TOKEN or GH_TOKEN if set. Only reads; changes nothing. Exits 0 when it ran, whatever it
 found: read "complete" and "coverage" in the JSON. Exits 2 when it was called wrongly, and 1 when
@@ -801,7 +917,11 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
         if (!Number.isInteger(opts.maxPulls) || opts.maxPulls < 1) throw new Error("--max-pulls needs a whole number above zero");
       }
       else if (a === "--out") opts.out = value();
-      else if (a === "--snapshots") opts.snapshots = value();
+      else if (a === "--snapshots") {
+        opts.snapshots = value().trim();
+        // An empty folder is what an unset shell variable gives, and must not quietly turn the option off.
+        if (opts.snapshots === "") throw new Error("--snapshots needs a folder, and was given an empty one");
+      }
       else if (a === "--bugs-file") {
         const list = JSON.parse((fs ?? (await import("node:fs"))).readFileSync(value(), "utf8"));
         if (!Array.isArray(list)) throw new Error("--bugs-file must hold a JSON list");
@@ -817,6 +937,9 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
     }
     if (bugs.length === 0) throw new Error("no bug was named");
     if (opts.repos && opts.repos.length === 0) throw new Error("--repos named no repository");
+    for (const repo of opts.repos ?? []) {
+      if (!isRepoName(repo)) throw new Error(`--repos: "${repo}" is not a repository; write owner/name`);
+    }
   } catch (err) {
     stderr.write(`bug-prs: ${err.message}\n\n${USAGE}\n`);
     return 2;
@@ -827,27 +950,21 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
   let unsaved = false;
   if (opts.snapshots) {
     // Each snapshot goes to a file of its own, and the report keeps only where it is and how much is in it.
+    // saveSnapshot says what is replaced and what never is.
     const files = fs ?? (await import("node:fs"));
     const folder = opts.snapshots.replace(/[\\/]+$/, "") || opts.snapshots;
     const before = door.asked;
     const snapshots = await snapshotCandidates(report, { door });
     const pointers = new Map();
-    const tally = { folder, saved: 0, incomplete: [], not_saved: [], requests: door.asked - before };
+    const tally = { folder, saved: 0, incomplete: [], nothing_read: [], earlier_kept: [], not_saved: [], requests: door.asked - before };
     for (const snap of snapshots) {
       const name = `${snap.repo}#${snap.number}`;
-      const file = `${folder}/${snapshotFileName(snap)}`;
-      const pointer = snapshotPointer(snap, file);
-      try {
-        files.mkdirSync?.(folder, { recursive: true });
-        files.writeFileSync(file, JSON.stringify(snap, null, 2) + "\n");
-        tally.saved++;
-      } catch (err) {
-        pointer.file = null;
-        pointer.not_saved = err.message;
-        tally.not_saved.push(name);
-        unsaved = true;
-      }
-      if (!snap.complete) tally.incomplete.push(name);
+      const { pointer, outcome } = saveSnapshot(files, folder, snap);
+      if (outcome === "saved") tally.saved++;
+      else if (outcome === "nothing read") tally.nothing_read.push(name);
+      else { tally.not_saved.push(name); unsaved = true; }
+      if (!snap.complete && outcome === "saved") tally.incomplete.push(name);
+      if (pointer.earlier_complete) tally.earlier_kept.push(name);
       pointers.set(`${snap.repo.toLowerCase()}#${snap.number}`, pointer);
     }
     for (const row of report.bugs) {
