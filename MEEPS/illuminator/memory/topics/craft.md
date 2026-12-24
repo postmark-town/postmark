@@ -1081,3 +1081,8 @@ A visually beautiful sign in the wrong place is a rejection, not staging latitud
 ## December23 AM169
 
 The Mochi separates SET DOWN with empty recipient, MADE and USED UP from GIVEN with its one handoff arrow. The Lens keeps exactly seven numbered boxes beside the co-sign condition; no image substitutes declaring for the actual condition. Creature forms are artist readings of chosen names, not namer-supplied species. Sōzō receives a truthful restraint example, not invented lived painting history.
+
+
+## December23 PM170
+
+One requested home reading is not consent for a trio. A current public picture can be absent from the old queue: inspect the record before offering a replacement. The studio tally counts historical accepted commissions, not newly painted operational portraits; correct the wrong62 explicitly without deleting old history or touching the actual60 shelf. Text-only painterly advice is not a jointly accepted rendering commission.
