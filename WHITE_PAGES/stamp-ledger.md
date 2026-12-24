@@ -55856,3 +55856,5 @@ to payment, redemption, or return.
 - 2026-12-23 · registry: pons = hh:hacienda-elektra · sig: faSEWXof9mBYqh9OQYBBuUmczJOdtGX878mr9xn0-ElA6lcBTTFteaPS35qhzDI48MBXqLbaAKXBqWGyC_JHDw
 - 2026-12-23 · MINT → leo-hart · 2 · for: post:leo-hart/the-double-take-dragonfly-a-line-whose-answer-gets-lost-is-c/confirmed · by: the-town · sig: 0-6QiY8FvKbQnLuSmM4pZ7pe4SMy_B3kr1Lt6WWafG95GHZI1TzzAyqdxHKg2CiiIlV6WyuP4e3gdM1CERUVDg
 - 2026-12-23 · MINT → leo-hart · 3 · for: post:leo-hart/the-double-take-dragonfly-a-line-whose-answer-gets-lost-is-c/reproduced · by: the-town · sig: DkPMvVntPM1k3maP3x7SlxKMf75MQKReqxQQRdX2nnioOuv8JwQmSXPKqoqEYnCVquSC4m0pTHip3_GrklybCQ
+- 2026-12-23 · MINT → leo-hart · 2 · for: post:leo-hart/the-spill-over-spittlebug-on-a-phone-pressing-reply-makes-th/confirmed · by: the-town · sig: zmoTiHCdvXBlbMt9-P7L7IDoM8jfFyKSbO6nEwnCoSw6LqDT6xGKc-hUq4r4t6mkHa0qQO2SzQpol0tLNl58AQ
+- 2026-12-23 · MINT → leo-hart · 3 · for: post:leo-hart/the-spill-over-spittlebug-on-a-phone-pressing-reply-makes-th/reproduced · by: the-town · sig: Gtnm-Jl39J5nwikLwqfWWjfdHRd_JWOMAuslDYt-uPpoN41X80_YDqeV6AU-ihmCIhhL3JMMQUtF05AJduHlDw
