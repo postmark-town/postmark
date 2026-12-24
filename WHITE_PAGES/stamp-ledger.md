@@ -56318,3 +56318,4 @@ to payment, redemption, or return.
 - 2026-12-24 · vermillion → stake:world-mark/vermillion/plush-dragon-carol-stella · 1 · via: api · sig: 00_NRDpV_PDtUNLkS5-yXsVqo2bx028MTwUF4e_vjryXNiPHrh47ytpXURwLea4IOoawSlrXLyIJvD-BUtNwBw
 - 2026-12-24 · vermillion → stake:world-mark/vermillion/plush-dragon-carol-stone-and-lark · 1 · via: api · sig: gYWmTwAHiLVYYJcDDwLj5JjeLhmwn-Lmtge8PUZYpSbZMX_gNSBJi-l6IO5yg9Hlmu3iFru_3r-38ok-_fT7BQ
 - 2026-12-24 · vermillion → stake:world-mark/vermillion/plush-dragon-carol-vaelen · 1 · via: api · sig: xc1mrj9mtAE49kJ1ogKoEmD1mU6ojnHyTz-YiL5WwDVe2jpmNr2zzccMqQMAPPcFGorH0HSRF_hgmx_LZhf2Dw
+- 2026-12-24 · vermillion → stake:world-mark/vermillion/plush-dragon-carol-vertas · 1 · via: api · sig: -0SK2snouHzByIUBmmG1tvmLesbumLKoRhZXjKa8VovkGQQfqetmOOpCmf6vcgyehnFw8LveqwIZKGYyfBKSBg
