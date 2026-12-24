@@ -834,6 +834,74 @@ export function snapshotFileStem(snap) {
 export const snapshotFileName = (snap) => `${snapshotFileStem(snap)}.json`;
 export const incompleteFileName = (snap) => `${snapshotFileStem(snap)}.incomplete.json`;
 
+/**
+ * Whether a path's last part begins with a snapshot's file name, complete or incomplete, in any letter
+ * case. Whatever follows the name counts too, since the temporary file a save writes first begins with it.
+ * The last part is the one the path comes to rest on: a separator at the end, a "." and a part undone by
+ * the ".." after it name nothing of their own, and neither does a drive letter in front ("C:name").
+ */
+export function namedLikeSnapshot(path) {
+  const parts = [];
+  for (const part of String(path).replace(/^[A-Za-z]:/, "").split(/[\\/]+/)) {
+    if (part === "" || part === ".") continue;
+    if (part === "..") parts.pop();
+    else parts.push(part);
+  }
+  return /^[\w.-]+\+[\w.-]+\+pull-\d+(\.incomplete)?\.json/i.test(parts.at(-1) ?? "");
+}
+
+/**
+ * Whether two paths are one file on the disk: the same device and file number, which a link, a short name
+ * or another spelling of the path cannot hide. Where the disk gives no file number, the same real path.
+ * A path with nothing at it is no file, so it is not the same as any.
+ */
+function sameFile(files, a, b) {
+  try {
+    const x = files.statSync(a, { bigint: true }), y = files.statSync(b, { bigint: true });
+    if (x.ino && y.ino) return x.dev === y.dev && x.ino === y.ino;
+    const real = files.realpathSync.native ?? files.realpathSync;
+    return real(a).toLowerCase() === real(b).toLowerCase();
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * A Windows named pipe, by its name. Asking the disk what one is opens it, which uses up a connection its
+ * reader was keeping for the report, so a pipe is never asked. No snapshot is kept among the pipes.
+ */
+const isPipeName = (path) => /^[\\/]{2}[.?][\\/]pipe[\\/]/i.test(String(path));
+
+/**
+ * Whether a path is a link that leads nowhere. What a link leads to is asked of the disk and not read
+ * off its path, since a pipe is somewhere and has no path to follow.
+ */
+function leadsNowhere(files, path) {
+  if (isPipeName(path)) return false;
+  try {
+    if (files.lstatSync?.(path)?.isSymbolicLink?.() !== true) return false;
+  } catch {
+    return false; // nothing is there, so it is no link
+  }
+  try { files.statSync(path); } catch { return true; }
+  return false;
+}
+
+/**
+ * The snapshot's file in `folder` that `out` is, or null. Asked once the snapshots are saved and before the
+ * report is written, since a path that named nothing when the run began can be a snapshot's file by now.
+ */
+export function snapshotFileAt(files, folder, out) {
+  if (!files.statSync || !files.readdirSync || isPipeName(out)) return null;
+  let names;
+  // The separator makes a bare drive ("C:") its root, as the saves read it, and not the folder the run is in.
+  try { names = files.readdirSync(`${folder}/`) ?? []; } catch { return null; }
+  for (const name of names) {
+    if (namedLikeSnapshot(name) && sameFile(files, out, `${folder}/${name}`)) return `${folder}/${name}`;
+  }
+  return null;
+}
+
 /** Whether a snapshot read anything at all. One that did not is never saved, since it holds nothing. */
 export const snapshotReadSomething = (snap) => ["complete", "partial"].includes(snap.pull_read.state) || SNAPSHOT_SURFACES.some((name) => snap.surfaces[name].pages_read > 0);
 
@@ -1022,7 +1090,12 @@ const USAGE = `usage: node tools/bug-prs.mjs <bug> [<bug> ...] [options]
                         (default: ${DEFAULT_REPOS.join(", ")})
   --max-pulls <n>       the most open pull requests read per repository (default ${DEFAULT_MAX_PULLS})
   --out <path>          write the JSON there and print the summary; without it the JSON is printed
-                        and the summary goes to stderr
+                        and the summary goes to stderr. With --snapshots it may not be a snapshot's
+                        file, which the report would be written over: one named like a snapshot's is
+                        refused with exit 2, and one that turns out to be a snapshot's file by a link
+                        or another spelling is left alone, with the JSON printed and exit 1. A link
+                        that leads nowhere is refused with exit 2 as well, since the report would
+                        make the file it names.
   --snapshots <folder>  also save each listed pull request to a file there: its head, its comments,
                         its formal reviews and the comments on its diff, with who wrote each and when.
                         A snapshot only gathers. Two files at most for a pull request:
@@ -1091,6 +1164,25 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
     for (const repo of opts.repos ?? []) {
       if (!isRepoName(repo)) throw new Error(`--repos: "${repo}" is not a repository; write owner/name`);
     }
+    if (opts.snapshots && opts.out) {
+      // The report is written last, so written over a snapshot's file it would destroy the evidence the
+      // run has just said it kept. A destination that is one is refused before GitHub is asked anything:
+      // by its own name, wherever it is, and by the name of the file it leads to when it is a link.
+      const files = fs ?? (await import("node:fs"));
+      let leadsTo = null;
+      if (!isPipeName(opts.out)) {
+        try { leadsTo = (files.realpathSync?.native ?? files.realpathSync)?.(opts.out) ?? null; } catch { /* nothing is there yet */ }
+      }
+      if (namedLikeSnapshot(opts.out) || (leadsTo !== null && namedLikeSnapshot(leadsTo))) {
+        throw new Error(`--out: "${opts.out}" is a snapshot's file, and the report would be written over it; give the report a name of its own`);
+      }
+      // A link that leads nowhere says nothing here of where the report would land, and writing through it
+      // makes the file it names, which could be a snapshot's name this run does not save. So it is refused,
+      // here and again before the report is written, for one that could not be seen until its folder was made.
+      if (leadsNowhere(files, opts.out)) {
+        throw new Error(`--out: "${opts.out}" is a link that leads nowhere, and with --snapshots the report is not written through one; give the report a file of its own`);
+      }
+    }
   } catch (err) {
     stderr.write(`bug-prs: ${err.message}\n\n${USAGE}\n`);
     return 2;
@@ -1100,6 +1192,7 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
   // With no bug to look for there is nothing to list, so no repository is read.
   const report = await readAndMatch(bugs, { repos: bugs.length === 0 ? [] : opts.repos, maxPulls: opts.maxPulls, door });
   let unsaved = false;
+  let overSnapshot = null, throughDeadLink = false;
   if (opts.snapshots) {
     // Each snapshot goes to a file of its own, and the report keeps only where it is and how much is in it.
     // saveSnapshot says what is replaced and what never is.
@@ -1132,8 +1225,24 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
     // and each pull request asked for carries its own `snapshot.complete`.
     if (bugs.length === 0) report.complete = null;
     report.snapshots = tally;
+    if (opts.out) {
+      overSnapshot = snapshotFileAt(files, folder, opts.out);
+      throughDeadLink = leadsNowhere(files, opts.out);
+    }
   }
   const json = JSON.stringify(report, null, 2) + "\n";
+  if (overSnapshot === null && throughDeadLink) {
+    stdout.write(json);
+    stderr.write(`bug-prs: ${opts.out} is a link that leads nowhere, so the report was not written through it and the JSON is printed instead\n${summarize(report)}\n`);
+    return 1;
+  }
+  if (overSnapshot !== null) {
+    // Whatever its name, the destination is a snapshot's file on the disk: a link to one, or another
+    // spelling of its path. The snapshot stays, and the report is printed so the reading is not lost.
+    stdout.write(json);
+    stderr.write(`bug-prs: ${opts.out} is the snapshot's file ${overSnapshot}, so the report was not written there and the JSON is printed instead\n${summarize(report)}\n`);
+    return 1;
+  }
   if (opts.out) {
     try {
       (fs ?? (await import("node:fs"))).writeFileSync(opts.out, json);

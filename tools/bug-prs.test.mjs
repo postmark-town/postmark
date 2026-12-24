@@ -782,7 +782,7 @@ test("started through a symlink, it still runs as the program", async (t) => {
 // talked about, saved for the next round. These tests pin down that it gathers whole or says what it
 // missed, and that it never reads what it gathers. No test here touches the network either.
 
-import { parsePullArg, snapshotPull, snapshotCandidates, snapshotFileName, incompleteFileName, snapshotPointer, saveSnapshot, snapshotReadSomething, isRepoName, SNAPSHOT_SURFACES, SNAPSHOT_PAGES_CAP, SNAPSHOT_NOTE, STALE_PART_MS } from "./bug-prs.mjs";
+import { parsePullArg, snapshotPull, snapshotCandidates, snapshotFileName, incompleteFileName, snapshotPointer, saveSnapshot, snapshotReadSomething, isRepoName, namedLikeSnapshot, snapshotFileAt, SNAPSHOT_SURFACES, SNAPSHOT_PAGES_CAP, SNAPSHOT_NOTE, STALE_PART_MS } from "./bug-prs.mjs";
 
 /**
  * fakeGitHub, and the four more places a snapshot reads: "repo pull <n>" for the pull request itself, and
@@ -1468,6 +1468,240 @@ test("on a real disk: two files at most for a pull request, a complete one repla
   assert.equal(JSON.parse(readFileSync(whole, "utf8")).surfaces.comments.count, 2);
   assert.equal(report.bugs[0].pulls[0].snapshot.earlier_complete, undefined);
   assert.deepEqual(readdirSync(`${dir}/snaps`).sort(), [name, `${name}.998-live.part`].sort());
+});
+
+test("the report is never written over a snapshot's file: a destination that is one is refused before GitHub is asked anything", async () => {
+  const name = "postmark-town+postmark-office+pull-1587";
+  for (const out of [
+    `snaps/${name}.json`, `snaps/${name}.incomplete.json`, `snaps\\${name}.json`, `elsewhere/${name}.json`, `${name}.json`,
+    `snaps/${name.toUpperCase()}.JSON`, `snaps/${name}.json.4242-abc123.part`, `snaps/${name}.json.`,
+    // a path that comes to rest on a snapshot's file, however it ends
+    `snaps/${name}.json/`, `snaps/${name}.json\\`, `snaps/${name}.json/.`, `snaps/${name}.json/x/..`, `snaps/x/../${name}.json//`,
+    // a drive letter in front of the name, which Windows reads as the folder the run is in
+    `C:${name}.json`, `c:${name}.incomplete.json`, `C:\\snaps\\${name}.json`,
+  ]) {
+    const gh = fakeGitHubWithTalk({ [`${OFFICE} pull 1587`]: okJson(apiMerged(OFFICE, 1587)) });
+    const stderr = sink(), fs = noDisk();
+    assert.equal(await main(["--pull", `${OFFICE}#1587`, "--snapshots", "snaps", "--out", out], { env: {}, fetch: gh.fetch, stdout: sink(), stderr, fs }), 2, out);
+    assert.match(stderr.text(), /^bug-prs: --out: ".+" is a snapshot's file, and the report would be written over it/);
+    assert.equal(gh.asked.length, 0, out);
+    assert.deepEqual(fs.touched, [], out);
+  }
+  // a link with a name of its own that leads to a snapshot's file is one too
+  const gh = fakeGitHubWithTalk({ [`${OFFICE} pull 1587`]: okJson(apiMerged(OFFICE, 1587)) });
+  const linked = { ...noDisk(), realpathSync: (path) => (path === "report.json" ? `/somewhere/snaps/${name}.json` : path) };
+  assert.equal(await main(["--pull", `${OFFICE}#1587`, "--snapshots", "snaps", "--out", "report.json"], { env: {}, fetch: gh.fetch, stdout: sink(), stderr: sink(), fs: linked }), 2);
+  assert.equal(gh.asked.length, 0);
+  // an ordinary name is not refused, in the snapshots' folder or out of it, and neither is one that only resembles a snapshot's
+  for (const out of ["report.json", "snaps/report.json", "snaps/pull-1587.json", `snaps/notes-on-${name}.txt`, `snaps/${name}.json/../report.json`]) {
+    const ok = fakeGitHubWithTalk({ [`${OFFICE} pull 1587`]: okJson(apiMerged(OFFICE, 1587)) });
+    const written = [];
+    assert.equal(await main(["--pull", `${OFFICE}#1587`, "--snapshots", "snaps", "--out", out], { env: {}, fetch: ok.fetch, stdout: sink(), stderr: sink(), fs: { mkdirSync: () => {}, writeFileSync: (path) => { written.push(path); } } }), 0, out);
+    assert.equal(written.at(-1), out);
+  }
+  // and without --snapshots there is no snapshot to write over, so the name is the caller's own business
+  const plain = fakeGitHubWithTalk(officeWithOneCandidate());
+  const wrote = [];
+  assert.equal(await main([`${TOWN}#5760`, "--repos", OFFICE, "--out", `${name}.json`], { env: {}, fetch: plain.fetch, stdout: sink(), stderr: sink(), fs: { writeFileSync: (path) => { wrote.push(path); } } }), 0);
+  assert.deepEqual(wrote, [`${name}.json`]);
+});
+
+test("a path is named like a snapshot by the part it comes to rest on, and the folder is listed as the saves read it", () => {
+  const name = "postmark-town+postmark-office+pull-1587";
+  for (const yes of [`${name}.json`, `a/b/${name}.incomplete.json`, `snaps/${name}.json/x/..`, `snaps/${name}.json/./`, `snaps\\x\\..\\${name}.json`, `C:${name}.json`, `${name.toUpperCase()}.JSON`, `${name}.json.1-a.part`]) {
+    assert.equal(namedLikeSnapshot(yes), true, yes);
+  }
+  for (const no of ["report.json", `snaps/${name}.json/../report.json`, `${name}.txt`, "pull-1587.json", "", "..", `snaps/${name}.json/..`]) {
+    assert.equal(namedLikeSnapshot(no), false, no);
+  }
+  // a bare drive is its root for the saves, so it is listed with the separator, not as the folder the run is in
+  const listed = [];
+  const fs = { statSync: () => ({ dev: 1n, ino: 7n }), readdirSync: (folder) => { listed.push(folder); return [`${name}.json`]; } };
+  assert.equal(snapshotFileAt(fs, "C:", "report.json"), `C:/${name}.json`);
+  assert.deepEqual(listed, ["C:/"]);
+  // a disk that cannot list or cannot say what a file is has nothing to compare, and a list that is not one is no list
+  assert.equal(snapshotFileAt({ statSync: () => ({ dev: 1n, ino: 7n }) }, "snaps", "report.json"), null);
+  assert.equal(snapshotFileAt({ statSync: () => ({ dev: 1n, ino: 7n }), readdirSync: () => undefined }, "snaps", "report.json"), null);
+  assert.equal(snapshotFileAt({ statSync: () => ({ dev: 1n, ino: 7n }), readdirSync: () => { throw new Error("ENOENT"); } }, "snaps", "report.json"), null);
+});
+
+test("beside snapshots, a report bound for a device, or for a link that leads to one, is written to it as ever", async () => {
+  // a link to a pipe leads somewhere, though no path can be followed to it: the disk is asked, not the path
+  const gh = fakeGitHubWithTalk({ [`${OFFICE} pull 1587`]: okJson(apiMerged(OFFICE, 1587)) });
+  const nowhere = () => { throw Object.assign(new Error("ENOENT"), { code: "ENOENT" }); };
+  const fs = recordingDisk([], { lstatSync: () => ({ isSymbolicLink: () => true }), realpathSync: nowhere, statSync: () => ({ dev: 1n, ino: 9n, isFile: () => false }), readdirSync: () => [] });
+  assert.equal(await main(["--pull", `${OFFICE}#1587`, "--snapshots", "snaps", "--out", "/dev/stdout"], { env: {}, fetch: gh.fetch, stdout: sink(), stderr: sink(), fs }), 0);
+  assert.equal(fs.steps.at(-1), "write /dev/stdout");
+  // a Windows named pipe is never asked what it is, since asking opens it and its reader is waiting for the report
+  for (const pipe of ["\\\\.\\pipe\\bug-prs-report", "//./pipe/bug-prs-report", "\\\\?\\PIPE\\bug-prs-report"]) {
+    const opened = [];
+    const ask = (what) => (path) => { if (path === pipe) { opened.push(what); throw new Error("EBUSY"); } return { dev: 1n, ino: 9n, isSymbolicLink: () => false }; };
+    const disk = recordingDisk([], { lstatSync: ask("lstat"), statSync: ask("stat"), realpathSync: (path) => { if (path === pipe) { opened.push("realpath"); throw new Error("EBUSY"); } return path; }, readdirSync: () => ["postmark-town+postmark-office+pull-1587.json"] });
+    const once = fakeGitHubWithTalk({ [`${OFFICE} pull 1587`]: okJson(apiMerged(OFFICE, 1587)) });
+    assert.equal(await main(["--pull", `${OFFICE}#1587`, "--snapshots", "snaps", "--out", pipe], { env: {}, fetch: once.fetch, stdout: sink(), stderr: sink(), fs: disk }), 0, pipe);
+    assert.deepEqual([opened, disk.steps.at(-1)], [[], `write ${pipe}`], pipe);
+  }
+  // and on a real disk, the machine's own null device
+  const { mkdtempSync, rmSync, statSync } = await import("node:fs");
+  const { tmpdir, devNull } = await import("node:os");
+  const { join } = await import("node:path");
+  const dir = mkdtempSync(join(tmpdir(), "bug-prs-null-")).replaceAll("\\", "/");
+  try {
+    const real = fakeGitHubWithTalk({ [`${OFFICE} pull 1587`]: okJson(apiMerged(OFFICE, 1587)) });
+    const stderr = sink();
+    assert.equal(await main(["--pull", `${OFFICE}#1587`, "--snapshots", `${dir}/snaps`, "--out", devNull], { env: {}, fetch: real.fetch, stdout: sink(), stderr }), 0, stderr.text());
+    assert.equal(statSync(devNull).isFile(), false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a report whose destination turns out to be a snapshot's file on the disk is not written there, and is printed instead", async () => {
+  const snapshot = "snaps/postmark-town+postmark-office+pull-1587.json";
+  // report.json is the same file as the snapshot the run saves: a link made before the snapshot was, say
+  const fileNumber = (path) => (path === "report.json" || path === snapshot ? 7n : 9n);
+  const disk = (over = {}) => recordingDisk([], { readdirSync: () => ["postmark-town+postmark-office+pull-1587.json", "report.json"], statSync: (path) => ({ dev: 1n, ino: fileNumber(path) }), ...over });
+  const run = async (fs, out = "report.json") => {
+    const gh = fakeGitHubWithTalk({ [`${OFFICE} pull 1587`]: okJson(apiMerged(OFFICE, 1587)) });
+    const stdout = sink(), stderr = sink();
+    const code = await main(["--pull", `${OFFICE}#1587`, "--snapshots", "snaps", "--out", out], { env: {}, fetch: gh.fetch, stdout, stderr, fs });
+    return { code, out: stdout.text(), err: stderr.text(), steps: fs.steps };
+  };
+  const linked = await run(disk());
+  assert.equal(linked.code, 1);
+  assert.match(linked.err, /^bug-prs: report\.json is the snapshot's file snaps\/postmark-town\+postmark-office\+pull-1587\.json, so the report was not written there and the JSON is printed instead$/m);
+  assert.equal(JSON.parse(linked.out).asked_pulls[0].snapshot.file, snapshot);
+  assert.deepEqual(linked.steps.filter((step) => step.includes("report.json")), []);
+  // a destination that is a file of its own is written as ever, in the snapshots' folder too
+  for (const out of ["other.json", "snaps/report-of-its-own.json"]) {
+    const plain = await run(disk(), out);
+    assert.deepEqual([plain.code, plain.steps.at(-1)], [0, `write ${out}`], out);
+  }
+  // a link that leads nowhere, which could be to a snapshot's name this run does not save, is refused
+  // before anything is asked or written; one that leads somewhere is written through as ever
+  const nowhere = () => { throw Object.assign(new Error("ENOENT"), { code: "ENOENT" }); };
+  const isLink = { lstatSync: () => ({ isSymbolicLink: () => true }) };
+  const dangling = await run(disk({ ...isLink, realpathSync: nowhere, statSync: nowhere }));
+  assert.deepEqual([dangling.code, dangling.steps], [2, []]);
+  assert.match(dangling.err, /^bug-prs: --out: "report\.json" is a link that leads nowhere, and with --snapshots the report is not written through one/);
+  const live = await run(disk(isLink), "other.json");
+  assert.deepEqual([live.code, live.steps.at(-1)], [0, "write other.json"]);
+  // and a path with nothing at it at all is no link, so it is written as a new file
+  const fresh = await run(disk({ lstatSync: nowhere, statSync: nowhere }), "other.json");
+  assert.deepEqual([fresh.code, fresh.steps.at(-1)], [0, "write other.json"]);
+  // a dead link that could not be seen when the run began, its folder not yet made, is seen before the
+  // report is written: nothing is written through it, and the report is printed
+  let looks = 0;
+  const late = await run(disk({ lstatSync: () => { if (looks++ === 0) nowhere(); return { isSymbolicLink: () => true }; }, realpathSync: nowhere, statSync: (path) => (path === "other.json" ? nowhere() : { dev: 1n, ino: 9n }) }), "other.json");
+  assert.equal(late.code, 1);
+  assert.match(late.err, /^bug-prs: other\.json is a link that leads nowhere, so the report was not written through it and the JSON is printed instead$/m);
+  assert.equal(JSON.parse(late.out).asked_pulls[0].snapshot.file, snapshot);
+  assert.deepEqual(late.steps.filter((step) => step.includes("other.json")), []);
+  // a disk that gives no file number is asked for the real path instead. The link leads nowhere when the
+  // run begins, so it is not refused then, and by the time the report is due it leads to the snapshot
+  let asked = 0;
+  const realpathSync = (path) => {
+    if (path !== "report.json") return path === snapshot ? "C:/snaps/postmark-town+postmark-office+pull-1587.json" : path;
+    if (asked++ === 0) throw Object.assign(new Error("ENOENT"), { code: "ENOENT" });
+    return "C:/Snaps/POSTMARK-TOWN+postmark-office+pull-1587.json";
+  };
+  const numberless = await run(disk({ statSync: () => ({ dev: 0n, ino: 0n }), realpathSync }));
+  assert.equal(numberless.code, 1);
+  assert.deepEqual(numberless.steps.filter((step) => step.includes("report.json")), []);
+  // a link that already leads to a snapshot's file when the run begins is refused before anything is asked
+  const early = await run(disk({ realpathSync: (path) => (path === "report.json" ? "C:/snaps/postmark-town+postmark-office+pull-1587.json" : path) }));
+  assert.deepEqual([early.code, early.steps], [2, []]);
+  // and a file in the folder that is not a snapshot's is not guarded: the report may be written over an earlier report
+  const again = await run(disk({ statSync: () => ({ dev: 1n, ino: 7n }), readdirSync: () => ["report.json"] }), "snaps/report.json");
+  assert.deepEqual([again.code, again.steps.at(-1)], [0, "write snaps/report.json"]);
+  // without --snapshots the report is written straight to its destination, as it always was
+  const gh = fakeGitHubWithTalk(officeWithOneCandidate());
+  const straight = recordingDisk();
+  assert.equal(await main([`${TOWN}#5760`, "--repos", OFFICE, "--out", "report.json"], { env: {}, fetch: gh.fetch, stdout: sink(), stderr: sink(), fs: straight }), 0);
+  assert.deepEqual(straight.steps, ["write report.json"]);
+});
+
+test("on a real disk: a report aimed at a link that leads to a snapshot not yet saved is refused, and no snapshot is made of it", async (t) => {
+  const { mkdtempSync, mkdirSync, rmSync, readdirSync, symlinkSync, lstatSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const dir = mkdtempSync(join(tmpdir(), "bug-prs-dangle-")).replaceAll("\\", "/");
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  mkdirSync(`${dir}/snaps`);
+  try {
+    symlinkSync(`${dir}/snaps/postmark-town+postmark-office+pull-1587.json`, `${dir}/report.json`);
+  } catch {
+    return t.skip("this machine does not allow making a symlink");
+  }
+  // one discussion read would fail, so only the incomplete file would be saved and the complete one's name is free
+  const routes = { [`${OFFICE} pull 1587`]: okJson(apiMerged(OFFICE, 1587)), [`${OFFICE} reviews 1587 1`]: refuse(500) };
+  const gh = fakeGitHubWithTalk(routes);
+  const stderr = sink();
+  const code = await main(["--pull", `${OFFICE}#1587`, "--snapshots", `${dir}/snaps`, "--out", `${dir}/report.json`], { env: {}, fetch: gh.fetch, stdout: sink(), stderr });
+  assert.equal(code, 2);
+  assert.match(stderr.text(), /is a link that leads nowhere/);
+  assert.equal(gh.asked.length, 0);
+  assert.deepEqual(readdirSync(`${dir}/snaps`), []);
+  assert.equal(lstatSync(`${dir}/report.json`).isSymbolicLink(), true);
+});
+
+test("on a real disk: a report aimed at a hard link to the earlier complete snapshot leaves the snapshot whole", async (t) => {
+  const { mkdtempSync, rmSync, readFileSync, linkSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const dir = mkdtempSync(join(tmpdir(), "bug-prs-link-")).replaceAll("\\", "/");
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const whole = `${dir}/snaps/postmark-town+postmark-office+pull-1587.json`;
+  const run = async (routes, out) => {
+    const stdout = sink(), stderr = sink();
+    const code = await main(["--pull", `${OFFICE}#1587`, "--snapshots", `${dir}/snaps`, "--out", out], { env: {}, fetch: fakeGitHubWithTalk(routes).fetch, stdout, stderr });
+    return { code, out: stdout.text(), err: stderr.text() };
+  };
+  const merged = { [`${OFFICE} pull 1587`]: okJson(apiMerged(OFFICE, 1587)) };
+  assert.equal((await run(merged, `${dir}/first-report.json`)).code, 0);
+  const good = readFileSync(whole, "utf8");
+  try {
+    linkSync(whole, `${dir}/report.json`);
+  } catch (err) {
+    t.skip(`this machine does not allow making a hard link (${err.code})`);
+    return;
+  }
+  // one discussion read fails, so the earlier complete snapshot is kept, and the report is aimed at a link to it
+  const { code, out, err } = await run({ ...merged, [`${OFFICE} reviews 1587 1`]: refuse(500) }, `${dir}/report.json`);
+  assert.equal(code, 1);
+  assert.match(err, /is the snapshot's file .+, so the report was not written there and the JSON is printed instead/);
+  assert.equal(readFileSync(whole, "utf8"), good);
+  assert.equal(JSON.parse(out).asked_pulls[0].snapshot.earlier_complete, whole);
+  // and a path that only comes to rest on the snapshot, spelled another way, is refused before anything is asked
+  assert.equal((await run(merged, `${whole}/.`)).code, 2);
+  assert.equal(readFileSync(whole, "utf8"), good);
+});
+
+test("on a real disk: a run that half reads, told to write its report over the earlier complete snapshot, is refused and the snapshot is whole", async (t) => {
+  const { mkdtempSync, rmSync, readFileSync, readdirSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const dir = mkdtempSync(join(tmpdir(), "bug-prs-out-")).replaceAll("\\", "/");
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const whole = `${dir}/snaps/postmark-town+postmark-office+pull-1587.json`;
+  const run = (routes, out) => {
+    const stderr = sink();
+    return main(["--pull", `${OFFICE}#1587`, "--snapshots", `${dir}/snaps`, "--out", out], { env: {}, fetch: fakeGitHubWithTalk(routes).fetch, stdout: sink(), stderr }).then((code) => ({ code, err: stderr.text() }));
+  };
+  const merged = { [`${OFFICE} pull 1587`]: okJson(apiMerged(OFFICE, 1587)) };
+  assert.equal((await run(merged, `${dir}/report.json`)).code, 0);
+  const good = readFileSync(whole, "utf8");
+  assert.equal(JSON.parse(good).complete, true);
+
+  // one discussion read fails, and the report is aimed at the complete snapshot's own file
+  const { code, err } = await run({ ...merged, [`${OFFICE} reviews 1587 1`]: refuse(500) }, whole);
+  assert.equal(code, 2);
+  assert.match(err, /is a snapshot's file, and the report would be written over it/);
+  assert.equal(readFileSync(whole, "utf8"), good);
+  assert.deepEqual(readdirSync(`${dir}/snaps`), ["postmark-town+postmark-office+pull-1587.json"]);
+  // a whole read aimed there is refused the same way, so a new snapshot is not lost to its own report either
+  assert.equal((await run(merged, whole)).code, 2);
+  assert.equal(readFileSync(whole, "utf8"), good);
 });
 
 test("an empty --snapshots is refused, since an unset shell variable would give one", async () => {
