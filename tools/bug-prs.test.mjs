@@ -782,7 +782,7 @@ test("started through a symlink, it still runs as the program", async (t) => {
 // talked about, saved for the next round. These tests pin down that it gathers whole or says what it
 // missed, and that it never reads what it gathers. No test here touches the network either.
 
-import { snapshotPull, snapshotCandidates, snapshotFileName, incompleteFileName, snapshotPointer, saveSnapshot, snapshotReadSomething, isRepoName, SNAPSHOT_SURFACES, SNAPSHOT_PAGES_CAP, SNAPSHOT_NOTE, STALE_PART_MS } from "./bug-prs.mjs";
+import { parsePullArg, snapshotPull, snapshotCandidates, snapshotFileName, incompleteFileName, snapshotPointer, saveSnapshot, snapshotReadSomething, isRepoName, SNAPSHOT_SURFACES, SNAPSHOT_PAGES_CAP, SNAPSHOT_NOTE, STALE_PART_MS } from "./bug-prs.mjs";
 
 /**
  * fakeGitHub, and the four more places a snapshot reads: "repo pull <n>" for the pull request itself, and
@@ -859,6 +859,7 @@ test("a snapshot is the head, the comments, the reviews and the diff's comments,
     repo: OFFICE, number: 1603, url: `https://github.com/${OFFICE}/pull/1603`, title: "Lay the overlay once", state: "open", draft: false,
     author: LYRA, base: "train/2026-w54", head_sha: HEAD, updated_at: "2026-12-06T00:00:00Z",
     head_ref: "fix-the-feed", head_repo: "commander-and-chief/postmark-office", created_at: "2026-12-05T00:00:00Z",
+    closed_at: null, merged: false, merged_at: null,
   });
   assert.deepEqual(snap.pull_read, { state: "complete", reason: null });
   assert.deepEqual(Object.keys(snap.surfaces), SNAPSHOT_SURFACES);
@@ -886,14 +887,18 @@ test("a snapshot is the head, the comments, the reviews and the diff's comments,
   ]);
 });
 
-test("a snapshot gathers and does not judge: GitHub's own words are passed on, and nothing is said about merged or live", async () => {
+test("a snapshot gathers and does not judge: GitHub's own words are passed on as given, and nothing is said about live", async () => {
   const { snap } = await snapshotOf({
     [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603, { merged: true })),
     [`${OFFICE} reviews 1603 1`]: okJson([apiReview(31, RIVET, "APPROVED", HEAD), apiReview(32, RIVET, "DISMISSED", HEAD), apiReview(33, RIVET, "SOMETHING_NEW", HEAD)]),
   });
   assert.deepEqual(snap.surfaces.reviews.items.map((r) => r.state), ["APPROVED", "DISMISSED", "SOMETHING_NEW"]);
+  // merged is GitHub's own field, passed on with the times it gives; an answer without one says nothing
+  assert.deepEqual([snap.pull.state, snap.pull.merged, snap.pull.merged_at, snap.pull.closed_at], ["open", true, null, null]);
+  const bare = await snapshotOf({ [`${OFFICE} pull 1603`]: okJson({ ...apiPullAlone(OFFICE, 1603), merged: undefined }) });
+  assert.equal(bare.snap.pull.merged, null);
   const text = JSON.stringify(snap);
-  for (const word of ["merged", "mergeable", "approved_by", "verdict", "live", "passes"]) {
+  for (const word of ["mergeable", "merge_commit_sha", "approved_by", "verdict", "live", "shipped", "passes"]) {
     assert.ok(!new RegExp(`"${word}"\\s*:`).test(text), `the snapshot has a "${word}" field`);
   }
 });
@@ -1645,4 +1650,137 @@ test("through the program, a repository spelled with capitals still gets its poi
   assert.equal(report.bugs[0].pulls[0].repo, SHOUTED);
   assert.equal(report.bugs[0].pulls[0].snapshot?.file, WHOLE);
   assert.deepEqual(Object.keys(written), [WHOLE, "report.json"]);
+});
+
+// ─── A pull request asked for outright (the Bug Catcher's answer, 2026-12-23) ────────────────────────
+// Of the sixteen pull requests linked to one of his cases, four were open, ten merged and two closed
+// unmerged, and the listing only ever finds the open ones.
+
+/** A merged pull request as GitHub gives it on its own, and one closed without merging. */
+const apiMerged = (repo, number) => ({ ...apiPullAlone(repo, number, { merged: true }), state: "closed", closed_at: "2026-12-22T23:07:00Z", merged_at: "2026-12-22T23:07:00Z" });
+const apiClosed = (repo, number) => ({ ...apiPullAlone(repo, number), state: "closed", closed_at: "2026-12-21T10:00:00Z", merged_at: null });
+
+test("a pull request is asked for by its link or as owner/name#123, and nothing else is taken for one", () => {
+  const want = { repo: OFFICE, number: 1587, url: `https://github.com/${OFFICE}/pull/1587` };
+  for (const good of [
+    `https://github.com/${OFFICE}/pull/1587`, `http://www.github.com/${OFFICE}/pull/1587/files`, `https://github.com/${OFFICE}/pull/1587#issuecomment-7975834009`,
+    `https://GitHub.com/${OFFICE}/pull/1587?diff=split`, `  ${OFFICE}#1587 `,
+  ]) assert.deepEqual(parsePullArg(good), want, good);
+  assert.equal(parsePullArg("mona_octo/repo#3").repo, "mona_octo/repo");
+  for (const bad of [
+    `https://github.com/${OFFICE}/issues/1587`, `https://github.com/${OFFICE}/pulls/1587`, `https://notgithub.com/${OFFICE}/pull/1587`, `https://github.com/${OFFICE}/pull/`,
+    "#1587", "postmark-office#1587", "1587", OFFICE, `${OFFICE}#0`, `${OFFICE}#x`, "x/../../r#7", "https://github.com/x/../pull/7", `see ${OFFICE}#1587`,
+  ]) assert.throws(() => parsePullArg(bad), /^Error: not a pull request: /, bad);
+});
+
+test("a merged or closed pull request asked for outright is saved like any other, with GitHub's own word for its state", async () => {
+  const gh = fakeGitHubWithTalk({
+    [`${OFFICE} pull 1587`]: okJson(apiMerged(OFFICE, 1587)),
+    [`${OFFICE} comments 1587 1`]: okJson([apiComment(11, RIVET, "Lead review: MERGE.")]),
+    [`${OFFICE} reviews 1587 1`]: okJson([apiReview(31, RIVET, "APPROVED", HEAD)]),
+    [`${OFFICE} pull 1500`]: okJson(apiClosed(OFFICE, 1500)),
+  });
+  const written = {};
+  const fs = { mkdirSync: () => {}, writeFileSync: (path, text) => { written[path] = text; } };
+  const stdout = sink(), stderr = sink();
+  const code = await main(["--pull", `https://github.com/${OFFICE}/pull/1587`, "--pull", `${OFFICE}#1500`, "--out", "report.json", "--snapshots", "snaps"], { env: {}, fetch: gh.fetch, stdout, stderr, fs });
+  assert.equal(code, 0);
+  assert.equal(stderr.text(), "");
+  // with no bug to look for, no repository's open pull requests are listed: four requests each, and no more
+  assert.deepEqual(gh.asked.map((a) => new URL(a.url).pathname), [
+    `/repos/${OFFICE}/pulls/1587`, `/repos/${OFFICE}/issues/1587/comments`, `/repos/${OFFICE}/pulls/1587/reviews`, `/repos/${OFFICE}/pulls/1587/comments`,
+    `/repos/${OFFICE}/pulls/1500`, `/repos/${OFFICE}/issues/1500/comments`, `/repos/${OFFICE}/pulls/1500/reviews`, `/repos/${OFFICE}/pulls/1500/comments`,
+  ]);
+  const merged = JSON.parse(written["snaps/postmark-town+postmark-office+pull-1587.json"]);
+  assert.deepEqual([merged.complete, merged.asked_for, merged.listed_for], [true, true, []]);
+  assert.deepEqual([merged.pull.state, merged.pull.merged, merged.pull.merged_at, merged.pull.closed_at], ["closed", true, "2026-12-22T23:07:00Z", "2026-12-22T23:07:00Z"]);
+  // it was never listed, so there is no earlier head to compare
+  assert.deepEqual([merged.head_sha, merged.head_sha_when_listed, merged.head_moved], [HEAD, null, null]);
+  assert.equal(merged.surfaces.reviews.items[0].state, "APPROVED");
+  const closed = JSON.parse(written["snaps/postmark-town+postmark-office+pull-1500.json"]);
+  assert.deepEqual([closed.pull.state, closed.pull.merged, closed.pull.merged_at], ["closed", false, null]);
+  // it has no bug's row to sit in, so the report lists it on its own
+  const report = JSON.parse(written["report.json"]);
+  assert.deepEqual([report.bugs, report.coverage], [[], []]);
+  assert.deepEqual(report.asked_pulls.map((p) => [p.repo, p.number, p.url, p.snapshot.file, p.snapshot.complete]), [
+    [OFFICE, 1587, `https://github.com/${OFFICE}/pull/1587`, "snaps/postmark-town+postmark-office+pull-1587.json", true],
+    [OFFICE, 1500, `https://github.com/${OFFICE}/pull/1500`, "snaps/postmark-town+postmark-office+pull-1500.json", true],
+  ]);
+  assert.equal(report.snapshots.requests, 8);
+  assert.equal(stdout.text(), [
+    "bug-prs: no bug asked, so no open pull requests were listed",
+    "asked for postmark-town/postmark-office#1587: saved",
+    "asked for postmark-town/postmark-office#1500: saved",
+    "snapshots: 2 pull requests saved in snaps. 8 requests to GitHub.",
+    "A snapshot is what was written and by whom. It is not a reading of it.",
+    "",
+  ].join("\n"));
+});
+
+test("a pull request asked for that the listing also found is read once, and is pointed at from its bug's row and from the list of those asked for", async () => {
+  const gh = fakeGitHubWithTalk(officeWithOneCandidate());
+  const written = {};
+  const fs = { mkdirSync: () => {}, writeFileSync: (path, text) => { written[path] = text; } };
+  // asked for twice, spelled two ways, and found by the listing as well
+  const code = await main([`${TOWN}#5760`, "--repos", OFFICE, "--pull", "Postmark-Town/Postmark-Office#1603", "--pull", `https://github.com/${OFFICE}/pull/1603/files`, "--out", "report.json", "--snapshots", "snaps"],
+    { env: {}, fetch: gh.fetch, stdout: sink(), stderr: sink(), fs });
+  assert.equal(code, 0);
+  assert.equal(gh.asked.length, 6); // the list, the commits, and one snapshot's four
+  const report = JSON.parse(written["report.json"]);
+  assert.equal(report.asked_pulls.length, 1);
+  assert.deepEqual(report.asked_pulls[0].snapshot, report.bugs[0].pulls[0].snapshot);
+  assert.equal(report.asked_pulls[0].snapshot.file, WHOLE);
+  const snap = JSON.parse(written[WHOLE]);
+  assert.deepEqual([snap.asked_for, snap.listed_for, snap.head_moved], [true, [{ bug: `${TOWN}#5760`, how: "named" }], false]);
+  assert.deepEqual(Object.keys(written), [WHOLE, "report.json"]);
+});
+
+test("a pull request the listing found and nobody asked for says so, and the report has no list of those asked for", async () => {
+  const gh = fakeGitHubWithTalk(officeWithOneCandidate());
+  const written = {};
+  const fs = { mkdirSync: () => {}, writeFileSync: (path, text) => { written[path] = text; } };
+  await main([`${TOWN}#5760`, "--repos", OFFICE, "--out", "report.json", "--snapshots", "snaps"], { env: {}, fetch: gh.fetch, stdout: sink(), stderr: sink(), fs });
+  assert.equal(JSON.parse(written[WHOLE]).asked_for, false);
+  assert.equal(JSON.parse(written["report.json"]).asked_pulls, undefined);
+});
+
+test("a pull request asked for that is not there is not saved, and the report and the summary say so", async () => {
+  const notFound = Object.fromEntries(["pull 9999", "comments 9999 1", "reviews 9999 1", "review_comments 9999 1"].map((key) => [`${OFFICE} ${key}`, refuse(404)]));
+  const gh = fakeGitHubWithTalk(notFound);
+  const written = {};
+  const fs = { mkdirSync: () => {}, writeFileSync: (path, text) => { written[path] = text; } };
+  const stdout = sink();
+  assert.equal(await main(["--pull", `${OFFICE}#9999`, "--out", "report.json", "--snapshots", "snaps"], { env: {}, fetch: gh.fetch, stdout, stderr: sink(), fs }), 0);
+  assert.deepEqual(Object.keys(written), ["report.json"]);
+  const report = JSON.parse(written["report.json"]);
+  assert.deepEqual([report.asked_pulls[0].snapshot.file, report.asked_pulls[0].snapshot.not_saved], [null, "nothing was read, so there was nothing to save"]);
+  assert.deepEqual(report.asked_pulls[0].snapshot.surfaces.comments, { state: "failed", count: null });
+  assert.deepEqual(report.snapshots.nothing_read, [`${OFFICE}#9999`]);
+  assert.match(stdout.text(), /^asked for postmark-town\/postmark-office#9999: not saved$/m);
+  assert.match(stdout.text(), /nothing could be read for: postmark-town\/postmark-office#9999/);
+});
+
+test("--pull is refused without --snapshots, and when it is not a pull request, before GitHub is asked anything", async () => {
+  for (const [argv, why] of [
+    [["--pull", `${OFFICE}#1587`], /^bug-prs: --pull needs --snapshots <folder>/],
+    [[`${TOWN}#5760`, "--pull", `${OFFICE}#1587`, "--out", "r.json"], /^bug-prs: --pull needs --snapshots <folder>/],
+    [["--pull", `https://github.com/${OFFICE}/issues/1587`, "--snapshots", "snaps"], /^bug-prs: not a pull request: /],
+    [["--pull", "x/../../r#7", "--snapshots", "snaps"], /^bug-prs: not a pull request: /],
+    [["--snapshots", "snaps", "--pull"], /^bug-prs: --pull needs a value/],
+    [["--snapshots", "snaps"], /^bug-prs: no bug was named/],
+  ]) {
+    const gh = fakeGitHubWithTalk();
+    const stderr = sink(), fs = noDisk();
+    assert.equal(await main(argv, { env: {}, fetch: gh.fetch, stdout: sink(), stderr, fs }), 2, JSON.stringify(argv));
+    assert.match(stderr.text(), why);
+    assert.equal(gh.asked.length, 0);
+    assert.deepEqual(fs.touched, []);
+  }
+});
+
+test("an incomplete snapshot of a pull request asked for is said as incomplete in the summary", async () => {
+  const gh = fakeGitHubWithTalk({ [`${OFFICE} pull 1587`]: okJson(apiMerged(OFFICE, 1587)), [`${OFFICE} reviews 1587 1`]: refuse(500) });
+  const stdout = sink();
+  await main(["--pull", `${OFFICE}#1587`, "--out", "report.json", "--snapshots", "snaps"], { env: {}, fetch: gh.fetch, stdout, stderr: sink(), fs: { mkdirSync: () => {}, writeFileSync: () => {} } });
+  assert.match(stdout.text(), /^asked for postmark-town\/postmark-office#1587: saved, incomplete$/m);
 });

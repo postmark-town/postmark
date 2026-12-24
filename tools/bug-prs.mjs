@@ -27,6 +27,12 @@
 //
 //   node tools/bug-prs.mjs postmark-town/postmark#4933 --out report.json --snapshots snapshots/
 //
+// The listing only ever finds OPEN pull requests, and a case's pull requests are mostly merged or closed
+// by the time it is handed on. So a pull request can also be asked for outright, with --pull, whatever
+// its state, and it is saved the same way:
+//
+//   node tools/bug-prs.mjs --pull https://github.com/postmark-town/postmark-office/pull/1587 --snapshots snapshots/
+//
 // HOW A BUG GETS NAMED, and what each form is taken to mean:
 //
 //   https://github.com/postmark-town/postmark/issues/4933   "url"    names its repository outright
@@ -562,8 +568,9 @@ export const SNAPSHOT_SURFACES = ["comments", "reviews", "review_comments"];
 export const SNAPSHOT_PAGES_CAP = 10;
 
 export const SNAPSHOT_NOTE =
-  "A snapshot is what was written on a pull request, by whom and when, as GitHub had it at taken_at. It is not a reading of any of it: " +
-  "it does not say what a review means, whether the work is merged or live, or whose it is. A surface that is not complete may be missing entries.";
+  "A snapshot is what was written on a pull request, by whom and when, as GitHub had it at taken_at, with GitHub's own word for the pull request's " +
+  "state. It is not a reading of any of it: it does not say what a review means, whether the work is live, or whose it is. " +
+  "A surface that is not complete may be missing entries.";
 
 /** An account as GitHub names it. The login can be renamed and the id cannot; `type` is GitHub's own word. */
 const account = (user) => ({ login: user?.login ?? null, id: user?.id ?? null, type: user?.type ?? null });
@@ -729,7 +736,12 @@ export async function snapshotPull(candidate, { fetch: fetchFn = globalThis.fetc
     if (res.ok && Number.isInteger(res.data?.number)) {
       const { body, commits, ...shown } = pullFromApi(repo, res.data);
       // Where the head lives says whose branch it is; a fork that was deleted comes back as null.
-      snap.pull = { ...shown, head_ref: res.data.head?.ref ?? null, head_repo: res.data.head?.repo?.full_name ?? null, created_at: res.data.created_at ?? null };
+      snap.pull = {
+        ...shown, head_ref: res.data.head?.ref ?? null, head_repo: res.data.head?.repo?.full_name ?? null, created_at: res.data.created_at ?? null,
+        // Open, closed or merged is GitHub's to say, and these are its own fields, passed on as given.
+        // Merged is not live: whether a merged change has shipped is not something GitHub knows.
+        closed_at: res.data.closed_at ?? null, merged: res.data.merged ?? null, merged_at: res.data.merged_at ?? null,
+      };
       // The head is what a snapshot is for. An answer without one is kept for what it does say, and is
       // not a whole reading, so it can never replace a snapshot that has its head.
       const hasHead = typeof shown.head_sha === "string" && shown.head_sha !== "";
@@ -753,8 +765,11 @@ export async function snapshotPull(candidate, { fetch: fetchFn = globalThis.fetc
  * which of the asked bugs each was listed under and how, copied from the report and nothing more.
  * `each`, if given, is handed every snapshot as soon as it is read and before the next is asked for, so a
  * caller can save it then, and a run that is stopped part-way keeps what it had already read.
+ * `asked` is pull requests asked for outright, [{ repo, number, url? }], whatever their state: each gets
+ * a snapshot too, after the report's own, and one the report also lists is still read only once. A
+ * snapshot's `asked_for` says whether it was asked for outright.
  */
-export async function snapshotCandidates(report, { fetch: fetchFn = globalThis.fetch, token, now = () => new Date(), door = asker(fetchFn, token), each } = {}) {
+export async function snapshotCandidates(report, { fetch: fetchFn = globalThis.fetch, token, now = () => new Date(), door = asker(fetchFn, token), each, asked = [] } = {}) {
   const candidates = new Map();
   for (const row of report.bugs) {
     for (const [how, list] of [["named", row.pulls], ["ambiguous", row.ambiguous]]) {
@@ -765,9 +780,15 @@ export async function snapshotCandidates(report, { fetch: fetchFn = globalThis.f
       }
     }
   }
+  for (const pull of asked) {
+    const key = `${pull.repo.toLowerCase()}#${pull.number}`;
+    // One that was not listed has no head from the listing, so `head_moved` is null for it.
+    if (!candidates.has(key)) candidates.set(key, { pull: { repo: pull.repo, number: pull.number, url: pull.url }, listed_for: [] });
+    candidates.get(key).asked_for = true;
+  }
   const snapshots = [];
-  for (const { pull, listed_for } of candidates.values()) {
-    const snap = { ...(await snapshotPull(pull, { now, door })), listed_for };
+  for (const { pull, listed_for, asked_for = false } of candidates.values()) {
+    const snap = { ...(await snapshotPull(pull, { now, door })), listed_for, asked_for };
     snapshots.push(snap);
     each?.(snap);
   }
@@ -921,7 +942,10 @@ export function saveSnapshot(files, folder, snap) {
 export function summarize(report) {
   const lines = [];
   const s = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-  lines.push(`bug-prs: ${s(report.bugs.length, "bug", "bugs")} asked, ${s(report.coverage.length, "repository", "repositories")}, coverage ${report.complete ? "COMPLETE" : "INCOMPLETE"}`);
+  // With no bug asked, nothing was listed, and "incomplete" would be said of a search that was never made.
+  const listed = report.bugs.length > 0 || report.coverage.length > 0;
+  if (listed) lines.push(`bug-prs: ${s(report.bugs.length, "bug", "bugs")} asked, ${s(report.coverage.length, "repository", "repositories")}, coverage ${report.complete ? "COMPLETE" : "INCOMPLETE"}`);
+  else lines.push("bug-prs: no bug asked, so no open pull requests were listed");
   for (const row of report.bugs) {
     lines.push(`${row.bug.repo}#${row.bug.number}: ${s(row.pulls.length, "pull request names", "pull requests name")} it, ${row.ambiguous.length} ambiguous`);
     for (const p of row.pulls) lines.push(`  ${p.repo}#${p.number} (open${p.draft ? ", draft" : ""}) by ${p.author.login ?? "unknown"}: ${p.title}`);
@@ -930,7 +954,10 @@ export function summarize(report) {
   for (const c of report.coverage) {
     lines.push(`coverage ${c.repo}: ${c.state}, ${s(c.pulls_read, "open pull request", "open pull requests")} read${c.reason ? ` (${c.reason})` : ""}`);
   }
-  if (!report.complete) lines.push("Coverage is incomplete, so an empty list above is not a finding.");
+  if (listed && !report.complete) lines.push("Coverage is incomplete, so an empty list above is not a finding.");
+  for (const p of report.asked_pulls ?? []) {
+    lines.push(`asked for ${p.repo}#${p.number}: ${p.snapshot?.file ? `saved${p.snapshot.complete ? "" : ", incomplete"}` : "not saved"}`);
+  }
   if (report.snapshots) {
     const n = report.snapshots;
     lines.push(`snapshots: ${s(n.saved, "pull request", "pull requests")} saved in ${n.folder}` +
@@ -942,6 +969,23 @@ export function summarize(report) {
     lines.push("A snapshot is what was written and by whom. It is not a reading of it.");
   }
   return lines.join("\n");
+}
+
+/**
+ * One pull request as a caller asks for it outright: a link to it, or "owner/name#123".
+ * A link may carry what GitHub puts after the number (/files, /commits, a #fragment, a ?query). A link to
+ * an issue is refused, since it is a pull request that is being asked for.
+ */
+export function parsePullArg(arg) {
+  const text = String(arg).trim();
+  const m =
+    text.match(/^https?:\/\/(?:www\.)?github\.com\/(?<repo>[^/\s]+\/[^/\s]+)\/pull\/(?<number>\d+)(?:[/#?].*)?$/i) ??
+    text.match(/^(?<repo>[^/\s#]+\/[^/\s#]+)#(?<number>\d+)$/);
+  if (!m || !isRepoName(m.groups.repo) || Number(m.groups.number) < 1) {
+    throw new Error(`not a pull request: "${arg}" (write a link to it, …/owner/name/pull/123, or owner/name#123)`);
+  }
+  const number = Number(m.groups.number);
+  return { repo: m.groups.repo, number, url: `https://github.com/${m.groups.repo}/pull/${number}` };
 }
 
 /**
@@ -979,6 +1023,12 @@ const USAGE = `usage: node tools/bug-prs.mjs <bug> [<bug> ...] [options]
                         seven. One comment added between the two readings makes that surface
                         partial, which is the truth. The second reading can use up the rate limit,
                         and then the pull requests after it are not read.
+  --pull <pull>         a pull request to save outright, whatever its state: a link to it, or
+                        owner/name#123. May be given more than once. Needs --snapshots. The
+                        listing only finds open pull requests, and this reaches merged and closed
+                        ones. Four requests each. With --pull, a bug need not be named, and then
+                        no open pull requests are listed at all. The report lists each under
+                        "asked_pulls" with where its snapshot is.
 
 Reads GITHUB_TOKEN or GH_TOKEN if set. Only reads; changes nothing. Exits 0 when it ran, whatever it
 found: read "complete" and "coverage" in the JSON. Exits 2 when it was called wrongly, and 1 when
@@ -1003,6 +1053,7 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
         if (!Number.isInteger(opts.maxPulls) || opts.maxPulls < 1) throw new Error("--max-pulls needs a whole number above zero");
       }
       else if (a === "--out") opts.out = value();
+      else if (a === "--pull") (opts.pulls ??= []).push(parsePullArg(value()));
       else if (a === "--snapshots") {
         opts.snapshots = value().trim();
         // An empty folder is what an unset shell variable gives, and must not quietly turn the option off.
@@ -1021,7 +1072,8 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
       else if (a.startsWith("--")) throw new Error(`unknown option ${a}`);
       else bugs.push(parseBugArg(a));
     }
-    if (bugs.length === 0) throw new Error("no bug was named");
+    if (bugs.length === 0 && !opts.pulls) throw new Error("no bug was named");
+    if (opts.pulls && !opts.snapshots) throw new Error("--pull needs --snapshots <folder>: a pull request asked for outright is saved, and nothing else is done with it");
     if (opts.repos && opts.repos.length === 0) throw new Error("--repos named no repository");
     for (const repo of opts.repos ?? []) {
       if (!isRepoName(repo)) throw new Error(`--repos: "${repo}" is not a repository; write owner/name`);
@@ -1032,7 +1084,8 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
   }
 
   const door = asker(fetchFn, env.GITHUB_TOKEN || env.GH_TOKEN || undefined);
-  const report = await readAndMatch(bugs, { repos: opts.repos, maxPulls: opts.maxPulls, door });
+  // With no bug to look for there is nothing to list, so no repository is read.
+  const report = await readAndMatch(bugs, { repos: bugs.length === 0 ? [] : opts.repos, maxPulls: opts.maxPulls, door });
   let unsaved = false;
   if (opts.snapshots) {
     // Each snapshot goes to a file of its own, and the report keeps only where it is and how much is in it.
@@ -1043,7 +1096,10 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
     const pointers = new Map();
     const tally = { folder, saved: 0, incomplete: [], nothing_read: [], earlier_kept: [], not_saved: [], requests: 0 };
     // Each is saved as soon as it is read, so a run stopped on the last candidate keeps the ones before it.
-    await snapshotCandidates(report, { door, each: (snap) => {
+    // A pull request asked for twice, however it was spelled, is one pull request.
+    const sameAsked = (a, b) => a.repo.toLowerCase() === b.repo.toLowerCase() && a.number === b.number;
+    const asked = (opts.pulls ?? []).filter((pull, i, all) => all.findIndex((other) => sameAsked(other, pull)) === i);
+    await snapshotCandidates(report, { door, asked, each: (snap) => {
       const name = `${snap.repo}#${snap.number}`;
       const { pointer, outcome } = saveSnapshot(files, folder, snap);
       if (outcome === "saved") tally.saved++;
@@ -1057,6 +1113,8 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
     for (const row of report.bugs) {
       for (const pull of [...row.pulls, ...row.ambiguous]) pull.snapshot = pointers.get(`${pull.repo.toLowerCase()}#${pull.number}`);
     }
+    // One asked for outright has no bug's row to sit in, so it is listed here, with the same pointer.
+    if (asked.length > 0) report.asked_pulls = asked.map((pull) => ({ ...pull, snapshot: pointers.get(`${pull.repo.toLowerCase()}#${pull.number}`) }));
     report.snapshots = tally;
   }
   const json = JSON.stringify(report, null, 2) + "\n";
