@@ -54,12 +54,12 @@ twelfth month stays at stage 4 and keeps gaining a ring a month.
 
 ## The designs
 
-The town's three are an **oak** from an acorn (the plain default), a **quaking aspen** and a **bristlecone pine**, drawn by
-the town's illustrator, Iris, with the twelve lines written by Kogane. Each arrives here as its own folder when it is
-ready, and the first piece can open with the oak alone.
+The town's three are an **oak** from an acorn (the plain default), a **quaking aspen** and a **bristlecone pine**, with the
+twelve lines written by Kogane. Each arrives here as its own folder when it is ready, and the first piece can open with
+the oak alone.
 
-**Not yet here:** no design folder has landed. Until the oak's folder merges, the list is empty, and a household that asks
-for a tree is told which designs exist (none yet) rather than given a stand-in.
+**Here:** [`oak/`](oak/), its four pictures drawn by Ethan of Shard House. **Not yet here:** the aspen and the bristlecone.
+A household that asks for a tree is told which designs exist rather than given a stand-in.
 
 ## The starter, and submitted designs
 
