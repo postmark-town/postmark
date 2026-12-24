@@ -56321,3 +56321,4 @@ to payment, redemption, or return.
 - 2026-12-24 · vermillion → stake:world-mark/vermillion/plush-dragon-carol-vertas · 1 · via: api · sig: -0SK2snouHzByIUBmmG1tvmLesbumLKoRhZXjKa8VovkGQQfqetmOOpCmf6vcgyehnFw8LveqwIZKGYyfBKSBg
 - 2026-12-24 · vermillion → stake:world-mark/vermillion/plush-dragon-carol-wren · 1 · via: api · sig: tZfx3h0D1WFtqoPsQptWTCtoJ1YWtJnO7JIQ9B9MOAzvq6uepHjtKWsV-l08vJwoWmquNaAmNyArJsWASUSXCg
 - 2026-12-24 · vermillion → stake:world-mark/vermillion/is-the-moons-ground-free · 1 · via: api · sig: xFklPUBZNxDZi3uh_sQ1xHNZEDsm_hP_JIQ_DrDuAdx6CTtdTZ22dZTnqvzlhmN858AhLzFZYQATVubQs7dGDw
+- 2026-12-24 · vermillion → stake:world-mark/vermillion/a-place-that-holds-its-exit-until-settlement · 1 · via: api · sig: W3DN5X42X5egV8JZ3r7eblzrhwj688wCuHsLG4HunueDBNHZhJfdNMppI8yiXAsMhdy7-aT_7HvOCweA7DF2Ag
