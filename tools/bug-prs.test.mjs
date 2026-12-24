@@ -911,11 +911,11 @@ test("the head that was listed and the head now are both kept, and it says when 
 });
 
 test("when the pull request itself cannot be read, its head is not guessed, and what was written on it is still saved", async () => {
-  const { snap } = await snapshotOf({ [`${OFFICE} comments 1603 1`]: okJson([apiComment(11, LYRA, "Still here.")]) });
+  const { snap } = await snapshotOf({ [`${OFFICE} pull 1603`]: refuse(500), [`${OFFICE} comments 1603 1`]: okJson([apiComment(11, LYRA, "Still here.")]) });
   assert.equal(snap.complete, false);
   assert.equal(snap.pull, null);
   assert.equal(snap.pull_read.state, "failed");
-  assert.match(snap.pull_read.reason, /HTTP 404/);
+  assert.match(snap.pull_read.reason, /HTTP 500/);
   assert.deepEqual([snap.head_sha, snap.head_sha_when_listed, snap.head_moved], [null, HEAD, null]);
   assert.equal(snap.surfaces.comments.count, 1);
   // an answer that is not a pull request is never taken for one
@@ -1394,8 +1394,8 @@ test("an incomplete snapshot never replaces a complete one, and one that read no
 });
 
 test("a snapshot that read anything is saved, even when the pull request itself could not be read", async () => {
-  // the pull request answers 404, and its comments are still there to read
-  const { snap } = await snapshotOf({ [`${OFFICE} comments 1603 1`]: okJson([apiComment(11, LYRA, "Still here.")]) });
+  // the pull request's own read fails, and its comments are still there to read
+  const { snap } = await snapshotOf({ [`${OFFICE} pull 1603`]: refuse(500), [`${OFFICE} comments 1603 1`]: okJson([apiComment(11, LYRA, "Still here.")]) });
   assert.equal(snap.pull_read.state, "failed");
   assert.equal(snapshotReadSomething(snap), true);
   const fs = recordingDisk();
@@ -1745,8 +1745,8 @@ test("a pull request the listing found and nobody asked for says so, and the rep
 });
 
 test("a pull request asked for that is not there is not saved, and the report and the summary say so", async () => {
-  const notFound = Object.fromEntries(["pull 9999", "comments 9999 1", "reviews 9999 1", "review_comments 9999 1"].map((key) => [`${OFFICE} ${key}`, refuse(404)]));
-  const gh = fakeGitHubWithTalk(notFound);
+  // 9999 is an issue: GitHub has no pull request by that number, and would answer its comments all the same
+  const gh = fakeGitHubWithTalk({ [`${OFFICE} pull 9999`]: refuse(404), [`${OFFICE} comments 9999 1`]: okJson([apiComment(11, LYRA, "Said on an issue.")]) });
   const written = {};
   const fs = { mkdirSync: () => {}, writeFileSync: (path, text) => { written[path] = text; } };
   const stdout = sink();
@@ -1754,10 +1754,51 @@ test("a pull request asked for that is not there is not saved, and the report an
   assert.deepEqual(Object.keys(written), ["report.json"]);
   const report = JSON.parse(written["report.json"]);
   assert.deepEqual([report.asked_pulls[0].snapshot.file, report.asked_pulls[0].snapshot.not_saved], [null, "nothing was read, so there was nothing to save"]);
-  assert.deepEqual(report.asked_pulls[0].snapshot.surfaces.comments, { state: "failed", count: null });
+  assert.deepEqual(report.asked_pulls[0].snapshot.surfaces.comments, { state: "unread", count: null });
   assert.deepEqual(report.snapshots.nothing_read, [`${OFFICE}#9999`]);
+  // once GitHub has said there is no such pull request, nothing more is asked about it
+  assert.deepEqual(gh.asked.map((a) => new URL(a.url).pathname), [`/repos/${OFFICE}/pulls/9999`]);
+  // nothing was listed, so the report's `complete` says neither yes nor no
+  assert.equal(report.complete, null);
   assert.match(stdout.text(), /^asked for postmark-town\/postmark-office#9999: not saved$/m);
   assert.match(stdout.text(), /nothing could be read for: postmark-town\/postmark-office#9999/);
+});
+
+test("a pull request that is not there is told apart from one that could not be read: only a 404 stops the reading", async () => {
+  const talk = { [`${OFFICE} comments 1603 1`]: okJson([apiComment(11, LYRA, "Still here.")]) };
+  const gone = await snapshotOf({ [`${OFFICE} pull 1603`]: refuse(404), ...talk });
+  assert.equal(gone.gh.asked.length, 1);
+  assert.match(gone.snap.pull_read.reason, /HTTP 404/);
+  for (const name of ["comments", "reviews", "review_comments"]) {
+    assert.deepEqual(gone.snap.surfaces[name], { state: "unread", reason: "not asked: GitHub has no pull request by this number", pages_read: 0, count: null, items: [] });
+  }
+  assert.equal(snapshotReadSomething(gone.snap), false);
+  for (const status of [403, 500, 502]) {
+    const failed = await snapshotOf({ [`${OFFICE} pull 1603`]: refuse(status), ...talk });
+    assert.equal(failed.gh.asked.length, 4, String(status));
+    assert.equal(failed.snap.surfaces.comments.count, 1, String(status));
+  }
+});
+
+test("a snapshot's state is GitHub's own word, and is not filled in when GitHub gave none", async () => {
+  const { state, ...stateless } = apiPullAlone(OFFICE, 1603);
+  const { snap } = await snapshotOf({ [`${OFFICE} pull 1603`]: okJson(stateless) });
+  assert.equal(snap.pull.state, null);
+  const { snap: closed } = await snapshotOf({ [`${OFFICE} pull 1603`]: okJson(apiClosed(OFFICE, 1603)) });
+  assert.equal(closed.pull.state, "closed");
+});
+
+test("with --pull and no bug the report's complete is null, and with a bug it is the listing's as before", async () => {
+  const run = async (argv) => {
+    const gh = fakeGitHubWithTalk({ [`${OFFICE} pull 1587`]: okJson(apiMerged(OFFICE, 1587)) });
+    const written = {};
+    await main([...argv, "--out", "report.json", "--snapshots", "snaps"], { env: {}, fetch: gh.fetch, stdout: sink(), stderr: sink(), fs: { mkdirSync: () => {}, writeFileSync: (path, text) => { written[path] = text; } } });
+    return JSON.parse(written["report.json"]);
+  };
+  const alone = await run(["--pull", `${OFFICE}#1587`]);
+  assert.deepEqual([alone.complete, alone.asked_pulls[0].snapshot.complete], [null, true]);
+  const withBug = await run([`${TOWN}#5760`, "--pull", `${OFFICE}#1587`]);
+  assert.equal(withBug.complete, true);
 });
 
 test("--pull is refused without --snapshots, and when it is not a pull request, before GitHub is asked anything", async () => {

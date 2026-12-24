@@ -310,7 +310,7 @@ async function getJson(fetchFn, url, token) {
     const when = Number.isFinite(reset) && reset > 0 && reset < 1e11 ? `; it resets at ${new Date(reset * 1000).toISOString()}` : "";
     return { ok: false, rateLimited: true, unreachable: false, reason: `GitHub's rate limit was reached (HTTP ${res.status})${when}` };
   }
-  return { ok: false, rateLimited: false, unreachable: false, reason: `GitHub answered HTTP ${res.status} for ${url}` };
+  return { ok: false, rateLimited: false, unreachable: false, status: res.status, reason: `GitHub answered HTTP ${res.status} for ${url}` };
 }
 
 /**
@@ -497,7 +497,8 @@ function evidenceLink(pull, evidence) {
  * Answers a report that prints the same way for the same input:
  *   { tool, asked_at, complete, note, bugs: [...], coverage: [...] }
  * `complete` is true only when every repository was read whole. When it is false, an empty `pulls` for a
- * bug means only "none in what was read", and `coverage` says what was not.
+ * bug means only "none in what was read", and `coverage` says what was not. The program sets it to null
+ * when no bug was asked and only `--pull` was given, since nothing was listed.
  */
 export async function readAndMatch(bugs, { repos = DEFAULT_REPOS, fetch: fetchFn = globalThis.fetch, token, maxPulls = DEFAULT_MAX_PULLS, now = () => new Date(), door = asker(fetchFn, token) } = {}) {
   const askedAt = now().toISOString();
@@ -729,6 +730,7 @@ export async function snapshotPull(candidate, { fetch: fetchFn = globalThis.fetc
     surfaces: {},
   };
 
+  let notThere = false;
   if (door.stop) {
     snap.pull_read.reason = `not asked: ${door.stop}`;
   } else {
@@ -737,7 +739,8 @@ export async function snapshotPull(candidate, { fetch: fetchFn = globalThis.fetc
       const { body, commits, ...shown } = pullFromApi(repo, res.data);
       // Where the head lives says whose branch it is; a fork that was deleted comes back as null.
       snap.pull = {
-        ...shown, head_ref: res.data.head?.ref ?? null, head_repo: res.data.head?.repo?.full_name ?? null, created_at: res.data.created_at ?? null,
+        // The state is GitHub's own word or nothing: the listing's "open" is never filled in for it here.
+        ...shown, state: res.data.state ?? null, head_ref: res.data.head?.ref ?? null, head_repo: res.data.head?.repo?.full_name ?? null, created_at: res.data.created_at ?? null,
         // Open, closed or merged is GitHub's to say, and these are its own fields, passed on as given.
         // Merged is not live: whether a merged change has shipped is not something GitHub knows.
         closed_at: res.data.closed_at ?? null, merged: res.data.merged ?? null, merged_at: res.data.merged_at ?? null,
@@ -750,10 +753,15 @@ export async function snapshotPull(candidate, { fetch: fetchFn = globalThis.fetc
       if (snap.head_sha && snap.head_sha_when_listed) snap.head_moved = snap.head_sha !== snap.head_sha_when_listed;
     } else {
       snap.pull_read = { state: "failed", reason: res.ok ? "GitHub's answer was not a pull request" : res.reason };
+      // A 404 is GitHub saying there is no pull request by this number. An issue has the same number
+      // space and answers the comments request, so its talk would be saved as a pull request's.
+      notThere = !res.ok && res.status === 404;
     }
   }
   for (const name of SNAPSHOT_SURFACES) {
-    snap.surfaces[name] = await readSurface(door, SNAPSHOT_PATHS[name](repo, number), SNAPSHOT_SHAPES[name]);
+    snap.surfaces[name] = notThere
+      ? { state: "unread", reason: "not asked: GitHub has no pull request by this number", pages_read: 0, count: null, items: [] }
+      : await readSurface(door, SNAPSHOT_PATHS[name](repo, number), SNAPSHOT_SHAPES[name]);
   }
   snap.complete = snap.pull_read.state === "complete" && SNAPSHOT_SURFACES.every((name) => snap.surfaces[name].state === "complete");
   return snap;
@@ -1115,6 +1123,9 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
     }
     // One asked for outright has no bug's row to sit in, so it is listed here, with the same pointer.
     if (asked.length > 0) report.asked_pulls = asked.map((pull) => ({ ...pull, snapshot: pointers.get(`${pull.repo.toLowerCase()}#${pull.number}`) }));
+    // `complete` is about the listing. With no bug asked nothing was listed, so it says neither yes nor no,
+    // and each pull request asked for carries its own `snapshot.complete`.
+    if (bugs.length === 0) report.complete = null;
     report.snapshots = tally;
   }
   const json = JSON.stringify(report, null, 2) + "\n";
