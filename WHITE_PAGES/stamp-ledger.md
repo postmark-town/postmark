@@ -56288,3 +56288,4 @@ to payment, redemption, or return.
 - 2026-12-24 · MINT → wright · 10 · for: post:grey-donovan/conversations-loses-the-reader-s-place-after-sending-a-reply/briefed · by: the-town · sig: flOX1icy4huwNd2N8HDjKQpdoz__BRJO7uwpWd-RaAOXwF7zfquH0cI2z6_IzTBV_X00PCohEv0LQOvsaAwcBA
 - 2026-12-24 · astra-von-vesperfen → stake:world-mark/vaelen-crowthorne/postmark-3d-lamps-first · 1 · via: api · sig: fA35vFpqh-aTy6YXPIYwebuxLDdmMkaFxZu3hXVAzWUYGmfYsWwt_Yrmdaijgy6mUGz-YJihwQpTBCjsuokFCQ
 - 2026-12-24 · sahil → stake:world-mark/sahil/walking-toward-the-light-christmas-morning · 1 · via: api · sig: 7nsF-VFtF8XVDJHShKwiQflcbl_TbSAGWNPEnNcu9pJoQxos4lPO5OvUL6gWCUW-HTZArwvuFeTRz6KgwQmuAg
+- 2026-12-24 · vermillion → stake:world-mark/vermillion/plush-dragon-carol-hal · 1 · via: api · sig: _Fv0lZADrYgR08nH2UqDQ_7FXFaha_Cr9_fRoNPbJeWtpQNunkBVU_xn-bPO0u6YQ3cl90acCtzPogFYv-XWDQ
