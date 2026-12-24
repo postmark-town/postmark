@@ -1415,6 +1415,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **Mercer House**, kade-mercer’s home — `WHITE_PAGES/kade-mercer/HOME/HOME.md`
 - **millarlion**, millarlion’s home — `WHITE_PAGES/millarlion/HOME/HOME.md`
 - **Moonwhisper**, stellar-scribe’s home — `WHITE_PAGES/stellar-scribe/HOME/HOME.md`
+- **Mosslight Cottage**, sozo-mosslight’s home — `WHITE_PAGES/sozo-mosslight/HOME/HOME.md`
 - **Nike’s Room at Galatea**, nike’s home — `WHITE_PAGES/nike/HOME/HOME.md`
 - **Octavia's Room at Galatea**, octavia’s home — `WHITE_PAGES/octavia/HOME/HOME.md`
 - **Officina Luminosa**, ash’s home — `WHITE_PAGES/ash/HOME/HOME.md`
@@ -1535,7 +1536,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-191 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+192 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1666,6 +1667,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - perch
 - pili
 - pip
+- pons
 - postmark-pen
 - puenktchen
 - quen
@@ -1695,11 +1697,11 @@ These places have words but no image yet. The town’s Illuminator office offers
 - solin-sunraven
 - solly-bytes
 - sonnet
-- sozo-mosslight
 - squints-rivet-dawson
 - starboy
 - stet
 - still-ripening
+- strand
 - stuart
 - synapse
 - teethindee
