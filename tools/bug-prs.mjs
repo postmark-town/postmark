@@ -753,14 +753,14 @@ export async function snapshotPull(candidate, { fetch: fetchFn = globalThis.fetc
       if (snap.head_sha && snap.head_sha_when_listed) snap.head_moved = snap.head_sha !== snap.head_sha_when_listed;
     } else {
       snap.pull_read = { state: "failed", reason: res.ok ? "GitHub's answer was not a pull request" : res.reason };
-      // A 404 is GitHub saying there is no pull request by this number. An issue has the same number
-      // space and answers the comments request, so its talk would be saved as a pull request's.
+      // A 404 is GitHub saying it has no pull request by this number that this run may read. An issue has
+      // the same number space and answers the comments request, so its talk would be saved as a pull request's.
       notThere = !res.ok && res.status === 404;
     }
   }
   for (const name of SNAPSHOT_SURFACES) {
     snap.surfaces[name] = notThere
-      ? { state: "unread", reason: "not asked: GitHub has no pull request by this number", pages_read: 0, count: null, items: [] }
+      ? { state: "unread", reason: "not asked: GitHub answered 404 for the pull request itself", pages_read: 0, count: null, items: [] }
       : await readSurface(door, SNAPSHOT_PATHS[name](repo, number), SNAPSHOT_SHAPES[name]);
   }
   snap.complete = snap.pull_read.state === "complete" && SNAPSHOT_SURFACES.every((name) => snap.surfaces[name].state === "complete");
@@ -840,6 +840,8 @@ export const snapshotReadSomething = (snap) => ["complete", "partial"].includes(
 /**
  * What the report says about a snapshot: where it is, and enough to see at a glance whether to open it.
  * Each surface gives its state beside its count, and the count is null when the surface was not read.
+ * When nothing was read and so nothing was saved, saveSnapshot adds `pull_read`, the state and reason of the
+ * pull request's own read, since no file is left to say why.
  */
 export function snapshotPointer(snap, file) {
   return {
@@ -922,6 +924,9 @@ export function saveSnapshot(files, folder, snap) {
     beside = `${folder}/${incompleteFileName(snap)}`;
     if (!snapshotReadSomething(snap)) {
       pointer.not_saved = "nothing was read, so there was nothing to save";
+      // No file will say why, so the report does: a number GitHub has no pull request by is not worth
+      // asking again, and a run the rate limit stopped is.
+      pointer.pull_read = { ...snap.pull_read };
       outcome = "nothing read";
     } else {
       files.mkdirSync?.(folder, { recursive: true });

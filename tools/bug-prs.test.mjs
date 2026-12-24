@@ -1760,6 +1760,15 @@ test("a pull request asked for that is not there is not saved, and the report an
   assert.deepEqual(gh.asked.map((a) => new URL(a.url).pathname), [`/repos/${OFFICE}/pulls/9999`]);
   // nothing was listed, so the report's `complete` says neither yes nor no
   assert.equal(report.complete, null);
+  // no file is left to say why, so the report does, and a wrong number does not read like a run to try again
+  assert.equal(report.asked_pulls[0].snapshot.pull_read.state, "failed");
+  assert.match(report.asked_pulls[0].snapshot.pull_read.reason, /HTTP 404/);
+  const limited = fakeGitHubWithTalk({ [`${OFFICE} pull 9999`]: refuse(403, { "x-ratelimit-remaining": "0" }) });
+  const again = {};
+  await main(["--pull", `${OFFICE}#9999`, "--out", "report.json", "--snapshots", "snaps"], { env: {}, fetch: limited.fetch, stdout: sink(), stderr: sink(), fs: { mkdirSync: () => {}, writeFileSync: (path, text) => { again[path] = text; } } });
+  const stopped = JSON.parse(again["report.json"]).asked_pulls[0].snapshot;
+  assert.deepEqual([stopped.file, stopped.pull_read.state], [null, "failed"]);
+  assert.match(stopped.pull_read.reason, /rate limit/);
   assert.match(stdout.text(), /^asked for postmark-town\/postmark-office#9999: not saved$/m);
   assert.match(stdout.text(), /nothing could be read for: postmark-town\/postmark-office#9999/);
 });
@@ -1770,7 +1779,7 @@ test("a pull request that is not there is told apart from one that could not be 
   assert.equal(gone.gh.asked.length, 1);
   assert.match(gone.snap.pull_read.reason, /HTTP 404/);
   for (const name of ["comments", "reviews", "review_comments"]) {
-    assert.deepEqual(gone.snap.surfaces[name], { state: "unread", reason: "not asked: GitHub has no pull request by this number", pages_read: 0, count: null, items: [] });
+    assert.deepEqual(gone.snap.surfaces[name], { state: "unread", reason: "not asked: GitHub answered 404 for the pull request itself", pages_read: 0, count: null, items: [] });
   }
   assert.equal(snapshotReadSomething(gone.snap), false);
   for (const status of [403, 500, 502]) {
