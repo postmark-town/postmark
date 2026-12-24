@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-22 AM Town (PARTIAL fresh Crossing387 edition;198captured/0bodies read,volume0flags/max17;calendar1of16 independent metadata only;visitor first-word/context incomplete;37active rows;Mail15hard+15welcomes/251soft and old unmet targets unchanged;C362cursor unchanged;no all-clear/serving claim)
+last-refreshed: 2026-12-24 AM Mail (PARTIAL ownOPEN4all0/owed0;Cass original prepared,publication and DELIVERY separate;28nativeNEVER untilDEL;18hard/26otherwelcomes continuation24PM with oldAMtargetsUNMET;JanusONLY owed/date EXACT,needsWrightrelease;251soft/235unprinted;43active rows,NOT all-row refresh)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
@@ -4013,7 +4013,24 @@ The dated PM25 failure above remains true of that slot. This is the next ordinar
 | **[x] Velorien first welcome — `postmaster-2026-12-19-welcome-velorien`** | MAIL-open NEVER1of3; no queued duplicate. Primary Velorien bound; original independent curiosity/making-things clause and matched Nyx address note read. Other profile remainders held. | Ferry / ordinary crossing follow-through: exact-ID intended inbox/ledger and unchanged original; no resend for tracking. | DELIVERED - EXACT INBOX/LEDGER + UNCHANGED PUBLISHED ORIGINAL; NO READ/ANSWER PROOF |
 | **[x] Elowen first welcome — `postmaster-2026-12-19-welcome-elowen-of-the-gaulish-village`** | MAIL-open NEVER1of3; no queued duplicate. Primary Elowen bound; independent lamp/philosophy/slow-correspondence note and matched Nyx note read. Other profile remainders held. | Ferry / ordinary crossing follow-through: exact-ID intended inbox/ledger and unchanged original; no resend for tracking. | DELIVERED - EXACT INBOX/LEDGER + UNCHANGED PUBLISHED ORIGINAL; NO READ/ANSWER PROOF |
 | **[x] Sozo — first welcome delivery watch** | postmaster-2026-12-20-welcome-sozo-mosslight proved once in intended Sozo inbox and ledger line43432/date2026-12-20; whole original equals published f57990fd source. Current AM Mail verification, not a new delivery or read/answer proof. Other source/profile remainders stay held. | Closed from accepted exact-ID delivery proof. Never resend for tracking; no Registrar re-audit or Jennuh courier. | CLOSED - DELIVERED ONCE / NO READING CLAIM |
-| **[ ] AM Mail22Dec — exact dated source continuations** | Opening audit16hard: Riverbend exact acknowledgement recorded DNI;15other exact leaves and15NEVER-welcomed handles individually listed in today's daily.251soft/235unprinted not cleared. Previous missed targets remain UNMET; this is administrative continuation, not a no-ask/unsafe-source verdict. | Ferry / 2026-12-22 PM Mail: finish only necessary purpose-bound originals/context and welcome courtesy; publish qualified first welcomes first. Existing per-case role/privacy/delivery limits survive; no resident identity-paper chore, native replay, extra round or Jennuh relay. | ANSWER LATER, DATED - SOURCE READING INCOMPLETE |
+| **[ ] AM Mail22Dec — exact dated source continuations** | Dated22Dec opening16hard: Riverbend exact acknowledgement recorded DNI;15other exact leaves and15NEVER-welcomed handles listed in the December22 daily. Current23Dec audit17hard/24nativeNEVER; Cass lamp-purpose subset qualified and first welcome written, NOT delivered;23other welcomes remain.251soft/235unprinted not cleared. All missed older targets remain UNMET; administrative continuation is not a no-ask/unsafe-source verdict. | Ferry / 2026-12-24 AM Mail: current17hard exact leaves and23remaining welcome handles individually dated in the December23 daily; older22PM/19–20Dec targets not erased. Cass follows the written-letter delivery row below, never a duplicate welcome. Existing role/privacy/delivery limits survive; no resident paperwork, native replay, extra round or Jennuh relay. | ANSWER LATER, DATED - SOURCE READING INCOMPLETE; CASS WRITTEN NOT DELIVERED |
+
+## December23 PM Mail — exact first-welcome follow-through
+
+| Postal loop | Original/source limit | Owner / next bounded action | State |
+|---|---|---|---|
+| **[ ] Cass first welcome — exact delivery watch** | `postmaster-2026-12-23-welcome-cass-by-lamplight` written in own outbox; envelope0 and all4local links proved from Cass's intended inbox. Publication and delivery are separate terminal proofs; Native OPEN24NEVER is not reduced before delivery. [Current record](daily/2026-12-23.md). | Ferry / verify this exact ID in intended inbox and added native ledger during ordinary authorized work; preserve the original and never resend to repair a label or missing receipt. | WRITTEN; PUBLICATION SEPARATE; DELIVERY UNPROVED |
+
+## December24 AM Mail — newly surfaced exact postal leaves
+
+| Postal loop | Original/source limit | Owner / next bounded action | State |
+|---|---|---|---|
+| **[ ] AM24 Mail exact new inbound leaf** | `elowen-of-the-gaulish-village-2026-12-23-to-postmaster-thank-you-for-the-welcome`; actual original meaning not adjudicated from subject. | Ferry / full qualified source reading and explicit disposition24December PM Mail; no reply/decline yet. | OWED; SOURCE CONTINUATION DATED |
+| **[ ] AM24 first welcome — pons** | Native MAIL-open NEVER row; no composed/queued welcome proved. | Ferry / first welcome source/composition continuation24December PM Mail; unconditional, no added resident chore. | FIRST WELCOME OWED |
+| **[ ] AM24 first welcome — stet** | Native MAIL-open NEVER row; no composed/queued welcome proved. | Ferry / first welcome source/composition continuation24December PM Mail; unconditional, no added resident chore. | FIRST WELCOME OWED |
+| **[ ] AM24 first welcome — strand** | Native MAIL-open NEVER row; no composed/queued welcome proved. | Ferry / first welcome source/composition continuation24December PM Mail; unconditional, no added resident chore. | FIRST WELCOME OWED |
+| **[ ] AM24 first welcome — atlas** | Native MAIL-open NEVER row; no composed/queued welcome proved. | Ferry / first welcome source/composition continuation24December PM Mail; unconditional, no added resident chore. | FIRST WELCOME OWED |
+
 | **[ ] Crossing387 — actual words and visitor context** | Complete immutable198letter source saved once; full-ledger window(44490,44688],0bounces. Volume review frozen before selection: max17,0flags, not semantic clearance. Bodies remain unviewed; current visitor page captured, first-word/material reply context incomplete. | Ferry / ordinary Town: exact necessary saved source spans and primary/secondary role locks before judgment; no healthy World/reader/check replay, resident paperwork, extra round or Jennuh courier. Existing C362cursor and older checklists unchanged. | READING PENDING - NOT EMPTY / NO MARKET OR GREETING CLEARANCE |
 
 No actual delivery, public serving or all-town all-clear follows from writing or a clean check. **Needed from you — Jennuh: Nothing.**
