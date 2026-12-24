@@ -1602,6 +1602,36 @@ test("a joined list of reviews is ordered by when each was submitted, not by its
   assert.equal(reviews.items[0].id, 100);
 });
 
+test("each snapshot is saved as soon as it is read, before the next pull request is asked about", async () => {
+  // Two candidates. What was asked of GitHub and what was written to the disk are kept in one list, in order.
+  const happened = [];
+  const gh = fakeGitHubWithTalk({
+    [`${OFFICE} pulls 1`]: okJson([
+      apiPull(OFFICE, 1603, { body: "Fixes postmark-town/postmark#5760.", head: HEAD }),
+      apiPull(OFFICE, 1604, { body: "Also for postmark-town/postmark#5760.", head: HEAD }),
+    ]),
+    [`${OFFICE} pull 1603`]: okJson(apiPullAlone(OFFICE, 1603)),
+    [`${OFFICE} pull 1604`]: okJson(apiPullAlone(OFFICE, 1604)),
+  });
+  const fetch = async (url, init) => {
+    const m = new URL(url).pathname.match(/\/(?:pulls|issues)\/(160\d)(\/(?:comments|reviews))?$/);
+    if (m) happened.push(`asked ${m[1]}`);
+    return gh.fetch(url, init);
+  };
+  const fs = { mkdirSync: () => {}, writeFileSync: (path) => { const m = path.match(/pull-(160\d)\.json$/); if (m) happened.push(`saved ${m[1]}`); } };
+  assert.equal(await main([`${TOWN}#5760`, "--repos", OFFICE, "--out", "report.json", "--snapshots", "snaps"], { env: {}, fetch, stdout: sink(), stderr: sink(), fs }), 0);
+  assert.deepEqual(happened, [
+    "asked 1603", "asked 1603", "asked 1603", "asked 1603", "saved 1603",
+    "asked 1604", "asked 1604", "asked 1604", "asked 1604", "saved 1604",
+  ]);
+  // and the callback is handed each snapshot whole, with the bugs it was listed under
+  const seen = [];
+  const report = { bugs: [{ bug: { repo: TOWN, number: 5760 }, pulls: [listed(1603), listed(1604)], ambiguous: [] }] };
+  const all = await snapshotCandidates(report, { fetch: gh.fetch, now: FIXED, each: (snap) => seen.push(snap) });
+  assert.deepEqual(seen, all);
+  assert.deepEqual(seen[1].listed_for, [{ bug: `${TOWN}#5760`, how: "named" }]);
+});
+
 test("through the program, a repository spelled with capitals still gets its pointer, and one file in small letters", async () => {
   const SHOUTED = "Postmark-Town/Postmark-Office";
   const gh = fakeGitHubWithTalk({

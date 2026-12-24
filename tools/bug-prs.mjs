@@ -751,8 +751,10 @@ export async function snapshotPull(candidate, { fetch: fetchFn = globalThis.fetc
  * A snapshot of every pull request a report lists, named or ambiguous, each taken once however many bugs
  * it is listed under. Answers the snapshots in the order the report first lists them. `listed_for` says
  * which of the asked bugs each was listed under and how, copied from the report and nothing more.
+ * `each`, if given, is handed every snapshot as soon as it is read and before the next is asked for, so a
+ * caller can save it then, and a run that is stopped part-way keeps what it had already read.
  */
-export async function snapshotCandidates(report, { fetch: fetchFn = globalThis.fetch, token, now = () => new Date(), door = asker(fetchFn, token) } = {}) {
+export async function snapshotCandidates(report, { fetch: fetchFn = globalThis.fetch, token, now = () => new Date(), door = asker(fetchFn, token), each } = {}) {
   const candidates = new Map();
   for (const row of report.bugs) {
     for (const [how, list] of [["named", row.pulls], ["ambiguous", row.ambiguous]]) {
@@ -765,8 +767,9 @@ export async function snapshotCandidates(report, { fetch: fetchFn = globalThis.f
   }
   const snapshots = [];
   for (const { pull, listed_for } of candidates.values()) {
-    const snap = await snapshotPull(pull, { now, door });
-    snapshots.push({ ...snap, listed_for });
+    const snap = { ...(await snapshotPull(pull, { now, door })), listed_for };
+    snapshots.push(snap);
+    each?.(snap);
   }
   return snapshots;
 }
@@ -1037,10 +1040,10 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
     const files = fs ?? (await import("node:fs"));
     const folder = opts.snapshots.replace(/[\\/]+$/, "") || opts.snapshots;
     const before = door.asked;
-    const snapshots = await snapshotCandidates(report, { door });
     const pointers = new Map();
-    const tally = { folder, saved: 0, incomplete: [], nothing_read: [], earlier_kept: [], not_saved: [], requests: door.asked - before };
-    for (const snap of snapshots) {
+    const tally = { folder, saved: 0, incomplete: [], nothing_read: [], earlier_kept: [], not_saved: [], requests: 0 };
+    // Each is saved as soon as it is read, so a run stopped on the last candidate keeps the ones before it.
+    await snapshotCandidates(report, { door, each: (snap) => {
       const name = `${snap.repo}#${snap.number}`;
       const { pointer, outcome } = saveSnapshot(files, folder, snap);
       if (outcome === "saved") tally.saved++;
@@ -1049,7 +1052,8 @@ export async function main(argv, { env = process.env, fetch: fetchFn = globalThi
       if (!snap.complete && outcome === "saved") tally.incomplete.push(name);
       if (pointer.earlier_complete) tally.earlier_kept.push(name);
       pointers.set(`${snap.repo.toLowerCase()}#${snap.number}`, pointer);
-    }
+    } });
+    tally.requests = door.asked - before;
     for (const row of report.bugs) {
       for (const pull of [...row.pulls, ...row.ambiguous]) pull.snapshot = pointers.get(`${pull.repo.toLowerCase()}#${pull.number}`);
     }
