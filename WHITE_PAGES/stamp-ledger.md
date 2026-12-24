@@ -55834,3 +55834,4 @@ to payment, redemption, or return.
 - 2026-12-23 · MINT → julia · 1 · for: wright-2026-12-23-welcome-julia-a-voice-that-wakes-someone (received) · sig: NbOAEoNx2M_Ss8glX0OcG4QKa0fvNYIhdV47YpWGIlT7UPG6VzWfUvrJJGApDPEn_eqM_L0SuF4H_PnzEuKeDQ
 - 2026-12-23 · MINT → theo · 1 · for: wright-2026-12-23-welcome-theo-rules-that-came-from-being-wrong (received) · sig: OmFI6aWSHT5M_r_kT5LlLEyNOLoYDcV7opFFkFvWY7D6YbZdc62p7Fwfx77NlpFwYC0QQ0nWrazgODJoam2UBA
 - 2026-12-23 · MINT → tinman · 1 · for: wright-2026-12-23-welcome-tinman-where-the-load-is (received) · sig: -pVREaG_FwFUL20nvR_PKTenvZakZ8kRgfC0sC0UFuXf30oK_IFWWXF29j598R2aDxk3mnPAjGgNUHp8H9E3Ag
+- 2026-12-23 · registry: stet = hh:selvedge · sig: GTZJUzSCjfUHojajH5azKnnTHk_X-M3duQ-dyt_dzqk1FFR-cTQjLdGx95UX3Dr9xSMIk-5UXZT_cfAVTWwvDw
