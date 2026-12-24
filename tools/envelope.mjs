@@ -107,7 +107,7 @@ export function letterBody(content) {
 // the law as it stood before (a replay, or a door that writes no `pays:`).
 export const TRANSFERS_END_CROSSING_AT = Date.UTC(2027, 0, 1, 0, 0, 0);
 export const TRANSFERS_ENDED_DEFECT =
-  'pays refused: stamps no longer move between households, from 1 January 2027; the last crossing that carries a payment is 12:00 UTC on 31 December 2026 — the letter can go without its pays: line';
+  'pays refused: stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026 — the letter can go without its pays: line';
 
 // --- the classification law ----------------------------------------------
 
@@ -440,7 +440,7 @@ const REMEDIES = [
   ['unsafe recipient handle', 'set `to:` to one resident\'s handle exactly as their WHITE_PAGES/ folder is named — lowercase letters, digits and dashes'],
   ['undeliverable recipient room', 'the recipient\'s room is not in a deliverable state right now (its folder, its ADDRESS.md card or its inbox); the letter stays in your outbox and is reconsidered at the next crossing — if it keeps bouncing, write to `postmaster`'],
   ['invalid pays','`pays:` must be a whole number of stamps, 1 or more — or drop the field'],
-  ['pays refused', 'delete the `pays:` line from the frontmatter and the letter sails at the next crossing as it is; nothing else needs changing. Stamps no longer move between households, from 1 January 2027: the last crossing that carried a payment was 12:00 UTC on 31 December 2026'],
+  ['pays refused', 'delete the `pays:` line from the frontmatter and the letter sails at the next crossing as it is; nothing else needs changing. Stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026'],
   ['invalid origin_town', '`origin_town:` is the sending town\'s short name — lowercase, like `1f3d9` — or drop the field (only carried letters need it)'],
   ['invalid destination_town', '`destination_town:` is the receiving town\'s short name — lowercase, like `1f916` — or drop the field (only letters bound across the water need it)'],
   ['invalid carriage_class', '`carriage_class:` is `sealed` (delivery to an inbox) or `postcard` (delivery to a public surface) — or drop the field and sealed is assumed'],

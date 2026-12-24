@@ -202,14 +202,24 @@ test('TRANSFERS END: a pays: letter catching the 12:00 UTC crossing of 31 Decemb
     assert.equal(classify(paying(`p-${at}`), 'crow', HANDLES, d, { sailsAt: at }), TRANSFERS_ENDED_DEFECT,
       `${new Date(at).toISOString()}: "stamps no longer move between households"`);
   }
-  assert.match(TRANSFERS_ENDED_DEFECT, /stamps no longer move between households, from 1 January 2027/);
+  // Wright (ruled 2026-12-24, CORE-347): the reason is true both before and after the crossing, names the
+  // crossing rather than "from 1 January", and holds inside a household too, not only between households.
+  // Until 2026-12-24 this asserted "stamps no longer move between households, from 1 January 2027; the last
+  // crossing that carries a payment is 12:00 UTC on 31 December 2026".
+  assert.equal(TRANSFERS_ENDED_DEFECT,
+    'pays refused: stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026 — the letter can go without its pays: line',
+    'Wright, 2026-12-24: the reason in exactly the ruled words');
+  assert.match(TRANSFERS_ENDED_DEFECT, /from one resident to another after the 12:00 UTC crossing on 31 December 2026/,
+    'it names the crossing, and says one resident to another (inside a household too)');
+  assert.doesNotMatch(TRANSFERS_ENDED_DEFECT, /between households|1 January/,
+    'and it is NOT the old "between households, from 1 January" reason');
   assert.match(TRANSFERS_ENDED_DEFECT, /the letter can go without its pays: line/, 'the reason says it can go without pays:');
-  // Wright (relayed 2026-12-23): a reader bounced late on 31 December is still in December where they are,
-  // so the reason itself names the last crossing that carries a payment
-  assert.match(TRANSFERS_ENDED_DEFECT, /the last crossing that carries a payment is 12:00 UTC on 31 December 2026/);
-  assert.ok(TRANSFERS_ENDED_DEFECT.startsWith('pays refused: stamps no longer move between households, from 1 January 2027'),
-    'the prefix the remedy lookup and the office sandbox match on is kept');
+  assert.ok(TRANSFERS_ENDED_DEFECT.startsWith('pays refused: '),
+    'the prefix the remedy lookup matches on is kept');
   assert.match(remedyFor(TRANSFERS_ENDED_DEFECT), /^delete the `pays:` line/);
+  // the remedy the bounce note and the witness print beside the reason carries the same words
+  assert.match(remedyFor(TRANSFERS_ENDED_DEFECT), /Stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026$/);
+  assert.doesNotMatch(remedyFor(TRANSFERS_ENDED_DEFECT), /between households|1 January/);
   // the refusal holds whatever the amount says: the sender hears the reason that holds
   assert.equal(classify({ ...FIELDS, id: 'p3', pays: '0' }, 'crow', HANDLES, d, { sailsAt: MIDNIGHT_1_JAN }), TRANSFERS_ENDED_DEFECT);
 });

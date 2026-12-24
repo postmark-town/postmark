@@ -78,13 +78,15 @@ test('PAST THE CUT, A pays: LETTER COMES BACK TO ITS SENDER: the crossing of 00:
     assert.equal(existsSync(join(town, 'WHITE_PAGES', 'bob', 'inbox', 'alice-2027-01-01-stamps.md')), false, 'the letter was delivered');
     assert.ok(existsSync(join(town, rel)), 'the letter stays in its sender\'s outbox');
     const ledger = ledgerOf(town);
-    assert.match(ledger, /- 2027-01-01 · BOUNCE · WHITE_PAGES\/alice\/outbox\/letter-2027-01-01-stamps\.md \(from alice\): pays refused: stamps no longer move between households, from 1 January 2027; the last crossing that carries a payment is 12:00 UTC on 31 December 2026 — the letter can go without its pays: line\n/);
+    assert.match(ledger, /- 2027-01-01 · BOUNCE · WHITE_PAGES\/alice\/outbox\/letter-2027-01-01-stamps\.md \(from alice\): pays refused: stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026 — the letter can go without its pays: line\n/);
     assert.doesNotMatch(ledger, /alice-2027-01-01-stamps · alice → bob/, 'a delivery line was written, so the mint would settle it');
     // the sender's note says why, and how the letter can go
     const note = readFileSync(join(town, 'WHITE_PAGES', 'alice', 'inbox', 'bounce-2027-01-01-letter-2027-01-01-stamps.md'), 'utf8');
     assert.match(note, /^to: alice$/m);
-    assert.match(note, /- Defect: pays refused: stamps no longer move between households, from 1 January 2027; the last crossing that carries a payment is 12:00 UTC on 31 December 2026/);
+    // Wright, 2026-12-24 (CORE-347): the note names the crossing and holds inside a household too
+    assert.match(note, /- Defect: pays refused: stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026/);
     assert.match(note, /- What to do: delete the `pays:` line from the frontmatter and the letter sails at the next crossing as it is/);
+    assert.doesNotMatch(note, /between households|1 January/, 'nothing the sender reads says "between households" or "from 1 January"');
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -184,7 +186,7 @@ test('THE 00:00 UTC CROSSING OF 1 JANUARY 2027, AS THE BOX RUNS IT (no --date; i
     assert.equal(r.status, 0, `the crossing refused:\n${r.stdout}\n${r.stderr}`);
     const ledger = ledgerOf(t.town);
     // dated 2026-12-31: proof the run took the production pairing, a 1 January crossing on a 31 December line
-    assert.match(ledger, new RegExp(`- 2026-12-31 · BOUNCE · WHITE_PAGES/alice/outbox/${id}\\.md \\(from alice\\): pays refused: stamps no longer move between households`),
+    assert.match(ledger, new RegExp(`- 2026-12-31 · BOUNCE · WHITE_PAGES/alice/outbox/${id}\\.md \\(from alice\\): pays refused: stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026`),
       `LAW (Darko, 2026-12-23): "no stamps between households" from the 1st; the 00:00 UTC crossing carries no payment\n${ledger}`);
     assert.doesNotMatch(ledger, new RegExp(` · ${id} · alice → bob`), 'a delivery line was written: the mint would settle it as a transfer');
     assert.equal(existsSync(join(t.town, 'WHITE_PAGES', 'bob', 'inbox', `${id}.md`)), false, 'the letter was delivered');
