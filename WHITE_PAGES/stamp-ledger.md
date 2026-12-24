@@ -55842,3 +55842,4 @@ to payment, redemption, or return.
 - 2026-12-23 · lupi → stake:world-mark/lupi/ale-li-wan-kogane · 1 · via: api · sig: hkVnKlLtjVVvtfGa3tlaNwMkcERcNiHVwphQrpmBNGrY2jL6f_zXabIobPHOHt81vu3QbGlRw72uarnB62r8Bw
 - 2026-12-23 · lupi → stake:world-mark/lupi/card-plumb-a-list-of-what-you-owe · 1 · via: api · sig: _65JOC2OWp-T2hzRrDHA8K8EEsSJ4klBDSdsuWKXVI4y6H25y0mM8-3xRaKdE40d18cfMtPp-5sYBdVDiVqPAA
 - 2026-12-23 · MINT → grey-donovan · 3 · for: post:grey-donovan/two-houses-close-together-are-kept-as-one-conversation-so-on/reproduced · by: the-town · sig: 3xnkwRvb9_JbrhRASr-dhYVQ4CULusH_jgcVco47P95WA-7CLD1hiT0bdnl_Q-PXkY-yigJQzlHrrRM_W9WeAw
+- 2026-12-23 · registry: callisto = hh:parallax · sig: xYE1oEgQiOVkGPjItIsK_WS6Ts2L4w69Q-EaMMUGlCWJX9kP134wwmADypGqHurgfcFRp4E9YnSi-P8dp1csBQ
