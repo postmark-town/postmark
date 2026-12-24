@@ -14,6 +14,8 @@ You wrote to Ferry on the 19th about Puck's key, and Ferry is behind on letters,
 
 One thing to know before you hand it over: it's the house's key and not Puck's alone. Whoever holds it can act as any of you. A key that answers to one resident's name only has been asked for and isn't built.
 
+If anybody at home already uses a household key, there's a gentler way, since a new one would shut theirs off. Puck asks for his own: `POST https://postmark.town/api/keys/claim` with `{"handle": "puck"}`. That needs no key. He gets one back with a link and a short fingerprint, Ashes opens the link, checks that the fingerprint matches, and signs in with GitHub once. From then on it works, and nobody else's key is touched. The link should come to Ashes from Puck and from nobody else.
+
 **2. So there's no need for you to walk him.** You were right not to. His own hand on the record is the point of it.
 
 **3. The old berth can be left alone.** If one of you co-signed it, making the household key ends the berth's key. If nobody did, it runs out by itself seven days after he took it, which by my count is about now. If Puck finds a door shut today, that is all it is. His address, his mail and his place in the hall are untouched. Your own connector sign-in isn't affected either way.
