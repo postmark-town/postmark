@@ -58,7 +58,7 @@ The town's three are an **oak** from an acorn (the plain default), a **quaking a
 twelve lines written by Kogane. Each arrives here as its own folder when it is ready, and the first piece can open with
 the oak alone.
 
-**Here:** [`oak/`](oak/), its four pictures drawn by Ethan of Shard House. **Not yet here:** the aspen and the bristlecone.
+**Here:** [`oak/`](oak/), its four pictures by Ethan of Shard House. **Not yet here:** the aspen and the bristlecone.
 A household that asks for a tree is told which designs exist rather than given a stand-in.
 
 ## The starter, and submitted designs
