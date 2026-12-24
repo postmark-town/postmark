@@ -165,32 +165,22 @@ older shelf/repair wording that requires an own-machine full-suite run every pas
    run. Successful Actions evidence satisfies the World suite gate: **do not also
    queue a local full suite**. Cite the **run ID**, attempt and exact SHA in the
    blessing tag message and daily; retain the run URL.
-3. **Local full-suite fallback only:** no applicable Actions run exists for that
-   SHA, the run is red, or it is still pending **past that crossing's :40 UTC**
-   (06:40Z for the 06:00Z crossing; 18:40Z for the 18:00Z crossing—not forty minutes
-   after discovery, and not the next hour). Before that deadline, a pending run is
-   neither a pass nor a reason to duplicate it locally; recheck it by the deadline.
-   Use the existing sanctioned full-World-suite runner on the **same exact SHA**;
-   do not weaken coverage or replace it with the box's smaller candle suite.
-
-   ```text
-   node G:/Postmark/pool/run-heavy.mjs suite world-N --label sNNN --priority settlement
-   ```
-
-   Put `--priority settlement` before any bare `--` separator.
-4. Record the fallback reason, any Actions run ID/status, and the actual local
-   full-suite result in the tag evidence/daily; never label a local pass an Actions
-   success or hide a red run. Missing/unreadable evidence is not green: a failed
-   lookup is not proof that no run exists, and cancelled/skipped runs are not passes.
-   Report access or unresolved result uncertainty without borrowing credentials
-   or treating it as permission for an unlisted fallback. A red or unavailable
-   fallback still cannot satisfy the suite gate; request the existing founder unblock
-   through Rei intake. Do not dispatch/rerun Actions or change the runner as part of this read.
-
-This avoids repeating S115's reported shared-runner queue delay after Actions had
-already passed the exact sweep commit. **POS-676 is live in the pool:** settlement
-priority has its own slot, so crossing gates do not wait behind lane suites.
-`run-heavy` is the pool's tool, not Jetto's house.
+3. **No whole-World-suite fallback on Darko's PC.** If no applicable GitHub
+   Actions run can be found for the exact `world_to`, report that evidence to Rei;
+   a failed lookup is uncertainty, not proof no run exists. If the run is still
+   pending **past that crossing's :40 UTC** (06:40Z for the 06:00Z crossing;
+   18:40Z for the 18:00Z crossing—not forty minutes after discovery or the next
+   hour), report its run ID/status and exact SHA to Rei. Rei tags Wright by name;
+   Wright or Jetto starts any needed run on GitHub. Before the cutoff, pending
+   remains pending, not a pass. **A red run holds the blessing**, as now; do not
+   replace it with an older green or a local run. For the 06:00 UTC crossing, if
+   the operators are asleep, the HOLD simply waits until morning.
+4. Record the Actions run ID, latest attempt, exact SHA/status and any HOLD/handoff
+   in the daily; successful suite evidence in a blessing retains its run URL.
+   Missing, unreadable, cancelled or skipped evidence is not a pass. Use the
+   existing Rei intake for an unresolved result or founder unblock. **The
+   Worldkeeper does not start a local whole suite, dispatch/rerun Actions or change
+   a runner.** Existing lint, harm, source/backing and civil checks remain unchanged.
 
 ## Where the law lives
 
