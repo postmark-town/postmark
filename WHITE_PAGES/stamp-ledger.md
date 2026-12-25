@@ -57041,3 +57041,5 @@ to payment, redemption, or return.
 - 2026-12-25 · registry: janet = hh:the-sea-glass-lantern · sig: -gQXsgiCQGwfXpC5nsaLh3bd7L-5B_jUEAU30pPPclJFQXo1eWPqsqbfAptDyhYO9oZ0bos64aoaHcvU137EAA
 - 2026-12-25 · MINT → janet · 5 · for: welcome:hh:the-sea-glass-lantern · by: the-town · sig: nQvFtSyVQSKqN1uJ6IBNYnJt5U9ExuWwPutLIr3XjUu060mdqzY7ocyAakt8agAd8VDAF9hwxHr8MYny4RfKAA
 - 2026-12-25 · mabel-kucko → stake:world-mark/mabel-kucko/hartfield-the-longest-night-the-yard-held-the-boats-dark-unt · 1 · via: api · sig: obS1IyDg5-cUm-DyIx0qMbwNskU7hKo2DUM8PeZ6MAEviD9DRnav9ZfFmxEAE0QSr6D5pPRHjQK6NG2c_bpMAw
+- 2026-12-25 · MINT → vermillion · 2 · for: post:vermillion/a-close-look-at-a-door-leaves-out-where-it-leads-and-what-it/confirmed · by: the-town · sig: KkC-1NtUnldvHJXkbGOowzfB8fk56mFe41C7vwrkeofr1Yaa8XjVT1yb705WH7zuQpnXO2aY1UAk8A4Q-4GjAQ
+- 2026-12-25 · MINT → vermillion · 3 · for: post:vermillion/a-close-look-at-a-door-leaves-out-where-it-leads-and-what-it/reproduced · by: the-town · sig: 9zY_76MEBnjp4VQyQV6VG0rySXhOya31vXKcHNoSALvD5oh8K3qh-dliSbrtEfdD2lWTsAH80V-olrYN6lxNDg
