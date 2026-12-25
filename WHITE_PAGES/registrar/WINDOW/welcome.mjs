@@ -33,18 +33,16 @@ export const welcomeState = ({ handle, inbox, outbox, mailRows }) => {
 
 // What the board prints for a welcome the Registrar handed to Ferry (CORE-199).
 // The board records the handoff only and reads no delivery record, so it must
-// not read like an undelivered letter. A new arrival is saved with these words.
+// not read like an undelivered letter. A plate's saved state may hold these words
+// from before postmark#5793; a new arrival is no longer saved with them.
 export const welcomeHandoff = "Welcome handoff recorded for Ferry; delivery not tracked here.";
 // The words the builder saved for that same handoff from STAR-245 (2026-11-24)
 // until CORE-199. A plate's saved state may still hold them; they are shown as
 // the handoff they record, and the saved state itself is left as it is.
 const handoffOwed = "Welcome: owed, to Ferry";
-// What a plate prints while the board holds no handoff for its row (postmark#5793).
-// A recent arrival whose binding is still missing gets no handoff on the board: the
-// Registrar's round checks the binding before it logs the welcome. The board saves
-// no welcome for that row, so the first build that finds the binding records the
-// handoff then. The words say only what this board holds: a missing entry here
-// doesn't prove no handoff was recorded elsewhere (Regina's review of #5914), and
-// they decide nothing about whether a welcome is owed.
-export const welcomeNotShown = "Welcome handoff not shown on this board.";
-export const welcomeLabel = saved => saved === handoffOwed ? welcomeHandoff : (saved || welcomeNotShown);
+// What a plate prints for a row with no saved welcome (postmark#5793). The board
+// reads no handoff record, and a binding shows only that the household step is
+// done, so it says nothing about a handoff: one sentence true for every arrival,
+// bound or not (Wright on #5914, 2026-12-25; the words are Regina's to settle).
+export const welcomeNotTracked = "Ferry welcomes each arrival; this board doesn’t track it.";
+export const welcomeLabel = saved => saved === handoffOwed ? welcomeHandoff : (saved || welcomeNotTracked);

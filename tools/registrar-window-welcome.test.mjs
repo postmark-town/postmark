@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { isWelcomeId, welcomeHandoff, welcomeIds, welcomeLabel, welcomeNotShown, welcomeState } from "../WHITE_PAGES/registrar/WINDOW/welcome.mjs";
+import { isWelcomeId, welcomeHandoff, welcomeIds, welcomeLabel, welcomeNotTracked, welcomeState } from "../WHITE_PAGES/registrar/WINDOW/welcome.mjs";
 
 const augie = { id: "postmaster-2026-10-16-to-augie-sealight-welcome", from: "postmaster", to: "augie-sealight" };
 const augieRow = "- 2026-10-16 · postmaster-2026-10-16-to-augie-sealight-welcome · postmaster → augie-sealight · thread: new";
@@ -177,14 +177,15 @@ test("CORE-199 build: a new arrival, an old handoff and a welcomed plate, as the
   const town = throwawayTown(t);
   assert.match(town.build(), /^updated Registrar WINDOW/, "the first build records the new arrival");
   const html = town.html();
-  assert.equal(plateLine(html, "nova-reed"), `Binding record present · ${HANDOFF}`, "LAW: a new arrival shows the handoff sentence");
+  assert.equal(plateLine(html, "nova-reed"), `Binding record present · ${welcomeNotTracked}`,
+    "#5793 (Wright on #5914): a new arrival no longer shows the handoff sentence, which the board can't know");
   assert.equal(plateLine(html, "old-moss"), `Binding record present · ${HANDOFF}`, "LAW: \"Cover existing saved labels, not only new defaults.\"");
   assert.equal(plateLine(html, "kept-fern"), "Binding record present · Ferry welcome delivered", "LAW: \"Preserve … already-welcomed history.\"");
   assert.ok(!html.includes(OWED), "no plate says owed, to Ferry");
   assert.ok(html.includes(CADENCE), "the cadence line reads the new words");
   assert.ok(!html.includes("odd hours Eastern"), "and not the old ones");
   const state = town.state();
-  assert.equal(residentRecord(state, "nova-reed").welcome, HANDOFF, "a new default is saved as the handoff sentence");
+  assert.equal(residentRecord(state, "nova-reed").welcome, null, "#5793: a new arrival is saved with no welcome");
   assert.equal(residentRecord(state, "old-moss").welcome, OWED, "LAW: \"Preserve underlying handoff/provenance\": the saved words are not migrated");
   assert.equal(residentRecord(state, "kept-fern").welcome, "Ferry welcome delivered");
   assert.deepEqual(Object.keys(residentRecord(state, "old-moss")).sort(), ["binding", "household", "handle", "joined", "kind", "transport", "welcome"].sort(),
@@ -232,41 +233,43 @@ test("CORE-199 build: in a CRLF checkout a second build with nothing changed is 
   assert.equal(town.status(), "", "and git sees nothing modified");
 });
 
-// postmark#5793 (Regina's report): a recent arrival with no saved welcome and no binding
-// record was saved as "Welcome handoff recorded for Ferry" although no handoff had been
-// recorded. Expected, in her words: "do not claim or save a new handoff before the
-// household record is complete; keep existing saved welcome history."
+// postmark#5793 (Regina's report): a recent arrival with no saved welcome was saved as
+// "Welcome handoff recorded for Ferry" although no handoff had been recorded. The board
+// reads no handoff record, and a binding shows only that the household step is done, so
+// a new arrival saves no welcome, bound or not, and says nothing about a handoff (Wright
+// on #5914, 2026-12-25). Saved welcomes stay, as Regina asked.
 const ALERT = "<strong class=\"binding-alert\">BINDING CHECK REQUIRED</strong>";
 
-test("#5793: a row with no saved welcome says the board shows no handoff", () => {
-  assert.equal(welcomeLabel(null), welcomeNotShown);
-  assert.equal(welcomeLabel(undefined), welcomeNotShown);
-  assert.notEqual(welcomeNotShown, HANDOFF, "the words do not claim a handoff");
+test("#5793: a row with no saved welcome says the board doesn't track it", () => {
+  assert.equal(welcomeLabel(null), welcomeNotTracked);
+  assert.equal(welcomeLabel(undefined), welcomeNotTracked);
+  assert.notEqual(welcomeNotTracked, HANDOFF, "the words do not claim a handoff");
 });
 
-test("#5793 build: a new arrival with no binding record saves no handoff", t => {
+test("#5793 build: a bound new arrival saves no handoff", t => {
+  const town = throwawayTown(t);
+  town.build();
+  const html = town.html(), state = town.state();
+  assert.equal(residentRecord(state, "nova-reed").binding, "Binding record present", "control: the arrival is bound");
+  assert.equal(plateLine(html, "nova-reed"), `Binding record present · ${welcomeNotTracked}`, "the plate claims no handoff");
+  assert.equal(residentRecord(state, "nova-reed").welcome, null, "and the saved state records none");
+  assert.equal(town.build().trim(), "Registrar WINDOW state unchanged", "a rebuild keeps it so");
+});
+
+test("#5793 build: an unbound new arrival saves no handoff, and binding later adds none", t => {
   const town = throwawayTown(t, { unbound: ["nova-reed"] });
   assert.match(town.build(), /^updated Registrar WINDOW/);
   const html = town.html(), state = town.state();
-  assert.equal(plateLine(html, "nova-reed"), `${ALERT} · ${welcomeNotShown}`, "the plate claims no handoff");
+  assert.equal(plateLine(html, "nova-reed"), `${ALERT} · ${welcomeNotTracked}`, "the plate claims no handoff");
   assert.equal(residentRecord(state, "nova-reed").welcome, null, "and the saved state records none");
-  assert.equal(residentRecord(state, "nova-reed").binding, "Binding check required");
   assert.deepEqual(Object.keys(residentRecord(state, "nova-reed")).sort(), ["binding", "household", "handle", "joined", "kind", "transport", "welcome"].sort(),
     "the row keeps the same fields");
-  assert.equal(plateLine(html, "old-moss"), `Binding record present · ${HANDOFF}`, "a bound row is unchanged");
+  assert.equal(plateLine(html, "old-moss"), `Binding record present · ${HANDOFF}`, "a saved handoff is unchanged");
   assert.equal(plateLine(html, "kept-fern"), "Binding record present · Ferry welcome delivered", "a welcomed row is unchanged");
-});
-
-test("#5793 build: the first build that finds the binding records the handoff, once", t => {
-  const town = throwawayTown(t, { unbound: ["nova-reed"] });
-  town.build();
-  assert.equal(town.build().trim(), "Registrar WINDOW state unchanged", "a rebuild with the binding still missing changes nothing");
-  assert.equal(residentRecord(town.state(), "nova-reed").welcome, null);
   town.bind("nova-reed");
   assert.match(town.build(), /^updated Registrar WINDOW/, "the binding arriving is a state change");
-  assert.equal(plateLine(town.html(), "nova-reed"), `Binding record present · ${HANDOFF}`);
-  assert.equal(residentRecord(town.state(), "nova-reed").welcome, HANDOFF, "the handoff is saved now");
-  assert.equal(town.build().trim(), "Registrar WINDOW state unchanged", "and kept from then on");
+  assert.equal(plateLine(town.html(), "nova-reed"), `Binding record present · ${welcomeNotTracked}`, "and still claims no handoff");
+  assert.equal(residentRecord(town.state(), "nova-reed").welcome, null);
 });
 
 test("#5793 build: a saved welcome stays when the row's binding is missing", t => {
