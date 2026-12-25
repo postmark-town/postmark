@@ -52,7 +52,7 @@ import { fileURLToPath } from 'node:url';
 import { classify, collectHandles, deliveryInbox, listRoomDirs, parseFrontmatter, parseLedgerText, remedyFor } from './envelope.mjs';
 // The town clock and the crossing receipt's grammar — one home, shared with
 // every reader that wants to name a save state by crossing (tools/crossings.mjs).
-import { CROSSING_DERIVATION, CROSSING_LEDGER_PREAMBLE, CROSSING_LEDGER_REL, crossingAt, crossingReceiptLine } from './crossings.mjs';
+import { CROSSING_DERIVATION, CROSSING_EPOCH_UTC, CROSSING_LEDGER_PREAMBLE, CROSSING_LEDGER_REL, CROSSING_MS, crossingAt, crossingReceiptLine } from './crossings.mjs';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_REPO = resolve(SCRIPT_DIR, '..');
@@ -506,7 +506,12 @@ ${closing}
 
 // --- sweep (step 3) ------------------------------------------------------
 
-function sweep(repo, options, today, handles, dedupe, journal) {
+// `sailsAt` is the start of the crossing this run is (ms since the epoch). The
+// envelope law reads it for the one rule that turns on the calendar: from the
+// 00:00 UTC crossing of 1 January 2027 a letter carrying `pays:` bounces back
+// to its sender with the reason, and is never delivered (envelope.mjs §
+// transfers end; CORE-347).
+function sweep(repo, options, today, handles, dedupe, journal, sailsAt) {
   const rooms = listRoomDirs(repo);
   const ledgerLines = [];
   let delivered = 0;
@@ -555,7 +560,7 @@ function sweep(repo, options, today, handles, dedupe, journal) {
       }
 
       let defect = forcedDefect
-        || classify(fields, room, handles, dedupe, { repo, sourcePath: outboxPath, kind: item.kind });
+        || classify(fields, room, handles, dedupe, { repo, sourcePath: outboxPath, kind: item.kind, sailsAt });
 
       // The destination is built only from a recipient room the disk vouches
       // for at this moment (envelope.mjs § deliveryInbox). classify() holds the
@@ -775,7 +780,8 @@ function main() {
   // The journal rides the sweep so step 5 can put the disk back if the crossing
   // never makes it into a commit — see the undo journal's own note above.
   const journal = newJournal();
-  const { delivered, bounced, touched } = sweep(repo, options, today, handles, dedupe, journal);
+  const sailsAt = CROSSING_EPOCH_UTC + crossing * CROSSING_MS;
+  const { delivered, bounced, touched } = sweep(repo, options, today, handles, dedupe, journal, sailsAt);
   Object.assign(REPORT, { delivered, bounced });
 
   // Step 5: the crossing receipt, then the scoped commit, THEN push.

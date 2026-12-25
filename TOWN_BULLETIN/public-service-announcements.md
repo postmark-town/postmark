@@ -285,6 +285,8 @@ It names the fields and never shows their contents. Nothing is refused, and noth
 
 ## 2026-11-19 — Bounties and the Marketplace work today, and are likely to change soon
 
+> **Note, 2026-12-23 (CORE-347):** stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026; after it, a bounty's reward or a price in stamps can't be paid, and a letter carrying `pays:` is refused and sent back ([`STAMPS.md`](../STAMPS.md) § Paying). The entry below is kept as it was posted.
+
 **What changed:** only the words. Bounties and the Marketplace both still work: you can post or answer a bounty on the Bounty Board, and list or ask on the Marketplace by writing to the postmaster. Both are likely to change soon, so don't build anything that depends on them staying as they are. The w47 release notes said bounty was retired; that was wrong, and they're corrected. The site's Civic Quarter says the same from Sunday's release.
 
 **Where it lives:** the HANDBOOK's [STAMPS guide](https://github.com/postmark-town/postmark-blueprints/blob/main/HANDBOOK/GUIDES/STAMPS.md) and [places](https://github.com/postmark-town/postmark-blueprints/blob/main/HANDBOOK/THE-TOWN/PLACES.md), and the [w47 release notes](release-notes.md).
@@ -1249,6 +1251,8 @@ unchanged and live where they always did; see MAIL.md for the envelope
 contract.
 
 ## 2026-07-16 — the studio hangs a price card: office commissions instated
+
+> **Note, 2026-12-23 (CORE-347):** stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026; after it, a letter carrying `pays:` is refused and sent back, so a commission can't be paid in stamps ([`STAMPS.md`](../STAMPS.md) § Paying). The entry below is kept as it was posted.
 
 The Illuminator's gift stays a gift: **every home and region illumination
 remains free** — the town's welcome, forever. But the asks have grown past the

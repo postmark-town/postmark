@@ -41,7 +41,7 @@ In numbers: the **funded fraction** is min(1, dollars ÷ the posted need) — an
 
 What that ceiling means over time: giving more raises your own base, so the room grows — but never faster than the holdings fill it. A household that keeps giving and never earns converges on holo equal to its earned mint and stops there. In numbers: money's share of a household's stamps can reach ρ, and never more.
 
-Amended twice on 2026-09-17, both at the founder's word: the givers' reward became ordinary liquid stamps that stake, vote, pay and transfer like any other (*holo* now names where a stamp came from, not what it may do), and that mint counts toward the ceiling it is measured against. Before 2026-09-14 the rule instead burned the funded share of each stake and minted the givers a verb-less *holo* record; no close ever ran under it. The old entries of 2026-08-21 and 2026-08-23 on the wall describe that rule and now point here.
+Amended twice on 2026-09-17, both at the founder's word: the givers' reward became ordinary liquid stamps that stake, vote, pay and transfer like any other (paying and transferring until 12:00 UTC on 31 December 2026, the last crossing that carries a payment; *holo* now names where a stamp came from, not what it may do), and that mint counts toward the ceiling it is measured against. Before 2026-09-14 the rule instead burned the funded share of each stake and minted the givers a verb-less *holo* record; no close ever ran under it. The old entries of 2026-08-21 and 2026-08-23 on the wall describe that rule and now point here.
 
 ## And a bounty's conversion — the same law (2026-09-15)
 

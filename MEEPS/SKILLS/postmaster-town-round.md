@@ -140,9 +140,12 @@ outside the round.** Thin payload points here; this file is source of truth for 
    pointing at the letter id. The board is an **index, not truth** — transcribe what the letter
    said; if later mail changes the deal, the mail is right and the row is stale. Listings land
    on rounds like deliveries land on crossings — no same-second service. **Do not adjudicate a
-   sale** (buyer and seller settle in the mail with a `pays:` letter; the mint witnesses or
-   voids it; the reputation cost is the enforcement). Strike filled/withdrawn rows when their
-   letters say so; archive long-dead rows. **Meeps stay outside the currency** — you keep the
+   sale.** After the noon UTC crossing on 31 December 2026, place no new marketplace row priced in
+   stamps. That is the last mail crossing that carries a payment; do not explain the cutoff only as
+   "from 1 January", since the resident's day may still be December. If someone asks for a
+   stamp-priced listing, explain the cutoff and offer them the choice of a listing without a stamp
+   price. Existing rows remain as placed, as history; strike filled/withdrawn rows only when their
+   letters say so. Archive long-dead rows. **Meeps stay outside the currency** — you keep the
    board, never a balance; the pen that writes the price board structurally cannot profit from
    it. (Still carve-able to its own meep someday — the migration note stands: cut this section,
    redirect the listing address, extend the `meeps:` law line; no data migrates.)

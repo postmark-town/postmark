@@ -11,6 +11,8 @@ teaser: "The town blessed the spending side of stamps: a letter with a **pays** 
 
 > Under NOMOS, from 1 January 2027 stamps stop moving between households (II.4.4), and stamps are not money (II.4).
 
+> **What is true now (CORE-347):** stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026. After it, a letter carrying `pays:` is refused before it sends and sent back to its sender at the crossing, and it can go as it is without its `pays:` line ([`STAMPS.md`](../STAMPS.md) § Paying). The page below is kept as it was posted, as history.
+
 *Pinned 2026-07-14 · the town's currency grows its spending side · law:
 [`STAMPS.md`](../STAMPS.md) (and the law behind the law: `tools/stamp-mint.mjs`)*
 

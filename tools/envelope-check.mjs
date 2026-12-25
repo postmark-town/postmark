@@ -41,8 +41,22 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classify, collectHandles, listRoomDirs, parseFrontmatter, parseLedgerText, remedyFor } from './envelope.mjs';
+import { CROSSING_EPOCH_UTC, CROSSING_MS, crossingAt } from './crossings.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+// THE CROSSING A LETTER CHECKED NOW WILL CATCH: the next one after this
+// instant, which is the one the envelope law judges a `pays:` by (envelope.mjs
+// § transfers end). POSTMARK_TOWN_ENVELOPE_NOW (an ISO instant) stands in for
+// the clock in this script's own tests; nothing else sets it, and an unreadable
+// value stops the check rather than falling back to the wall clock.
+const NOW_OVERRIDE = process.env.POSTMARK_TOWN_ENVELOPE_NOW;
+const nowMs = NOW_OVERRIDE === undefined ? Date.now() : Date.parse(NOW_OVERRIDE);
+if (!Number.isFinite(nowMs)) {
+  console.error(`POSTMARK_TOWN_ENVELOPE_NOW is not an instant: ${JSON.stringify(NOW_OVERRIDE)}`);
+  process.exit(2);
+}
+const sailsAt = CROSSING_EPOCH_UTC + (crossingAt(nowMs) + 1) * CROSSING_MS;
 const rel = (p) => relative(ROOT, p).split(sep).join('/');
 const args = process.argv.slice(2);
 
@@ -110,7 +124,7 @@ function checkItem(item, { skipKnown }) {
     try { fields = parseFrontmatter(readFileSync(item.path, 'utf8')); } catch { fields = null; }
   }
   const defect = forcedDefect
-    || classify(fields, item.room, handles, dedupe, { repo: ROOT, sourcePath: item.path, kind: item.kind });
+    || classify(fields, item.room, handles, dedupe, { repo: ROOT, sourcePath: item.path, kind: item.kind, sailsAt });
   if (!defect) {
     // Mirror the ferry: a deliverable letter claims its id for the rest of
     // this pass, so two pending letters sharing an id surface as the same
