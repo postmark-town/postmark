@@ -349,7 +349,9 @@ test('POS-1843: a card naming a household that stands, from an account not on it
   const at = steps.map((s) => said.indexOf(s));
   assert.ok(at.every((i) => i >= 0), `every step is named: ${said}`);
   assert.deepEqual([...at].sort((a, b) => a - b), at, 'in that order');
-  assert.match(said, /a person adds `@third-gh` with the office's tool/);
+  assert.match(said, /after that yes, the Registrar adds `@third-gh` with the office's tool/);
+  // who asks it again (a newcomer can push, not press the rerun button), and what the row reads: the printout on main
+  assert.match(said, /3\. then the merge\. Before it, this check is asked again: a push to this pull request asks it again, or the Registrar reruns it by hand \(the rerun line above\)\. This row passes once the account shows in the town's printout of the record on main \(`tools\/households\.json`\)/);
   assert.deepEqual({ ...results(r.report), household: undefined }, { ...AS_NOW, household: undefined }, 'every other row is as it was: the stop is this row alone');
   assert.match(r.out, /\| household: the account that opened this PR is on the household its card names \| \*\*stop\*\* \|/);
   assert.doesNotMatch(r.out, /(^|[^`])@third-gh/, 'the account is named in a code span, never as a mention');
@@ -413,14 +415,69 @@ test('POS-1843: an account that cannot be read is said so, and never passes', ()
   assert.match(check(b.report, 'household').evidence.join('\n'), /the household record on the base \(`tools\/households\.json`\) could not be read/);
 });
 
-test('POS-1843: a carried pull request (a bot, or the office pen, opening it for someone) is not stopped on its own account: a person checks the original author', () => {
+test('POS-1843: only the office pen\'s pull request is carried; a bot\'s is compared by its own id, as the office compares it', () => {
+  // the office has two roads (settle-join.mjs § judgeJoinPR): the pen's, for its id alone, and the hand road for every
+  // other account, a bot's included, keyed by the opener's own id
   const t = town();
   const h = head(t, fernNaming('Lantern Row', 'wick-gh'));
-  for (const author of [{ id: '342797059', login: 'jetto-starforge[bot]' }, { id: '301406700', login: 'postmark-pen' }]) {
-    const c = check(preflight(t, h, [], author).report, 'household');
-    assert.equal(c.result, 'unrun', `${author.login}: ${JSON.stringify(c)}`);
-    assert.match(c.evidence.join('\n'), new RegExp(`^carried: this pull request was opened by \`@${author.login.replace(/[[\]]/g, '\\$&')}\` on someone else's behalf, so its own account says nothing about \`Lantern Row\` \\(\`lantern-row\`\\)\\. A person checks that the account it was opened for is on \`lantern-row\`'s record before the merge`));
+  const bot = check(preflight(t, h, [], { id: '342797059', login: 'jetto-starforge[bot]' }).report, 'household');
+  assert.equal(bot.result, 'stop', JSON.stringify(bot));
+  assert.match(bot.evidence.join('\n'), /but `@jetto-starforge\[bot\]` \(id 342797059\), the account that opened this pull request, is not on its record/);
+  assert.doesNotMatch(bot.evidence.join('\n'), /carried/);
+  // a bot that IS on the record by its own id passes, like any account
+  const listed = town({ households: JSON.stringify({ households: { ...HOUSES.households,
+    'lantern-row': { ...HOUSES.households['lantern-row'], accounts: [...HOUSES.households['lantern-row'].accounts, { login: 'jetto-starforge[bot]', id: 342797059 }] } } }) });
+  assert.equal(check(preflight(listed, head(listed, fernNaming('Lantern Row', 'wick-gh')), [], { id: '342797059', login: 'jetto-starforge[bot]' }).report, 'household').result, 'pass');
+
+  const PEN = { id: '301406700', login: 'postmark-pen' };
+  const pen = check(preflight(t, h, [], PEN).report, 'household');
+  assert.equal(pen.result, 'unrun', JSON.stringify(pen));
+  assert.match(pen.evidence.join('\n'), /^carried: this pull request was opened by the office pen \(`@postmark-pen`\) on someone else's behalf, so its own account says nothing about `Lantern Row` \(`lantern-row`\)\. The office vouches this join by the account the pen names in the pull request's body: a person checks that account is on `lantern-row`'s record before the merge/);
+  // the pen's road settles only into a household that stands (NO_HOUSE otherwise): never "a household of its own"
+  const unknown = check(preflight(t, head(t, fernNaming('Fern Hollow', 'wick-gh')), [], PEN).report, 'household');
+  assert.equal(unknown.result, 'unrun', JSON.stringify(unknown));
+  assert.match(unknown.evidence.join('\n'), /`Fern Hollow` is not in the town's printout of the record on this base \(`tools\/households\.json`\), so after the merge the household step would refuse it \(NO_HOUSE\) unless the record holds it by then/);
+  const none = check(preflight(t, head(t, fernNaming('(unstated — ask them)', 'wick-gh')), [], PEN).report, 'household');
+  assert.equal(none.result, 'stop', JSON.stringify(none));
+  assert.match(none.evidence.join('\n'), /its card names no household\. The pen's road settles a join only into a household that already stands, so the household step after the merge would refuse it \(NO_HOUSE\)/);
+  for (const c of [pen, unknown, none]) assert.doesNotMatch(c.evidence.join('\n'), /a household of its own/);
+});
+
+test('POS-1843: a new household the step could not found is a stop, said kindly: a name with no letter a–z or digit, or no name and a login another house answers to', () => {
+  const t = town();
+  for (const named of ['日本の家', '???']) {
+    const c = check(preflight(t, head(t, fernNaming(named))).report, 'household');
+    assert.equal(c.result, 'stop', `${named}: ${JSON.stringify(c)}`);
+    const said = c.evidence.join('\n');
+    assert.ok(said.includes(`the card names \`${named}\` as a new household. A household's key in the town is made from the letters a–z and the digits 0–9 in its name, and this name has none yet, so the household step after the merge could not found it, and the room would stand with no household.`), said);
+    assert.match(said, /Nothing is wrong with the name: keep it, and add to the same `household:` line at least one letter a–z or digit 0–9/);
+    assert.doesNotMatch(said, /a household of its own/);
+    // an account that already keeps a house is filed with it (the step never founds one), so nothing to stop
+    assert.equal(check(preflight(t, head(t, fernNaming(named, 'lamp-gh')), [], { id: '2001', login: 'lamp-gh' }).report, 'household').result, 'not-applicable');
+    // an account that cannot be read: not known, never a pass
+    assert.equal(check(preflight(t, head(t, fernNaming(named)), [], null).report, 'household').result, 'unrun');
   }
+  // one letter is enough to make a key: as now
+  assert.equal(check(preflight(t, head(t, fernNaming('日本の家 Nihon'))).report, 'household').result, 'not-applicable');
+
+  // no name: a house of one keyed by the login slugged, refused when a house already answers to it (residency.mjs § planRegistryJoin, 409)
+  const taken = check(preflight(t, head(t, fernNaming('(unstated — ask them)', 'Lantern-Row')), [], { id: '8008', login: 'Lantern-Row' }).report, 'household');
+  assert.equal(taken.result, 'stop', JSON.stringify(taken));
+  assert.match(taken.evidence.join('\n'), /the card names no household, so the household step after the merge would found a household of one for `@Lantern-Row` \(id 8008\), keyed by its login, `lantern-row`\. `lantern-row` already answers to that name, so the step would refuse/);
+  // a name on the card, or a login nobody answers to: as now
+  assert.equal(check(preflight(t, head(t, fernNaming('Fern Hollow', 'Lantern-Row')), [], { id: '8008', login: 'Lantern-Row' }).report, 'household').result, 'not-applicable');
+  assert.equal(check(preflight(t, head(t, fernNaming('(unstated — ask them)'))).report, 'household').result, 'not-applicable');
+});
+
+test('POS-1843: in a join of two rooms, one room\'s stop outranks the other\'s pass', () => {
+  const t = town();
+  const moss = Object.fromEntries(Object.entries(fernNaming('Wren House', 'wick-gh')).map(([p, v]) => [p.replace('/fern/', '/moss/'), v]));
+  const r = preflight(t, head(t, { ...fernNaming('Lantern Row', 'wick-gh'), ...moss }), [], { id: '2002', login: 'wick-gh' });
+  assert.deepEqual(r.report.rooms, ['fern', 'moss']);
+  const c = check(r.report, 'household');
+  assert.equal(c.result, 'stop', JSON.stringify(c, null, 2));
+  assert.ok(c.evidence.some((e) => e.startsWith('`fern`: `@wick-gh` (id 2002) is on the record of')), 'fern passes on its own');
+  assert.ok(c.evidence.some((e) => e.startsWith('`moss`: the card names `Wren House` (`wren-house`), but `@wick-gh`')), 'moss is the stop');
 });
 
 test('POS-1843: the same row says when the stamp ledger on the base already mints to the handle, and it changes no answer', () => {
@@ -429,6 +486,9 @@ test('POS-1843: the same row says when the stamp ledger on the base already mint
   const on = preflight(t, head(t, fernNaming('Lantern Row', 'wick-gh')), [], { id: '2002', login: 'wick-gh' });
   const c = check(on.report, 'household');
   assert.equal(c.result, 'pass', 'informational: the account is on the record, so the row still passes');
+  // the step reads the ledger before the household (settle-join.mjs: MINTED before OTHER_HOUSE), so the pass promises the comparison only
+  assert.match(c.evidence.join('\n'), /`@wick-gh` \(id 2002\) is on the record of `Lantern Row` \(`lantern-row`\): the household comparison passes/);
+  assert.doesNotMatch(c.evidence.join('\n'), /takes this join/);
   assert.match(c.evidence.join('\n'), /the stamp ledger on the base already mints to `fern` \(1 line\)\. The office's own household step does not bind a name the ledger already knows: after the merge, a person admits it with the office's admit-hand-join tool, on a day no letter to `fern` crosses/);
   // a sealed registry line binding the handle to this same id: the ledger knows it bound, so nothing to say
   const sealed = town({ ledger: `${ledger}- 2026-12-24 · registry: fern = gh:2002 · sig: CCCC\n` });
@@ -498,6 +558,7 @@ test('POS-1843: the account reaches the preflight from the event or the API, thr
   assert.match(which, /\n {10}EVENT_AUTHOR_ID: \$\{\{ github\.event\.pull_request\.user\.id \}\}\n {10}EVENT_AUTHOR_LOGIN: \$\{\{ github\.event\.pull_request\.user\.login \}\}\n/, 'the event\'s own author');
   assert.match(which, /gh api "repos\/\$GITHUB_REPOSITORY\/pulls\/\$PR" -q '\(\.user\.id \| tostring\) \+ " " \+ \.user\.login'/, 'by hand, the API\'s author');
   assert.match(which, /case "\$author_id" in ''\|\*\[!0-9\]\*\) author_id='' author_login='' ;; esac/, 'an id that is not a number is dropped');
+  assert.match(which, /case "\$author_login" in \*\[!A-Za-z0-9\\\[\\\]-\]\*\) author_login='' ;; esac/, 'a login with any other character is dropped');
   const run = steps.find((s) => s.includes('node tools/join-preflight.mjs'));
   assert.match(run, /\n {10}PREFLIGHT_AUTHOR_ID: \$\{\{ steps\.pr\.outputs\.author_id \}\}\n {10}PREFLIGHT_AUTHOR_LOGIN: \$\{\{ steps\.pr\.outputs\.author_login \}\}\n/);
   for (const s of steps.slice(1)) {

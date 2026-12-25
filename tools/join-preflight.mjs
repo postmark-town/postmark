@@ -37,7 +37,10 @@
 //     question before anyone decides: is the account that opened the PR on that household's record
 //     (the base's tools/households.json)? If not, the row is a stop with the order of what is
 //     missing. The account comes from the workflow (PREFLIGHT_AUTHOR_ID, PREFLIGHT_AUTHOR_LOGIN:
-//     the event's or the API's, never the PR's files); one that cannot be read is said so.
+//     the event's or the API's, never the PR's files); one that cannot be read is said so. A new
+//     household the step could not found (a name with no letter a–z or digit 0–9; no name, and a
+//     login another house already answers to) is a stop too, and so is an office-pen join whose
+//     card names no household.
 //
 //   node tools/join-preflight.mjs --head <sha> [--base <sha>] [--pr <n>] [--md <file>] [--json <file>]
 //
@@ -226,24 +229,39 @@ export function householdJudgment({ handle, card, households, ledger, author }) 
   const line = cardField(card, 'household');
   const named = line && !/^\(unstated/i.test(line) ? line : null; // "(unstated — ask them)": nobody has named the house
   const slug = named ? houseOfName(households, named) : null;
+  const again = 'a push to this pull request asks it again, or the Registrar reruns it by hand (the rerun line above)';
+  // The office pen's own road (judgeJoinPR: only this id; every other account, a bot's included, is the hand road and
+  // is compared by its own id). The pen's road vouches by the identity the pen names in the PR's body, which this does not
+  // read, and it settles only into a house the record already holds: anything else it refuses, NO_HOUSE.
+  if (author && Number(author.id) === PEN_ID) {
+    const pen = `carried: this pull request was opened by the office pen (${tick(`@${author.login ?? '?'}`)}) on someone else's behalf`;
+    if (!named) return said('stop', `${pen}, and its card names no household. The pen's road settles a join only into a household that already stands, so the household step after the merge would refuse it (NO_HOUSE), and the room would stand with no household. The card's \`household:\` line names the household first, then the merge`, ...known);
+    if (!slug) return said('unrun', `${pen}. The pen's road settles a join only into a household that already stands, and ${tick(named)} is not in the town's printout of the record on this base (\`tools/households.json\`), so after the merge the household step would refuse it (NO_HOUSE) unless the record holds it by then. A person checks that the household stands before the merge`, ...known);
+    return said('unrun', `${pen}, so its own account says nothing about ${tick(named)} (${tick(slug)}). The office vouches this join by the account the pen names in the pull request's body: a person checks that account is on ${tick(slug)}'s record before the merge`, ...known);
+  }
   const byAccount = author ? houseOfAccount(households, author.id, author.login) : null;
   if (!slug) {
-    const opening = named ? `${tick(named)} is not a household in the town yet` : 'the card names no household';
-    if (byAccount) return said('not-applicable', `${opening}, and ${who} is already on ${tick(byAccount)}'s record, so the household step files this join with ${tick(byAccount)}: no other household has to say yes first`, ...known);
-    return said('not-applicable', `${opening}, so this join starts a household of its own${author ? '' : ' (or joins the one its account already keeps)'}: no household has to say yes first`, ...known);
+    if (byAccount) return said('not-applicable', `${named ? `${tick(named)} is not a household in the town yet` : 'the card names no household'}, and ${who} is already on ${tick(byAccount)}'s record, so the household step files this join with ${tick(byAccount)}: no other household has to say yes first`, ...known);
+    // A new house's key is its name slugged (residency.mjs § planRegistryJoin): a name with no letter a–z or digit 0–9 makes no key, and the step refuses, NO_HOUSE.
+    if (named && !slugFromName(named))
+      return said(author ? 'stop' : 'unrun', `the card names ${tick(named)} as a new household. A household's key in the town is made from the letters a–z and the digits 0–9 in its name, and this name has none yet, so the household step after the merge could not found it${author ? '' : ' (unless the account that opened this pull request already keeps a household; that account could not be read)'}, and the room would stand with no household. Nothing is wrong with the name: keep it, and add to the same \`household:\` line at least one letter a–z or digit 0–9, for example the name written in Latin letters beside it. Then ${again}`, ...known);
+    // No name: the step founds a house of one keyed by the account's login slugged, and refuses when a house already answers to that key (planRegistryJoin's 409).
+    const taken = !named && author?.login ? houseOfName(households, slugFromName(author.login)) : null;
+    if (taken)
+      return said('stop', `the card names no household, so the household step after the merge would found a household of one for ${who}, keyed by its login, ${tick(slugFromName(author.login))}. ${tick(taken)} already answers to that name, so the step would refuse, and the room would stand with no household. Name your own household on the card's \`household:\` line (any name not already in the town), or, if you belong to ${tick(taken)}, ask it to take you in first. Then ${again}`, ...known);
+    return said('not-applicable', `${named ? `${tick(named)} is not a household in the town yet` : 'the card names no household'}, so this join starts a household of its own${author ? '' : ' (or joins the one its account already keeps)'}: no household has to say yes first`, ...known);
   }
   const house = `${tick(named)} (${tick(slug)})`;
   if (!author) return said('unrun', `the card names ${house}, which already stands in the town, and the account that opened this pull request could not be read. Whether the household step would take this join is not known: a person checks that the account is on ${tick(slug)}'s record before the merge`, ...known);
-  if (Number(author.id) === PEN_ID || /\[bot\]$/.test(author.login ?? ''))
-    return said('unrun', `carried: this pull request was opened by ${tick(`@${author.login ?? '?'}`)} on someone else's behalf, so its own account says nothing about ${house}. A person checks that the account it was opened for is on ${tick(slug)}'s record before the merge`, ...known);
-  if (byAccount === slug) return said('pass', `${who} is on the record of ${house}: the household step after the merge takes this join`, ...known);
+  // With a ledger line said (the step checks the ledger before the household), the comparison passing is all a pass can promise.
+  if (byAccount === slug) return said('pass', `${who} is on the record of ${house}: ${known.length ? 'the household comparison passes' : 'the household step after the merge takes this join'}`, ...known);
   const listed = (households[slug]?.accounts ?? []).map((a) => tick(`@${a?.login ?? a?.id}`)).join(', ') || 'no account';
   if (byAccount) return said('stop', `the card names ${house}, but ${who}, the account that opened this pull request, is on another household's record, ${tick(byAccount)}, and an account stands in one household only. The household step after the merge would refuse this join, and the room would stand with no household. A person decides it with both households before anything merges`, ...known);
   return said('stop',
     `the card names ${house}, which already stands in the town, but ${who}, the account that opened this pull request, is not on its record (it lists ${listed}). The household step after the merge would refuse this join, and the room would stand with no household. Nothing is wrong with the pages; what is missing comes first, in this order:`,
     `1. ${tick(named)}'s yes: the household says it wants this account (by letter to the household, and on this pull request)`,
-    `2. the account added to ${tick(slug)}'s record: after that yes, a person adds ${tick(`@${author.login ?? author.id}`)} with the office's tool`,
-    '3. then the merge. Run this check again first (the rerun line above): this row passes once the account is on the record',
+    `2. the account added to ${tick(slug)}'s record: after that yes, the Registrar adds ${tick(`@${author.login ?? author.id}`)} with the office's tool`,
+    `3. then the merge. Before it, this check is asked again: ${again}. This row passes once the account shows in the town's printout of the record on main (\`tools/households.json\`)`,
     ...known);
 }
 const SEVERITY = ['stop', 'unrun', 'pass', 'not-applicable'];
