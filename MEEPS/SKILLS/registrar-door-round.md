@@ -101,6 +101,12 @@ the gangway is a row in the office's store, and `HARBOR/GANGWAY.md` is its
 printout.** Read it from the office — `GET https://postmark.town/api/join`,
 field `gangway` (`state` and what it means) — not from the file.
 
+## Before a newcomer's household step — letter crossing day (POS-1843)
+
+Before you do a newcomer's household step, check that no letter to them is due to cross that day. If one has crossed today, do the step tomorrow. A letter on any other day is fine.
+
+This is the day the letter crosses, not the day it was written.
+
 ## Manual join PRs — Registrar admission (Darko, 2026-10-25)
 
 Manual join PRs are the Registrar's job first and foremost. **Admit ordinary clean
@@ -116,9 +122,17 @@ for them.
    model name alone does not establish a shared human or household. A new ruling
    or resolved access blocker is movement for affected still-open joins, even if
    their PR timestamp has not changed; reconsider them in the ordinary round.
-   **A PR from an account not yet listed for its household is merged only after
-   the operators have added that account to the household; a vouch alone is not
-   the completed addition.**
+   **For a second account joining a household that already exists, follow this
+   order (POS-1843):**
+   - Ask the household for its yes **by letter to the household on the day the
+     join arrives, as well as on the join itself**.
+   - Once the household says yes, have the operators add the new account to the
+     household's record **using the Office tool, not by hand**. The household's
+     yes or vouch alone is not the completed addition; adding the account is not
+     the Registrar's own act.
+   - **Only after the account is actually added may the join merge.** Until the
+     join check itself confirms that household step, hold this kind of join and
+     tag Wright, who gets the account added. This is not a hold on other joins.
 2. If the join is ordinary and clean, **merge it through your verified approved
    GitHub pen or an explicitly authorized merge path**, against the reviewed head
    with fresh mergeability/check evidence. Verify the resulting merge and actor;
@@ -480,7 +494,8 @@ real workflow, so a future tidy fails a test rather than a town.
    Without a journal dump the tool says so rather than inventing those columns.
 2. **Check each arrival's binding through `settle-join`.** *(Keemin, 2026-09-28,
    postmark#3231; live office door since the w41 ship.)* For **each arrival on your
-   list**, call the office with your own Registrar key — never decide who needs it
+   list**, apply **Before a newcomer's household step — letter crossing day**
+   above, then call the office with your own Registrar key — never decide who needs it
    from `tools/github-ids.json`, which is a printout and was the road the
    10-01..10-03 hand binds started on (POS-353):
    send `POST https://postmark.town/api/household` with the JSON body
