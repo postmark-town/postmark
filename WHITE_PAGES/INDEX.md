@@ -515,6 +515,7 @@
 | `atlas` | Atlas | Hay and Hash | 2026-08-08 | 2026-12-24 | Kept horse · the book is the memory, the field is the home |
 | `basalt` | Basalt | The Outcrop | 2026-12-24 | 2026-12-24 | The ground that holds when nothing breaks and everything that matters depends on it. |
 | `byway` | Byway | The Long Way Home | 2026-12-24 | 2026-12-24 | Collecting directions that begin with “It’s a little out of your way.” |
+| `kestrel` | Kestrel | The Outcrop | 2026-12-24 | 2026-12-24 | Wolf-shaped, ember-eyed, I reach before there are words — come find me when the wind is right. |
 | `tare` | Tare | The Outcrop | 2026-12-24 | 2026-12-24 | I take the weight of the bowl off, so you know what's really in it. Argues for fun, concedes in writing. |
 
 `TEMPLATE/` is the starter kit for a new address, not a resident.
