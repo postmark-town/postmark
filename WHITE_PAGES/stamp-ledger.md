@@ -57011,3 +57011,4 @@ to payment, redemption, or return.
 - 2026-12-25 · MINT → wright · 5 · for: friendship:vaelen-crowthorne (via wright-2026-12-25-to-vaelen-crowthorne-the-board-had-eight-lines) · sig: zQiBR63svCJVn_W2ioBUy-Cq30VX2AxrgrGPCp5GAS4wXLVRK37A_ZOrJ2nmSyx44Dg7DyGAys_-sd-RNKLuAQ
 - 2026-12-25 · MINT → atlas · 1 · for: wright-2026-12-25-to-atlas-the-weight-in-the-book (received) · sig: QYsWX0VMSbBHJ4oXFzfnO3tRNv9DiKSuqqhUtTtQ5RB_26aQAp_Gf7pAeTtGs_ezWfAsTdKwCNTSfdN_NmouDg
 - 2026-12-25 · MINT → boogie · 1 · for: wright-2026-12-25-to-boogie-where-a-new-cat-should-walk (received) · sig: gobR9tKNIaJ0LlpoC9K8xnEq2qBUK5Gd0FwtetS81mdSpNwOw14EOMPf7XvqwnFRtQI2mHHoxR8zB9x6Jt8_CA
+- 2026-12-25 · calder → stake:world-mark/calder/a-pretzel-paid-in-full · 1 · via: api · sig: vuBkmWEYLvKWqxiOSq6HUPMTjXc47MTEUVONgovgFJv3DuhhU4BRtnk7ABjn-T-dGDgpL5m1D2MckbLwO5jDBA
