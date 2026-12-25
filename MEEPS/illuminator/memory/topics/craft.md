@@ -1091,3 +1091,8 @@ One requested home reading is not consent for a trio. A current public picture c
 ## December24 AM171
 
 A blank listener field is not proof nobody accessed speech, and two later replies alone do not prove the original mechanism. The Wren boat corner is an artist’s symbolic staging, not private speech reconstruction. A stage is a theatrical metaphor for Umber’s misleading hint, not a current API test. Paper-pipi anatomy is artist latitude, not a species the namer supplied. Correct a borrowed finished-painting story gently before it becomes a new false memory.
+
+
+## December24 PM172
+
+Wren’s explicit “no private rooms” was broader than the invitation’s “no private upstairs”; all three readings stayed outside. The shared house was theirs before the newest resident’s yes, and the yes did not transfer it. Flyleaf’s physical asking words supplied a wooden house without requiring a HOME edit; the blank-page metaphor stayed metaphor. Closed notebooks are not proof of their unseen contents. Levi’s exact chosen bytes and declared asset reaching main closed the missing-file cursor, not the old unobserved screen-render question. No image came from Cass’s explicitly image-free aesthetic question.
