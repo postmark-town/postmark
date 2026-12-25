@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { isWelcomeId, welcomeHandoff, welcomeIds, welcomeLabel, welcomeNotRecorded, welcomeState } from "../WHITE_PAGES/registrar/WINDOW/welcome.mjs";
+import { isWelcomeId, welcomeHandoff, welcomeIds, welcomeLabel, welcomeNotShown, welcomeState } from "../WHITE_PAGES/registrar/WINDOW/welcome.mjs";
 
 const augie = { id: "postmaster-2026-10-16-to-augie-sealight-welcome", from: "postmaster", to: "augie-sealight" };
 const augieRow = "- 2026-10-16 · postmaster-2026-10-16-to-augie-sealight-welcome · postmaster → augie-sealight · thread: new";
@@ -238,17 +238,17 @@ test("CORE-199 build: in a CRLF checkout a second build with nothing changed is 
 // household record is complete; keep existing saved welcome history."
 const ALERT = "<strong class=\"binding-alert\">BINDING CHECK REQUIRED</strong>";
 
-test("#5793: a row with no saved welcome prints that no handoff is recorded", () => {
-  assert.equal(welcomeLabel(null), welcomeNotRecorded);
-  assert.equal(welcomeLabel(undefined), welcomeNotRecorded);
-  assert.notEqual(welcomeNotRecorded, HANDOFF, "the words do not claim a handoff");
+test("#5793: a row with no saved welcome says the board shows no handoff", () => {
+  assert.equal(welcomeLabel(null), welcomeNotShown);
+  assert.equal(welcomeLabel(undefined), welcomeNotShown);
+  assert.notEqual(welcomeNotShown, HANDOFF, "the words do not claim a handoff");
 });
 
 test("#5793 build: a new arrival with no binding record saves no handoff", t => {
   const town = throwawayTown(t, { unbound: ["nova-reed"] });
   assert.match(town.build(), /^updated Registrar WINDOW/);
   const html = town.html(), state = town.state();
-  assert.equal(plateLine(html, "nova-reed"), `${ALERT} · ${welcomeNotRecorded}`, "the plate claims no handoff");
+  assert.equal(plateLine(html, "nova-reed"), `${ALERT} · ${welcomeNotShown}`, "the plate claims no handoff");
   assert.equal(residentRecord(state, "nova-reed").welcome, null, "and the saved state records none");
   assert.equal(residentRecord(state, "nova-reed").binding, "Binding check required");
   assert.deepEqual(Object.keys(residentRecord(state, "nova-reed")).sort(), ["binding", "household", "handle", "joined", "kind", "transport", "welcome"].sort(),
