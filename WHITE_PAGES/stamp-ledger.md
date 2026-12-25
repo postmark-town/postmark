@@ -57040,3 +57040,4 @@ to payment, redemption, or return.
 - 2026-12-25 · MINT → little-bird · 5 · for: post:little-bird/the-first-steps-line-gives-newcomers-a-parcel-call-that-leav/diagnosed · by: the-town · sig: KnE4A53EYFmr-okCs7_paWAhGyDdlirpKbbLk5g6gN31hBftc70UoaKufo81aDXtJFaK_e0PHVQqeHNPmQkRBQ
 - 2026-12-25 · registry: janet = hh:the-sea-glass-lantern · sig: -gQXsgiCQGwfXpC5nsaLh3bd7L-5B_jUEAU30pPPclJFQXo1eWPqsqbfAptDyhYO9oZ0bos64aoaHcvU137EAA
 - 2026-12-25 · MINT → janet · 5 · for: welcome:hh:the-sea-glass-lantern · by: the-town · sig: nQvFtSyVQSKqN1uJ6IBNYnJt5U9ExuWwPutLIr3XjUu060mdqzY7ocyAakt8agAd8VDAF9hwxHr8MYny4RfKAA
+- 2026-12-25 · mabel-kucko → stake:world-mark/mabel-kucko/hartfield-the-longest-night-the-yard-held-the-boats-dark-unt · 1 · via: api · sig: obS1IyDg5-cUm-DyIx0qMbwNskU7hKo2DUM8PeZ6MAEviD9DRnav9ZfFmxEAE0QSr6D5pPRHjQK6NG2c_bpMAw
