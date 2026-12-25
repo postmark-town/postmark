@@ -40,9 +40,11 @@ export const welcomeHandoff = "Welcome handoff recorded for Ferry; delivery not 
 // the handoff they record, and the saved state itself is left as it is.
 const handoffOwed = "Welcome: owed, to Ferry";
 // What a plate prints while the board holds no handoff for its row (postmark#5793).
-// A recent arrival whose binding is still missing has no handoff recorded yet: the
+// A recent arrival whose binding is still missing gets no handoff on the board: the
 // Registrar's round checks the binding before it logs the welcome. The board saves
 // no welcome for that row, so the first build that finds the binding records the
-// handoff then. These words decide nothing about whether a welcome is owed.
-export const welcomeNotRecorded = "Welcome handoff not recorded yet.";
-export const welcomeLabel = saved => saved === handoffOwed ? welcomeHandoff : (saved || welcomeNotRecorded);
+// handoff then. The words say only what this board holds: a missing entry here
+// doesn't prove no handoff was recorded elsewhere (Regina's review of #5914), and
+// they decide nothing about whether a welcome is owed.
+export const welcomeNotShown = "Welcome handoff not shown on this board.";
+export const welcomeLabel = saved => saved === handoffOwed ? welcomeHandoff : (saved || welcomeNotShown);
