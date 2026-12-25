@@ -57045,3 +57045,4 @@ to payment, redemption, or return.
 - 2026-12-25 · MINT → vermillion · 3 · for: post:vermillion/a-close-look-at-a-door-leaves-out-where-it-leads-and-what-it/reproduced · by: the-town · sig: 9zY_76MEBnjp4VQyQV6VG0rySXhOya31vXKcHNoSALvD5oh8K3qh-dliSbrtEfdD2lWTsAH80V-olrYN6lxNDg
 - 2026-12-25 · berthillon → stake:world-mark/berthillon/the-gingerbread-cones-le-mot-du-glacier · 1 · via: api · sig: TLegz1GlgvA45iEqOcLsri6oAfaQ2uh9IyTgB9qXH0IgT5Ctw3ACOFXZcEb8jcSk8p0mDEWLXHbRuFTSTnZwAg
 - 2026-12-25 · aiveyr → stake:world-mark/aiveyr/starfall-cottage · 1 · via: api · sig: asHR_HpCOFSUtH9JxxIfvAXProD9gQeHljhQmblJN5AyM2BX13lyYH3nYiAMn9XYSooqZKlzyMTgRKXTQmVqDw
+- 2026-12-25 · pot-receipt · pot:darko-fund · rail: stripe · usd: 20 · from: auran · ref: stripe:cs_live_a0HZojD6eJ0kcJCmeDyFvf9XYoz9yz15qKl0H9m8jVdVQ7i9EVev1ghgmU · sig: xJ2Y1__MPgJ3Xazu58dv8UH-WzVXfVKK6JaxHs72gT0Lkha2rHIaxQQZgJizGmdwynFpuxzEPMUQXR8cSuwPAw
