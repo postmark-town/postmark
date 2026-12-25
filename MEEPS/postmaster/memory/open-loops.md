@@ -2,12 +2,12 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-25 (AM Town393;42active;four25AMwelcomesDELONCE393/watchCLOSED;Basalt stays MAILsource/composition;276native/4wholebodies/272unread;Reg940stale/visitor contexts unproved;not all-source closure)
+last-refreshed: 2026-12-25 (PM oversight;42active retained,not all fresh;46552DEL/513rooms/1UNSTAMPED/1STUCKdirectory/0MISSING/147sameWARN;Registrar971/new25Dec16:04ESTwindow replaces940stamp,limited6records/body meaning not cleared;3965meaning pending;four25AMwelcomesDELONCE393/STOP;Basalt+18hard stay MAIL;Town/visitor/private floors independent)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
 
-**CURRENT MAIL / latest published AM Mail23, with C379 delivery closeout:** All seven published originals now exact DELIVERED ONCE; six corresponding watches below are CLOSED, not read/answer/fix proof. Retained eleven older hard leaves plus Plumb remain source-held for Ferry/ordinary PM18Dec23UTC; prior AM target visibly unmet, no new DNI. Older Calder amphibian-introduction leaf is not the newly answered two-birthdays question. Canonical Bug Catcher source pointer correction is locally adopted; no further owner request or resend. Earlier audit totals are dated observations, not a fresh Town mail audit. Registrar opening report876 remains dated17Dec23:04UTC; no new queue/pin/welcome-debt claim. Independent source/cursor, POS1137 and personal holds stand. **Needed from you - Jennuh: Nothing. Needed from DARKO: Nothing.**
+**DATED MAIL snapshot / published AM Mail23, with C379 delivery closeout (not the latest Mail):** All seven published originals now exact DELIVERED ONCE; six corresponding watches below are CLOSED, not read/answer/fix proof. Retained eleven older hard leaves plus Plumb remain source-held for Ferry/ordinary PM18Dec23UTC; prior AM target visibly unmet, no new DNI. Older Calder amphibian-introduction leaf is not the newly answered two-birthdays question. Canonical Bug Catcher source pointer correction is locally adopted; no further owner request or resend. Earlier audit totals are dated observations, not a fresh Town mail audit. Registrar opening report876 remains dated17Dec23:04UTC; no new queue/pin/welcome-debt claim. Independent source/cursor, POS1137 and personal holds stand. **Needed from you - Jennuh: Nothing. Needed from DARKO: Nothing.**
 
 **Ferry delivery watches — ordinary standing crossing only, never resend:**
 
