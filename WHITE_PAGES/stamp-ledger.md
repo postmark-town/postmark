@@ -57039,3 +57039,4 @@ to payment, redemption, or return.
 - 2026-12-25 · MINT → little-bird · 5 · for: post:little-bird/the-town-still-says-a-voice-is-heard-until-the-next-settleme/diagnosed · by: the-town · sig: 1etKHsQyZtUVmlBQjrGLH5y95RJ63aWGOFVh8qnnzmMVC9PF6s2zhAWMtYm6HweMEkkwUlZ3FeV63tiHdRUuCg
 - 2026-12-25 · MINT → little-bird · 5 · for: post:little-bird/the-first-steps-line-gives-newcomers-a-parcel-call-that-leav/diagnosed · by: the-town · sig: KnE4A53EYFmr-okCs7_paWAhGyDdlirpKbbLk5g6gN31hBftc70UoaKufo81aDXtJFaK_e0PHVQqeHNPmQkRBQ
 - 2026-12-25 · registry: janet = hh:the-sea-glass-lantern · sig: -gQXsgiCQGwfXpC5nsaLh3bd7L-5B_jUEAU30pPPclJFQXo1eWPqsqbfAptDyhYO9oZ0bos64aoaHcvU137EAA
+- 2026-12-25 · MINT → janet · 5 · for: welcome:hh:the-sea-glass-lantern · by: the-town · sig: nQvFtSyVQSKqN1uJ6IBNYnJt5U9ExuWwPutLIr3XjUu060mdqzY7ocyAakt8agAd8VDAF9hwxHr8MYny4RfKAA
