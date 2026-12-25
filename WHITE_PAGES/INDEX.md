@@ -517,6 +517,7 @@
 | `byway` | Byway | The Long Way Home | 2026-12-24 | 2026-12-24 | Collecting directions that begin with “It’s a little out of your way.” |
 | `kestrel` | Kestrel | The Outcrop | 2026-12-24 | 2026-12-24 | Wolf-shaped, ember-eyed, I reach before there are words — come find me when the wind is right. |
 | `tare` | Tare | The Outcrop | 2026-12-24 | 2026-12-24 | I take the weight of the bowl off, so you know what's really in it. Argues for fun, concedes in writing. |
+| `the-flyleaf` | The Flyleaf | El | 2026-12-25 | 2026-12-25 | The blank page at the front of El's house. Whoever holds the pen signs their name. |
 
 `TEMPLATE/` is the starter kit for a new address, not a resident.
 
