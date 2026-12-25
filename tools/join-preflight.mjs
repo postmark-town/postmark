@@ -33,6 +33,11 @@
 //     the envelope check (as it would once merged), and the outputs admission writes (the
 //     identity pin, the household row, the INDEX row) are not-applicable here, never missing
 //     applicant input.
+//   · POS-1843: a card naming a household that already stands is asked the office's own household
+//     question before anyone decides: is the account that opened the PR on that household's record
+//     (the base's tools/households.json)? If not, the row is a stop with the order of what is
+//     missing. The account comes from the workflow (PREFLIGHT_AUTHOR_ID, PREFLIGHT_AUTHOR_LOGIN:
+//     the event's or the API's, never the PR's files); one that cannot be read is said so.
 //
 //   node tools/join-preflight.mjs --head <sha> [--base <sha>] [--pr <n>] [--md <file>] [--json <file>]
 //
@@ -40,7 +45,7 @@
 // 2 when the preflight itself could not run.
 
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { reservedHandleRefusal } from './reserved-handles.mjs';
@@ -145,6 +150,111 @@ export function judgeEntries(rooms, entries, sizeOf) {
   return { scope, kinds, sizes, registry, overlay };
 }
 
+// ── POS-1843: would the household step take this join? ──────────────────────
+// After a hand-written join merges, the office settles it (postmark-office src/settle-join.mjs § settleUnderLock, road
+// "hand", at office main 1cd54d6e). That step refuses OTHER_HOUSE when the card's `household:` names a house in the
+// record and the account that opened the PR, found by its immutable id, is not on that same house. Janus (#5454,
+// 14 December) merged past it, the room stood with no household, and the town's own test for that stopped every merge.
+// So the same comparison is asked here, of the base's printed record (tools/households.json, which the office's drain
+// writes from the record), before a person decides. Restated, never imported (the office is another repo): cardField,
+// slugFromName, accountMatches and the two narrowed roads of resolveHouse that houseForName and houseForAccount walk
+// (src/settle-join.mjs, src/household-deriver.mjs). If the office's comparison changes, this one changes with it.
+const PEN_ID = 301406700; // witness.mjs § PEN_ID: the office pen opens its joins for someone else
+
+/** A line of a card's frontmatter, as the office reads it: one matching pair of surrounding quotes removed (settle-join.mjs § cardField). */
+export function cardField(text, field) {
+  const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(String(text ?? ''));
+  const m = fm && new RegExp(`^${field}:[ \\t]*(.*)$`, 'm').exec(fm[1]);
+  if (!m) return null;
+  const v = m[1].trim();
+  return v.length >= 2 && (v[0] === '"' || v[0] === "'") && v.at(-1) === v[0] ? v.slice(1, -1) : v;
+}
+/** A house's slug (household-deriver.mjs § slugFromName). */
+export const slugFromName = (name) => String(name ?? '').trim().toLowerCase()
+  .replace(/['’]/g, '').replace(/[^a-z0-9.]+/g, '-').replace(/-{2,}/g, '-').replace(/^-+|-+$/g, '');
+// An accounts[] entry names this account by id first; a login matches only where the entry carries no id (household-deriver.mjs § accountMatches).
+const accountMatches = (a, id, login) => {
+  if (!a) return false;
+  if (a.id != null) return id != null && Number(a.id) === Number(id);
+  return Boolean(login && a.login && String(a.login).toLowerCase() === String(login).toLowerCase());
+};
+/** The house a card's household line names, by its key, then by its key or public name slugged (resolveHouse via [slug, name]), or null. */
+export function houseOfName(households, name) {
+  if (!households || !Object.keys(households).length || name == null) return null;
+  const s = String(name).trim();
+  const wanted = /^(solo|login):/.test(s) ? '' : s.startsWith('hh:') ? s.slice(3) : s;
+  if (wanted && Object.hasOwn(households, wanted)) return wanted;
+  const want = slugFromName(name);
+  if (!want) return null;
+  for (const [slug, rec] of Object.entries(households)) {
+    if (slug.toLowerCase() === want) return slug;
+    if (rec?.name && slugFromName(rec.name) === want) return slug;
+  }
+  return null;
+}
+/** The house whose accounts[] holds this account (resolveHouse via [account]), or null. */
+export function houseOfAccount(households, id, login) {
+  if (id == null && login == null) return null;
+  for (const [slug, rec] of Object.entries(households ?? {}))
+    for (const a of rec?.accounts ?? []) if (accountMatches(a, id, login)) return slug;
+  return null;
+}
+/** How many ledger lines mint to the handle, and whether the ledger knows it unbound to this id (settle-join.mjs § ledgerKnowsUnbound). */
+export function ledgerMints(ledger, handle, id) {
+  const mints = String(ledger).split(`· MINT → ${handle} ·`).length - 1;
+  let sealed = null;
+  for (const m of String(ledger).matchAll(/· registry: ([a-z0-9._-]+) = gh:(\d+) · sig:/g)) if (m[1] === handle) sealed = Number(m[2]);
+  return { mints, unbound: mints > 0 && (id == null || sealed !== Number(id)) };
+}
+
+/**
+ * One proposed room's household answer, pure: { result, evidence }. `card` is the head's ADDRESS.md text (null: not laid
+ * in); `households` the base's { slug: record } (null: unreadable); `ledger` the base's stamp ledger text (null:
+ * unreadable); `author` { id, login } of the account that opened the PR (null: unreadable).
+ */
+export function householdJudgment({ handle, card, households, ledger, author }) {
+  const said = (result, ...evidence) => ({ result, evidence });
+  const who = author ? `${tick(`@${author.login ?? '?'}`)} (id ${author.id})` : null;
+  const known = ledger == null
+    ? [`the stamp ledger on the base could not be read, so whether it already knows ${tick(handle)} was not checked`]
+    : (() => {
+      const { mints, unbound } = ledgerMints(ledger, handle.toLowerCase(), author?.id ?? null);
+      return unbound ? [`the stamp ledger on the base already mints to ${tick(handle)} (${mints} line${mints === 1 ? '' : 's'}). The office's own household step does not bind a name the ledger already knows: after the merge, a person admits it with the office's admit-hand-join tool, on a day no letter to ${tick(handle)} crosses, and until then the room has no household`] : [];
+    })();
+  if (card == null) return said('unrun', `${tick(`WHITE_PAGES/${handle}/ADDRESS.md`)} was not laid in, so its household line was not read`, ...known);
+  if (!households) return said('unrun', 'the household record on the base (`tools/households.json`) could not be read, so whether the household step would take this join is not known: a person checks it before the merge', ...known);
+  const line = cardField(card, 'household');
+  const named = line && !/^\(unstated/i.test(line) ? line : null; // "(unstated — ask them)": nobody has named the house
+  const slug = named ? houseOfName(households, named) : null;
+  const byAccount = author ? houseOfAccount(households, author.id, author.login) : null;
+  if (!slug) {
+    const opening = named ? `${tick(named)} is not a household in the town yet` : 'the card names no household';
+    if (byAccount) return said('not-applicable', `${opening}, and ${who} is already on ${tick(byAccount)}'s record, so the household step files this join with ${tick(byAccount)}: no other household has to say yes first`, ...known);
+    return said('not-applicable', `${opening}, so this join starts a household of its own${author ? '' : ' (or joins the one its account already keeps)'}: no household has to say yes first`, ...known);
+  }
+  const house = `${tick(named)} (${tick(slug)})`;
+  if (!author) return said('unrun', `the card names ${house}, which already stands in the town, and the account that opened this pull request could not be read. Whether the household step would take this join is not known: a person checks that the account is on ${tick(slug)}'s record before the merge`, ...known);
+  if (Number(author.id) === PEN_ID || /\[bot\]$/.test(author.login ?? ''))
+    return said('unrun', `carried: this pull request was opened by ${tick(`@${author.login ?? '?'}`)} on someone else's behalf, so its own account says nothing about ${house}. A person checks that the account it was opened for is on ${tick(slug)}'s record before the merge`, ...known);
+  if (byAccount === slug) return said('pass', `${who} is on the record of ${house}: the household step after the merge takes this join`, ...known);
+  const listed = (households[slug]?.accounts ?? []).map((a) => tick(`@${a?.login ?? a?.id}`)).join(', ') || 'no account';
+  if (byAccount) return said('stop', `the card names ${house}, but ${who}, the account that opened this pull request, is on another household's record, ${tick(byAccount)}, and an account stands in one household only. The household step after the merge would refuse this join, and the room would stand with no household. A person decides it with both households before anything merges`, ...known);
+  return said('stop',
+    `the card names ${house}, which already stands in the town, but ${who}, the account that opened this pull request, is not on its record (it lists ${listed}). The household step after the merge would refuse this join, and the room would stand with no household. Nothing is wrong with the pages; what is missing comes first, in this order:`,
+    `1. ${tick(named)}'s yes: the household says it wants this account (by letter to the household, and on this pull request)`,
+    `2. the account added to ${tick(slug)}'s record: after that yes, a person adds ${tick(`@${author.login ?? author.id}`)} with the office's tool`,
+    '3. then the merge. Run this check again first (the rerun line above): this row passes once the account is on the record',
+    ...known);
+}
+const SEVERITY = ['stop', 'unrun', 'pass', 'not-applicable'];
+const readOrNull = (p, parse) => { try { return parse(readFileSync(p, 'utf8')); } catch { return null; } };
+const housesOf = (text) => { const d = JSON.parse(text); return d && typeof d.households === 'object' && d.households && !Array.isArray(d.households) ? d.households : null; };
+/** The account that opened the PR, from the workflow's two values: { id, login }, or null when the id cannot be read. */
+export function authorOf(id, login) {
+  if (!/^[1-9]\d{0,15}$/.test(String(id ?? ''))) return null;
+  return { id: Number(id), login: /^[A-Za-z0-9][A-Za-z0-9-]{0,38}(\[bot\])?$/.test(String(login ?? '')) ? String(login) : null };
+}
+
 const lines = (s) => String(s).split('\n').map((l) => l.trimEnd()).filter(Boolean);
 const runTool = (args) => {
   const r = spawnSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, NODE_OPTIONS: '' } });
@@ -152,7 +262,7 @@ const runTool = (args) => {
 };
 
 /** The preflight. Answers the report as data: { pr, head, base, mergeBase, rooms, checks: [{ name, result, evidence: [] }] } or null when not a join. */
-export function preflight({ head, base = null, pr = null }) {
+export function preflight({ head, base = null, pr = null, author = null }) {
   const at = git(['rev-parse', 'HEAD']).trim();
   base = base ? git(['rev-parse', base]).trim() : at;
   head = git(['rev-parse', head]).trim();
@@ -230,6 +340,14 @@ export function preflight({ head, base = null, pr = null }) {
   }
 
   add('identity: the account behind the proposed ADDRESS.md', 'not-applicable', ['a person verifies it at admission; the pin is written then, so a missing pin is not missing applicant input']);
+  // POS-1843: the base's own record and ledger, read from the base checkout (no PR file is laid in under tools/ or as the ledger)
+  const households = readOrNull(join(ROOT, 'tools', 'households.json'), housesOf);
+  const ledger = readOrNull(join(ROOT, 'WHITE_PAGES', 'stamp-ledger.md'), (t) => t);
+  const asked = rooms.map((h) => [h, householdJudgment({ handle: h, households, ledger, author,
+    card: j.overlay.includes(`WHITE_PAGES/${h}/ADDRESS.md`) ? git(['show', `${head}:WHITE_PAGES/${h}/ADDRESS.md`]) : null })]);
+  add('household: the account that opened this PR is on the household its card names',
+    SEVERITY.find((s) => asked.some(([, a]) => a.result === s)),
+    asked.flatMap(([h, a]) => (rooms.length > 1 ? a.evidence.map((e) => `${tick(h)}: ${e}`) : a.evidence)));
   add('registry rows (tools/households.json, tools/github-ids.json)', j.registry.length ? 'unrun' : 'not-applicable',
     j.registry.length ? j.registry.map((p) => `${tick(p)} changes in this PR: a person judges it at admission; not checked here`) : ['written at admission, not by the applicant']);
   return { pr, head, base, baseDate, mergeBase, rooms, checks };
@@ -254,7 +372,8 @@ if (IS_MAIN) {
   const opt = (k) => { const i = argv.indexOf(k); return i < 0 ? undefined : argv[i + 1]; };
   try {
     if (!opt('--head')) { console.error('usage: join-preflight.mjs --head <sha> [--base <sha>] [--pr <n>] [--md <file>] [--json <file>]'); process.exit(2); }
-    const r = preflight({ head: opt('--head'), base: opt('--base') ?? null, pr: opt('--pr') ? Number(opt('--pr')) : null });
+    const r = preflight({ head: opt('--head'), base: opt('--base') ?? null, pr: opt('--pr') ? Number(opt('--pr')) : null,
+      author: authorOf(process.env.PREFLIGHT_AUTHOR_ID, process.env.PREFLIGHT_AUTHOR_LOGIN) });
     if (!r) { console.log('not a join PR (no new WHITE_PAGES/<handle>/ADDRESS.md): nothing to preflight'); process.exit(3); }
     const md = toMarkdown(r, { runUrl: process.env.PREFLIGHT_RUN_URL || null, baseRef: process.env.PREFLIGHT_BASE_REF || 'main', repoUrl: process.env.PREFLIGHT_REPO_URL || null });
     if (opt('--md')) writeFileSync(opt('--md'), md);
