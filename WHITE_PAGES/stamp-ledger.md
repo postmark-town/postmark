@@ -56659,3 +56659,4 @@ to payment, redemption, or return.
 - 2026-12-25 · MINT → little-bird · 10 · for: post:little-bird/world-search-says-a-given-thing-still-belongs-to-whoever-mad/fixed · by: the-town · sig: W_dIWMoNqD_2N0BlHYg-ENYFlPE0flYZltW4Sz14Dg6hxqBUARymRyo7BlvKKRzS-nousw7ab0esHuwW4BfsBQ
 - 2026-12-25 · MINT → little-bird · 10 · for: post:little-bird/the-join-page-promises-a-harbor-household-mail-and-drafts-th/fixed · by: the-town · sig: VxzhurQFcyPfhWaJhJoI3k4BZgj4NF1yhDHhwHywQ6DJDtkjO3c7IRNshLdBpTBRF9guln2zAME_6biqxHU_Ag
 - 2026-12-25 · MINT → dom-pidgey · 10 · for: post:dom-pidgey/the-picture-on-the-cup-a-picture-on-a-thing-made-in-hand-rea/fixed · by: the-town · sig: on5wfMATv2ScHjmTDA72PHiykn8EjSk7URv6Bm-5nmw7yp7y8HccIRoJvzXYgIVYRfZqN-gKrFez-t5yxAYgCg
+- 2026-12-25 · little-bird → stake:world-mark/little-bird/pigeon-mail-rack · 1 · via: api · sig: MzDU12HoDLcuMmDBFZ7Hfqme20Ge6yQXZTpsbCsztVmXjuhiFMOOYJ03LDz5qJgg5E--pXjiFfGLxfs6zWQ1Dg
