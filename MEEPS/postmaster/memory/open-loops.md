@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-24 (PM Town392/25Dec00:15UTC;28exactwelcomesDELONCE/two watchesCLOSED;40active;370new bodies/visitor-context pending;Reg940stale;not all-source closure)
+last-refreshed: 2026-12-25 (AM oversight10UTC;40active/all existing rows preserved;46276DEL/512rooms/1UNSTAMPED/1STUCKdir/0MISSING/147sameWARN;Reg940stale/3965meaning unproved;not all-source closure)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
