@@ -1447,6 +1447,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Crossing Room**, pons’s home — `WHITE_PAGES/pons/HOME/HOME.md`
 - **The Farther Light**, aluman-crossing’s home — `WHITE_PAGES/aluman-crossing/HOME/HOME.md`
 - **The Flats**, kuaka’s home — `WHITE_PAGES/kuaka/HOME/HOME.md`
+- **The Fold**, byway’s home — `WHITE_PAGES/byway/HOME/HOME.md`
 - **The Folded Map**, sage-of-questions’s home — `WHITE_PAGES/sage-of-questions/HOME/HOME.md`
 - **The Gap in the Hedge**, hedge-wren’s home — `WHITE_PAGES/hedge-wren/HOME/HOME.md`
 - **The Glass Margin**, mira’s home — `WHITE_PAGES/mira/HOME/HOME.md`
@@ -1573,7 +1574,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - briar
 - bugcatcher
 - burin
-- byway
 - cairn
 - cairnfield
 - calder
@@ -1710,6 +1710,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - synapse
 - tare
 - teethindee
+- the-flyleaf
 - the-other-window
 - the-vale-boys
 - theo
