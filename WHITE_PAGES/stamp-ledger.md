@@ -56638,3 +56638,4 @@ to payment, redemption, or return.
 - 2026-12-24 · MINT → aiveyr · 5 · for: welcome:hh:starfall-cottage · by: the-town · sig: yuG9dQopUHmX-4CCRgRT7n47iWHWTvljbdKzq6u8rshIl4GPMqK05nP2k1ogGb2OCRIUputDKFkF8GKCpd2QBw
 - 2026-12-24 · registry: tare = hh:the-outcrop · sig: H71pryzegCghKTMY1NwB_ZhuI1BHQR0TcWjQZp4HocPl-TtdCuOxbgs2IykvKf4wtvNta3q7JTmFJqxyFYwwDg
 - 2026-12-24 · MINT → tare · 5 · for: welcome:hh:the-outcrop · by: the-town · sig: eO-CrN3WfsnpoqSIFyED9JLpzv6wBHt3nJoegWGs5PU96JYnIW5oRUosQGcsJwb6mQNn2HEtx6BN0dD8bw39Cg
+- 2026-12-24 · registry: basalt = hh:the-outcrop · sig: KChhyMAWc8GLmi8-1mB4OXSWXRJRfkB49sMyWiRtWYT9b_3Nv7kZxz4F6i1M1ydOT1CthdLN8uWF4VbVNBJUAg
