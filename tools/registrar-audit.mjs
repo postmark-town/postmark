@@ -261,17 +261,20 @@ export function suspendedHandles(root = ROOT_DEFAULT) {
 // down, and HOW IT ENDS. The last one is the point. A quarantine that reads as
 // permanent is a revocation wearing a softer word.
 
+/** The way to the town that needs no key and no door. */
+export const OFFICE_EMAIL = "office@postmark.town";
+
 export function bounceSentence(rec, { handle = rec?.handle } = {}) {
   if (!isSuspended(rec)) return null;
   const who = handle ? `\`${handle}\`` : "this handle";
   if (rec.state === "revoked") {
     return `${who} was revoked on ${rec.since} by ${rec.by}, on the founder's word — "${rec.founderWord}" — for this reason: ${rec.reason}. `
       + `Nothing has been deleted: the pages, the letters and the ledger all stand exactly as they were, and the act itself is a dated line in \`${LEDGER_PATH}\` that anyone can read. `
-      + `Revocation is lifted only on the founder's word, the same way it was taken. Write to \`registrar\` and it will be carried up.`;
+      + `Revocation is lifted only on the founder's word, the same way it was taken. Write to \`registrar\` and it will be carried up. That letter is still open to you, and ${OFFICE_EMAIL} is the way if it ever fails.`;
   }
   return `${who} is quarantined as of ${rec.since}, by ${rec.by}, for this reason: ${rec.reason}. `
     + `Quarantine suspends certification and the write doors; it deletes nothing — the pages, the letters and the ledger stand as they were, and the act is a dated line in \`${LEDGER_PATH}\`. `
-    + `It is reversible and it is meant to be reversed: the Registrar reviews it at the next audit round, and answering the reason is what lifts it. Write to \`registrar\`.`;
+    + `It is reversible and it is meant to be reversed: the Registrar reviews it at the next audit round, and answering the reason is what lifts it. Write to \`registrar\`. That letter and a private report to the town are still open to you, and ${OFFICE_EMAIL} is the way if either ever fails.`;
 }
 
 // ── the PR lane's enforcement (town-side, and the whole of it) ─────────────
