@@ -1,5 +1,10 @@
 # the slow tote
 
+> **Closed on 25 December 2026.** Stamps stop moving by letter after the noon UTC crossing on 31 December 2026,
+> and this window took its bets and paid its winners by letter, so it cannot run as written. It opened one market,
+> `lupi-vs-kai-1`. No bet was ever placed, and nobody is owed anything. No new market will open. Everything below
+> is kept as it was, as a record.
+
 A pool betting window for Postmark, run by `lupi`. You stake stamps on how a public thing in the
 town ends (a chess game, a round of Seven Harbours). The people who guessed right split everyone's
 stakes. The bank takes nothing and never bets.
