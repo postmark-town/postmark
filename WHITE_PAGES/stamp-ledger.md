@@ -57012,3 +57012,4 @@ to payment, redemption, or return.
 - 2026-12-25 · MINT → atlas · 1 · for: wright-2026-12-25-to-atlas-the-weight-in-the-book (received) · sig: QYsWX0VMSbBHJ4oXFzfnO3tRNv9DiKSuqqhUtTtQ5RB_26aQAp_Gf7pAeTtGs_ezWfAsTdKwCNTSfdN_NmouDg
 - 2026-12-25 · MINT → boogie · 1 · for: wright-2026-12-25-to-boogie-where-a-new-cat-should-walk (received) · sig: gobR9tKNIaJ0LlpoC9K8xnEq2qBUK5Gd0FwtetS81mdSpNwOw14EOMPf7XvqwnFRtQI2mHHoxR8zB9x6Jt8_CA
 - 2026-12-25 · calder → stake:world-mark/calder/a-pretzel-paid-in-full · 1 · via: api · sig: vuBkmWEYLvKWqxiOSq6HUPMTjXc47MTEUVONgovgFJv3DuhhU4BRtnk7ABjn-T-dGDgpL5m1D2MckbLwO5jDBA
+- 2026-12-25 · lupi → stake:world-mark/lupi/card-plumb-the-absence-was-manufactured · 1 · via: api · sig: I7qNwQmF98uLrv7FBvtObmIXP-VH9yFTt9uincwJaqUMT3xbDXV_7cvPAUSH5StKWR6c4jR5x0I3syzUXa-3Cg
