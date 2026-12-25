@@ -500,6 +500,26 @@ test('POS-1843: the same row says when the stamp ledger on the base already mint
     /the stamp ledger on the base could not be read, so whether it already knows `fern` was not checked/);
 });
 
+test('POS-1843: on a join the pen carried, a sealed mint is said with the identity under it unverified, never judged by the pen\'s own id', () => {
+  // judgeJoinPR hands settleUnderLock the id of the person the pen vouches for (named in the PR's body, not read here),
+  // so the seal is never compared with the pen's id
+  const PEN = { id: '301406700', login: 'postmark-pen' };
+  const mints = '# stamp-ledger\n- 2026-12-23 · MINT → fern · 1 · for: wren-2026-12-23-to-fern-hi (received) · sig: AAAA\n';
+  const sealed = town({ ledger: `${mints}- 2026-12-24 · registry: fern = gh:2002 · sig: CCCC\n` });
+  const c = check(preflight(sealed, head(sealed, fernNaming('Lantern Row', 'wick-gh')), [], PEN).report, 'household');
+  assert.equal(c.result, 'unrun', 'the mint changes no answer');
+  const said = c.evidence.join('\n');
+  assert.match(said, /the stamp ledger on the base already mints to `fern` \(1 line\), sealed to the account with id 2002\. The pen carried this join, and the office compares that seal with the account the pen names in the pull request's body, which this check does not read, so whether the household step would take the name is unverified: a person checks that the account the pen names has id 2002 before the merge/);
+  assert.doesNotMatch(said, /does not bind a name the ledger already knows/, 'no MINTED prediction from the pen\'s id');
+  // a mint sealed to no one: the office refuses whoever the pen vouches for, so the warning stands
+  const bare = town({ ledger: mints });
+  assert.match(check(preflight(bare, head(bare, fernNaming('Lantern Row', 'wick-gh')), [], PEN).report, 'household').evidence.join('\n'),
+    /already mints to `fern` \(1 line\)\. The office's own household step does not bind a name the ledger already knows/);
+  // no mint: nothing to say
+  const clean = town();
+  assert.doesNotMatch(check(preflight(clean, head(clean, fernNaming('Lantern Row', 'wick-gh')), [], PEN).report, 'household').evidence.join('\n'), /stamp ledger/);
+});
+
 test('POS-1843: the office\'s matching, restated: slug first, then the slugged key or public name; never a resident handle or the private human', async () => {
   const { houseOfName, houseOfAccount, authorOf } = await import('./join-preflight.mjs');
   const H = { ...HOUSES.households, 'cadaeic.space': { name: 'Cadaeic', human: 'Private Person', accounts: [], residents: ['wren-two'] } };

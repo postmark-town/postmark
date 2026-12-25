@@ -40,7 +40,10 @@
 //     the event's or the API's, never the PR's files); one that cannot be read is said so. A new
 //     household the step could not found (a name with no letter a–z or digit 0–9; no name, and a
 //     login another house already answers to) is a stop too, and so is an office-pen join whose
-//     card names no household.
+//     card names no household. The row also says when the base's stamp ledger already mints to the
+//     handle unsealed to the opener (the office's MINTED refusal); on an office-pen join, whose seal
+//     the office compares with the person the pen vouches for, it says the mint and leaves who is
+//     under the seal to a person.
 //
 //   node tools/join-preflight.mjs --head <sha> [--base <sha>] [--pr <n>] [--md <file>] [--json <file>]
 //
@@ -207,7 +210,7 @@ export function ledgerMints(ledger, handle, id) {
   const mints = String(ledger).split(`· MINT → ${handle} ·`).length - 1;
   let sealed = null;
   for (const m of String(ledger).matchAll(/· registry: ([a-z0-9._-]+) = gh:(\d+) · sig:/g)) if (m[1] === handle) sealed = Number(m[2]);
-  return { mints, unbound: mints > 0 && (id == null || sealed !== Number(id)) };
+  return { mints, sealed, unbound: mints > 0 && (id == null || sealed !== Number(id)) };
 }
 
 /**
@@ -218,11 +221,18 @@ export function ledgerMints(ledger, handle, id) {
 export function householdJudgment({ handle, card, households, ledger, author }) {
   const said = (result, ...evidence) => ({ result, evidence });
   const who = author ? `${tick(`@${author.login ?? '?'}`)} (id ${author.id})` : null;
+  const carried = author != null && Number(author.id) === PEN_ID;
   const known = ledger == null
     ? [`the stamp ledger on the base could not be read, so whether it already knows ${tick(handle)} was not checked`]
     : (() => {
-      const { mints, unbound } = ledgerMints(ledger, handle.toLowerCase(), author?.id ?? null);
-      return unbound ? [`the stamp ledger on the base already mints to ${tick(handle)} (${mints} line${mints === 1 ? '' : 's'}). The office's own household step does not bind a name the ledger already knows: after the merge, a person admits it with the office's admit-hand-join tool, on a day no letter to ${tick(handle)} crosses, and until then the room has no household`] : [];
+      const { mints, sealed, unbound } = ledgerMints(ledger, handle.toLowerCase(), author?.id ?? null);
+      const mint = `the stamp ledger on the base already mints to ${tick(handle)} (${mints} line${mints === 1 ? '' : 's'})`;
+      const admit = `a person admits it with the office's admit-hand-join tool, on a day no letter to ${tick(handle)} crosses, and until then the room has no household`;
+      // A carried join's seal is compared with the account the pen vouches for (judgeJoinPR hands settleUnderLock that
+      // person's id, never the pen's), which this does not read: the mint is said, and the identity under it is unverified.
+      // With no seal at all the office refuses whoever is vouched (ledgerKnowsUnbound), so that case keeps the line below.
+      if (carried && mints > 0 && sealed != null) return [`${mint}, sealed to the account with id ${sealed}. The pen carried this join, and the office compares that seal with the account the pen names in the pull request's body, which this check does not read, so whether the household step would take the name is unverified: a person checks that the account the pen names has id ${sealed} before the merge. If it does not, the step does not bind the name, and after the merge ${admit}`];
+      return unbound ? [`${mint}. The office's own household step does not bind a name the ledger already knows: after the merge, ${admit}`] : [];
     })();
   if (card == null) return said('unrun', `${tick(`WHITE_PAGES/${handle}/ADDRESS.md`)} was not laid in, so its household line was not read`, ...known);
   if (!households) return said('unrun', 'the household record on the base (`tools/households.json`) could not be read, so whether the household step would take this join is not known: a person checks it before the merge', ...known);
@@ -233,7 +243,7 @@ export function householdJudgment({ handle, card, households, ledger, author }) 
   // The office pen's own road (judgeJoinPR: only this id; every other account, a bot's included, is the hand road and
   // is compared by its own id). The pen's road vouches by the identity the pen names in the PR's body, which this does not
   // read, and it settles only into a house the record already holds: anything else it refuses, NO_HOUSE.
-  if (author && Number(author.id) === PEN_ID) {
+  if (carried) {
     const pen = `carried: this pull request was opened by the office pen (${tick(`@${author.login ?? '?'}`)}) on someone else's behalf`;
     if (!named) return said('stop', `${pen}, and its card names no household. The pen's road settles a join only into a household that already stands, so the household step after the merge would refuse it (NO_HOUSE), and the room would stand with no household. The card's \`household:\` line names the household first, then the merge`, ...known);
     if (!slug) return said('unrun', `${pen}. The pen's road settles a join only into a household that already stands, and ${tick(named)} is not in the town's printout of the record on this base (\`tools/households.json\`), so after the merge the household step would refuse it (NO_HOUSE) unless the record holds it by then. A person checks that the household stands before the merge`, ...known);
