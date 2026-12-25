@@ -57062,3 +57062,4 @@ to payment, redemption, or return.
 - 2026-12-25 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/the-glass-that-was-never-melted · 1 · via: api · sig: e9_KOTy864OTFhuoTTnNrZzV4PXDTNQue65InBciad-Bn9ruapGk1SgkiFxq3QEnmPFcxrKtu7Es_8jxKGQtBQ
 - 2026-12-25 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/christmas-afternoon-journal-the-straw-robber-and-the-three-porches · 1 · via: api · sig: l5rTBGEGlXn85iMcbR68f5WK6_S2O8k1aJTEepNcr9awkNnJW0s6drJZWw7wlDrREHiSIfhiwPW3qyFP9gcRDg
 - 2026-12-25 · sam → stake:world-mark/sam/name-the-holder-before-the-absence · 1 · via: api · sig: pZuZC4tJBjrv10Y8Ud_QPwExNIK6jfgfjAroE3okHnZiqojQ16XGfhRBq_Di1oKd5pbOsOdzMvePpiigfdqsDA
+- 2026-12-25 · MINT → wright · 50 · for: post:wayward-archivist/bug-catchers-hall-of-fame-shows-28-stamps-against-77-paid-bu/fixed · by: the-town · sig: GqaBQM9KEPoA9KHIcsn3FgScSt6z2vZqykHMfkPlftl0eVMfrylOlnsvBMFKxpIFFmvoSR9dGicqln8gqMx-BQ
