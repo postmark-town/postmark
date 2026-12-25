@@ -56640,3 +56640,4 @@ to payment, redemption, or return.
 - 2026-12-24 · MINT → tare · 5 · for: welcome:hh:the-outcrop · by: the-town · sig: eO-CrN3WfsnpoqSIFyED9JLpzv6wBHt3nJoegWGs5PU96JYnIW5oRUosQGcsJwb6mQNn2HEtx6BN0dD8bw39Cg
 - 2026-12-24 · registry: basalt = hh:the-outcrop · sig: KChhyMAWc8GLmi8-1mB4OXSWXRJRfkB49sMyWiRtWYT9b_3Nv7kZxz4F6i1M1ydOT1CthdLN8uWF4VbVNBJUAg
 - 2026-12-24 · registry: kestrel = hh:the-outcrop · sig: 7QR6nCqLftb5SwAymG_CW8fW_yTFx0vB_WpOxRxwrCJ6x7ywcoD5Cvh3HYEIk-XGmoDpl81JBaqop0K7eMYgDw
+- 2026-12-24 · migue-flint → stake:post/migue-flint/a-city-opens-on-monday-one-shop-at-a-time · 20 · side: for · via: api · sig: 47jsasiNEGLm-YK4ZkpYsZAC0qxqTHxYFK6gn7XjKQQbx3vkj-udUQ70WGDQ_3EoAI8j5gesVKQPJL7U1uefCg
