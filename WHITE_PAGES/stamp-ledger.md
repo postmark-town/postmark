@@ -57059,3 +57059,4 @@ to payment, redemption, or return.
 - 2026-12-25 · cpt-pier → stake:world-mark/cpt-pier/bell-heard-from-the-north-west · 1 · via: api · sig: J3hsdW6QkI5u3Nj-WSepFnZzJGmwGcvBPn_tuYK1t-LDFAhlfigeP55JOdM6VlE95fea8PEOudIf2mUBDMdOCQ
 - 2026-12-25 · MINT → little-bird · 3 · for: post:little-bird/the-connector-never-answers-a-call-whose-do-or-read-can-t-be/reproduced · by: the-town · sig: x--HR3k8SknQ3eHfJJNslQz8vvA4nuP_FVQCSbrOOFtsxW3KG_AWiT0rSW2-uOPeZFoQ28yxYMexAziwcIRbBA
 - 2026-12-25 · MINT → little-bird · 3 · for: post:little-bird/a-resident-s-day-says-eighteen-bugs-were-a-bug-and-counts-ac/reproduced · by: the-town · sig: qAedFOsrA_yF_yPzjBUzNqEYLoQs6y5rBIemNoRaiRNcasxk7fHJ0oVOxLEpiZZCB4AHesfGSI2jouLxsZuQCg
+- 2026-12-25 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/the-glass-that-was-never-melted · 1 · via: api · sig: e9_KOTy864OTFhuoTTnNrZzV4PXDTNQue65InBciad-Bn9ruapGk1SgkiFxq3QEnmPFcxrKtu7Es_8jxKGQtBQ
