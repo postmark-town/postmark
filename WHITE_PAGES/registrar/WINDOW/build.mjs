@@ -34,7 +34,9 @@ const households = source ? source.registry.households : JSON.parse(text(join(ro
 // records each arrival's welcome once as a handoff to Ferry, and reads no ledger,
 // inbox or outbox to audit his delivery. A plate keeps the welcome the board's
 // own saved state already holds for that handle, so welcomed history stays;
-// only a resident the saved state has never shown is recorded as the handoff.
+// only a resident the saved state has never shown is recorded as the handoff,
+// and only once its binding record is present (postmark#5793): until then the
+// row saves no welcome, and the first build that finds the binding records it.
 // The plate prints the handoff as a handoff, never as owed (CORE-199, welcome.mjs).
 const prior = existsSync(statePath) ? JSON.parse(text(statePath)) : null;
 const savedWelcome = new Map((prior?.payload?.residents || [])
@@ -98,7 +100,7 @@ const residents = readdirSync(pages, { withFileTypes:true })
       ...r,
       kind: householdKind(house, r.handle),
       binding: pin && house ? "Binding record present" : "Binding check required",
-      welcome: savedWelcome.get(r.handle) ?? welcomeHandoff,
+      welcome: savedWelcome.get(r.handle) ?? (pin && house ? welcomeHandoff : null),
       transport: sourceTrace(r.handle)
     };
   });
