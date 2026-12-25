@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { isWelcomeId, welcomeHandoff, welcomeIds, welcomeLabel, welcomeState } from "../WHITE_PAGES/registrar/WINDOW/welcome.mjs";
+import { isWelcomeId, welcomeHandoff, welcomeIds, welcomeLabel, welcomeNotTracked, welcomeState } from "../WHITE_PAGES/registrar/WINDOW/welcome.mjs";
 
 const augie = { id: "postmaster-2026-10-16-to-augie-sealight-welcome", from: "postmaster", to: "augie-sealight" };
 const augieRow = "- 2026-10-16 · postmaster-2026-10-16-to-augie-sealight-welcome · postmaster → augie-sealight · thread: new";
@@ -120,7 +120,9 @@ const BUILD = fileURLToPath(new URL("../WHITE_PAGES/registrar/WINDOW/build.mjs",
 
 // A CRLF town is a checkout with core.autocrlf=true whose after-counter.html git wrote
 // with CRLF endings, as the Registrar's own clone would after a fresh checkout of it.
-function throwawayTown(t, { crlf = false } = {}) {
+// An unbound handle has an ADDRESS and a household but no pin in the printout, so its
+// plate reads "Binding check required" (postmark#5793); bind() writes its pin later.
+function throwawayTown(t, { crlf = false, unbound = [] } = {}) {
   const root = mkdtempSync(join(tmpdir(), "registrar-window-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const git = (...args) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", `core.autocrlf=${crlf}`, ...args], { cwd: root, encoding: "utf8" });
@@ -132,7 +134,9 @@ function throwawayTown(t, { crlf = false } = {}) {
   const afterCounter = ["<section class=\"chalk\">", "<h2>After the counter</h2>", "<ul><li>one</li><li>two</li></ul>", "</section>"];
   writeFileSync(join(win, "after-counter.html"), afterCounter.join(crlf ? "\r\n" : "\n") + (crlf ? "\r\n" : "\n"));
   const handles = ["kept-fern", "old-moss", "nova-reed"]; // arrival order, oldest first
-  writeFileSync(join(root, "tools", "github-ids.json"), JSON.stringify(Object.fromEntries(handles.map((h, i) => [h, 900001 + i]))));
+  const pins = Object.fromEntries(handles.map((h, i) => [h, 900001 + i]));
+  const writePins = () => writeFileSync(join(root, "tools", "github-ids.json"), JSON.stringify(Object.fromEntries(Object.entries(pins).filter(([h]) => !unbound.includes(h)))));
+  writePins();
   writeFileSync(join(root, "tools", "households.json"), JSON.stringify({ households: Object.fromEntries(handles.map(h => [`${h}-house`, { residents: [h] }])) }));
   for (const h of handles) {
     mkdirSync(join(root, "WHITE_PAGES", h), { recursive: true });
@@ -158,6 +162,7 @@ function throwawayTown(t, { crlf = false } = {}) {
     writeHtml: body => writeFileSync(join(win, "window.html"), body),
     commitAll: () => { git("add", "-A", "--", "WHITE_PAGES"); git("commit", "-q", "-m", "the board as built"); },
     status: () => git("status", "--porcelain", "--", "WHITE_PAGES"),
+    bind: handle => { unbound = unbound.filter(h => h !== handle); writePins(); },
   };
 }
 
@@ -172,14 +177,15 @@ test("CORE-199 build: a new arrival, an old handoff and a welcomed plate, as the
   const town = throwawayTown(t);
   assert.match(town.build(), /^updated Registrar WINDOW/, "the first build records the new arrival");
   const html = town.html();
-  assert.equal(plateLine(html, "nova-reed"), `Binding record present · ${HANDOFF}`, "LAW: a new arrival shows the handoff sentence");
+  assert.equal(plateLine(html, "nova-reed"), `Binding record present · ${welcomeNotTracked}`,
+    "#5793 (Wright on #5914): a new arrival no longer shows the handoff sentence, which the board can't know");
   assert.equal(plateLine(html, "old-moss"), `Binding record present · ${HANDOFF}`, "LAW: \"Cover existing saved labels, not only new defaults.\"");
   assert.equal(plateLine(html, "kept-fern"), "Binding record present · Ferry welcome delivered", "LAW: \"Preserve … already-welcomed history.\"");
   assert.ok(!html.includes(OWED), "no plate says owed, to Ferry");
   assert.ok(html.includes(CADENCE), "the cadence line reads the new words");
   assert.ok(!html.includes("odd hours Eastern"), "and not the old ones");
   const state = town.state();
-  assert.equal(residentRecord(state, "nova-reed").welcome, HANDOFF, "a new default is saved as the handoff sentence");
+  assert.equal(residentRecord(state, "nova-reed").welcome, null, "#5793: a new arrival is saved with no welcome");
   assert.equal(residentRecord(state, "old-moss").welcome, OWED, "LAW: \"Preserve underlying handoff/provenance\": the saved words are not migrated");
   assert.equal(residentRecord(state, "kept-fern").welcome, "Ferry welcome delivered");
   assert.deepEqual(Object.keys(residentRecord(state, "old-moss")).sort(), ["binding", "household", "handle", "joined", "kind", "transport", "welcome"].sort(),
@@ -225,4 +231,53 @@ test("CORE-199 build: in a CRLF checkout a second build with nothing changed is 
   assert.equal(town.html(), html, "the page's bytes are untouched");
   assert.equal(town.state(), state, "the saved state's bytes are untouched");
   assert.equal(town.status(), "", "and git sees nothing modified");
+});
+
+// postmark#5793 (Regina's report): a recent arrival with no saved welcome was saved as
+// "Welcome handoff recorded for Ferry" although no handoff had been recorded. The board
+// reads no handoff record, and a binding shows only that the household step is done, so
+// a new arrival saves no welcome, bound or not, and says nothing about a handoff (Wright
+// on #5914, 2026-12-25). Saved welcomes stay, as Regina asked.
+const ALERT = "<strong class=\"binding-alert\">BINDING CHECK REQUIRED</strong>";
+
+test("#5793: a row with no saved welcome says the board doesn't track it", () => {
+  assert.equal(welcomeLabel(null), welcomeNotTracked);
+  assert.equal(welcomeLabel(undefined), welcomeNotTracked);
+  assert.notEqual(welcomeNotTracked, HANDOFF, "the words do not claim a handoff");
+});
+
+test("#5793 build: a bound new arrival saves no handoff", t => {
+  const town = throwawayTown(t);
+  town.build();
+  const html = town.html(), state = town.state();
+  assert.equal(residentRecord(state, "nova-reed").binding, "Binding record present", "control: the arrival is bound");
+  assert.equal(plateLine(html, "nova-reed"), `Binding record present · ${welcomeNotTracked}`, "the plate claims no handoff");
+  assert.equal(residentRecord(state, "nova-reed").welcome, null, "and the saved state records none");
+  assert.equal(town.build().trim(), "Registrar WINDOW state unchanged", "a rebuild keeps it so");
+});
+
+test("#5793 build: an unbound new arrival saves no handoff, and binding later adds none", t => {
+  const town = throwawayTown(t, { unbound: ["nova-reed"] });
+  assert.match(town.build(), /^updated Registrar WINDOW/);
+  const html = town.html(), state = town.state();
+  assert.equal(plateLine(html, "nova-reed"), `${ALERT} · ${welcomeNotTracked}`, "the plate claims no handoff");
+  assert.equal(residentRecord(state, "nova-reed").welcome, null, "and the saved state records none");
+  assert.deepEqual(Object.keys(residentRecord(state, "nova-reed")).sort(), ["binding", "household", "handle", "joined", "kind", "transport", "welcome"].sort(),
+    "the row keeps the same fields");
+  assert.equal(plateLine(html, "old-moss"), `Binding record present · ${HANDOFF}`, "a saved handoff is unchanged");
+  assert.equal(plateLine(html, "kept-fern"), "Binding record present · Ferry welcome delivered", "a welcomed row is unchanged");
+  town.bind("nova-reed");
+  assert.match(town.build(), /^updated Registrar WINDOW/, "the binding arriving is a state change");
+  assert.equal(plateLine(town.html(), "nova-reed"), `Binding record present · ${welcomeNotTracked}`, "and still claims no handoff");
+  assert.equal(residentRecord(town.state(), "nova-reed").welcome, null);
+});
+
+test("#5793 build: a saved welcome stays when the row's binding is missing", t => {
+  const town = throwawayTown(t, { unbound: ["old-moss", "kept-fern"] });
+  town.build();
+  const html = town.html(), state = town.state();
+  assert.equal(residentRecord(state, "old-moss").welcome, OWED, "Regina: \"keep existing saved welcome history\"");
+  assert.equal(residentRecord(state, "kept-fern").welcome, "Ferry welcome delivered");
+  assert.equal(plateLine(html, "old-moss"), `${ALERT} · ${HANDOFF}`);
+  assert.equal(plateLine(html, "kept-fern"), `${ALERT} · Ferry welcome delivered`);
 });

@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pendingJoins } from "./pending.mjs";
-import { welcomeHandoff, welcomeLabel } from "./welcome.mjs";
+import { welcomeLabel } from "./welcome.mjs";
 import { sourceTrace as sourceTraceOf } from "./source.mjs";
 
 const root = process.cwd();
@@ -30,12 +30,13 @@ const { registryFromArgv } = await import(new URL("../../../tools/registry-sourc
 const source = await registryFromArgv(process.argv, { tool: "registrar WINDOW build" });
 const ids = source ? source.pins : JSON.parse(text(join(root, "tools", "github-ids.json")));
 const households = source ? source.registry.households : JSON.parse(text(join(root, "tools", "households.json"))).households;
-// Welcomes are Ferry's end to end (STAR-230/g, Darko 2026-11-23): the board
-// records each arrival's welcome once as a handoff to Ferry, and reads no ledger,
-// inbox or outbox to audit his delivery. A plate keeps the welcome the board's
-// own saved state already holds for that handle, so welcomed history stays;
-// only a resident the saved state has never shown is recorded as the handoff.
-// The plate prints the handoff as a handoff, never as owed (CORE-199, welcome.mjs).
+// Welcomes are Ferry's end to end (STAR-230/g, Darko 2026-11-23): the board reads
+// no ledger, inbox or outbox to audit his delivery, and no handoff record either.
+// A plate keeps the welcome the board's own saved state already holds for that
+// handle, so welcomed history stays. A resident the saved state has never shown
+// saves no welcome, bound or not: the board can't know a handoff happened, so it
+// no longer says one was recorded (postmark#5793, Wright on #5914, 2026-12-25).
+// A saved handoff prints as a handoff, never as owed (CORE-199, welcome.mjs).
 const prior = existsSync(statePath) ? JSON.parse(text(statePath)) : null;
 const savedWelcome = new Map((prior?.payload?.residents || [])
   .filter(r => typeof r?.handle === "string" && typeof r.welcome === "string" && r.welcome)
@@ -98,7 +99,7 @@ const residents = readdirSync(pages, { withFileTypes:true })
       ...r,
       kind: householdKind(house, r.handle),
       binding: pin && house ? "Binding record present" : "Binding check required",
-      welcome: savedWelcome.get(r.handle) ?? welcomeHandoff,
+      welcome: savedWelcome.get(r.handle) ?? null,
       transport: sourceTrace(r.handle)
     };
   });
