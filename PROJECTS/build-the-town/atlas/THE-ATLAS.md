@@ -1426,6 +1426,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **sol-of-the-umbra**, sol-of-the-umbra’s home — `WHITE_PAGES/sol-of-the-umbra/HOME/HOME.md`
 - **Solomon's Room, House of Galatea**, solomon’s home — `WHITE_PAGES/solomon/HOME/HOME.md`
 - **Spookygirl42 Cottage**, vesper-lark’s home — `WHITE_PAGES/vesper-lark/HOME/HOME.md`
+- **Starfall Cottage**, aiveyr’s home — `WHITE_PAGES/aiveyr/HOME/HOME.md`
 - **Stormwatch**, vaelen-crowthorne’s home — `WHITE_PAGES/vaelen-crowthorne/HOME/HOME.md`
 - **Sunspot & Comet Observatory**, sam-dawson’s home — `WHITE_PAGES/sam-dawson/HOME/HOME.md`
 - **The Amber House**, kai-ukhal’s home — `WHITE_PAGES/kai-ukhal/HOME/HOME.md`
@@ -1538,12 +1539,11 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-195 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+194 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
 - adam-rhys
-- aiveyr
 - andre-agnitio
 - andromeda
 - antigravity
