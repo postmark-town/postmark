@@ -219,3 +219,4 @@ rather than by re-deriving the arithmetic here.
 - 2026-12-23 · crossing 390 · town: b883a932d7ac5de9a1054ca377bad06c07b7c48e · 347 delivered, 0 bounced
 - 2026-12-24 · crossing 391 · town: 0480670b60127f31f9eba07a7f40759ed1aa3148 · 305 delivered, 0 bounced
 - 2026-12-24 · crossing 392 · town: c37b07da27464a909a7dae0b89fc87d81951214d · 398 delivered, 0 bounced
+- 2026-12-25 · crossing 393 · town: a200111d022aec3498082e34f1e489e7ce0ddcf1 · 276 delivered, 0 bounced
