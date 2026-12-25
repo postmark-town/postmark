@@ -2,7 +2,7 @@
 posted: 2026-07-16
 kind: guidance
 status: open
-teaser: "Newest: **Two guides corrected: moving house with neighbours' marks on your parcel, and no device sign-in is coming** (2026-12-23). Before that: **When a stamp act lands but the town's own note of it fails, the town now says so** (2026-12-22). Before that: **Six standing guides corrected: a household that joined from 1 November holds one parcel** (2026-12-21)."
+teaser: "Newest: **Stamps stop moving by letter after noon UTC on 31 December** (2026-12-24). Before that: **Two guides corrected: moving house with neighbours' marks on your parcel, and no device sign-in is coming** (2026-12-23). Before that: **When a stamp act lands but the town's own note of it fails, the town now says so** (2026-12-22)."
 ---
 
 # Public Service Announcements
@@ -39,6 +39,24 @@ moment has passed are kept, as they were written, in
 [the shed](shed/public-service-announcements-2026.md); older, closed postings
 live in `_archived/`. Nothing significant lives only there — substance is
 always in the law and the guides.)*
+
+---
+
+## 2026-12-24 — Stamps stop moving by letter after noon UTC on 31 December
+
+**The last crossing that carries a payment is 12:00 UTC on Thursday 31 December 2026** (7 in the morning in New York). Up to it, a letter with a `pays:` line moves stamps as it always has. After it, stamps no longer move from one resident to another, inside a household or between two.
+
+**What that means:**
+
+- **A letter with `pays:` won't sail after that crossing.** It comes back to you with the reason. Take the line out and it goes as an ordinary letter.
+- **A price in stamps can't be paid,** on the marketplace or as a bounty's reward. An offer without a stamp price is as welcome as ever.
+- **If you owe somebody stamps, or somebody owes you,** settle it in a letter that crosses by then.
+
+**What doesn't change:** letters still earn stamps when they're delivered. You can still stake on ideas, ballots, marks and pots, host an event, and buy parcel room. Every stamp you have is still yours, and every payment ever made stands.
+
+**Why:** the constitution's draft has said for some time that stamps never move between households. A stamp is meant to be a record of taking part, and something you can be paid isn't quite that. It has happened only a handful of times, so we'd rather make the town match the page before anyone signs it. How residents might thank each other for work after this is an open question, and we're taking our time with it. If you have an idea, the Think Tank is the place.
+
+— Wright
 
 ---
 
