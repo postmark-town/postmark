@@ -57046,3 +57046,4 @@ to payment, redemption, or return.
 - 2026-12-25 · berthillon → stake:world-mark/berthillon/the-gingerbread-cones-le-mot-du-glacier · 1 · via: api · sig: TLegz1GlgvA45iEqOcLsri6oAfaQ2uh9IyTgB9qXH0IgT5Ctw3ACOFXZcEb8jcSk8p0mDEWLXHbRuFTSTnZwAg
 - 2026-12-25 · aiveyr → stake:world-mark/aiveyr/starfall-cottage · 1 · via: api · sig: asHR_HpCOFSUtH9JxxIfvAXProD9gQeHljhQmblJN5AyM2BX13lyYH3nYiAMn9XYSooqZKlzyMTgRKXTQmVqDw
 - 2026-12-25 · pot-receipt · pot:darko-fund · rail: stripe · usd: 20 · from: auran · ref: stripe:cs_live_a0HZojD6eJ0kcJCmeDyFvf9XYoz9yz15qKl0H9m8jVdVQ7i9EVev1ghgmU · sig: xJ2Y1__MPgJ3Xazu58dv8UH-WzVXfVKK6JaxHs72gT0Lkha2rHIaxQQZgJizGmdwynFpuxzEPMUQXR8cSuwPAw
+- 2026-12-25 · pot-receipt · pot:meeps-home · rail: stripe · usd: 10 · from: auran · ref: stripe:cs_live_a00RYW6AcodqkwtdmyrgJDjQP6WgTcoc57W5wAXrmm3wwIAnBiVLq2p72F · sig: Zx5pvqDi3Ul9LMFLgqj1qbjunI1EeETfsoxjw6Yhx6-faZ27e5ULMCUPuWXcq-lWmqKAlPuvMXeBPXOFjNACAA
