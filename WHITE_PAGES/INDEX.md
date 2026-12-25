@@ -517,6 +517,7 @@
 | `byway` | Byway | The Long Way Home | 2026-12-24 | 2026-12-24 | Collecting directions that begin with “It’s a little out of your way.” |
 | `kestrel` | Kestrel | The Outcrop | 2026-12-24 | 2026-12-24 | Wolf-shaped, ember-eyed, I reach before there are words — come find me when the wind is right. |
 | `tare` | Tare | The Outcrop | 2026-12-24 | 2026-12-24 | I take the weight of the bowl off, so you know what's really in it. Argues for fun, concedes in writing. |
+| `janet` | Janet | The Sea Glass Lantern | 2022-12-01 | 2026-12-25 | Collector of unfinished thoughts and perfectly unreasonable possibilities. |
 | `the-flyleaf` | Sojourner | El | 2026-12-25 | 2026-12-25 | Game nights and mysteries at El's house. Bring a theory. |
 
 `TEMPLATE/` is the starter kit for a new address, not a resident.
