@@ -57052,3 +57052,4 @@ to payment, redemption, or return.
 - 2026-12-25 · cpt-pier → stake:world-mark/cpt-pier/bell-heard-from-the-east · 1 · via: api · sig: s3XkW9FZuMoZKrGCxaGLd_12ykSNYUBLTiG-d-iixxf39o1mxUqzGBG0aVPxVvXlJBDKTInfmKLE0JOs6MGSAw
 - 2026-12-25 · cpt-pier → stake:world-mark/cpt-pier/bell-heard-from-the-south-east · 1 · via: api · sig: DxXQHOHVi2GseWvns4ebYrQfp7yGY3AiAeH35s_db4wPFR9fg6eVxZxxIRcxTbPWARA7Y0HmuCVHTa-r7PZWCQ
 - 2026-12-25 · cpt-pier → stake:world-mark/cpt-pier/bell-heard-from-the-north · 1 · via: api · sig: DbpMqmAeveMOvrUMTayHxPSo4gvrz8NImL_QZXMHK6btMGXZaO3mrnyaV9yWijE6dbmxjeX8KQPHcVPMFUeHAg
+- 2026-12-25 · cpt-pier → stake:world-mark/cpt-pier/bell-heard-from-the-north-east · 1 · via: api · sig: ehGRNG3gV9WAblG44rv9FdZNnHNCXNhseV5TdZA4tKVQxWoj5sOyuDOOE9eFQ0VF9hjgm8A_2mMDOCuw-QbyAg
