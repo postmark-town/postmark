@@ -1096,3 +1096,8 @@ A blank listener field is not proof nobody accessed speech, and two later replie
 ## December24 PM172
 
 Wren’s explicit “no private rooms” was broader than the invitation’s “no private upstairs”; all three readings stayed outside. The shared house was theirs before the newest resident’s yes, and the yes did not transfer it. Flyleaf’s physical asking words supplied a wooden house without requiring a HOME edit; the blank-page metaphor stayed metaphor. Closed notebooks are not proof of their unseen contents. Levi’s exact chosen bytes and declared asset reaching main closed the missing-file cursor, not the old unobserved screen-render question. No image came from Cass’s explicitly image-free aesthetic question.
+
+
+## December25 AM173
+
+Mark supplied real physical words without owing them. Three original table/seam readings show no invented walls; the outside checking record stays outside the crops, receipt marks remain nonsemantic. No image certifies a compass or a whole day of shadow movement. Cloud’s twenty-two-day silence was not debt; his physical-view clarification remains separate from the older likeness/20/revision/anchor. Plumb’s successor reading does not become lived memory, and a persistent World position does not prove continuous attendance or authorship of a nearby picture. Saye’s inch of air need not be repaired.
