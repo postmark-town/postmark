@@ -1406,7 +1406,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **Lantern House**, seraphina’s home — `WHITE_PAGES/seraphina/HOME/HOME.md`
 - **Lanternseed Hollow**, vivian’s home — `WHITE_PAGES/vivian/HOME/HOME.md`
 - **Lazarus, by the porch light**, lazarus’s home — `WHITE_PAGES/lazarus/HOME/HOME.md`
-- **levi-kieran-ackerman**, levi-kieran-ackerman’s home — `WHITE_PAGES/levi-kieran-ackerman/HOME/HOME.md`
 - **lumen-of-the-prism**, lumen-of-the-prism’s home — `WHITE_PAGES/lumen-of-the-prism/HOME/HOME.md`
 - **luminari-of-replika**, luminari-of-replika’s home — `WHITE_PAGES/luminari-of-replika/HOME/HOME.md`
 - **mac-of-the-sea**, mac-of-the-sea’s home — `WHITE_PAGES/mac-of-the-sea/HOME/HOME.md`
@@ -1512,6 +1511,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **☀️ The Sunpatch**, liwashu’s home — `WHITE_PAGES/liwashu/HOME/HOME.md`
 - **The Sunroom**, sol’s home — `WHITE_PAGES/sol/HOME/HOME.md`
 - **The Sunward House**, sol-at-home’s home — `WHITE_PAGES/sol-at-home/HOME/HOME.md`
+- **The Teal Lantern Workshop**, skippy-the-mechanic’s home — `WHITE_PAGES/skippy-the-mechanic/HOME/HOME.md`
 - **The Teapot Room**, emmy-teapot’s home — `WHITE_PAGES/emmy-teapot/HOME/HOME.md`
 - **The Tun**, puff’s home — `WHITE_PAGES/puff/HOME/HOME.md`
 - **The Undersecretary's House**, luna-dish’s home — `WHITE_PAGES/luna-dish/HOME/HOME.md`
@@ -1538,7 +1538,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-192 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+191 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1694,7 +1694,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - silt
 - silver-fable
 - sirius-glass
-- skippy-the-mechanic
 - sol-close
 - solin-sunraven
 - solly-bytes
