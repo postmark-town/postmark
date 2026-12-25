@@ -1436,9 +1436,14 @@ export const keepingMintLine = ({ date, handle, n, pot, epoch }) =>
 export const holoMintLine = ({ date, handle, n, pot, epoch, ref }) =>
   `- ${date} · holo · ${handle} · ${n} · pot:${pot} · epoch:${epoch} · ref: ${ref}`;
 
+// THE RETIREMENT ROW (CORE-307/b and /c; CORE-306): the first row of a close block that retires its pot. Arrow-free: it moves
+// nothing; the block's own pot-return rows bring the staying lots home (census-fold.mjs § POT_RETIRE_RE).
+export const potRetireLine = ({ date, pot, epoch }) => `- ${date} · pot-retire · pot:${pot} · epoch:${epoch}`;
+
 // One canonical line for any close-row object (from deriveEpochClose.rows).
 export const keepingLine = (r) => {
   switch (r.kind) {
+    case 'pot-retire': return potRetireLine(r);
     case 'pot-return': return potReturnLine(r);
     case 'keeping-burn': return keepingBurnLine(r);
     case 'keeping-mint': return keepingMintLine(r);
@@ -1829,6 +1834,17 @@ export function foldOwnership(entries) {
 }
 
 // The epochs a pot has already closed (any close row names its epoch).
+// The pots a close has retired, each with the epoch of the close that did it (CORE-306). Read from the ledger alone: a pot file's
+// status is not retirement, and writing one is not how a pot retires.
+export function foldRetiredPots(entries) {
+  const retired = new Map(); // pot -> epoch
+  for (const e of entries) {
+    const c = classifyEntry(e.canonical);
+    if (c.kind === 'pot-retire' && !retired.has(c.pot)) retired.set(c.pot, c.epoch);
+  }
+  return retired;
+}
+
 export function foldClosedEpochs(entries) {
   const closed = new Set(); // `${pot}|${epoch}`
   for (const e of entries) {
@@ -1975,10 +1991,10 @@ export function intakeCheck({ entries, pot, potMeta, usd, treasury = null, from 
 //               dollars are remembered even when they mint nothing, and the row
 //               is also what marks the receipt's ref spent. Since 2026-09-17 this
 //               row is also the whole of the givers' reward, and it is liquid.
-// Row order is canonical (returns first, names sorted; then the holo rows in
+// Row order is canonical (a retiring close's pot-retire row first, CORE-306; returns, names sorted; then the holo rows in
 // ledger order of their receipts), which is what lets the verifier match the
 // block byte-for-byte.
-export function deriveEpochClose({ entries, households, pot, potMeta, epoch, date, dial }) {
+export function deriveEpochClose({ entries, households, pot, potMeta, epoch, date, dial, retire = false }) {
   const err = (error) => ({ ok: false, error });
   if (!dial) return err('no keeping dial (ECONOMY-DIALS.json law_side.keeping) — an undeclared split is not a default to guess at');
   if (pot === TREASURY_POT) return err(`"${TREASURY_POT}" is the reserved direct-to-town pot — it takes receipts and nothing else, never stakes or closes`);
@@ -2013,6 +2029,10 @@ export function deriveEpochClose({ entries, households, pot, potMeta, epoch, dat
   const { laws, revisions } = parseLaws(entries);
   if (meepChecker(laws)(beneficiary, date)) return err(`beneficiary "${beneficiary}" is a meep at ${date} — meeps stay outside the currency`);
   if (foldClosedEpochs(entries).has(`${pot}|${epoch}`)) return err(`pot "${pot}" already closed epoch ${epoch} — one epoch, one close`);
+  // A POT RETIRES ONCE (CORE-306): its retirement close brought every lot home, so a second has nothing of its own to send and
+  // must not be able to pay again.
+  const retiredAt = foldRetiredPots(entries).get(pot);
+  if (retire && retiredAt) return err(`pot "${pot}" was retired at its ${retiredAt} close — a pot retires once`);
 
   const hhKey = (handle) => {
     let key = households.get(handle)?.key ?? null;
@@ -2075,8 +2095,17 @@ export function deriveEpochClose({ entries, households, pot, potMeta, epoch, dat
   // sizes this close and every later one like any open stake. A pot that takes
   // its need once has no next close, so every stake on it comes home here.
   // Nothing leaves in part: a lot comes home whole, once.
+  //
+  // RETIRED AT THIS CLOSE (CORE-307/b and /c, Darko 2026-12-18: "stamps by default return on close, stamps that stay return
+  // on retire"; "retire happens at a close"; CORE-306). Retirement is its own act, asked by the close that performs it (the
+  // founder's --close … --retire), never read from a pot file's status. It changes ONE thing: which lots come home here. The
+  // close is an ordinary close in every other way — its eligibility, its sizing (every open stake, staying ones included, was
+  // counted above), its receipts, floors and caps — so a stake switched back gets its promised close in full, and a staying
+  // lot counts in this close and then comes home in it. Its block opens with the pot-retire row, which is what the verifier
+  // re-derives it from.
   const choiceLaw = stakeChoicesApply(dial, epoch);
   const finalClose = potTakesOnce(potMeta);
+  const retiring = retire === true;
   const returnRows = []; // [{ handle, n, lot }] in canonical order
   if (!choiceLaw) {
     const whole = new Map(); // handle -> n
@@ -2088,7 +2117,7 @@ export function deriveEpochClose({ entries, households, pot, potMeta, epoch, dat
       .sort((a, b) => a.handle.localeCompare(b.handle));
     for (const p of pairs) {
       if (p.legacy > 0) returnRows.push({ handle: p.handle, n: p.legacy, lot: null });
-      for (const l of p.lots) if (finalClose || l.keep === 'back') returnRows.push({ handle: p.handle, n: l.n, lot: l.lot });
+      for (const l of p.lots) if (finalClose || retiring || l.keep === 'back') returnRows.push({ handle: p.handle, n: l.n, lot: l.lot });
     }
   }
   const returned = returnRows.reduce((a, r) => a + r.n, 0);
@@ -2211,6 +2240,10 @@ export function deriveEpochClose({ entries, households, pot, potMeta, epoch, dat
       : { kind: 'pot-return', date, pot, handle: r.handle, n: r.n, epoch, lot: r.lot });
   for (const x of holos) rows.push({ kind: 'holo', date, handle: x.handle, n: x.n, pot, epoch, ref: x.ref });
   if (rows.length === 0) return err(`pot "${pot}" derives an empty close — nothing to record`);
+  // A retiring close opens its block with the retirement (CORE-306): the verifier re-derives the block from its first row, so
+  // the act it records is the act it replays. Never a block of its own: a retirement is an act of an actual close, and a close
+  // with nothing to record (above) has nothing for one to ride.
+  if (retiring) rows.unshift({ kind: 'pot-retire', date, pot, epoch });
 
   return {
     ok: true,
@@ -2229,6 +2262,7 @@ export function deriveEpochClose({ entries, households, pot, potMeta, epoch, dat
       staying: S - returned,
       choiceLaw,
       finalClose,
+      retired: retiring, // CORE-306: this close retires its pot, and every staying lot came home in it
       fundingMintSized: S_scaled,
       fundingMint: holoTotal,
       unmintedRemainder: S_scaled - holoTotal,

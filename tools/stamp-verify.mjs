@@ -346,7 +346,9 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
     // file + the keeping dial, and demand the recorded rows match byte-for-byte
     // in canonical order. A wrong holo (or burn, or keeping mint) row fails
     // here the way a forged mint fails REPLAY. Returns the problem string, or null.
-    const CLOSE_KINDS = new Set(['pot-return', 'keeping-burn', 'keeping-mint', 'holo']);
+    // CORE-306: a retiring close opens with its pot-retire row, so the block is re-derived WITH the retirement exactly when its
+    // first row is one; a retire row anywhere else in a block, or a retirement whose returns differ, diverges byte for byte.
+    const CLOSE_KINDS = new Set(['pot-retire', 'pot-return', 'keeping-burn', 'keeping-mint', 'holo']);
     const checkCloseBlock = (i, cls) => {
       const key = `${cls.pot}|${cls.epoch}`;
       const span = closeSpans.get(key);
@@ -365,6 +367,7 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
       const expected = deriveEpochClose({
         entries: entries.slice(0, i), households: householdsBase,
         pot: cls.pot, potMeta: potOf(cls.pot), epoch: cls.epoch, date: cls.date, dial: kDial,
+        retire: cls.kind === 'pot-retire',
       });
       if (!expected.ok) return `line ${i + 1}: LAWFUL fails — epoch close ${cls.pot}/${cls.epoch} derives no lawful block: ${expected.error}`;
       const want = expected.rows.map(keepingLine);
@@ -531,6 +534,13 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
           problems.push(`line ${lineNo}: LAWFUL fails — ${cls.handle} unstakes ${cls.n} from pot ${cls.pot} but holds only ${open} there`); break;
         }
         potPosition.set(pk, open - cls.n);
+      }
+
+      // THE RETIREMENT (CORE-306): arrow-free, so the movement fold never sees it; it is judged only as the first row of its close
+      // block, which checkCloseBlock re-derives with the retirement and holds to the recorded rows byte for byte.
+      if (cls.kind === 'pot-retire') {
+        const blockProblem = checkCloseBlock(i, cls);
+        if (blockProblem) { problems.push(blockProblem); break; }
       }
 
       if (cls.kind === 'pot-return' || cls.kind === 'keeping-burn') {

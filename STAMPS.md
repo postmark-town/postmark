@@ -323,6 +323,15 @@ by what they lend a pot, how much reward a fully funded month carries.
 A staying stake keeps sizing each later month's close, against that month's
 own new dollars; a dollar mints once, ever.
 
+**A pot is retired at one of its closes** (Darko, 2026-12-18, CORE-307/b and
+/c: "stamps by default return on close, stamps that stay return on retire";
+"retire happens at a close"). Retiring is its own act, done in an actual
+close by the same founder ceremony: that close counts and sizes as any close
+does, staying stakes included, and then every stake on the pot comes home in
+it, the staying ones too. A stake already set to come back gets its close in
+full, as promised. A pot retires once, and a pot is never retired by its page
+or its file changing status.
+
 **No act takes staked stamps out of a pot by hand** (Darko, 2026-12-17: "we
 can't let the "take my stamps out" act exist as it can cause last minute
 pulls."). A stake leaves a pot only at a close, for anyone; the founder's
@@ -450,4 +459,4 @@ cumulative mint and every balance.
 [^ballot]: `tools/ballot.mjs`; `tools/stamp-mint.mjs` stake and return grammar (lines 18–19); `TOWN_BULLETIN/README.md` § the shed (*Name the Illuminator*, resolved 2026-07-27). Office sandbox events 09 and 23.
 [^marks]: `tools/world-stake.mjs` (header: unstake, the clip to your own position, no cap, weight = escrow + k × other households) and `ECONOMY-DIALS.json` § `read_side.weight` and `law_side.world_stake`; posting an idea stakes 1 by default (postmark-office `src/mcp.mjs` § `town_post`). Office sandbox events 10 and 11.
 [^pays]: `tools/stamp-mint.mjs` § THE MINT LAW rule 6 (lines 68–75) and the transfer and void grammar (lines 20–21). Office sandbox event 05.
-[^pots]: `tools/epoch-close.mjs` (`--close`; `--unstake`, the founder's hand, retired by POS-1305 and now writing nothing); `tools/stamp-mint.mjs` § THE FUNDING SEAM (pot stakes with their `keep:` choice and `lot:`, the `pot-keep` change, returns, receipts, holo rows; `deriveEpochClose`, `foldPotLots`); `ECONOMY-DIALS.json` § `law_side.keeping` (the close rule as amended 2026-09-14 and 2026-09-17, and `stake_choices`, POS-1305, from January 2027's close; ρ is owned there); each pot's own file, `WHITE_PAGES/pot-<pot>.json` (`epoch_cadence: monthly`, `target_usd_per_epoch`, and the DARKO fund's `min_close_usd`); the pot stake act is `stake` in postmark-office `src/household-apex.mjs` (line 118; fields `from`, `pot`, `stamps`). Office sandbox events 13, 14, 16–21 and 25.
+[^pots]: `tools/epoch-close.mjs` (`--close`, and `--retire` with it, CORE-306; `--unstake`, the founder's hand, retired by POS-1305 and now writing nothing); `tools/stamp-mint.mjs` § THE FUNDING SEAM (pot stakes with their `keep:` choice and `lot:`, the `pot-keep` change, the `pot-retire` row that opens a retiring close, returns, receipts, holo rows; `deriveEpochClose`, `foldPotLots`, `foldRetiredPots`); `ECONOMY-DIALS.json` § `law_side.keeping` (the close rule as amended 2026-09-14 and 2026-09-17, and `stake_choices`, POS-1305, from January 2027's close; ρ is owned there); each pot's own file, `WHITE_PAGES/pot-<pot>.json` (`epoch_cadence: monthly`, `target_usd_per_epoch`, and the DARKO fund's `min_close_usd`); the pot stake act is `stake` in postmark-office `src/household-apex.mjs` (line 118; fields `from`, `pot`, `stamps`). Office sandbox events 13, 14, 16–21 and 25.

@@ -261,6 +261,12 @@ const POT_RETURN_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · stake:pot\
 // as money. `keep: back` is the only word it can say: a reverse switch (`keep:
 // stay`) or a part of a lot has no way to be written, and parses as unknown.
 const POT_KEEP_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · pot-keep · pot:(${POT_ID_CLASS}) · lot: (${LOT_CLASS}) · by: (\S+) · keep: back · via: (\S+)$`);
+// THE RETIREMENT (CORE-307/b and /c, Darko 2026-12-18: "stamps by default return on close, stamps that stay return on retire";
+// "retire happens at a close"; CORE-306). The first row of the close block that retires its pot, and nothing else: it names the
+// pot and the close's own epoch, and the block's returns then bring every staying lot home. ARROW-FREE, like the receipt and the
+// change: it moves nothing, so no fold keyed on `<from> → <to> · <n> ·` can count it as money; the stamps it sends home are the
+// block's own `pot-return` rows. No other word fits it: it cannot name a lot, a household or a count.
+const POT_RETIRE_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · pot-retire · pot:(${POT_ID_CLASS}) · epoch:(${EPOCH_CLASS})$`);
 // RESIDENT-INITIATED UNSTAKE (ruled 2026-09-17: "just unstake it by hand please,
 // we don't need a whole engine for it"). Until now a keeping stake had exactly
 // one way out — the epoch close — so a stake placed by mistake could not be
@@ -341,6 +347,8 @@ export function classifyEntry(canonical) {
     return { kind: 'pot-return', date: m[1], pot: m[2], handle: m[3], n: Number(m[4]), epoch: m[5], ...(m[6] ? { lot: m[6] } : {}) };
   if ((m = POT_KEEP_RE.exec(canonical)))
     return { kind: 'pot-keep', date: m[1], pot: m[2], lot: m[3], handle: m[4], keep: 'back', via: m[5] };
+  if ((m = POT_RETIRE_RE.exec(canonical)))
+    return { kind: 'pot-retire', date: m[1], pot: m[2], epoch: m[3] };
   if ((m = POT_UNSTAKE_RE.exec(canonical)))
     return { kind: 'pot-unstake', date: m[1], pot: m[2], handle: m[3], n: Number(m[4]), via: m[5] };
   // The post trio sits above TRANSFER with the world and pot pairs: a post stake

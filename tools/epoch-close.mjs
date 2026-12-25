@@ -23,6 +23,12 @@
 //               09-14 amendment (every open stake returns whole; nothing burns;
 //               the mass sizes the givers' mint) and the founder's 09-17 ruling
 //               (the givers' reward IS the holo row, and holo stamps are liquid).
+//               --retire (CORE-306; Darko, CORE-307/b and /c, 2026-12-18:
+//               "stamps that stay return on retire", "retire happens at a
+//               close"): the same close also retires the pot. It counts as any
+//               close does, then every staying lot comes home in it; its block
+//               opens with a pot-retire row. Only with --close, once per pot,
+//               and never by editing the pot file.
 //   --unstake   take a resident's OWN open keeping stake back out of a pot,
 //               before any close (founder-ruled 2026-09-17, after a site bug
 //               placed the same stake twice: "just unstake it by hand please,
@@ -210,6 +216,11 @@ function main() {
     }
   };
 
+  // A RETIREMENT IS AN ACT OF A CLOSE (CORE-307/c: "retire happens at a close"): there is no retire on its own, and no other verb
+  // carries one, so --retire without --close writes nothing, whatever else it was passed with.
+  if (has('--retire') && !has('--close'))
+    die('--retire retires a pot AT a close (CORE-307/c): pass it with --close --pot <id> --epoch YYYY-MM --date YYYY-MM-DD. Nothing was written.');
+
   if (has('--holo-held')) {
     showEquity('--holo-held', foldHolo, 'no holo has ever minted — the seam is unexercised');
     return;
@@ -393,7 +404,7 @@ function main() {
 
   if (has('--close')) {
     const pot = arg('--pot'); const epoch = arg('--epoch'); const date = arg('--date');
-    if (!pot || !epoch || !date) die('--close needs --pot <id> --epoch YYYY-MM --date YYYY-MM-DD [--key FILE | --dry-run]');
+    if (!pot || !epoch || !date) die('--close needs --pot <id> --epoch YYYY-MM --date YYYY-MM-DD [--retire] [--key FILE | --dry-run]');
     // EPOCH_RE used to be spent on the retired --deed verb, and --close went
     // unchecked. A close's epoch is stamped into every row it seals, so a
     // malformed one is permanent the moment it is signed.
@@ -411,8 +422,13 @@ function main() {
       die(`pot "${pot}" closes at fill — its one keeping close runs after the fill closes it`);
     if (takesOnce(meta) && closedEver(entries, pot))
       die(`pot "${pot}" takes its need once and has already closed — one fill, one close`);
+    // --retire (CORE-307/b and /c, Darko 2026-12-18: "stamps that stay return on retire"; "retire happens at a close"; CORE-306):
+    // this close also retires the pot. The same ceremony, the same gates above, the same one derivation: every staying lot comes
+    // home in this close's own block, which opens with its pot-retire row. The pot file is not touched — a status is not a
+    // retirement — and a pot retires once.
+    const retire = has('--retire');
     const derived = deriveEpochClose({
-      entries, households: householdKeys(repo), pot, potMeta: meta, epoch, date, dial,
+      entries, households: householdKeys(repo), pot, potMeta: meta, epoch, date, dial, retire,
     });
     if (!derived.ok) die(derived.error);
     const { rows, report } = derived;
@@ -439,6 +455,7 @@ function main() {
       console.log(`returned WHOLE:       ${report.returned}  (${report.finalClose ? "the pot's one close: every stake comes home, whatever it chose" : 'the stakes that come back: chose back, chose nothing, or were changed to come back; each lot whole, once'})`);
       console.log(`staying:              ${report.staying}  (chose to stay: still in the pot, open, and sizing this close and the next)`);
     }
+    if (report.retired) console.log(`RETIRED:              this close retires pot ${report.pot}: every stake comes home in it, the staying ones included, after counting in full here`);
     console.log(`the mass sizes:       ${report.fundingMintSized}  (floor of the funded fraction × the staked mass — the givers' mint before exclusions, floors and the cap)`);
     console.log(`  minted to givers:   ${report.fundingMint}  (holo rows — liquid, by dollar share of the roll, own household's stakes excluded, clipped to the room left under each household's holdings cap)`);
     console.log(`  un-minted:          ${report.unmintedRemainder}  (the seam keeps the change)`);
@@ -473,7 +490,7 @@ function main() {
     return;
   }
 
-  console.error('usage: epoch-close.mjs --correct-hand --ref <ref> --from <old> --to <new> --reason <token> --by <who> --date D --key FILE | --receipt --pot <id> --rail stripe|usdc|paypal|grant --usd N --from <payer> --ref <ref> --date D --key FILE | --grant --patron <name> --usd N --ref <ref> --date D --key FILE | --close --pot <id> --epoch YYYY-MM --date D [--key FILE | --dry-run] | --holo-held [handle] | --keeping-held [handle] | --ownership [handle]  [--repo PATH]');
+  console.error('usage: epoch-close.mjs --correct-hand --ref <ref> --from <old> --to <new> --reason <token> --by <who> --date D --key FILE | --receipt --pot <id> --rail stripe|usdc|paypal|grant --usd N --from <payer> --ref <ref> --date D --key FILE | --grant --patron <name> --usd N --ref <ref> --date D --key FILE | --close --pot <id> --epoch YYYY-MM --date D [--retire] [--key FILE | --dry-run] | --holo-held [handle] | --keeping-held [handle] | --ownership [handle]  [--repo PATH]');
   process.exit(1);
 }
 
