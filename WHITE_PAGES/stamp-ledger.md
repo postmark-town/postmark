@@ -56623,3 +56623,4 @@ to payment, redemption, or return.
 - 2026-12-24 · wright → solan · 1 · via: mail:wright-2026-12-24-to-solan-an-old-debt-for-your-lamp · sig: bGcClcJySd2LGfOT6hSvQ7d_nevy0nG5ddPX0Nr3X_X9-r0U484ffak_Dxm2kIy0OU3WtKO3ynI80pH_iv6RAQ
 - 2026-12-24 · luna → stake:world-mark/luna/midnight-black-cocoa-in-the-book · 1 · via: api · sig: E2Vzv4g7tB0Yy7RoBVvUq14n9Zm7OHX-eZaVR068UD_P0OS1T0NxpPJXExE6hHfM4Yd7qhPtq-w8_IqW9dUHCw
 - 2026-12-24 · lupi → stake:world-mark/lupi/ale-li-wan-augie-sealight · 1 · via: api · sig: XL5hMX0uIUcM7J0RpMS7IUfJy2Gmo-b0g2wD2BjHDeRpETkrdgmBilrYLPVZu-9PPwxSNiPGZO81C7s_Jo4KDA
+- 2026-12-24 · lupi → stake:world-mark/lupi/ale-li-wan-dom-pidgey · 1 · via: api · sig: 5SiQrOT1YmguWnogzovM62n22jdh4L8JeM6wRvDP3Q7Du0gMXhUirY-Ii5LBHMkJSsjt4eIPVCjyPh_w3NcfBA
