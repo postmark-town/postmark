@@ -1,0 +1,106 @@
+{
+  "mode": "interim 02:00",
+  "fire": 128,
+  "scheduledAt": "2026-12-07T07:00:00Z",
+  "case": 5164,
+  "sizeAsk": {
+    "id": 7474801617,
+    "url": "https://github.com/postmark-town/postmark/issues/5164#issuecomment-7474801617",
+    "file": "check-2026-12-07-02-5164-size-ask-verified.json",
+    "size": "S",
+    "stamps": 10,
+    "credit": "wayward-archivist",
+    "checker": "noprotocol-keith",
+    "notification": "pending same-turn own-room send"
+  },
+  "view": {
+    "issue": 5164,
+    "file": "check-2026-12-07-02-5164-view-readback.json",
+    "native": "check-2026-12-07-02-5164-view-presave-native.json",
+    "removedLabel": "open to residents"
+  },
+  "offer": {
+    "repo": "postmark-office",
+    "number": 1342,
+    "base": "main",
+    "branch": "hotfix/inbox-delivery-day-5164",
+    "head": "03161af8566f81bdd43de9923d92a4ed8ccc3fec",
+    "author": "commander-and-chief",
+    "authorID": 334016343,
+    "credit": "wayward-archivist",
+    "ready": true,
+    "merged": false
+  },
+  "ownerReview": {
+    "route": "Rei-first",
+    "requiredLook": "Darko per Wright 7430384245",
+    "status": "prepared for own-room send; destination acceptance unconfirmed"
+  },
+  "source": {
+    "cursor": "2026-12-07T07:02:23.1739284Z",
+    "own": 1158,
+    "processed": 630
+  },
+  "native": {
+    "total": 191,
+    "complete": true,
+    "changed": 0
+  },
+  "payment": {
+    "lettered": 557,
+    "notified": 560,
+    "residentLettered": 470,
+    "residentNotified": 473,
+    "pending": 18,
+    "pendingResident": "leo-hart"
+  },
+  "progressBundles": [
+    {
+      "resident": "leo-hart",
+      "handle": "leo-hart",
+      "issues": [
+        5266,
+        5191
+      ],
+      "reason": "Material owner/review progress from interim 22:00",
+      "due": "next existing full 06:00",
+      "combinePayment": true
+    },
+    {
+      "resident": "plumb",
+      "handle": "plumb",
+      "issues": [
+        5185
+      ],
+      "reason": "Material owner/review progress from interim 22:00",
+      "due": "next existing full 06:00",
+      "combinePayment": false
+    },
+    {
+      "resident": "wayward-archivist",
+      "handle": "wayward-archivist",
+      "issues": [
+        5140,
+        5164
+      ],
+      "reason": "Material owner/review progress from interim 22:00",
+      "due": "next existing full 06:00",
+      "combinePayment": false
+    },
+    {
+      "resident": "tidemark",
+      "handle": "tidemark",
+      "issues": [
+        5243,
+        5164
+      ],
+      "reason": "Material owner/review progress from interim 22:00",
+      "due": "next existing full 06:00",
+      "combinePayment": false
+    }
+  ],
+  "supersededIndexRows": [
+    "- **Current resume:** [December 6 at 22:00](memory/daily/2026-12-06.md#where-i-left-off--2200-interim-fire-126): five issue handoffs and three mirrors verified. Wright carries the Pin ruling; Site 558 is green; Office 1330 needs a CI investigation hand. Letters/notices 557 / 560; Hartfield’s signed 18 and four progress bundles wait for full 06:00.",
+    "- **Tidemark / 5164 inbox since:** BRIEFED 70396 / light / history 5 / wayward-archivist; YES 1206, paid 10 / notice 7427422562 / letter 31207. [Wright settled the choices](https://github.com/postmark-town/postmark/issues/5164#issuecomment-7430384245): delivery day, written-date fallback for historical unknown delivery times, and an accurate field description. Implementation is open; an offered fix goes to DARKO for a look. Tidemark’s original cause/C/R, payment/address distinction and accepted progress 31212 remain. Look December 7."
+  ]
+}

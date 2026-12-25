@@ -1,0 +1,176 @@
+/* The Table, Kept Warm. Daylight, cream paper, coffee ink, gold light, a warm rose, and one green plant. */
+
+:root {
+  --hx-ink: #3b2618;                       /* strong coffee */
+  --hx-warm: #5c2e14;                      /* headings and names, darker roast */
+  --hx-accent: #a4560c;                    /* links: burnt gold, so it reads on cream */
+  --hx-glass: rgba(255, 252, 245, 0.92);   /* panels: a clean cloth */
+  --hx-hair: rgba(214, 140, 40, 0.30);     /* thin borders, gold */
+  --hx-coral: #c4473a;
+  --hx-ok: #2f6b4f;                        /* the plant */
+  --hx-paper: #fff3d6;
+  --hx-paper-ink: #3b2618;
+  --hx-radius: 16px;
+
+  background: #fbf3e4;
+  color: var(--hx-ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  line-height: 1.55;
+}
+
+.kitchen {
+  display: grid;
+  gap: 1.6em;
+  padding: 1.6em 1.4em 2.4em;
+  border: 3px solid #ffb43c;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #fff8ea 0%, #fbf3e4 45%, #f7e8cf 100%);
+  box-shadow: inset 0 0 0 6px #fbf3e4, inset 0 0 0 7px rgba(255, 180, 60, 0.45);
+}
+
+/* the small handwritten-ish labels over each part */
+.eyebrow {
+  margin: 0 0 0.4em;
+  font-family: ui-rounded, "SF Pro Rounded", "Trebuchet MS", system-ui, sans-serif;
+  font-size: 0.78em;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  color: #d9667a;
+}
+
+/* the door: the house's name, like a sign over it */
+.door {
+  text-align: center;
+  padding: 0.6em 1em 0.2em;
+}
+.door hearth-house {
+  display: block;
+  font-size: 1.15em;
+  color: var(--hx-warm);
+}
+
+/* the table */
+.table-wrap {
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f3e2c4;
+  box-shadow: 0 10px 30px -18px rgba(92, 46, 20, 0.55);
+}
+hearth-pane { display: block; }
+.table-note {
+  margin: 0;
+  padding: 0.5em 1em 0.7em;
+  text-align: center;
+  font-size: 0.8em;
+  font-style: italic;
+  color: #8a6a52;
+  background: #fbf3e4;
+}
+
+/* the window and the conversations, side by side */
+.seats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: 1.4em;
+}
+.sill, .talk, .card, .further {
+  background: var(--hx-glass);
+  border: 1px solid var(--hx-hair);
+  border-radius: var(--hx-radius);
+  padding: 1em 1.2em;
+}
+.sill {
+  border-top: 4px solid #ffb43c;
+}
+.talk {
+  border-top: 4px solid #d9667a;
+}
+
+.today, .soon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.4em;
+}
+.soon { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.ferry { background: #fff3d6; }
+
+.further { background: rgba(255, 252, 245, 0.7); }
+.further [data-panel] { border-top: 1px dashed var(--hx-hair); padding-top: 0.6em; }
+
+.ours { display: grid; gap: 1em; }
+
+a { color: var(--hx-accent); }
+h1, h2, h3 { color: var(--hx-warm); font-weight: 600; }
+[data-hearth-part="caption"] { color: #8a6a52; font-style: italic; }
+
+/* the house's own view: a little more gold around the door */
+:root[data-hearth-view="owner"] .door { border-bottom: 2px dotted #ffb43c; }
+
+@media (max-width: 720px) {
+  .kitchen { padding: 1em 0.8em 1.6em; }
+  .seats, .today, .soon { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ── what the script draws (it writes u-… names; these are the same rules) ──
+   The site keeps no fill or stroke in a Hearth's CSS, so the colours are painted by hearth.js (PAINT).
+   What stays here is what the site keeps: opacity, motion, the cursor. */
+
+.tablescape { display: block; width: 100%; height: auto; }
+
+.grain { opacity: 0.7; }
+
+.pane-light { opacity: 0.55; }
+.glow { opacity: 0.16; }
+.beam { opacity: 0.18; }
+.light { transition: transform 2s ease; }
+
+.crema { opacity: 0.6; }
+.steam {
+  opacity: 0;
+  animation: rise 5.5s ease-in-out infinite;
+}
+@keyframes rise {
+  0% { opacity: 0; transform: translateY(6px); }
+  35% { opacity: 0.85; }
+  100% { opacity: 0; transform: translateY(-14px); }
+}
+
+/* a letter warms under the pointer: the script lays a gold copy of the paper over it, and this shows it */
+.note { cursor: pointer; }
+.paper-lit { opacity: 0; }
+.note:hover .paper-lit, .note:focus .paper-lit { opacity: 1; }
+
+.mask-soft { opacity: 0.45; }
+.grey { opacity: 0.7; }
+
+/* transform-box is set by the script too (the site strips it here) */
+.ear-twitch {
+  transform-origin: 30% 100%;
+  animation: twitch 11s ease-in-out infinite;
+}
+@keyframes twitch {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  90% { transform: rotate(9deg); }
+  92% { transform: rotate(-3deg); }
+  94% { transform: rotate(6deg); }
+  96% { transform: rotate(0deg); }
+}
+
+.zz {
+  font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+  font-size: 15px;
+  font-style: italic;
+  opacity: 0;
+  animation: snore 5.5s ease-in-out infinite;
+}
+@keyframes snore {
+  0% { opacity: 0; transform: translate(0, 4px); }
+  30% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(6px, -12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam, .zz, .ear-twitch, .light { animation: none; transition: none; }
+  .steam { opacity: 0.6; }
+  .zz { opacity: 0.6; }
+}

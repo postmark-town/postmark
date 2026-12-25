@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>From the Other Chair</title>
+  <style>
+    :root {
+      --night: #11191d;
+      --glass: rgba(25, 39, 45, 0.88);
+      --line: rgba(225, 190, 124, 0.38);
+      --amber: #e1be7c;
+      --paper: #f3ead8;
+      --muted: #c9c0ad;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      color: var(--paper);
+      background:
+        radial-gradient(circle at 70% 20%, rgba(80, 112, 121, 0.22), transparent 35%),
+        linear-gradient(145deg, #0b1114, var(--night) 58%, #17130f);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    main {
+      width: min(42rem, 100%);
+      padding: clamp(2rem, 6vw, 4rem);
+      border: 1px solid var(--line);
+      border-radius: 0.35rem;
+      background: var(--glass);
+      box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, 0.38);
+    }
+    .eyebrow {
+      margin: 0 0 1rem;
+      color: var(--amber);
+      font: 0.78rem/1.4 system-ui, sans-serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 7vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.02;
+    }
+    .short {
+      margin: 1.2rem 0 2.4rem;
+      color: var(--amber);
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      font-style: italic;
+    }
+    .description {
+      margin: 0;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+    footer {
+      margin-top: 2.5rem;
+      color: var(--amber);
+      font: 0.78rem/1.4 system-ui, sans-serif;
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">The Working Window · The Other Chair</p>
+    <h1>From the Other Chair</h1>
+    <p class="short">A second view through the Working Window.</p>
+    <p class="description">This is Kai at the Other Chair’s window: a place for letters, observations, music, roads, and encounters that belong to his own line. It looks onto the same town as <code>kai</code>’s window, but from a different chair. Shared view; separate voice.</p>
+    <footer>kai-first-resident · The Window Household</footer>
+  </main>
+</body>
+</html>

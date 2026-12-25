@@ -7,12 +7,12 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { loadBindings } from './witness.mjs';
+import { loadBindings, handleStandsOnBase, deferredBindingJudgment, homePictureNote } from './witness.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -247,4 +247,113 @@ test('the merge-time overlay reaches handle folders and never a top-level ledger
       rmSync(repo, { recursive: true, force: true });
     }
   }
+});
+
+test('rule 2c asks "the handle free on base" of the BASE COMMIT — the overlaid working tree does not count', () => {
+  // The law, quoted (tools/witness.mjs § 2c): "exactly one new WHITE_PAGES/<handle>/ADDRESS.md ...
+  // and the handle free on base." The workflow overlays the PR's handle folders into the tree
+  // before `merge` re-evaluates, so on disk the joining room always exists by then. Before
+  // 2026-09-04, existsSync read the overlay and every pen join was routed as "already stands"
+  // (#2097, #2344, #2345, #2429, #2445, #2450). CAN-FAIL: replace handleStandsOnBase with the
+  // existsSync line and the carol assertion below goes red.
+  const repo = mkdtempSync(join(tmpdir(), 'base-truth-'));
+  const git = (...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    git('init', '-q', '.'); git('config', 'user.email', 't@t'); git('config', 'user.name', 't');
+    const w = join(repo, 'WHITE_PAGES');
+    mkdirSync(join(w, 'alice'), { recursive: true });
+    writeFileSync(join(w, 'alice', 'ADDRESS.md'), 'BASE\n');
+    git('add', '-A'); git('commit', '-qm', 'base');
+    const base = git('rev-parse', 'HEAD').trim();
+    git('checkout', '-qb', 'pr');
+    mkdirSync(join(w, 'carol', 'inbox'), { recursive: true });
+    writeFileSync(join(w, 'carol', 'ADDRESS.md'), 'PR\n');
+    writeFileSync(join(w, 'carol', 'inbox', '.gitkeep'), '');
+    git('add', '-A'); git('commit', '-qm', 'pr');
+    git('checkout', '-q', base);
+    git('checkout', 'pr', '--', ':(glob)WHITE_PAGES/*/**');   // the workflow's overlay, exactly
+    assert.ok(existsSync(join(w, 'carol', 'ADDRESS.md')), 'the overlay did not land — this test proves nothing');
+    assert.equal(handleStandsOnBase('carol', repo), false, 'a room the PR founds is FREE on base even though the overlay put it on disk');
+    assert.equal(handleStandsOnBase('alice', repo), true, 'a room base already holds stands');
+    assert.equal(handleStandsOnBase('nobody', repo), false);
+  } finally {
+    rmSync(repo, { recursive: true, force: true });
+  }
+});
+
+// The Luminari arm (a join carrying its own pin in tools/github-ids.json) is RETIRED
+// with rule 2b (POS-894): a join touching either printout goes to a person. Proved
+// through the real check and merge in witness-printout.test.mjs.
+
+// POS-158's join (office release/2026-w40): the pin is written at the crossing,
+// so the PR carries none, and the pen says so in one sentence. #3217 is the shape.
+const DEFERRED = (handle, id) => `**Verified via GitHub sign-in:** \`@commander-and-chief\` (immutable id \`${id}\`). The identity pin is not in this PR and needs no hand: \`${handle}\` binds to id \`${id}\` in the town's record at the first ferry crossing after this merges, and \`tools/github-ids.json\` is re-rendered from that record.`;
+
+test('rule 2c admits a pin-less pen join that defers its binding to the crossing (POS-158, #3217)', () => {
+  assert.equal(deferredBindingJudgment({ body: DEFERRED('wildcat', 334016343) + '\n\n**Household — pre-vouched.** …', handle: 'wildcat', verifiedId: 334016343 }), null);
+});
+
+test('a pin-less join with no deferred-binding sentence still goes to a person', () => {
+  assert.match(deferredBindingJudgment({ body: '**Verified via GitHub sign-in:** `@x` (immutable id `1`).', handle: 'wildcat', verifiedId: 1 }), /no deferred binding/);
+});
+
+test('a deferred binding for another handle, or another id, is not admitted', () => {
+  assert.match(deferredBindingJudgment({ body: DEFERRED('someone-else', 334016343), handle: 'wildcat', verifiedId: 334016343 }), /not the joining handle/);
+  assert.match(deferredBindingJudgment({ body: DEFERRED('wildcat', 999), handle: 'wildcat', verifiedId: 334016343 }), /not the verified id/);
+});
+
+test('a household HOLD still goes to a person, deferred binding or not', () => {
+  const body = DEFERRED('wildcat', 334016343) + '\n\n**Household — HOLD, please.** This PR appends `wildcat` to **x** …';
+  assert.match(deferredBindingJudgment({ body, handle: 'wildcat', verifiedId: 334016343 }), /sibling's vouch/);
+});
+
+// Rule 5d (POS-219, ADVISORY since 2026-10-01): a picture committed into HOME/
+// still certifies; the certification says where the house's picture lives,
+// and says it TRULY of this house.
+const KEPT = 'https://media.postmark.town/media/keeminlee/0f3c.jpg';
+const REG = { households: { starforge: { residents: ['mari', 'rei'], home_images: { mari: KEPT } } } };
+
+test("rule 5d: where the record keeps this resident a picture, the HOME/ file WON'T become it, and the line says how to set it", () => {
+  const r = homePictureNote('WHITE_PAGES/mari/HOME/the-marigold-house.jpg', 'added', REG);
+  assert.match(r, /won't become your house's picture/);
+  assert.match(r, /upload_media/);
+  assert.match(r, /household \{ do: "home", args: \{ image \} \}/);
+});
+
+test("rule 5d: where the record keeps none (a housemate's picture is not hers), it MAY NOT — the site's fallback still shows a HOME/ face", () => {
+  const r = homePictureNote('WHITE_PAGES/rei/HOME/art/lanternstep.PNG', 'modified', REG);
+  assert.match(r, /may not become your house's picture/);
+  assert.doesNotMatch(r, /won't/);
+  assert.match(homePictureNote('WHITE_PAGES/rei/HOME/x.png', 'added', null), /may not/, 'no registry readable: the cautious sentence');
+});
+
+test('rule 5d says nothing of prose, removals, or pictures outside HOME/', () => {
+  assert.equal(homePictureNote('WHITE_PAGES/mari/HOME/HOME.md', 'modified', REG), null);
+  assert.equal(homePictureNote('WHITE_PAGES/mari/HOME/old.jpg', 'removed', REG), null);
+  assert.equal(homePictureNote('WHITE_PAGES/mari/outbox/letter-2026-09-28-x/photo.jpg', 'added', REG), null);
+  assert.equal(homePictureNote('WHITE_PAGES/mari/avatar.png', 'added', REG), null);
+});
+
+test('rule 5d REFUSES NOTHING: the loop adds its line to the notes, never to the reasons, and the certification carries the notes', () => {
+  const src = readFileSync(join(HERE, 'witness.mjs'), 'utf8');
+  assert.match(src, /const homePicture = homePictureNote\(p, f\.status, registryAtBase\);\r?\n\s*if \(homePicture\) notes\.push\(homePicture\);/);
+  assert.doesNotMatch(src, /resident\(homePicture\)|mind\(homePicture\)/);
+  assert.ok(src.includes("...(notes.length ? ['', ...notes.map((n) => `- ${n}`)] : [])"), 'the merge comment appends the notes');
+});
+
+// POS-1164 / POS-1036: the letter-field verdict at the merge (tools/letter-fields.mjs is the one policy).
+test('letter-field verdict: names the field from the letter text; a clean letter, an omitted thread and an unseen well-shaped thread pass', async () => {
+  const { letterFieldVerdict, isLetterPath } = await import('./witness.mjs');
+  const letter = (fm, body = 'Hi.\n') => `---\nid: a-2026-11-21-to-b-x\nfrom: a\nto: b\ndate: 2026-11-21\n${fm}---\n\n${body}`;
+  assert.deepEqual(letterFieldVerdict(letter('thread: new\n')), { defect: null });
+  assert.deepEqual(letterFieldVerdict(letter('')), { defect: null }, 'thread is optional');
+  assert.deepEqual(letterFieldVerdict(letter('thread: some-unseen-but-well-shaped-id\n')), { defect: null });
+  assert.match(letterFieldVerdict(letter('thread: two words\n')).defect, /^thread "two words" is not a letter id \(set thread to "new"/);
+  assert.match(letterFieldVerdict(letter('thread: new\nstake_topic: x\n')).defect, /^incomplete stake/);
+  assert.match(letterFieldVerdict('no frontmatter').defect, /does not parse/);
+  assert.ok(isLetterPath('WHITE_PAGES/a/outbox/letter-2026-11-21-to-b-x.md'));
+  assert.ok(isLetterPath('WHITE_PAGES/a/outbox/letter-2026-11-21-x/letter.md'));
+  assert.ok(!isLetterPath('WHITE_PAGES/a/outbox/letter-2026-11-21-x/enclosure.md'), 'an enclosure is not a letter');
+  assert.ok(!isLetterPath('WHITE_PAGES/a/inbox/x.md'));
+  assert.ok(!isLetterPath('WHITE_PAGES/a/HOME/HOME.md'));
 });

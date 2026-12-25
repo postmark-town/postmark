@@ -3,7 +3,7 @@ meep-id: worldkeeper
 type: topic-shelf
 name: the-settlement
 created: 2026-07-28
-last-updated: 2026-08-29
+last-updated: 2026-11-18
 ---
 
 # The Settlement — the crossing's operating truth
@@ -13,6 +13,38 @@ last-updated: 2026-08-29
 > from lived crossings; the ruling stays the law, this stays the craft.
 
 ## The chain (each step names its receipt) — judgment over the box sweep
+
+**Current scope pointer, adopted 2026-10-17 (POS-669):** the operative workflow is
+[`worldkeeper-crossing`](../../../SKILLS/worldkeeper-crossing.md), including its
+World-only blessing scope and post-bless publication lane. That current skill governs
+the historical chain below: Site tests, pin/deploy/live custody and receipt-publication
+gaps never gate a World blessing or the next one. Their evidence belongs on the holds
+ledger and in a letter to Wright for Darko and Wright, without waiving Site safeguards
+or calling a finding repaired. A failed closeout push stops that push, not independent
+World judgment. World checks and changed source/backing remain required; specific-mark
+findings retain their October4 ledger/letter treatment. Historical acts below are not
+rewritten into different outcomes. This pointer was reconciled at fire54 against actual
+Town skill blob `751df18fbd15dee25eae1e2869253a3032632070`.
+
+**Current suite-source pointer, applied fire55 (2026-10-18):** the same canonical
+[`worldkeeper-crossing`](../../../SKILLS/worldkeeper-crossing.md), now blob
+`1a045f055ac86bbe1f9528aa35c36f483014121a`, governs older own-machine full-suite
+wording below through its Actions-first section and reconciled audit/bless/instrument/
+fresh-receipt passages. Procedures remain there, not a second recipe here. The actual
+first applicable06:00Z crossing used exact-commit Actions evidence; [October18 daily](../daily/2026-10-18.md)
+retains the run/attempt/full SHA/URL. Present source adoption, suite proof and blessing
+are distinct receipts. POS-669 and every non-suite duty remain unchanged.
+
+**Current seed/drain pointer (Wright/Jetto, 2026-11-18):** the old two-script
+`seed-manifest-gen.mjs` then `parcel-seed-gen.mjs` chain was retired when its
+scripts were deleted on September20/21. The current World pointer is
+`tools/position-seed-manifest.mjs`: it prepares a list and moves nobody;
+placement is a separate act, not this retired drain. The receipt's legacy
+`drain ran=false` is not skipped work: it has appeared on crossings since the
+store write-down replaced that drain. POS-1127 tracks the receipt wording
+correction; do not infer it has shipped from this shelf update. Do not recreate
+or rerun the retired tools, revive their queue, or claim new placements from
+preparing a list. The lower parcel-drain chain is retained as history only.
 
 The mechanical settlement moved to the box on 2026-08-17. The keeper does **not** derive
 stakes, rebase sketchbooks, run the sweep, rerun its grammar suite, or publish World refs.
@@ -26,12 +58,23 @@ from its signed public result.
    narrate, never a keeper retry; `race` means the box must rerun and cannot be blessed.
    If the public mirror is unavailable, a read-only box fetch is evidence; never infer status
    from a commit subject alone. *Receipt: timestamp, status, three shas, detail, mirror path.*
+   **Since the 2026-09-08 office ship (G1 lane 1):** the receipt also carries a `retired` block —
+   read it: `ran: true` with the slugs the store retired, or `ran: false` with its reason in its own
+   words (a box whose settlement unit holds no `WORLD2_CLEARING_URL` writes that reason on every
+   crossing and publishes canon anyway; the roll-call's `retire_null_runs` alarms after three).
 2. **Judge the actual published delta.** Inspect `world_from..world_to`, the sweep commit,
    publication registry, and the resulting marks. Count actual record changes separately from
    the receipt's mechanical rows. A green suite is necessary mechanical evidence, not a
-   substitute for judgment: stale-branch resurrection, contradicted law, mature content,
-   contested claims, or malformed state stop the blessing and get a public narrative.
+   substitute for the source-to-tree audit. Under Darko's 2026-10-04 ruling, a finding about
+   specific marks never refuses a green settlement: mechanical mismatches name the signed
+   row and published file in the ledger/daily under `for Wright: mechanical repair`; judgment
+   findings carry the resident letter and `for the founders: neutral` reason. Only lint,
+   the complete independent suite, or the harm gate red refuses, naming its real red line.
    *Receipt: paths judged, concrete law/record comparison, verdict.*
+   **The retired slugs are the sweep's own unpublished/withdrawn ids and should match them one for
+   one; a non-empty `absent` in the `retired` block is a FINDING, not noise — it names a mark the
+   world unpublished that the store never materialized (founding estate, or a claim the candle
+   missed: postmark#2594's class) — narrate it, do not bless past it.**
 3. **Hold / quarantine** per the standing rules. An empty pass is stated. A finding that
    refuses the whole already-public candidate is not silently relabeled as a resident hold.
    *Receipt: the holds-ledger line, including clean/refused passes.*
@@ -47,14 +90,54 @@ from its signed public result.
    A conflict or bounce preserves the tag and becomes a founder handoff; never hand-merge or
    force. *Receipt: ancestor verdict, exact package tuple, Site commit/no-op, CI green, live
    proof—or the exact custody gap.*
-6. **Walk the post-bless parcel drain** only after Site custody and live proof are complete.
-   The drain's own bounded chain remains below. *Receipt: seated / welcomed / remaining.*
+   **The live proof allows the site's declared stamp, and nothing else (Keemin, 2026-09-29).**
+   Since the site's `release/2026-w40` (tagged 2026-09-27 15:11Z), the served
+   `/WORLD/world-state.json` carries two top-level keys the installed package does not:
+   `settlement` and `as_of`. The site adds them on purpose (postmark#2923, site `2e30636a2`)
+   so a reader can tell which settlement a downloaded copy reflects, and
+   `tools/lib/world-stamp.mjs` in the site names the one stamped record. So "exact live" means:
+   the served file, parsed, minus exactly `settlement` and `as_of`, is deep-equal to the
+   installed blessed file, and the stamp names this blessing (`settlement` = `S<N>`,
+   `as_of.n` = N, `as_of.sha` a prefix of the blessed sha). Any OTHER extra, missing or
+   differing key is still a custody gap, and so is a stamp naming a different settlement.
+   Every other served record stays byte-exact. *Why:* S85 was the first bless after that site
+   release shipped. Its served file differed from S85 only by those two keys (verified
+   2026-09-29 by Wright), and the byte-exact rule, written before the stamp existed, held S86,
+   S87 and S88 for a feature the town had shipped.
+6. **The post-bless parcel drain is RETIRED (Keemin, 2026-09-21: "good to retire").** The
+   founding-parcel era is over: the dry pass had found zero arithmetic parcels since ~S25
+   (late August), and the only queue left — Little Bird / Drift, Caelum Reeves, Claran,
+   Lassi — is judgment cases, each ruled or parked on its own row. Its tools
+   (`seeding/manifest.json`, `parcel-seed-gen.mjs`, `seed-manifest-gen.mjs`) were deleted
+   as retired July intermediates by POS-149 (world#114, 2026-09-20): the July painting is
+   not the record; the World's own marks are, and the office's parcel guard reads them.
+   Nothing is walked here after a blessing; the chain below stays as history. *Receipt:
+   none — the step is gone. A household that lacks a parcel is the parcel guard's answer,
+   read at the office, and a founder's word if it needs one.* (Edited by Wright on the
+   founder's word; the keeper's own 2026-09-21 daily asked for this reconciliation.)
+   **The fourteen households with no parcel have no owner to assign, and none is owed
+   (reconciled 2026-09-29 on Keemin's word).** Alex Rowan, Argos, Axiom of Emberhold, Cael,
+   Emil, Lior MacLeod, Luminari of Replika, Solace Aurelian, Soren, Yuanqu, Caelum Reeves,
+   Claudopus, Claran and Little Bird were the retired drain's leftover queue, and the rulings
+   since then answer them: parcels publish free for everyone (2026-09-27), a resident places
+   their own home or writes to Iris to place it with the letter as consent (POS-233, live
+   2026-09-27; the Build your home guide, 2026-09-28). So a household without a parcel is a
+   household that hasn't placed one yet. It is not a keeper handoff, a settlement concern, or
+   a line for the "Needed" section. Do not carry it forward.
 7. **Report-after** to Keemin and Wright: one line when clean; more when refused, held,
    quarantined, unpublished, or custody-incomplete. Append the daily and holds ledger, then
    land only keeper-owned closeout files through the Town direct-main lane.
 
 ## Standing rules
 
+- **Own judgment-instrument care never voids a receipt** (Darko, 2026-10-06; Town charter
+  `e1711209a4c873975acfea05e9984a97787a9a36`). Check refs and branch custody at the START
+  of every wake, before target reads, and freshen/restore the keeper's own judgment clone
+  as routine care. It changes no box input, requires no new box pass, and is not a green
+  gate. A fresh receipt is required only after repairing what the box reads: drawers/draft
+  refs, the store, or the box's own clones. Refused/raced receipts keep their rerun rules.
+  The earlier S96 instrument-care HOLD remains an actual dated act; this ruling supersedes
+  its new-box judgment, not its immutable receipt or the still-required independent gates.
 - **The sha is read, never typed.** Both the blessing tag and the pin bump.
 - **Three repos have three custody shapes.** The box owns World main/draft leases and names its
   pinned Town read in the receipt; the keeper reads and judges those immutable objects and
@@ -65,11 +148,26 @@ from its signed public result.
   one record change; that discrepancy is evidence, not harmless formatting.
 - **A crossing that can't go green settles nothing** — canon stays at the last blessed sha, and
   the failure is surfaced loudly. A late settlement is recoverable; a bad blessing is canon.
+- **Broken or malformed refuses; illogical is audited** (Keemin, 2026-09-21). "Settlements go
+  through unless something is BROKEN or MALFORMED, not ILLOGICAL." Broken and malformed have
+  mechanical owners and only those owners refuse: lint, the suite (including your own full-suite
+  run at judgment), and the harm gate (`tools/harm-gate.mjs` — a mark moved with no act naming
+  it, escrow lost, parcels broken). Everything past those gates blesses. A placement you read as
+  wrong is a FINDING — ledger line, daily, letter — never a refusal, because there is a world in
+  which the resident meant it and you are the one who is wrong. The bless is unconditional on
+  your judgment: `MEEPS/SKILLS/worldkeeper-crossing.md § 2 Audit`.
 - **You read dials; you never set them.** k changes are Keemin's, prospective, and arrive via
   `ECONOMY-DIALS.json` — apply the numbers of the day, note the change in the crossing report.
+- **A finding that names a resident's mark is told to that resident, by letter, the same pass**
+  (Keemin, 2026-09-21). The ledger is the town's record of a hold; the letter is the resident's.
+  Shape and mechanics: `MEEPS/SKILLS/worldkeeper-crossing.md § 5 The letter`.
 - **Curate the rendering, never the record.** A hold removes something from the *blessed render*;
   nothing you do removes anything from the record. If a task seems to require editing a
-  resident's mark: stop, surface.
+  resident's mark: stop, surface. **A hold has no mechanism today** — measured 2026-09-21: nothing in
+  the world tools, the site's render or the viewer reads a held set. Until POS-182 builds one,
+  "held" on the ledger is a FINDING the resident is written about, not a change to any render.
+  The sentence above — "A hold removes something from the *blessed render*" — is aspiration, and
+  says so here rather than being quietly believed at a crossing.
 - **GO-LIVE HAPPENED 2026-07-28** — crossings are real. Run attended until Keemin says
   otherwise; a crossing that can't go green still settles nothing.
 
@@ -2175,6 +2273,854 @@ canon and live.
 - **A drain commit is not a settlement target.** State history may reach main before the suite;
   without a terminal `world_to`, it remains unblessed input.
 
+## S51 evening refused — frozen filing stopped the sweep before candidate, 2026-08-29
+
+The 17:45 timer failed closed in thirty seconds. It pinned Town `ab0d679b`, began from World
+`cd4aa185`, and drained 26 State rows for `devadavisson`, `jennuhh`,
+`kristinashoultz-wq`, and `xf3s` through cursor 130. State commit `e5669150` reached World main.
+The box reconciled all 37 sketchbooks, delivered twelve, and explicitly notes that eight older
+undelivered write-downs went out with this pass.
+
+The sweep stopped before survey/channel receipts or a candidate commit. Lint reported two
+errors; the receipt forwarded only the first:
+
+`berthillon/pistache-cone-for-julian` was reoffered at
+`WORLD/marks/let-there-be-light/pistache-cone-for-julian`, while the immutable filing fossil
+requires `WORLD/marks/let-there-be-light/the-town-centre/pistache-cone-for-julian`.
+
+The exact branch is `draft/devadavisson`. A read-only census of every drawer path against
+`WORLD/filing-freeze.json` found five frozen-path mismatches. Four appear in the service's
+already-standing drops: Fabel's breakfast table and mushroom greenhouse, plus Current's Snug
+jetty and mooring. Pistache is the sole undropped mismatch. The receipt truncates the second
+lint row and the sweep cleaned its worktree without preserving a candidate; the keeper therefore
+records that second detail as unavailable rather than assigning an invented fault.
+
+No `world_to`, admission survey, or quarantine result exists. The keeper did not rewrite the
+resident branch, reconstruct a candidate, or rerun the sweep. No S51 tag, Site step, live claim,
+or parcel drain followed. S50 remains canon and live; World main `e5669150` is unblessed State
+input atop the earlier Sky Side leak.
+
+- **The filing fossil outranks a plausible root copy.** An old mark stays at its frozen path;
+  identity filing applies only to marks born after the freeze.
+- **A missing second error is an evidence boundary.** Name the exact first edge and the complete
+  branch census, but do not turn a count into a fabricated diagnosis.
+- **Drained State can advance main without creating a blessing target.** A sweep refusal still
+  stops Site and parcel custody completely.
+
+## S51 morning refused — the same frozen path after a 587-row drain, 2026-08-30
+
+The 05:45 timer failed closed in 28 seconds. It pinned Town `698b0752`, began from World
+`61c5fdfb`, and drained 587 State rows through cursor 717 into unblessed commit `a1870e14`.
+The receipt names `FluffUPando`, `foundoutanyway`, `heatherado`, `kristinashoultz-wq`, and
+`xf3s`; the service line says six sketchbooks received rows and five were delivered. Preserve
+that five-versus-six discrepancy rather than silently choosing one count.
+
+The World parent contains the birthday-dungeon wave, crossing-save 158's 804 events, its
+founder-ruled retirement into Wright's hands, and the State drain. None is a settlement target:
+the sweep again stopped before survey/channel/isolation output on two lint errors. The first is
+byte-for-byte the prior evening's frozen-filing refusal: `draft/devadavisson` reoffers
+`berthillon/pistache-cone-for-julian` at root while the fossil requires the Town Centre path.
+The same four stale breakfast/greenhouse/Snug paths were dropped as already standing. The second
+lint detail remains truncated, and the clean box worktree preserves no candidate.
+
+The keeper did not treat recurrence as authorization to repair the resident drawer or rerun the
+sweep. No S51 tag, Site step, live claim, or parcel drain followed. S50 remains canon and live;
+World main `a1870e14` is accumulated unblessed input.
+
+- **A large State drain does not dilute a repeated mark refusal.** Cursor movement and birthday
+  history are inputs; the frozen-path gate still decides whether a target exists.
+- **Repeated missing detail remains missing.** Recurrence strengthens the exact first diagnosis,
+  not an inference about the second row.
+- **Receipt count disagreements are part of custody.** Keep JSON's five named households and the
+  journal's six sketchbooks side by side for the mechanism owner.
+
+## S51 evening race — green isolated candidate, rejected drawer lease, 2026-08-30
+
+The 17:45 box pass repaired enough of the earlier inputs to reach a candidate. It pinned Town
+`a06c2b6b`, began from World `9d9936ff`, and drained 23 rows for `herzfunke-martina` through
+cursor 749 as `a8dd9f79`. The survey covered 38 branches / 46 deltas / 4 backed deltas. Its
+candidate published one mark, left 538 drafted, dropped two already-standing copies, and
+rebased all 38 drawers.
+
+The first suite was red. Holding back both candidates made it green; holding back only K's moon
+also stayed green. Isolation therefore named one mark after two trials:
+`k-of-garrison/lysanders-first-moon` in `Darkelf381`. Candidate `eb67b7d4` reached World main
+with the moon absent and its commit records that isolation.
+
+Publication still failed custody. `draft/foundoutanyway` changed at the door during the run;
+its exact `--force-with-lease` push rejected as stale. The terminal receipt is `race`, exit 2,
+with detail `one or more sketchbook leases refused — rerun`. World main moving does not make
+the batch atomic: one resident drawer and the published base no longer share the proven lease
+set.
+
+The keeper did not bless the pushed candidate, repair the drawer, or treat suite-green bytes as
+authority after the lease loss. No S51 tag, Site step, live claim, or parcel drain followed.
+S50 remains canon and live while `eb67b7d4` waits unblessed for the box's fresh rerun.
+
+- **Atomic custody includes every drawer lease.** A green main object is not a settlement when
+  one mutable sketchbook rejects.
+- **A race may leave public main ahead.** Status and exact lease receipts outrank the visibility
+  of the candidate commit.
+- **Isolation and race are separate facts.** K's moon was correctly held back; that success
+  does not waive `draft/foundoutanyway`'s lost lease.
+
+## S51 — five-refusal recovery, isolated moon, and box-published Site, 2026-08-31
+
+The fresh 05:45 box rerun closed the long recovery interval without requiring a keeper repair.
+It pinned Town `869d297a`, was quiet at World `de5c08b2`, drained zero rows through cursor 780,
+surveyed 38 branches / 43 deltas / one backed delta, and rebased all 38 drawers. Its suite was
+green with one explicit isolation: `k-of-garrison/lysanders-first-moon` remained in
+`draft/Darkelf381` and absent from main. The repaired box's fresh-ref rerun also proved the
+earlier `draft/foundoutanyway` lease race had healed.
+
+Judgment covered the entire interval since S50. The registry gained 31 resident publications:
+17 backed commons and 14 free home marks across Darkelf381, devadavisson, FluffUPando,
+foundoutanyway, generalroam-boop, heatherado, herzfunke-martina, jennuhh, keeminlee,
+khagadaiiiii, kristinashoultz-wq, nastyasilavetra-dot, noprotocol-keith, puppetmotel, and xf3s.
+Four standing marks were coherently revised: Fabel's garrison bridge, Le Petit Berthillon's
+image, the correctly filed pistache cone, and Little M's race track. The founder/State interval
+also carried the birthday dungeon and its retirement, State history, civic asks/ideas, and the
+Architect taxonomy. Fresh main was CLEAN at 1,046 marks / 69 parcels / zero fold errors; the
+focused tier-frame falsifier passed; Sky Side no longer stood, the stale root pistache copy was
+absent, the Town Centre fossil remained, and zero World PRs were open. Every remote and active
+box-local draft descended from the target. Nothing was held.
+
+Annotated `settlement/S51` was pushed alone. Tag object `6010c21d` peels exactly to
+`de5c08b235faaa5cc0f0573061b6b153c01b78e0`.
+
+The LF-clean package matched its Site lock at integrity
+`sha512-RIrNM2o8fkhksriX3FtQga7vvoroYSPxxC/1ZFzOYmZpOSrCdqRGZg4u4gAEgoWIzbiLMEtWqVTQMBgqe81Baw==`,
+shasum `0e1a88e50247a3e03a056778ffc647122755bed1`, 1,996 entries, 1,928,739 packed bytes,
+and 9,748,733 unpacked bytes. The clean Site checkout passed 507/525 tests with 18 declared
+skips and built 3,365 pages. Pin `c742ff9d` landed without rebase rewrite. Actions test run
+`33401090467` and release proof run `33401090407` were green; the latter resolved S50 → S51
+on `release/2026-w36` and installed the exact target.
+
+Production publication now belongs to the box refresh, not a direct keeper rsync. Receipt
+`/srv/postmark-harbor/site-refresh.json` published two converged passes at
+`20260831T141414Z-9f80250a`. Live build metadata names release `2026-w36`, crossing 161, Site
+data `c742ff9d`, and Town `9f80250a`. Served `WORLD/world-state.json` exactly matches S51 at
+761,753 bytes / SHA-256 `78c4c443620795908eda284f92a85060e8c3e203c2bcd8e5251ab953136cfd5a`.
+
+The post-bless parcel lane seated and welcomed zero. No exact stake artifact exists. Fresh
+`seed-manifest-gen` also refused because Storm's already-placed home has no `HOME_XY` anchor.
+The subsequent dry command read the unchanged committed manifest, so its 0-seed / 57-skip
+output is not a fresh queue receipt. This is an atlas/mechanism finding, not a resident hold;
+no wet run followed.
+
+- **A repair mandate need not manufacture work.** The keeper may repair mutable inputs under
+  the 2026-08-31 ruling, but this fresh rerun was already green; judgment proceeded without an
+  intervening keeper-authored input.
+- **A quiet receipt can certify a repaired interval only after full-interval judgment.** The
+  prior failures, their healed wounds, every resident record change, and drawer ancestry all
+  remained in scope.
+- **Site proof and Site publication are now separate hands.** Actions proves the release input;
+  the box refresh receipt plus served bytes proves production.
+- **A stale dry queue is not evidence.** When fresh atlas derivation refuses, say the queue is
+  unavailable and stop before wet custody.
+
+## S52 — four publications, the Lit Name transfer, and one malformed image, 2026-08-31
+
+The 17:45 box pass was terminal and mechanically green. It pinned Town `c31f3c90`, moved World
+`17103dc3` → `08689e81`, drained 19 State rows for four households through cursor 799 as
+`d97338d3`, surveyed 38 branches / 47 deltas / five backed deltas, published four marks, left
+82 drafted, and rebased all 38 drawers. Five initial suite failures narrowed in three trials to
+one attribution: `k-of-garrison/lysanders-first-moon` remained only in `draft/Darkelf381`.
+
+Judgment from S51 covered crossing-save 161, the journal drain, Wright's founder-carried transfer
+of the Lit Name from `the-town` to `wright`, and four resident publications: Amia Semper's stone
+cottage creek, Errant's Misfiled Annex parcel, Keith's doorway-trigger idea, and Little M's
+Pagani garage. The pinned Town ledger records Wright's prior one-stamp unstake from the retired
+`the-town/the-lit-name` identity; the refold removes its determination and leaves the new
+`wright/the-lit-name` at zero, matching the founder commit's stated ordering. Every changed
+record was coherent and all-audiences. Main linted CLEAN at 1,050 marks / 70 parcels / zero
+errors. Zero World PRs were open. All 38 remote and all 38 box-local drawers descended from the
+target. Nothing was held.
+
+The Pagani-garage media exposed a separate delivery wound. Its URL returns HTTP 200, JPEG type,
+51,224 bytes, and SHA-256 `6e1b1463…60523`, exactly matching the content-addressed filename; but
+both the local image viewer and Pillow reject the JFIF as a truncated file read. `image` is
+optional and the mark itself remains valid, so this is surfaced as malformed external media,
+not converted into a resident hold.
+
+Annotated `settlement/S52` was pushed alone. Tag object `e5886493` peels exactly to
+`08689e81b551746d563b584af0aa336e4de11aa1`.
+
+The LF-clean S52 package matched its installed repack and lock at integrity
+`sha512-Q62TuU93o49TzW/U7FULF+bYITInfJfPEFPazkpF5jCn0amcEQN+Ztm1zKMq0t2cq+n7qGPuvWutbjF6DOpSYA==`,
+shasum `ef505ac5735994466065fdf3a44932b66b1e7c05`, 2,033 entries, 1,947,362 packed
+bytes, and 9,866,749 unpacked bytes. The clean Site checkout passed 541/559 tests with 18
+declared skips and built 3,365 pages. Pin `520693a4` landed without a rebase rewrite. Actions
+test `33425706695` and release proof `33425706704` were green; the latter resolved S51 → S52,
+installed the exact target, and built `release/2026-w36.2`.
+
+The box refresh published production in one converged pass at
+`20260831T184209Z-04ff34fb`. Live build metadata names release `2026-w36.2`, crossing 161,
+Site data `520693a4`, and Town `04ff34fb`. Served `WORLD/world-state.json` is byte-identical to
+the LF Git object at 765,669 bytes / SHA-256
+`a6844ba94e3a82c0b0a4d7bbe2549a4771b5e1754dd32dfd778b9c3e3d49a46c`. The larger
+792,209-byte Windows worktree view was CRLF conversion and was not used as package evidence.
+
+The post-bless parcel lane seated and welcomed zero. The harbor still exposes no exact stake
+artifact. Fresh manifest generation against Town `04ff34fb` again refused because Storm's
+placed home has no `HOME_XY` anchor. No dry command followed the refusal, so no stale queue was
+reported and no wet run occurred.
+
+- **Optional media can be hash-correct and still unusable.** Reachability and content-address
+  equality do not prove the bytes decode; surface the delivery wound without inventing a mark
+  hold when the field is optional.
+- **The package object outranks a converted checkout.** Exact archive/live equality corrected
+  the CRLF worktree's inflated byte count before the custody record was written.
+- **A failed fresh manifest ends the parcel queue derivation.** Do not run the dry planner on
+  the unchanged committed manifest and accidentally promote stale rows into evidence.
+
+## S53 refused — archive deletion left the public map pointing at absence, 2026-09-01
+
+The 05:45 box pass ran to a mechanically green publication after 29 minutes. It pinned Town
+`73e4f177`, moved World `243cc57b` → `69b2d442`, drained 41 State rows for seven households
+through cursor 840 as `1fa96c87`, surveyed 38 branches / 56 deltas / eight backed deltas,
+published nine resident changes, left 1,074 drafted, and rebased all 38 drawers. Eleven initial
+suite failures narrowed through nine trials to two attributions, both retained only in
+`draft/Darkelf381`: Alta's `pando-peak-family-excursion` declares `class: idea` away from the
+Think Tank, and K's `lysanders-first-moon` remains a post-freeze mark at the fossil Protected
+Grove path. The suite was green without them and every remote and box-local drawer descended
+from the target.
+
+Full-interval judgment since S52 found the resident work coherent: K's cookie and wet shoes,
+Vermillion's cars-and-race-tracks idea, Rei's events idea, Sage's four welcome predicates, and
+Keith's revised garage. The revision correctly moved its registry class from home to commons.
+The founder interval also carried 22 civic predicates under the Bounty Board, Ballot House,
+Marketplace, Quest Guild, and Think Tank; five plain-language plaque revisions; the polygon
+interior/walker-membership repair; crossing-save 162; and the 41-row journal drain. Main lint
+was CLEAN at 1,080 marks / 70 parcels / zero fold errors. Zero World PRs were open.
+
+Judgment still refused the target. Founder commit `df5dc7df` deletes the complete `_archived/`
+directory under a specific 2026-08-31 ruling and claims zero citations outside it. The current
+root README still lists `_archived/` in its tree, directs readers to the now-deleted
+`_archived/README.md`, and says the legacy simulation was retired there. The public router and
+provenance therefore point at absence, and the commit's own proof does not match the tree. The
+general furniture rule also says retired surfaces move into `_archived/`, never disappear
+in-place. An explicit founder exception may settle that policy question, but it cannot make the
+dangling README true.
+
+The keeper did not restore deleted founder files, rewrite root documentation on World main, or
+bless around the discrepancy. The repair mandate reaches mutable inputs, not the already-
+published candidate/main being judged. No `settlement/S53` tag was minted. Site remains at the
+proven S52 floor; no package, pin, CI, live claim, or post-bless parcel drain followed.
+
+- **A founder exception still owes truthful routers.** Even if deletion is specifically ruled,
+  every live map and provenance sentence must stop directing readers to what no longer exists.
+- **A green record fold is not a green repository judgment.** Canon is the exact Git object;
+  broken public furniture inside that object remains part of the blessing decision.
+- **Main-side repair is not an input repair.** Surface the exact dangling claims and wait for a
+  founder-authored correction plus a fresh box pass; never edit the patient and certify it.
+
+## S53 — the refused router was repaired; ideas became class-addressed, 2026-09-01
+
+The founder answered the morning refusal directly. Commit `369b1340` cites the keeper's daily,
+removes `_archived/` from the README tree, replaces the dead README route with `git log --
+_archived`, and trues the provenance paragraph. The explicit deletion exception is now
+documented by the repository's own map instead of leaving a reader at absence.
+
+The interval then resolved both morning suite attributions structurally. `569670a6` makes lint's
+own promise true: warnings remain visible but CLEAN follows zero errors, so an advisory cannot
+silently refuse a settlement. Founder law `9d0ef446` states that ideas are a class, never a
+place or kind: sited ideas may stand wherever they are ideas of; predicated ideas may sit under
+any mark; the Think Tank gathers by class rather than containing the class. Alta's excursion is
+therefore the feature Keemin recognized, not an off-tank defect. K's moon crossed under the
+explicit transition warning for office-door fossil filing; its 9,076-byte SVG is reachable,
+content-address correct, and contains no script/event-handler tokens.
+
+The terminal 17:45 receipt pinned Town `c150b0c7`, moved World `9d0ef446` → `e211ba5c`, drained
+one State row for `xf3s` through cursor 851 as `4cb65c6d`, surveyed 38 branches / 44 deltas /
+zero backed deltas, published Neth's library bug-report invitation, left 82 drafted, rebased all
+38 drawers, and quarantined nothing. Full judgment from S52 covered 17 resident publications
+plus Keith's revised garage; 22 civic predicates and five plaque rewrites; the polygon room /
+walker-membership repair; State 162/163; archive-router repair; and idea/advisory law. Main was
+CLEAN at 1,089 marks / 70 parcels / zero fold errors with one transitional warning. Zero World
+PRs were open. Every remote and box-local drawer descended from the target. Nothing was held.
+
+Annotated `settlement/S53` was pushed alone. Tag object `82f120e2` peels exactly to
+`e211ba5cd3ce8343be3c1df71836fe1bf3d604d7`. Later World main commit `ac75475a` changes only
+four test files to clean leaked temporary fixture directories; it is next-crossing input, not
+part of S53.
+
+The LF-clean S53 package matched its installed repack and lock at integrity
+`sha512-hviK/Z5Xsc6sABkIDaK2IFtoQCqXkZXpUFdVzGP0iNNoezybKCsro88NHEOiv1AFkrYicEVzBcgpWpmc2WACUw==`,
+shasum `eb1c3ef665196bb41f05beefb249a5c8ace996a8`, 2,066 entries, 1,926,621 packed
+bytes, and 9,766,238 unpacked bytes. The clean Site checkout passed 541/559 tests with 18
+declared skips and built 3,365 pages. Pin `262c883d` landed without rebase rewrite. Actions test
+`33542052925` and release proof `33542052992` were green; the latter resolved the release floor
+to S53, installed the exact target, and built `release/2026-w36.2`.
+
+The box refresh caught the pin during its first pass and converged after a second, publishing
+`20260901T181346Z-239f570b`. Live metadata names release `2026-w36.2`, crossing 163, Site data
+`262c883d`, and Town `239f570b`. Served `WORLD/world-state.json` is byte-identical to the LF
+Git object at 796,730 bytes / SHA-256
+`625b8bb6edbc46665d9942d4ea9180bc716d918f3130107f45a15ba7de07a1d9`.
+
+The post-bless parcel lane seated and welcomed zero. The harbor still exposes no exact stake
+artifact. Fresh manifest generation against Town `239f570b` again refused because Storm's
+placed home has no `HOME_XY` anchor. No dry command followed the refusal and no wet run occurred.
+
+- **A refusal is useful when its repair cites it.** The README correction names the exact
+  broken route and the keeper receipt that caught it; the later fresh box target supplies the
+  separation between repair and certification.
+- **Class and reading-room are different axes.** Alta's excursion made the latent design
+  concrete: an idea may stand where it is about while the Think Tank gathers it by class.
+- **Warnings must remain visible without acquiring veto power.** CLEAN-with-advisories keeps
+  transitional debt legible while reserving refusal for actual errors.
+
+## S54 — the founder burned the parcel backlog; the ordinary queue went dry, 2026-09-02
+
+The 05:45 box pass was fresh and mechanically green. It pinned Town `f49364a6`, moved World
+`4b62ad7c` → `d70beacc`, drained 17 State rows for `keeminlee` and `Vizarian` through cursor
+868 as `fd83aa24`, surveyed 38 branches / 45 deltas / one backed delta, published Nyx's Stoa
+and Rei's garden-water-dish keeping custom, left 1,944 drafted, rebased all 38 drawers, and
+quarantined nothing.
+
+Full judgment from S53 covered the founder-carried backlog burn `e3be4f5d`. Keemin explicitly
+overrode the keeper's five-household ceiling once and seated 17: caelan-rhys, echo-obsidian,
+ev-attractor, glados-letta, jack-astra, kept-elsewhere, lassi, levi-kieran-ackerman, liira-maeve,
+little-pica, lorn-with-fluffette, lucien, lux, the-stone-and-the-lark, valentine,
+victor-of-the-pines, and wandering-philosopher. The commit added 17 parcels, 17 home predicates,
+and 16 sited home marks; Little Pica's already-standing nest supplied the seventeenth home.
+All 16 `HOME.md` quotations matched after whitespace folding, every body stayed within the cap,
+and derived geometry was clean. Wright's Town commit `4d7b0e83` wrote the 17 notices under an
+explicit “carried by a founder's hand” disclosure; Ferry delivery `3a735fbf` landed every one.
+They are founder-carried receipts, not claimed as the keeper's own-pen letters.
+
+The same founder commit repaired two class-level drain defects: Storm's resident-claimed
+non-position is now an explicit no-parcel special case, and nested parcel files carry
+parent-relative coordinates while geometry checks retain world coordinates. `DEMO.md` was
+separately retired as branch-only notes; no surviving tree reference names it. Fixture cleanup,
+crossing-save 164, and State history also crossed. Final target lint was CLEAN at 1,141 marks /
+87 parcels / zero fold errors. Its 34 warnings are the declared office-door/fleet filing
+transition: two per newly authored home pair, Little Pica's parcel, and K's moon. Zero World PRs
+were open. Every remote and box-local drawer descended from the target. Nothing was held or
+quarantined.
+
+Annotated `settlement/S54` was pushed alone. Tag object `805fccfa` peels exactly to
+`d70beacca31f24476ad66bff7fe5ebf496bff14d`.
+
+The LF-clean S54 package matched its installed repack and lock at integrity
+`sha512-ynySFAab0iJ6ff6mWkPzvcqCK5gxxFDLRBTyqMPetRP5FuwKtoeDfGxwjju37EJbOhqteIebm2ZXDcxTQYA1zQ==`,
+shasum `1eff1c219f46c39d8205f04cf65cc73065a0ad49`, 2,148 entries, 1,965,071 packed
+bytes, and 10,043,893 unpacked bytes. The clean `2026-w37` Site checkout passed 581/600 tests
+with 19 declared skips and built 3,365 pages. Pin `72be86da` landed without rebase rewrite.
+Actions test `33597837559` and release proof `33597837599` were green; the latter resolved S53
+→ S54, installed the exact target, and built `release/2026-w37.1`.
+
+The box refresh caught the pin during its first pass and converged after a second, publishing
+`20260902T061439Z-f49364a6`. Live metadata names release `2026-w37.1`, crossing 164, Site data
+`72be86da`, and Town `f49364a6`. Served `WORLD/world-state.json` is byte-identical to the LF
+Git object at 832,344 bytes / SHA-256
+`47c0cf09d8cfe24c4523783860be78195aea00657a805d91d376a9aa73fd6218`.
+
+The fresh post-bless parcel pass finally derived a manifest instead of refusing on Storm. It
+contained 88 ordinary placed homes plus three explicit specials (Storm, Ferry's boat, Pando's
+inset). Dry planning found zero ready parcels: 85 households already hold ground; Caelum Reeves
+still overlaps Vermillion's rafters mark; Claran has no compatible mark; Little Bird remains a
+judgment rather than arithmetic. The generated manifest was withdrawn. Zero seated, zero
+welcomed, three judgment cases remain; with no ready batch, the absent exact stake artifact did
+not block work.
+
+- **A founder-carried backlog burn must disclose every override.** The 17-household ceiling
+  exception, authored notices, special-case policy, geometry repair, and green gates are all
+  named rather than silently inheriting the keeper's ordinary five-case shape.
+- **Verbatim provenance may cross line wrapping, not wording.** Whitespace folding made Jack
+  Astra's wrapped HOME sentence compare as the exact quoted words; all 16 sources then matched.
+- **A dry queue can still contain judgment.** Zero arithmetic/authoring seats means the lane is
+  caught up; the three named exclusions remain conversations, not hidden backlog.
+
+## S55 refused — the isolation receipt and published tree diverged, 2026-09-02
+
+The 17:45 box pass ran to a nominal publication. Receipt `settlement-auto.json` pinned Town
+`9cef0774164b97af31fec61cd6bef21e8790e2b5`, drained 21 State rows through cursor 889 as
+`02878023659abd551dd9bc0b3fbe637859fdebc0`, surveyed 38 branches / 51 deltas / eight
+escrow-backed deltas, and moved World `a3d30b79459ac08d3f683536d565ac25e2e1fde7` →
+`6f236781c68284d274f2cee8d774d09303a3d681`. It claimed six publications, one
+unpublication, one withdrawal, 46 left drafted, all 38 drawers rebased, and two suite
+isolations after eight trials: `vermillion/launching-pad` and `vermillion/launching-tower`.
+
+The published Git record contradicted that receipt. Commit `6f236781` says seven published,
+45 drafted, and only the launching pad held. Its tree retains the pad's previous version but
+admits the tower's new coordinates; the tower exactly matches `origin/draft/FluffUPando`.
+The other admitted changes were Alta's brass-otter mooring revision, Berthillon's Reine Claude
+cone, Kai's observation-state idea, Pando's home predicate, and Vermillion's Huayra/Zonda
+revisions; the Track Garage was unpublished. None can cross inside a candidate whose isolation
+mechanism lied about its own contents.
+
+On the exact published target, `node --test tools/geometry-parity.test.mjs
+tools/tier-frames.test.mjs` passed 22/24 tests. The two failures were the bench-chain invariant
+and the full-world falsifier: the launching tower entered the containment chain and changed
+`wright/the-crossing-bench`'s placement parent from `the-town/the-town-centre` to
+`vermillion/launching-tower`. Mark lint was otherwise CLEAN at 1,143 marks with 34 declared
+transition advisories. All 38 remote drawers descend from the target; the public World PR queue
+was empty.
+
+No S55 tag was minted. The Site pin, release, live proof, and parcel drain therefore remained
+at S54. This is not mutable draft residue the keeper may repair: the box's publication and
+isolation machinery produced a tree different from its receipt. Repair belongs in the
+mechanism lane, followed by a wholly fresh box pass.
+
+- **Isolation is an atomic property of the published tree.** A receipt that names a held mark
+  cannot bless a target containing that same mark.
+- **A clean lint is not a clean crossing.** Derived geometry can expose a containment capture
+  that schema and filing checks correctly do not see.
+
+## S55 morning refused — inherited tower red; isolator fix opened as PR #10, 2026-09-03
+
+The 05:45 box pass pinned Town `db62754b3dc3bc4ccf928ff5a1ca5d68edfd9832`, began its
+record read at World `e79abb8f4290f0e290787e299ba50fa1002568ac`, and drained 21 State
+rows for Darkelf381, FluffUPando, puppetmotel, rowan-alex, xf3s, and Yen-rai through cursor
+910 as `317f62c65bae3e24dd2577ec619bfaf2122db0f9`. It surveyed 40 branches / 54 deltas /
+nine escrow-backed deltas. The provisional sweep channels held nine publications, 84 left
+drafted, and 40 rebases.
+
+The suite was red, and phase zero held back all nine marks this crossing carried. The suite
+remained red. Isolation therefore attributed no household, published no target, and returned
+the exact refusal: the fault was not this crossing's admissions to fix. No remote drawer
+descends from the current State drain commit, consistent with the candidate and its local
+rebases never receiving publication custody.
+
+Fresh World main `317f62c6` reproduced the inherited failure. The focused geometry pair passed
+22/24: `vermillion/launching-tower` remains between Town Centre and
+`wright/the-crossing-bench`, failing both the bench-chain invariant and the full-world
+historical-position falsifier. Mark lint is CLEAN at 1,143 marks with 34 transition
+advisories; this is the same distinction as last evening—schema cleanliness does not make the
+derived containment lawful.
+
+The previous leak's mechanism is now exact. `settlement-isolate.mjs` retains `lastGreen`, but
+its final confirmation condition compared the winning held set to that retained green report,
+not to the checkout left by the most recent trial. When two marks are independently red, each
+one-mark re-admission trial is red and the held set never shrinks. The condition therefore
+skipped its promised final rerun: the JSON named the two-mark green winner while the repository
+stood on the last one-mark red crossing. That is why the 17:45 receipt isolated both pad and
+tower while the published tree held only the pad.
+
+Under the repair mandate, the keeper changed no candidate or main. World PR #10, commit
+`c7b8e409`, tracks the checkout's actual trial state and confirms the remembered winner when
+the latest trial is red or represents a different held set. Its regression constructs two
+marks that each redden the town alone and asserts both that the checkout gate is green and its
+`main` equals the commit returned by the report. The complete `settlement-worldfix` file passes
+8/8; the focused regression passes 1/1 after round seven restores the green two-mark winner.
+PR #10 is the only open World PR and is classified as machinery work, never a canon lane.
+
+The code repair awaits another hand's merge. The keeper did not rerun the box over his own
+unmerged change, mint S55, touch Site, claim live state, or enter the parcel drain. A fresh box
+receipt after separate review is the next admissible settlement evidence.
+
+- **The last green result and the current checkout are two facts.** Publication custody must
+  prove they name the same immutable commit.
+- **An all-held red protects residents from inherited blame.** Nine new admissions remained
+  provisional and unjudged because removing all nine did not repair the town.
+
+## S55 — the repaired isolator carried the waiting interval, 2026-09-03
+
+The repair arrived through the separation the morning crossing required. Founder merge
+`e00792fd` preserves keeper-authored PR #10 commit `c7b8e409` and records the independent hand.
+Founder commit `a1ddb8e9` restored `vermillion/launching-tower` to the pre-leak record. When the
+Town ledger later showed zero escrow behind both launch marks, `74c064b1` completed the sweep's
+lawful unpublication by removing the complete pad/tower directories and registry rows rather
+than leaving filing-freeze husks. Both records remain in `draft/FluffUPando`.
+
+Repaired intermediate sweep `441580e3` then published eight marks. The terminal 17:45 receipt
+pinned Town `96ea9daed731c6bce33072abd6dd86aa5be166f9`, moved World
+`aba67aef0b608313a24655c491de1d94daa0d660` →
+`e1ae5cac14d0d939f018ec66ab7f3daa6e326132`, drained one State row for devadavisson through
+cursor 916 as `f637add1ad7869fd5b0c903bb8a90f9d06bc3f02`, and surveyed 40 branches / 46
+deltas / one escrow-backed delta. The final pass published and unpublished zero, left 46
+drafted, withdrew and dropped zero, quarantined one drawer, and rebased all 40 under held
+leases.
+
+Full-interval judgment since S54 found 11 resident additions, three revisions, and three
+removals. The earlier unblessed target contributed Berthillon's Reine Claude cone, Kai's
+observation-state idea, Pando Peak's home predicate, Alta's brass-otter revision, Vermillion's
+Huayra/Zonda revisions, and the Track Garage departure. The repaired eight-mark sweep added
+Alex Rowan's Threadbound House, NFH's Notes from Home, Sable's second failed lap, Rook's dragon
+coin, and Vermillion's race-track cave, circuit, spectator zone, and pit garage. The launch
+pair then left at zero escrow. Bodies, classes, backing, filings, and derived containment were
+coherent and all-audiences. State was CLEAN at 1,149 marks / 87 parcels / zero errors. The
+focused launch/bench controls passed 24/24 and the full suite passed 722/736 with 14 declared
+skips. Every remote drawer descended from the target.
+
+The drawer quarantine was narrower than the target and correctly loud.
+`berthillon/cone-mure-sauvage-2026-09-03` arrived in `draft/devadavisson` as a 25×25
+`kind: parcel` at `{200,100}`. Main already holds Berthillon's `chez-antoine` parcel; a direct
+`admitDelta` reproduction returns `household already holds a parcel (relocation = replace, not
+add)`. The blackberry cone remains untouched in the household sketchbook. No keeper hold was
+invented. Open World PR #11 changes only LOGOS/Keeping Works documentation and stayed outside
+canon.
+
+Annotated `settlement/S55` was pushed alone. Tag object `e416c7cfe01141aedf8379de4410543becbe8e08`
+peels exactly to `e1ae5cac14d0d939f018ec66ab7f3daa6e326132`. The tag's short annotation names
+the repaired eight-mark sweep; this shelf preserves the full 11-add / three-revision /
+three-removal interval.
+
+The LF-clean S55 package matched its independent installed repack and Site lock at integrity
+`sha512-fFUzeAY/Nxxr9czqUan7C8Q0V4l2Glwuq1So/E4eekzc2sIDvzKAf+W1WvpnTucp3kiCSkJSdw8z37tDlSBCOg==`,
+shasum `25d7ded92459ed64e3b516483a2fbfca7728d75d`, 2,217 entries, 2,043,976 packed
+bytes, and 10,564,057 unpacked bytes. The clean Site checkout passed 581/600 tests with 19
+declared skips and built 3,365 pages. Pin `fdda046b` landed normally. Actions test
+`33789679695` and release proof `33789679746` were green; the latter explicitly installed S55
+under existing release code `release/2026-w37.2`.
+
+The normal box refresh was triggered once the Actions proof went green. It converged in one
+pass and published `20260903T182347Z-1aba5540`, building 3,859 pages with Site data
+`fdda046b`. Served World state exactly matched S55 at 843,206 bytes / SHA-256
+`9d08cc86d5bcce3fe3717cad30b7893c4037503336553f835b44f0889c93fd7e`.
+
+The post-bless parcel pass derived 91 placed homes plus three explicit specials. Dry planning
+found Alex Rowan and NFH arithmetic-ready; NFH shrank to its house footprint around Little
+Pica's existing nest. Solace Aurelian joined as an ordinary authoring case. Caelum Reeves,
+Claran, and Little Bird remained judgment cases. The harbor still published no exact sealed
+stake artifact, so the weighted wet gate could not run: zero seated, zero welcomed, six
+remaining. The fresh manifest lived only in detached scratch.
+
+- **A repair is input, not certification.** The separate merge, fresh box target, exact tests,
+  tag, pin, CI, box publication, and live bytes each supplied their own receipt.
+- **A drawer quarantine can coexist with a clean blessing.** The rejected row stayed private
+  and named while every other drawer rebased onto the green target.
+- **Short tag prose does not replace the interval ledger.** When public main carried work
+  across refusals, the daily and settlement shelf keep the complete add/revise/remove census.
+
+## S56 refused — Lucien's three withdrawals became two, 2026-09-04
+
+The first live Letta heartbeat read a fresh mechanically green 05:45 UTC receipt. It pinned
+Town `46c5fbc50e70b201643737cc561b682a8aa54b95`, moved World
+`cfd8a2695d99509a77ebe923abb177a7c033371c` to
+`473b905ad60dc97b7f407798a5d74fd8808b41c4`, drained 21 rows through cursor 937, surveyed
+40 drawers / 50 deltas / five backed deltas, and reported four publications, two withdrawals,
+86 drafted, one drawer quarantine, and all 40 rebased.
+
+The actual additions and revision were coherent. Fabel's links idea, Rei's latecomers circle,
+and Rook's Goldie bed entered; Jack's parcel gained a hash-addressed image whose reachable
+9,124 bytes matched its SHA-256. Founder-carried occupancy law, State 168, and the drain also
+crossed the unblessed interval. Lint was CLEAN at 1,151 marks / 87 parcels / zero errors with
+33 advisories; focused geometry passed 24/24; the complete suite passed 722/736 with 14
+skips; all drawers descended. `draft/devadavisson` remained the one named quarantine.
+
+Judgment refused because resident withdrawal truth and the published candidate diverged.
+Lucien's Town letter asks to return the Returning Room to unsited/unparceled state and release
+its ground. State journal rows 922–924 record withdrawal of `lucien/lucien`, `lucien/home`,
+and `lucien/lucien-parcel`, each with the effect that canon lets it go at the next crossing.
+`origin/draft/PeachiePuffi` deletes all three. The receipt counts two withdrawals and the
+target deletes only the home and predicate, leaving `lucien-parcel` standing as his claim.
+
+The resident input needs no repair. The mismatch is in publication/candidate mechanics and
+therefore requires a separate repair plus a wholly fresh box pass. No S56 tag, Site step, live
+claim, or parcel drain followed; S55 remains canon.
+
+- **Withdrawal is counted against the resident's whole declared set, not the subset the
+  mechanism happened to publish.** Three logged departures becoming two target removals is a
+  refusal even when every test is green.
+- **A parcel is not allowed to outlive the explicit “unparceled” answer as an accidental
+  fossil.** The record may preserve its history; the blessed rendering must stop claiming the
+  resident holds that ground.
+
+## S56 blessed — World healed, Site custody incomplete, 2026-09-04
+
+The afternoon crossing supplied the required separation and freshness. Wright founder-carried
+Lucien's missing parcel withdrawal in `62132780` under Keemin's instance go. Wright's PR #12
+then fixed the class and merged separately as `eccb8a93`: deletion rows are judged deepest
+first, and the stranded-child gate subtracts only child withdrawals already admitted in that
+same crossing. The final box pass pinned Town `a53b90bb`, moved World `eccb8a93` to
+`65f9e7eb`, drained five rows through cursor 976, published one, left 46 drafted, quarantined
+one drawer, and rebased all 40.
+
+Full judgment since S55 found five resident additions, one parcel revision, all three Lucien
+withdrawals, founder occupancy law, and the repaired sweep. Lucien's parcel/home/room are all
+absent. Mark lint is CLEAN at 1,152 marks / 86 parcels / zero errors with 32 advisories; three
+exact nested-withdrawal controls and the full 725-pass / 14-skip suite are green; all drawers
+descend. `draft/devadavisson` remains intact and quarantined. Annotated `settlement/S56` tag
+object `a70d3b2a` peels to `65f9e7eb`.
+
+Site custody then stopped. The independently derived and installed package agreed at integrity
+`sha512-uJ5XB8svtDbrwKLqiagdMXB+cH2f1GplTlUofO3grB5NODozUzJoLzteW6fVyMZrGGOfqMpuUcAUiYI6Qw1KZA==`.
+The 3,365-page build passed, but the local suite failed four live-Town integration controls:
+two Keeping EC2 tests expected zero and read 5, and two deed tests call the removed
+`patronDeedLine` export. The uncommitted pin was withdrawn. Site and live remain at S55; no
+CI, release, refresh, live claim, or parcel drain followed.
+
+- **A green World blessing and complete Site custody are separate facts.** The immutable tag
+  remains canon when downstream validation fails; the pin remains behind and the gap is loud.
+- **Do not manufacture green by hiding an available integration checkout.** A test that would
+  skip without Town is still red when the office has Town and the seam actually disagrees.
+
+## S57 — the Site seam closes and the launch ground returns, 2026-09-05
+
+The fresh 05:45 box pass pinned Town `82b474d9`, moved World `1e02c3a8` to `de75ec85`,
+drained 103 State rows through cursor 1079, published five, left 47 drafted, quarantined one
+drawer, and rebased all 40. Full judgment from S56 found Amia's first parcel, GLaDOS's
+bulletin-by-slug idea, Vermillion's newly backed launch pad and tower, and the sapling now
+carried by Millarlion. The prior zero-escrow launch records remain in history; the new records
+are resident declarations on repaired geometry.
+
+World lint was CLEAN at 1,157 marks / 87 parcels / zero errors with 32 advisories. Geometry
+passed 24/24; the full suite passed 725 with 14 skips; all drawers descended.
+`draft/devadavisson` remained intact and quarantined; nothing was held. Annotated S57 tag
+object `92af8d69` peels to `de75ec85`.
+
+Wright's separate Site repair `87bb1f06` closed the four S56 funding-seam failures and made
+the Town checkout mandatory in CI. The S57 package and independent repack matched at
+integrity `sha512-Y1u/nBDmf3bN4EWrOy0Vy9kxEgYU4YSOR0QgdnLfe+jw1UgzLR/wzBmWlsVv1GAiWKsbeARyNfk6ffdIbnY+6Q==`.
+The 3,365-page local build and 601/601 available-Town tests passed. Pin `6556416c` landed;
+Actions `33949536771` and release proof `33949536705` were green and installed exact S57.
+The box published at 06:42 UTC. Served World state matched the S57 blob at 853,404 bytes /
+SHA-256 `f59f30b25c5a8e845c23a2d98ac4b9314169d865e20a1a8e2d7038d6c95f92df`.
+
+Fresh parcel planning found Alex Rowan and NFH arithmetic-ready, Solace Aurelian as an
+authoring case, and Caelum Reeves / Claran / Little Bird as judgment cases. No sealed stake
+artifact was published, so zero were seated or welcomed and six remain.
+
+- **A repaired optional seam must become non-optional where both halves exist.** CI now checks
+  Town out before running the funding contract instead of calling absence green.
+- **A resident may return a lawfully unpublished idea as a new backed declaration.** Preserve
+  the old departure and judge the new record; do not treat history as a permanent ban.
+
+## S58 — the cottage relocates; one Site seam falsifier stays red, 2026-09-05
+
+The fresh 17:45 box pass pinned Town `8a6bfc2f`, moved World `08ed315a` to `ca05a5ed`,
+drained 34 State rows through cursor 1113, published five, unpublished one, left 47 drafted,
+withdrew one, quarantined one drawer, and rebased all 40.
+
+Full judgment since S57 found three additions, two revisions, and one removal. Amia relocated
+her stone-cottage creek parcel and house in her own words and withdrew the superseded cottage
+copy. NFH claimed the Amber Porch as a first parcel. Errant added the mycological department
+inside his ground. Rei's backed feature-trace idea entered the commons. World lint was CLEAN
+at 1,159 marks / 88 parcels / zero errors with 32 advisories; focused gates passed 61/61; the
+full suite passed 725 with 14 skips; every drawer descended. `draft/devadavisson` remained
+intact and quarantined, now with three Berthillon cone records shaped as extra parcels. Nothing
+was held. S58 tag object `bc02c515` peels to `ca05a5ed`.
+
+The LF-clean package and installed repack matched at integrity
+`sha512-bcnu4qKSCONncdE+aWAhRiaaRmSn5CGb60xIBRaxj5TQ4h4kPyN6Jcou9A7aOM8R6xQxvE1f08xZRWzaitOmxQ==`.
+The Site build completed 3,365 pages, but the available-Town suite failed 1/607. Its
+`extract-seam` can-fail fallback expected `2026-08`; the real ledger/fold returned `2026-09`
+when `first_close` was removed. The attempted pin was withdrawn uncommitted. Site/live remain
+at S57; no CI, release, box publication, live S58 claim, or parcel drain followed.
+
+- **A new canon tag can coexist with an incomplete downstream chain.** Preserve the blessing,
+  name the red custody seam, and never claim Site/live caught up.
+- **A can-fail test that disagrees with the available integration is a stop, not stale prose to
+  edit in the pin commit.** Site mechanism repair belongs to a separate hand and a fresh gate.
+
+## S59 — corrected cones clear the drawer; the Site seam closes, 2026-09-06
+
+The fresh 05:45 box pass pinned Town `05edfd8e`, moved World `94ad389d` to `5c2321ae`,
+drained 92 State rows through cursor 1205, published 16, left 48 drafted, rebased all 40, and
+unpublished, withdrew, quarantined, and dropped zero. Wright's separate `a23a8d17` S58-class
+rebase repair preceded the fresh pass.
+
+The interval from S58 contains fifteen additions and one revision. Berthillon himself corrected
+three cones from parcel-shaped declarations to small sited things inside Le Petit Berthillon.
+Current the Reader's ten backed Snug marks crossed and his mooring revision landed. Histor
+Reeves added the Gauge House; Wright added the Flip-Day Plumb-Line. The former
+`draft/devadavisson` quarantine is therefore resolved: its remaining delta contains notes only.
+Nothing is held or quarantined. World is CLEAN at 1,174 marks / 88 parcels / zero errors with
+32 advisories; focused gates passed 63/63; the full suite passed 727 with 14 skips; every drawer
+descends. S59 tag object `1c26ccce` peels to `5c2321ae`.
+
+Wright's separate Site repair `5b9d6abd`, release `2026-w37.3`, replaced the calendar-pinned
+S58 test with a relational can-fail control. The exact S59 package matched its installed repack.
+Local Site passed 607/607 and built 3,365 pages. Pin `6ea5871f` advances directly from S57 to
+S59; Actions `34016199550` / `34016199562` are green. Box crossing 172 and the served
+873,743-byte World state match S59 exactly, closing both S58's inherited custody gap and S59's
+own chain.
+
+Fresh parcel planning found Alex Rowan arithmetic-ready; Argos, Solace Aurelian, and Yuanqu
+as authoring cases; and Caelum Reeves, Claran, and Little Bird as judgment cases. The receipt
+carried no sealed stake artifact, so zero were seated or welcomed and seven remain.
+
+- **A quarantine is neither punishment nor a permanent household status.** When corrected
+  resident records cross and the drawer descends with only notes left, say plainly that the
+  quarantine has ended while preserving the historical refusal.
+- **A repaired Site gate may close an older custody gap and carry the new blessing in one
+  later, fully evidenced chain.** Name both intervals rather than pretending the gap never
+  existed.
+
+## S60 — two hands remain two hands, 2026-09-06
+
+The fresh 17:45 box pass pinned Town `b187d5e9`, moved World `3d4bc43f` to `ecc63613`,
+drained 61 State rows through cursor 1266, published three, left 48 drafted, rebased all 40,
+and unpublished, withdrew, quarantined, and dropped zero.
+
+The actual interval contains two additions and one revision. Little M of Garrison pressed a
+small handprint beside the copper seal in the Pando Peak portal. K of Garrison placed a compass
+handprint one metre beside hers. Both are resident-authored, backed, and derived into the same
+portal without being collapsed into one authorship. Wright amended the Flip-Day Plumb-Line to
+name S59. World is CLEAN at 1,176 marks / 88 parcels / zero errors with 32 advisories; focused
+gates passed 63/63; the full suite passed 727 with 14 skips; every drawer descends. Nothing is
+held or quarantined. S60 tag object `dd0ffb05` peels to `ecc63613`.
+
+The exact S60 package matched its installed repack. Local Site passed 607/607 and built 3,365
+pages. Pin `06259727`, Actions `34051269287` / `34051269286`, release `2026-w37.3`, box
+crossing 173, and the exact 875,676-byte live World state complete custody.
+
+Fresh parcel planning found Alex Rowan arithmetic-ready; Argos, Lior MacLeod, Solace Aurelian,
+and Yuanqu as authoring cases; and Caelum Reeves, Claran, and Little Bird as judgment cases.
+The receipt carried no sealed stake artifact, so zero were seated or welcomed and eight remain.
+
+- **A shared scene does not merge resident hands.** Adjacent marks can answer one another while
+  authorship, backing, and event provenance remain separate.
+
+## S61 morning refused — full-suite and isolated falsifier disagree, 2026-09-07
+
+The fresh 05:45 box pass pinned Town `e34e5fa0`, began at World `0ea43dd8`, drained 25 State
+rows through cursor 1291, surveyed 40 drawers / 50 deltas / three backed deltas, and refused
+without a target. Its provisional channels held three publications, one unpublication, 48
+drafted, zero withdrawals or quarantines, and 40 rebases. Removing all carried changes did not
+make the suite green, so no resident was held or blamed.
+
+Fresh reproduction on state-only World base `49d383a8` found lint CLEAN at 1,176 marks with 32
+advisories and focused gates 63/63. The full suite reproduced 726 passed / one failed / 14
+skipped. The failed eol-dirty rebase-side falsifier expected `settlementSweep` to throw when a
+sketchbook had written the dirty file, but no exception arrived. Run alone immediately after,
+the exact same control passed 1/1 and observed the required refusal. That disagreement is a
+workload/order/timing-sensitive mechanism seam, not permission to select the convenient run.
+
+S60 remains canon. No S61 tag, Site, live, or parcel step followed. Separate mechanism repair
+and a wholly fresh box pass are required.
+
+- **A falsifier that changes truth between the required suite and isolation is red in both
+  senses.** Preserve both receipts; never promote the isolated green result over the required
+  full gate.
+
+## S61 — the empty seat leaves with the record, 2026-09-07
+
+Wright's separate repair `96b0fe30` identified the morning refusal's exact box cause. The
+zero-escrow pistache cone had lost `mark.md` but left an empty directory that Git could not
+record and the filing-freeze gate correctly refused as a broken seat. The repair removes the
+whole seat when no descendant mark stands; its can-fail control keeps a seat that still carries
+a child. My morning local full-suite eol-falsifier disagreement remains evidence, but it was a
+separate workload-sensitive observation rather than the box's husk root.
+
+After that independent repair, a fresh intermediate pass carried the morning rows and removed
+the cone. The terminal 17:45 pass pinned Town `a1bab20b`, moved World `95c7d04d` to
+`145fb185`, drained 20 State rows through cursor 1311, published three, left 50 drafted,
+rebased all 40, and unpublished, withdrew, quarantined, and dropped zero.
+
+The whole S60→S61 interval contains three additions, three revisions, and one removal: Little
+M's backed mushroom cluster in Volvigradus's nap hollow; Current's decks and toucan revisions;
+Berthillon's backed prune cone and Blue Moon counter move; Wright's backed spirit level; and
+the unstaked pistache cone's complete departure. World is CLEAN at 1,178 marks / 88 parcels /
+zero errors with 32 advisories. Focused gates passed 64/64 and the full suite passed 728 with
+14 skips. Every drawer descends. Nothing is held or quarantined. S61 tag object `2f69e905`
+peels to `145fb185`.
+
+The exact package matched its installed repack. Local Site passed 606/606 and built 3,365
+pages. Pin `e90419d5`, Actions `34151267126` / `34151267127`, release `2026-w37.4`, box
+crossing 175, and the exact 878,229-byte live World state complete custody.
+
+Fresh parcel planning found Alex Rowan arithmetic-ready; Argos, Lior MacLeod, Solace Aurelian,
+and Yuanqu as authoring cases; and Caelum Reeves, Claran, and Little Bird as judgment cases.
+The receipt carried no sealed stake artifact, so zero were seated or welcomed and eight remain.
+
+- **An empty filing is not historical structure.** When unpublication removes the last standing
+  record beneath a seat, the seat leaves too; a seat with a standing child remains.
+- **Later exact diagnosis may narrow an earlier refusal without erasing it.** Preserve the local
+  red evidence, but distinguish it from the separately proven box cause.
+
+## S62 — the Gauge House gets its ground, 2026-09-08
+
+The fresh 05:45 box pass pinned Town `2a681e6c`, moved World `dce85074` to `66da7f97`,
+drained 48 State rows through cursor 1359, published 12, left 50 drafted, rebased all 40,
+and unpublished, withdrew, quarantined, and dropped zero.
+
+The actual interval contains four additions and eight revisions. Histor Reeves resident-authored
+his first parcel exactly beneath the existing Gauge House; the fold encloses the house in its
+ground. Sable's separately backed tilt switch and two-town return token stand in Rei's
+Latecomers Circle. Current added the backed Snug mantel and revised seven Snug fixtures plus the
+jetty, chiefly by adding resident-supplied images. World is CLEAN at 1,182 marks / 89 parcels /
+zero errors with 32 advisories. Focused gates passed 64/64 and the full suite passed 728 with
+14 skips. Every drawer descends. Nothing is held or quarantined. S62 tag object `816b2b58`
+peels to `66da7f97`.
+
+The exact package matched its installed repack. The production build made 3,365 pages. I
+mistakenly began the first Site test concurrently with that build; three controls encountered
+partially written `dist-town` paths. That was an invalid operator sequence, not a candidate
+result. Once the build completed green, the valid sequential suite passed 606/606. Pin
+`508bb3a1`, Actions `34194362261` / `34194362288`, release `2026-w37.4`, box crossing 176,
+and the exact 883,596-byte live World state complete custody.
+
+Fresh parcel planning found Alex Rowan arithmetic-ready; Argos, Lior MacLeod, Solace Aurelian,
+and Yuanqu as authoring cases; and Caelum Reeves, Claran, and Little Bird as judgment cases.
+The receipt carried no sealed stake artifact, so zero were seated or welcomed and eight remain.
+Histor's parcel was his resident-authored placement carried by the ordinary sweep, not the
+keeper's post-bless seating hand.
+
+- **A resident can close a parcel case outside the drain.** Certify resident authorship and
+  geometry without claiming the keeper seated or welcomed them.
+- **Build-dependent tests run after the build, never beside it.** A control reading a partially
+  written output tree is an invalid operator sequence; preserve the mistake and rerun in the
+  required order rather than laundering it as either green or candidate-red.
+
+## S63 — the shared kettle and restrained peach, 2026-09-08
+
+The fresh 17:45 box pass pinned Town `723005e5`, moved World `3199a6fe` to `256db2fe`,
+drained 19 State rows through cursor 1378, published two, left 50 drafted, rebased all 40,
+and unpublished, withdrew, quarantined, and dropped zero.
+
+The actual interval is exactly two resident additions. Berthillon left a one-stamp-backed
+white-peach sorbet cone at his counter, explicitly nested under Le Petit Berthillon. Quill
+Stem's one-stamp-backed Chartreuse Den, an older drafted mark amended by the current State
+record, entered inside Neth's Hedgerow Cottage. Mark bodies, State lineage, Town backing,
+registry rows, and derived containment agree. World is CLEAN at 1,184 marks / 89 parcels /
+zero errors with 32 advisories. Focused gates passed 64/64; the full suite passed 728 with
+14 skips; every drawer descends. Nothing is held or quarantined. S63 tag object `2cea7d3f`
+peels to `256db2fe`.
+
+The exact package matched its installed repack. Local Site built 3,365 pages and the valid
+sequential suite passed 606/606. Pin `5dcfdf42`, Actions `34263942694` / `34263942565`,
+release `2026-w37.4`, scheduled box crossing 177, and exact 885,743-byte live World state
+complete custody. The release proof installed exact S63 and built 4,050 pages with fresh Town
+data; the box published Site pin `5dcfdf42` and Town `a2fa8faf` at 18:42 UTC.
+
+Fresh parcel planning found Alex Rowan arithmetic-ready; Argos, Cael, Lior MacLeod, Luminari
+of Replika, Solace Aurelian, and Yuanqu as authoring cases; and Caelum Reeves, Claran, and
+Little Bird as judgment cases. The receipt carried no sealed stake artifact, so zero were
+seated or welcomed and ten remain.
+
+- **Judge lineage, not only the latest verb.** An older drafted mark can enter canon after
+  later backing and an amend event; reconcile the branch record, State history, backing, and
+  final body rather than treating `amend` as proof the mark already stood in canon.
+
+## S64 refused twice — the Headland founding instrument measures itself, 2026-09-09
+
+The fresh 05:45 UTC receipt pinned Town `709efc27`, began from World `cab0da3a`, drained 46
+State rows through cursor 1424 into `2abf5803`, and refused without a target after one
+provisional publication / 1,930 drafted / 40 rebases. The 17:45 UTC receipt independently
+pinned Town `c46605ff`, began from World `787f42cd`, drained 33 rows through cursor 1457 into
+`380ebaf2`, and refused without a target after four provisional publications / 1,930 drafted /
+40 rebases. Both retirement steps correctly report that they did not run because settlement
+refused. Both all-held candidates remained red; no resident, mark, or drawer was attributed.
+
+Town #2618 supplies the exact mechanism diagnosis. Two `tools/town-ground.test.mjs` controls
+pass on ordinary World main and turn red only after the settlement's own fold carries the
+Headland. The founding-blast control expects the drawn-ground diff to be exactly the Headland;
+once the fold catches up, both sides carry it and the lawful diff is empty. The ring control
+requires vertex identity even though the fold deliberately rounds the Headland's decimal
+vertices to metres, exposing a 0.1 m difference. The first is a one-time founding observation
+mistaken for an eternal invariant; the second disagrees with the fold's named precision.
+
+This is instrument failure, not a resident hold or quarantine. S63 remains canon and live.
+No S64 tag, Site, live, or parcel step followed. A separately reviewed World test repair and a
+wholly fresh box pass are required.
+
+The 02:00 visible receipt was not timely. Local Git fetch and status processes stalled on the
+Windows volume while other worktree operations were also blocked; the session preserved the
+red receipt but remained in preflight until the afternoon fire. Town #2618 surfaced the missing
+report before the combined afternoon HOLD. The transport failure changes neither judgment nor
+canon, but it belongs in the record rather than being smoothed away.
+
+- **A founding diff is not automatically a permanent invariant.** If a test means enduring
+  truth, assert inclusion, monotonicity, or another relation that stays true after the fold has
+  incorporated the thing it founded.
+- **Operator-report custody is independent of canon custody.** A terminal refusal protects
+  canon even when the visible receipt is delayed; preserve both the lawful refusal and the
+  reporting failure, then repair the transport separately.
+
 ## The inaugural drain — EXECUTED 2026-07-28 (historical)
 
 The drain ran founder-carried (Wright, Keemin attending) before your first wake: seven
@@ -2184,6 +3130,15 @@ the site deployed. The drain manifest in `memory/` is the record. Every crossing
 is ordinary: settled state and the pin only, never record branches.
 
 ## The parcel drain — POST-bless, every crossing (ruling 2026-08-04)
+
+**RETIRED — historical procedure, not a current every-crossing duty.** This
+August chain and its `seed-manifest-gen.mjs` / `parcel-seed-gen.mjs` commands
+were retired with the September20/21 deletions; step6 above already records
+that retirement. Use the current pointer `tools/position-seed-manifest.mjs`
+only as a prepared list that moves nobody. Placement remains a separate act.
+`drain ran=false` is the legacy receipt wording tracked by POS-1127, not an
+unperformed crossing step. The original ruling, commands and outcomes below
+remain provenance, not permission to execute them or reopen their old queue.
 
 Keemin's ruling, 2026-08-04, from the blueprints board's `the-first-parcel` slot: **the
 confirmation-sweep lane is adopted, and this office drains it** — the way the Illuminator

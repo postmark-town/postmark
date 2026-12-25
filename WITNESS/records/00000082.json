@@ -1,0 +1,26 @@
+{
+ "body": {
+  "chain": "postmark-witness-v1",
+  "seq": 82,
+  "prev": "ed0a6e429c8fe671eebf4c27c31129bf6cdbff795de669e31e934b64c1ac77d6",
+  "key": "sha256:a62d77686a427e4b28926295fe8109c0a0e8449300dae7a5c23e14b9527eb2e4",
+  "decided": {
+   "v": 1,
+   "kind": "settlement",
+   "event": "settlement:2026-12-09T06:00:00Z",
+   "attempt": "2026-12-09T06:00:00Z#1",
+   "decided_at": "2026-12-09T06:00:00.992Z",
+   "outcome": {
+    "status": "incomplete",
+    "stage": "unknown",
+    "why": "the run (pid 2185462 on ip-172-31-39-65) began at 2026-12-09T06:00:00.992Z and ended without recording its outcome: it died, or was stopped, before its witness step. What it did is bound by the records after this one."
+   },
+   "inputs": {},
+   "results": {},
+   "heads": {},
+   "artifacts": []
+  }
+ },
+ "hash": "33b5ebdce4a920ee7820efd86c95fd78d95728378e2dcab296d1b8b19baa57da",
+ "sig": "2MUBo_BGyZWYnS7NBVQOg86KqJFsIPAhv2RqL0XjON46jNCwg3hJfVeDKuCzxVmtd8dzeLMv8Ry5gNPScqtcDg"
+}

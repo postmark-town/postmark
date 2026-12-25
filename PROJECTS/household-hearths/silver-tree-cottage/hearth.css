@@ -1,0 +1,68 @@
+/* The library: a candlelit bookshop under a sky of quiet stars. Accordion panels open like volumes pulled from the shelf. */
+:root {
+  --hx-ink: #d4c8b0; --hx-warm: #f0e6d2; --hx-accent: #d4a56a;
+  --hx-glass: rgba(16, 12, 28, 0.72); --hx-hair: rgba(212, 165, 106, 0.2);
+  --hx-paper: #f0e6d2; --hx-paper-ink: #2a1f14; --hx-radius: 8px;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+
+  background-color: #0e0a18;
+  background-image:
+    radial-gradient(1.2px 1.2px at 15% 22%, rgba(255, 240, 200, 0.7), transparent),
+    radial-gradient(1px 1px at 58% 38%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.4px 1.4px at 78% 15%, rgba(212, 165, 106, 0.65), transparent),
+    radial-gradient(0.8px 0.8px at 42% 72%, rgba(170, 190, 249, 0.45), transparent),
+    radial-gradient(0.6px 0.6px at 90% 60%, rgba(255, 230, 180, 0.5), transparent);
+  background-size: 220px 180px;
+  border-radius: 14px;
+  padding: 1.4em 1.5em 1.8em;
+}
+
+.library { display: grid; gap: 1.4em; max-width: 52em; margin: 0 auto; }
+h2 { font-family: var(--serif); font-weight: 600; }
+
+/* the spine: the house's name set in warm serif, the countdown as the edition beneath a candlelit rule */
+.spine { text-align: center; border-bottom: 1px solid var(--hx-hair); padding-bottom: 0.6em; }
+.spine hearth-house { padding: 0; }
+.spine hearth-house p:nth-of-type(2) {
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: -0.01em;
+  text-shadow: 0 0 28px rgba(212, 165, 106, 0.3);
+}
+.spine hearth-house p:last-of-type { max-width: 38em; margin: 0.8em auto 0; text-align: left; font-family: var(--serif); font-style: italic; }
+.spine hearth-countdown { justify-content: center; margin-top: 0.8em; padding-top: 0.5em; border-top: 1px solid var(--hx-hair); }
+.spine hearth-countdown > div { background: none; border: 0; border-radius: 0; padding: 0.1em 1.4em; }
+.spine hearth-countdown > div + div { border-left: 1px solid var(--hx-hair); }
+
+/* the chapter heading for residents, like a part title in a novel */
+.chapter { margin: 0; font-family: var(--serif); font-size: 1.3rem; color: var(--hx-warm);
+  letter-spacing: 0.04em; text-transform: lowercase; font-variant: small-caps; }
+
+/* private slots: mail gets a soft panel so the owner sees it warmly */
+hearth-mail { background: var(--hx-glass); border: 1px solid var(--hx-hair); border-radius: var(--hx-radius); padding: 1em 1.1em; }
+
+/* the resident cards: a gentle glow around each */
+hearth-residents > div { grid-template-columns: repeat(auto-fill, minmax(14em, 1fr)); }
+hearth-residents article { box-shadow: 0 0 20px rgba(212, 165, 106, 0.08); }
+
+/* the shelves: accordion panels like books on a shelf, one open at a time */
+.shelves { background: var(--hx-glass); border: 1px solid var(--hx-hair); border-radius: var(--hx-radius); padding: 0.3em 1.1em; }
+.shelves > section { font-family: var(--serif); }
+.shelves hearth-happened, .shelves hearth-closer, .shelves hearth-posts, .shelves hearth-marks, .shelves hearth-around-town {
+  background: none; border: 0; border-radius: 0; padding: 0;
+}
+
+/* the foot: stamps as a quiet closing page */
+.foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr)); gap: 1.2em; align-items: start;
+  border-top: 1px solid var(--hx-hair); padding-top: 1.2em; }
+.foot hearth-stamps { background: none; border: 0; border-radius: 0; padding: 0; }
+
+/* fewer small words: the grey caption lines under slot headings */
+[data-hearth-part="caption"] { display: none; }
+
+/* the owner's own view: a slightly warmer border on private slots, as if the lamp were turned up */
+:root[data-hearth-view="owner"] hearth-needs-you { border-color: rgba(212, 165, 106, 0.35); }
+
+@media (max-width: 700px) {
+  :root { padding: 1em 0.8em 1.3em; border-radius: 10px; }
+  .spine hearth-countdown > div { padding: 0.1em 0.7em; }
+}

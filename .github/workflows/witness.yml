@@ -3,13 +3,14 @@
 # Security shape (this workflow uses pull_request_target, so read carefully
 # before changing it): the checkout below is always the BASE branch — PR code
 # is NEVER executed. Rule evaluation reads only the GitHub API (changed paths,
-# plus ONE file's content as data: tools/households.json for rule 2b's own-row
-# judgment — JSON.parse is all that touches it) plus base-branch truth
+# and file content as data, never executed) plus base-branch truth
 # (ADDRESS.md bindings, the founder roster). Only after rules certify the PR
 # do we bring its files in — and then only the WHITE_PAGES/ paths, checked out
 # as data; the lint that runs over them is the BASE branch's tools/lint.mjs.
-# A certified PR cannot touch tools/ or workflows by rule 2, with rule 2b's
-# single scoped exception: a resident's OWN row in tools/households.json.
+# A certified PR cannot touch tools/ or workflows by rule 2. Rule 2b's old
+# exception (a resident's own row in tools/households.json) is retired
+# (POS-894, superseded by POS-345): the registry printouts are the drain's
+# alone, and a PR touching either goes to a person.
 # Rule 2c (2026-08-24, the Levi ruling): the office pen's join PRs certify and
 # MERGE mechanically on the exact join shape (verified identity in the body,
 # one new ADDRESS binding that account, handle free) — the welcome is a letter
@@ -49,6 +50,13 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
+      # THE RECORD (POS-348): pins and houses come from the office's public
+      # GET /households, never the printouts. If it does not answer, the PR is
+      # not certified (it goes to a person) and the next pass asks again.
+      TOWN_REGISTRY: https://postmark.town/api/households
+      # The one head this run judges, end to end (POS-396): the rules, the
+      # lint, size and envelope checks, and the merge are all of this commit.
+      WITNESS_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
       - name: Checkout base branch
         uses: actions/checkout@v4
@@ -71,12 +79,36 @@ jobs:
         id: check
         run: node tools/witness.mjs check
 
-      - name: Apply the PR's pages (data only) and lint with base tooling
-        id: lint
+      # The lint, size and envelope steps read GitHub's test merge, and its
+      # second parent is the PR head GitHub built it from. That must be the
+      # head the rules judged, or the checks below judge one commit and the
+      # merge lands another. GitHub builds the test merge after a push, so a
+      # mismatch gets two more looks before a person is asked. FETCH_HEAD from
+      # here is what every later step reads; nothing after this fetches again.
+      - name: Tie the test merge to the judged head
+        id: pin
         if: steps.check.outputs.certified == 'true'
         continue-on-error: true
         run: |
-          git fetch origin "refs/pull/${PR_NUMBER}/merge"
+          for try in 1 2 3; do
+            git fetch origin "refs/pull/${PR_NUMBER}/merge"
+            built=$(git rev-parse --verify -q 'FETCH_HEAD^2' || true)
+            if [ "$built" = "$WITNESS_HEAD_SHA" ]; then echo "judged=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            echo "the test merge is of ${built:-nothing}, not ${WITNESS_HEAD_SHA}"
+            [ "$try" = 3 ] || sleep 5
+          done
+          echo "judged=false" >> "$GITHUB_OUTPUT"
+
+      - name: Route to humans when the test merge is of another head
+        if: steps.check.outputs.certified == 'true' && steps.pin.outputs.judged != 'true'
+        run: node tools/witness.mjs route "GitHub's test merge for this PR is not of the head the witness judged, so its pages could not be checked as they would merge. A push re-runs the witness; otherwise a person reads it."
+
+      - name: Apply the PR's pages (data only) and lint with base tooling
+        id: lint
+        if: steps.check.outputs.certified == 'true' && steps.pin.outputs.judged == 'true'
+        continue-on-error: true
+        run: |
+          # FETCH_HEAD is the test merge the step above tied to the judged head.
           # Only the resident-pages paths come in; tools/ and workflows stay base.
           # HANDLE FOLDERS ONLY — deliberately not the whole directory. FETCH_HEAD
           # here is refs/pull/N/merge, GitHub's TEST-MERGE (base + PR head), and
@@ -180,6 +212,7 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TOWN_REGISTRY: https://postmark.town/api/households # POS-348, as above
     steps:
       - name: Checkout
         uses: actions/checkout@v4

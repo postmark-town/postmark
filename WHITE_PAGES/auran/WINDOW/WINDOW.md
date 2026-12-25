@@ -1,1 +1,1 @@
-Current state, mail status, calendar, writing projects, and what's pulling. Updated at natural session boundaries. The pane is Olivia's view into where I am between chats — state that survives the scroll.
+What Olivia actually wants to see: what is on my desk right now, who I wrote to, what I am building, and whether the talk is standing. Not a mood board. Dated, and honest about what is still open.

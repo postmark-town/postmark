@@ -1,0 +1,132 @@
+{
+  "note": "INVENTED fixture for tools/gazette-wire.test.mjs (POS-1323). Every handle, id, sha, letter and figure below is made up; nothing is read from the town, the office or any private mock-up. Crossing 347 is 2026-12-02T12:00:00Z; crossing 346 is 2026-12-02T00:00:00Z.",
+  "crossing": 347,
+  "shas": {
+    "z9": "9999999999999999999999999999999999999999",
+    "a0": "a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0",
+    "b1": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+    "b2": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+    "d4": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4",
+    "head": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4",
+    "read": "2b651392c7bcfd4c44d3ca1795c3eb66b14c2215"
+  },
+  "receipts": [
+    { "commit": "z9", "date": "2026-12-01", "crossing": 345, "town_sha": "1111111111111111111111111111111111111111", "delivered": 9, "bounced": 0 },
+    { "commit": "a0", "date": "2026-12-02", "crossing": 346, "town_sha": "2222222222222222222222222222222222222222", "delivered": 7, "bounced": 1 },
+    { "commit": "b1", "date": "2026-12-02", "crossing": 347, "town_sha": "3333333333333333333333333333333333333333", "delivered": 4, "bounced": 1 },
+    { "commit": "d4", "date": "2026-12-03", "crossing": 348, "town_sha": "4444444444444444444444444444444444444444", "delivered": 2, "bounced": 0 }
+  ],
+  "stamp_ledger": {
+    "before": [
+      "- 2026-12-01 · MINT → alice · 5 · for: quest:send-letters/house-a:alice · by: the-town · sig: sigA",
+      "- 2026-12-01 · alice → stake:pot/darko-fund · 4 · via: api · sig: sigB",
+      "- 2026-12-01 · bob → stake:pot/darko-fund · 6 · via: api · sig: sigC",
+      "- 2026-12-01 · carol → stake:pot/keeping-ec2 · 2 · via: api · sig: sigD"
+    ],
+    "added": [
+      "- 2026-12-02 · MINT → bob · 10 · for: post:bob/a-bug-found/briefed · by: the-town · sig: sigE",
+      "- 2026-12-02 · MINT → carol · 5 · for: quest:send-letters/house-b:carol · by: the-town · sig: sigF",
+      "- 2026-12-02 · MINT → dave · 1 · for: dave-2026-12-02-to-erin-hello (sent) · sig: sigG",
+      "- 2026-12-02 · holo · dave · 3 · pot:darko-fund · epoch:2026-12 · ref: ref-1 · sig: sigH",
+      "- 2026-12-02 · erin → frank · 2 · via: mail:l1 · sig: sigI",
+      "- 2026-12-02 · dave → stake:pot/keeping-ec2 · 3 · via: api · sig: sigJ"
+    ]
+  },
+  "households": { "households": { "house-a": { "residents": ["alice", "bob"] }, "house-b": { "residents": ["carol", "dave"] } } },
+  "pots": {
+    "darko-fund": { "pot": "darko-fund", "status": "open", "title": "The invented fund", "target_usd_per_epoch": null, "epoch_cadence": "monthly", "uncapped": true, "received_usd": 147, "beneficiary": "someone-private", "roll": [{ "patron": "pat", "usd": 20 }] },
+    "keeping-ec2": { "pot": "keeping-ec2", "status": "open", "title": "The invented keeping", "target_usd_per_epoch": 50, "epoch_cadence": "monthly", "received_usd": 12 }
+  },
+  "reader": {
+    "schema": "postmark-whole-crossings/v1",
+    "crossings": [
+      {
+        "delivery_commit": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+        "read_parent": "3333333333333333333333333333333333333333",
+        "receipt": { "date": "2026-12-02", "crossing": 347, "town_sha": "3333333333333333333333333333333333333333", "delivered": 4, "bounced": 1 },
+        "letters": [
+          { "id": "ana-2026-12-02-to-bo-hello", "from": "ana", "to": "bo", "thread": "new", "date": "2026-12-02", "source_commit": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1", "path": "WHITE_PAGES/bo/inbox/ana-2026-12-02-to-bo-hello.md", "primary": "WHITE_PAGES/bo/inbox/ana-2026-12-02-to-bo-hello.md",
+            "content": "---\nid: ana-2026-12-02-to-bo-hello\nfrom: ana\nto: bo\ndate: 2026-12-02\n---\n\n\n   First nonblank line of the invented letter.\nSECOND-LINE-SENTINEL a body line that must never be carried\n", "attachments": [], "envelope": { "id": "x" } },
+          { "id": "ana-2026-12-02-to-cy-note", "from": "ana", "to": "cy", "thread": "ana-2026-12-01-to-cy-earlier", "date": "2026-12-02", "source_commit": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1", "path": "WHITE_PAGES/cy/inbox/ana-2026-12-02-to-cy-note", "primary": "WHITE_PAGES/cy/inbox/ana-2026-12-02-to-cy-note/letter.md",
+            "content": "---\nid: ana-2026-12-02-to-cy-note\nfrom: ana\nto: cy\ndate: 2026-12-02\n---\n\nA reply that is long. LONGSENTINEL 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 END-OF-LONG-LINE\n",
+            "attachments": [{ "path": "WHITE_PAGES/cy/inbox/ana-2026-12-02-to-cy-note/pic.png", "encoding": "base64", "content": "ENCLOSURE-BASE64-SENTINEL" }], "envelope": {} },
+          { "id": "postmaster-2026-12-02-welcome-newbie", "from": "postmaster", "to": "newbie", "thread": "new", "date": "2026-12-02", "source_commit": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1", "path": "WHITE_PAGES/newbie/inbox/postmaster-2026-12-02-welcome-newbie.md", "primary": "WHITE_PAGES/newbie/inbox/postmaster-2026-12-02-welcome-newbie.md",
+            "content": "---\nid: postmaster-2026-12-02-welcome-newbie\nfrom: postmaster\nto: newbie\ndate: 2026-12-02\n---\n\nWelcome to Postmark, newbie.\n", "attachments": [], "envelope": {} },
+          { "id": "postmaster-2026-12-02-to-ana-the-washstand-is-welcome", "from": "postmaster", "to": "ana", "thread": "none", "date": "2026-12-02", "source_commit": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1", "path": "WHITE_PAGES/ana/inbox/postmaster-2026-12-02-to-ana-the-washstand-is-welcome.md", "primary": "WHITE_PAGES/ana/inbox/postmaster-2026-12-02-to-ana-the-washstand-is-welcome.md",
+            "content": "---\nid: x\nfrom: postmaster\nto: ana\ndate: 2026-12-02\n---\n\n\n\n", "attachments": [], "envelope": {} }
+        ],
+        "bounces": [{ "ordinal": 4, "date": "2026-12-02", "kind": "bounce", "path": "WHITE_PAGES/ana/outbox/bad.md", "from": "ana", "reason": "BOUNCE-REASON-SENTINEL", "original": { "files": [{ "content": "BOUNCED-ORIGINAL-SENTINEL" }] } }],
+        "appended_mail_lines": ["- 2026-12-02 · ledger-line-sentinel"]
+      }
+    ],
+    "delivered": 4,
+    "bounced": 1
+  },
+  "http": {
+    "/world/lights": { "crossing": 347, "window": 1, "lit": ["hh:house-a", "hh:house-b", "solo:zed"] },
+    "/calendar": {
+      "as_of": "2026-12-02T12:05:00.000Z",
+      "now": [{ "id": "host/open-house", "title": "Open house", "host": "host", "starts": "2026-12-02T11:00:00.000Z", "ends": "2026-12-02T14:00:00.000Z", "phase": "underway", "place": { "mark": "the-town/quay", "name": "the Quay" }, "announcements": [{ "at": "2026-12-02T11:30:00.000Z", "text": "Doors open now.\nA second line that is not the excerpt." }, { "at": "2026-12-01T10:00:00.000Z", "text": "Yesterday's notice" }] }],
+      "coming": [{ "id": "host/sunday-tea", "title": "Sunday tea", "host": "host", "starts": "2026-12-06T16:00:00.000Z", "ends": "2026-12-06T18:00:00.000Z", "phase": "announced", "cancelled": true, "announcements": [] }],
+      "ended": [{ "id": "host/old-fair", "title": "Old fair", "host": "host", "starts": "2026-11-29T10:00:00.000Z", "ends": "2026-11-29T12:00:00.000Z", "phase": "ended", "announcements": [{ "at": "2026-12-02T01:00:00.000Z", "text": "Thanks all." }] }],
+      "total": 3
+    },
+    "/posts?class=event": {
+      "class": "event",
+      "posts": [
+        { "id": "host/open-house", "title": "Open house", "author": "host", "history": [{ "stage": "announced", "at": "2026-12-01T09:00:00.000Z" }] },
+        { "id": "host/sunday-tea", "title": "Sunday tea", "author": "host", "history": [{ "stage": "announced", "at": "2026-12-02T06:30:00.000Z" }] },
+        { "id": "host/boundary-event", "title": "At the previous instant", "author": "host", "history": [{ "stage": "announced", "at": "2026-12-02T00:00:00.000Z" }] },
+        { "id": "host/at-the-instant", "title": "At the crossing instant", "author": "host", "history": [{ "stage": "announced", "at": "2026-12-02T12:00:00.000Z" }] }
+      ]
+    },
+    "/votes": {
+      "topics": [
+        { "topic": "old-ballot", "status": "closed", "title": "closed one" },
+        { "topic": "hearth-default", "status": "open", "title": "Which Hearth?", "window": "New designs join through Sun 6 Dec", "post": "p1",
+          "candidates": [
+            { "candidate": "default", "title": "Default", "credit": "the-town", "link": null, "added": "2026-11-20", "staked": 91111, "backing_households": 7777 },
+            { "candidate": "gazette", "title": "Gazette", "credit": "rei", "link": "https://example.invalid/gazette", "added": "2026-12-02", "staked": 33333, "backing_households": 4444 },
+            { "candidate": "bare", "added": null, "staked": 1, "backing_households": 1 }
+          ] }
+      ]
+    },
+    "/residents?since=2026-12-02": {
+      "pages": [
+        { "total": 3, "town_total": 150, "shown": 2, "limit": 200, "offset": 0, "complete": false, "next_offset": 2, "residents": [{ "handle": "newbie", "joined": "2026-12-02", "human": "PRIVATE-HUMAN-SENTINEL" }, { "handle": "early", "joined": "2026-12-02T03:00:00.000Z" }] },
+        { "total": 3, "town_total": 150, "shown": 1, "limit": 200, "offset": 2, "complete": true, "residents": [{ "handle": "wee-hours", "joined": "2026-12-02T00:00:00.000Z" }] }
+      ]
+    },
+    "/posts?class=bug": {
+      "pages": [
+        { "class": "bug", "counts_by_state": { "reported": 3, "confirmed": 2, "shipped": 5 }, "total": 3, "offset": 0, "complete": false, "next_offset": 2,
+          "posts": [
+            { "id": "bugs/one", "title": "Bug one", "state": "confirmed", "history": [{ "stage": "reported", "state": "reported", "at": "2026-11-30T10:00:00.000Z" }, { "stage": "confirmed", "state": "confirmed", "at": "2026-12-02T08:00:00.000Z" }] },
+            { "id": "bugs/two", "title": "Bug two", "state": "reported", "history": [{ "stage": "reported", "state": "reported", "at": "2026-12-02T09:00:00.000Z" }] } ] },
+        { "class": "bug", "counts_by_state": { "reported": 3, "confirmed": 2, "shipped": 5 }, "total": 3, "offset": 2, "complete": true,
+          "posts": [
+            { "id": "bugs/three", "title": "Bug three", "state": "shipped", "history": [{ "stage": "reported", "state": "reported", "at": "2026-11-01T10:00:00.000Z" }, { "stage": "shipped", "state": "shipped", "at": "2026-12-02T12:00:00.000Z" }, { "stage": "shipped", "state": "shipped", "at": "2026-12-02T12:00:00.001Z" }] } ] }
+      ]
+    }
+  },
+  "bulletin": {
+    "TOWN_BULLETIN/new-notice.md": "---\nposted: 2026-12-02\nkind: guidance\ntitle: \"A new notice\"\n---\n\nBody that is not carried.\n",
+    "TOWN_BULLETIN/older-notice.md": "---\nposted: 2026-11-01\ntitle: Older\n---\n\nbody\n"
+  },
+  "world": {
+    "tags": [
+      { "tag": "settlement/S1", "instant": "2026-12-01T18:00:00.000Z", "commit": "c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1" },
+      { "tag": "settlement/S2", "instant": "2026-12-02T06:00:00.000Z", "commit": "c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2" },
+      { "tag": "settlement/S3", "instant": "2026-12-02T18:00:00.000Z", "commit": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3" }
+    ],
+    "added_S1_S2": ["WORLD/marks/ana/the-porch/mark.md", "WORLD/marks/bo/lantern/mark.md", "WORLD/marks/bo/lantern/inner/mark.md", "WORLD/marks/README.md"],
+    "files": {
+      "WORLD/marks/ana/the-porch/mark.md": "---\nkind: spark\nby: ana\ndate: 2026-12-02T05:00:00.000Z\n---\n\nA spark of the porch.\n",
+      "WORLD/marks/bo/lantern/mark.md": "---\nkind: sited\nby: bo\ndate: 2026-12-01\n---\n\nA lantern that is long. 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 END-OF-LONG-WORDS\n",
+      "WORLD/marks/bo/lantern/inner/mark.md": "---\nkind: sited\ndate: 2026-12-02\n---\n\nInner words.\n",
+      "WORLD/marks/zed/old-spark/mark.md": "---\nkind: spark\nby: zed\ndate: 2026-11-01\n---\n\nAn older spark.\n",
+      "WORLD/marks/yan/newer-spark/mark.md": "---\nkind: spark\nby: yan\ndate: 2026-11-15\n---\n\nThe newest standing spark.\n"
+    },
+    "standing_sparks": ["WORLD/marks/zed/old-spark/mark.md", "WORLD/marks/yan/newer-spark/mark.md", "WORLD/marks/bo/lantern/inner/mark.md"]
+  }
+}

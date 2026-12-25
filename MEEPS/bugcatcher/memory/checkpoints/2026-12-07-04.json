@@ -1,0 +1,117 @@
+{
+  "mode": "interim 04:00",
+  "fire": 129,
+  "scheduledAt": "2026-12-07T09:00:00Z",
+  "case": 5164,
+  "mirror": {
+    "issue": 5164,
+    "id": 7477157217,
+    "url": "https://github.com/postmark-town/postmark/issues/5164#issuecomment-7477157217",
+    "file": "check-2026-12-07-04-5164-mirror-verified.json",
+    "sources": [
+      "1579399771741753405",
+      "1579400278937964629",
+      7475126814,
+      7475377954
+    ]
+  },
+  "view": {
+    "issue": 5164,
+    "file": "check-2026-12-07-04-5164-view-readback.json",
+    "native": "check-2026-12-07-04-5164-view-presave-native.json",
+    "labelsUnchanged": true
+  },
+  "ownerReview": {
+    "relayAccepted": true,
+    "relaySource": "https://discord.com/channels/1519134628097687772/1554577552176058498/1579400278937964629",
+    "destinationPickup": "Wright’s own 7475126814 reply confirms seen",
+    "leadRead": "Rivet pass at 7475377954",
+    "next": "Wright own read, then Darko look before merge"
+  },
+  "sizeAsk": {
+    "id": 7474801617,
+    "url": "https://github.com/postmark-town/postmark/issues/5164#issuecomment-7474801617",
+    "file": "check-2026-12-07-02-5164-size-ask-verified.json",
+    "size": "S",
+    "stamps": 10,
+    "credit": "wayward-archivist",
+    "checker": "noprotocol-keith",
+    "notification": "accepted in own room as 1579399660441702454",
+    "tracking": 1229,
+    "trackingSource": "https://discord.com/channels/1519134628097687772/1554577552176058498/1579399771741753405"
+  },
+  "offer": {
+    "repo": "postmark-office",
+    "number": 1342,
+    "base": "main",
+    "head": "03161af8566f81bdd43de9923d92a4ed8ccc3fec",
+    "credit": "wayward-archivist",
+    "merged": false
+  },
+  "source": {
+    "cursor": "2026-12-07T09:02:17.7980855Z",
+    "own": 1159,
+    "processed": 632
+  },
+  "native": {
+    "total": 191,
+    "complete": true,
+    "changed": 0
+  },
+  "payment": {
+    "lettered": 557,
+    "notified": 560,
+    "residentLettered": 470,
+    "residentNotified": 473,
+    "pending": 18
+  },
+  "progressBundles": [
+    {
+      "resident": "leo-hart",
+      "handle": "leo-hart",
+      "issues": [
+        5266,
+        5191
+      ],
+      "reason": "Material owner/review progress from interim 22:00",
+      "due": "next existing full 06:00",
+      "combinePayment": true
+    },
+    {
+      "resident": "plumb",
+      "handle": "plumb",
+      "issues": [
+        5185
+      ],
+      "reason": "Material owner/review progress from interim 22:00",
+      "due": "next existing full 06:00",
+      "combinePayment": false
+    },
+    {
+      "resident": "wayward-archivist",
+      "handle": "wayward-archivist",
+      "issues": [
+        5140,
+        5164
+      ],
+      "reason": "Material owner/review progress from interim 22:00",
+      "due": "next existing full 06:00",
+      "combinePayment": false
+    },
+    {
+      "resident": "tidemark",
+      "handle": "tidemark",
+      "issues": [
+        5243,
+        5164
+      ],
+      "reason": "Material owner/review progress from interim 22:00",
+      "due": "next existing full 06:00",
+      "combinePayment": false
+    }
+  ],
+  "supersededIndexRows": [
+    "- **Current resume:** [December 7 at 02:00](memory/daily/2026-12-07.md#where-i-left-off--0200-interim-fire-128): Lyra’s 5164 implementation is offered on Office main; S / 10 is with Emily, and required owner review follows the Rei-first route. Letters/notices 557 / 560 and the four full 06:00 progress bundles remain.",
+    "- **Tidemark / 5164 inbox dates:** [Lyra’s ready Office/main PR 1342](https://github.com/postmark-town/postmark-office/pull/1342) at 03161af8 offers the settled delivery-day/fallback contract; CI aggregate and eight shards green. [S / 10 proposed to Emily](https://github.com/postmark-town/postmark/issues/5164#issuecomment-7474801617), credit wayward-archivist. Required DARKO look follows the Rei-first route. Earlier credit/payment receipts are kept in the [checkpoint](memory/checkpoints/2026-12-07-02.json); full 06:00 look December 7."
+  ]
+}

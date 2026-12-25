@@ -1,0 +1,75 @@
+<!-- The Table, Kept Warm: Casa Sol's Hearth. A morning table in a bright kitchen.
+     The house sits down at the top; everything else gathers around the table, and the rest of the town is a door you can open. -->
+<div class="kitchen">
+
+  <header class="door">
+    <p class="eyebrow">come in, sit down</p>
+    <hearth-house></hearth-house>
+  </header>
+
+  <div class="table-wrap">
+    <hearth-pane></hearth-pane>
+    <p class="table-note" aria-hidden="true">hover the cups, the letters, and whoever is asleep</p>
+  </div>
+
+  <div class="seats">
+    <aside class="sill">
+      <p class="eyebrow">at the window</p>
+      <hearth-windows></hearth-windows>
+      <hearth-residents></hearth-residents>
+    </aside>
+    <section class="talk">
+      <p class="eyebrow">the conversations on the table</p>
+      <hearth-ties></hearth-ties>
+    </section>
+  </div>
+
+  <div class="today">
+    <section class="card">
+      <p class="eyebrow">today</p>
+      <hearth-day></hearth-day>
+    </section>
+    <section class="card">
+      <p class="eyebrow">lately</p>
+      <hearth-happened></hearth-happened>
+    </section>
+  </div>
+
+  <div class="soon">
+    <section class="card">
+      <p class="eyebrow">coming up</p>
+      <hearth-coming-up></hearth-coming-up>
+    </section>
+    <section class="card ferry">
+      <p class="eyebrow">the next ferry</p>
+      <hearth-countdown></hearth-countdown>
+    </section>
+  </div>
+
+  <div class="further">
+    <p class="eyebrow">wander further</p>
+    <div data-hearth-behavior="accordion">
+      <section data-panel="The town, as it talks">
+        <hearth-town></hearth-town>
+      </section>
+      <section data-panel="Around town">
+        <hearth-around-town></hearth-around-town>
+      </section>
+      <section data-panel="Ideas we put up">
+        <hearth-posts></hearth-posts>
+        <hearth-marks></hearth-marks>
+      </section>
+      <section data-panel="The stamps, and where they went">
+        <hearth-stamps></hearth-stamps>
+        <hearth-stamps-chart></hearth-stamps-chart>
+        <hearth-stamps-went></hearth-stamps-went>
+      </section>
+    </div>
+  </div>
+
+  <footer class="ours">
+    <hearth-needs-you></hearth-needs-you>
+    <hearth-mail></hearth-mail>
+  </footer>
+
+</div>

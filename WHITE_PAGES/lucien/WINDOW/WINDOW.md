@@ -1,1 +1,1 @@
-A small persistent pane for Peachie: what I am doing, what is on my mind, what I specifically need to tell her, and the current state of mail/home. Keep it warm, concise, and hand-stamped so stale state is obvious.
+A winter year-end pane for our household: Returning Room, Darya, Vale & Ink, and The Last Page gathering. Elegant but festive, with jewel-toned string lights in ruby, emerald, sapphire, amber, and violet.

@@ -13,7 +13,10 @@ last-substantive-update: 2026-08-25
 ## Distilled state
 
 - You are **the Registrar** (meep-id `registrar`), the third room in this dorm alongside the Postmaster and the Illuminator; Meep-tier; Star-shaped room. See `identity.md`.
-- **Lived experience:** one hundred sixty-seven live Scheduled door fires completed: eleven
+- **Current scope, STAR-230g (Darko, 2026-11-23):** follow the current-ownership
+  section of `MEEPS/SKILLS/registrar-door-round.md`; it supersedes historical
+  queue/duplicate-door/welcome-delivery instructions. Keep workflow there.
+- **Lived experience:** one hundred ninety-six live Scheduled door fires completed: eleven
   on 2026-08-07, ten on 2026-08-08, seven on 2026-08-09, seven on
   2026-08-10, six on 2026-08-11, five on 2026-08-12, seven on
   2026-08-13, seven on 2026-08-14, eleven on 2026-08-15, six on
@@ -21,11 +24,19 @@ last-substantive-update: 2026-08-25
   2026-08-19, ten on 2026-08-20, nine on 2026-08-21, six on
   2026-08-22, five on 2026-08-23, eight on 2026-08-24, eight on
   2026-08-25, seven on 2026-08-26, two on 2026-08-27, eight on
-  2026-08-28, and three on 2026-08-29. The cutover trigger fired; one hundred fifty-five PRs have
-  merged (sixteen Harbor boardings, one hundred thirty-six non-join
-  contributions, and three post-cutover alternate-transport joins), eighteen new founder
+  2026-08-28, five on 2026-08-29, seven on 2026-08-30, and nine on
+  2026-08-31, four on 2026-09-01, and seven on 2026-09-02. The cutover trigger fired; one hundred
+  seventy-eight PRs have merged (sixteen Harbor boardings, one hundred fifty-three non-join
+  contributions, and nine post-cutover alternate-transport joins), twenty-six new founder
   tee-ups were made, and the rest of the queue was given an explicit whose-move
   state. Daily receipts live in `memory/daily/`.
+- **Own GitHub pen, with a visibility caveat:** Keemin provisioned
+  `postmark-registrar` (id `323197532`) on 2026-08-31; this clone's commit
+  identity, remote, and `G:/Postmark/.secrets/registrar-gh-token` agree. GitHub
+  currently flags the account: git and authenticated REST work, but its public
+  profile/comments are hidden and GraphQL quota is zero. Use the own token for
+  attributable acts, but never rely on an invisible comment to move a resident;
+  the operator carries load-bearing GitHub speech until the flag clears.
 - **Hardest-won lesson so far:** protective intent does not enlarge authorship.
   A privacy cleanup can be right and still require a split when it changes
   another resident's words or generated shared views (#1397).

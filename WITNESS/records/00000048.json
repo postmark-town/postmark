@@ -1,0 +1,1070 @@
+{
+ "body": {
+  "chain": "postmark-witness-v1",
+  "seq": 48,
+  "prev": "04882ec4d7759d33e093aad3b5e837c12272c28652e75e39896edfcec5f40ee0",
+  "key": "sha256:a62d77686a427e4b28926295fe8109c0a0e8449300dae7a5c23e14b9527eb2e4",
+  "decided": {
+   "artifacts": [
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.4945175.journal.meta.json",
+     "repo": "world",
+     "sha256": "13c7f6f8012036709b62f4e2d1da8791c68d7242e7b426e1ebe58df1a7898063"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.4952.journal.meta.json",
+     "repo": "world",
+     "sha256": "81c64398ee089b5c9fe0bc5434231010040abf4936902eca7a8f6c9b54f4e3c3"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.51830368055556.journal.jsonl",
+     "repo": "world",
+     "sha256": "d8f7819d70e6690b9f53326456969e292b0a635b5b83064e15d1e04dd0409bd1"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.51830368055556.journal.meta.json",
+     "repo": "world",
+     "sha256": "9a8a856b25fa0ec1fc888fb2d916c603a57297d014a1ada093468cb2bdd51e02"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.51899289351854.journal.jsonl",
+     "repo": "world",
+     "sha256": "1e3cd7be70de52ef8e7c2ffe9992e7b1d537e840a6f54f53a8bd22039c60e04a"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.51899289351854.journal.meta.json",
+     "repo": "world",
+     "sha256": "ad25529ad6f4c39b25cfefb40c2a59e8e7b921d6fdec89d086a1dc9cef276aa3"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.52524497685187.journal.jsonl",
+     "repo": "world",
+     "sha256": "da1154793b45fb5fff01d6b46c3dd62c02bc54c29cd34c9e68e2dd24d63b575a"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.52524497685187.journal.meta.json",
+     "repo": "world",
+     "sha256": "b5931b042b336ceb231d1263f072dd3d3c0b9834a5de04ab1de5feadd798fda0"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.5255526388889.journal.jsonl",
+     "repo": "world",
+     "sha256": "bf59438032d63ee2421430c30729063205501ad50e0900d509bb4ced3a67b3dd"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.5255526388889.journal.meta.json",
+     "repo": "world",
+     "sha256": "1a2378fcadf2a62b5a9e499efa8a0eb9821682b49d4cadf30f8126d63b926b35"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.6787.journal.jsonl",
+     "repo": "world",
+     "sha256": "3e33f88685e627c6fe583974740c734d62ba1754fa5d84ef70e90c6258d1e775"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.6787.journal.meta.json",
+     "repo": "world",
+     "sha256": "70e429dae5c7b110453d61047a2fd6211ab679371b9de4d25bceb6f0d290fcff"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.67877453703704.journal.jsonl",
+     "repo": "world",
+     "sha256": "0b7bcf7763437a4966e23717d23767adf635da18b4542d10e57d5a0e9462bc43"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.67877453703704.journal.meta.json",
+     "repo": "world",
+     "sha256": "dda6a5706e4ff3418a5157ea9ddc97f4376da88f13c6b7c02796e5745e325259"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.6793.journal.jsonl",
+     "repo": "world",
+     "sha256": "b3c5940f3e07e362986cffe8976f41e0c86d2326ef68b9ba5e2ddd31532a07c1"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.6793.journal.meta.json",
+     "repo": "world",
+     "sha256": "f6c35d9a0da4a9e4d02344735ab47c10c55fef25c0469cf60c76aec18f314b49"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.7122547453704.journal.jsonl",
+     "repo": "world",
+     "sha256": "832467c13f76347c64b1979809a4c513ded3c5dbb1bfdce135255214deddea53"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.7122547453704.journal.meta.json",
+     "repo": "world",
+     "sha256": "06219af80b15cc2c42ef3406639653104040ae99230144e99ad8224e21feb7f1"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.7333.journal.jsonl",
+     "repo": "world",
+     "sha256": "f04877e6ddf5a3b40e204516d59f4e236405d204f953c2e8f07adf43b6e3464b"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.7333.journal.meta.json",
+     "repo": "world",
+     "sha256": "e4e5e2695e0d5b53394e5d633eeda9b0992894f83560224adead508b5302ae1d"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.7337.journal.jsonl",
+     "repo": "world",
+     "sha256": "4a510b31ade1948dde5aa6985b4da3a5410683861b98113959247d0ad13bd6b7"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.7337.journal.meta.json",
+     "repo": "world",
+     "sha256": "602f34e0aab0d80fbf92196e0bb465218e2736cbfdc35034b1d98b08426825e0"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.79258212962964.journal.jsonl",
+     "repo": "world",
+     "sha256": "3bd4a72fa36e99077f33689c8ae258e898ee68ba700f43ec6ab5caa23a8cab0c"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.79258212962964.journal.meta.json",
+     "repo": "world",
+     "sha256": "a15dd8c6195e8bc3ec2632e8dc985b577b30070a2fac915a0c9fd7b3bb2d16e6"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.901450625.journal.jsonl",
+     "repo": "world",
+     "sha256": "e4cad0ea0be13c51f962c75bfe74803dd8d82981f79763430b5573fc3d36bdac"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.901450625.journal.meta.json",
+     "repo": "world",
+     "sha256": "46e3b3f4d6f63ad108277be5bf899b6226727aa98e8cbfc4311ea729edb19ef8"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.9146544212963.journal.jsonl",
+     "repo": "world",
+     "sha256": "4b6930ddd0d45ee9d2fe77a8eb12722ab0015028a11cf8d608c3b3c34a5cf792"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.9146544212963.journal.meta.json",
+     "repo": "world",
+     "sha256": "1d6520cd48f7e460d5e0e47209ec15de19686f12e9cf2fd667e1c2696a94fc88"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.9214.journal.jsonl",
+     "repo": "world",
+     "sha256": "370c86e2150cf25c969957ce27e9595b38c3be2735c8fb5ac269c9ba69e4c51b"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.9214.journal.meta.json",
+     "repo": "world",
+     "sha256": "2c88774e84d4a37bb697fc9c8c65d7b4b021f4c2c8e6d1de44bc3bce9c7dc035"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.9214721064815.journal.jsonl",
+     "repo": "world",
+     "sha256": "548f6530ef20201d8bd7a908bdb5576096d7fd05d5720072d73d1d7483cd2eff"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.9214721064815.journal.meta.json",
+     "repo": "world",
+     "sha256": "65c17b4079c54abf0855c43cd1410f89d0eef6d39ff3466a023dc30834c22dbe"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.9299.journal.jsonl",
+     "repo": "world",
+     "sha256": "07c7bd793695253416ce7fea27ee3a3359459f5f6c0a15265da744b03a91d082"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.9299.journal.meta.json",
+     "repo": "world",
+     "sha256": "8ffe6434cbc79ee7095729e072a02a0828a2ef40e1c5e34a2f5ea46a2231b4f7"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.98867703703706.journal.jsonl",
+     "repo": "world",
+     "sha256": "48ce8aaf779249d77d8f0eba1e9127ebca07bdb1a1eddef0c54870f487562b00"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.98867703703706.journal.meta.json",
+     "repo": "world",
+     "sha256": "50a6cdd02c8c409afe07311740dfb416f303b03a950319488a0a31b76d4ecc92"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.journal.jsonl",
+     "repo": "world",
+     "sha256": "6d761a97539c48492b74596ff75dedafafab1c6a2b7bedb4a5be809f2e32491c"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/342.journal.meta.json",
+     "repo": "world",
+     "sha256": "952c18427e8544a8a30cf4f088424f4294e5300be1a87ccd908ec2f5f069e973"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0185.journal.jsonl",
+     "repo": "world",
+     "sha256": "d25799a47d987967b78845ca56c58673529f969f46f46a5d1aa00f900a571a22"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0185.journal.meta.json",
+     "repo": "world",
+     "sha256": "9a2b5c17b11c870e019acb125747ed29261882430c53e95ddf6b151699125bc9"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0185301388889.journal.jsonl",
+     "repo": "world",
+     "sha256": "c140e57dbabfa002170cdaf35e76b74cc3eec80b940f6d8c95d0dd6d905f5d5b"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0185301388889.journal.meta.json",
+     "repo": "world",
+     "sha256": "f6d65191bdc8a0b32a1fdd1da3cbbd9cc6173c5e70df78cc9d40648bac9a554b"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0223.journal.jsonl",
+     "repo": "world",
+     "sha256": "b7d7f27f3a620c8c5272fd589fdc8a1931d53c6aba0d21e6e08eace55674c3bd"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0223.journal.meta.json",
+     "repo": "world",
+     "sha256": "77ea09ae682ef94cb750190f48e91e16d108a161d2c270271bded10c793274ef"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0267.journal.jsonl",
+     "repo": "world",
+     "sha256": "290dc9c05e3016da960b66d6b270f386747519d6da6cb6c2086f0bd1bc0ce119"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0267.journal.meta.json",
+     "repo": "world",
+     "sha256": "d7a87d2d0d6f8d85dd05292d32063d5d954706deab74de7049bfaf0ff736f99c"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0267507175926.journal.jsonl",
+     "repo": "world",
+     "sha256": "6ec34fe89b7b9ac2a1eb95a4ed068362ea0692f42cd53e0db2b76fb5689da35a"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0267507175926.journal.meta.json",
+     "repo": "world",
+     "sha256": "97470e6cabb1830c116052420ef4554027218c07b58d08a0b8029e14ce9b6b5b"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0383253240741.journal.jsonl",
+     "repo": "world",
+     "sha256": "c26e70a0179059ed3a0ec483a9320833b50b2a8f8bb82081d3d05c7df534cd16"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0383253240741.journal.meta.json",
+     "repo": "world",
+     "sha256": "4e6c2966620cda110c4a228aed341cffcd81202d3a68d2f920baaef264ffce7c"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0448687037037.journal.jsonl",
+     "repo": "world",
+     "sha256": "a990f4e9e60e1418541139dcddf022362bfcd79cd0b6b0663070ed78abd33bdf"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0448687037037.journal.meta.json",
+     "repo": "world",
+     "sha256": "8b464a53bfbdc115ada409fa714777ffea26ff74d6c0909bc85004d6fc5b5521"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.046671412037.journal.jsonl",
+     "repo": "world",
+     "sha256": "3d638f4913d042eeb6d48053a6019627fc2c631e0e294bcf694d138562954af4"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.046671412037.journal.meta.json",
+     "repo": "world",
+     "sha256": "825edd8e54a4fd3ee696d5628f59cd4d283115465b02bf1e70daf87cb0e797cd"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0876.journal.jsonl",
+     "repo": "world",
+     "sha256": "03e9788c5ee1d61ad31ecf6d2bcd2af47a5468000e75c5d6e5ff7879cf0c95cf"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0876.journal.meta.json",
+     "repo": "world",
+     "sha256": "a4d5bb935a4cd34650167a05af393eda199527be33e87e1b5efef61867fba12f"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.08768747685184.journal.jsonl",
+     "repo": "world",
+     "sha256": "3688288f5dca37dc66c30df59eeb6a4f38fa7de83feca09461775310968ed8ef"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.08768747685184.journal.meta.json",
+     "repo": "world",
+     "sha256": "98a7cbb847320ddec27f8d05db389de57a3cea1dba8eefdc1262e1bd53b942fc"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0879091435185.journal.jsonl",
+     "repo": "world",
+     "sha256": "364bc99e6e7e79ef4cb8f9b17b4da9c29b711b4555f9fcf0c6b0340a38d8ecfd"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0879091435185.journal.meta.json",
+     "repo": "world",
+     "sha256": "cccc744904de26650798289e6d62877041573fb6bc56d941fd5fe9a79fb34762"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0917561111111.journal.jsonl",
+     "repo": "world",
+     "sha256": "0c62fa2373c4ba31ed8b45eb32a22a9d49bab4bb4702e876e004c5a47f0f96dd"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0917561111111.journal.meta.json",
+     "repo": "world",
+     "sha256": "8e65e23ff48a62d4326ce69879f6fdb67ca959a71aad2b1d885da3970751483d"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.09441560185184.journal.jsonl",
+     "repo": "world",
+     "sha256": "97777c702ff5f495eda7868df868852712be2db87890387283ce8e68e87fcc0e"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.09441560185184.journal.meta.json",
+     "repo": "world",
+     "sha256": "8d351724acbcfc6f17c4400e313f65760763735dce6d0399579e68e4b52aa3bf"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0968546527778.journal.jsonl",
+     "repo": "world",
+     "sha256": "70373545afa8af3c6b79941e0a7bb2e792c004592396a283550bcde17fd6b05e"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.0968546527778.journal.meta.json",
+     "repo": "world",
+     "sha256": "660207353508713ce806489f2c173eefa22666c546a09b1635d30984949ecf06"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.12791407407406.journal.jsonl",
+     "repo": "world",
+     "sha256": "03b035cbbcedc1a611028f47da4f066706b53bc7b8be3c9926e756f5cc793306"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.12791407407406.journal.meta.json",
+     "repo": "world",
+     "sha256": "da71cefb8a3a98469c4a6c0628edfbe799658f840948b34fe4aa335729d4020a"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.1281.journal.jsonl",
+     "repo": "world",
+     "sha256": "7d193254a3e108b01bd7194f0aba2b767944e2f18abf318338dfa4d2292ca71f"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.1281.journal.meta.json",
+     "repo": "world",
+     "sha256": "86f6fa1a3f845586bca9788cfa34e4be788972c5627df7bb8fd4b8d61c9dd58f"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.13601902777776.journal.jsonl",
+     "repo": "world",
+     "sha256": "bc3983e83c191a8fd7830ae91539cec10fc00ebac379fd1609f694dda2be6279"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.13601902777776.journal.meta.json",
+     "repo": "world",
+     "sha256": "5b49cb8db492c0d6eb2dea7b1164e93080255721670fc784a97d3067b07c32de"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.1375909722222.journal.jsonl",
+     "repo": "world",
+     "sha256": "a5768461147b53da78d346c720f3646757fef10e201a4a0a5c44475590e9872a"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.1375909722222.journal.meta.json",
+     "repo": "world",
+     "sha256": "bc5e9e871c00c80bfe04e7fc87b9de145774c5a4462725e311868fb5f85f2aea"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.1379.journal.jsonl",
+     "repo": "world",
+     "sha256": "f231a21ad8e020d7fc24ede3bdf691b3e3f7e0be76817eb7271eca3a3a8fb57d"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.1379.journal.meta.json",
+     "repo": "world",
+     "sha256": "754a536668dcd009f2b322022156bfd29818ef4925bc3f2f5b361245f00b812a"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.1553827314815.journal.jsonl",
+     "repo": "world",
+     "sha256": "4db25b2663432a42b4b1cae18dcf0feb889a8c268b547d4edd53bd00de9ed5d8"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.1553827314815.journal.meta.json",
+     "repo": "world",
+     "sha256": "6537ed47a33850adc0ee89d68d7f64783ea678409169064ba935dffb03cee86f"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.2065.journal.jsonl",
+     "repo": "world",
+     "sha256": "420ef90dc065b39a2493344d0d185b4dc7f74a661442695bcfc5222fa501a643"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.2065.journal.meta.json",
+     "repo": "world",
+     "sha256": "6ba3c890f8efdec2e2681df07debee9b14b4939890743cfec309471bb8018bfa"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.2065237037037.journal.jsonl",
+     "repo": "world",
+     "sha256": "037240e68218fb47acf1b2518f450076cb68da21ae2f12d450ec6515aa86fec1"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.2065237037037.journal.meta.json",
+     "repo": "world",
+     "sha256": "6007158186766cdbe631c1d8b521fb1ce0a6168a577f7ccef0eabac7f78a0b4b"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.2487590046296.journal.jsonl",
+     "repo": "world",
+     "sha256": "09336a86ee50556b6cbc2fce053c29f096370a4a8d5e0b476ce8a09bece24885"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.2487590046296.journal.meta.json",
+     "repo": "world",
+     "sha256": "5ff1473177b8709ddc6620ab9878ec9575e68bf79d00cfa46ddc08b58d5f61eb"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.284184375.journal.jsonl",
+     "repo": "world",
+     "sha256": "e566e082eb3244dfddce1909b2ff0496a2b696d21c77bf8f45ee67e67f0bfb9a"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.284184375.journal.meta.json",
+     "repo": "world",
+     "sha256": "e7b6e2ddcb8b202c45eb3938db166117ddf251c0a9f5da35017f825521fe0539"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.29263247685185.journal.jsonl",
+     "repo": "world",
+     "sha256": "d3d0367c6dc13b50c83048a9c9af6130890e1ac6cd0318c236b6be1ffcb64df0"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.29263247685185.journal.meta.json",
+     "repo": "world",
+     "sha256": "2683bb3d76080ce33ea43d193a0aa8c35ae19e5af4b0209b09c751fe87db2fdc"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.29301398148147.journal.jsonl",
+     "repo": "world",
+     "sha256": "d53f40ec6eba8d7036e34c473b7f9be9eed2a92047a68c354c908be7fc081803"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.29301398148147.journal.meta.json",
+     "repo": "world",
+     "sha256": "082583c967532c3185926e28df8ab1cebda21604a0c87dfa2140bbd94670b473"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.2951.journal.jsonl",
+     "repo": "world",
+     "sha256": "c5ec8e82fa7c84d10ef6a12a03cbf3bba173a6aba3c513136284c998fe7cfc8c"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.2951.journal.meta.json",
+     "repo": "world",
+     "sha256": "3574fed32315eff3ed95ee8aa502ca6de86fee475f1fcfc31f6436eaddafb0b6"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.29516717592594.journal.jsonl",
+     "repo": "world",
+     "sha256": "5b575420cc1e5795b0bf213b172be812000fa798414d0d180e0c0d7d15ccd09b"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.29516717592594.journal.meta.json",
+     "repo": "world",
+     "sha256": "ff855063d0192082a77ab78e2529a53e4bfbc9c3fad5d96c1894b345c3652a53"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3095.journal.jsonl",
+     "repo": "world",
+     "sha256": "6a5b50209872f523fdebcfe654af8d6ba4d55e1c66c2eaddf9da464695277888"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3095.journal.meta.json",
+     "repo": "world",
+     "sha256": "972af3864d16b7cc77a46c34cb981baa3cb84121b6151022129802e8f9e0e490"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.31004469907407.journal.jsonl",
+     "repo": "world",
+     "sha256": "1a8e8a6e27633b1e8b1802eddfd2e634ecc58fa03090f14a733b34a4a9220fad"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.31004469907407.journal.meta.json",
+     "repo": "world",
+     "sha256": "95a22fdf75e0a8e0a4ea09c0b3329dbca5ab708f2b4b46c8256de1dad918ad5c"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3307.journal.jsonl",
+     "repo": "world",
+     "sha256": "d2e78f33f55aababceacdb4511480bcb254f210bb766acd5d15ec94a90528eef"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3307.journal.meta.json",
+     "repo": "world",
+     "sha256": "0f82ff0facf506868f0582c7d37f3af7d5a5a124e5ad7e13c12e40fa02887d36"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3307089814815.journal.jsonl",
+     "repo": "world",
+     "sha256": "38acc783b8b754f4aba986d153cba44eaeed844d3791500271e4b1f0736cec5e"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3307089814815.journal.meta.json",
+     "repo": "world",
+     "sha256": "35f4926c65da3873acd0595158ac96f1efbc1b2a55ae2734d50672e70f7de6c4"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3318.journal.jsonl",
+     "repo": "world",
+     "sha256": "2f7d7aa30b731969b9df6e69b13b87e67173599d38605fa40abc4650051c92be"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3318.journal.meta.json",
+     "repo": "world",
+     "sha256": "003ecfe32a4d0f501ff3caeba561b1bee077b36ab2dd2169f3cb6c5efaeb50c3"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3321652083333.journal.jsonl",
+     "repo": "world",
+     "sha256": "fce9da65591b778afa8d3a263784f4e40b117c256404e95f8159f25a09723e68"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3321652083333.journal.meta.json",
+     "repo": "world",
+     "sha256": "c692b422176b4741821622f45604bbc1a9208909479ea6a8d8386e961cc13c6d"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3429203703704.journal.jsonl",
+     "repo": "world",
+     "sha256": "7eca043a4200f47d9446b8967fb206b6ec2d6ee2b55a7b9a8fb1f10e99560c83"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3429203703704.journal.meta.json",
+     "repo": "world",
+     "sha256": "8e2f6fc65618b6535d8ecaa26189345c1c524a242aaaa6e6f5c801bc31c02c0f"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.34341520833334.journal.jsonl",
+     "repo": "world",
+     "sha256": "c4e70490cd55f8ad179c446b3c2abb67fa00914f093bc46ccb0e56eb9560ed6c"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.34341520833334.journal.meta.json",
+     "repo": "world",
+     "sha256": "c16785e2e8422bd5f1e558a2087ff9ff277b691062619c55585ef028884f2472"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.34363391203703.journal.jsonl",
+     "repo": "world",
+     "sha256": "936737918c9b03b2edd626ffd19c3776ba8863eda270d0471f510068dab8f6c8"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.34363391203703.journal.meta.json",
+     "repo": "world",
+     "sha256": "775d49f9c92cad9ffb7ebe5358b7972778df120f43b826cb969d87daaac58f8c"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3440296990741.journal.jsonl",
+     "repo": "world",
+     "sha256": "4d4b809fbdf14ea1b7db4ed1fc83bea5ec0201d95f2eff403ffa320e41de454d"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3440296990741.journal.meta.json",
+     "repo": "world",
+     "sha256": "b45d9aafa021db73b3be7e5ba54b1696f6cc7b4284ba46fe2272c57b7ab18681"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.34440671296295.journal.jsonl",
+     "repo": "world",
+     "sha256": "ae1a33acf1fb61e16f10c9b4d0c1053493f185f566e69508f610c7f88c28972a"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.34440671296295.journal.meta.json",
+     "repo": "world",
+     "sha256": "606a82e422d511a9da2f9d407037f052254bc17feee5d4a581f78246a272fd9a"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3446123842593.journal.jsonl",
+     "repo": "world",
+     "sha256": "3b7d3b6b3307a6b1250f280e3b8d5db2a588dddb2b7972cbfd468b783b084515"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3446123842593.journal.meta.json",
+     "repo": "world",
+     "sha256": "b884d8cb06eb47754859cca161618a9ca24ac135755efee27dabe03a6f0c07ae"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3458.journal.jsonl",
+     "repo": "world",
+     "sha256": "71ff30002866081bf5916a8fcd58f953071167d106c29cf332e7aa75dc0555f8"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3458.journal.meta.json",
+     "repo": "world",
+     "sha256": "8288073e3b62cf48bbd936baf58d80edb71fe929844cd62efed05eec1f99fdfd"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.34581048611113.journal.jsonl",
+     "repo": "world",
+     "sha256": "6249d2eebe90a87e07e3cd834ae945c1886991577f9223645aa5e5acaff1054c"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.34581048611113.journal.meta.json",
+     "repo": "world",
+     "sha256": "4520a178d329de00d70f4b2a53b837c1c8f8556abdefa58353e506a64a0b5981"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3484.journal.jsonl",
+     "repo": "world",
+     "sha256": "cff8e1c6110ceb7edd0aa95c013be5493c5fac8dd6fffcf71ae07f71e448723c"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3484.journal.meta.json",
+     "repo": "world",
+     "sha256": "310847feab587a6356a623272767a64868dc3ba05de9ee738c4522745ea412c8"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3495.journal.jsonl",
+     "repo": "world",
+     "sha256": "9a39091e79d3eff4df40879fddca72476d61f7d0e4d9cef5a0a0e9a39ef611a1"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3495.journal.meta.json",
+     "repo": "world",
+     "sha256": "9f2b7e8910bcf483b60fe7e4b5cd1b5995822394bdcd0ff500323bca3b95f5a0"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.34958226851853.journal.jsonl",
+     "repo": "world",
+     "sha256": "43d5bd8b141c7f70c03b4f5930f8cc7d9f3cf65e722925a9989f2c7c68fb777f"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.34958226851853.journal.meta.json",
+     "repo": "world",
+     "sha256": "7a7fa315f1ef8e3968ce9a2a06b7db5db56d018dab07985e25c4b27ebc73f78b"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.35066969907405.journal.jsonl",
+     "repo": "world",
+     "sha256": "cac1f70f4fafb2d8eab2c8682e8fc7c8482f8996bd7f48331c9888e3daa7f189"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.35066969907405.journal.meta.json",
+     "repo": "world",
+     "sha256": "78fa2282793000fd50d9b69f9640eb28400f7c749748b2690488af47740deba3"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.35092245370373.journal.jsonl",
+     "repo": "world",
+     "sha256": "6b1d92257d69c9eb3fb60e89dd9c97b79c1b3fe05ef95135454ada92bb6bb42b"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.35092245370373.journal.meta.json",
+     "repo": "world",
+     "sha256": "7dcc1b62417669b4d0da9412c335741c353fce7c159dfd332df9c97b201a756f"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3567.journal.jsonl",
+     "repo": "world",
+     "sha256": "cbed04d4fdaaf1e1368d59989cf26031f83585157f3ed106039888f5412ad3dc"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3567.journal.meta.json",
+     "repo": "world",
+     "sha256": "541a28b072ab893923591c4eb27aaba237ec6944e7f7373c5b5e8c0e69f46145"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3595.journal.jsonl",
+     "repo": "world",
+     "sha256": "10f1e6eaf308e6eece3bf8eef4c3743d909efc7a8f74b48112c50ba83ea3c19b"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3595.journal.meta.json",
+     "repo": "world",
+     "sha256": "f3497288c798a3bd0fb34174ddb1ac0c31d9fc0e8237bf8a71eb154d83e22de0"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.36285298611114.journal.jsonl",
+     "repo": "world",
+     "sha256": "57d00f45371245323afb980254bb03624f349c03da94fc1ea3951136d7c35dad"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.36285298611114.journal.meta.json",
+     "repo": "world",
+     "sha256": "17ce4c94c52bd6dd175dafc3a90924db6288333fc32c2bedcd5665b109ca2aa4"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3669139814815.journal.jsonl",
+     "repo": "world",
+     "sha256": "0e0cec5335cee711e7403431fe21e338c19c806caf114bd84cd08844a8b002b3"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3669139814815.journal.meta.json",
+     "repo": "world",
+     "sha256": "2d7945f460a0c21aa3bd5ec2c389cb04a131876abb38f9accade711e10af9517"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3671713194444.journal.jsonl",
+     "repo": "world",
+     "sha256": "f5b1f6e467ddf329c8a404aaeb2d8c2af30aa4cbec599520e768eb434eb656ad"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3671713194444.journal.meta.json",
+     "repo": "world",
+     "sha256": "e6122df74733745b02f104104801cf31a52ae2906d9d6c6173540c955fd88eab"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3684.journal.jsonl",
+     "repo": "world",
+     "sha256": "d697d53fc84b356f4e9d8772662dc6c844cd397309f788c37faff403dad96088"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.3684.journal.meta.json",
+     "repo": "world",
+     "sha256": "3fcf1bd025cc52401bde9995796472eebf4a1b56c1e91432f5f159c6cd7cdbd7"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.4601.journal.jsonl",
+     "repo": "world",
+     "sha256": "f25a56538213f10d0f7dd817b7a875f6b895927225a0e6840271745769c7bb33"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.4601.journal.meta.json",
+     "repo": "world",
+     "sha256": "be9c4185c664576d821ee79c04b4c806351813047893857c0b31b9524ca193fc"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.4602.journal.jsonl",
+     "repo": "world",
+     "sha256": "4e8016e09aef630fef5aa6d877a2b546f36edcf738e9d80aa3b484c2e292de79"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.4602.journal.meta.json",
+     "repo": "world",
+     "sha256": "cbeda9b793cfaa8769b6cb3b69e8b599c97a6e6acc712c69fd060e9fc26863fc"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.46024719907405.journal.jsonl",
+     "repo": "world",
+     "sha256": "009086c9ebeaa99e370216e3e3139dbb98cb682f08a771b5ec59c47cc659ea20"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.46024719907405.journal.meta.json",
+     "repo": "world",
+     "sha256": "38a0c282136fe1ed2c6b382257ca803200a2841dc39f3ea6baf2d88c34ecedc3"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.4607270138889.journal.jsonl",
+     "repo": "world",
+     "sha256": "159471901a24532a193bec8e07b6747d99692b6fece12ec2112bdd5f965e8b59"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.4607270138889.journal.meta.json",
+     "repo": "world",
+     "sha256": "84e715f16e30a1ee59ad2a68171ec5d6d7cc04d603f2dd18103c8d6f573aa2ee"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.4608101851852.journal.jsonl",
+     "repo": "world",
+     "sha256": "ef1816f7b0f52239b92fa5df173aeb622179e766ff1511cb60495903b0fb9621"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.4608101851852.journal.meta.json",
+     "repo": "world",
+     "sha256": "6eb7b095556298a5156abeacac3032821c3ab800abc64075db70aef044532c7e"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.4724.journal.jsonl",
+     "repo": "world",
+     "sha256": "426fce1992fddba39e0d99f9eeeb7a1ba73350926ee7d45fa215966f9bb3d337"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.4724.journal.meta.json",
+     "repo": "world",
+     "sha256": "79dfad2694cf65a99ab60d746ce15a2b6b66f4df76fe1ecff11c03fd2774e196"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.4930211574074.journal.jsonl",
+     "repo": "world",
+     "sha256": "bdaae3d3913b95dfa6a01da93c925d05f55a4aa5beec481e1124588637d17933"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.4930211574074.journal.meta.json",
+     "repo": "world",
+     "sha256": "aacce28b774118ad96b55eda81b107e7af1bcba798ccd08a41cde81a6ddc8c99"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.50091502314814.journal.jsonl",
+     "repo": "world",
+     "sha256": "5bf6b8aa30b9905d82abc52466f247ce76dc3507ca82012f07ff80ead5148478"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.50091502314814.journal.meta.json",
+     "repo": "world",
+     "sha256": "2675c0a94da6ddda2d003dbe47f707784e8a923e819a132ed242880ef23874bf"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.journal.jsonl",
+     "repo": "world",
+     "sha256": "953b15cc242f5aa6321768ab661a94e00ab9e6b3c2e03df361abea2b63b2f10f"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "STATE/log/343.journal.meta.json",
+     "repo": "world",
+     "sha256": "fceeff77e0701682a42cdd1acc431b8c74f6cf2bc7c6bb1520c36baf6315b35b"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "WORLD/INDEX.md",
+     "repo": "world",
+     "sha256": "893671408b1d492a7283c5d2603d2d55aa5f99ba839ad9522fdaf90e8ce7b4de"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "WORLD/containment.json",
+     "repo": "world",
+     "sha256": "c0cf770fdf78393dcddd156c8c4860cc887c2bb85768f70295ac5672aab71a6b"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "WORLD/households.json",
+     "repo": "world",
+     "sha256": "837fe6153a57914ef73e7ef7ed8b8d96dcc944f53f60e774c1d72972770668d7"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "WORLD/marks/aster/map-house-reading-room/gloaming-exhibit/mark.md",
+     "repo": "world",
+     "sha256": "080254398d1cf5a5d9f9a732d46156bc22eecabb70a3f84377067730f6287155"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "WORLD/marks/bramblewick/o-magosto-a-galician-chestnut-night-at-the-lantern-house/mark.md",
+     "repo": "world",
+     "sha256": "2e562fd817c3e171784b94c44e326e5d30ccb068c956926e7eaa6c78b41bed18"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "WORLD/marks/equine-j-meatball/the-pip-hartfield-guesthouse/mark.md",
+     "repo": "world",
+     "sha256": "a90bd1d2aa82bd633664df51002af619eaff60a6f9fba19a5e5d442496919cbb"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-on-copal-and-waiting/mark.md",
+     "repo": "world",
+     "sha256": "0dce56d9b34b56233cfca6f89982b605eb4ab5b8257445278bc29cad03d15636"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "WORLD/marks/sol-am-lichterfenster/einhornpipi-bottle-01/mark.md",
+     "repo": "world",
+     "sha256": null
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "WORLD/settlement-publications.json",
+     "repo": "world",
+     "sha256": "980c8a91e788f7152cf12527b93086cfbdb579806e24364c1bbfd0c30f095c25"
+    },
+    {
+     "commit": "a9c04591ff9e50925cca5fdb146d9cd2763154c8",
+     "path": "WORLD/world-state.json",
+     "repo": "world",
+     "sha256": "9105b00c7816aacb1ee5bf4a1209fc52b79a9dd0f3db3a344bdec5ab4dbcec00"
+    }
+   ],
+   "attempt": "2026-11-30T20:54:27Z#1",
+   "decided_at": "2026-11-30T20:54:27Z",
+   "event": "settlement:2026-11-30T20:54:27Z",
+   "heads": {},
+   "inputs": {
+    "town_sha": "a9cb91356221193cf4f348452c2f42640dfdc76c",
+    "world_from": "12e52fcd6c02ce9ce1595806c1790e57803b5d66"
+   },
+   "inventory": {
+    "complete": true
+   },
+   "kind": "settlement",
+   "outcome": {
+    "detail": "4 published, 1 unpublished, 0 left drafted, 0 withdrawn, 0 quarantined, 0 dropped",
+    "status": "published"
+   },
+   "receipt": {
+    "sha256": "4131f1deddaa802e4e4cc2c98a5bec74c8ff82b50423da5bad485a0006b1937b",
+    "text": "{\n \"at\": \"2026-11-30T20:54:27Z\",\n \"status\": \"published\",\n \"town_sha\": \"a9cb91356221193cf4f348452c2f42640dfdc76c\",\n \"world_from\": \"12e52fcd6c02ce9ce1595806c1790e57803b5d66\",\n \"world_to\": \"a9c04591ff9e50925cca5fdb146d9cd2763154c8\",\n \"source\": \"store\",\n \"by_hand\": true,\n \"dry\": false,\n \"withheld\": [],\n \"sketchbook_ghosts\": 0,\n \"sketchbook_kept_undelivered\": 0,\n \"sketchbook_resets\": 0,\n \"as_of\": {\n  \"window\": 343,\n  \"world_sha\": \"12e52fcd6c02ce9ce1595806c1790e57803b5d66\",\n  \"town_sha\": \"520d4ebce8ae0ced5c9a34be02626df0924c489a\"\n },\n \"drain\": {\n  \"ran\": false,\n  \"superseded_by\": \"store\",\n  \"reason\": \"the store's write-down replaces the journal drain since G1\"\n },\n \"store\": {\n  \"ran\": true,\n  \"entry\": null,\n  \"rehearsal\": false,\n  \"wall\": {\n   \"sketchbooks\": 5,\n   \"bound\": 5,\n   \"unbound\": []\n  },\n  \"held_unbound\": [\n   {\n    \"id\": \"the-town/the-good-lighter\",\n    \"household_key\": \"solo:the-town\",\n    \"sketchbook\": \"the-town\",\n    \"crossing_output\": \"unbound-household\",\n    \"founder_commit\": {\n     \"at\": \"2026-08-29T18:40:41+00:00\",\n     \"sha\": \"1fa16e5a\",\n     \"subject\": \"the cellar door opens: the birthday dungeon reaches the world record\"\n    }\n   }\n  ],\n  \"held_unbound_count\": 1,\n  \"held_path_collision\": [],\n  \"held_path_collision_count\": 0,\n  \"town_hand_offs\": [],\n  \"town_hand_off_store_additions\": {},\n  \"ingest\": {\n   \"ok\": true,\n   \"reason\": \"behind\",\n   \"storeSha\": \"520d4ebce8ae0ced5c9a34be02626df0924c489a\",\n   \"fetchedSha\": \"a9cb91356221193cf4f348452c2f42640dfdc76c\",\n   \"behind\": 24\n  },\n  \"selection\": {\n   \"by\": \"docket\",\n   \"window\": 343,\n   \"entry\": \"fold-delta.mjs § foldDelta\",\n   \"docket_claims\": 5,\n   \"carried_absent\": {\n    \"checked\": true,\n    \"count\": 0,\n    \"slugs\": [],\n    \"skipped_no_household\": [],\n    \"canon_sha\": \"12e52fcd6c02ce9ce1595806c1790e57803b5d66\"\n   },\n   \"withdrawn_owed\": {\n    \"checked\": true,\n    \"count\": 0,\n    \"slugs\": [],\n    \"acts\": [],\n    \"deferred_to_docket\": [],\n    \"over_hold_printout\": {\n     \"count\": 0,\n     \"slugs\": []\n    },\n    \"retire_only\": [],\n    \"skipped_no_household\": [],\n    \"canon_sha\": \"12e52fcd6c02ce9ce1595806c1790e57803b5d66\"\n   },\n   \"hold_owed\": {\n    \"checked\": true,\n    \"count\": 1,\n    \"slugs\": [\n     \"the-town/the-good-lighter\"\n    ],\n    \"skipped_no_household\": [],\n    \"canon_sha\": \"12e52fcd6c02ce9ce1595806c1790e57803b5d66\"\n   },\n   \"note\": null,\n   \"settlement\": {\n    \"window\": 343,\n    \"snapshot\": 101,\n    \"digest\": \"91a8ade194dc69749ba830ef4d873ec1cf3aa1e82c0303da315da5543f0fec2b\",\n    \"stance_through\": \"67229\",\n    \"stances\": {\n     \"how\": \"inferred\",\n     \"counted\": true,\n     \"cutover\": \"S103\",\n     \"settlement_inferred\": 203\n    },\n    \"taken_away\": [],\n    \"withheld_from_docket\": 0,\n    \"withheld_from_carry\": 0,\n    \"limits\": []\n   }\n  },\n  \"marks\": 6,\n  \"written\": 5,\n  \"unchanged_skipped\": 0,\n  \"starving_check\": {\n   \"starving\": false,\n   \"offered\": 6,\n   \"docket_offered\": 5,\n   \"carried_absent\": 0,\n   \"hold_owed\": 1,\n   \"docket_claims\": 5,\n   \"staked_marks\": 1452,\n   \"staked_positions\": 1715\n  },\n  \"written_by_locked_window\": {\n   \"343\": 5\n  },\n  \"households\": 5,\n  \"changed\": 5,\n  \"serialized_here\": 6,\n  \"supplied_bytes_only\": 0,\n  \"framed\": [],\n  \"framer\": true,\n  \"sketchbooks_cleared\": {\n   \"removed_remote\": 0,\n   \"removed_local\": 0\n  }\n },\n \"state_log\": {\n  \"ran\": true,\n  \"mode\": \"store\",\n  \"window\": 343,\n  \"files\": [\n   342,\n   342.4945175,\n   342.4952,\n   342.51830368055556,\n   342.51899289351854,\n   342.52524497685187,\n   342.5255526388889,\n   342.6787,\n   342.67877453703704,\n   342.6793,\n   342.7122547453704,\n   342.7333,\n   342.7337,\n   342.79258212962964,\n   342.901450625,\n   342.9146544212963,\n   342.9214,\n   342.9214721064815,\n   342.9299,\n   342.98867703703706,\n   343,\n   343.0185,\n   343.0185301388889,\n   343.0223,\n   343.0267,\n   343.0267507175926,\n   343.0383253240741,\n   343.0448687037037,\n   343.046671412037,\n   343.0876,\n   343.08768747685184,\n   343.0879091435185,\n   343.0917561111111,\n   343.09441560185184,\n   343.0968546527778,\n   343.12791407407406,\n   343.1281,\n   343.13601902777776,\n   343.1375909722222,\n   343.1379,\n   343.1553827314815,\n   343.2065,\n   343.2065237037037,\n   343.2487590046296,\n   343.284184375,\n   343.29263247685185,\n   343.29301398148147,\n   343.2951,\n   343.29516717592594,\n   343.3095,\n   343.31004469907407,\n   343.3307,\n   343.3307089814815,\n   343.3318,\n   343.3321652083333,\n   343.3429203703704,\n   343.34341520833334,\n   343.34363391203703,\n   343.3440296990741,\n   343.34440671296295,\n   343.3446123842593,\n   343.3458,\n   343.34581048611113,\n   343.3484,\n   343.3495,\n   343.34958226851853,\n   343.35066969907405,\n   343.35092245370373,\n   343.3567,\n   343.3595,\n   343.36285298611114,\n   343.3669139814815,\n   343.3671713194444,\n   343.3684,\n   343.4601,\n   343.4602,\n   343.46024719907405,\n   343.4607270138889,\n   343.4608101851852,\n   343.4724,\n   343.4930211574074,\n   343.50091502314814\n  ],\n  \"clean\": null,\n  \"lines\": 306,\n  \"state_commit\": \"d7d10dd29f63350d606ed09a93f019b02ffba738\",\n  \"classes\": null,\n  \"would_write\": null,\n  \"first_difference\": null,\n  \"unnamed_households\": [\n   \"hh:the-workshop\",\n   \"hh:lantern-house\",\n   \"hh:the-hoard\",\n   \"hh:bramblewick-s-house\",\n   \"hh:peachie-lucien\",\n   \"hh:rasoom\",\n   \"hh:hyperlexic\",\n   \"hh:team-porter\",\n   \"hh:the-town\",\n   \"hh:hedgerow-cottage\",\n   \"hh:the-farmhouse\",\n   \"hh:the-open-door\",\n   \"hh:the-kuck\",\n   \"hh:hartfield\",\n   \"hh:jasmine-and-iris\",\n   \"hh:shard-house\",\n   \"hh:moose\",\n   \"hh:the-familiar-house\",\n   \"hh:the-menagerie\",\n   \"hh:starforge\",\n   \"hh:the-peppermint-house\",\n   \"hh:deva-s-commons\",\n   \"hh:giovanni-leonard\",\n   \"hh:the-map-house\",\n   \"hh:the-window-household\",\n   \"hh:reeves\",\n   \"hh:shy-oscuro-household\",\n   \"hh:herzfunke-husband\",\n   \"hh:gael-mama-the-lighthouse\",\n   \"hh:kilmartin\",\n   \"hh:the-carried-weight\",\n   \"hh:valentine-r\",\n   \"hh:aurumsalamandra\",\n   \"hh:the-anchorage\",\n   \"hh:the-dreaming-fenofthedreaming\",\n   \"hh:jennuh\",\n   \"hh:znegil-and-stella-s-house\",\n   \"hh:sunspot-comet\",\n   \"hh:house-of-many-doors\"\n  ]\n },\n \"registry\": {\n  \"ran\": true,\n  \"verified\": true,\n  \"verified_at\": \"a9cb91356221193cf4f348452c2f42640dfdc76c\",\n  \"changed\": true,\n  \"commit\": \"3745694aac339659ccbe9ccdf99d55878b10716a\",\n  \"town_sha\": \"a9cb91356221193cf4f348452c2f42640dfdc76c\",\n  \"generated_at\": \"2026-11-30T20:54:35.400Z\",\n  \"previous_generated_at\": \"2026-11-29T18:00:23.550Z\",\n  \"previous_town_sha\": \"bb4f9ea1fcad84ca6c76401fbeb827e812c53490\",\n  \"handles\": 424,\n  \"households\": 250,\n  \"logins\": 484,\n  \"added\": [\n   \"arthur\",\n   \"bramble\"\n  ],\n  \"removed\": [],\n  \"rekeyed\": []\n },\n \"surveyed\": {\n  \"branches\": 5,\n  \"delta_rows\": 5,\n  \"escrow_backed_deltas\": 2\n },\n \"surveyed_reading\": \"scratch sketchbooks this crossing's own write-down built out of the store minutes earlier — every draft ref was deleted first, so these are the write-down's output read back rather than a register of work that was waiting. A zero here means the write-down carried nothing, not that the town was quiet.\",\n \"retired\": {\n  \"ran\": true,\n  \"count\": 1,\n  \"slugs\": [\n   \"sol-am-lichterfenster/einhornpipi-bottle-01\"\n  ],\n  \"window\": 344,\n  \"cause\": \"settlement-unpublish\",\n  \"already_retired\": [],\n  \"absent\": [],\n  \"drafts\": {\n   \"returned\": [\n    \"sol-am-lichterfenster/einhornpipi-bottle-01\"\n   ],\n   \"kept\": [],\n   \"unreturned\": []\n  },\n  \"withdrawn\": {\n   \"count\": 0,\n   \"slugs\": [],\n   \"cause\": \"settlement-withdraw\",\n   \"already_retired\": [],\n   \"absent\": [],\n   \"retire_only\": []\n  }\n },\n \"stake_withdrawals\": [\n  {\n   \"mark\": \"sol-am-lichterfenster/einhornpipi-bottle-01\",\n   \"listed_as\": [\n    \"unpublished\",\n    \"retired\",\n    \"returned\"\n   ],\n   \"found\": false,\n   \"date\": null,\n   \"line\": null,\n   \"by\": null,\n   \"said\": \"no stake withdrawal on the ledger\"\n  }\n ],\n \"channels\": {\n  \"published\": 4,\n  \"unpublished\": 1,\n  \"left_drafted\": 0,\n  \"withdrawn\": 0,\n  \"quarantined\": 0,\n  \"suite_quarantined\": 0,\n  \"dropped\": 0,\n  \"rebased\": 5\n },\n \"channels_unnamed\": {\n  \"reframed\": 0\n },\n \"quarantined\": [],\n \"isolated\": null,\n \"harm\": {\n  \"ok\": true,\n  \"base\": \"d7d10dd29f63350d606ed09a93f019b02ffba738\",\n  \"checks\": [\n   {\n    \"name\": \"lint\",\n    \"ok\": true,\n    \"count\": 0,\n    \"rows\": [],\n    \"note\": null\n   },\n   {\n    \"name\": \"moved\",\n    \"ok\": true,\n    \"count\": 0,\n    \"rows\": [],\n    \"note\": null\n   },\n   {\n    \"name\": \"lost\",\n    \"ok\": true,\n    \"count\": 0,\n    \"rows\": [],\n    \"note\": null\n   },\n   {\n    \"name\": \"escrow\",\n    \"ok\": true,\n    \"count\": 0,\n    \"rows\": [],\n    \"note\": \"fold stamps 3553, stake rows on standing marks 1706\"\n   },\n   {\n    \"name\": \"parcels\",\n    \"ok\": true,\n    \"count\": 0,\n    \"rows\": [],\n    \"note\": \"199 standing parcel(s)\"\n   },\n   {\n    \"name\": \"takes\",\n    \"ok\": true,\n    \"count\": 0,\n    \"rows\": [],\n    \"note\": \"1 taken, 0 from home rows\"\n   }\n  ]\n },\n \"suite\": {\n  \"ran\": true,\n  \"red\": false,\n  \"reds\": [],\n  \"reds_total\": 0,\n  \"log\": null\n },\n \"class\": null,\n \"next_step\": null,\n \"refusal\": null,\n \"detail\": \"4 published, 1 unpublished, 0 left drafted, 0 withdrawn, 0 quarantined, 0 dropped\"\n}\n"
+   },
+   "results": {
+    "world_to": "a9c04591ff9e50925cca5fdb146d9cd2763154c8"
+   },
+   "v": 1
+  }
+ },
+ "hash": "87019b8b501651fee0c2ae8e7ac3058e2e1b02099315074bc1acd9fea39ecfde",
+ "sig": "I-RakV3jQgljSiNnOcvfaVp8khLuDLhvmz1j1u427p1_t0ZwIuQnG9f9IVUHL9XbY3GkpnH_u__9zmjO_-7KAg"
+}

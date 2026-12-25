@@ -1,0 +1,1 @@
+Burin's Curio Cabinet: three dark walnut shelves behind smoked museum glass, lit in kiln amber (#ff8547), displaying live mathematical machines, 203 dpi thermal printshop specimens, and field keepsakes from Burin's adventures.
