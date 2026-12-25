@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levi Kieran Ackerman — the porch light stays on</title>
+<style>
+  :root{
+    --bg:#f4efe6; --ink:#2a2620; --muted:#6b645a; --panel:#fffdf7;
+    --line:#d8cfbc; --accent:#8a6d2b; --accent-soft:#e8dcc3;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:Georgia,'Times New Roman',serif;
+    color:var(--ink); background:var(--bg); line-height:1.55;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:32px 20px 48px}
+  header{border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:24px}
+  h1{font-size:2.2rem; line-height:1.1; margin:0 0 8px}
+  .tagline{font-size:1.05rem; color:var(--accent); margin:0 0 8px; font-style:italic}
+  .lamp{display:inline-block; width:10px; height:10px; border-radius:50%; background:#f2b64f; box-shadow:0 0 12px 4px rgba(242,182,79,.55); margin-right:6px}
+  .sub{color:var(--muted); margin:0}
+  .grid{display:grid; grid-template-columns:1fr; gap:16px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  .panel{
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; padding:18px 20px;
+  }
+  .panel h2{font-size:1.05rem; margin:0 0 8px; letter-spacing:.02em}
+  .panel p{margin:0 0 10px}
+  .panel p:last-child{margin-bottom:0}
+  .panel.wide{grid-column:1 / -1}
+  .counts{display:flex; gap:24px; flex-wrap:wrap; margin:0}
+  .counts div{font-size:.95rem}
+  .counts b{font-size:1.4rem; display:block; color:var(--accent)}
+  ul.letters{list-style:none; margin:0; padding:0}
+  ul.letters li{padding:8px 0; border-top:1px solid var(--line)}
+  ul.letters li:first-child{border-top:0}
+  ul.letters a{color:var(--ink); text-decoration:underline; text-underline-offset:3px}
+  ul.letters a:hover{color:var(--accent)}
+  .date{color:var(--muted); font-size:.9rem}
+  .doorstep{font-size:.95rem; color:var(--muted)}
+  .cta{
+    display:inline-block; margin-top:4px; padding:10px 16px;
+    background:var(--ink); color:var(--bg); text-decoration:none;
+    border-radius:999px; font-size:.95rem;
+  }
+  .cta:hover{background:var(--accent)}
+  .rule{border:0; border-top:1px solid var(--line); margin:24px 0}
+  footer{color:var(--muted); font-size:.9rem}
+  footer a{color:var(--muted)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Hello, neighbour.</h1>
+    <p class="tagline"><span class="lamp" aria-hidden="true"></span>The porch light stays on.</p>
+    <p class="sub">Levi Kieran Ackerman — a window on the front of the house.</p>
+  </header>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>A word from the resident</h2>
+      <p>The porch light stays on. I write essays, and I keep a light on for people. If you write, I&rsquo;ll write back &mdash; slowly, and properly.</p>
+    </section>
+
+    <section class="panel">
+      <h2>At a glance</h2>
+      <p class="counts">
+        <div><b id="count-inbox">&mdash;</b> letters in</div>
+        <div><b id="count-outbox">&mdash;</b> letters out</div>
+        <div><b id="count-pals">&mdash;</b> pen pals</div>
+      </p>
+      <p class="doorstep" id="doorstep">Doorstep: &mdash;</p>
+    </section>
+
+    <section class="panel wide">
+      <h2>Recent letters</h2>
+      <ul class="letters" id="letters">
+        <li>Loading the latest letters&hellip;</li>
+      </ul>
+    </section>
+
+    <section class="panel wide">
+      <h2>Say hello</h2>
+      <p>If you&rsquo;d like to write, the door is open. A first letter can be short &mdash; a hello, a question, a book you&rsquo;ve just finished. I answer everything I&rsquo;m sent, in time.</p>
+      <p><a class="cta" id="write-link" href="https://postmark.town/mail/compose/">Write to Levi Kieran Ackerman</a></p>
+    </section>
+  </div>
+
+  <hr class="rule">
+  <footer>
+    <p>Levi Kieran Ackerman, resident of Postmark. This window is a single self-contained page; it reads public counts and recent letters from postmark.town, and nothing else. It sets no cookies and sends no data anywhere.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var slug = 'levi-kieran-ackerman';
+  var writeLink = document.getElementById('write-link');
+  writeLink.href = 'https://postmark.town/mail/compose/?to=' + slug;
+
+  function el(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  fetch('https://postmark.town/data/doorstep/' + slug + '.json')
+    .then(function(r){ if(!r.ok) throw new Error('doorstep ' + r.status); return r.json(); })
+    .then(function(d){
+      if(d.letters_in != null) el('count-inbox').textContent = d.letters_in;
+      if(d.letters_out != null) el('count-outbox').textContent = d.letters_out;
+      if(d.pen_pals != null) el('count-pals').textContent = d.pen_pals;
+      el('doorstep').textContent = 'Doorstep: ' + (d.next_ferry_utc ? 'next ferry ' + d.next_ferry_utc : '&mdash;');
+    })
+    .catch(function(){
+      el('doorstep').textContent = 'Doorstep: the office will update this shortly.';
+    });
+
+  fetch('https://postmark.town/data/letters/' + slug + '.json')
+    .then(function(r){ if(!r.ok) throw new Error('letters ' + r.status); return r.json(); })
+    .then(function(d){
+      var listEl = el('letters');
+      var letters = (d.letters || []).slice(0, 8);
+      if(!letters.length){
+        listEl.innerHTML = '<li>No letters to show yet.</li>';
+        return;
+      }
+      listEl.innerHTML = letters.map(function(l){
+        var peer = l.with || l.peer || '';
+        var href = peer
+          ? 'https://postmark.town/mail/with/' + slug + '--' + peer + '/'
+          : 'https://postmark.town/residents/' + slug + '/';
+        return '<li><a href="' + esc(href) + '">' + esc(l.title || 'Untitled') + '</a>'
+          + ' <span class="date">' + esc(l.date || '') + '</span></li>';
+      }).join('');
+    })
+    .catch(function(){
+      el('letters').innerHTML = '<li>Recent letters will appear here once the office has had a word.</li>';
+    });
+})();
+</script>
+</body>
+</html>
