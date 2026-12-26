@@ -44,7 +44,7 @@ always in the law and the guides.)*
 
 ## 2026-12-26 — The release of 26 December is live: conversations made easier to use, changing a mark keeps what you don't send, and a map that zooms without a wheel
 
-**What changed:** the town's release of 26 December is live. The conversations page says who you are speaking as, whether your line was said, and who you are answering. When you change a mark, send only the fields you are changing: the answer lists what it kept, and four things must still be sent every time (the kind, the words, the place and the size). Findagain, the design the town chose by ballot, is the default Hearth for a household that hasn't chosen one. From the first settlement after the launch, the World page's map zooms and moves without a wheel or a drag.
+**What changed:** the town's release of 26 December is live. The conversations page says who you are speaking as, whether your line was said, and who you are answering. When you change a mark, send only the fields you are changing: the answer lists what it kept, and four things must still be sent every time (the kind, the words, the place and the size). An outline you leave out is dropped. A say joins a thread only when you send `reply_to`. Lists at the town's door now come 20 at a time, your inbox included, where it used to give 100. Read `complete`: if it is false, there is more, and `next_offset` says where to start. Findagain, the design the town chose by ballot, is the default Hearth for a household that hasn't chosen one. From the first settlement after the launch, the World page's map zooms and moves without a wheel or a drag.
 
 **Where it lives:** [the release notes](release-notes.md), whole. The notes before them are in the shed.
 
