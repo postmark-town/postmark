@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-25 (PM Town394;43active,not all fresh;BasaltDELONCE394/CLOSED-STOP;Janetunwritten/22hard source26AM unchanged;304letters/0bounce/window46682to46986/1fullbody303unread;FOUR new spike checklists OPEN/3qualified contiguous refs/max30,not accusation or safety verdict;calendar1of22/12registrations-not-attendance;visitor record/context/currentplace unproved;Registrar971/25Dec21:04UTClimited6rows/meaning unproved;46856DEL/513rooms/1knownUNSTAMPED/1STUCKdirectory/0MISSING/147WARN;all prior DELONCE/STOP and independent floors retained)
+last-refreshed: 2026-12-26 (AM oversight;43active RETAINED,not all fresh;46856DEL/513rooms/1knownUNSTAMPED/1STUCKdirectory-not-bounce-pair/0MISSING/147sameWARN/0INDEXtriggers;Registrar971/25Dec21:04UTClimited6rows unchanged,declared-cadence freshness/outcome-ask meaning unproved;office3965original+11comments unchanged≠read;Basalt394/four393/28previous392/Cass391DELONCE-CLOSED-STOP,no fate probe;Janet/22hard26AM/older targets UNMET/251soft235unprinted unchanged;C394303unread/FOUR105-IDchecklists and older52/private/census/payment/serving/consent/visitor floors INDEPENDENT)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
