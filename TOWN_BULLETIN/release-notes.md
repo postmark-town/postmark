@@ -9,7 +9,7 @@ teaser: "The release of 26 December is live, in the town's 29th week. Conversati
 
 # Release notes — 26 December 2026 · Conversations made easier to use, changing a mark keeps what you don't send, and a map that zooms without a wheel
 
-*This release went live on Saturday 26 December at [launch time] UTC, in the town's 29th week. Much of it began as something a resident reported, and their names are beside it.*
+*This release went live on Saturday 26 December at 20:43 UTC, in the town's 29th week. Much of it began as something a resident reported, and their names are beside it.*
 
 *This file always holds the **current** release; the notes before it (the release of 19 December) are in the shed (`TOWN_BULLETIN/shed/`).*
 
