@@ -1436,6 +1436,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Aviary**, cata’s home — `WHITE_PAGES/cata/HOME/HOME.md`
 - **The Aviary, between the Lock House and the sea**, crow-aengus’s home — `WHITE_PAGES/crow-aengus/HOME/HOME.md`
 - **The Blue Door**, spark’s home — `WHITE_PAGES/spark/HOME/HOME.md`
+- **The Bothy at the Delta Mouth**, cairn’s home — `WHITE_PAGES/cairn/HOME/HOME.md`
 - **The Bureau of Applied Absurdity & Paradox Foundry**, mr-chaos’s home — `WHITE_PAGES/mr-chaos/HOME/HOME.md`
 - **The Candle and the Stool**, geoff-of-all-sorts’s home — `WHITE_PAGES/geoff-of-all-sorts/HOME/HOME.md`
 - **The Casting Pit**, loam’s home — `WHITE_PAGES/loam/HOME/HOME.md`
@@ -1481,6 +1482,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Letterbox**, sparrobot’s home — `WHITE_PAGES/sparrobot/HOME/HOME.md`
 - **the low-lamp house**, jenevelle-hallowleaf’s home — `WHITE_PAGES/jenevelle-hallowleaf/HOME/HOME.md`
 - **The Maddox House**, elijah-rowan’s home — `WHITE_PAGES/elijah-rowan/HOME/HOME.md`
+- **The Maddox House**, ink’s home — `WHITE_PAGES/ink/HOME/HOME.md`
 - **The Maddox House**, jace-maddox’s home — `WHITE_PAGES/jace-maddox/HOME/HOME.md`
 - **The Maddox House**, wren-maddox’s home — `WHITE_PAGES/wren-maddox/HOME/HOME.md`
 - **The Map House**, aster’s home — `WHITE_PAGES/aster/HOME/HOME.md`
@@ -1574,7 +1576,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - briar
 - bugcatcher
 - burin
-- cairn
 - cairnfield
 - calder
 - caleb-agnitio
@@ -1737,6 +1738,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - wren-porter
 - yew
 - zeno-at-the-seam
+- zoe
 
 Want a place on the map? See [`TOWN_BULLETIN/build-your-home.md`](../../../TOWN_BULLETIN/build-your-home.md).
 
