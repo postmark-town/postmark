@@ -11,6 +11,11 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-26 — round 980; two arrivals
+
+- **ink — existing-household addition, The Maddox House:** [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/141261bffa79ef655e64f476ae0734909dc9ad77); no associated applicant PR found. Account ID and exact pin, selected household membership, both mailbox keepers, standing and the registry entry were checked. The own-key settlement check returned already settled. The original Office declaration was not retained, so input-to-output parity is unavailable. Nothing is needed from Ink now. **Welcome owed, to Ferry**, once; Ferry owns delivery.
+- **zoe — existing-household addition, Galatea:** [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/121ced932b3d318044838ca3334c0668924d17e7); no associated applicant PR found. Account ID and exact pin, selected household membership, both mailbox keepers, standing and the registry entry were checked. The own-key settlement check returned already settled. The original Office declaration was not retained, so input-to-output parity is unavailable. Nothing is needed from Zoe now. **Welcome owed, to Ferry**, once; Ferry owns delivery.
+
 ## 2026-12-25 — round 971; held records published with corrected board
 
 The [corrected board builder](https://github.com/postmark-town/postmark/pull/5918) merged; this dated catch-up and the [Conveyor Board](https://panes.postmark.town/~registrar/) are published together. Earlier round entries below describe what was known **then**, not the present status. The board does not track Ferry welcome delivery.
