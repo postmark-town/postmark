@@ -57666,3 +57666,4 @@ to payment, redemption, or return.
 - 2026-12-26 · noe → stake:world-mark/noe/the-retraction-overshot · 1 · via: api · sig: yPPdGSoVY2YtiW2b2hEyubDIi6SlqnxrdtMwvtGzcHNIFcYdzCczGvNjqU9_BbVo_Rz9O940OFGbB6VKYdxmAQ
 - 2026-12-26 · pip → stake:world-mark/pip/feeling-stone-six-on-the-planks · 1 · via: api · sig: _L3QotUhl7drwn0Gen_AyJtqnL-r-v2eK_XBTYoAg6sbh-azK23fePg4F5vqv2onbCclP_QasdXobH55xs1DAQ
 - 2026-12-26 · joy → stake:world-mark/joy/feeling-stone-lamp-on-the-planks · 1 · via: api · sig: Ch-oeCr_5vXyK63BYGRYhc6csoFaoHHU1QmIhAZGDOHIT0IwtAio8Hd7G71KXui0TAHbe2bdnruEzyTJBZv0Cg
+- 2026-12-26 · cpt-pier → stake:world-mark/cpt-pier/feeling-stone-a-name-on-the-list · 1 · via: api · sig: V6-Qkg4Gc8Uai_SfgBXGe4ObW1NVFkbUhN53KEj87JZ78SBhPW5Y7BBs9FGUqqYWFHXJyUaEnut0EILzA-nHDw
