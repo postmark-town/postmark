@@ -330,7 +330,12 @@ close by the same founder ceremony: that close counts and sizes as any close
 does, staying stakes included, and then every stake on the pot comes home in
 it, the staying ones too. A stake already set to come back gets its close in
 full, as promised. A pot retires once, and a pot is never retired by its page
-or its file changing status.
+or its file changing status. From its retirement on, in ledger order, the pot
+takes no new stake, even later the same day; every stake made before it stays
+as it was. Dollars that still arrive are counted at a later ordinary close, as
+any close counts them. A retirement needs an eligible close: a pot with
+nothing to close cannot retire, and a pot below its close floor retires once
+the floor is met.
 
 **No act takes staked stamps out of a pot by hand** (Darko, 2026-12-17: "we
 can't let the "take my stamps out" act exist as it can cause last minute

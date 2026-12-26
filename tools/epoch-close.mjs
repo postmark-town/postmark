@@ -27,8 +27,10 @@
 //               "stamps that stay return on retire", "retire happens at a
 //               close"): the same close also retires the pot. It counts as any
 //               close does, then every staying lot comes home in it; its block
-//               opens with a pot-retire row. Only with --close, once per pot,
-//               and never by editing the pot file.
+//               opens with a pot-retire row. Only with --close and no other
+//               verb, once per pot, and never by editing the pot file. From
+//               that row on the pot takes no new stake (stamp-verify); later
+//               dollars still close as any close does.
 //   --unstake   take a resident's OWN open keeping stake back out of a pot,
 //               before any close (founder-ruled 2026-09-17, after a site bug
 //               placed the same stake twice: "just unstake it by hand please,
@@ -217,9 +219,15 @@ function main() {
   };
 
   // A RETIREMENT IS AN ACT OF A CLOSE (CORE-307/c: "retire happens at a close"): there is no retire on its own, and no other verb
-  // carries one, so --retire without --close writes nothing, whatever else it was passed with.
-  if (has('--retire') && !has('--close'))
-    die('--retire retires a pot AT a close (CORE-307/c): pass it with --close --pot <id> --epoch YYYY-MM --date YYYY-MM-DD. Nothing was written.');
+  // carries one. --retire writes nothing unless --close is the only verb it rides: without --close, or beside any other verb (which
+  // would otherwise run first and drop it), it is refused here, before any branch reads or writes.
+  if (has('--retire')) {
+    const others = ['--receipt', '--grant', '--correct-hand', '--unstake', '--holo-held', '--keeping-held', '--ownership'].filter(has);
+    if (!has('--close'))
+      die('--retire retires a pot AT a close (CORE-307/c): pass it with --close --pot <id> --epoch YYYY-MM --date YYYY-MM-DD. Nothing was written.');
+    if (others.length)
+      die(`--retire rides only --close, never with ${others.join(' or ')} (CORE-307/c: "retire happens at a close"): run each verb on its own. Nothing was written.`);
+  }
 
   if (has('--holo-held')) {
     showEquity('--holo-held', foldHolo, 'no holo has ever minted — the seam is unexercised');

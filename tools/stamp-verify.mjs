@@ -334,6 +334,7 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
     const potFiles = new Map();          // pot -> file (cached)
     const closeSpans = new Map();        // `${pot}|${epoch}` -> { start, end } of the verified close block
     const potLotsSeen = new Set();       // `${pot}|${lot}` — every lot a stake has named (POS-1305)
+    const potRetiredAt = new Map();      // pot -> { epoch, lineNo } of its verified pot-retire row (CORE-306)
     const kDial = keepingDial(repo);
     let warnedNoKeepingDial = false;
     const householdsBase = householdKeys(repo);
@@ -475,6 +476,13 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
         if (!potOf(cls.pot)) {
           problems.push(`line ${lineNo}: LAWFUL fails — stake names unknown pot "${cls.pot}" (no WHITE_PAGES/pot-${cls.pot}.json)`); break;
         }
+        // A RETIRED POT TAKES NO NEW STAKE (CORE-306): its retirement brought every lot home, and it retires once, so a stake
+        // admitted after it could never be sent home by one. Judged in ledger order: a stake after the pot-retire row is refused,
+        // a later row on the same date included, while every stake before it stays as lawful as it was.
+        const retiredAt = potRetiredAt.get(cls.pot);
+        if (retiredAt) {
+          problems.push(`line ${lineNo}: LAWFUL fails — pot ${cls.pot} was retired at its ${retiredAt.epoch} close (line ${retiredAt.lineNo}); a retired pot takes no new stake`); break;
+        }
         const pk = `${cls.pot}|${cls.handle}`;
         potPosition.set(pk, (potPosition.get(pk) ?? 0) + cls.n);
         // POS-1305: a stake that chose names its lot, and a lot is one stake on its pot, ever
@@ -538,9 +546,11 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
 
       // THE RETIREMENT (CORE-306): arrow-free, so the movement fold never sees it; it is judged only as the first row of its close
       // block, which checkCloseBlock re-derives with the retirement and holds to the recorded rows byte for byte.
+      // From this row on, the pot takes no new stake (the pot-stake branch above).
       if (cls.kind === 'pot-retire') {
         const blockProblem = checkCloseBlock(i, cls);
         if (blockProblem) { problems.push(blockProblem); break; }
+        if (!potRetiredAt.has(cls.pot)) potRetiredAt.set(cls.pot, { epoch: cls.epoch, lineNo });
       }
 
       if (cls.kind === 'pot-return' || cls.kind === 'keeping-burn') {
