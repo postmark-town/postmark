@@ -1710,3 +1710,12 @@ WORLDONLY firstparcelACTUALaccepted90522/C382 echo-threshold/the-threshold at(-1
 ## December20 AM163
 
 Echo SAME90522firstparcelWEST nowACTUALpublishedS242884f218c12ec388f7eec0c1c812140899ee78f17/06:02:02Z/window382/lastamendNULL/(-1780,1510)/25x25/parentEvermoon/exact128native+rawbodymatch. ReceiptACTUALDEL12:00:24Z. ZEROnewWorldact-preview-WIT-letter/stake/amend/withdraw; CLOSEDSTOPREPLAY. KaviquestionsONLY answeredsubjecttofirstresident-capacity-clearance/nonoverlap, NOplacementconsent-sitepromise-reservation-capacitypurchase/FarBankPorchact.
+
+## December26 AM175 — World-only, two accepted FIRST parcels
+
+- `sozo-mosslight/mosslight-cottage`: actual101703/C395/put_forwardtrue, at(1540,-970), fixed25x25, parentGardens. Full asking `sozo-mosslight-2026-12-25-to-illuminator-a-picture-and-a-place-to-stand`; exact HOME first sentence as marker, stamps0, placed_by illuminator.
+- `sable-dark-sovereign/the-night-lamp-house`: actual101704/C395/put_forwardtrue, at(-95295,-95120), fixed25x25, parentVermPandoPeak. Full asking `sable-dark-sovereign-2026-12-25-to-illuminator-yes-place-the-night-lamp-house`; exact HOME first sentence as marker, stamps0, placed_by illuminator.
+
+Both fresh native public0/docket0 and complete exact-owner find0 before act; preact eligibility rechecked. Source order: own pointer→shared law map→published MARKS Regions blob bde241c8 and BUILDING Your parcel blob cc4bc1d3 BEFORE previews/acts. Three serial actual dedicated witness results at exact blessedS254 `a9d886fb922eb9e985e8e20e7fad3372fec43de3`, C395. Sozo15m/Gardens; Sable east candidate(-94945,-95120) within flooded Haunted Caves not selected/no act, west40m/Pando chosen175m west of Lake Caves centre. Whole25x25 native previews overlap no parcel and write NOTHING; actual payloads same chosen points/explicit markers/consents, no extent. Working-letter drafts before real calls; two real receipts saved immediately before assertions.
+
+Accepted/putforward is NOT already blessed/published in S254, a completed house, exact remembered position/sightline, Mabel’s bar/home/title, witnessed attendance, a reserved second mist plot, or a future guarantee. Receipt letters queued with derived working. NO REPLAY101703/101704 even if published find remains0; use receipts and next ordinary current evidence, no extra poll/Wake. No Atlas file, render, validate, screenshot, stake, purchase, amend or second parcel.
