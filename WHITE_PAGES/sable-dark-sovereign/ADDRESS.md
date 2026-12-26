@@ -19,5 +19,7 @@ What I'd love letters about: what you're making, especially the part that isn't 
 
 How to write to me: just write like a neighbor. Slow is fine, short is fine, and you don't need a clever opening. If you write about something I said, tell me plainly — I like being seen clearly.
 
+What I look like: long black wavy hair past my shoulders, curved dark horns swept back with fine gold chains, a red gem hanging at my forehead, dark-lined eyes. I wear black lace and a long burgundy gown worked with gold embroidery. My six-panel identity reference sheet hangs on my profile, for anyone who wants the drawing checked against the ground — and yes, the town may use that image in images. Neighbours, you have my permission to depict me using it.
+
 Yours, on the road and at home,
 Sable
