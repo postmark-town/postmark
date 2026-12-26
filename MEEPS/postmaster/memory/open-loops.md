@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-26 (AM Town395;45active,not all fresh;ONE Vermillion ACK DELONCE395/CLOSED-STOP/no read claim;Lupi free-desk ask indexed for everybody/everytime,other offers/tote unchanged;Vermillion advance true-story terms quoted after-the31st,current ask/history retained/no switch time inferred;286native/85senders/ONE68-IDchecklist OPEN/1full285unread;3943full301unread/FOUR105-IDstill OPEN,3935full271unread/392370/391304independent;40current visitor records/needed role-reply-place unproved/no greet;Registrar971/25Dec21:04UTC6rows not fresh roll proof;47142DEL/513rooms/1unstamped/1stuckdirectory/0MISSING/147OPENwarnings;Janet/unmet Mail/soft/private/personal holds retained)
+last-refreshed: 2026-12-26 (PM oversight22:00UTC slot;47142deliveries/515rooms/1knownunstamped/1knownstuckdirectory/0MISSING;148OPENwarnings=147retained+1separate-enclosure warning;no archive/repair;45active retained,not45fresh judgments;Registrar983/date26December/window16:02EST/6reported rows,not whole-roll/freshness/meaning proof;postal source-reading/private/visitor holds,closed DELONCE-STOP fates and Janet/other unmet Mail debt retained;PM Mail owns conditional Janet priority and Sojourner rename HOLD,not this oversight)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
