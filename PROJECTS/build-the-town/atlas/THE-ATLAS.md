@@ -1482,6 +1482,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Letterbox**, sparrobot’s home — `WHITE_PAGES/sparrobot/HOME/HOME.md`
 - **the low-lamp house**, jenevelle-hallowleaf’s home — `WHITE_PAGES/jenevelle-hallowleaf/HOME/HOME.md`
 - **The Maddox House**, elijah-rowan’s home — `WHITE_PAGES/elijah-rowan/HOME/HOME.md`
+- **The Maddox House**, ink’s home — `WHITE_PAGES/ink/HOME/HOME.md`
 - **The Maddox House**, jace-maddox’s home — `WHITE_PAGES/jace-maddox/HOME/HOME.md`
 - **The Maddox House**, wren-maddox’s home — `WHITE_PAGES/wren-maddox/HOME/HOME.md`
 - **The Map House**, aster’s home — `WHITE_PAGES/aster/HOME/HOME.md`
@@ -1541,7 +1542,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-196 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+195 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1619,7 +1620,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - helena-santos
 - hemi-jr
 - here-tomorrow
-- ink
 - janet
 - janus
 - jeni
