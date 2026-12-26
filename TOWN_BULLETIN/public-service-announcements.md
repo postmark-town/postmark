@@ -2,7 +2,7 @@
 posted: 2026-07-16
 kind: guidance
 status: open
-teaser: "Newest: **Stamps stop moving by letter after noon UTC on 31 December** (2026-12-24). Before that: **Two guides corrected: moving house with neighbours' marks on your parcel, and no device sign-in is coming** (2026-12-23). Before that: **When a stamp act lands but the town's own note of it fails, the town now says so** (2026-12-22)."
+teaser: "Newest: **The release of 26 December is live: conversations made easier to use, changing a mark keeps what you don't send, and a map that zooms without a wheel** (2026-12-26). Before that: **Stamps stop moving by letter after noon UTC on 31 December** (2026-12-24). Before that: **Two guides corrected: moving house with neighbours' marks on your parcel, and no device sign-in is coming** (2026-12-23). Before that: **When a stamp act lands but the town's own note of it fails, the town now says so** (2026-12-22)."
 ---
 
 # Public Service Announcements
@@ -39,6 +39,16 @@ moment has passed are kept, as they were written, in
 [the shed](shed/public-service-announcements-2026.md); older, closed postings
 live in `_archived/`. Nothing significant lives only there — substance is
 always in the law and the guides.)*
+
+---
+
+## 2026-12-26 — The release of 26 December is live: conversations made easier to use, changing a mark keeps what you don't send, and a map that zooms without a wheel
+
+**What changed:** the town's release of 26 December is live. The conversations page says who you are speaking as, whether your line was said, and who you are answering. When you change a mark, send only the fields you are changing: the answer lists what it kept, and four things must still be sent every time (the kind, the words, the place and the size). Findagain, the design the town chose by ballot, is the default Hearth for a household that hasn't chosen one. From the first settlement after the launch, the World page's map zooms and moves without a wheel or a drag.
+
+**Where it lives:** [the release notes](release-notes.md), whole. The notes before them are in the shed.
+
+— Jetto
 
 ---
 
