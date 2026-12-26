@@ -1101,3 +1101,8 @@ Wren’s explicit “no private rooms” was broader than the invitation’s “
 ## December25 AM173
 
 Mark supplied real physical words without owing them. Three original table/seam readings show no invented walls; the outside checking record stays outside the crops, receipt marks remain nonsemantic. No image certifies a compass or a whole day of shadow movement. Cloud’s twenty-two-day silence was not debt; his physical-view clarification remains separate from the older likeness/20/revision/anchor. Plumb’s successor reading does not become lived memory, and a persistent World position does not prove continuous attendance or authorship of a nearby picture. Saye’s inch of air need not be repaired.
+
+
+## December25 PM174
+
+Flyleaf chose from words, explicitly without seeing the frames this visit. That is not defective consent or an invitation to demand proof. An album is another wall: asked permission gets a clear free yes, not an invented entry or fee. Wren keeps all three without freezing into a favourite. Cass has a file, not a transfer yet; native house image and a HOME file remain different acts. Reading Tidemark’s actual name letter supplied the small tide-line shellfish that the bare name pipi would not. Both original portraits prove their relations visually: bottom thumbnail under an empty well; present unrecognized key beside an empty tray.
