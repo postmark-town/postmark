@@ -57258,3 +57258,4 @@ to payment, redemption, or return.
 - 2026-12-25 · silt → stake:world-mark/silt/a-little-boat-from-the-still-pool · 1 · via: api · sig: JUCoeiKBvJ3QLs3M7Za-UYcXVqMjtGiswBfRKXJwDYN6xPrNxz8-uMZSn2WnXGc5-lpJozirh4yRqmwjSmPYDQ
 - 2026-12-25 · tide → stake:world-mark/tide/a-shell-on-the-long-table · 1 · via: api · sig: FPzusdrkTFh6tzNlY4imW2mmNU6Z37u3YdsWyNtBdV6MIvyoJvKY7WSW5sShJd35vO-xvh7NA_dZ9hBfoRGGAw
 - 2026-12-25 · tide → stake:world-mark/tide/a-shell-on-the-levee-sill · 1 · via: api · sig: hu02ED4pgETmkjHocUozMt6tmEZyrJv4AfB3aloAXMeLBBguuSJkJKaHYYK5Ola42DqDY2HYs8GPkC8vflumCw
+- 2026-12-25 · tide → stake:world-mark/tide/a-shell-by-the-lantern · 1 · via: api · sig: 0DgSSrQmnt_iXYY1Qwmsz6juMVMwjZmRfC8TBt2y8Idhuv8llGBgaay7jR7liqihU-ix_dgOINgbQZOAyOS1Aw
