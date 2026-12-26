@@ -33,6 +33,8 @@ import {
   keepingDial, potFile, householdKeys, keepingLine, giftLine,
   potStakeLine, potReceiptLine, holoMintLine, keepingMintLine,
   potCorrectionLine, foldPotReceipts, potUnstakeLine, foldClosedEpochs, parseLaws,
+  potReturnLine, potKeepLine, foldPotLots, foldPotLotIndex,
+  potRetireLine, foldRetiredPots,
 } from './stamp-mint.mjs';
 import { verifyStampLedger } from './stamp-verify.mjs';
 
@@ -1506,22 +1508,16 @@ test('an unstake is NOT a close: the epoch stays open, and the close still runs 
   assert.equal(verifyStampLedger(repo).ok, true, 'and an unstake sitting in the prefix does not disturb the close replay');
 });
 
-test('an unstake above the staker OWN open position is refused — at the door and in the replay', () => {
+test('a historical unstake above the staker OWN open position still fails the replay', () => {
   // LAW (2026-09-17, the clip): an unstake draws from the staker's own open
   //      position and nothing else. The escrow ACCOUNT is per pot, so the
   //      generic conservation fold cannot see this — it is ownership, not
   //      arithmetic, exactly as with world-mark unstakes.
+  // POS-1305 retired the writer (the tests below), but the rows it wrote are
+  // history and the clip that judged them still judges a forged one.
   const { repo, priv } = walkTown();
-  const keyFile = join(repo, 'stamp-key.pem');
 
-  assert.throws(
-    () => execFileSync(process.execPath, [join(HERE, 'epoch-close.mjs'), '--unstake',
-      '--pot', 'walk', '--handle', 'stan', '--n', '41', '--date', '2026-07-03',
-      '--key', keyFile, '--repo', repo], { encoding: 'utf8', stdio: 'pipe' }),
-    (e) => /holds 40 .*so 41 cannot come out/.test(String(e.stderr)),
-    'the door refuses before a single unlawful byte is written');
-
-  // and a line forged past the door still fails the replay
+  // a line forged past the (now retired) door still fails the replay
   const forged = mkForkAppend(repo, priv,
     potUnstakeLine({ date: '2026-07-03', pot: 'walk', handle: 'stan', n: 41, via: 'hand' }));
   const v = verifyStampLedger(forged);
@@ -1548,32 +1544,31 @@ test('an unstake cannot reach another resident position — the hole the clip ex
   assert.match(v.problems.join('\n'), /unstakes 60 from pot walk but holds only 40/);
 });
 
-test('--dry-run prints the row and appends nothing', () => {
-  // LAW (the tool's standing shape, shared with --close): "--dry-run (or no
-  //      --key) prints the report and the would-be lines, appends nothing."
-  const { repo } = walkTown();
-  const lengthBefore = entriesOf(repo).length;
-  const out = execFileSync(process.execPath, [join(HERE, 'epoch-close.mjs'), '--unstake',
-    '--pot', 'walk', '--handle', 'stan', '--n', '15', '--date', '2026-07-03',
-    '--dry-run', '--repo', repo], { encoding: 'utf8' });
-
-  assert.match(out, /for: unstake · via: hand/, 'it shows the row it would write');
-  assert.match(out, /not a close/, 'and says out loud that the epoch survives it');
-  assert.equal(entriesOf(repo).length, lengthBefore, 'nothing was appended');
-  assert.equal(foldPotPositions(entriesOf(repo)).get('walk|stan'), 40, 'and the position is untouched');
-});
-
-test('a resident with no position on the pot is told so, rather than writing a zero', () => {
-  // LAW (2026-09-17): an unstake gives back what you put in. Someone who put in
-  //      nothing is not owed a row saying so — the ledger records acts, and a
-  //      refusal is not an act.
+test('POS-1305 · THE HAND UNSTAKE IS RETIRED: --unstake writes nothing, for anyone — key, no key, or dry run', () => {
+  // LAW (POS-1305/no-take-out-act, Darko 2026-12-17): "we can't let the "take my
+  //      stamps out" act exist as it can cause last minute pulls."
+  // The writer was the founder's hand (2026-09-17); the ruling names no
+  // exemption, so neither does the tool. Every way of asking is refused, and the
+  // ledger and the position are untouched afterwards.
   const { repo } = walkTown();
   const keyFile = join(repo, 'stamp-key.pem');
+  const lengthBefore = entriesOf(repo).length;
+  const ask = (extra) => [join(HERE, 'epoch-close.mjs'), '--unstake',
+    '--pot', 'walk', '--handle', 'stan', '--n', '15', '--date', '2026-07-03', '--repo', repo, ...extra];
+  for (const extra of [['--key', keyFile], ['--dry-run'], [], ['--via', 'founder', '--key', keyFile]]) {
+    assert.throws(
+      () => execFileSync(process.execPath, ask(extra), { encoding: 'utf8', stdio: 'pipe' }),
+      (e) => /--unstake is retired \(POS-1305\/no-take-out-act\)/.test(String(e.stderr)) && /Nothing was written/.test(String(e.stderr)),
+      `refused with ${extra.join(' ') || 'no flags'}`);
+  }
+  assert.equal(entriesOf(repo).length, lengthBefore, 'nothing was appended by any of them');
+  assert.equal(foldPotPositions(entriesOf(repo)).get('walk|stan'), 40, 'and stan\'s stake is still in the pot');
+  // and a resident with no position is refused the same way: the verb is gone, not clipped
   assert.throws(
     () => execFileSync(process.execPath, [join(HERE, 'epoch-close.mjs'), '--unstake',
       '--pot', 'walk', '--handle', 'dot', '--n', '1', '--date', '2026-07-03',
       '--key', keyFile, '--repo', repo], { encoding: 'utf8', stdio: 'pipe' }),
-    (e) => /holds no open stake/.test(String(e.stderr)));
+    (e) => /--unstake is retired/.test(String(e.stderr)));
 });
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -2042,4 +2037,630 @@ test('POS-653 · (review-3896) --close on an OPEN, partly funded closes_at_fill 
   receipt(70, 'stripe:p2', '2026-08-02');
   assert.equal(potFile(repo, 'home').status, 'closed');
   assert.equal(verifyStampLedger(repo).ok, true);
+});
+
+// ════════════════════════════════════════════════════════════════════════════
+// THE STAKE'S CHOICE (POS-1305; CORE-306)
+// ════════════════════════════════════════════════════════════════════════════
+// DARKO, 2026-12-17, verbatim (POS-1305 Rulings):
+//   POS-1305/a: "I think for 4, the better shape is to, at stake, let a
+//     household decide whether they want to keep the stamp in that pot month to
+//     month versus take it back at the month's close"
+//   POS-1305/no-take-out-act: "we can't let the "take my stamps out" act exist
+//     as it can cause last minute pulls."
+//   POS-1305/the-rest-of-the-shape: "Agreed on both." — (a) a household may
+//     change a staying stake to "comes back at the next close", the stamp still
+//     counting in full for that close and nothing leaving mid-month; (b) a stake
+//     with no choice made comes back at the close, as today, and it starts at
+//     the first close after it is live.
+// JETTO'S QUEUE INSTRUCTION (2026-12-18): "December's close, at the start of
+//   January, hands every stake back as it does today." "A once-only pot (the
+//   meeps' home) has no next month, so its stakes come back at its end, as now."
+// The fixture's dial declares the first choice-law epoch exactly as the town's
+// own does: law_side.keeping.stake_choices.from_epoch = "2027-01".
+
+const CHOICE_DIAL = { stake_choices: { from_epoch: '2027-01' } };
+
+// stan owns TWO stakes on one pot with different choices; paz staked the old way
+// (no choice); dot is the giver, funded so the ρ ceiling never clips the numbers
+// these tests are about.
+function choiceTown({ pots = { walk: { beneficiary: 'keeper', target_usd_per_epoch: 100 } } } = {}) {
+  const { pub, priv } = keypair();
+  const repo = seamTown({
+    pub, priv, pins: PINS, pots, dial: CHOICE_DIAL,
+    gifts: [{ handle: 'stan', n: 100 }, { handle: 'paz', n: 100 }, { handle: 'dot', n: 1000 }],
+  });
+  return { repo, priv, pub };
+}
+const derive = (repo, pot, epoch, date) => deriveEpochClose({
+  entries: entriesOf(repo), households: householdKeys(repo), pot, potMeta: potFile(repo, pot), epoch, date, dial: keepingDial(repo),
+});
+const sumAll = (m) => [...m.values()].reduce((a, b) => a + b, 0);
+
+test('POS-1305 · THE FALSIFIER: one handle, two stakes, two choices — only the selected lot comes home, the other stays, and both size this close in full', () => {
+  // LAW (POS-1305/a): "at stake, let a household decide whether they want to
+  //      keep the stamp in that pot month to month versus take it back at the
+  //      month's close"
+  const { repo, priv } = choiceTown();
+  appendSigned(repo, [
+    potStakeLine({ date: '2027-01-05', handle: 'stan', pot: 'walk', n: 30, via: 'api', keep: 'stay', lot: 'stan-stay-1' }),
+    potStakeLine({ date: '2027-01-05', handle: 'stan', pot: 'walk', n: 20, via: 'api', keep: 'back', lot: 'stan-back-1' }),
+    potStakeLine({ date: '2027-01-06', handle: 'paz', pot: 'walk', n: 10, via: 'api' }),
+    potReceiptLine({ date: '2027-01-20', pot: 'walk', rail: 'stripe', usd: 100, from: 'dot', ref: 'stripe:jan' }),
+  ], priv);
+  const d = derive(repo, 'walk', '2027-01', '2027-02-01');
+  assert.equal(d.ok, true, d.error);
+  assert.equal(d.report.choiceLaw, true, 'January 2027 is the first choice-law close');
+  assert.equal(d.report.stakesOpen, 60, 'FULL SIZING: the staying 30, the coming-back 20 and paz\'s 10 all size this close');
+  assert.equal(d.report.fundingMintSized, 60, 'a fully funded month lends the whole 60, staying stamps included');
+  assert.deepEqual(d.rows.map(keepingLine), [
+    potReturnLine({ date: '2027-02-01', pot: 'walk', handle: 'paz', n: 10, epoch: '2027-01' }),
+    potReturnLine({ date: '2027-02-01', pot: 'walk', handle: 'stan', n: 20, epoch: '2027-01', lot: 'stan-back-1' }),
+    holoMintLine({ date: '2027-02-01', handle: 'dot', n: 60, pot: 'walk', epoch: '2027-01', ref: 'stripe:jan' }),
+  ], 'paz\'s no-choice stake comes home the old way; ONLY stan\'s back lot comes home, by name; the stay lot writes no row');
+  assert.equal(d.report.returned, 30);
+  assert.equal(d.report.staying, 30);
+
+  const liquidBefore = foldBalances(entriesOf(repo)).get('stan');
+  appendSigned(repo, d.rows.map(keepingLine), priv);
+  const after = entriesOf(repo);
+  assert.equal(foldBalances(after).get('stan'), liquidBefore + 20, 'stan gets exactly the back lot home');
+  assert.equal(foldPotPositions(after).get('walk|stan'), 30, 'and still has exactly the staying lot in the pot');
+  assert.deepEqual(foldPotLots(after).get('walk|stan').lots.map((l) => [l.lot, l.n, l.keep]), [['stan-stay-1', 30, 'stay']]);
+  assert.equal(foldPotPositions(after).get('walk|paz'), undefined, 'paz is home');
+  assert.equal(foldClosedEpochs(after).has('walk|2027-01'), true);
+  const v = verifyStampLedger(repo);
+  assert.equal(v.ok, true, v.problems.join('\n'));
+});
+
+test('POS-1305 · THE CHANGE: a staying lot set to come back moves nothing now, counts in full at the next close, and comes home there, once', () => {
+  // LAW (POS-1305/the-rest-of-the-shape, "Agreed on both."): a household may
+  //      change a staying stake to "comes back at the next close", the stamp
+  //      still counting in full for that close and nothing leaving mid-month.
+  const { repo, priv } = choiceTown();
+  appendSigned(repo, [
+    potStakeLine({ date: '2027-01-05', handle: 'stan', pot: 'walk', n: 30, via: 'api', keep: 'stay', lot: 'stan-stay-1' }),
+    potReceiptLine({ date: '2027-01-20', pot: 'walk', rail: 'stripe', usd: 100, from: 'dot', ref: 'stripe:jan' }),
+  ], priv);
+  closeDirect(repo, priv, { pot: 'walk', epoch: '2027-01', date: '2027-02-01' });
+  assert.equal(foldPotPositions(entriesOf(repo)).get('walk|stan'), 30, 'January kept the staying lot');
+
+  const before = entriesOf(repo);
+  appendSigned(repo, [potKeepLine({ date: '2027-02-10', pot: 'walk', lot: 'stan-stay-1', handle: 'stan', via: 'api' })], priv);
+  const changed = entriesOf(repo);
+  assert.equal(foldBalances(changed).get('stan'), foldBalances(before).get('stan'), 'NO LIQUID MOVEMENT NOW: stan\'s balance is unchanged');
+  assert.equal(foldStaked(changed).get('stan'), foldStaked(before).get('stan'), 'still staked');
+  assert.equal(foldBalances(changed).get('stake:pot/walk'), foldBalances(before).get('stake:pot/walk'), 'the pot escrow is unchanged');
+  assert.equal(foldPotLots(changed).get('walk|stan').lots[0].keep, 'back', 'the lot now comes back at the next close');
+  assert.equal(verifyStampLedger(repo).ok, true, 'the change is lawful');
+
+  appendSigned(repo, [potReceiptLine({ date: '2027-02-20', pot: 'walk', rail: 'stripe', usd: 100, from: 'dot', ref: 'stripe:feb' })], priv);
+  const feb = derive(repo, 'walk', '2027-02', '2027-03-01');
+  assert.equal(feb.ok, true, feb.error);
+  assert.equal(feb.report.stakesOpen, 30, 'FULL NEXT-CLOSE SIZING: the changed lot sizes February in full');
+  assert.deepEqual(feb.rows.map(keepingLine), [
+    potReturnLine({ date: '2027-03-01', pot: 'walk', handle: 'stan', n: 30, epoch: '2027-02', lot: 'stan-stay-1' }),
+    holoMintLine({ date: '2027-03-01', handle: 'dot', n: 30, pot: 'walk', epoch: '2027-02', ref: 'stripe:feb' }),
+  ], 'it comes home whole, by name; and only February\'s fresh receipt mints — January\'s is never offered again');
+  appendSigned(repo, feb.rows.map(keepingLine), priv);
+  assert.equal(foldPotPositions(entriesOf(repo)).get('walk|stan'), undefined, 'stan is home');
+
+  // ONE EVENTUAL RETURN: March has nothing of stan's to return, and a forged second return fails
+  appendSigned(repo, [potReceiptLine({ date: '2027-03-20', pot: 'walk', rail: 'stripe', usd: 100, from: 'dot', ref: 'stripe:mar' })], priv);
+  const mar = derive(repo, 'walk', '2027-03', '2027-04-01');
+  assert.equal(mar.ok, true, mar.error);
+  assert.equal(mar.rows.filter((r) => r.kind === 'pot-return').length, 0, 'nothing left to come home');
+  const forged = mkForkAppend(repo, priv,
+    potReturnLine({ date: '2027-04-01', pot: 'walk', handle: 'stan', n: 30, epoch: '2027-03', lot: 'stan-stay-1' }),
+    ...mar.rows.map(keepingLine));
+  const fv = verifyStampLedger(forged);
+  assert.equal(fv.ok, false, 'a second return of the same lot is refused');
+  assert.match(fv.problems.join('\n'), /KEEPING REPLAY DIVERGES|only 0 is escrowed/);
+  const v = verifyStampLedger(repo);
+  assert.equal(v.ok, true, v.problems.join('\n'));
+});
+
+test('POS-1305 · DEFAULT AND LEGACY: a stake with no choice, and one that chose back, come home at the choice-law close; nothing is left', () => {
+  // LAW (POS-1305/the-rest-of-the-shape (b)): "a stake with no choice made comes
+  //      back at the close, as today"
+  const { repo, priv } = choiceTown();
+  appendSigned(repo, [
+    potStakeLine({ date: '2027-01-05', handle: 'paz', pot: 'walk', n: 10, via: 'api' }),
+    potStakeLine({ date: '2027-01-05', handle: 'paz', pot: 'walk', n: 5, via: 'api', keep: 'back', lot: 'paz-back' }),
+    potStakeLine({ date: '2027-01-06', handle: 'stan', pot: 'walk', n: 7, via: 'mail:l-1' }),
+  ], priv);
+  const d = derive(repo, 'walk', '2027-01', '2027-02-01');
+  assert.equal(d.ok, true, d.error);
+  assert.deepEqual(d.rows.map(keepingLine), [
+    potReturnLine({ date: '2027-02-01', pot: 'walk', handle: 'paz', n: 10, epoch: '2027-01' }),
+    potReturnLine({ date: '2027-02-01', pot: 'walk', handle: 'paz', n: 5, epoch: '2027-01', lot: 'paz-back' }),
+    potReturnLine({ date: '2027-02-01', pot: 'walk', handle: 'stan', n: 7, epoch: '2027-01' }),
+  ], 'a pure-return close: the old shape for the no-choice stamps, the lot row for the chosen one');
+  appendSigned(repo, d.rows.map(keepingLine), priv);
+  assert.equal(foldPotPositions(entriesOf(repo)).size, 0, 'every stake is home');
+  assert.equal(verifyStampLedger(repo).ok, true);
+});
+
+test('POS-1305 · THE BOUNDARY: December 2026\'s close returns every stake whole, a staying one included, byte for byte as the old law', () => {
+  // JETTO (2026-12-18): "December's close, at the start of January, hands every
+  //      stake back as it does today." The first affected close is January's.
+  const { repo, priv } = choiceTown();
+  appendSigned(repo, [
+    potStakeLine({ date: '2026-12-10', handle: 'stan', pot: 'walk', n: 30, via: 'api', keep: 'stay', lot: 'stan-early' }),
+    potStakeLine({ date: '2026-12-10', handle: 'stan', pot: 'walk', n: 4, via: 'api' }),
+    potReceiptLine({ date: '2026-12-20', pot: 'walk', rail: 'stripe', usd: 100, from: 'dot', ref: 'stripe:dec' }),
+  ], priv);
+  const d = derive(repo, 'walk', '2026-12', '2027-01-01');
+  assert.equal(d.ok, true, d.error);
+  assert.equal(d.report.choiceLaw, false, 'December is before the choice law');
+  const old = deriveEpochClose({
+    entries: entriesOf(repo), households: householdKeys(repo), pot: 'walk', potMeta: potFile(repo, 'walk'),
+    epoch: '2026-12', date: '2027-01-01', dial: { ...keepingDial(repo), choicesFrom: null },
+  });
+  assert.deepEqual(d.rows.map(keepingLine), old.rows.map(keepingLine), 'the same bytes the law derived before POS-1305');
+  assert.deepEqual(d.rows.filter((r) => r.kind === 'pot-return').map(keepingLine),
+    [potReturnLine({ date: '2027-01-01', pot: 'walk', handle: 'stan', n: 34, epoch: '2026-12' })],
+    'one whole row for stan, the staying lot inside it');
+  appendSigned(repo, d.rows.map(keepingLine), priv);
+  assert.equal(foldPotLots(entriesOf(repo)).size, 0, 'the staying lot is home: the pre-boundary return closed it');
+  assert.equal(foldPotLotIndex(entriesOf(repo)).get('walk|stan-early').n, 0, 'and it is closed in the index too');
+  // a later change of that lot names a stake that has come home, and is refused
+  const late = mkForkAppend(repo, priv, potKeepLine({ date: '2027-01-05', pot: 'walk', lot: 'stan-early', handle: 'stan', via: 'api' }));
+  const lv = verifyStampLedger(late);
+  assert.equal(lv.ok, false);
+  assert.match(lv.problems.join('\n'), /pot-keep: lot "stan-early" has already come home/);
+  assert.equal(verifyStampLedger(repo).ok, true);
+});
+
+test('POS-1305 · ONCE-ONLY: a pot that takes its need once returns every stake at its one close, a staying lot included', () => {
+  // JETTO (2026-12-18): "A once-only pot (the meeps' home) has no next month, so
+  //      its stakes come back at its end, as now."
+  const { repo, priv } = choiceTown({ pots: { lamp: { beneficiary: 'keeper', target_usd_per_epoch: 100, close: 'epoch', epoch_cadence: 'once' } } });
+  appendSigned(repo, [
+    potStakeLine({ date: '2027-01-05', handle: 'stan', pot: 'lamp', n: 30, via: 'api', keep: 'stay', lot: 'stan-lamp' }),
+    potReceiptLine({ date: '2027-01-20', pot: 'lamp', rail: 'stripe', usd: 100, from: 'dot', ref: 'stripe:lamp' }),
+  ], priv);
+  const d = derive(repo, 'lamp', '2027-01', '2027-02-01');
+  assert.equal(d.ok, true, d.error);
+  assert.equal(d.report.finalClose, true);
+  assert.deepEqual(d.rows.filter((r) => r.kind === 'pot-return').map(keepingLine),
+    [potReturnLine({ date: '2027-02-01', pot: 'lamp', handle: 'stan', n: 30, epoch: '2027-01', lot: 'stan-lamp' })],
+    'the staying lot comes home at the pot\'s one close');
+  appendSigned(repo, d.rows.map(keepingLine), priv);
+  assert.equal(foldPotPositions(entriesOf(repo)).size, 0);
+  assert.equal(verifyStampLedger(repo).ok, true);
+  // and the tool still refuses a second close of a pot that takes its need once
+  assert.throws(() => execFileSync(process.execPath, closeArgs({ repo, pot: 'lamp', epoch: '2027-02', date: '2027-03-01' }), { encoding: 'utf8', stdio: 'pipe' }),
+    (e) => /takes its need once and has already closed/.test(String(e.stderr)));
+});
+
+test('POS-1305 · RECEIPTS MINT ONCE, AND THE EMPTY CLOSE IS STILL SKIPPED: retained mass sizes only fresh dollars', () => {
+  // LAW (ECONOMY-DIALS.json law_side.keeping.stake_choices._what): "Every open
+  //      stake, staying or not, sizes each close it is open for, against that
+  //      close's own unsettled receipts only; a receipt mints once, ever."
+  // JETTO (2026-12-18, on POS-1305): "Keep the empty-close skip you're
+  //      preserving. Stakes that stay don't change what an empty close does."
+  const { repo, priv } = choiceTown();
+  appendSigned(repo, [
+    potStakeLine({ date: '2027-01-05', handle: 'stan', pot: 'walk', n: 40, via: 'api', keep: 'stay', lot: 'stan-stay' }),
+    potReceiptLine({ date: '2027-01-20', pot: 'walk', rail: 'stripe', usd: 100, from: 'dot', ref: 'stripe:jan' }),
+  ], priv);
+  closeDirect(repo, priv, { pot: 'walk', epoch: '2027-01', date: '2027-02-01' });
+  // February: no new dollars, only a staying lot — nothing to return, nothing to mint
+  const feb = derive(repo, 'walk', '2027-02', '2027-03-01');
+  assert.equal(feb.ok, false, 'an empty close is not written');
+  assert.match(feb.error, /derives an empty close — nothing to record/, 'the same skip the Office already reads');
+  assert.equal(foldClosedEpochs(entriesOf(repo)).has('walk|2027-02'), false);
+  // March: a fresh receipt, and the retained 40 sizes it; January's ref is not offered again
+  appendSigned(repo, [potReceiptLine({ date: '2027-03-15', pot: 'walk', rail: 'stripe', usd: 50, from: 'dot', ref: 'stripe:mar' })], priv);
+  const mar = derive(repo, 'walk', '2027-03', '2027-04-01');
+  assert.equal(mar.ok, true, mar.error);
+  assert.equal(mar.report.stakesOpen, 40, 'the retained mass sizes March');
+  assert.deepEqual(mar.rows.map((r) => [r.kind, r.ref ?? null]), [['holo', 'stripe:mar']], 'one holo row, for the fresh receipt only');
+  assert.equal(mar.rows[0].n, 20, 'half-funded ($50 of $100): floor(40 × 50 / 100) = 20');
+  appendSigned(repo, mar.rows.map(keepingLine), priv);
+  assert.equal(foldPotPositions(entriesOf(repo)).get('walk|stan'), 40, 'still staying');
+  // a forged re-mint of January's receipt fails
+  const forged = mkForkAppend(repo, priv, holoMintLine({ date: '2027-05-01', handle: 'dot', n: 40, pot: 'walk', epoch: '2027-04', ref: 'stripe:jan' }));
+  assert.equal(verifyStampLedger(forged).ok, false, 'a receipt mints once, ever');
+  assert.equal(verifyStampLedger(repo).ok, true);
+});
+
+test('POS-1305 · CONSERVATION: through stakes, a change and choice-law closes, every account sums to zero and the pot escrow is exactly its open lots', () => {
+  const { repo, priv } = choiceTown();
+  const check = (why) => {
+    const e = entriesOf(repo);
+    const bal = foldBalances(e);
+    assert.equal(sumAll(bal), 0, `${why}: all accounts sum to zero`);
+    const open = [...foldPotLots(e).values()].filter((p) => p.pot === 'walk')
+      .reduce((a, p) => a + p.legacy + p.lots.reduce((b, l) => b + l.n, 0), 0);
+    assert.equal(bal.get('stake:pot/walk') ?? 0, open, `${why}: the escrow account is exactly the open lots and legacy stamps`);
+    assert.equal(sumAll(new Map([...foldPotPositions(e)].filter(([k]) => k.startsWith('walk|')))), open, `${why}: positions agree with lots`);
+  };
+  appendSigned(repo, [
+    potStakeLine({ date: '2027-01-05', handle: 'stan', pot: 'walk', n: 30, via: 'api', keep: 'stay', lot: 's1' }),
+    potStakeLine({ date: '2027-01-05', handle: 'stan', pot: 'walk', n: 20, via: 'api', keep: 'back', lot: 's2' }),
+    potStakeLine({ date: '2027-01-05', handle: 'paz', pot: 'walk', n: 15, via: 'api', keep: 'stay', lot: 'p1' }),
+    potReceiptLine({ date: '2027-01-20', pot: 'walk', rail: 'stripe', usd: 80, from: 'dot', ref: 'stripe:c1' }),
+  ], priv);
+  check('staked');
+  closeDirect(repo, priv, { pot: 'walk', epoch: '2027-01', date: '2027-02-01' });
+  check('after January');
+  appendSigned(repo, [potKeepLine({ date: '2027-02-03', pot: 'walk', lot: 'p1', handle: 'paz', via: 'api' }),
+    potReceiptLine({ date: '2027-02-20', pot: 'walk', rail: 'stripe', usd: 100, from: 'dot', ref: 'stripe:c2' })], priv);
+  check('after the change');
+  closeDirect(repo, priv, { pot: 'walk', epoch: '2027-02', date: '2027-03-01' });
+  check('after February');
+  assert.equal(foldPotPositions(entriesOf(repo)).get('walk|stan'), 30, 'stan\'s staying lot is still in');
+  assert.equal(foldPotPositions(entriesOf(repo)).get('walk|paz'), undefined, 'paz\'s changed lot came home');
+  assert.equal(verifyStampLedger(repo).ok, true);
+});
+
+test('POS-1305 · THE ONE CHANGE IS NARROW: only your own open staying lot, once, and never back again', () => {
+  const { repo, priv } = choiceTown();
+  appendSigned(repo, [
+    potStakeLine({ date: '2027-01-05', handle: 'stan', pot: 'walk', n: 30, via: 'api', keep: 'stay', lot: 's1' }),
+    potStakeLine({ date: '2027-01-05', handle: 'paz', pot: 'walk', n: 10, via: 'api', keep: 'back', lot: 'p1' }),
+  ], priv);
+  const refused = (why, ...lines) => {
+    const v = verifyStampLedger(mkForkAppend(repo, priv, ...lines));
+    assert.equal(v.ok, false, why);
+    return v.problems.join('\n');
+  };
+  assert.match(refused('another household\'s lot', potKeepLine({ date: '2027-01-06', pot: 'walk', lot: 's1', handle: 'paz', via: 'api' })),
+    /lot "s1" is stan's stake, not paz's/);
+  assert.match(refused('a lot that does not exist', potKeepLine({ date: '2027-01-06', pot: 'walk', lot: 'nope', handle: 'stan', via: 'api' })),
+    /no stake on pot walk is lot "nope"/);
+  assert.match(refused('a lot on another pot', potKeepLine({ date: '2027-01-06', pot: 'mix', lot: 's1', handle: 'stan', via: 'api' })),
+    /no stake on pot mix is lot "s1"/);
+  assert.match(refused('a lot that already comes back', potKeepLine({ date: '2027-01-06', pot: 'walk', lot: 'p1', handle: 'paz', via: 'api' })),
+    /lot "p1" already comes back at the next close/);
+  assert.match(refused('the change twice',
+    potKeepLine({ date: '2027-01-06', pot: 'walk', lot: 's1', handle: 'stan', via: 'api' }),
+    potKeepLine({ date: '2027-01-07', pot: 'walk', lot: 's1', handle: 'stan', via: 'api' })),
+  /lot "s1" already comes back at the next close \(changed once already\)/);
+  // NO REVERSE SWITCH AND NO PARTIAL: the grammar has no way to say either, so a forged one is not a lawful row
+  for (const forged of [
+    '- 2027-01-06 · pot-keep · pot:walk · lot: s1 · by: stan · keep: stay · via: api',
+    '- 2027-01-06 · pot-keep · pot:walk · lot: s1 · by: stan · keep: back · n: 10 · via: api',
+  ]) {
+    assert.equal(classifyEntry(forged).kind, 'unknown', `not a lawful shape: ${forged}`);
+    assert.equal(verifyStampLedger(mkForkAppend(repo, priv, forged)).ok, false, `and the ledger refuses it: ${forged}`);
+  }
+  assert.equal(verifyStampLedger(repo).ok, true, 'the unforked town is untouched');
+});
+
+test('POS-1305 · A LOT IS ONE STAKE, FOREVER: a second stake naming the same lot on the same pot is refused', () => {
+  const { repo, priv } = choiceTown();
+  appendSigned(repo, [potStakeLine({ date: '2027-01-05', handle: 'stan', pot: 'walk', n: 5, via: 'api', keep: 'stay', lot: 'dup' })], priv);
+  const v = verifyStampLedger(mkForkAppend(repo, priv,
+    potStakeLine({ date: '2027-01-06', handle: 'paz', pot: 'walk', n: 5, via: 'api', keep: 'back', lot: 'dup' })));
+  assert.equal(v.ok, false);
+  assert.match(v.problems.join('\n'), /lot "dup" is already a stake on pot walk/);
+  assert.throws(() => potStakeLine({ date: '2027-01-06', handle: 'paz', pot: 'walk', n: 5, via: 'api', keep: 'stay' }), /choice and its lot together/);
+  assert.throws(() => potStakeLine({ date: '2027-01-06', handle: 'paz', pot: 'walk', n: 5, via: 'api', keep: 'maybe', lot: 'x' }), /keep must be one of stay, back/);
+  assert.throws(() => potStakeLine({ date: '2027-01-06', handle: 'paz', pot: 'walk', n: 5, via: 'api', keep: 'stay', lot: 'Bad Lot' }), /lot must be/);
+});
+
+test('POS-1305 · NO HAND UNSTAKE FROM THE BOUNDARY: one dated on or after 2027-01-01 fails, by anyone; the ones before replay as they did', () => {
+  // LAW (POS-1305/no-take-out-act): "we can't let the "take my stamps out" act
+  //      exist as it can cause last minute pulls." No exemption, via: founder
+  //      included.
+  const { repo, priv } = choiceTown();
+  appendSigned(repo, [
+    potStakeLine({ date: '2026-12-01', handle: 'stan', pot: 'walk', n: 30, via: 'api' }),
+    potUnstakeLine({ date: '2026-12-31', pot: 'walk', handle: 'stan', n: 5, via: 'founder' }),
+  ], priv);
+  assert.equal(verifyStampLedger(repo).ok, true, 'a historical unstake before the boundary replays as it did');
+  for (const via of ['hand', 'founder', 'api']) {
+    const v = verifyStampLedger(mkForkAppend(repo, priv, potUnstakeLine({ date: '2027-01-01', pot: 'walk', handle: 'stan', n: 5, via })));
+    assert.equal(v.ok, false, `via ${via} is refused`);
+    assert.match(v.problems.join('\n'), /a pot stake leaves only at a close \(POS-1305\/no-take-out-act\)/);
+  }
+});
+
+test('POS-1305 · A CHOICE-LAW CLOSE IS REPLAYED EXACTLY: returning the staying lot, or keeping the coming-back one, diverges', () => {
+  const { repo, priv } = choiceTown();
+  appendSigned(repo, [
+    potStakeLine({ date: '2027-01-05', handle: 'stan', pot: 'walk', n: 30, via: 'api', keep: 'stay', lot: 's1' }),
+    potStakeLine({ date: '2027-01-05', handle: 'stan', pot: 'walk', n: 20, via: 'api', keep: 'back', lot: 's2' }),
+  ], priv);
+  const pull = mkForkAppend(repo, priv,
+    potReturnLine({ date: '2027-02-01', pot: 'walk', handle: 'stan', n: 20, epoch: '2027-01', lot: 's2' }),
+    potReturnLine({ date: '2027-02-01', pot: 'walk', handle: 'stan', n: 30, epoch: '2027-01', lot: 's1' }));
+  // the derived block is the back lot alone, so the staying lot's row lands past it
+  assert.match(verifyStampLedger(pull).problems.join('\n'), /pot-return row for walk\/2027-01 outside its close block/, 'a staying lot cannot be pulled out by a close that was not derived');
+  const keep = mkForkAppend(repo, priv,
+    potReturnLine({ date: '2027-02-01', pot: 'walk', handle: 'stan', n: 50, epoch: '2027-01' }));
+  assert.match(verifyStampLedger(keep).problems.join('\n'), /KEEPING REPLAY DIVERGES/, 'nor returned as the old whole-position row');
+});
+
+// ── CORE-306 · THE RETIREMENT ───────────────────────────────────────────────
+// LAW (CORE-307/b, Darko 2026-12-18): "I think "retire" should be its own thing that causes this, rather than flaky logic on
+//      sendings stamps on the last close. so stamps by default return on close, stamps that stay return on retire"
+// LAW (CORE-307/c, Darko 2026-12-18): "retire happens at a close"
+// Retirement is an act of an actual, ordinary close: it counts and sizes as that close would, and then every lot comes home in it.
+
+const deriveRetiring = (repo, pot, epoch, date) => deriveEpochClose({
+  entries: entriesOf(repo), households: householdKeys(repo), pot, potMeta: potFile(repo, pot), epoch, date, dial: keepingDial(repo), retire: true,
+});
+// January: stan stays (s1) and comes back (s2); paz stays (p1) and stakes the old way; dot gives. January closes ordinarily; in
+// February paz switches p1 back, and dot gives again — the close the falsifier runs, with and without the retirement.
+function retiringTown() {
+  const t = choiceTown();
+  appendSigned(t.repo, [
+    potStakeLine({ date: '2027-01-05', handle: 'stan', pot: 'walk', n: 30, via: 'api', keep: 'stay', lot: 's1' }),
+    potStakeLine({ date: '2027-01-05', handle: 'stan', pot: 'walk', n: 20, via: 'api', keep: 'back', lot: 's2' }),
+    potStakeLine({ date: '2027-01-05', handle: 'paz', pot: 'walk', n: 15, via: 'api', keep: 'stay', lot: 'p1' }),
+    potStakeLine({ date: '2027-01-06', handle: 'paz', pot: 'walk', n: 10, via: 'api' }),
+    potReceiptLine({ date: '2027-01-20', pot: 'walk', rail: 'stripe', usd: 80, from: 'dot', ref: 'stripe:r1' }),
+  ], t.priv);
+  closeDirect(t.repo, t.priv, { pot: 'walk', epoch: '2027-01', date: '2027-02-01' });
+  appendSigned(t.repo, [
+    potKeepLine({ date: '2027-02-03', pot: 'walk', lot: 'p1', handle: 'paz', via: 'api' }),
+    potStakeLine({ date: '2027-02-04', handle: 'stan', pot: 'walk', n: 5, via: 'api', keep: 'back', lot: 's3' }),
+    potReceiptLine({ date: '2027-02-20', pot: 'walk', rail: 'stripe', usd: 100, from: 'dot', ref: 'stripe:r2' }),
+  ], t.priv);
+  return t;
+}
+
+test('CORE-306 · THE RETIREMENT FALSIFIER: staying, returning and switched-back lots count in full, then every lot comes home once in the retiring close; the same close without retiring keeps the staying lot', () => {
+  const { repo, priv } = retiringTown();
+  assert.deepEqual(foldPotLots(entriesOf(repo)).get('walk|stan').lots.map((l) => [l.lot, l.n, l.keep]), [['s1', 30, 'stay'], ['s3', 5, 'back']]);
+  assert.deepEqual(foldPotLots(entriesOf(repo)).get('walk|paz').lots.map((l) => [l.lot, l.n, l.keep, l.changed]), [['p1', 15, 'back', true]], 'paz switched p1 back');
+
+  // THE CONTRAST: the same February close, not retiring
+  const plain = derive(repo, 'walk', '2027-02', '2027-03-01');
+  assert.equal(plain.ok, true, plain.error);
+  assert.equal(plain.report.retired, false);
+  assert.deepEqual(plain.rows.map(keepingLine), [
+    potReturnLine({ date: '2027-03-01', pot: 'walk', handle: 'paz', n: 15, epoch: '2027-02', lot: 'p1' }),
+    potReturnLine({ date: '2027-03-01', pot: 'walk', handle: 'stan', n: 5, epoch: '2027-02', lot: 's3' }),
+    holoMintLine({ date: '2027-03-01', handle: 'dot', n: 50, pot: 'walk', epoch: '2027-02', ref: 'stripe:r2' }),
+  ], 'not retiring: the switched-back lot and the coming-back lot come home; the staying lot stays');
+  assert.equal(plain.report.staying, 30);
+
+  // THE RETIREMENT: the same close, retiring the pot
+  const r = deriveRetiring(repo, 'walk', '2027-02', '2027-03-01');
+  assert.equal(r.ok, true, r.error);
+  assert.equal(r.report.retired, true);
+  assert.equal(r.report.stakesOpen, 50, 'ORDINARY FULL MASS: the staying 30, the switched-back 15 and the coming-back 5 all size it');
+  assert.equal(r.report.fundingMintSized, plain.report.fundingMintSized, 'no separate retirement calculation: the same mass sizes it');
+  assert.deepEqual(r.rows.map(keepingLine), [
+    potRetireLine({ date: '2027-03-01', pot: 'walk', epoch: '2027-02' }),
+    potReturnLine({ date: '2027-03-01', pot: 'walk', handle: 'paz', n: 15, epoch: '2027-02', lot: 'p1' }),
+    potReturnLine({ date: '2027-03-01', pot: 'walk', handle: 'stan', n: 30, epoch: '2027-02', lot: 's1' }),
+    potReturnLine({ date: '2027-03-01', pot: 'walk', handle: 'stan', n: 5, epoch: '2027-02', lot: 's3' }),
+    holoMintLine({ date: '2027-03-01', handle: 'dot', n: 50, pot: 'walk', epoch: '2027-02', ref: 'stripe:r2' }),
+  ], 'the block opens with the retirement; the switched-back lot gets its promised close, the staying lot comes home too, each lot once; the fresh receipt mints exactly as without retiring');
+  assert.deepEqual(r.rows.filter((x) => x.kind === 'holo'), plain.rows.filter((x) => x.kind === 'holo'), 'the givers\' mint is the ordinary close\'s, byte for byte');
+  assert.equal(r.report.staying, 0, 'nothing stays');
+
+  const before = entriesOf(repo);
+  appendSigned(repo, r.rows.map(keepingLine), priv);
+  const after = entriesOf(repo);
+  assert.equal(foldBalances(after).get('stan'), foldBalances(before).get('stan') + 35, 'stan: the staying 30 and the coming-back 5 come home');
+  assert.equal(foldBalances(after).get('paz'), foldBalances(before).get('paz') + 15, 'paz: the switched-back 15');
+  assert.equal(foldBalances(after).get('stake:pot/walk') ?? 0, 0, 'the pot holds no escrow');
+  assert.equal([...foldPotPositions(after).keys()].filter((k) => k.startsWith('walk|')).length, 0, 'NO STAYING POSITION LEFT');
+  assert.equal([...foldPotLots(after).values()].filter((p) => p.pot === 'walk').length, 0, 'and no open lot');
+  assert.deepEqual([...foldRetiredPots(after)], [['walk', '2027-02']], 'the pot is retired, at its February close');
+  assert.equal(sumAll(foldBalances(after)), 0, 'conservation');
+  const refs = after.map((e) => classifyEntry(e.canonical)).filter((c) => c.kind === 'holo').map((c) => c.ref);
+  assert.deepEqual(refs, ['stripe:r1', 'stripe:r2'], 'EACH RECEIPT MINTS ONCE: January\'s at January, February\'s at the retirement');
+  const v = verifyStampLedger(repo);
+  assert.equal(v.ok, true, `REPLAY: the retiring close re-derives to the same bytes\n${v.problems.join('\n')}`);
+});
+
+test('CORE-306 · A POT RETIRES ONCE, AND NOTHING PAYS TWICE: a second retirement is refused, and a forged second return, retirement or edited retiring block diverges', () => {
+  const { repo, priv } = retiringTown();
+  const r = deriveRetiring(repo, 'walk', '2027-02', '2027-03-01');
+  assert.equal(r.ok, true, r.error);
+  // A RETIREMENT IS REPLAYED EXACTLY, before it lands: one that keeps the staying lot, or one with no retirement row, diverges
+  const kept = mkForkAppend(repo, priv, ...r.rows.filter((x) => !(x.kind === 'pot-return' && x.lot === 's1')).map(keepingLine));
+  assert.match(verifyStampLedger(kept).problems.join('\n'), /KEEPING REPLAY DIVERGES — epoch close walk\/2027-02/, 'a retiring block that leaves the staying lot in diverges');
+  const unmarked = mkForkAppend(repo, priv, ...r.rows.filter((x) => x.kind !== 'pot-retire').map(keepingLine));
+  assert.equal(verifyStampLedger(unmarked).ok, false, 'the staying lot cannot come home in a close that does not retire the pot');
+  const late = mkForkAppend(repo, priv, ...r.rows.slice(1).map(keepingLine).slice(0, 1), keepingLine(r.rows[0]), ...r.rows.slice(2).map(keepingLine));
+  assert.equal(verifyStampLedger(late).ok, false, 'a retirement row inside the block, not opening it, diverges');
+
+  appendSigned(repo, r.rows.map(keepingLine), priv);
+  assert.equal(verifyStampLedger(repo).ok, true);
+  appendSigned(repo, [potReceiptLine({ date: '2027-03-20', pot: 'walk', rail: 'stripe', usd: 100, from: 'dot', ref: 'stripe:r3' })], priv);
+  const again = deriveRetiring(repo, 'walk', '2027-03', '2027-04-01');
+  assert.equal(again.ok, false, 'a second retirement is refused');
+  assert.match(again.error, /was retired at its 2027-02 close — a pot retires once/);
+  const forgedRetire = mkForkAppend(repo, priv,
+    potRetireLine({ date: '2027-04-01', pot: 'walk', epoch: '2027-03' }),
+    holoMintLine({ date: '2027-04-01', handle: 'dot', n: 0, pot: 'walk', epoch: '2027-03', ref: 'stripe:r3' }));
+  assert.match(verifyStampLedger(forgedRetire).problems.join('\n'), /a pot retires once/, 'a forged second retirement fails replay by name');
+  const forgedReturn = mkForkAppend(repo, priv, potReturnLine({ date: '2027-04-01', pot: 'walk', handle: 'stan', n: 30, epoch: '2027-03', lot: 's1' }));
+  assert.equal(verifyStampLedger(forgedReturn).ok, false, 'a second return of a lot the retirement brought home pays nothing');
+});
+
+test('CORE-306 · THE CEREMONY: --retire rides --close (dry run prints it, the key seals it, the pot file is untouched); alone or with another verb it writes nothing', () => {
+  const { repo } = retiringTown();
+  const potBytes = readFileSync(join(repo, 'WHITE_PAGES', 'pot-walk.json'), 'utf8');
+  const ledgerBefore = readFileSync(join(repo, 'WHITE_PAGES', 'stamp-ledger.md'), 'utf8');
+  const dry = execFileSync(process.execPath, [...closeArgs({ repo, pot: 'walk', epoch: '2027-02', date: '2027-03-01', key: false }), '--retire', '--dry-run'], { encoding: 'utf8' });
+  assert.match(dry, /RETIRED: {14}this close retires pot walk/);
+  assert.match(dry, /- 2027-03-01 · pot-retire · pot:walk · epoch:2027-02/);
+  assert.equal(readFileSync(join(repo, 'WHITE_PAGES', 'stamp-ledger.md'), 'utf8'), ledgerBefore, 'a dry run appends nothing');
+  for (const [why, args] of [
+    ['alone', [join(HERE, 'epoch-close.mjs'), '--retire', '--pot', 'walk', '--epoch', '2027-02', '--date', '2027-03-01', '--repo', repo, '--key', join(repo, 'stamp-key.pem')]],
+    ['with --receipt', [join(HERE, 'epoch-close.mjs'), '--receipt', '--retire', '--pot', 'walk', '--rail', 'stripe', '--usd', '5', '--from', 'dot', '--ref', 'stripe:x', '--date', '2027-02-21', '--repo', repo, '--key', join(repo, 'stamp-key.pem')]],
+  ]) {
+    assert.throws(() => execFileSync(process.execPath, args, { encoding: 'utf8', stdio: 'pipe' }),
+      (e) => /--retire retires a pot AT a close/.test(String(e.stderr)), `--retire ${why} is refused`);
+    assert.equal(readFileSync(join(repo, 'WHITE_PAGES', 'stamp-ledger.md'), 'utf8'), ledgerBefore, `--retire ${why} writes nothing`);
+  }
+  execFileSync(process.execPath, [...closeArgs({ repo, pot: 'walk', epoch: '2027-02', date: '2027-03-01' }), '--retire'], { encoding: 'utf8' });
+  const sealed = entriesOf(repo).map((e) => e.canonical);
+  const at = sealed.indexOf('- 2027-03-01 · pot-retire · pot:walk · epoch:2027-02');
+  assert.ok(at > 0, 'the sealed close carries its retirement');
+  assert.match(sealed[at + 1], /· stake:pot\/walk → paz · 15 · for: pot-return:2027-02 · lot: p1$/, 'and opens its block with it');
+  assert.equal(readFileSync(join(repo, 'WHITE_PAGES', 'pot-walk.json'), 'utf8'), potBytes, 'the pot file is untouched: a status is not a retirement');
+  const v = verifyStampLedger(repo);
+  assert.equal(v.ok, true, v.problems.join('\n'));
+});
+
+test('CORE-306 · THE GRAMMAR: pot-retire is arrow-free and names only a pot and an epoch; nothing else parses as one, and it moves nothing', () => {
+  const line = potRetireLine({ date: '2027-03-01', pot: 'walk', epoch: '2027-02' });
+  assert.equal(line, '- 2027-03-01 · pot-retire · pot:walk · epoch:2027-02');
+  assert.deepEqual(classifyEntry(line), { kind: 'pot-retire', date: '2027-03-01', pot: 'walk', epoch: '2027-02' });
+  for (const bad of [
+    '- 2027-03-01 · pot-retire · pot:walk · epoch:2027-02 · n: 30',
+    '- 2027-03-01 · pot-retire · pot:walk · epoch:2027-02 · lot: s1',
+    '- 2027-03-01 · pot-retire · pot:walk',
+    '- 2027-03-01 · stake:pot/walk → stan · 30 · for: pot-retire:2027-02',
+    '- 2027-03-01 · pot-retire · pot:Walk · epoch:2027-02',
+  ]) assert.equal(classifyEntry(bad).kind, 'unknown', `not a retirement: ${bad}`);
+  const entries = [{ canonical: line }];
+  assert.equal(foldBalances(entries).size, 0, 'it moves no stamp');
+  assert.equal(foldPotPositions(entries).size, 0);
+  assert.equal(foldClosedEpochs(entries).size, 0, 'alone it closes nothing: it only ever opens a close block');
+});
+
+// ── CORE-306 · AFTER THE RETIREMENT (the lead's FIX at 9fb056e8, and the three settled answers) ──────────────────────────────
+// Rivet, CORE-306, 2026-12-25: canonical retirement is the stake-admission boundary — a new pot stake after the pot's pot-retire
+// row is refused in ledger order, a later row on the same date included, while earlier stakes stay valid; retirement stays
+// once-only and later eligible receipt closes remain. --retire beside any other verb is refused before any write.
+
+test('CORE-306 · A RETIRED POT TAKES NO NEW STAKE: a balanced, signed stake after its pot-retire row is refused, the same day included; a stake before it, even that day, stands and comes home', () => {
+  const { repo, priv } = retiringTown();
+  // THE SAME DAY, EARLIER IN THE LEDGER: lawful, and the retirement brings it home with the rest
+  appendSigned(repo, [potStakeLine({ date: '2027-03-01', handle: 'paz', pot: 'walk', n: 4, via: 'api', keep: 'stay', lot: 'p2' })], priv);
+  assert.equal(verifyStampLedger(repo).ok, true, 'a stake before the retirement is lawful');
+  const r = deriveRetiring(repo, 'walk', '2027-02', '2027-03-01');
+  assert.equal(r.ok, true, r.error);
+  assert.ok(r.rows.some((x) => x.kind === 'pot-return' && x.lot === 'p2' && x.n === 4), 'the earlier same-day stake comes home in the retiring close');
+  appendSigned(repo, r.rows.map(keepingLine), priv);
+  assert.equal(verifyStampLedger(repo).ok, true);
+  assert.ok(foldBalances(entriesOf(repo)).get('stan') >= 5 && foldBalances(entriesOf(repo)).get('paz') >= 5, 'the stakers below can pay: a refusal is the retirement\'s, not an overdraw');
+
+  const refused = /LAWFUL fails — pot walk was retired at its 2027-02 close \(line \d+\); a retired pot takes no new stake/;
+  for (const [why, line] of [
+    ['the same day, after the retire row', potStakeLine({ date: '2027-03-01', handle: 'stan', pot: 'walk', n: 5, via: 'api', keep: 'stay', lot: 's4' })],
+    ['a later day, a coming-back lot', potStakeLine({ date: '2027-03-10', handle: 'paz', pot: 'walk', n: 3, via: 'api', keep: 'back', lot: 'p3' })],
+    ['a later day, the old shape with no choice', potStakeLine({ date: '2027-03-10', handle: 'stan', pot: 'walk', n: 2, via: 'founder' })],
+  ]) {
+    const v = verifyStampLedger(mkForkAppend(repo, priv, line));
+    assert.equal(v.ok, false, `refused: ${why}`);
+    assert.match(v.problems.join('\n'), refused, `refused by name: ${why}`);
+  }
+});
+
+test('CORE-306 · A POT FILE\'S STATUS IS NOT A RETIREMENT: with no pot-retire row, a stake on a pot whose file says closed is not refused as retired', () => {
+  const { repo, priv } = retiringTown();
+  const p = join(repo, 'WHITE_PAGES', 'pot-walk.json');
+  writeFileSync(p, JSON.stringify({ ...JSON.parse(readFileSync(p, 'utf8')), status: 'closed' }));
+  appendSigned(repo, [potStakeLine({ date: '2027-02-25', handle: 'stan', pot: 'walk', n: 2, via: 'api', keep: 'stay', lot: 's5' })], priv);
+  const v = verifyStampLedger(repo);
+  assert.equal(v.ok, true, v.problems.join('\n'));
+  assert.equal(foldRetiredPots(entriesOf(repo)).size, 0, 'nothing is retired');
+});
+
+test('CORE-306 · --retire RIDES ONLY --close: beside --receipt, --grant or --unstake it is refused before any write, even with --close; ledger and pot bytes unchanged', () => {
+  const { repo } = retiringTown();
+  const ledgerPath = join(repo, 'WHITE_PAGES', 'stamp-ledger.md');
+  const potPath = join(repo, 'WHITE_PAGES', 'pot-walk.json');
+  const ledgerBefore = readFileSync(ledgerPath, 'utf8');
+  const potBefore = readFileSync(potPath, 'utf8');
+  const close = ['--close', '--pot', 'walk', '--epoch', '2027-02', '--date', '2027-03-01'];
+  for (const [verb, extra] of [
+    ['--receipt', ['--receipt', '--rail', 'stripe', '--usd', '5', '--from', 'dot', '--ref', 'stripe:mixed']],
+    ['--grant', ['--grant', '--patron', 'dot', '--usd', '5', '--ref', 'grant:mixed']],
+    ['--unstake', ['--unstake', '--handle', 'stan', '--n', '1', '--via', 'hand']],
+  ]) {
+    assert.throws(() => execFileSync(process.execPath, [join(HERE, 'epoch-close.mjs'), ...extra, ...close, '--retire', '--repo', repo, '--key', join(repo, 'stamp-key.pem')], { encoding: 'utf8', stdio: 'pipe' }),
+      (e) => new RegExp(`--retire rides only --close, never with ${verb}.*Nothing was written`).test(String(e.stderr)), `${verb} --close --retire is refused by name`);
+    assert.equal(readFileSync(ledgerPath, 'utf8'), ledgerBefore, `${verb} --close --retire writes no ledger line`);
+    assert.equal(readFileSync(potPath, 'utf8'), potBefore, `${verb} --close --retire leaves the pot file as it was`);
+  }
+  assert.equal(foldPotReceipts(entriesOf(repo)).receipts.some((x) => x.ref === 'stripe:mixed'), false, 'no receipt landed');
+  // the legitimate close options are unchanged: the retiring close's dry run still prints and writes nothing
+  const dry = execFileSync(process.execPath, [...closeArgs({ repo, pot: 'walk', epoch: '2027-02', date: '2027-03-01', key: false }), '--retire', '--dry-run'], { encoding: 'utf8' });
+  assert.match(dry, /RETIRED: {14}this close retires pot walk/);
+  assert.equal(readFileSync(ledgerPath, 'utf8'), ledgerBefore);
+});
+
+// January: stan's 30 stays on walk, and dot's $80 closes January. February then has no new dollar.
+function stayingOnlyTown() {
+  const t = choiceTown();
+  appendSigned(t.repo, [
+    potStakeLine({ date: '2027-01-05', handle: 'stan', pot: 'walk', n: 30, via: 'api', keep: 'stay', lot: 's1' }),
+    potReceiptLine({ date: '2027-01-20', pot: 'walk', rail: 'stripe', usd: 80, from: 'dot', ref: 'stripe:r1' }),
+  ], t.priv);
+  closeDirect(t.repo, t.priv, { pot: 'walk', epoch: '2027-01', date: '2027-02-01' });
+  return t;
+}
+
+test('CORE-306 · NO NEW DOLLAR: a retirement with a staying position writes its real return block, while the same close not retiring is still the empty-close skip', () => {
+  const { repo, priv } = stayingOnlyTown();
+  const plain = derive(repo, 'walk', '2027-02', '2027-03-01');
+  assert.equal(plain.ok, false);
+  assert.match(plain.error, /derives an empty close — nothing to record/, 'not retiring: the ordinary empty-close skip, unchanged');
+  const r = deriveRetiring(repo, 'walk', '2027-02', '2027-03-01');
+  assert.equal(r.ok, true, r.error);
+  assert.deepEqual(r.rows.map(keepingLine), [
+    potRetireLine({ date: '2027-03-01', pot: 'walk', epoch: '2027-02' }),
+    potReturnLine({ date: '2027-03-01', pot: 'walk', handle: 'stan', n: 30, epoch: '2027-02', lot: 's1' }),
+  ], 'the retirement and the staying lot\'s return, and no holo row: there is no fresh dollar to mint against');
+  appendSigned(repo, r.rows.map(keepingLine), priv);
+  assert.equal([...foldPotPositions(entriesOf(repo)).keys()].filter((k) => k.startsWith('walk|')).length, 0, 'nothing stays');
+  const v = verifyStampLedger(repo);
+  assert.equal(v.ok, true, v.problems.join('\n'));
+});
+
+test('CORE-306 · A TRULY EMPTY POT HAS NO CLOSE TO RETIRE AT: no open stake and no unsettled receipt is refused, and no retirement-only block is made', () => {
+  const { repo } = choiceTown();
+  const r = deriveRetiring(repo, 'walk', '2027-02', '2027-03-01');
+  assert.equal(r.ok, false);
+  assert.match(r.error, /has nothing to close — no open stakes, no unsettled receipts/);
+  assert.equal(r.rows, undefined, 'no block at all');
+  assert.equal(foldRetiredPots(entriesOf(repo)).size, 0);
+});
+
+test('CORE-306 · LATER DOLLARS STILL CLOSE: after the retirement a receipt that arrives closes at an ordinary close, mints once, and returns nothing', () => {
+  const { repo, priv } = stayingOnlyTown();
+  const r = deriveRetiring(repo, 'walk', '2027-02', '2027-03-01');
+  assert.equal(r.ok, true, r.error);
+  appendSigned(repo, r.rows.map(keepingLine), priv);
+  appendSigned(repo, [potReceiptLine({ date: '2027-03-20', pot: 'walk', rail: 'stripe', usd: 50, from: 'dot', ref: 'stripe:r3' })], priv);
+  const later = derive(repo, 'walk', '2027-03', '2027-04-01');
+  assert.equal(later.ok, true, later.error);
+  assert.equal(later.report.retired, false, 'an ordinary close, not a second retirement');
+  assert.equal(later.rows.filter((x) => x.kind === 'pot-return').length, 0, 'nothing is left to return');
+  assert.deepEqual(later.rows.filter((x) => x.kind === 'holo').map((x) => x.ref), ['stripe:r3'], 'the late receipt is answered, once');
+  appendSigned(repo, later.rows.map(keepingLine), priv);
+  const v = verifyStampLedger(repo);
+  assert.equal(v.ok, true, v.problems.join('\n'));
+  const refs = entriesOf(repo).map((e) => classifyEntry(e.canonical)).filter((c) => c.kind === 'holo').map((c) => c.ref);
+  assert.deepEqual(refs, ['stripe:r1', 'stripe:r3'], 'each receipt mints once');
+  assert.equal(deriveRetiring(repo, 'walk', '2027-04', '2027-05-01').ok, false, 'and the pot still retires only once');
+});
+
+test('CORE-306 · THE ELASTIC FLOOR STANDS: an elastic pot below its floor cannot retire and nothing moves; once the floor is met it retires at an ordinary close', () => {
+  const t = choiceTown({ pots: { box: ELASTIC_BOX } });
+  appendSigned(t.repo, [
+    potStakeLine({ date: '2027-01-05', handle: 'stan', pot: 'box', n: 20, via: 'api', keep: 'stay', lot: 'b1' }),
+    potReceiptLine({ date: '2027-01-20', pot: 'box', rail: 'stripe', usd: 3, from: 'dot', ref: 'stripe:e1' }),
+  ], t.priv);
+  const ledgerBefore = readFileSync(join(t.repo, 'WHITE_PAGES', 'stamp-ledger.md'), 'utf8');
+  const below = deriveRetiring(t.repo, 'box', '2027-01', '2027-02-01');
+  assert.equal(below.ok, false, '$3 has not met the $5 floor');
+  assert.match(below.error, /rolled \$3 of the \$5 its close needs — dollars and stakes both stand/);
+  assert.equal(readFileSync(join(t.repo, 'WHITE_PAGES', 'stamp-ledger.md'), 'utf8'), ledgerBefore, 'nothing is written');
+  assert.equal(foldPotPositions(entriesOf(t.repo)).get('box|stan'), 20, 'the stake stands');
+  assert.equal(foldRetiredPots(entriesOf(t.repo)).size, 0, 'and the pot is not retired');
+
+  appendSigned(t.repo, [potReceiptLine({ date: '2027-02-10', pot: 'box', rail: 'stripe', usd: 2, from: 'dot', ref: 'stripe:e2' })], t.priv);
+  const met = deriveRetiring(t.repo, 'box', '2027-02', '2027-03-01');
+  assert.equal(met.ok, true, met.error);
+  assert.equal(met.rows[0].kind, 'pot-retire');
+  assert.ok(met.rows.some((x) => x.kind === 'pot-return' && x.lot === 'b1' && x.n === 20), 'the staying lot comes home');
+  assert.deepEqual(met.rows.filter((x) => x.kind === 'holo').map((x) => x.ref).sort(), ['stripe:e1', 'stripe:e2'], 'the whole roll is answered at the close, as any close does');
+  appendSigned(t.repo, met.rows.map(keepingLine), t.priv);
+  const v = verifyStampLedger(t.repo);
+  assert.equal(v.ok, true, v.problems.join('\n'));
 });

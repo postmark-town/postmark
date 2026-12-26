@@ -24,8 +24,12 @@
 //   - <date> · MINT → <treasury> · <n> · for: issuance:<purpose> · by: <who> · note: <provenance>   (town issuance — the town minting into its own treasury under MINT-AT-DEMAND: resting state zero, income spent first, a mint only for the shortfall, every line naming why. Recipient must be the handle ECONOMY-DIALS.json declares; purposes the dial names one-shot may appear once; note is the terminal free-text field and may hold no `·`. The founding grant is this class's FIRST instance, not a special shape.)
 //   THE FUNDING SEAM (keeping pots — S1, DRAFT branch seam/ledger-legs; dials: ECONOMY-DIALS.json law_side.keeping):
 //   - <date> · <handle> → stake:pot/<pot> · <n> · via: <api|mail:letter-id>   (keeping stake — the stake verb pointed at a funding pot; escrow rides the same movement mechanics; `pot/` is reserved out of the ballot topic space like `world-mark/`)
+//   - <date> · <handle> → stake:pot/<pot> · <n> · via: <channel> · keep: <stay|back> · lot: <lot>   (THE STAKE'S CHOICE — POS-1305, Darko 2026-12-17: "at stake, let a household decide whether they want to keep the stamp in that pot month to month versus take it back at the month's close". `stay` stays month to month; `back` comes back at the close; the shape above, with no `keep:`, chose nothing and comes back, as every stake always has. `lot:` is this stake's own name, unique on its pot forever ([a-z0-9-], 1–64), so a close or a change can name exactly this stake. Honoured by closes of law_side.keeping.stake_choices.from_epoch and later; a close before it returns every stake whole, as it always has)
 //   - <date> · stake:pot/<pot> → <handle> · <n> · for: pot-return:<epoch>     (epoch close: unmatched or beneficiary-controlled stakes return whole)
+//   - <date> · stake:pot/<pot> → <handle> · <n> · for: pot-return:<epoch> · lot: <lot>   (a choice-law close returning ONE lot, whole: a `back` stake, or a `stay` stake changed to come back, or any stake at a once-only pot's one close. The old shape above, under the choice law, returns the stamps that chose nothing)
+//   - <date> · pot-keep · pot:<pot> · lot: <lot> · by: <handle> · keep: back · via: <channel>   (POS-1305/the-rest-of-the-shape, "Agreed on both.": the household changes its OWN open staying lot to come back at the NEXT close, where it still counts in full. ARROW-FREE: it moves nothing now. Once per lot, `stay` to `back` only; there is no reverse row and no partial one)
 //   - <date> · stake:pot/<pot> → <handle> · <n> · for: unstake · via: <channel>   (RESIDENT-INITIATED unstake before any close — the world-mark precedent (`for: unstake`, the staker's own act) pointed at a funding pot. It is NOT a close and must never read as one: a pot-return names an epoch and is one row of a contiguous derived block, while this row names none and stands alone, so foldClosedEpochs does not see it and a pot whose staker walked away is still open for its epoch. Clipped to the staker's OWN open position on that pot — the escrow account is per POT while a position is per (pot, handle), so without that clip one resident could take another's stamps out with every account still non-negative (the hole the world-unstake branch in stamp-verify exists for). Carries `via:` where world-unstake does not, because a keeping stake records its channel on the way in and a reader comparing the pair should not have to infer the way out.)
+//     ↑ NO LONGER WRITTEN (POS-1305/no-take-out-act, Darko 2026-12-17: "we can't let the "take my stamps out" act exist as it can cause last minute pulls."): a stake leaves a pot only at a close. The grammar stays so the historical rows (2026-09-17, the founder's hand) still parse and replay; stamp-verify refuses one dated on or after the first day of law_side.keeping.stake_choices.from_epoch, by anyone, and tools/epoch-close.mjs --unstake writes nothing. There is no privileged exemption.
 //   - <date> · stake:pot/<pot> → BURN · <n> · for: keeping:<epoch> · staker: <handle>   (RETIRED 2026-09-14 — "nothing burns; every open stake returns whole". The grammar stays defined so the retired shape still PARSES and therefore still fails the close replay by name rather than reading as unknown; no close derives one, and a ledger carrying one diverges)
 //   - <date> · minted · <staker> · <n> · for: keeping:<pot> · epoch:<epoch>     (RETIRED 2026-09-14 — "no stake burns, so there is no σ leg and no keeping mint". Same posture as the burn row above: the grammar stays defined so the shape parses and fails the replay by name, and foldKeepingMint stays as the reader of the historical rows (the live ledger holds none). R12's original words stand in this file's history. The arrow-bearing `MINT → … · for: keeping:…` smuggle was never lawful and still is not)
 //   - <date> · pot-receipt · pot:<pot> · rail: <stripe|usdc|paypal|grant> · usd: <n> · from: <payer> · ref: <ref>   (a witnessed real-dollar payment against a pot; ARROW-FREE — mints and moves nothing by itself; ref is unique forever: one dollar, one mint chance, a re-recorded receipt bounces)
@@ -1391,11 +1395,35 @@ export const potReceiptLine = ({ date, pot, rail, usd, from, ref }) =>
 export const potCorrectionLine = ({ date, ref, from, to, reason, by }) =>
   `- ${date} · pot-correction · ref: ${ref} · from ${from} to ${to} · ${reason} · by: ${by}`;
 
-export const potStakeLine = ({ date, handle, pot, n, via }) =>
-  `- ${date} · ${handle} → stake:pot/${pot} · ${n} · via: ${via}`;
+// THE STAKE'S CHOICE (POS-1305, Darko 2026-12-17; CORE-306). A stake written
+// with `keep:` carries its household's choice and its own identity, `lot:`:
+// `keep: stay` stays in the pot month to month, `keep: back` comes back at the
+// close. A stake written without them is the old shape and comes back, as every
+// stake always has ("no choice means it comes back"). The lot is unique on its
+// pot forever, so a later row can name exactly this stake and no other.
+export const STAKE_KEEPS = Object.freeze(['stay', 'back']);
+export const LOT_ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+export const potStakeLine = ({ date, handle, pot, n, via, keep = null, lot = null }) => {
+  if ((keep == null) !== (lot == null)) throw new Error('a stake names its choice and its lot together, or neither (the old shape)');
+  if (keep != null && !STAKE_KEEPS.includes(keep)) throw new Error(`keep must be one of ${STAKE_KEEPS.join(', ')} (got "${keep}")`);
+  if (lot != null && !LOT_ID_RE.test(lot)) throw new Error(`lot must be [a-z0-9-], 1–64 characters, starting with a letter or digit (got "${lot}")`);
+  return `- ${date} · ${handle} → stake:pot/${pot} · ${n} · via: ${via}${keep == null ? '' : ` · keep: ${keep} · lot: ${lot}`}`;
+};
 
-export const potReturnLine = ({ date, pot, handle, n, epoch }) =>
-  `- ${date} · stake:pot/${pot} → ${handle} · ${n} · for: pot-return:${epoch}`;
+// A close's return of one lot names it; the old shape (no lot) returns the
+// handle's stamps staked without a choice, and before the choice law it returns
+// the handle's whole position, exactly as it always has.
+export const potReturnLine = ({ date, pot, handle, n, epoch, lot = null }) =>
+  `- ${date} · stake:pot/${pot} → ${handle} · ${n} · for: pot-return:${epoch}${lot == null ? '' : ` · lot: ${lot}`}`;
+
+// THE ONE CHANGE A STAKE MAY TAKE (POS-1305/the-rest-of-the-shape, "Agreed on
+// both."): a staying stake is set to come back at the NEXT close, and still
+// counts in full at that close. Arrow-free, so it moves nothing now: no stamp
+// leaves a pot except at a close (POS-1305/no-take-out-act). There is no
+// reverse row and no partial one; the stake's household changes its own lot,
+// once.
+export const potKeepLine = ({ date, pot, lot, handle, via }) =>
+  `- ${date} · pot-keep · pot:${pot} · lot: ${lot} · by: ${handle} · keep: back · via: ${via}`;
 
 // The staker's own way out, before any close. Deliberately NOT a member of
 // keepingLine's switch below: that switch maps the rows of a derived close
@@ -1412,9 +1440,14 @@ export const keepingMintLine = ({ date, handle, n, pot, epoch }) =>
 export const holoMintLine = ({ date, handle, n, pot, epoch, ref }) =>
   `- ${date} · holo · ${handle} · ${n} · pot:${pot} · epoch:${epoch} · ref: ${ref}`;
 
+// THE RETIREMENT ROW (CORE-307/b and /c; CORE-306): the first row of a close block that retires its pot. Arrow-free: it moves
+// nothing; the block's own pot-return rows bring the staying lots home (census-fold.mjs § POT_RETIRE_RE).
+export const potRetireLine = ({ date, pot, epoch }) => `- ${date} · pot-retire · pot:${pot} · epoch:${epoch}`;
+
 // One canonical line for any close-row object (from deriveEpochClose.rows).
 export const keepingLine = (r) => {
   switch (r.kind) {
+    case 'pot-retire': return potRetireLine(r);
     case 'pot-return': return potReturnLine(r);
     case 'keeping-burn': return keepingBurnLine(r);
     case 'keeping-mint': return keepingMintLine(r);
@@ -1597,6 +1630,74 @@ export function foldPotPositions(entries) {
   return pos;
 }
 
+// THE LOTS (POS-1305; CORE-306): each position split by what its stakes chose.
+// Per (pot, handle): `legacy`, the stamps staked without a choice (they come
+// back), and `lots`, each open stake that named one, in ledger order:
+//   { lot, n, keep: 'stay' | 'back', changed, at }   (`at`: the stake's index)
+// A lot's stamps leave only by a close's return naming it. A row that names no
+// lot (the old pot-return, a historical unstake, a retired burn) draws the
+// legacy stamps first and then the lots in the order they were staked; before
+// the choice law a close returns the whole position, so that order never has to
+// choose. A pot-keep turns an open staying lot of its own household into one
+// that comes back at the next close, once; one that is not that applies nothing
+// here (stamp-verify names it). Pure. A pair's legacy plus its open lots is
+// foldPotPositions' number for it.
+function potLotFold(entries) {
+  const pairs = new Map(); // `${pot}|${handle}` -> { pot, handle, legacy, lots: [] }
+  const lots = new Map();  // `${pot}|${lot}` -> { pot, lot, handle, n, keep, changed, at } (closed ones stay, n 0)
+  const pair = (pot, handle) => {
+    const k = `${pot}|${handle}`;
+    if (!pairs.has(k)) pairs.set(k, { pot, handle, legacy: 0, lots: [] });
+    return pairs.get(k);
+  };
+  entries.forEach((e, i) => {
+    const c = classifyEntry(e.canonical);
+    if (c.kind === 'pot-stake') {
+      const p = pair(c.pot, c.handle);
+      if (c.lot == null) { p.legacy += c.n; return; }
+      if (lots.has(`${c.pot}|${c.lot}`)) return; // a lot is one stake, ever (stamp-verify refuses the second)
+      const l = { pot: c.pot, lot: c.lot, handle: c.handle, n: c.n, keep: c.keep, changed: false, at: i };
+      p.lots.push(l); lots.set(`${c.pot}|${c.lot}`, l);
+    } else if (c.kind === 'pot-return' && c.lot != null) {
+      const l = lots.get(`${c.pot}|${c.lot}`);
+      if (l && l.handle === c.handle) l.n = Math.max(0, l.n - c.n);
+    } else if (c.kind === 'pot-return' || c.kind === 'pot-unstake' || c.kind === 'keeping-burn') {
+      const p = pair(c.pot, c.handle);
+      let left = c.n;
+      const fromLegacy = Math.min(p.legacy, left);
+      p.legacy -= fromLegacy; left -= fromLegacy;
+      for (const l of p.lots) {
+        if (left <= 0) break;
+        const take = Math.min(l.n, left);
+        l.n -= take; left -= take;
+      }
+    } else if (c.kind === 'pot-keep') {
+      const l = lots.get(`${c.pot}|${c.lot}`);
+      if (l && l.handle === c.handle && l.n > 0 && l.keep === 'stay') { l.keep = 'back'; l.changed = true; }
+    }
+  });
+  for (const p of pairs.values()) p.lots = p.lots.filter((l) => l.n > 0);
+  for (const [k, p] of pairs) if (p.legacy === 0 && p.lots.length === 0) pairs.delete(k);
+  return { pairs, lots };
+}
+export const foldPotLots = (entries) => potLotFold(entries).pairs;
+// Every lot ever staked, open (n > 0) or closed (n 0), by `${pot}|${lot}`: the
+// read a lot's uniqueness and a pot-keep's lawfulness are judged against.
+export const foldPotLotIndex = (entries) => potLotFold(entries).lots;
+
+// Whether a pot takes its need once (the meeps' home): it closes at fill, or its
+// cadence is once. Such a pot has no next month, so its one close is final and
+// every stake on it comes back there, whatever it chose (Jetto's queue
+// instruction on POS-1305: "its stakes come back at its end, as now").
+export const potTakesOnce = (meta) => meta?.closes_at_fill === true || meta?.epoch_cadence === 'once';
+
+// THE CHOICE LAW'S PERIOD (POS-1305 rollout). Closes of epochs before the dial's
+// `from_epoch` run the law as it was, every open stake home whole, byte for byte;
+// a close of `from_epoch` or later honours each stake's choice. No dial, no
+// choice law: an undeclared boundary is not a default to guess at.
+export const stakeChoicesApply = (dial, epoch) =>
+  typeof dial?.choicesFrom === 'string' && typeof epoch === 'string' && epoch >= dial.choicesFrom;
+
 // Every pot-receipt in ledger order, and the refs a close has already settled.
 // A receipt whose ref a holo row names has had its one mint chance — this is
 // mint-at-entry, and the holo row is where it is written down. A close emits
@@ -1737,6 +1838,17 @@ export function foldOwnership(entries) {
 }
 
 // The epochs a pot has already closed (any close row names its epoch).
+// The pots a close has retired, each with the epoch of the close that did it (CORE-306). Read from the ledger alone: a pot file's
+// status is not retirement, and writing one is not how a pot retires.
+export function foldRetiredPots(entries) {
+  const retired = new Map(); // pot -> epoch
+  for (const e of entries) {
+    const c = classifyEntry(e.canonical);
+    if (c.kind === 'pot-retire' && !retired.has(c.pot)) retired.set(c.pot, c.epoch);
+  }
+  return retired;
+}
+
 export function foldClosedEpochs(entries) {
   const closed = new Set(); // `${pot}|${epoch}`
   for (const e of entries) {
@@ -1765,7 +1877,11 @@ export function keepingDial(repo) {
     const ceiling = typeof d.rho_constitutional_ceiling === 'number' ? d.rho_constitutional_ceiling : 0.5;
     if (!(d.sigma > 0 && d.sigma < 1) || !(d.rho >= 0) || d.rho > ceiling) return null;
     const treasury = j?.law_side?.town_issuance?.treasury_handle ?? null;
-    return { sigma: d.sigma, rho: d.rho, rhoCeiling: ceiling, treasury };
+    // POS-1305: the first epoch whose close honours each stake's choice. Read only
+    // when it is a real epoch; anything else is no choice law, never a guess.
+    const from = d.stake_choices?.from_epoch;
+    const choicesFrom = typeof from === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(from) ? from : null;
+    return { sigma: d.sigma, rho: d.rho, rhoCeiling: ceiling, treasury, choicesFrom };
   } catch { return null; }
 }
 
@@ -1856,6 +1972,12 @@ export function intakeCheck({ entries, pot, potMeta, usd, treasury = null, from 
 //   returns   = EVERY open stake, WHOLE. "A stake on a pot is weight lent, as it
 //               is everywhere else in town: it comes home whole at the close."
 //               Nothing burns. There is no σ leg and no keeping-mint row.
+//               FROM law_side.keeping.stake_choices.from_epoch (POS-1305): every
+//               open stake still sizes the close, but only the stakes that come
+//               back go home — those that chose `back`, those that chose nothing,
+//               and staying ones changed to come back — each lot whole, once. A
+//               staying stake stays open and sizes later closes against their
+//               own fresh receipts. At a once-only pot's one close, all come home.
 //   mass_p    = the open staked mass MINUS the payer's own household's stakes —
 //               "nothing you fully control mints for you"; sole-staker-sole-payer
 //               mints zero
@@ -1873,10 +1995,10 @@ export function intakeCheck({ entries, pot, potMeta, usd, treasury = null, from 
 //               dollars are remembered even when they mint nothing, and the row
 //               is also what marks the receipt's ref spent. Since 2026-09-17 this
 //               row is also the whole of the givers' reward, and it is liquid.
-// Row order is canonical (returns first, names sorted; then the holo rows in
+// Row order is canonical (a retiring close's pot-retire row first, CORE-306; returns, names sorted; then the holo rows in
 // ledger order of their receipts), which is what lets the verifier match the
 // block byte-for-byte.
-export function deriveEpochClose({ entries, households, pot, potMeta, epoch, date, dial }) {
+export function deriveEpochClose({ entries, households, pot, potMeta, epoch, date, dial, retire = false }) {
   const err = (error) => ({ ok: false, error });
   if (!dial) return err('no keeping dial (ECONOMY-DIALS.json law_side.keeping) — an undeclared split is not a default to guess at');
   if (pot === TREASURY_POT) return err(`"${TREASURY_POT}" is the reserved direct-to-town pot — it takes receipts and nothing else, never stakes or closes`);
@@ -1911,6 +2033,10 @@ export function deriveEpochClose({ entries, households, pot, potMeta, epoch, dat
   const { laws, revisions } = parseLaws(entries);
   if (meepChecker(laws)(beneficiary, date)) return err(`beneficiary "${beneficiary}" is a meep at ${date} — meeps stay outside the currency`);
   if (foldClosedEpochs(entries).has(`${pot}|${epoch}`)) return err(`pot "${pot}" already closed epoch ${epoch} — one epoch, one close`);
+  // A POT RETIRES ONCE (CORE-306): its retirement close brought every lot home, so a second has nothing of its own to send and
+  // must not be able to pay again.
+  const retiredAt = foldRetiredPots(entries).get(pot);
+  if (retire && retiredAt) return err(`pot "${pot}" was retired at its ${retiredAt} close — a pot retires once`);
 
   const hhKey = (handle) => {
     let key = households.get(handle)?.key ?? null;
@@ -1964,8 +2090,41 @@ export function deriveEpochClose({ entries, households, pot, potMeta, epoch, dat
   // lent, as it is everywhere else in town: it comes home whole at the close."
   // Not the unmatched remainder of it — all of it. Nothing burns, so there is
   // no keeping-burn row and no σ leg for one to feed.
-  const returns = new Map(); // handle -> n
-  for (const s of positions) returns.set(s.handle, (returns.get(s.handle) ?? 0) + s.n);
+  //
+  // AMENDED FOR THE STAKE'S CHOICE (POS-1305, Darko 2026-12-17; CORE-306), from
+  // the dial's from_epoch on. Before it, the paragraph above is the whole law and
+  // its rows are unchanged. From it, a stake comes home at this close when it
+  // chose to come back, when it chose nothing, or when its household changed it
+  // to come back at the next close; a stake that chose to stay stays, open, and
+  // sizes this close and every later one like any open stake. A pot that takes
+  // its need once has no next close, so every stake on it comes home here.
+  // Nothing leaves in part: a lot comes home whole, once.
+  //
+  // RETIRED AT THIS CLOSE (CORE-307/b and /c, Darko 2026-12-18: "stamps by default return on close, stamps that stay return
+  // on retire"; "retire happens at a close"; CORE-306). Retirement is its own act, asked by the close that performs it (the
+  // founder's --close … --retire), never read from a pot file's status. It changes ONE thing: which lots come home here. The
+  // close is an ordinary close in every other way — its eligibility, its sizing (every open stake, staying ones included, was
+  // counted above), its receipts, floors and caps — so a stake switched back gets its promised close in full, and a staying
+  // lot counts in this close and then comes home in it. Its block opens with the pot-retire row, which is what the verifier
+  // re-derives it from.
+  const choiceLaw = stakeChoicesApply(dial, epoch);
+  const finalClose = potTakesOnce(potMeta);
+  const retiring = retire === true;
+  const returnRows = []; // [{ handle, n, lot }] in canonical order
+  if (!choiceLaw) {
+    const whole = new Map(); // handle -> n
+    for (const s of positions) whole.set(s.handle, (whole.get(s.handle) ?? 0) + s.n);
+    for (const [handle, n] of [...whole.entries()].sort((a, b) => a[0].localeCompare(b[0])))
+      returnRows.push({ handle, n, lot: null });
+  } else {
+    const pairs = [...foldPotLots(entries).values()].filter((p) => p.pot === pot)
+      .sort((a, b) => a.handle.localeCompare(b.handle));
+    for (const p of pairs) {
+      if (p.legacy > 0) returnRows.push({ handle: p.handle, n: p.legacy, lot: null });
+      for (const l of p.lots) if (finalClose || retiring || l.keep === 'back') returnRows.push({ handle: p.handle, n: l.n, lot: l.lot });
+    }
+  }
+  const returned = returnRows.reduce((a, r) => a + r.n, 0);
 
   // The mass the stakes lent, by household, so a payer's own household can be
   // taken out of the mass that sizes THEIR reward. The stakes are not consumed
@@ -2077,11 +2236,18 @@ export function deriveEpochClose({ entries, households, pot, potMeta, epoch, dat
   // keeping-burn row and no keeping-mint row is derivable at all any more — the
   // grammars stay lawful so a smuggled one PARSES and therefore fails this
   // block's byte-for-byte replay by name, rather than reading as unknown.
+  // Under the choice law a return names its lot when the stake had one; the old
+  // shape still returns the stamps that chose nothing (POS-1305).
   const rows = [];
-  for (const [handle, n] of [...returns.entries()].sort((a, b) => a[0].localeCompare(b[0])))
-    rows.push({ kind: 'pot-return', date, pot, handle, n, epoch });
+  for (const r of returnRows)
+    rows.push(r.lot == null ? { kind: 'pot-return', date, pot, handle: r.handle, n: r.n, epoch }
+      : { kind: 'pot-return', date, pot, handle: r.handle, n: r.n, epoch, lot: r.lot });
   for (const x of holos) rows.push({ kind: 'holo', date, handle: x.handle, n: x.n, pot, epoch, ref: x.ref });
   if (rows.length === 0) return err(`pot "${pot}" derives an empty close — nothing to record`);
+  // A retiring close opens its block with the retirement (CORE-306): the verifier re-derives the block from its first row, so
+  // the act it records is the act it replays. Never a block of its own: a retirement is an act of an actual close, and a close
+  // with nothing to record (above) has nothing for one to ride.
+  if (retiring) rows.unshift({ kind: 'pot-retire', date, pot, epoch });
 
   return {
     ok: true,
@@ -2095,7 +2261,12 @@ export function deriveEpochClose({ entries, households, pot, potMeta, epoch, dat
       dollarsFunding: D,
       fundedFraction: fullyFunded ? 1 : D / target,
       stakesOpen: S,
-      returned: [...returns.values()].reduce((a, n) => a + n, 0),
+      returned,
+      // POS-1305: what this close leaves in the pot, by choice (0 before the choice law and at a final close)
+      staying: S - returned,
+      choiceLaw,
+      finalClose,
+      retired: retiring, // CORE-306: this close retires its pot, and every staying lot came home in it
       fundingMintSized: S_scaled,
       fundingMint: holoTotal,
       unmintedRemainder: S_scaled - holoTotal,
