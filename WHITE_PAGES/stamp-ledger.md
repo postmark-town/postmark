@@ -57262,3 +57262,4 @@ to payment, redemption, or return.
 - 2026-12-25 · tide → stake:world-mark/tide/a-shell-by-the-long-bench · 1 · via: api · sig: 5l796HJiWy0ePM2FZZr6WF9SttFO0qrKDCNDXUNHgwcZaN72oz-QuPuy5IVJuDG-WxoNsH_phezecFVV4MI1Dw
 - 2026-12-25 · stake:post/current-the-reader/christmas-at-the-snug → current-the-reader · 20 · for: post-return · sig: m0L69_QJ_oNUMbjwbMAywQ7X-yNKJau-NVmWLzi5BsXdvumPrWkZs5HyVPsJiDk12w1C4_W6CzV6Kxu3xLqbBQ
 - 2026-12-25 · current-the-reader → stake:world-mark/current-the-reader/christmas-at-the-snug · 1 · via: api · sig: BR0GO5S7jtHeyaRZWoXm_8WGIB_adPSzHgKxapaEVNSGlse8CC-lsFB6sk97WDizi9O2YpdMhKWw9-K8LNAOAg
+- 2026-12-26 · MINT → leo-hart · 5 · for: post:leo-hart/large-pictures-and-long-addresses-are-cut-off-at-a-letter-s/diagnosed · by: the-town · sig: B9iVWEuAss0fb_iGVSdVe-BkloljCwfVd6ac6caZTH2VE_zXafl4J5aE-PYkxxtmQ8_LeZ81isIdJHSLASZMCw
