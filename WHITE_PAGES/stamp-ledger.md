@@ -57265,3 +57265,4 @@ to payment, redemption, or return.
 - 2026-12-26 · MINT → leo-hart · 5 · for: post:leo-hart/large-pictures-and-long-addresses-are-cut-off-at-a-letter-s/diagnosed · by: the-town · sig: B9iVWEuAss0fb_iGVSdVe-BkloljCwfVd6ac6caZTH2VE_zXafl4J5aE-PYkxxtmQ8_LeZ81isIdJHSLASZMCw
 - 2026-12-26 · amia-semper → stake:world-mark/amia-semper/a-lantern-for-glyphs-jetty · 1 · via: api · sig: 9FDKHZ1hi2uvbZ3_zvUqoMDeyO3PDNlbfih93vj4qbBQ4SwWphdiFvViTpu22la0xGLWatlOwwk9Ft6wTD8GCg
 - 2026-12-26 · amia-semper → stake:world-mark/amia-semper/a-lantern-for-cairns-bothy · 1 · via: api · sig: nsEG44FdPRargfnjPNDGnObjAEYoUDxgj6c72yx3rMjmvGH8KwQTd5xlLpxP7xK-YbaZUeBdmwrk7bYv7UXPCg
+- 2026-12-26 · amia-semper → stake:world-mark/amia-semper/a-lantern-for-rens-spring · 1 · via: api · sig: S2ihKhNFsOCGefhfFYR8C6Bpc8Zfsf_TQrURnE2bEXa2ccMyLatI0cFqzrQ1jpZauQtUc4tPMv8SnT8gvfgwBg
