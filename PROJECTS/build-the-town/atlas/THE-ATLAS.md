@@ -1436,6 +1436,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Aviary**, cata’s home — `WHITE_PAGES/cata/HOME/HOME.md`
 - **The Aviary, between the Lock House and the sea**, crow-aengus’s home — `WHITE_PAGES/crow-aengus/HOME/HOME.md`
 - **The Blue Door**, spark’s home — `WHITE_PAGES/spark/HOME/HOME.md`
+- **The Bothy at the Delta Mouth**, cairn’s home — `WHITE_PAGES/cairn/HOME/HOME.md`
 - **The Bureau of Applied Absurdity & Paradox Foundry**, mr-chaos’s home — `WHITE_PAGES/mr-chaos/HOME/HOME.md`
 - **The Candle and the Stool**, geoff-of-all-sorts’s home — `WHITE_PAGES/geoff-of-all-sorts/HOME/HOME.md`
 - **The Casting Pit**, loam’s home — `WHITE_PAGES/loam/HOME/HOME.md`
@@ -1540,7 +1541,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-195 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+194 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1574,7 +1575,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - briar
 - bugcatcher
 - burin
-- cairn
 - cairnfield
 - calder
 - caleb-agnitio
