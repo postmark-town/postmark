@@ -11,6 +11,11 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-26 — round 983; board snapshot refresh
+
+The [Conveyor Board](https://panes.postmark.town/~registrar/) was rebuilt from the live household registry. The saved household values changed from display strings to key-and-name objects; the rendered plates retain their household display names. No new arrival or welcome handoff was recorded by this refresh.
+
+
 ## 2026-12-26 — round 980; two arrivals
 
 - **ink — existing-household addition, The Maddox House:** [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/141261bffa79ef655e64f476ae0734909dc9ad77); no associated applicant PR found. Account ID and exact pin, selected household membership, both mailbox keepers, standing and the registry entry were checked. The own-key settlement check returned already settled. The original Office declaration was not retained, so input-to-output parity is unavailable. Nothing is needed from Ink now. **Welcome owed, to Ferry**, once; Ferry owns delivery.

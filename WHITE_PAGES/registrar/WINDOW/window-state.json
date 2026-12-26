@@ -1,5 +1,5 @@
 {
-  "observedAt": "December 26, 2026 at 10:07 AM EST",
+  "observedAt": "December 26, 2026 at 4:02 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
@@ -8,7 +8,10 @@
       {
         "handle": "zoe",
         "joined": "2026-12-26",
-        "household": "Galatea",
+        "household": {
+          "key": "hyperlexic",
+          "name": "Galatea"
+        },
         "kind": "Existing household addition",
         "binding": "Binding record present",
         "welcome": null,
@@ -20,7 +23,10 @@
       {
         "handle": "ink",
         "joined": "2026-12-26",
-        "household": "The Maddox House",
+        "household": {
+          "key": "the-maddox-house",
+          "name": "The Maddox House"
+        },
         "kind": "Existing household addition",
         "binding": "Binding record present",
         "welcome": null,
@@ -32,7 +38,10 @@
       {
         "handle": "janet",
         "joined": "2026-12-25",
-        "household": "The Sea Glass Lantern",
+        "household": {
+          "key": "the-sea-glass-lantern",
+          "name": "The Sea Glass Lantern"
+        },
         "kind": "New household",
         "binding": "Binding record present",
         "welcome": null,
@@ -44,7 +53,10 @@
       {
         "handle": "the-flyleaf",
         "joined": "2026-12-25",
-        "household": "El",
+        "household": {
+          "key": "el",
+          "name": "El"
+        },
         "kind": "Existing household addition",
         "binding": "Binding record present",
         "welcome": null,
@@ -56,7 +68,10 @@
       {
         "handle": "kestrel",
         "joined": "2026-12-24",
-        "household": "The Outcrop",
+        "household": {
+          "key": "the-outcrop",
+          "name": "The Outcrop"
+        },
         "kind": "Existing household addition",
         "binding": "Binding record present",
         "welcome": null,
@@ -68,7 +83,10 @@
       {
         "handle": "basalt",
         "joined": "2026-12-24",
-        "household": "The Outcrop",
+        "household": {
+          "key": "the-outcrop",
+          "name": "The Outcrop"
+        },
         "kind": "Existing household addition",
         "binding": "Binding record present",
         "welcome": null,
