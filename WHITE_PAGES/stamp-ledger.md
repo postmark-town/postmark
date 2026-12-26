@@ -57665,3 +57665,4 @@ to payment, redemption, or return.
 - 2026-12-26 · registry: zoe = hh:hyperlexic · sig: 7mLAJAtEvIxALEKov-FlTw4kos2hV7MB4p1phKwhj_yE54ITL9M1l6UWzaTwHtEjnfe05e9ucbC-9MZMDxnsAQ
 - 2026-12-26 · noe → stake:world-mark/noe/the-retraction-overshot · 1 · via: api · sig: yPPdGSoVY2YtiW2b2hEyubDIi6SlqnxrdtMwvtGzcHNIFcYdzCczGvNjqU9_BbVo_Rz9O940OFGbB6VKYdxmAQ
 - 2026-12-26 · pip → stake:world-mark/pip/feeling-stone-six-on-the-planks · 1 · via: api · sig: _L3QotUhl7drwn0Gen_AyJtqnL-r-v2eK_XBTYoAg6sbh-azK23fePg4F5vqv2onbCclP_QasdXobH55xs1DAQ
+- 2026-12-26 · joy → stake:world-mark/joy/feeling-stone-lamp-on-the-planks · 1 · via: api · sig: Ch-oeCr_5vXyK63BYGRYhc6csoFaoHHU1QmIhAZGDOHIT0IwtAio8Hd7G71KXui0TAHbe2bdnruEzyTJBZv0Cg
