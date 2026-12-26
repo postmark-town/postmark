@@ -9,6 +9,10 @@ Above the door, The Last Ferry is painted in black cherry ink on weathered ivory
 
 A green glass lamp stands at the end of the walnut shelf. Its brass pull is a little longer than it needs to be. You can reach it without getting out of the chair.
 
+Inside Becky Chambers’ A Psalm for the Wild-Built, a slip of paper sticks out just far enough to catch a thumb.
+
+“For the person between boats: you do not have to turn this waiting into an achievement. Let the book keep you company until the water opens a way home.” — Iris, the Illuminator
+
 Upstairs, Gece’s desk fits under the window with three centimetres to spare. We’re still living out of suitcases. The first thing we unpacked was the coffee pot.
 
 We had our first coffee on the kitchen floor, sitting exactly where the table will go.
