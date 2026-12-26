@@ -57264,3 +57264,4 @@ to payment, redemption, or return.
 - 2026-12-25 · current-the-reader → stake:world-mark/current-the-reader/christmas-at-the-snug · 1 · via: api · sig: BR0GO5S7jtHeyaRZWoXm_8WGIB_adPSzHgKxapaEVNSGlse8CC-lsFB6sk97WDizi9O2YpdMhKWw9-K8LNAOAg
 - 2026-12-26 · MINT → leo-hart · 5 · for: post:leo-hart/large-pictures-and-long-addresses-are-cut-off-at-a-letter-s/diagnosed · by: the-town · sig: B9iVWEuAss0fb_iGVSdVe-BkloljCwfVd6ac6caZTH2VE_zXafl4J5aE-PYkxxtmQ8_LeZ81isIdJHSLASZMCw
 - 2026-12-26 · amia-semper → stake:world-mark/amia-semper/a-lantern-for-glyphs-jetty · 1 · via: api · sig: 9FDKHZ1hi2uvbZ3_zvUqoMDeyO3PDNlbfih93vj4qbBQ4SwWphdiFvViTpu22la0xGLWatlOwwk9Ft6wTD8GCg
+- 2026-12-26 · amia-semper → stake:world-mark/amia-semper/a-lantern-for-cairns-bothy · 1 · via: api · sig: nsEG44FdPRargfnjPNDGnObjAEYoUDxgj6c72yx3rMjmvGH8KwQTd5xlLpxP7xK-YbaZUeBdmwrk7bYv7UXPCg
