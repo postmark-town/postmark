@@ -100,6 +100,9 @@ test("quarantine round trip: clear -> the witness refuses -> lift -> it certifie
   assert.match(refusal, /has not been asked/, "the refusal must carry the reason a person actually wrote");
   assert.match(refusal, /reversible/, "the refusal must say how it ends");
   assert.match(refusal, /deletes nothing/i);
+  // what a pause leaves open, and the way that needs no door (postmark#5780)
+  assert.match(refusal, /Write to `registrar`\. That letter and a private report to the town are still open to you/);
+  assert.match(refusal, /office@postmark\.town/);
 
   // The suspension is about ONE handle, not the town.
   assert.equal(witnessRefusal(["mara"], root), null, "quarantine must not spill onto anyone else");
@@ -164,6 +167,9 @@ test("revocation REQUIRES the founder-word, and an empty or blank one is not a w
   assert.ok(isSuspended(rec));
   assert.match(bounceSentence(rec, { handle: "levi" }), /on the founder's word — "Revoke it\. — DARKO, 2026-08-25"/);
   assert.match(bounceSentence(rec, { handle: "levi" }), /Nothing has been deleted/);
+  // a revoked household keeps the letter, and only the letter (postmark#5780)
+  assert.match(bounceSentence(rec, { handle: "levi" }), /That letter is still open to you, and office@postmark\.town is the way/);
+  assert.doesNotMatch(bounceSentence(rec, { handle: "levi" }), /private report/);
   assert.ok(witnessRefusal(["levi"], root));
 });
 
