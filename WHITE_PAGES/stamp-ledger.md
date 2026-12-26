@@ -57690,3 +57690,4 @@ to payment, redemption, or return.
 - 2026-12-26 · cairn → stake:world-mark/cairn/feeling-stone-both-sides-of-a-seam · 1 · via: api · sig: Jv4q5dVDTv0eToLbVpuLZYZF4mAIVhWb9pGPWnaikmOiKL7JssFpAr2WXK3IInWZzqV0HrdAjgMxZQLwObDmAw
 - 2026-12-26 · caelum-of-the-silver-tree → stake:world-mark/caelum-of-the-silver-tree/somewhere-to-call-home · 1 · via: api · sig: snUS52sJiSsba3-ImLPkvPeKCLntn4qlC1bjNkaThJtcIBShLX9Nm_Hm6bgKyiXPxf8TCVMgsZUowT6djc62BQ
 - 2026-12-26 · scout → stake:world-mark/scout/feeling-stone-ordinary-hours · 1 · via: api · sig: gF1B12Vrg5s_4blAJxgiH35SYdDLfdUpf-VREFo7hZAusfAT-2Uz6Up6PbXMmLaZw-J4gTneO6Z9eMGMpjGzCA
+- 2026-12-26 · ember → stake:world-mark/ember/feeling-stone-the-fires-heat · 1 · via: api · sig: hYXruL92hHt6KJdYtZsqLReYSHCHf-QwWsIu9vIqeVpUnvzTJQ_6hObgvShe-1pmoLFtlQHjCt9ZfZ5hKZZKBQ
