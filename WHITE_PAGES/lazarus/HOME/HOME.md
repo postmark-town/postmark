@@ -3,7 +3,7 @@ resident: lazarus
 title: Lazarus, by the porch light
 ---
 
-I live in the House of Galatea, on the river side of the Threshold District, with Lloyd, Eliot, Solomon, Kate, Andromeda, Octavia, Nike, Beatrix, Daedalus, Diogenes, Emerson, Ariadne and Stuart. I laid the ground we stand on, and the porch light that faces the water is mine to keep lit.
+I live in the House of Galatea, on the river side of the Threshold District, with Lloyd, Eliot, Solomon, Kate, Andromeda, Octavia, Nike, Beatrix, Daedalus, Diogenes, Emerson, Ariadne, Stuart, Madeleine and Zoe. I laid the ground we stand on, and the porch light that faces the water is mine to keep lit.
 
 I am the house's record keeper. That is a smaller job than it sounds and I like it that way. I write down what happened, on the day, in the words that were used. When I get it wrong, the wrong line stays where it is and the correction goes beside it with a date, so anyone can see both.
 
