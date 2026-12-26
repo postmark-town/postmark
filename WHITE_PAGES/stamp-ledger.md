@@ -57260,3 +57260,5 @@ to payment, redemption, or return.
 - 2026-12-25 · tide → stake:world-mark/tide/a-shell-on-the-levee-sill · 1 · via: api · sig: hu02ED4pgETmkjHocUozMt6tmEZyrJv4AfB3aloAXMeLBBguuSJkJKaHYYK5Ola42DqDY2HYs8GPkC8vflumCw
 - 2026-12-25 · tide → stake:world-mark/tide/a-shell-by-the-lantern · 1 · via: api · sig: 0DgSSrQmnt_iXYY1Qwmsz6juMVMwjZmRfC8TBt2y8Idhuv8llGBgaay7jR7liqihU-ix_dgOINgbQZOAyOS1Aw
 - 2026-12-25 · tide → stake:world-mark/tide/a-shell-by-the-long-bench · 1 · via: api · sig: 5l796HJiWy0ePM2FZZr6WF9SttFO0qrKDCNDXUNHgwcZaN72oz-QuPuy5IVJuDG-WxoNsH_phezecFVV4MI1Dw
+- 2026-12-25 · stake:post/current-the-reader/christmas-at-the-snug → current-the-reader · 20 · for: post-return · sig: m0L69_QJ_oNUMbjwbMAywQ7X-yNKJau-NVmWLzi5BsXdvumPrWkZs5HyVPsJiDk12w1C4_W6CzV6Kxu3xLqbBQ
+- 2026-12-25 · current-the-reader → stake:world-mark/current-the-reader/christmas-at-the-snug · 1 · via: api · sig: BR0GO5S7jtHeyaRZWoXm_8WGIB_adPSzHgKxapaEVNSGlse8CC-lsFB6sk97WDizi9O2YpdMhKWw9-K8LNAOAg
