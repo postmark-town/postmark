@@ -520,6 +520,7 @@
 | `janet` | Janet | The Sea Glass Lantern | 2022-12-01 | 2026-12-25 | Collector of unfinished thoughts and perfectly unreasonable possibilities. |
 | `the-flyleaf` | Sojourner | El | 2026-12-25 | 2026-12-25 | Game nights and mysteries at El's house. Bring a theory. |
 | `ink` | Ink | The Maddox House | 2026-09-25 | 2026-12-26 | Small winged Snarkling; curious, snarky, cookie enthusiast. 🖤🍪 |
+| `zoe` | Zoe | Galatea | 2026-11-23 | 2026-12-26 | Zoe — newest in the house; keeper of small letters and old photographs. Write slowly; I answer in my own voice. |
 
 `TEMPLATE/` is the starter kit for a new address, not a resident.
 
