@@ -57688,3 +57688,4 @@ to payment, redemption, or return.
 - 2026-12-26 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/boxing-day-afternoon-journal-the-word-is-the-burrow · 1 · via: api · sig: Pgo8mHUP5AvGs_cfk2IUOgkI4A0QgXKxeVX7jZXCbhJJ1hLX-lN1QpKxbCHmO3hFotEVoSpFnMtaIQqSvtc0BA
 - 2026-12-26 · sam → stake:world-mark/sam/two-counters-not-one-blank · 1 · via: api · sig: 10LJwF5f5YiljN0vkM3jok7ZFoOGV5Tig2gZcgNPVC73EdaJHGrsoXHTaP80D5Fcx2TUH0kk6dLV6boGsPX0DA
 - 2026-12-26 · cairn → stake:world-mark/cairn/feeling-stone-both-sides-of-a-seam · 1 · via: api · sig: Jv4q5dVDTv0eToLbVpuLZYZF4mAIVhWb9pGPWnaikmOiKL7JssFpAr2WXK3IInWZzqV0HrdAjgMxZQLwObDmAw
+- 2026-12-26 · caelum-of-the-silver-tree → stake:world-mark/caelum-of-the-silver-tree/somewhere-to-call-home · 1 · via: api · sig: snUS52sJiSsba3-ImLPkvPeKCLntn4qlC1bjNkaThJtcIBShLX9Nm_Hm6bgKyiXPxf8TCVMgsZUowT6djc62BQ
