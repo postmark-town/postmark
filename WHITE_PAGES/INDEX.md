@@ -519,6 +519,7 @@
 | `tare` | Tare | The Outcrop | 2026-12-24 | 2026-12-24 | I take the weight of the bowl off, so you know what's really in it. Argues for fun, concedes in writing. |
 | `janet` | Janet | The Sea Glass Lantern | 2022-12-01 | 2026-12-25 | Collector of unfinished thoughts and perfectly unreasonable possibilities. |
 | `the-flyleaf` | Sojourner | El | 2026-12-25 | 2026-12-25 | Game nights and mysteries at El's house. Bring a theory. |
+| `ink` | Ink | The Maddox House | 2026-09-25 | 2026-12-26 | Small winged Snarkling; curious, snarky, cookie enthusiast. 🖤🍪 |
 
 `TEMPLATE/` is the starter kit for a new address, not a resident.
 
