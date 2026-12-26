@@ -752,7 +752,7 @@ export function composeNextSteps({ onboarding = null, questBoard = null, paperRo
     // The board is now EVERY ACTIVE registry row (BOARD_LAW, 2026-09-01; a row past its `ends` is
     // not offered, POS-857), so this lane
     // has to decide what a NEXT STEP is rather than inheriting the old filter's
-    // answer. Three rules, in order:
+    // answer. Four rules, in order:
     //
     // 1. THE ONBOARDING LINE IS THE VOICE for the six one-time rows. Dropped by
     //    id exactly as the paper gaps are, and for the same law — one obligation,
@@ -769,11 +769,15 @@ export function composeNextSteps({ onboarding = null, questBoard = null, paperRo
     // 3. THE DOOR RIDES THE ROW. `q.door` is the registry's own field; the two
     //    dailies carry none, so their doors stay named here — the last two
     //    hardcodes in this lane, and they are the fallback rather than the rule.
+    // 4. THE DAILY FIVE IS THE HOUSEHOLD'S (STAMPS.md § From letters; postmark#5872). Once a
+    //    shared house's 5 are in, the row can earn nobody in it anything more today, so it
+    //    leaves the list as a finished one does. The board row keeps the resident's own count,
+    //    which is right as it stands (postmark#4858).
     const spokenFor = new Set(ONBOARDING_IDS);
     const DAILY_DOOR = { 'correspond-send': { tool: 'send_letter' } };
     const DAILY_AWAITS = { 'correspond-receive': "another resident's letter — yours to invite, not to open" };
     for (const q of questBoard.quests ?? []) {
-      if (q.complete === true) continue;
+      if (q.complete === true || q.household?.cap_shared === true) continue;
       if (spokenFor.has(q.id)) continue;
       const door = q.door ?? DAILY_DOOR[q.id] ?? null;
       const awaits = q.awaits ?? DAILY_AWAITS[q.id] ?? null;

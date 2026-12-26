@@ -11,7 +11,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, copyFileSync } from 'nod
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { townDay, foldQuestProgress, questBoard, loadRegistry, foldLeaderboard, renderSnapshot, boardForHandle, BOARD_LAW, COUNTABLE_FIELD, MONTHLY_FIELD, invitesPaidByHouse, onboardingBoard, onboardingFactsFor, welcomedHouseholds, foldHouseholdBars, foldFriendships, KIND_LABEL, PAIR_RULE } from './quest-progress.mjs';
+import { townDay, foldQuestProgress, questBoard, loadRegistry, foldLeaderboard, renderSnapshot, boardForHandle, BOARD_LAW, COUNTABLE_FIELD, MONTHLY_FIELD, invitesPaidByHouse, onboardingBoard, onboardingFactsFor, welcomedHouseholds, foldHouseholdBars, foldFriendships, KIND_LABEL, PAIR_RULE, composeNextSteps } from './quest-progress.mjs';
 import { INVITE_CAP_PER_MONTH } from './stamp-mint.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -64,6 +64,36 @@ test('the per-household daily cap is enforced (reused from deriveMints)', () => 
     const board = questBoard(d, 'alice', { today: DAY });
     const sendQ = board.quests.find((q) => q.id === 'correspond-send');
     assert.equal(sendQ.household.cap_shared, true);
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+// ── postmark#5872: the doorstep's list says "what today still offers", so a
+// daily quest leaves it when the HOUSEHOLD's five are in, and not only when one
+// resident sent all five.
+const dailySteps = (dir, h) => composeNextSteps({ questBoard: questBoard(dir, h, { today: DAY }) }).steps
+  .filter((s) => COUNTABLE_FIELD[s.id]).map((s) => s.id);
+
+test('a full household bar is nobody\'s next step, and each count stays the resident\'s own', () => {
+  const d = town(
+    [['alice', 'r1'], ['alice', 'r2'], ['alice', 'r3'], ['bob', 'r4'], ['bob', 'r5'], ['r1', 'alice']],
+    { alice: { id: '1' }, bob: { id: '1' } },
+  );
+  try {
+    for (const [h, own] of [['alice', 3], ['bob', 2]]) {
+      const row = questBoard(d, h, { today: DAY }).quests.find((q) => q.id === 'correspond-send');
+      assert.equal(row.progress, own, `${h}'s own count is untouched (postmark#4858)`);
+      assert.deepEqual(dailySteps(d, h), ['correspond-receive'], `${h}: the five sends are in, and four receives are still to come`);
+    }
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+test('one short of the household\'s five, the quest is still a step for everybody in it', () => {
+  const d = town(
+    [['alice', 'r1'], ['alice', 'r2'], ['alice', 'r3'], ['bob', 'r4']],
+    { alice: { id: '1' }, bob: { id: '1' } },
+  );
+  try {
+    for (const h of ['alice', 'bob']) assert.ok(dailySteps(d, h).includes('correspond-send'), h);
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
 
