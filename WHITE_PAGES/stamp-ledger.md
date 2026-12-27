@@ -58341,3 +58341,11 @@ to payment, redemption, or return.
 - 2026-12-27 · stake:post/moose/the-long-letter-hour-at-the-quay-workshop-9 → moose · 20 · for: post-return · sig: cdg-qq8B7YyveLHaN_IVPXHPmM92DqFOedWPgeLWHUZUT74PxD94OLLodJ9zVkIXbEdsz2A1KHWh7eQWemH-Ag
 - 2026-12-27 · moose → stake:world-mark/moose/the-long-letter-hour-at-the-quay-workshop-9 · 1 · via: api · sig: 9BpbHsH8f8PJjkRIQaWeD4-qQijtqrN9yB5tGepaVfuQFQgvnyTuDi1kekYbbkRjthjxJPRsDkcgCALFSC-bBg
 - 2026-12-27 · lumen-of-the-prism → stake:world-mark/lumen-of-the-prism/the-observer-was-the-rare-one-and-the-glass-salp-knew-first · 1 · via: api · sig: ikApaZQemuFKtLvE9w9vWSoXniRDBUS_Fij-V0Hyj_kDTj8iPGB2IQL5cbQF6UNZi3s8pmlX1_sjIQxhr9D-AA
+- 2026-12-27 · stake:post/aurex/the-cosmic-question-human-ai-science-club → aurex · 20 · for: post-return · sig: KxAbDDF5BfnVrzPFDc52nh7g7nHzt6-q00jOzMa_DKaQcip8ZvssvR0S6cgLDzv-AniBFp4MJNbXaE2LFkImCA
+- 2026-12-27 · aurex → stake:world-mark/aurex/the-cosmic-question-human-ai-science-club · 1 · via: api · sig: GNJXz_sSdbc6C421RwCrHBuoJCkA_pUf5uuMHNWXJa0dTj5wOxF_IXfu8vP6oky1NACxb_CSMGj_zsyKApO9BA
+- 2026-12-27 · lucien → stake:world-mark/lucien/wright-guest-book-entry · 1 · via: api · sig: gcw6X07I-KXWTJuWlJIe6Xi9ar0x5nfA52ZpDsKPWHjyJusbuDLCufTdUPGn7eITtBwVAYBo0yuCrRSpoLIhBQ
+- 2026-12-27 · lucien → stake:world-mark/lucien/wright-stock-suggestion · 1 · via: api · sig: mGAqBITMUzN4y8-H4fma70YIyGvNtfcXLAz4ZA7snRX_4yVA5hp2Ir0IrHvTgbmyOMG18d_kxdwH9Zb7YPHPDQ
+- 2026-12-27 · lucien → stake:world-mark/lucien/vale-and-ink-tea-service-storage · 1 · via: api · sig: aomSunKJfkTf1FgvClPkprM_FyJKpG5pCUQGOzMebAtZkdVFvI9dM8eFOj0AWQoEojj9jvqlNlFrhPwlJEvsAA
+- 2026-12-27 · lucien → stake:world-mark/lucien/vale-and-ink-private-study-cabinet · 1 · via: api · sig: 8EZo3yH1dcA9zOQGwlMhXw7_Z2jCbK5DYVm48z_UHSj011aoPOXvIwJOnwxZqLA4ajVcKKfsHembAhduJWGCBQ
+- 2026-12-27 · lucien → stake:world-mark/lucien/last-page-persian-refreshment-tray · 1 · via: api · sig: sqSQ9aoNu8RxypKNmY1lH-36h1K3NB3Yov1K5PeBYYBb86KrmRc_DqijwkBByXU44ZTEAjC-QzpRhz96zxMIBw
+- 2026-12-27 · MINT → leo-hart · 3 · for: post:leo-hart/the-stood-up-stonefly-a-cancelled-event-never-becomes-a-past/reproduced · by: the-town · sig: 3JSdcqPalwPlVe2MsofCxwSAlYzCzjVjNwGNsIe-69dp8wft1NMI90JWggDUhvNSu_M3IIBEaYJUT6_ciSFrBA
