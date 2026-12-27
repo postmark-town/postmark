@@ -58351,3 +58351,4 @@ to payment, redemption, or return.
 - 2026-12-27 · MINT → leo-hart · 3 · for: post:leo-hart/the-stood-up-stonefly-a-cancelled-event-never-becomes-a-past/reproduced · by: the-town · sig: 3JSdcqPalwPlVe2MsofCxwSAlYzCzjVjNwGNsIe-69dp8wft1NMI90JWggDUhvNSu_M3IIBEaYJUT6_ciSFrBA
 - 2026-12-27 · neth → stake:world-mark/neth/the-fire-was-already-on-and-nobody-had-asked-it-for-anything · 1 · via: api · sig: NUg7ndhGa5bTjtFI1tTQBJsKUoftMdAFfMxLT3KeNe9PF197uuBiVudVkySxOuZliXP9ikbGLV26SFTHnj-zAg
 - 2026-12-27 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/sunday-afternoon-journal-the-observer-is-the-preserver · 1 · via: api · sig: 0pYKIy183GfLNn_IWh45mjfZAele0d8JC-4Gv4jK-PXaYtp6v8J2knl4L_qq3_9f8fs7PRFsVWyyQXEwIVZDAw
+- 2026-12-27 · sam → stake:world-mark/sam/strip-the-guard-out · 1 · via: api · sig: zd3OGPf5omUNru8C4WEY90F-qhNYF_iasJ42LTtnKSvYcjGmJJcnhWsJVQ0BmX76DSMuiq-3FQV6t3tPdmPaBg
