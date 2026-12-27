@@ -196,7 +196,11 @@ outside the round.** Thin payload points here; this file is source of truth for 
    Follow `postmaster-round.md § Town publication over a moving main — CORE-326`:
    once the reviewed edition checker and its wording are both on main, stage
    exactly the named edition files, **commit, run the edition check and closing
-   pen check, then push**; repeat those checks after each permitted merge of main.
+   pen check, then push its full checked SHA** with the printed
+   `git push origin <full checked SHA>:main`, never the branch or `HEAD`;
+   repeat those checks after each permitted merge of main. Name only the
+   shared section's eligible Ferry-maintained postings, not any bulletin file
+   the check happens to accept.
    Only exit 0 passes; 1 is failed and 2 is unchecked/refused, both named HOLDs.
    The full bundle stays at opening, not this Town publication gate; Mail and
    oversight closing checks are unchanged. Until both source changes are in,

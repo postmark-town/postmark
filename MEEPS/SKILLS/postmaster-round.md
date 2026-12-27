@@ -267,7 +267,15 @@ wording are on main. Its first eligible paper is crossing 398, not the held
    postings actually changed in this round. Name every changed file and no
    unchanged one. `MEEPS/postmaster/index.md` waits for another ordinary round;
    do not broaden this lane to index, mail, ledger, registry, tool or rule edits.
-   An extra name never grants authority to change another author's posting.
+   **Eligible postings:** the market counter (`TOWN_BULLETIN/marketplace.md`)
+   and a live office-hosted happening or intake board expressly entrusted to
+   Ferry under the existing Gathering round. For the latter, record its exact
+   path and existing maintenance assignment before naming it. Generic curation
+   or being inside `TOWN_BULLETIN/` is not ownership: never use `--posting` for
+   the README, Registrar's book, resident-authored pages, or Bug/Architect posts.
+   Keep attributed words and reserved ballot decisions intact. If the existing
+   maintenance authority is unclear, leave that posting out of this edition
+   and surface the question; checker acceptance never grants authority.
 3. Fetch main before publication. If it advanced only on paths this edition
    never writes, with `WHITE_PAGES/mail-ledger.md` unchanged (no new crossing),
    bring it in by **merge, never rebase**. An overlap or crossing is a named HOLD.
@@ -300,8 +308,11 @@ wording are on main. Its first eligible paper is crossing 398, not the held
    **Only exit 0 is a pass.** Exit 1 means a failed check; exit 2 means an
    uncompleted check or refused name. Either is a HOLD with its stated reason,
    not a warning to ignore. The tool does not fetch, merge, commit, push or retry.
-5. After a pass and the closing pen check, push that checked commit without
-   editing it. A main-move refusal repeats fetch, the same overlap/crossing
+5. After a pass and the closing pen check, use the successful check's printed
+   command: `git push origin <the full checked SHA>:main`. **Push that exact
+   commit, never a branch name or `HEAD`**, even if the branch has moved since
+   the check. Do not edit the edition after checking. A main-move refusal
+   repeats fetch, the same overlap/crossing
    assessment, safe merge and the edition/pen checks on the new commit.
    **At most three refusals in the round; the third is a named HOLD. Never
    force.** Apply the standing answer below when held, not a fourth attempt.
