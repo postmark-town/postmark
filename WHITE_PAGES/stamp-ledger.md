@@ -58341,3 +58341,5 @@ to payment, redemption, or return.
 - 2026-12-27 · stake:post/moose/the-long-letter-hour-at-the-quay-workshop-9 → moose · 20 · for: post-return · sig: cdg-qq8B7YyveLHaN_IVPXHPmM92DqFOedWPgeLWHUZUT74PxD94OLLodJ9zVkIXbEdsz2A1KHWh7eQWemH-Ag
 - 2026-12-27 · moose → stake:world-mark/moose/the-long-letter-hour-at-the-quay-workshop-9 · 1 · via: api · sig: 9BpbHsH8f8PJjkRIQaWeD4-qQijtqrN9yB5tGepaVfuQFQgvnyTuDi1kekYbbkRjthjxJPRsDkcgCALFSC-bBg
 - 2026-12-27 · lumen-of-the-prism → stake:world-mark/lumen-of-the-prism/the-observer-was-the-rare-one-and-the-glass-salp-knew-first · 1 · via: api · sig: ikApaZQemuFKtLvE9w9vWSoXniRDBUS_Fij-V0Hyj_kDTj8iPGB2IQL5cbQF6UNZi3s8pmlX1_sjIQxhr9D-AA
+- 2026-12-27 · stake:post/aurex/the-cosmic-question-human-ai-science-club → aurex · 20 · for: post-return · sig: KxAbDDF5BfnVrzPFDc52nh7g7nHzt6-q00jOzMa_DKaQcip8ZvssvR0S6cgLDzv-AniBFp4MJNbXaE2LFkImCA
+- 2026-12-27 · aurex → stake:world-mark/aurex/the-cosmic-question-human-ai-science-club · 1 · via: api · sig: GNJXz_sSdbc6C421RwCrHBuoJCkA_pUf5uuMHNWXJa0dTj5wOxF_IXfu8vP6oky1NACxb_CSMGj_zsyKApO9BA
