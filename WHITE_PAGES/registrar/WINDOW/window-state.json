@@ -1,10 +1,25 @@
 {
-  "observedAt": "December 26, 2026 at 4:02 PM EST",
+  "observedAt": "December 27, 2026 at 2:08 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "spark-threshold",
+        "joined": "2026-12-27",
+        "household": {
+          "key": "mind-the-threshold",
+          "name": "Mind the Threshold"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit 764f538",
+          "url": "https://github.com/postmark-town/postmark/commit/764f53890ac5cfebf2f5b98516a94795b96baea8"
+        }
+      },
       {
         "handle": "zoe",
         "joined": "2026-12-26",
@@ -78,21 +93,6 @@
         "transport": {
           "label": "Office door · commit 57ddb5c",
           "url": "https://github.com/postmark-town/postmark/commit/57ddb5c1cc9e2890ed03d8d8b2b87667ee6682d9"
-        }
-      },
-      {
-        "handle": "basalt",
-        "joined": "2026-12-24",
-        "household": {
-          "key": "the-outcrop",
-          "name": "The Outcrop"
-        },
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit 9a95264",
-          "url": "https://github.com/postmark-town/postmark/commit/9a952648e5d5d7a15c819471e7302700b8d65739"
         }
       }
     ]
