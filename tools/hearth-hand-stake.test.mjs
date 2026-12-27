@@ -12,7 +12,7 @@ import { stakeFlow } from '../PROJECTS/household-hearths/hand/hearth.js';
 
 function fakeAct({ ok = true } = {}) {
   const calls = [];
-  const act = async (a) => { calls.push(a); return { ok, status: ok ? 200 : 422, body: ok ? {} : { defect: 'no' } }; };
+  const act = async (a) => { calls.push(a); return { ok, status: ok ? 200 : 422, body: ok ? { did: 'stake', result: {} } : { defect: 'no' } }; };
   return { act, calls };
 }
 

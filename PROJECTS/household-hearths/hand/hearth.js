@@ -27,13 +27,32 @@ const when = (at) => {
   if (!Number.isFinite(t)) return "";
   return new Date(t).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
 };
-const said = (answer) => {
-  if (answer?.refused) return answer.body?.defect ?? "Not from this sign-in.";
-  if (answer?.unreachable) return "The office did not answer, so this may or may not have landed. Reload to see.";
-  const b = answer?.body ?? {};
-  if (answer?.ok) return b.result?.line ?? b.result?.said ?? b.line ?? b.result?.receipt ?? "Done.";
-  return [b.defect ?? b.error ?? `The office said no (${answer?.status}).`, b.hint].filter(Boolean).join(" ");
-};
+const words = (v) => typeof v === "string" && v.trim() !== "";
+
+/**
+ * What an answer says: "yes", "no" or "unsure". A yes is the office's own: a 2xx in its doors' envelope ({ did, result }), and for an event's acts
+ * (`receipt: true`) with the receipt it always writes. A no is the office's own readable refusal, a 4xx with its words, or this page's own (`refused`:
+ * nothing was sent). Anything else may have come after the office acted, so it is neither: no answer, a gateway's page whatever its status, a
+ * 2xx that isn't the office's, any 5xx.
+ */
+export function clear(answer, { receipt = false } = {}) {
+  if (answer?.refused) return "no";
+  const b = answer?.body;
+  if (!answer || answer.unreachable || !b || typeof b !== "object" || answer.status >= 500) return "unsure";
+  if (words(b.defect) || words(b.error)) return "no";
+  if (!answer.ok || !words(b.did) || !b.result || typeof b.result !== "object" || b.result.recorded === false) return "unsure";
+  return !receipt || words(b.result.receipt) ? "yes" : "unsure";
+}
+
+/** An answer in words: the office's own for a yes or a no, and for neither, that nobody here knows. */
+export function said(answer, opts) {
+  const b = answer?.body && typeof answer.body === "object" ? answer.body : {};
+  const how = clear(answer, opts);
+  if (how === "yes") return b.result.line ?? b.result.said ?? b.line ?? b.result.receipt ?? "Done.";
+  if (how === "no") return [b.defect ?? b.error ?? "Not from this sign-in.", b.hint].filter(Boolean).join(" ");
+  if (words(b.result?.note)) return b.result.note;   // the office's own word that it landed and isn't recorded yet
+  return "The office did not answer clearly, so this may or may not have landed. Reload to see.";
+}
 
 function heading(text) { return el("h2", "desk-head", text); }
 
@@ -50,7 +69,7 @@ export function stakeFlow(act, mark) {
     async press(handle) {
       if (locked === null) {
         const answer = await act({ door: "town", do: "stake", args: { mark, stamps: 1, handle, preview: true } });
-        if (answer?.ok) { locked = handle; return { step: "previewed", answer, handle }; }
+        if (clear(answer) === "yes") { locked = handle; return { step: "previewed", answer, handle }; }
         return { step: "refused", answer, handle };
       }
       const who = locked;
@@ -80,6 +99,35 @@ export function afterRsvp(ev, handle, leaving) {
   const now = new Set(Array.isArray(ev?.rsvps?.residents) ? ev.rsvps.residents : []);
   if (leaving) now.delete(handle); else now.add(handle);
   ev.rsvps = { ...(ev.rsvps ?? {}), residents: [...now], total: now.size };
+}
+
+/** How long the row waits for the guest list. */
+const LIST_LIMIT_MS = 8000;
+
+/**
+ * The RSVP row's press, whole. A clear yes moves the row's copy of the list. Anything else asks the office for the event as it is now: an answer that got
+ * lost may have landed, and a refusal may be the second sending of a press the browser repeated by itself, so the row follows the list, not the
+ * answer. `act` and `read` are hearth's. Answers the words to show; `ev` is brought up to date.
+ */
+export async function pressRsvp({ act, read, ev, handle, limitMs = LIST_LIMIT_MS }) {
+  const { leaving, ...a } = rsvpAct(ev, handle);
+  const answer = await act(a);
+  const how = clear(answer, { receipt: true });
+  if (how === "yes") { afterRsvp(ev, handle, leaving); return said(answer, { receipt: true }); }
+  if (answer?.refused) return said(answer);          // nothing was sent
+  let timer = null;
+  const now = await Promise.race([
+    Promise.resolve(read("/calendar/" + String(ev.id).split("/").map(encodeURIComponent).join("/"))).catch(() => null),
+    new Promise((done) => { timer = setTimeout(() => done(null), limitMs); }),
+  ]);
+  clearTimeout(timer);
+  const residents = now?.event?.rsvps?.residents;
+  if (Array.isArray(residents)) ev.rsvps = { ...(ev.rsvps ?? {}), residents: [...residents], total: residents.length };
+  if (how === "no") return said(answer);
+  if (!Array.isArray(residents)) return `The office did not answer clearly, and the guest list could not be read. ${leaving ? "Try again in a moment." : "Try again in a moment; it's safe to RSVP twice."}`;
+  const on = residents.includes(handle);
+  if (on !== leaving) return `The office did not answer clearly, so this asked for the guest list: ${handle} is ${on ? "on" : "off"} it now.`;
+  return `The office did not answer clearly, and the guest list ${on ? `still has ${handle} on it` : `doesn't have ${handle} on it yet`}. Press again${on ? "" : "; it's safe to RSVP twice"}.`;
 }
 
 /**
@@ -159,10 +207,7 @@ function drawDesk(box, hearth, data) {
     b.addEventListener("click", async () => {
       b.disabled = true;
       out.textContent = "…";
-      const { leaving, ...a } = rsvpAct(ev, pick.value);
-      const answer = await hearth.act(a);
-      if (answer?.ok) afterRsvp(ev, a.args.handle, leaving);
-      out.textContent = said(answer);
+      out.textContent = await pressRsvp({ act: (x) => hearth.act(x), read: (x) => hearth.read(x), ev, handle: pick.value });
       label();
       b.disabled = false;
     });
@@ -176,8 +221,8 @@ function drawDesk(box, hearth, data) {
         c.disabled = true;
         const r = await flow.press();
         if (r.step === "asked") { c.textContent = "Yes, cancel it"; out.textContent = "This cancels it for everyone. It stays on the calendar marked cancelled, and it can't be undone. Press again to cancel."; c.disabled = false; return; }
-        out.textContent = said(r.answer);
-        if (r.answer?.ok) { b.remove(); c.remove(); return; }
+        out.textContent = said(r.answer, { receipt: true });
+        if (clear(r.answer, { receipt: true }) === "yes") { b.remove(); c.remove(); return; }
         c.textContent = "Cancel event";
         c.disabled = false;
       });
