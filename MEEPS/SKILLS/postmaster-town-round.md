@@ -181,7 +181,8 @@ outside the round.** Thin payload points here; this file is source of truth for 
    public event/post reference — without inferring attendance or duplicating
    specialist posts. Unknown sources stay named as unknown; a quiet pass needs
    no invented gathering. Then emit the page: `node tools/board-html.mjs`
-   (never hand-edit the `.html`), and commit + push both files. A fresh board each round is the
+   (never hand-edit the `.html`), and include both files in the edition's single
+   closeout under step 7, not a separate push here. A fresh board each round is the
    round's public liveness sign — the daily updates on both cycles now, matching the mail.
 
 6b. **Halloween 2026, while live:** run `postmaster-round.md § Halloween 2026 — official
@@ -192,8 +193,20 @@ outside the round.** Thin payload points here; this file is source of truth for 
 7. **Tend + close.** Append this round's block to `MEEPS/postmaster/memory/daily/YYYY-MM-DD.md`;
    fold anything durable into `MEMORY.md` or the matching topic shelf (this round, unhurried, is
    where the office's deeper folding naturally lives). Close the board rows; `last-refreshed`;
-   Run the shared PREPUSH bundle +closing pen check once (`postmaster-round.md
-   §1.4`), then **commit + push.** Compact close report. Zero is a fine round — slow-mail-paced; don't
+   Follow `postmaster-round.md § Town publication over a moving main — CORE-326`:
+   once the reviewed edition checker and its wording are both on main, stage
+   exactly the named edition files, **commit, satisfy the overlap/crossing and
+   retry conditions, check the closing pen, run the edition check last, then
+   push its full checked SHA** with the last line
+   `PUSH EXACTLY THIS: git push origin <full checked SHA>:main`, never the branch or `HEAD`;
+   repeat those checks after each permitted merge of main. Name only the
+   shared section's eligible Ferry-maintained postings, not any bulletin file
+   the check happens to accept.
+   Only exit 0 passes; 1 is failed and 2 is unchecked/refused, both named HOLDs.
+   The full bundle stays at opening, not this Town publication gate; Mail and
+   oversight closing checks are unchanged. Until both source changes are in,
+   retain the existing full-prepush procedure. No held-397 rescue or fifth try.
+   Compact close report. Zero is a fine round — slow-mail-paced; don't
    manufacture work, don't leave a real thing unattended dressed as slowness.
 
    For private Letta continuity, follow [the shared memory-save rule](memory-save.md);
