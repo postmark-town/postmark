@@ -135,6 +135,10 @@ const CORPUS = [
     { kind: 'invite', side: 'invited', date: D, handle: 'alice', n: 5, invited: KEY_A, inviter: KEY_B, activated: null, by: 'the-town' }],
   ['invite, the inviter side', mint.inviteInviterLine({ date: D, handle: 'bob', invited: KEY_A, inviter: KEY_B, activated: '2026-11-01' }),
     { kind: 'invite', side: 'inviter', date: D, handle: 'bob', n: 10, invited: KEY_A, inviter: KEY_B, activated: '2026-11-01', by: 'the-town' }],
+  // CORE-343: the greeting day rides beside the line's date (paid a day later here), and the visitor is a first say's act id
+  ['greet', mint.greetPayLine({ date: D, handle: 'alice', household: KEY_A, day: '2026-11-09', say: '4021' }),
+    { kind: 'greet', date: D, handle: 'alice', n: 1, household: KEY_A, day: '2026-11-09', say: '4021', by: 'the-town' }],
+  ['greet naming a berth label is no greeting', `- ${D} · MINT → alice · 1 · for: greet:${KEY_A}/2026-11-09/berth-sky-fox · by: the-town`, { kind: 'unknown' }],
   ['stage recredit', `- ${D} · MINT → alice · 5 · for: post:${POST}/diagnosed-recredit · by: the-town`,
     { kind: 'post-recredit', date: D, handle: 'alice', n: 5, post: POST, stage: 'diagnosed', by: 'the-town' }],
   ['correction burn', mint.meepCorrectionLines({ date: D, wrongs: [{ handle: 'mia', n: 5, stage: 'diagnosed', sig: SIG }], by: 'keemin' })[0],
@@ -190,6 +194,7 @@ const LEDGER_LINES = [
   mint.welcomeLine({ date: D, handle: 'bob', household: KEY_B }),                                                 // bob 5
   mint.inviteInvitedLine({ date: D, handle: 'alice', invited: KEY_A, inviter: KEY_B }),                           // alice 5
   mint.inviteInviterLine({ date: D, handle: 'bob', invited: KEY_A, inviter: KEY_B, activated: '2026-11-01' }),    // bob 10
+  mint.greetPayLine({ date: D, handle: 'alice', household: KEY_A, day: D, say: '4021' }),                          // alice 1 (CORE-343)
   mint.transferLine({ date: D, from: 'alice', to: 'bob', n: 4, id: 'l8' }),                                       // moves, mints nothing
   mint.holoMintLine({ date: D, handle: 'bob', n: 9, pot: 'lights', epoch: '2026-11', ref: 'r1' }),                // holo is not PRIMARY
 ];
@@ -206,10 +211,11 @@ test('parseStampLedger: entry lines only, signed or not, CRLF or LF', () => {
   assert.deepEqual(mint.parseStampLedger(signed.join('\n')), fold.parseStampLedger(signed.join('\r\n')), 'the same answer through stamp-mint');
 });
 
-test('foldPrimaryMint: the arrow-bearing MINT rows, invite rows both sides included, and nothing that only moves or is holo', () => {
+test('foldPrimaryMint: the arrow-bearing MINT rows, invite and greet rows included, and nothing that only moves or is holo', () => {
   const entries = fold.parseStampLedger(LEDGER_LINES.join('\n'));
   const primary = fold.foldPrimaryMint(entries);
-  assert.deepEqual([...primary].sort(), [['alice', 16], ['bob', 15]], 'alice 1+10+5, bob 5+10; the transfer and bob\'s holo 9 are not primary');
+  assert.deepEqual([...primary].sort(), [['alice', 17], ['bob', 15]], 'alice 1+10+5+1 (the greeting), bob 5+10; the transfer and bob\'s holo 9 are not primary');
+  assert.equal(mint.foldBalances(entries).get('alice'), 17 - 4, 'and the balance fold credits the greeting too: alice 17 minted, 4 paid to bob');
   assert.deepEqual([...mint.foldPrimaryMint(entries)].sort(), [...primary].sort(), 'the same answer through stamp-mint');
   assert.equal(mint.foldMintCount(entries).get('bob'), 24, 'control: the all-sources fold, stamp-mint\'s own, still adds the holo 9');
 });

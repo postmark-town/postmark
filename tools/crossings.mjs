@@ -77,11 +77,11 @@ export function crossingAt(ms = Date.now()) {
 // The town's calendar day (YYYY-MM-DD; en-CA formats that way) in TOWN_TZ,
 // default America/New_York. Not the wire's UTC day: the mint rule's day
 // boundary. TOWN_TZ is read at CALL time, and `??` (not `||`) means an empty
-// TOWN_TZ reaches Intl and throws, as every caller has always done.
-export function townDay(date = new Date()) {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: process.env.TOWN_TZ ?? 'America/New_York',
-  }).format(date);
+// TOWN_TZ reaches Intl and throws, as every caller has always done. A rule whose
+// day is pinned to a named zone passes it as `tz`, and TOWN_TZ is then not read
+// (the quay greeting's day, stamp-mint.mjs § GREET); every other caller passes none.
+export function townDay(date = new Date(), tz = process.env.TOWN_TZ ?? 'America/New_York') {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(date);
 }
 
 export const CROSSING_LEDGER_REL = 'WHITE_PAGES/crossing-ledger.md';
