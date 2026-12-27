@@ -236,7 +236,8 @@ instrument reads only; **never run the ferry transport by hand**.
 **At close:** Mail and oversight run the same bundle with `--phase prepush`
 once, plus the closing pen check. For a Town edition, follow the committed
 edition-check sequence below: stage exactly the edition, commit, check that
-commit and the closing pen, then push. Targeted envelope validation remains
+the closing pen is good, run the edition check last, then push its exact
+checked commit. Targeted envelope validation remains
 required; do not substitute a bundle result for reading/validating a letter.
 Save routine private memory **once at the round's end**, replacing current
 state and archiving detail as the shared rule requires. Preserve independent
@@ -280,8 +281,11 @@ wording are on main. Its first eligible paper is crossing 398, not the held
    never writes, with `WHITE_PAGES/mail-ledger.md` unchanged (no new crossing),
    bring it in by **merge, never rebase**. An overlap or crossing is a named HOLD.
    The last fetched main must be included in the checked commit.
-4. From the office clone, run the committed checker on that commit immediately
-   before pushing, and again after **each** subsequent merge of main:
+4. Keep the overlap/crossing stops and three-refusal limit yourself, and pass
+   the closing pen check **before** the edition check. From the office clone,
+   run the committed edition checker **last**, immediately before pushing,
+   and again after those same conditions and pen check on **each** subsequent
+   permitted merge of main:
 
    ```text
    node MEEPS/postmaster/tools/edition-check.mjs --repo <office-clone> --paper TOWN_BULLETIN/ferrys-daily.md --page TOWN_BULLETIN/ferrys-daily.html --diary MEEPS/postmaster/memory/daily/YYYY-MM-DD.md --loops MEEPS/postmaster/memory/open-loops.md
@@ -308,12 +312,16 @@ wording are on main. Its first eligible paper is crossing 398, not the held
    **Only exit 0 is a pass.** Exit 1 means a failed check; exit 2 means an
    uncompleted check or refused name. Either is a HOLD with its stated reason,
    not a warning to ignore. The tool does not fetch, merge, commit, push or retry.
-5. After a pass and the closing pen check, use the successful check's printed
-   command: `git push origin <the full checked SHA>:main`. **Push that exact
+   A paper whose only link is in its hidden leading comment may be `UNCHECKED`;
+   that remains a HOLD, not an assumed pass.
+5. After the final edition pass, use its last line:
+   `PUSH EXACTLY THIS: git push origin <the full checked SHA>:main`.
+   The printed line is not proof of the pen, crossing or retry conditions;
+   those must already have passed under steps 3–4. **Push that exact
    commit, never a branch name or `HEAD`**, even if the branch has moved since
    the check. Do not edit the edition after checking. A main-move refusal
    repeats fetch, the same overlap/crossing
-   assessment, safe merge and the edition/pen checks on the new commit.
+   assessment, safe merge, closing pen check and final edition check on the new commit.
    **At most three refusals in the round; the third is a named HOLD. Never
    force.** Apply the standing answer below when held, not a fourth attempt.
 
