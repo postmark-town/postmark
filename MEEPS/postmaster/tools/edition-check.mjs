@@ -147,7 +147,8 @@ function checkFiles(repo, head, base, named) {
   say(named.filter((p) => !net.includes(p)), 'named, but no change to it would go out');
   const ordinary = repo.paths(['ls-tree', '--full-tree', '-z', head, '--', ...named]).filter((e) => e.startsWith('100644 blob ')).map((e) => e.slice(e.indexOf('\t') + 1));
   say(named.filter((p) => net.includes(p) && !ordinary.includes(p)), 'removed, or no longer an ordinary file');
-  say(repo.paths(['diff', '--no-ext-diff', '--name-only', '-z', head, '--', ...named.map((p) => `:(top,literal)${p}`)]), 'edited since the commit');
+  // status, not diff: diff rewrites a stale index even when GIT_OPTIONAL_LOCKS is 0.
+  say(repo.paths(['status', '--porcelain', '-z', '--untracked-files=no', '--no-renames', '--', ...named.map((p) => `:(top,literal)${p}`)]).map((e) => e.slice(3)), 'edited since the commit');
   return problems.length ? [false, problems.join('; ')] : [true, `${count(out.length, 'file')} would go out on top of main at ${short}, all named`];
 }
 

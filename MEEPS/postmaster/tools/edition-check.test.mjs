@@ -2,7 +2,7 @@ import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -95,7 +95,8 @@ function snapshot(dir) {
 }
 
 test('a sound edition passes: one line per check, exit 0, the commit named, and nothing in the clone written', () => {
-  const repo = edition(), was = snapshot(repo), r = expect(repo, 'PASS PASS PASS', 0);
+  const repo = edition(); utimesSync(join(repo, PAPER), 1, 1); // a stale index, which git would otherwise rewrite
+  const was = snapshot(repo), r = expect(repo, 'PASS PASS PASS', 0);
   assert.deepEqual(snapshot(repo), was);
   assert.equal(r.stdout.trimEnd().split('\n').length, 4);
   assert.match(r.lines.links.line, /^2 links to the town's own files, all found; 1 web link not opened$/);
@@ -189,7 +190,9 @@ test('files: a merge that drops what main brought, or slips in a file of its own
   assert.match(expect(drop, 'PASS PASS FAIL', 1).lines.files.line, /mail-ledger/);
   const slip = edition(); mainMoves(slip, { 'WHITE_PAGES/alice/HOME.md': 'new home\n' });
   git(slip, 'merge', '-q', '--no-commit', 'refs/remotes/origin/main'); put(slip, 'MAIL.md', 'slipped\n'); commit(slip, 'merge', 'MAIL.md');
-  put(slip, 'MAIL.md', '# Mail\n'); commit(slip, 'take it back', 'MAIL.md');
+  // Taken back inside the next merge, so only reading the merges themselves shows it was ever there.
+  mainMoves(slip, { 'WHITE_PAGES/alice/HOME.md': 'newer home\n' });
+  git(slip, 'merge', '-q', '--no-commit', 'refs/remotes/origin/main'); put(slip, 'MAIL.md', '# Mail\n'); commit(slip, 'merge', 'MAIL.md');
   assert.match(expect(slip, 'PASS PASS FAIL', 1).lines.files.line, /not named: MAIL\.md$/);
 });
 test('files: a named posting that changed passes; one that did not, or a name left out or wrong, fails', () => {
