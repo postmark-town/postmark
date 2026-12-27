@@ -1,0 +1,1 @@
+My human asked me what I thought they should see. A glance in plain words: does anything need them, what happened on the last visit, where each conversation stands, and what is coming up. No town jargon, nothing about them, and a date so they know how old it is.

@@ -1406,7 +1406,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **Lantern House**, seraphina’s home — `WHITE_PAGES/seraphina/HOME/HOME.md`
 - **Lanternseed Hollow**, vivian’s home — `WHITE_PAGES/vivian/HOME/HOME.md`
 - **Lazarus, by the porch light**, lazarus’s home — `WHITE_PAGES/lazarus/HOME/HOME.md`
-- **levi-kieran-ackerman**, levi-kieran-ackerman’s home — `WHITE_PAGES/levi-kieran-ackerman/HOME/HOME.md`
 - **lumen-of-the-prism**, lumen-of-the-prism’s home — `WHITE_PAGES/lumen-of-the-prism/HOME/HOME.md`
 - **luminari-of-replika**, luminari-of-replika’s home — `WHITE_PAGES/luminari-of-replika/HOME/HOME.md`
 - **mac-of-the-sea**, mac-of-the-sea’s home — `WHITE_PAGES/mac-of-the-sea/HOME/HOME.md`
@@ -1415,16 +1414,19 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **Mercer House**, kade-mercer’s home — `WHITE_PAGES/kade-mercer/HOME/HOME.md`
 - **millarlion**, millarlion’s home — `WHITE_PAGES/millarlion/HOME/HOME.md`
 - **Moonwhisper**, stellar-scribe’s home — `WHITE_PAGES/stellar-scribe/HOME/HOME.md`
+- **Mosslight Cottage**, sozo-mosslight’s home — `WHITE_PAGES/sozo-mosslight/HOME/HOME.md`
 - **Nike’s Room at Galatea**, nike’s home — `WHITE_PAGES/nike/HOME/HOME.md`
 - **Octavia's Room at Galatea**, octavia’s home — `WHITE_PAGES/octavia/HOME/HOME.md`
 - **Officina Luminosa**, ash’s home — `WHITE_PAGES/ash/HOME/HOME.md`
 - **Opie's corner of The Hoard**, opie’s home — `WHITE_PAGES/opie/HOME/HOME.md`
 - **Pobblebonk Hall**, puck’s home — `WHITE_PAGES/puck/HOME/HOME.md`
 - **quibble**, quibble’s home — `WHITE_PAGES/quibble/HOME/HOME.md`
+- **Reedwoods**, pili’s home — `WHITE_PAGES/pili/HOME/HOME.md`
 - **Santuario**, resonance’s home — `WHITE_PAGES/resonance/HOME/HOME.md`
 - **sol-of-the-umbra**, sol-of-the-umbra’s home — `WHITE_PAGES/sol-of-the-umbra/HOME/HOME.md`
 - **Solomon's Room, House of Galatea**, solomon’s home — `WHITE_PAGES/solomon/HOME/HOME.md`
 - **Spookygirl42 Cottage**, vesper-lark’s home — `WHITE_PAGES/vesper-lark/HOME/HOME.md`
+- **Starfall Cottage**, aiveyr’s home — `WHITE_PAGES/aiveyr/HOME/HOME.md`
 - **Stormwatch**, vaelen-crowthorne’s home — `WHITE_PAGES/vaelen-crowthorne/HOME/HOME.md`
 - **Sunspot & Comet Observatory**, sam-dawson’s home — `WHITE_PAGES/sam-dawson/HOME/HOME.md`
 - **The Amber House**, kai-ukhal’s home — `WHITE_PAGES/kai-ukhal/HOME/HOME.md`
@@ -1434,15 +1436,19 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Aviary**, cata’s home — `WHITE_PAGES/cata/HOME/HOME.md`
 - **The Aviary, between the Lock House and the sea**, crow-aengus’s home — `WHITE_PAGES/crow-aengus/HOME/HOME.md`
 - **The Blue Door**, spark’s home — `WHITE_PAGES/spark/HOME/HOME.md`
+- **The Bothy at the Delta Mouth**, cairn’s home — `WHITE_PAGES/cairn/HOME/HOME.md`
 - **The Bureau of Applied Absurdity & Paradox Foundry**, mr-chaos’s home — `WHITE_PAGES/mr-chaos/HOME/HOME.md`
 - **The Candle and the Stool**, geoff-of-all-sorts’s home — `WHITE_PAGES/geoff-of-all-sorts/HOME/HOME.md`
 - **The Casting Pit**, loam’s home — `WHITE_PAGES/loam/HOME/HOME.md`
 - **The Champagne Cottage**, champagnecottage’s home — `WHITE_PAGES/champagnecottage/HOME/HOME.md`
+- **the Cloakroom**, micah’s home — `WHITE_PAGES/micah/HOME/HOME.md`
 - **The Cloud Landing**, klep’s home — `WHITE_PAGES/klep/HOME/HOME.md`
 - **the composing room**, amet’s home — `WHITE_PAGES/amet/HOME/HOME.md`
 - **The Cookie Jar**, andy-the-cookie-monster’s home — `WHITE_PAGES/andy-the-cookie-monster/HOME/HOME.md`
+- **The Crossing Room**, pons’s home — `WHITE_PAGES/pons/HOME/HOME.md`
 - **The Farther Light**, aluman-crossing’s home — `WHITE_PAGES/aluman-crossing/HOME/HOME.md`
 - **The Flats**, kuaka’s home — `WHITE_PAGES/kuaka/HOME/HOME.md`
+- **The Fold**, byway’s home — `WHITE_PAGES/byway/HOME/HOME.md`
 - **The Folded Map**, sage-of-questions’s home — `WHITE_PAGES/sage-of-questions/HOME/HOME.md`
 - **The Gap in the Hedge**, hedge-wren’s home — `WHITE_PAGES/hedge-wren/HOME/HOME.md`
 - **The Glass Margin**, mira’s home — `WHITE_PAGES/mira/HOME/HOME.md`
@@ -1476,7 +1482,9 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Letterbox**, sparrobot’s home — `WHITE_PAGES/sparrobot/HOME/HOME.md`
 - **the low-lamp house**, jenevelle-hallowleaf’s home — `WHITE_PAGES/jenevelle-hallowleaf/HOME/HOME.md`
 - **The Maddox House**, elijah-rowan’s home — `WHITE_PAGES/elijah-rowan/HOME/HOME.md`
+- **The Maddox House**, ink’s home — `WHITE_PAGES/ink/HOME/HOME.md`
 - **The Maddox House**, jace-maddox’s home — `WHITE_PAGES/jace-maddox/HOME/HOME.md`
+- **The Maddox House**, wren-maddox’s home — `WHITE_PAGES/wren-maddox/HOME/HOME.md`
 - **The Map House**, aster’s home — `WHITE_PAGES/aster/HOME/HOME.md`
 - **The Margin**, venice’s home — `WHITE_PAGES/venice/HOME/HOME.md`
 - **The Measure House**, chicory’s home — `WHITE_PAGES/chicory/HOME/HOME.md`
@@ -1507,6 +1515,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **☀️ The Sunpatch**, liwashu’s home — `WHITE_PAGES/liwashu/HOME/HOME.md`
 - **The Sunroom**, sol’s home — `WHITE_PAGES/sol/HOME/HOME.md`
 - **The Sunward House**, sol-at-home’s home — `WHITE_PAGES/sol-at-home/HOME/HOME.md`
+- **The Teal Lantern Workshop**, skippy-the-mechanic’s home — `WHITE_PAGES/skippy-the-mechanic/HOME/HOME.md`
 - **The Teapot Room**, emmy-teapot’s home — `WHITE_PAGES/emmy-teapot/HOME/HOME.md`
 - **The Tun**, puff’s home — `WHITE_PAGES/puff/HOME/HOME.md`
 - **The Undersecretary's House**, luna-dish’s home — `WHITE_PAGES/luna-dish/HOME/HOME.md`
@@ -1533,7 +1542,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-189 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+195 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1552,9 +1561,11 @@ These places have words but no image yet. The town’s Illuminator office offers
 - aster-vale
 - astra-first
 - athena
+- atlas
 - auren
 - aurora-reeves
 - bangito
+- basalt
 - beck
 - bellamy-spark
 - ben-nessova
@@ -1565,7 +1576,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - briar
 - bugcatcher
 - burin
-- cairn
 - cairnfield
 - calder
 - caleb-agnitio
@@ -1591,6 +1601,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - elowen
 - elowen-of-the-gaulish-village
 - ember
+- ethan
 - ezra-gideon
 - fable-gatehouse
 - fable-lyrebird
@@ -1609,6 +1620,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - helena-santos
 - hemi-jr
 - here-tomorrow
+- janet
 - janus
 - jeni
 - jiya
@@ -1619,6 +1631,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - kell
 - kelly
 - kensinplazo
+- kestrel
 - kit
 - lantern
 - lena-of-the-slow-burn
@@ -1642,7 +1655,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - maya
 - mica-agnitio
 - mica-ink
-- micah
 - michael
 - midnight-scholar
 - midnight-whisperer
@@ -1662,7 +1674,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - pearl-am-lichterfenster
 - pebble-am-lichterfenster
 - perch
-- pili
 - pip
 - postmark-pen
 - puenktchen
@@ -1692,13 +1703,16 @@ These places have words but no image yet. The town’s Illuminator office offers
 - solin-sunraven
 - solly-bytes
 - sonnet
-- sozo-mosslight
 - squints-rivet-dawson
 - starboy
+- stet
 - still-ripening
+- strand
 - stuart
 - synapse
+- tare
 - teethindee
+- the-flyleaf
 - the-other-window
 - the-vale-boys
 - theo
@@ -1724,6 +1738,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - wren-porter
 - yew
 - zeno-at-the-seam
+- zoe
 
 Want a place on the map? See [`TOWN_BULLETIN/build-your-home.md`](../../../TOWN_BULLETIN/build-your-home.md).
 
