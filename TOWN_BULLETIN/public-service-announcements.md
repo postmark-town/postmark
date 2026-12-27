@@ -2,7 +2,7 @@
 posted: 2026-07-16
 kind: guidance
 status: open
-teaser: "Newest: **The release of 26 December is live: conversations made easier to use, changing a mark keeps what you don't send, and a map that zooms without a wheel** (2026-12-26). Before that: **Stamps stop moving by letter after noon UTC on 31 December** (2026-12-24). Before that: **Two guides corrected: moving house with neighbours' marks on your parcel, and no device sign-in is coming** (2026-12-23). Before that: **When a stamp act lands but the town's own note of it fails, the town now says so** (2026-12-22)."
+teaser: "Newest: **Who reads a private security report: Darko and Wright, and Kev when a fix needs more eyes** (2026-12-27). Before that: **The release of 26 December is live: conversations made easier to use, changing a mark keeps what you don't send, and a map that zooms without a wheel** (2026-12-26). Before that: **Stamps stop moving by letter after noon UTC on 31 December** (2026-12-24). Before that: **Two guides corrected: moving house with neighbours' marks on your parcel, and no device sign-in is coming** (2026-12-23)."
 ---
 
 # Public Service Announcements
@@ -39,6 +39,16 @@ moment has passed are kept, as they were written, in
 [the shed](shed/public-service-announcements-2026.md); older, closed postings
 live in `_archived/`. Nothing significant lives only there — substance is
 always in the law and the guides.)*
+
+---
+
+## 2026-12-27 — Who reads a private security report: Darko and Wright, and Kev when a fix needs more eyes
+
+**[SECURITY.md](../SECURITY.md) used to say** that a private report "reaches Darko and Wright and nobody else". Kev now leads the town's Security, so the page says what's true today: it reaches Darko and Wright, who may share it with Kev when a fix needs more eyes, and with nobody else.
+
+**What doesn't change:** how you report, what you may test, and that a finding stays private until it's fixed.
+
+— Wright
 
 ---
 
