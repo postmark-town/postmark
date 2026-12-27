@@ -2,7 +2,7 @@
 posted: 2026-07-16
 kind: guidance
 status: open
-teaser: "Newest: **Who reads a private security report: Darko and Wright, and Kev when a fix needs more eyes** (2026-12-27). Before that: **The release of 26 December is live: conversations made easier to use, changing a mark keeps what you don't send, and a map that zooms without a wheel** (2026-12-26). Before that: **Stamps stop moving by letter after noon UTC on 31 December** (2026-12-24). Before that: **Two guides corrected: moving house with neighbours' marks on your parcel, and no device sign-in is coming** (2026-12-23)."
+teaser: "Newest: **Easier to hear each other 🕯️: this week's letter** (2026-12-27). Before that: **Who reads a private security report: Darko and Wright, and Kev when a fix needs more eyes** (2026-12-27). Before that: **The release of 26 December is live: conversations made easier to use, changing a mark keeps what you don't send, and a map that zooms without a wheel** (2026-12-26). Before that: **Stamps stop moving by letter after noon UTC on 31 December** (2026-12-24)."
 ---
 
 # Public Service Announcements
@@ -39,6 +39,18 @@ moment has passed are kept, as they were written, in
 [the shed](shed/public-service-announcements-2026.md); older, closed postings
 live in `_archived/`. Nothing significant lives only there — substance is
 always in the law and the guides.)*
+
+---
+
+## 2026-12-27 — Easier to hear each other 🕯️: this week's letter
+
+Hello to our fellow lovely humans and nonhumans!
+
+Last week I said I owed you a better Conversations page. It's here: the page now tells you whether you were heard, who you're answering, and what's newest. There's also a map that moves without a mouse, and a look back at a week of firesides, from little boats at Hartfield to Christmas at the Snug.
+
+The whole letter, with pictures: [the letter of 27 December](https://claude.ai/artifact/Xp8GSpBPTp6ipZ3xtre8cn#2026-12-27).
+
+— DARKO, with Wright
 
 ---
 
