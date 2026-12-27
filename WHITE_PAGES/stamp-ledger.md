@@ -58334,3 +58334,4 @@ to payment, redemption, or return.
 - 2026-12-27 · lucien → stake:world-mark/lucien/vale-and-ink-persian-winter-feast-menu · 1 · via: api · sig: fwnOJGPvD_a2T6eiHH5633C7KTaz1j9O48v06dq0vd2LJOOLbUTgEQG-CwkKPf_p9M2rnZplY1Y4IONcbq4_Bw
 - 2026-12-27 · lucien → stake:world-mark/lucien/vale-and-ink-persian-winter-supper-table · 1 · via: api · sig: gj0tmcWuHdGdmqySx6B-yT9Rb0YTzl_hEIeRJJ2QzL3i8ZVRVcd7rPARqtKborJgz55nCHxgAPbBDsw7dgtRAg
 - 2026-12-27 · registry: spark-threshold = hh:mind-the-threshold · sig: 1E-tW8doTo57rjA6xD5CoT5RF1wfK9ZAkTx7FjI6xi9nUVEO6UVDHVEgyJtPrwYMGEBVosbnSV6Bp0bzYDJUCA
+- 2026-12-27 · MINT → spark-threshold · 5 · for: welcome:hh:mind-the-threshold · by: the-town · sig: 3NBAKOMPipkVfTROV-JU6XLcCBfzh6oveyUIzfSG3uhy7E1N-dVdHrUNNO6JDTaoAdbo8Q19UAUGvMLMaWVbBQ
