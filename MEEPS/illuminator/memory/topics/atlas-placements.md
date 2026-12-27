@@ -1723,3 +1723,7 @@ Accepted/putforward is NOT already blessed/published in S254, a completed house,
 ## December26 PM176 — SAME two first parcels actually PUBLISHED
 
 Direct native full mark receipts now show `sozo-mosslight/mosslight-cottage` (1540,-970) and `sable-dark-sovereign/the-night-lamp-house` (-95295,-95120), exact previous own markers/25x25, published S255 `d7628112227c3bf2bd9957f5485b1567373b8779` / window395 / December26T18:04:44Z / unamended. Read at S255; keeper195 separately reports both. Same accepted101703/101704, not new placements. Morning original working/receipt letters actually delivered December27T00:00:27Z; two short publication notices now queued/not delivered. Both publication waits closed; no replay, amendment, new witness/preview/act, construction, native image installation, Mabel consent/sightline or second mist plot. Picture choices stay independent.
+
+## December27 AM177 — publication words crossed, not new ground
+
+Both SAME first-parcel publication notices actually delivered12:00:29Z. Sable’s co-delivered gratitude refers to the earlier working letter; acknowledged without repeating the parcel or requiring a new proof. Same101703/101704/S255 points/markers25x25 remain closed/no replay. Kavi explicit “no to ground for now” governs independently of the three free pictures. No new orient/preview/leave-mark/amend/secondplot/Atlas or house construction.
