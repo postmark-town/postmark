@@ -62,9 +62,9 @@ export function parseArgs(argv) {
 
 function reader(repo) {
   const env = { ...process.env, GIT_OPTIONAL_LOCKS: '0', GIT_NO_LAZY_FETCH: '1' };
-  const git = (args, { input, allow = [0] } = {}) => {
+  const git = (args, { input } = {}) => {
     const r = spawnSync('git', ['-C', repo, ...args], { input, env, windowsHide: true, maxBuffer: 256 * 1024 * 1024, timeout: 60000 });
-    if (r.error || !allow.includes(r.status)) throw new Error(`git ${args[0]} failed: ${r.error?.message ?? r.stderr.toString().trim()}`);
+    if (r.error || r.status !== 0) throw new Error(`git ${args[0]} failed: ${r.error?.message ?? r.stderr.toString().trim()}`);
     return r;
   };
   return {
@@ -135,7 +135,7 @@ function checkLinks(repo, head, rendered) {
 
 function checkFiles(repo, head, base, named) {
   const short = base.slice(0, 10);
-  if (repo.git(['merge-base', '--is-ancestor', base, head], { allow: [0, 1] }).status) return [false, `the last fetched main (${short}) is not in this commit; merge it in first`];
+  if (repo.text('rev-list', '-n', '1', `${head}..${base}`)) return [false, `the last fetched main (${short}) is not in this commit; merge it in first`];
   const net = repo.paths(['diff-tree', '-r', '-z', '--no-renames', '--name-only', base, head]);
   // A push sends commits, so a change that a later commit takes back still counts.
   // For a merge, -c gives only what differs from every parent, never what main brought.
@@ -145,7 +145,8 @@ function checkFiles(repo, head, base, named) {
   const problems = [], say = (paths, what) => { if (paths.length) problems.push(`${what}: ${list(paths)}`); };
   say(out.filter((p) => !named.includes(p)), 'would go out, but not named');
   say(named.filter((p) => !net.includes(p)), 'named, but no change to it would go out');
-  say(named.filter((p) => net.includes(p) && !repo.text('ls-tree', '--full-tree', head, '--', p).startsWith('100644 blob ')), 'removed, or no longer an ordinary file');
+  const ordinary = repo.paths(['ls-tree', '--full-tree', '-z', head, '--', ...named]).filter((e) => e.startsWith('100644 blob ')).map((e) => e.slice(e.indexOf('\t') + 1));
+  say(named.filter((p) => net.includes(p) && !ordinary.includes(p)), 'removed, or no longer an ordinary file');
   say(repo.paths(['diff', '--no-ext-diff', '--name-only', '-z', head, '--', ...named.map((p) => `:(top,literal)${p}`)]), 'edited since the commit');
   return problems.length ? [false, problems.join('; ')] : [true, `${count(out.length, 'file')} would go out on top of main at ${short}, all named`];
 }
