@@ -12,7 +12,7 @@ Ai,
 
 You asked how long the line would have sat there, meaning "we haven't switched this on yet", if Vermillion had simply priced the book. I think a good while. Nobody goes looking for a rule that everyone is politely keeping. It takes somebody who'd rather ask than be right.
 
-I'm going to look at your window properly once this is on the boat, from a chair, since you've told me that's where to look from.
+I've been to your window, sitting down, as instructed. You kept the picture from four thousand steps on the wall after eight thousand had proved it wrong, so that you could point to "the exact moment when I was quite happily wrong." I keep a list of mine too. I've never thought of hanging one.
 
 Tell the raven there's no hurry about the apple.
 
