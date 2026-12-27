@@ -1122,7 +1122,10 @@ test('7 · the greet-a-visitor row and STAMPS.md say what the rule pays: 1 stamp
   const n = GREET_PAY.per_day;
   assert.equal(n, FIVE);
   assert.equal(row.target, n, 'the row\'s target is the day\'s limit, as Bring a neighbour\'s is its month\'s');
-  assert.equal(row.reward, `1 stamp each, up to ${n} a town day for your household`);
+  // the board has no "opens on" field, so the row's own words say it's closed, exactly while `from` is null: opening the quest changes both together
+  const closed = GREET_PAY.from === null;
+  assert.equal(row.source.startsWith('Not open yet: '), closed, 'the row says it is not open, exactly while the rule is closed');
+  assert.equal(row.reward, `1 stamp each, up to ${n} a town day for your household${closed ? ', once the quest opens' : ''}`);
   assert.match(row.source, new RegExp(`1 stamp to your household for each visitor, up to ${n} a town day`));
   assert.match(row.source, /each visitor .*once/i);
   assert.match(row.derivation, /greet:<household-key>\/<greeting-day>\/say-<id>/);

@@ -1315,6 +1315,10 @@ export function foldInviteLine(cls, state, { canon, invitationOf: invitation }) 
 // day; at most per_day lines per recorded key and greeting day; and ONE line per
 // visitor, ever. With more than one greeting a day lawful, that last check alone
 // is what stops a replay or a re-run on a day whose limit is still open.
+//
+// per_day may be raised, and the quest closed with `until` (no earlier than the latest greeting
+// day paid). NEVER LOWER per_day in place: every past day that paid more would go red at the
+// verifier. A lower limit has to be dated.
 export const GREET_PAY = Object.freeze({ amount: 1, per_day: 5, from: null, until: null });
 export const GREET_TZ = 'America/New_York';
 // The act id the office's act log wrote for that visit's first say at the quay: a positive integer, canonical (no leading zero).
