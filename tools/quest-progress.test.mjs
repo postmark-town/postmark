@@ -192,8 +192,8 @@ test('live ledger: every handle within [0, target], flags consistent', () => {
   // six one-time onboarding rows (2026-08-21). Pinned by CADENCE rather than by
   // a bare total, so adding a row to one line cannot silently pass as another.
   const byCadence = (c) => reg.quests.filter((q) => q.cadence === c).length;
-  // 2 -> 3 (CORE-343, POS-1257): greet-a-visitor joins the DAILY line: 1 stamp a
-  // town day per household for greeting a visitor at the quay, paid by its own
+  // 2 -> 3 (CORE-343, POS-1257): greet-a-visitor joins the DAILY line: 1 stamp for
+  // each visitor greeted at the quay, up to a household's daily limit, paid by its own
   // ledger line (stamp-mint.mjs § GREET), never a count this fold makes, so it is
   // uncounted on the board (progress: null), and the two correspondence rows stay
   // the only ones the daily mint measures.

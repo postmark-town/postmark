@@ -309,8 +309,8 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
     // and the fold's running state for the one judge the verb also uses.
     const invitation = invitationOf(declaredHouseholds);
     const invites = inviteState();
-    // Greeting a visitor at the quay (CORE-343): the households paid per greeting
-    // day and the visitors already greeted, for the one judge the verb also uses.
+    // Greeting a visitor at the quay (CORE-343): how many each household was paid per
+    // greeting day and the visitors already greeted, for the one judge the verb also uses.
     const greetings = greetState();
     // Each declared house's declaration day, as the registry wrote it (`since`,
     // a town-time date string, never the day it came ashore), keyed by its
@@ -863,8 +863,8 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
       // meep law on the greeting day and on the day it is paid; a live resident;
       // the named key IS the payee's dated mint key on the greeting day (hh: the
       // base registry with the sealed `registry:` lines to that day), exactly;
-      // ONE line per recorded key and greeting day; and ONE line per visitor,
-      // ever. Nothing here reads today's declared households: a line is judged
+      // at most GREET_PAY's per_day lines per recorded key and greeting day; and
+      // ONE line per visitor, ever. Nothing here reads today's declared households: a line is judged
       // by its own days, so a house declared later cannot re-judge it (and its
       // `retired:` stamps are dated, as a quest pay's are, POS-987).
       if (cls.kind === 'greet') {

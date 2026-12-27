@@ -138,8 +138,9 @@ const QUEST_PAY_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · MINT → (\
 const INVITE_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · MINT → (\S+) · ([1-9]\d*) · for: invite:(${HOUSEHOLD_KEY})\/(${HOUSEHOLD_KEY})\/(?:(invited)|inviter\/(\d{4}-\d{2}-\d{2})) · by: (\S+)$`);
 
 // GREET — greeting a visitor at the quay (POS-1257, CORE-343; Darko 2026-12-22: "yes, 1
-// stamp, once per household per town day and once per visitor (Rivet's proposal)"). The
-// town pays a household for its first greeting of a visitor each town day. Movement-shaped
+// stamp ... once per visitor (Rivet's proposal)"; 2026-12-23, the day's limit: "5 makes
+// sense"). The town pays a household 1 for each visitor it greets, up to a daily limit that
+// stamp-mint.mjs holds (GREET_PAY's per_day; no number is read here). Movement-shaped
 // (MINT → handle) so conservation folds it structurally; NOT replay-derived, because the
 // greeting is a say in the office's record, which this repo cannot see, so the line is
 // asserted in place like an invite's. It cannot collide with the grammars above it: this

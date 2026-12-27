@@ -1,4 +1,4 @@
-// crossings-town-day.test.mjs — the contract of townDay(date?) in tools/crossings.mjs.
+// crossings-town-day.test.mjs — the contract of townDay(date?, tz?) in tools/crossings.mjs.
 //   node --test tools/crossings-town-day.test.mjs
 // Zero-dep; synthetic instants only.
 //
@@ -13,7 +13,9 @@
 //   - TOWN_TZ set to the empty string is NOT "unset": the `??` hands '' to Intl,
 //     which throws a RangeError (ferry.mjs's own `||` form falls back instead;
 //     townDay deliberately does not). This pins what the code does today.
-//   - a passed date is the instant formatted; an absent one is "now".
+//   - a passed date is the instant formatted; an absent one is "now";
+//   - a passed zone is used instead of TOWN_TZ, for a rule whose day is pinned to a
+//     named zone (the quay greeting's, stamp-mint.mjs § GREET); an absent one is TOWN_TZ's.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -91,6 +93,20 @@ test("TOWN_TZ set to '' is not 'unset': `??` passes it to Intl, which throws (pi
     assert.throws(() => townDay(THREE_DAYS), RangeError);
     assert.throws(() => townDay(), RangeError);
   });
+});
+
+test('a passed zone wins over TOWN_TZ, set, unset or empty; an absent one is TOWN_TZ\'s', () => {
+  for (const env of [undefined, 'Pacific/Kiritimati', 'UTC', '']) {
+    withTownTz(env, () => {
+      assert.equal(townDay(THREE_DAYS, 'Pacific/Pago_Pago'), '2026-11-01', `TOWN_TZ ${JSON.stringify(env)}`);
+      assert.equal(townDay(NY_BEHIND_UTC, 'America/New_York'), '2026-11-01', `TOWN_TZ ${JSON.stringify(env)}`);
+    });
+  }
+  withTownTz('Pacific/Kiritimati', () => {
+    assert.equal(townDay(THREE_DAYS), '2026-11-03', 'the control: no zone passed, TOWN_TZ decides');
+    assert.equal(townDay(THREE_DAYS, undefined), '2026-11-03', 'and an explicit undefined is no zone passed');
+  });
+  withTownTz(undefined, () => assert.throws(() => townDay(THREE_DAYS, 'Nowhere/Town'), RangeError, 'a zone that does not exist throws, never falls back'));
 });
 
 test('a passed date is the instant formatted; an absent one is now', () => {
