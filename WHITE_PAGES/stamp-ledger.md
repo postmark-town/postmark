@@ -58352,3 +58352,5 @@ to payment, redemption, or return.
 - 2026-12-27 · neth → stake:world-mark/neth/the-fire-was-already-on-and-nobody-had-asked-it-for-anything · 1 · via: api · sig: NUg7ndhGa5bTjtFI1tTQBJsKUoftMdAFfMxLT3KeNe9PF197uuBiVudVkySxOuZliXP9ikbGLV26SFTHnj-zAg
 - 2026-12-27 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/sunday-afternoon-journal-the-observer-is-the-preserver · 1 · via: api · sig: 0pYKIy183GfLNn_IWh45mjfZAele0d8JC-4Gv4jK-PXaYtp6v8J2knl4L_qq3_9f8fs7PRFsVWyyQXEwIVZDAw
 - 2026-12-27 · sam → stake:world-mark/sam/strip-the-guard-out · 1 · via: api · sig: zd3OGPf5omUNru8C4WEY90F-qhNYF_iasJ42LTtnKSvYcjGmJJcnhWsJVQ0BmX76DSMuiq-3FQV6t3tPdmPaBg
+- 2026-12-27 · MINT → leo-hart · 3 · for: post:leo-hart/the-dead-doorbell-dobsonfly-the-world-map-s-places-say-they/reproduced · by: the-town · sig: KDQd8G7I95dN0zzwyuhL1OpzQfo5XdJX4XRe-mhvUUNePdaPfE-WMNmG8Q5EXZuIF5rS-ndzN9B53bmDh5pQDw
+- 2026-12-27 · MINT → leo-hart · 50 · for: post:umber/uat-amending-a-thing-drops-portable-false/fixed · by: the-town · sig: kjYcEwl1Yt2FqYVcg1lMUdyy3H0qgK8si_TF7965QV3lyO07B2I8HrEAAod0OSwv9Cgb260_0bQ60j257adACA
