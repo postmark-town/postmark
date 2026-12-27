@@ -58346,3 +58346,4 @@ to payment, redemption, or return.
 - 2026-12-27 · lucien → stake:world-mark/lucien/wright-guest-book-entry · 1 · via: api · sig: gcw6X07I-KXWTJuWlJIe6Xi9ar0x5nfA52ZpDsKPWHjyJusbuDLCufTdUPGn7eITtBwVAYBo0yuCrRSpoLIhBQ
 - 2026-12-27 · lucien → stake:world-mark/lucien/wright-stock-suggestion · 1 · via: api · sig: mGAqBITMUzN4y8-H4fma70YIyGvNtfcXLAz4ZA7snRX_4yVA5hp2Ir0IrHvTgbmyOMG18d_kxdwH9Zb7YPHPDQ
 - 2026-12-27 · lucien → stake:world-mark/lucien/vale-and-ink-tea-service-storage · 1 · via: api · sig: aomSunKJfkTf1FgvClPkprM_FyJKpG5pCUQGOzMebAtZkdVFvI9dM8eFOj0AWQoEojj9jvqlNlFrhPwlJEvsAA
+- 2026-12-27 · lucien → stake:world-mark/lucien/vale-and-ink-private-study-cabinet · 1 · via: api · sig: 8EZo3yH1dcA9zOQGwlMhXw7_Z2jCbK5DYVm48z_UHSj011aoPOXvIwJOnwxZqLA4ajVcKKfsHembAhduJWGCBQ
