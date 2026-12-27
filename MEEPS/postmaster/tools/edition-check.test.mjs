@@ -2,7 +2,7 @@ import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -84,6 +84,7 @@ function check(repo, names = EDITION, options = {}) {
 function expect(repo, verdicts, status, names) {
   const r = check(repo, names);
   assert.equal(r.verdicts, verdicts, r.stdout + r.stderr); assert.equal(r.status, status, r.stdout + r.stderr);
+  assert.equal(/PUSH EXACTLY THIS/.test(r.stdout), status === 0, 'only a pass says what to push');
   return r;
 }
 function snapshot(dir) {
@@ -98,11 +99,29 @@ test('a sound edition passes: one line per check, exit 0, the commit named, and 
   const repo = edition(); utimesSync(join(repo, PAPER), 1, 1); // a stale index, which git would otherwise rewrite
   const was = snapshot(repo), r = expect(repo, 'PASS PASS PASS', 0);
   assert.deepEqual(snapshot(repo), was);
-  assert.equal(r.stdout.trimEnd().split('\n').length, 4);
+  assert.equal(r.stdout.trimEnd().split('\n').length, 5);
   assert.match(r.lines.links.line, /^2 links to the town's own files, all found; 1 web link not opened$/);
   assert.match(r.lines.files.line, /^4 files would go out/);
-  assert.ok(r.stdout.trimEnd().endsWith(`EDITION CHECK PASSED for commit ${git(repo, 'rev-parse', 'HEAD')}`));
+  const head = git(repo, 'rev-parse', 'HEAD');
+  assert.ok(r.stdout.endsWith(`EDITION CHECK PASSED for commit ${head}\nPUSH EXACTLY THIS: git push origin ${head}:main\n`));
   assert.doesNotMatch(r.stdout, /mail|stamp|ledger|registry|whole town/i, 'the output claims nothing about the rest of the town');
+});
+test('the push it prints sends the commit it checked, not a branch that has moved', () => {
+  const repo = edition(), origin = join(root, 'origin.git'), checked = git(repo, 'rev-parse', 'HEAD');
+  git(root, 'init', '-q', '--bare', origin); git(repo, 'remote', 'add', 'origin', origin);
+  git(repo, 'push', '-q', 'origin', 'refs/remotes/origin/main:refs/heads/main');
+  put(repo, LEDGER, 'line 1\nline 2\n'); commit(repo, 'the branch moves on', LEDGER); git(repo, 'checkout', '-q', '--detach', checked);
+  const push = /^PUSH EXACTLY THIS: git (.*)$/m.exec(expect(repo, 'PASS PASS PASS', 0).stdout)[1];
+  git(repo, ...push.split(' '));
+  assert.equal(git(origin, 'rev-parse', 'refs/heads/main'), checked); assert.notEqual(git(repo, 'rev-parse', 'refs/heads/main'), checked);
+});
+test('started through a junction or a symlink it still checks: a bad edition is not a silent exit 0', () => {
+  // The link leads to a copy in this test's own folder, so cleaning up can never reach the checkout.
+  const real = join(root, 'real-tools'), linked = join(root, 'linked-tools');
+  cpSync(cli, join(real, 'edition-check.mjs')); symlinkSync(real, linked, 'junction');
+  const repo = edition('A [bad one](no-such-page.md).', (r) => put(r, LEDGER, 'line 1\nline 2\n'));
+  const r = spawnSync(process.execPath, [join(linked, 'edition-check.mjs'), '--repo', repo, ...EDITION], { encoding: 'utf8', env, windowsHide: true });
+  assert.equal(r.status, 1, 'exit code'); assert.match(r.stdout, /^FAIL links: .*no-such-page\.md$/m); assert.match(r.stdout, /^FAIL files: .*mail-ledger\.md$/m);
 });
 
 // --- page ---
@@ -152,6 +171,18 @@ test('links: folders, sections, encoded names and the town\'s GitHub addresses a
   for (const bad of [`${gh}/WHITE_PAGES/bob/HOME.md`, '../MAIL.md/', '../../MAIL.md', '/MAIL.md', 'G:/town/MAIL.md']) {
     assert.match(expect(edition(`[x](${bad})`), 'PASS FAIL PASS', 1).lines.links.line, /^1 of 1 link /, bad);
   }
+});
+test('links: a renderer that writes links another way, or drops them, is a check not made, never "0 links, all found"', () => {
+  const was = '<a href="${u}">${t}</a>';
+  const some = '<a ${/^https?:/.test(u) ? "" : "class=town "}href="${u}">${t}</a>'; // only the town's links change
+  for (const now of ['<a class="town" href="${u}">${t}</a>', some, '${t}']) {
+    const repo = edition(), source = get(repo, 'tools/board-html.mjs');
+    assert.equal(source.split(was).length, 2, 'the renderer line this test changes');
+    mainMoves(repo, { 'tools/board-html.mjs': source.split(was).join(now) });
+    git(repo, 'merge', '-q', '--no-edit', 'refs/remotes/origin/main'); render(repo); commit(repo, 'render again', PAGE);
+    assert.match(expect(repo, 'PASS UNCHECKED PASS', 2).lines.links.line, /links this check cannot read/, now);
+  }
+  assert.match(expect(edition('Write it as `[words](page.md)`.'), 'PASS PASS PASS', 0).lines.links.line, /^0 links/, 'a link shown as code is not one');
 });
 test('linkTarget: a path, the web, or nowhere', () => {
   for (const [href, path] of [['a.md', 'TOWN_BULLETIN/a.md'], ['../MAIL.md?x#y', 'MAIL.md'], ['#top', PAPER], ['%zz.md', 'TOWN_BULLETIN/%zz.md'],
@@ -211,6 +242,22 @@ test('files: a merge that drops what main brought, or slips in a file of its own
   mainMoves(slip, { 'WHITE_PAGES/alice/HOME.md': 'newer home\n' });
   git(slip, 'merge', '-q', '--no-commit', 'refs/remotes/origin/main'); put(slip, 'MAIL.md', '# Mail\n'); commit(slip, 'merge', 'MAIL.md');
   assert.match(expect(slip, 'PASS PASS FAIL', 1).lines.files.line, /not named: MAIL\.md$/);
+});
+test('files: a submodule that .gitmodules says to ignore still counts, also when a later commit takes it back', () => {
+  const repo = edition(), ignore = () => put(repo, '.gitmodules', '[submodule "s"]\n\tpath = extra/sub\n\turl = https://town.invalid/s\n\tignore = all\n');
+  git(repo, 'update-index', '--add', '--cacheinfo', `160000,${git(repo, 'rev-parse', 'HEAD')},extra/sub`); git(repo, 'commit', '-q', '-m', 'a submodule');
+  const added = git(repo, 'rev-parse', 'HEAD');
+  git(repo, 'update-index', '--force-remove', 'extra/sub'); git(repo, 'commit', '-q', '-m', 'take it back'); ignore();
+  assert.equal(expect(repo, 'PASS PASS FAIL', 1).lines.files.line, 'would go out, but not named: extra/sub');
+  git(repo, 'reset', '-q', '--soft', added);
+  assert.equal(expect(repo, 'PASS PASS FAIL', 1).lines.files.line, 'would go out, but not named: extra/sub');
+});
+test('files: a git replace ref cannot stand in for the commit a push would send', () => {
+  const repo = edition(), sound = git(repo, 'rev-parse', 'HEAD');
+  put(repo, LEDGER, 'line 1\nline 2\n'); const sent = commit(repo, 'a ledger change', LEDGER);
+  git(repo, 'replace', sent, sound);
+  assert.equal(git(repo, 'rev-parse', `${sent}^{tree}`), git(repo, 'rev-parse', `${sound}^{tree}`), 'git shows the sound commit in its place');
+  assert.match(expect(repo, 'PASS PASS FAIL', 1).lines.files.line, /not named: WHITE_PAGES\/mail-ledger\.md$/);
 });
 test('files: a named posting that changed passes; one that did not, or a name left out or wrong, fails', () => {
   const posted = (r) => put(r, POSTING, '# Board\n\nA new row.\n');

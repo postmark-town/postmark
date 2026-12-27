@@ -29,7 +29,8 @@ Name every file this edition changes, and no other. Three checks, one line each:
          are counted, not opened
   files  what a push of this commit would add to the last fetched main is
          exactly the named files
-Exit 0: all three passed. Exit 1: a check failed; its line says why.
+Exit 0: all three passed, and the last line is the push to make: that commit by
+its sha, never a branch that may have moved. Exit 1: a check failed; its line says why.
 Exit 2: a check could not be made, or a name was refused. Only 0 is a pass.
 `;
 
@@ -61,7 +62,8 @@ export function parseArgs(argv) {
 }
 
 function reader(repo) {
-  const env = { ...process.env, GIT_OPTIONAL_LOCKS: '0', GIT_NO_LAZY_FETCH: '1' };
+  // A push sends the original commits, so a git replace ref must not stand in for one here.
+  const env = { ...process.env, GIT_OPTIONAL_LOCKS: '0', GIT_NO_LAZY_FETCH: '1', GIT_NO_REPLACE_OBJECTS: '1' };
   const git = (args, { input } = {}) => {
     const r = spawnSync('git', ['-C', repo, ...args], { input, env, windowsHide: true, maxBuffer: 256 * 1024 * 1024, timeout: 60000 });
     if (r.error || r.status !== 0) throw new Error(`git ${args[0]} failed: ${r.error?.message ?? r.stderr.toString().trim()}`);
@@ -116,8 +118,12 @@ export function linkTarget(href) {
 
 function checkLinks(repo, head, rendered) {
   // Read from the rendered page, so a link is exactly what a reader can click.
-  const hrefs = [...rendered().toString('utf8').matchAll(/<a href="([^"]*)"/g)]
+  const page = rendered().toString('utf8');
+  const hrefs = [...page.matchAll(/<a href="([^"]*)"/g)]
     .map((m) => m[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim());
+  // A renderer that starts writing links another way must stop this check, not empty it.
+  const written = /\[[^\]]+\]\([^)]+\)/.test(repo.blob(head, PAPER).toString('utf8').replace(/`[^`]+`/g, ''));
+  if ([...page.matchAll(/<a\b/gi)].length !== hrefs.length || (written && !hrefs.length)) throw new Error('the rendered page has links this check cannot read');
   const links = hrefs.map((href) => ({ href, path: linkTarget(href) }));
   const town = links.filter((l) => l.path !== null), dead = town.filter((l) => l.path === undefined);
   const known = town.filter((l) => l.path !== undefined);
@@ -136,11 +142,11 @@ function checkLinks(repo, head, rendered) {
 function checkFiles(repo, head, base, named) {
   const short = base.slice(0, 10);
   if (repo.text('rev-list', '-n', '1', `${head}..${base}`)) return [false, `the last fetched main (${short}) is not in this commit; merge it in first`];
-  const net = repo.paths(['diff-tree', '-r', '-z', '--no-renames', '--name-only', base, head]);
+  const net = repo.paths(['diff-tree', '-r', '-z', '--no-renames', '--ignore-submodules=none', '--name-only', base, head]);
   // A push sends commits, so a change that a later commit takes back still counts.
   // For a merge, -c gives only what differs from every parent, never what main brought.
   const input = repo.text('rev-list', `${base}..${head}`);
-  const sent = input ? repo.paths(['diff-tree', '--stdin', '--root', '-r', '-c', '-z', '--no-renames', '--name-only', '--no-commit-id'], { input: `${input}\n` }) : [];
+  const sent = input ? repo.paths(['diff-tree', '--stdin', '--root', '-r', '-c', '-z', '--no-renames', '--ignore-submodules=none', '--name-only', '--no-commit-id'], { input: `${input}\n` }) : [];
   const out = [...new Set([...net, ...sent])].sort();
   const problems = [], say = (paths, what) => { if (paths.length) problems.push(`${what}: ${list(paths)}`); };
   say(out.filter((p) => !named.includes(p)), 'would go out, but not named');
@@ -178,9 +184,11 @@ function main(argv) {
   const { head, checks, exitCode } = checkEdition(parseArgs(argv));
   for (const c of checks) console.log(`${c.verdict} ${c.name}: ${c.line}`);
   console.log(`EDITION CHECK ${ENDINGS[exitCode]} for commit ${head}`);
+  if (exitCode === 0) console.log(`PUSH EXACTLY THIS: git push origin ${head}:main`);
   process.exitCode = exitCode;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Real paths on both sides: started through a junction, the two spellings differ, and nothing would run.
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
   try { main(process.argv.slice(2)); } catch (error) { console.error(`edition-check: ${error.message}; nothing was checked`); process.exitCode = 2; }
 }
