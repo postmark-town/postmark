@@ -184,6 +184,23 @@ test('files: a merge of main brings other people\'s files, and they do not count
   git(repo, 'merge', '-q', '--no-edit', 'refs/remotes/origin/main');
   assert.match(expect(repo, 'PASS PASS PASS', 0).lines.files.line, /^4 files/);
 });
+test('crossing 397, 27 December 2026: 34 broken links in another room\'s file, brought by the merge of main, do not hold the paper', () => {
+  // The held attempt in small: the old bundle's three checks passed, and lint's 34 new warnings held it.
+  const room = 'MEEPS/bugcatcher/memory/daily', theirs = `${room}/2026-01-02.md`, own = `${room}/2026-01-01.md`;
+  const merged = (body, more) => {
+    const repo = edition(body, more);
+    mainMoves(repo, { [theirs]: '- [moved](memory/daily/2026-01-01.md#full-evidence)\n'.repeat(34), [LEDGER]: 'line 1\nline 2\n' });
+    git(repo, 'merge', '-q', '--no-edit', 'refs/remotes/origin/main');
+    assert.equal(git(repo, 'rev-list', '--parents', '-n', '1', 'HEAD').split(' ').length, 3, 'a real merge commit, with two parents');
+    assert.equal(git(repo, 'diff', '--name-only', 'HEAD^1', 'HEAD'), `${theirs}\n${LEDGER}`, 'both came in through the merge');
+    return repo;
+  };
+  const held = expect(merged(), 'PASS PASS PASS', 0);
+  assert.match(held.lines.links.line, /^2 links/); assert.match(held.lines.files.line, /^4 files/);
+  // The opposite, over the same merge: a broken link in the paper itself, and an unnamed path of the edition's own.
+  assert.match(expect(merged('A [bad one](memory/daily/2026-01-01.md).'), 'PASS FAIL PASS', 1).lines.links.line, /^1 of 1 link .*: memory\/daily\/2026-01-01\.md$/);
+  assert.equal(expect(merged(undefined, (r) => put(r, own, 'not the edition\'s\n')), 'PASS PASS FAIL', 1).lines.files.line, `would go out, but not named: ${own}`);
+});
 test('files: a merge that drops what main brought, or slips in a file of its own, fails', () => {
   const drop = edition(); mainMoves(drop, { [LEDGER]: 'line 1\nline 2\n' });
   git(drop, 'merge', '-q', '--no-edit', '-s', 'ours', 'refs/remotes/origin/main');
