@@ -4,7 +4,7 @@
 // HEAD against the last fetched main. It never fetches, merges, commits or pushes,
 // and writes nothing in the repository: the page is rendered in a temporary folder.
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -77,21 +77,17 @@ function reader(repo) {
   };
 }
 
-// The town's own renderer, as committed, run on the committed paper.
+// The town's own renderer, as committed, run on the committed paper. Its small folder
+// (the renderer, the paper and the page) stays in the system's temporary place: nothing is deleted.
 function render(repo, head) {
   const dir = mkdtempSync(join(tmpdir(), 'postmark-edition-'));
-  try {
-    for (const path of [RENDERER, PAPER]) {
-      mkdirSync(join(dir, posix.dirname(path)), { recursive: true });
-      writeFileSync(join(dir, path), repo.blob(head, path));
-    }
-    const r = spawnSync(process.execPath, [join(dir, RENDERER)], { encoding: 'utf8', windowsHide: true, timeout: 60000 });
-    if (r.error || r.status !== 0) throw new Error(`the renderer failed: ${r.error?.message ?? r.stderr.trim()}`);
-    return readFileSync(join(dir, PAGE));
-  } finally {
-    // A folder Windows will not release yet must not change the answer.
-    try { rmSync(dir, { recursive: true, force: true, maxRetries: 3 }); } catch { /* left in the temp folder */ }
+  for (const path of [RENDERER, PAPER]) {
+    mkdirSync(join(dir, posix.dirname(path)), { recursive: true });
+    writeFileSync(join(dir, path), repo.blob(head, path));
   }
+  const r = spawnSync(process.execPath, [join(dir, RENDERER)], { encoding: 'utf8', windowsHide: true, timeout: 60000 });
+  if (r.error || r.status !== 0) throw new Error(`the renderer failed: ${r.error?.message ?? r.stderr.trim()}`);
+  return readFileSync(join(dir, PAGE));
 }
 
 const list = (items) => items.slice(0, 10).join(', ') + (items.length > 10 ? ` and ${items.length - 10} more` : '');

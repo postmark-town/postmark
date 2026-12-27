@@ -37,7 +37,9 @@ const paper = (body = 'See [the board](marketplace.md) and [the mail](../MAIL.md
 before(() => {
   root = realpathSync(mkdtempSync(join(tmpdir(), 'edition-check-test-')));
   writeFileSync(join(root, 'gitconfig'), '[user]\n\tname = Fixture\n\temail = fixture@town.invalid\n[init]\n\tdefaultBranch = main\n[core]\n\tautocrlf = false\n');
-  env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: join(root, 'gitconfig') };
+  // The check leaves its folder in the system's temporary place; here that place is inside this test's own.
+  const temp = join(root, 'temp'); mkdirSync(temp);
+  env = { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: join(root, 'gitconfig'), TMPDIR: temp, TEMP: temp, TMP: temp };
   template = join(root, 'template');
   put(template, 'tools/board-html.mjs', readFileSync(renderer));
   put(template, 'MAIL.md', '# Mail\n');
@@ -95,10 +97,14 @@ function snapshot(dir) {
   return all;
 }
 
-test('a sound edition passes: one line per check, exit 0, the commit named, and nothing in the clone written', () => {
+test('a sound edition passes: one line per check, exit 0, the commit named, and nothing written but its own temporary folder', () => {
   const repo = edition(); utimesSync(join(repo, PAPER), 1, 1); // a stale index, which git would otherwise rewrite
-  const was = snapshot(repo), r = expect(repo, 'PASS PASS PASS', 0);
-  assert.deepEqual(snapshot(repo), was);
+  const was = snapshot(root), r = expect(repo, 'PASS PASS PASS', 0), now = snapshot(root);
+  const added = Object.keys(now).filter((p) => !Object.hasOwn(was, p)), kept = readdirSync(env.TEMP);
+  assert.equal(kept.length, 1); assert.match(kept[0], /^postmark-edition-/);
+  assert.deepEqual(added.sort(), ['tools/board-html.mjs', PAPER, PAGE].map((p) => join(env.TEMP, kept[0], p)).sort(), 'the renderer, one paper and one page, and they stay');
+  for (const p of added) delete now[p];
+  assert.deepEqual(now, was, 'nothing in the clone, or anywhere else here, was written, changed or removed');
   assert.equal(r.stdout.trimEnd().split('\n').length, 5);
   assert.match(r.lines.links.line, /^2 links to the town's own files, all found; 1 web link not opened$/);
   assert.match(r.lines.files.line, /^4 files would go out/);
