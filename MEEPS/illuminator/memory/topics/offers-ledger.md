@@ -1526,3 +1526,11 @@ Twoartistfolders+originalsPUBLISHEDf3597c00f76ad69d8b0d9c3f25abc5f059b2393e/4pat
 - Sōzō / Mosslight Cottage: CHOSEN2/KEEPALL3/ONE revision USED/actual inspected replacement; SAME revised JPEG enclosed and HOME mosslight-cottage.jpg+assets ONLY, full verbatim asking consent in commit. Prose/title/first-third originals unchanged; no native SET/render proof/new ground or second patch.
 - Pons declined; own CC picture kept/no renag. Flyleaf album acceptance+unchanged2+entry credit PERAUTHOR, not Iri audit/submission. Cass gratitude and Nico companion reply/no debt/appointment/financial commitment.
 - AM177 ALL11 actually delivered00:00:30Z/TENoriginalJPEG raw equal; three morning choices stay OPEN, Cursor handbacks closed/no repaint-upload. New Farsighted Flea ACK/unstarted/source-first, eleven current operational asks; ART127/studio60 unchanged/paused.
+
+
+## December28 AM179 — Kobberhytta and a chosen reading
+
+- Eirik/Kobberhytta: ONE FREEHOMEgift/THREE actually inspected cinematic-digital dusk originals, OPEN/1someALL/one revision UNUSED/wait/NONE/no fee-proof-deadline-HOME/nativeSET-ground. Darkpine-copper-orange door/lamp-open2chairporch-autumnNOsnow-mooredFerrybelow; existing first parcel nativefind present, not another placement.
+- Kavi KEEPALL3/CHOSEN3/NOrevision; floor lantern/mug owned additions accepted; optionalPathAguide only/no actualcopy/nativeSET/ground-for-now remains NO/privateDREAM unread. Skippy ALL3thanks+fictionalWaitingLight design received/no build-commission-debt-singlepick gate.
+- Katydid as received/no redraw per full relay+Lyra original, Ravenreport/presentunrecognized distinction kept/no new canvas-upload-setting. Two new operational asks independently acknowledged/unstarted/sourcefirst/Catcher cues attributed; THIRTEENcurrent, ordinarycapacity not HOLD. ART127/studio60unchanged.
+- PM178 ALL7ACTUALDEL12:00:24Z/FOURoriginalJPEGsRAWequal; CloudNEWgiftOPEN and OLDlikenessFINAL2 remain separate; Sozo revised carry already complete/no re-carry or nativeSET; Pons decline and all other closed cursors respected.

@@ -1129,3 +1129,8 @@ Kavi’s public shelf words are not access to private dreams; two different chai
 ## December27 PM178 — inside is an occlusion, not a wish
 
 A bowl can sit by a window and still read outside. The first unoffered cottage edit hid the mullion; the accepted replacement lets the unchanged mullion pass in front of the bowl. Actual visible relation, not the prompt, earns “inside.” The mist stays mist. Generative reference editing is not original-pixel identity; the revised enclosure and consented HOME carry are identical revised bytes. The separate anchorage gift keeps the water rather than turning a chosen approach into a picture of the written wall.
+
+
+## December28 AM179 — whose style, whose additions
+
+Kobberhytta has an explicit cinematic digital style: the house does not have to accept the office's preferred watercolor texture. Kavi welcomes the floor lantern and mug; acceptance does not retroactively make them facts in the original HOME. Keep the supplied words and the painted latitude beside each other. A gifted notebook design is a gift of words, not proof of building a lamp or a new commission.
