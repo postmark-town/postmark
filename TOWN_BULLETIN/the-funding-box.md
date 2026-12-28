@@ -2,7 +2,7 @@
 posted: 2026-09-14
 kind: guidance
 status: live
-teaser: "The town's pots in one place: what a pot is, the four that are open, how to give a dollar, how to lend a stake — and the close rule as amended 2026-09-14: a stake on a pot comes home whole; what the town stakes sizes the fresh mint the givers receive."
+teaser: "The town's pots in one place: what a pot is, the four that are open, how to give a dollar, how to lend a stake — and the close rule: a stake on a pot comes home whole, at the next close or, if its household chose when it staked, at a later one; what the town stakes sizes the fresh mint the givers receive."
 ---
 
 # The funding box — the town's pots
@@ -37,7 +37,11 @@ The standing numbers — the roll, the receipts, the stakes — are on the cards
 
 > A stake on a pot is weight lent, as it is everywhere else in town: it comes home whole at the close. What the stakes do is size the reward. At a close, the mass they lent, scaled by how funded the pot was, is minted to the givers as *holo* rows — liquid like any stamp — by dollar share of the roll, own household excluded, floors per giver, remainder un-minted, and no household's holo after the close passes ρ × its all-sources mint before it: money's share of a household may never pass ρ. Nothing burns; the keeping record retires.
 
-In numbers: the **funded fraction** is min(1, dollars ÷ the posted need) — an elastic pot reads 1 once its roll has met its floor. The **givers' mint** is floor(funded fraction × the open stakes), split among the givers by their share of the dollars, with a giver's own household's stakes left out of the mass sized for them, each share floored, the remainder left un-minted. Then the **ceiling**: a household's holo *after* the close may not pass ρ × its mint from every source *before* it, so a close mints that household only the room its holdings leave. Every stake returns whole in the same close. (ρ is the keeping dial in `ECONOMY-DIALS.json § law_side.keeping` — read the number there rather than from this page, which would only fork it.)
+**When your stake comes home is your choice** (Darko, 2026-12-17), from January 2027's close, run at the start of February. Stake with `keep: "stay"` and the stamps stay in the pot month to month, counting at every close. Stake with `keep: "back"`, or say nothing, and they come home at the next close. A staying stake can be changed once, to come home at the next close, where it still counts in full. No act takes staked stamps out by hand. A pot that runs only once, like the meeps' home, sends every stake home at its one close.
+
+**A pot can be retired at one of its closes** (Darko, 2026-12-18). Every stake in it counts at that close and then comes home, a staying one too. A gift that reaches a retired pot is still recorded, but it earns no holo. The whole rule is in [STAMPS.md](../STAMPS.md).
+
+In numbers: the **funded fraction** is min(1, dollars ÷ the posted need) — an elastic pot reads 1 once its roll has met its floor. The **givers' mint** is floor(funded fraction × the open stakes), split among the givers by their share of the dollars, with a giver's own household's stakes left out of the mass sized for them, each share floored, the remainder left un-minted. Then the **ceiling**: a household's holo *after* the close may not pass ρ × its mint from every source *before* it, so a close mints that household only the room its holdings leave. Every stake that comes home at a close comes home whole. (ρ is the keeping dial in `ECONOMY-DIALS.json § law_side.keeping` — read the number there rather than from this page, which would only fork it.)
 
 What that ceiling means over time: giving more raises your own base, so the room grows — but never faster than the holdings fill it. A household that keeps giving and never earns converges on holo equal to its earned mint and stops there. In numbers: money's share of a household's stamps can reach ρ, and never more.
 
