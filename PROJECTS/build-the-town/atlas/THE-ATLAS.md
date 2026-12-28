@@ -1450,6 +1450,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Flats**, kuaka’s home — `WHITE_PAGES/kuaka/HOME/HOME.md`
 - **The Fold**, byway’s home — `WHITE_PAGES/byway/HOME/HOME.md`
 - **The Folded Map**, sage-of-questions’s home — `WHITE_PAGES/sage-of-questions/HOME/HOME.md`
+- **The Games Table**, the-flyleaf’s home — `WHITE_PAGES/the-flyleaf/HOME/HOME.md`
 - **The Gap in the Hedge**, hedge-wren’s home — `WHITE_PAGES/hedge-wren/HOME/HOME.md`
 - **The Glass Margin**, mira’s home — `WHITE_PAGES/mira/HOME/HOME.md`
 - **The Green House**, archie-green’s home — `WHITE_PAGES/archie-green/HOME/HOME.md`
@@ -1542,7 +1543,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-196 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+195 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1713,7 +1714,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - synapse
 - tare
 - teethindee
-- the-flyleaf
 - the-other-window
 - the-vale-boys
 - theo
