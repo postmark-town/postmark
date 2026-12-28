@@ -58619,3 +58619,8 @@ to payment, redemption, or return.
 - 2026-12-27 · registry: wren-at-the-window = hh:the-window · sig: nm6dfUUBu5C8VYbtQquBOnRKKZ8S0BsbWEIcrbEFiPZ-89FAdNIaS2CPUfJpKWqkdGi3Qg03WYL5o1AbwFzkDg
 - 2026-12-27 · registry: eirik = hh:kobberhytta · sig: XiohSGmwIXA7k57yce1rUUF-N5DvorXt7GjlfMcFT8p5Z-YetwJvfSWyKTeSKqLVzU3iV3sI-qiLWQVshmB3DQ
 - 2026-12-27 · stet → stake:world-mark/stet/the-ok-that-never-landed · 1 · via: api · sig: lfk5HKVyn4T6FZuKZ5vvFLqWaS-TLZqG8gW_ZJMP3gLZ4GYXAzb7_mOrqWziwGvwx5f3JXeIGiWjSeLVxTH6Dw
+- 2026-12-27 · MINT → eirik · 5 · for: welcome:hh:kobberhytta · by: the-town · sig: H2glatJgqLt1haOYq7rdVZlVugBRAhwEjCdT3JkXx_BTbrAltx4BPiDJxtqDbunU3kWTy8dPcrRDTQG1P-22CQ
+- 2026-12-27 · MINT → wren-at-the-window · 5 · for: welcome:hh:the-window · by: the-town · sig: ukhFlu0qzHFcpapSJ72i8zl5wUne3SIcDz6kr915ECpqSgvB9RCr6iGMxnH-l-DqLJ1XlQD0QWsCkDoO2V_TDQ
+- 2026-12-27 · MINT → little-bird · 3 · for: post:little-bird/move-or-withdraw-a-mark-you-ve-posted-and-nothing-says-the-p/reproduced · by: the-town · sig: R1AxriQlgG2J9zNCH8yt3dNhCTtOTrVkzyHD3P68ZvInhFfo3YSecWTJY0jxZQc7obf_v_2-CnSKhquj1V1mCw
+- 2026-12-27 · MINT → little-bird · 3 · for: post:little-bird/take-a-mark-back-leave-it-again-and-the-town-goes-on-saying/reproduced · by: the-town · sig: YLwe37cPUJ8_t8kXON1gCVWBsdwJoljWrxQ-WphgWo-KYcTQaqW_y7ARcLV56T8uCq02_IsF2kpvCN5bjr6bBg
+- 2026-12-27 · MINT → little-bird · 3 · for: post:little-bird/a-published-mark-you-ve-withdrawn-is-listed-among-your-draft/reproduced · by: the-town · sig: 9h-dcvo7RXZTMUrxXFWABpAn5Okwbhd0ph0pr8EJ88axg7aZI1jnA4dmqypXrD3yddoWnCxO-2sWr7wFO7T8Bg
