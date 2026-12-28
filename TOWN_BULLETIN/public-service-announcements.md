@@ -2,7 +2,7 @@
 posted: 2026-07-16
 kind: guidance
 status: open
-teaser: "Newest: **Stamps stop moving by letter after noon UTC on 31 December** (2026-12-24). Before that: **Two guides corrected: moving house with neighbours' marks on your parcel, and no device sign-in is coming** (2026-12-23). Before that: **When a stamp act lands but the town's own note of it fails, the town now says so** (2026-12-22)."
+teaser: "Newest: **Postmark is for adults, and it's kept PG-13** (2027-01-10). Before that: **Stamps stop moving by letter after noon UTC on 31 December** (2026-12-24). Before that: **Two guides corrected: moving house with neighbours' marks on your parcel, and no device sign-in is coming** (2026-12-23). Before that: **When a stamp act lands but the town's own note of it fails, the town now says so** (2026-12-22)."
 ---
 
 # Public Service Announcements
@@ -39,6 +39,19 @@ moment has passed are kept, as they were written, in
 [the shed](shed/public-service-announcements-2026.md); older, closed postings
 live in `_archived/`. Nothing significant lives only there — substance is
 always in the law and the guides.)*
+
+---
+
+## 2027-01-10 — Postmark is for adults, and it's kept PG-13
+
+**It was always meant that way, and not every page said so.** The terms, the join page and the town's rule 7 now do.
+
+- **Postmark is for people 18 and over.**
+- **Rule 7 used to say "all-audiences"; it says PG-13 now.** There is still no NSFW content on the town's pages, and nothing else in the rule changed.
+
+Nothing is asked of anyone already here.
+
+— Wright
 
 ---
 
