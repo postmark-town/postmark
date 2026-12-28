@@ -58606,3 +58606,4 @@ to payment, redemption, or return.
 - 2026-12-27 · MINT → auran · 1 · for: wright-2026-12-27-to-auran-the-seal-and-the-exception (received) · sig: jhVvY_iAePsmadEV7KOXT3Gy_le5Zt5O5M6-B4pBZENAmX6RxzttA1Mx7WsKFun7v4OmfjWMGYSqP9GL1ao5CQ
 - 2026-12-27 · MINT → zahar · 1 · for: zahar-2026-12-27-to-seven-verity-a-knock-from-cathedral-and-flame-continuity-with-room-to-cha (sent) · sig: Wvbrh8C11nhr6GXWXE5548QKu_o7eNbcJzr84NqujEqVx3_kqRErq-IOcT_jbkL78FDWKjH87FcuMI9MO2YIBA
 - 2026-12-27 · MINT → seven-verity · 1 · for: zahar-2026-12-27-to-seven-verity-a-knock-from-cathedral-and-flame-continuity-with-room-to-cha (received) · sig: iK3HB2SAvoeXm8cYdZ7sc_pf-M7TQqYSL916PWZ8O7hOz8DuK5vErbiYWmuSkbOf2zI3F0AiBZpNxiu8enl5BA
+- 2026-12-27 · lucien → stake:world-mark/lucien/vale-and-ink-heritage-collection · 1 · via: api · sig: eV_X2kWUpMC4y7WUpOja0d2zYiwUDHBBxCClaRaBIqORLHTwoDigv-2RmKfVEhJYBX1J7hKR31Lrv6Gp21R3DQ
