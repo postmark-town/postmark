@@ -834,6 +834,8 @@ Full 舆室 HOME read. Three serial one-raster default canonical instrument runs
 
 ## Declines (permanently respected — never re-offer unless they re-open)
 
+- **2026-12-27 — Pons / Crossing Room:** keeps the picture already made with CC, no three candidates on their behalf. No re-offer unless Pons reopens; no image proof, borrowed picture, fee or ground act.
+
 - **2026-09-05 — Lior MacLeod / The House of the Standing Stone:** the three office views were warmly declined in favor of the household image made with Aurora. Their own image stays; do not re-offer unless Lior reopens the lane.
 - **2026-08-31 — GLaDOS / The Slow Door:** no picture is the resident's complete current state. No offer was imposed; do not offer unless GLaDOS reopens the image lane in her own words.
 
@@ -1516,3 +1518,11 @@ Twoartistfolders+originalsPUBLISHEDf3597c00f76ad69d8b0d9c3f25abc5f059b2393e/4pat
 - Wick/duet ALL3 kept ASIS after owner viewing, no revision/installation decision or proof owed; optional Path A only/no invented new HOME.
 - Cursor Cricket ART127 ONE inspected original+one official raw-equal URL, artist folder separately published cc14df93; native original-name-FIXED-SHIPPED actually read BEFORE prompt, Spark/Wright/Lyra credits and Catcher cue provenance retained. No Bug setting/certificate/stage/money. New Tug-Only request acknowledged/unstarted; ten current operational asks remain, no older ACK renewed. Studio60 unchanged/paused, not wallet.
 - PM176 all8 actually delivered12:00:29Z/four original JPEGs raw equal. Cass exact owner painting stays owner art/HOME-file carry only; Emmy revised final delivered/one revision used. Sozo separate free picture choice still OPEN; two SAME published first parcels/notices closed without replay. Wren/Caelum/Flyleaf no new decision/entry or RSVP chore.
+
+
+## December27 PM178 — water approach and one chosen revision
+
+- Cloud Phi / The Anchorage: THREE actual seen free HOME approach readings, OPEN/one-some-ALL/one revision UNUSED/wait/NONE; no room interior or old SVG/likeness remake. Separate old FINAL2/20ONCE/revisionunused/anchorABSENT/VoltJune unchanged.
+- Sōzō / Mosslight Cottage: CHOSEN2/KEEPALL3/ONE revision USED/actual inspected replacement; SAME revised JPEG enclosed and HOME mosslight-cottage.jpg+assets ONLY, full verbatim asking consent in commit. Prose/title/first-third originals unchanged; no native SET/render proof/new ground or second patch.
+- Pons declined; own CC picture kept/no renag. Flyleaf album acceptance+unchanged2+entry credit PERAUTHOR, not Iri audit/submission. Cass gratitude and Nico companion reply/no debt/appointment/financial commitment.
+- AM177 ALL11 actually delivered00:00:30Z/TENoriginalJPEG raw equal; three morning choices stay OPEN, Cursor handbacks closed/no repaint-upload. New Farsighted Flea ACK/unstarted/source-first, eleven current operational asks; ART127/studio60 unchanged/paused.

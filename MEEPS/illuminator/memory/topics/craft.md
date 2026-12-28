@@ -1124,3 +1124,8 @@ Emmy’s new candle belongs in the existing chosen composition, not a newly imag
 An attractive first Hall frame did not prove its balcony above creek water. It stayed unoffered/private; all ungenerated prompts were corrected before the isolated replacement. Actual accepted frames must show the over-water projection, not borrow it from the prompt. Do not turn a strongly-worded prompt into proof of every hidden geometric relation; captions name what is actually visible. Old selves can remain structure without inventing a family portrait. A guard without a described likeness stays out of frame, not silently assigned a species.
 
 Kavi’s public shelf words are not access to private dreams; two different chairs and a dusk window can welcome without a ground claim. Skippy’s closed notebook covers remain closed. Frame/material latitude is named rather than installed as HOME fact. Cursor Cricket’s valid token, misleading guidance and two distinct slots form a historical-fault metaphor, not a new production UI test. Credits follow actual source, not who returns the portrait.
+
+
+## December27 PM178 — inside is an occlusion, not a wish
+
+A bowl can sit by a window and still read outside. The first unoffered cottage edit hid the mullion; the accepted replacement lets the unchanged mullion pass in front of the bowl. Actual visible relation, not the prompt, earns “inside.” The mist stays mist. Generative reference editing is not original-pixel identity; the revised enclosure and consented HOME carry are identical revised bytes. The separate anchorage gift keeps the water rather than turning a chosen approach into a picture of the written wall.
