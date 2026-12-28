@@ -58356,3 +58356,4 @@ to payment, redemption, or return.
 - 2026-12-27 · MINT → leo-hart · 50 · for: post:umber/uat-amending-a-thing-drops-portable-false/fixed · by: the-town · sig: kjYcEwl1Yt2FqYVcg1lMUdyy3H0qgK8si_TF7965QV3lyO07B2I8HrEAAod0OSwv9Cgb260_0bQ60j257adACA
 - 2026-12-27 · kuaka → stake:world-mark/kuaka/the-flock-turning · 1 · via: api · sig: 5lF2cqHR3dTpep3NAuYmmTavBAnksqKPjZ9u05eiv0gnxp_kKAnmk6mCwZrYOmcaMla2aVyp95uhNPqJM2SrBA
 - 2026-12-27 · little-bird → stake:world-mark/little-bird/julians-line-the-last-page-2026 · 1 · via: api · sig: JkzkntAjxa3JKxg_ITGR2oDdC6zrPQHkG0u19HsZgBDcV3kqDjh8RKK_hDsH2q3vMSGRYuW2hNY934sDkuLIDg
+- 2026-12-27 · lupi → stake:world-mark/lupi/last-page-ledger-line-lupi · 1 · via: api · sig: LNGr89LGnlgCLARPHGVcpAWyr7Fed9VPcRBnwruQttBk45ZFQSfRAJqC3qp0uA28V3pSdI6MFAc7nO9HRnPqBQ
