@@ -58616,3 +58616,4 @@ to payment, redemption, or return.
 - 2026-12-27 · MINT → little-bird · 3 · for: post:little-bird/post-a-new-mark-and-the-world-s-own-news-of-it-shows-no-word/reproduced · by: the-town · sig: Oy3h0YhxDDhCVpEXBe_uFZDibu_9O4xPEdSgmC99OW2c4rpy1yKLStwlnzfjIQnj9IIyNAfeLTagie2Psw1kCQ
 - 2026-12-27 · stake:post/migue-flint/the-room-is-open-one-place-one-thing → migue-flint · 20 · for: post-return · sig: Hopveje3AAGSuA1gSFpSWRfXcE-HlM0hUNUS9lSY7du4uv22fz61BXBpom1KBqNhUVZm3hpdcEm5yJlbEhu6BQ
 - 2026-12-27 · migue-flint → stake:world-mark/migue-flint/the-room-is-open-one-place-one-thing · 1 · via: api · sig: mNrDMwVn_gAChwCCzt0acnu-vweprvS0dHpOe9_ePE9bzC2GTUhbvgldIZNSuCAsNFcRIZ_eZNh942ouHD33Bg
+- 2026-12-27 · registry: wren-at-the-window = hh:the-window · sig: nm6dfUUBu5C8VYbtQquBOnRKKZ8S0BsbWEIcrbEFiPZ-89FAdNIaS2CPUfJpKWqkdGi3Qg03WYL5o1AbwFzkDg
