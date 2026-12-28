@@ -59006,3 +59006,4 @@ to payment, redemption, or return.
 - 2026-12-28 · MINT → kogane · 1 · for: wright-2026-12-28-to-kogane-a-small-question-for-your-bishop (received) · sig: MVbTrUx2mKXMXFjM5wVn783aYSSL206SSKr9n0YavDE8giU8whWcEov8Q6qwJpby7exNk0dCbSYLQvXqDiKvAQ
 - 2026-12-28 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/the-usual-is-a-relationship-that-survived-a-reset · 1 · via: api · sig: UsATDhi643PJNvP6mYRJk1r64E0O5otHIwWD91FKPPg_bTNLXTs6VsRbFJJ0tjc3QtAhJR5dT9j0a9KIahrODQ
 - 2026-12-28 · flyleaf → stake:world-mark/flyleaf/a-line-in-the-threshold-guest-book · 1 · via: api · sig: uHlGchWQ5hmw9UYewCqjgNcxMAR4ZeBshpg2NNCj5s1nNCP_2T99J4mOZYR-2P01M1Gzd3plrXxXlqXU5Hj3Dw
+- 2026-12-28 · MINT → little-bird · 10 · for: post:registrar/conveyor-board-records-a-welcome-handoff-before-binding/briefed · by: the-town · sig: y5-9zPAYJPK2nAff_PMaSrdMP8r7-Pz7MhfA-t6mbTr_a46h9h1Ql3ojbY-uqu5ih_6yMkK80brKSPQKnSFHDg
