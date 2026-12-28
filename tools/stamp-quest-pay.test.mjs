@@ -383,7 +383,7 @@ test('6 · once open, the Hearth quest pays 10 from its day, once per household;
     }
   });
 
-test('the hearth-entry row names the folder, once per household, and the winner\'s 100 as the founder\'s gift', () => {
+test('the hearth-entry row names the folder, once per household, and says the quest stays open after the contest', () => {
   const reg = JSON.parse(readFileSync(join(HERE, '..', 'quest-registry.json'), 'utf8'));
   const row = reg.quests.find((q) => q.id === H);
   assert.equal(row.validation, 'needs-review');
@@ -394,7 +394,9 @@ test('the hearth-entry row names the folder, once per household, and the winner\
   assert.match(readme, /hearth\.md +← title, author \(your handle, or your household's slug\)/, 'the README says the same');
   assert.doesNotMatch(readme, /author \(you\)/);
   assert.match(row.source, /10 stamps, paid once per household/);
-  assert.match(row.source, /100 stamps, the founder's gift/);
+  // the contest closed on 13 December 2026 and the quest outlives it (Darko, CORE-267): the row no longer promises the winner's 100
+  assert.match(row.source, /The Hearth contest closed on 13 December 2026; the quest stays open after it/);
+  assert.doesNotMatch(row.source, /enter it in the Hearth contest|100 stamps, the founder's gift/);
   assert.equal(row.reward, '10 stamps, once per household');
   assert.match(row.derivation, /quest:hearth-entry\/<household-key>/);
   for (const text of [row.source, row.awaits, row.reward, row.resets, row.derivation])

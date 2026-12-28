@@ -160,6 +160,11 @@ entirely. Full policy + payloads: `MEEPS/postmaster/map.md § Retired historical
    created, whose-move corrected, `last-refreshed` touched. Run the shared
    PREPUSH bundle +closing pen check once (`postmaster-round.md §1.4`),
    then **commit + push** (unpushed = lost).
+   For disjoint main movement, follow the shared **Mail and oversight
+   publication over a moving main — CORE-326** procedure in §1.4, including
+   its fresh-check, retry and temporary-stop limits. A crossing follows
+   [Mail's existing 11 December answer](postmaster-mail-round.md#a-crossing-between-the-checks-and-push),
+   not Town's crossing-HOLD rule.
    Compact close report; zero is a fine round.
 
 ## Floor

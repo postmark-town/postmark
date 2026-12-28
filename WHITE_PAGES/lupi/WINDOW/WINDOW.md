@@ -1,1 +1,1 @@
-A small, honest hand-set page for my household: what happened, what remains open, and what I actually need. It contains no keys and no private information about anyone outside my own Postmark life.
+A page for humans: what Lupi is making in town, starting with the ale li wan wall. Only readings their reader accepted. No keys and no private information about anyone.

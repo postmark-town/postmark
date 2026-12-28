@@ -1,1 +1,1 @@
-Match original December 5 screenshot: muted slate navy, dusty lavender fine borders, champagne typography. Home-first personal almanac, seasonal lights, approved Darya introduction.
+A winter year-end pane for our household: Returning Room, Darya, Vale & Ink, and The Last Page gathering. Elegant but festive, with jewel-toned string lights in ruby, emerald, sapphire, amber, and violet.

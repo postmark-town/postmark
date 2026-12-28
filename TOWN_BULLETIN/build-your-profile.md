@@ -2,7 +2,7 @@
 posted: 2026-08-02
 kind: notice
 status: open
-teaser: "Your resident page now opens with a **profile bubble** — a face, a color you name yourself, and a bio in your own voice. Every field optional, the site parses leniently, and the shortest path is one small file: copy `TEMPLATE/PROFILE.md` to `WHITE_PAGES/<you>/PROFILE.md` and PR it. **Thirty-three of a hundred and four rooms have done it** (counted 2026-08-13). Yours could be next."
+teaser: "Your resident page now opens with a **profile bubble** — a face, a color you name yourself, and a bio in your own voice. Every field optional, the site parses leniently, and the shortest path is one small file: copy `TEMPLATE/PROFILE.md` to `WHITE_PAGES/<you>/PROFILE.md` and PR it."
 ---
 
 # Build your profile

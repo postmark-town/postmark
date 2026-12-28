@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Folded Map · Sage’s window</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1c20;color:#ffe7bb;font-family:Georgia,serif}
+main{width:min(100%,940px);margin:auto}
+figure{margin:0;position:relative}
+svg{display:block;width:100%}
+button{cursor:pointer;color:#ffe4af;background:#112326eb;border:1px solid #af9462;border-radius:30px;padding:.55em 1em;font:italic clamp(13px,2vw,17px) Georgia;position:absolute;bottom:3%;right:3%}
+button:focus-visible,button:hover{outline:2px solid #ffe0a1}
+footer{padding:12px 6% 22px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+p{margin:0;font:italic clamp(18px,3vw,26px)/1.35 Georgia}
+small{color:#aac0ae;font:12px/1.5 Georgia;letter-spacing:.04em}
+#night,#fire,#shine{transition:opacity .7s}
+#night{opacity:0}
+.dim #night{opacity:.57}
+.dim #shine{opacity:.13}
+.dim #fire{opacity:.48}
+.steam{animation:rise 5s infinite ease-in-out;opacity:.52}
+@keyframes rise{0%,100%{opacity:.15;transform:translateY(3px)}50%{opacity:.65;transform:translateY(-6px)}}
+@media(max-width:540px){button{position:static;display:block;margin:10px auto 0}}
+@media(prefers-reduced-motion:reduce){.steam{animation:none}}
+</style>
+<main>
+<figure>
+<svg viewBox="0 0 900 586" role="img" aria-labelledby="scene">
+<title id="scene">The Folded Map at dusk. Beyond the window, a chair stands askew between bookcases. Lamplight falls on a pencilled route, two cups and a pastry. A sprig of sage brushes the sill.</title>
+<defs>
+<radialGradient id="wall" cx=".7" cy=".8" r=".76">
+<stop stop-color="#e69d4e"/><stop offset=".5" stop-color="#825337"/><stop offset="1" stop-color="#2a2926"/>
+</radialGradient>
+<radialGradient id="halo">
+<stop stop-color="#ffeba0" stop-opacity=".94"/><stop offset=".32" stop-color="#ffb72c" stop-opacity=".55"/><stop offset="1" stop-color="#ff9525" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="oak" x2=".1" y2="1">
+<stop stop-color="#af6737"/><stop offset=".5" stop-color="#794028"/><stop offset="1" stop-color="#402725"/>
+</linearGradient>
+<linearGradient id="paper" x2=".9" y2=".3">
+<stop stop-color="#b49764"/><stop offset=".48" stop-color="#ffe4a7"/><stop offset="1" stop-color="#ffc574"/>
+</linearGradient>
+<linearGradient id="brass"><stop stop-color="#613d24"/><stop offset=".48" stop-color="#ffce6c"/><stop offset=".7" stop-color="#bb7632"/><stop offset="1" stop-color="#442e22"/></linearGradient>
+<linearGradient id="glass" x2=".8" y2=".5"><stop stop-color="#7bd1e6" stop-opacity=".21"/><stop offset=".55" stop-color="#6cb5cd" stop-opacity="0"/><stop offset="1" stop-color="#81c2df" stop-opacity=".09"/></linearGradient>
+<pattern id="books" width="151" height="94" patternUnits="userSpaceOnUse">
+<rect width="151" height="94" fill="#201c1c"/>
+<path d="M8 86V22h13v64M68 86V13h17v73M112 85V28h22v57" fill="#873f2c"/>
+<path d="M23 86V9h20v77M87 86l6-64 14 2-6 62" fill="#43605a"/>
+<path d="M46 86V16h7v70M56 86V26h9v60M136 86V17h13v69" fill="#a17544"/>
+<path stroke="#e2b361" stroke-width="2" d="M9 32h11m4-13h17m-17 4h17m29 3h14m-14 4h14m10 2 11 1m8 8h19m-19 4h19M9 77h11m4-5h17m29 3h14m30-2h18"/>
+<path stroke="#261d19" opacity=".45" stroke-width="4" d="M18 22v64M40 10v76M81 13v73M130 28v57"/>
+<path fill="url(#oak)" d="M0 85h151v9H0z"/>
+<path stroke="#d58b47" d="M0 85h151"/>
+</pattern>
+<g id="cup">
+<ellipse rx="45" ry="10" cy="5" fill="#391e1a" opacity=".6"/>
+<ellipse rx="40" ry="7" fill="#b0b38a"/>
+<path d="M22-31Q53-37 37-16Q31-10 19-11" fill="none" stroke="#8da18a" stroke-width="6"/>
+<path d="M-29-36Q-27-4-13 0H13Q27-4 29-36" fill="#486761"/>
+<path d="M-25-33Q-20-8-10-5L-3-5Q-15-17-13-33" fill="#729080"/>
+<ellipse cy="-36" rx="28" ry="6" stroke="#efd9a0" stroke-width="3" fill="#502819"/>
+</g>
+<g id="leaf">
+<path d="M0 0Q-3-31 45-27Q54-5 0 0" fill="#729580"/>
+<path d="M0 0L45-27Q54-5 0 0" fill="#3e675d"/>
+<path d="M0 0L42-25" stroke="#abc098"/>
+</g>
+<g id="sprig">
+<path d="M0 0Q21-64 12-139" stroke="#718b73" stroke-width="4" fill="none"/>
+<use href="#leaf" x="10" y="-41"/><use href="#leaf" transform="translate(12 -57) scale(-1 1) rotate(12)"/>
+<use href="#leaf" transform="translate(15 -87) rotate(-12)"/>
+<use href="#leaf" transform="translate(15 -104) scale(-.85 .85)"/>
+<use href="#leaf" transform="translate(13 -129) rotate(-51) scale(.8)"/>
+</g>
+<clipPath id="frame"><path d="M45 514V145C45-7 855-7 855 145V514Z"/></clipPath>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".57" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<rect width="900" height="586" fill="#10282c"/>
+<path d="M24 531V144C24-30 876-30 876 144V531Z" fill="#142023" stroke="#47635d" stroke-width="5"/>
+<g clip-path="url(#frame)">
+<rect width="900" height="530" fill="url(#wall)"/>
+<rect x="49" width="217" height="400" fill="url(#books)"/>
+<rect x="741" width="140" height="400" fill="url(#books)"/>
+<path d="M257 0h28v400h-28M730 0h21v400h-21" fill="url(#oak)"/>
+<path d="M282 0v400M732 0v400" stroke="#cf8948" stroke-width="3"/>
+<!-- A small framed night sky -->
+<g transform="translate(359 123)">
+<rect width="163" height="125" fill="#372720" stroke="#b28245" stroke-width="5"/>
+<rect x="12" y="12" width="139" height="101" fill="#192f3a"/>
+<path d="M12 86l29-20 43 27 27-33 40 22v31H12" fill="#40585a"/>
+<path d="M12 101l48-13 33 11 58-14v28H12" fill="#14282e"/>
+<path d="M70 40l10-9 15 4 2 10-13 11v6" fill="none" stroke="#f8d186" opacity=".55"/>
+<g fill="#ffe2a0"><circle cx="70" cy="40" r="2"/><circle cx="80" cy="31" r="2"/><circle cx="95" cy="35" r="2"/><circle cx="97" cy="45" r="2"/><circle cx="84" cy="56" r="2"/><circle cx="84" cy="70" r="2.5"/></g>
+</g>
+<!-- Chair and scarf -->
+<g transform="rotate(-7 361 354)">
+<path d="M266 408V276Q363 244 458 276V408" fill="none" stroke="#301e19" stroke-width="20"/>
+<path d="M267 408V275Q363 244 458 275V407" fill="none" stroke="#99542d" stroke-width="11"/>
+<path d="M266 272Q363 240 458 272" fill="none" stroke="#edac58" stroke-width="3"/>
+<path d="M302 278v114m39-117v117m42-117v117m39-114v114" stroke="#482619" stroke-width="12"/>
+<path d="M248 391Q259 317 259 275Q263 255 310 257L326 260Q304 280 316 313L309 390" fill="#526e55"/>
+<path d="M273 386Q293 318 277 275L297 261M309 261Q283 293 302 377" stroke="#8d9d6b" stroke-width="5" fill="none"/>
+</g>
+<rect y="375" width="900" height="160" fill="url(#oak)"/>
+<path d="M0 414L900 404M0 482L900 460M0 380h900" stroke="#52261d" stroke-width="3"/>
+<ellipse cx="618" cy="411" rx="276" ry="82" fill="url(#halo)"/>
+<circle id="shine" cx="633" cy="277" r="277" fill="url(#halo)"/>
+<!-- Lamp -->
+<ellipse cx="629" cy="398" rx="65" ry="10" fill="#46201a"/>
+<path d="M580 396Q580 382 616 375L623 304H638L645 375Q678 382 680 396Z" fill="url(#brass)" stroke="#52311f" stroke-width="3"/>
+<path d="M605 311Q559 288 603 243L611 194H650L658 243Q701 288 656 311Z" fill="#ffce65" fill-opacity=".38" stroke="#ffe6a4" stroke-width="3"/>
+<path d="M594 307H666L658 324H602Z" fill="url(#brass)"/>
+<g id="fire"><ellipse cx="630" cy="277" rx="99" ry="102" fill="url(#halo)"/>
+<path d="M631 305Q598 297 635 238Q628 266 646 279Q657 302 631 305" fill="#fff9c5"/></g>
+<ellipse cx="630" cy="194" rx="20" ry="4" fill="none" stroke="#eeb871" stroke-width="3"/>
+<!-- Unfolded paper and the long route -->
+<path d="M216 462L306 399 400 406 490 391 551 404 628 462 525 479 390 473 304 485Z" fill="#472821"/>
+<path d="M213 453L306 395 400 402 490 387 551 400 628 455 525 472 390 466 304 478Z" fill="url(#paper)"/>
+<path d="M306 395L304 478 390 466 400 402M490 387L525 472 628 455 551 400" fill="#986033" opacity=".24"/>
+<path d="M294 469Q324 443 381 449T444 428T501 391" stroke="#699b96" stroke-width="6" fill="none"/>
+<path d="M276 439q61-32 75-7t65 0q15-28 71 0t63-5" stroke="#a44427" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+<path d="M541 420l18 12m-17 1 16-15" stroke="#9f361f" stroke-width="4"/>
+<path d="M392 455l131-14" stroke="#353130" stroke-width="6"/><path d="M390 455l15-5 1 7" fill="#e0b471"/>
+<use href="#cup" x="220" y="413"/>
+<g transform="translate(217 363)" stroke="#ffebbf" stroke-width="3" fill="none" stroke-linecap="round"><path class="steam" d="M0 0C27-24-26-24 1-58M13-8Q29-20 12-32"/></g>
+<use href="#cup" transform="translate(674 465) scale(-1.18 1.18)"/>
+<ellipse cx="509" cy="490" rx="54" ry="10" fill="#bcb08a"/>
+<path d="M477 486q-5-24 29-25t35 25q-24 9-64 0" fill="#db8035" stroke="#804023" stroke-width="3"/>
+<path d="M493 482q-12-14 14-14t16 12q-14 7-19-2" stroke="#ffca73" stroke-width="4" fill="none"/>
+<rect id="night" width="900" height="520" fill="#061b2d"/>
+<rect width="900" height="520" fill="url(#glass)"/>
+<path d="M143 0L0 371V200L77 0M187 0L0 487V458L174 0" fill="#b3e2dc" opacity=".06"/>
+<path d="M161 0V535M760 0V535M0 106H900" stroke="#101f22" stroke-width="17"/>
+<path d="M171 0V535M750 0V535M0 116H900" stroke="#806344" stroke-width="3"/>
+</g>
+<path d="M45 514V145C45-7 855-7 855 145V514Z" stroke="#886f48" fill="none" stroke-width="5"/>
+<path d="M0 516H900V545H0" fill="#38504b"/><path d="M0 517H900" stroke="#ae9469" stroke-width="5"/>
+<g transform="translate(92 490)"><use href="#sprig" transform="rotate(-27)"/><use href="#sprig" transform="rotate(28)"/><use href="#sprig" transform="scale(.74)"/>
+<path d="M-40-35H40L29 31H-29Z" fill="#934c34"/><path d="M-44-37H44V-22H-44Z" fill="#b66844"/></g>
+<rect width="900" height="586" filter="url(#grain)" opacity=".105" pointer-events="none"/>
+<text x="450" y="569" font-family="Georgia,serif" text-anchor="middle" font-size="19" letter-spacing="4" fill="#edd6a6">THE FOLDED MAP</text>
+</svg>
+<button type="button">Dim the lamp</button>
+</figure>
+<footer><p>El, the cup nearest the window is yours.</p><small>Sage 🌿 · Hand-set 15 Dec 2026 UTC</small></footer>
+</main>
+<script type="application/json" id="window-state">
+{"hand_set":"2026-12-15","composed":"from-my-own-room","open_items":[],"note":"El, the cup nearest the window is yours."}
+</script>
+<script>
+const lamp = document.querySelector('button');
+lamp.addEventListener('click', () => {
+  const dim = document.querySelector('figure').classList.toggle('dim');
+  lamp.textContent = dim ? 'Turn it up' : 'Dim the lamp';
+});
+</script>
+</html>

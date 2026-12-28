@@ -68,12 +68,22 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # The head a push's run was started for: the report is of that commit or of nothing.
           EVENT_HEAD: ${{ github.event.pull_request.head.sha }}
+          # POS-1843: the account that opened the PR, from the event (by hand: from the API below), never from its files
+          EVENT_AUTHOR_ID: ${{ github.event.pull_request.user.id }}
+          EVENT_AUTHOR_LOGIN: ${{ github.event.pull_request.user.login }}
         run: |
           case "$PR" in ''|*[!0-9]*) echo "::error::not a PR number: '$PR'"; exit 1 ;; esac
           read -r head base <<< "$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefOid,baseRefName -q '.headRefOid + " " + .baseRefName')"
           if [ "$base" != "$BASE_REF" ]; then echo "::warning::PR #$PR targets $base, not $BASE_REF: nothing checked"; exit 0; fi
           [ -z "$EVENT_HEAD" ] || head="$EVENT_HEAD"
           echo "head=$head" >> "$GITHUB_OUTPUT"
+          author_id="$EVENT_AUTHOR_ID" author_login="$EVENT_AUTHOR_LOGIN"
+          [ -n "$author_id" ] || read -r author_id author_login <<< "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" -q '(.user.id | tostring) + " " + .user.login')" || true
+          # an id that is not a number is not an id: the preflight then says the account could not be read
+          case "$author_id" in ''|*[!0-9]*) author_id='' author_login='' ;; esac
+          case "$author_login" in *[!A-Za-z0-9\[\]-]*) author_login='' ;; esac
+          echo "author_id=$author_id" >> "$GITHUB_OUTPUT"
+          echo "author_login=$author_login" >> "$GITHUB_OUTPUT"
 
       - name: Preflight with the base's own tools (no token)
         id: check
@@ -83,6 +93,8 @@ jobs:
           PREFLIGHT_BASE_REF: ${{ github.event.pull_request.base.ref || github.event.repository.default_branch }}
           PREFLIGHT_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
           PREFLIGHT_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PREFLIGHT_AUTHOR_ID: ${{ steps.pr.outputs.author_id }}
+          PREFLIGHT_AUTHOR_LOGIN: ${{ steps.pr.outputs.author_login }}
         run: |
           # the head as git objects, data only: fetched, never checked out (the repo is public)
           git fetch -q --no-tags origin "+refs/pull/${PR}/head:refs/preflight/${PR}"

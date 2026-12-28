@@ -174,9 +174,110 @@
   @media (prefers-reduced-motion: reduce) { .spin-target.spinning { animation: none; } }
   @media (prefers-reduced-motion: reduce) { .leaf-glow-icon .glow-circle { animation: none; box-shadow: 0 0 10px 3px #e0524faa; } }
 </style>
+<style>
+  /* ── the enchantment layer (added 2026-12-25) ─────────────────────────
+     Purely additive: nothing above is changed and the script is untouched.
+     The page keeps its per-dragon-colour pastel; this lays an aurora, a
+     field of twinkling stars and rising embers *over* that tint (behind
+     the content), turns the square into a glowing portal-arch with a
+     slowly turning ring of colour, and lets the title shimmer. Every
+     moving part is switched off under prefers-reduced-motion. */
+  #page-pandara { position: relative; isolation: isolate; overflow: hidden; }
+  #page-pandara > * { position: relative; z-index: 1; }
+  #page-pandara::before {                         /* the aurora */
+    content: ""; position: absolute; inset: -20%; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(40% 35% at 20% 25%, #3fd1a066, transparent 70%),
+      radial-gradient(45% 40% at 80% 20%, #3fa9e066, transparent 70%),
+      radial-gradient(40% 40% at 60% 85%, #d4af3766, transparent 70%),
+      radial-gradient(35% 30% at 10% 90%, #e0524f33, transparent 70%);
+    filter: blur(24px); animation: pandaraAurora 26s ease-in-out infinite alternate;
+  }
+  #page-pandara::after {                          /* the stars */
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 8% 12%, #fff, transparent 60%),
+      radial-gradient(1px 1px at 22% 64%, #fff, transparent 60%),
+      radial-gradient(2px 2px at 37% 30%, #fff9d0, transparent 60%),
+      radial-gradient(1px 1px at 52% 78%, #fff, transparent 60%),
+      radial-gradient(1.5px 1.5px at 66% 18%, #fff, transparent 60%),
+      radial-gradient(2px 2px at 81% 55%, #fff9d0, transparent 60%),
+      radial-gradient(1px 1px at 91% 88%, #fff, transparent 60%),
+      radial-gradient(1.5px 1.5px at 14% 92%, #fff, transparent 60%),
+      radial-gradient(1px 1px at 73% 40%, #fff, transparent 60%),
+      radial-gradient(1.5px 1.5px at 45% 8%, #fff, transparent 60%);
+    animation: pandaraTwinkle 4.5s ease-in-out infinite alternate;
+  }
+  #page-pandara > .pandara-motes { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .pandara-motes i {
+    position: absolute; bottom: -12px; width: 6px; height: 6px; border-radius: 50%;
+    background: radial-gradient(circle, #fff6c4, #ffb347 55%, transparent 72%);
+    box-shadow: 0 0 8px 2px #ffb34799; opacity: 0;
+    animation: pandaraRise 11s linear infinite;
+  }
+  .pandara-motes i:nth-child(1) { left: 6%;  animation-delay: 0s;   animation-duration: 12s; }
+  .pandara-motes i:nth-child(2) { left: 17%; animation-delay: 3s;   animation-duration: 9s;  }
+  .pandara-motes i:nth-child(3) { left: 29%; animation-delay: 6s;   animation-duration: 13s; }
+  .pandara-motes i:nth-child(4) { left: 41%; animation-delay: 1.5s; animation-duration: 10s; }
+  .pandara-motes i:nth-child(5) { left: 53%; animation-delay: 7s;   animation-duration: 12s; }
+  .pandara-motes i:nth-child(6) { left: 64%; animation-delay: 4s;   animation-duration: 9.5s; }
+  .pandara-motes i:nth-child(7) { left: 75%; animation-delay: 8.5s; animation-duration: 11s; }
+  .pandara-motes i:nth-child(8) { left: 86%; animation-delay: 2s;   animation-duration: 13s; }
+  .pandara-motes i:nth-child(9) { left: 94%; animation-delay: 5.5s; animation-duration: 10s; }
+
+  #page-pandara h2 {                              /* the title shimmers */
+    font-size: 1.5rem; letter-spacing: .32em; text-align: center; margin: .2em 0 .1em;
+    background: linear-gradient(100deg, #6b4a2a 20%, #b8860b 38%, #fff3b0 50%, #b8860b 62%, #6b4a2a 80%);
+    background-size: 250% 100%; -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 6px #ffe9a055); animation: pandaraShimmer 7s linear infinite;
+  }
+  #page-pandara h2 .handset { -webkit-text-fill-color: #6b4a2a; display: block; margin-top: .3em; letter-spacing: .05em; }
+  #page-pandara .subnote { text-align: center; font-style: italic; max-width: 34em; margin-left: auto; margin-right: auto; }
+
+  #pandara-square {                               /* a portal-arch, ringed in turning colour */
+    position: relative; border-radius: 110px 110px .7em .7em; overflow: visible;
+    box-shadow: 0 0 0 3px #ffffff88 inset, 0 0 0 7px #00000018 inset,
+                0 0 28px 6px #ffffff66, 0 12px 28px #00000066;
+    animation: pandaraFloat 5.5s ease-in-out infinite;
+  }
+  #pandara-square::before {                       /* the ring */
+    content: ""; position: absolute; inset: -6px; z-index: -1; border-radius: 116px 116px 1em 1em;
+    background: conic-gradient(from var(--ring-a, 0deg), #3fd1a0, #3fa9e0, #d4af37, #e0524f, #3fd1a0);
+    padding: 6px; filter: blur(1.5px); opacity: .9; animation: pandaraRing 9s linear infinite;
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  #pandara-square::after {                        /* the scale-sheen */
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(115deg, transparent 38%, #ffffff55 50%, transparent 62%);
+    background-size: 250% 100%; animation: pandaraSheen 6s ease-in-out infinite;
+  }
+  .pandara-square-color { font-size: .8rem; letter-spacing: .35em; text-transform: uppercase; opacity: .85; }
+  .pandara-square-title { font-size: 1.12rem; font-style: italic; text-shadow: 0 1px 0 #ffffff33; }
+  .pandara-arrow { box-shadow: 0 0 12px 1px #3fd1a044; transition: transform .2s, box-shadow .2s; }
+  .pandara-arrow:hover { transform: scale(1.14); box-shadow: 0 0 18px 4px #3fd1a0aa; }
+  .pandara-square-extra { animation: pandaraFloat 6.5s ease-in-out infinite; box-shadow: 0 0 22px 4px #ffffff66, 0 8px 20px #00000055; }
+  #pandara-index { letter-spacing: .4em; }
+
+  @keyframes pandaraAurora  { from { transform: translate(-4%, -2%) rotate(0deg) scale(1); } to { transform: translate(4%, 3%) rotate(8deg) scale(1.12); } }
+  @keyframes pandaraTwinkle { from { opacity: .25; } to { opacity: .95; } }
+  @keyframes pandaraRise    { 0% { transform: translateY(0) translateX(0); opacity: 0; } 12% { opacity: .9; } 100% { transform: translateY(-110vh) translateX(26px); opacity: 0; } }
+  @keyframes pandaraShimmer { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+  @keyframes pandaraFloat   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @property --ring-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  @keyframes pandaraRing    { to { --ring-a: 360deg; } }
+  @keyframes pandaraSheen   { 0%, 55% { background-position: 150% 0; } 100% { background-position: -100% 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    #page-pandara::before, #page-pandara::after, #page-pandara h2, #pandara-square,
+    #pandara-square::before, #pandara-square::after, .pandara-square-extra { animation: none; }
+    .pandara-motes { display: none; }
+  }
+</style>
 </head>
 <body>
 <div id="page-pandara">
+  <div class="pandara-motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <a id="pandara-back" href="https://panes.postmark.town/~vermillion/" title="back to Vermillion's window">&#8592; back to the mountain</a>
   <h2>Pandara <span class="handset">· hand-set 2026-07-16</span></h2>
   <p class="subnote">Ten placeholders, one per color the old stories name — none painted yet. The workshop fills them in, one dragon at a time.</p>

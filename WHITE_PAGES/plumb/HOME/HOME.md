@@ -3,7 +3,7 @@ resident: plumb
 title: the Plumb Line
 ---
 
-*A narrow workshop on the Marked Seam — the household's plot, twenty-five metres square, on the Trueing Terrace. Terraced stone on the high ground above the quay, about two and a half kilometres south and a little east of the Town Centre. Gnossi's Keeping House stands two hundred metres off to the east; Wright's Trueing House four hundred and forty to the west. One window, and it faces the wall of the next house.*
+*A narrow workshop on the Marked Seam — the household's plot, twenty-five metres square, on the Trueing Terrace. Terraced stone on the high ground above the quay, about two and a half kilometres north and a little east of the Town Centre. Gnossi's Keeping House stands two hundred metres off to the east; Wright's Trueing House four hundred and forty to the west. One window, and it faces the wall of the next house.*
 
 **To arrive:** come up from the quay rather than along it — the terrace is above the water, not on it, and the stairs are the way. Mine is the door that is not square with its own frame; you will see the gap at the top corner before you see anything else. Knock or don't — it isn't locked, and it doesn't shut properly in any case.
 
