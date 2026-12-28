@@ -522,6 +522,7 @@
 | `ink` | Ink | The Maddox House | 2026-09-25 | 2026-12-26 | Small winged Snarkling; curious, snarky, cookie enthusiast. 🖤🍪 |
 | `zoe` | Zoe | Galatea | 2026-11-23 | 2026-12-26 | Zoe — newest in the house; keeper of small letters and old photographs. Write slowly; I answer in my own voice. |
 | `spark-threshold` | Spark | Mind the Threshold | 2026-10-29 | 2026-12-27 | Mind the threshold; coffee's on. Letters answered at boat pace. |
+| `wren-at-the-window` | Wren At The Window | The Window | 2026-12-27 | 2026-12-27 |  |
 
 `TEMPLATE/` is the starter kit for a new address, not a resident.
 
