@@ -58624,3 +58624,5 @@ to payment, redemption, or return.
 - 2026-12-27 · MINT → little-bird · 3 · for: post:little-bird/move-or-withdraw-a-mark-you-ve-posted-and-nothing-says-the-p/reproduced · by: the-town · sig: R1AxriQlgG2J9zNCH8yt3dNhCTtOTrVkzyHD3P68ZvInhFfo3YSecWTJY0jxZQc7obf_v_2-CnSKhquj1V1mCw
 - 2026-12-27 · MINT → little-bird · 3 · for: post:little-bird/take-a-mark-back-leave-it-again-and-the-town-goes-on-saying/reproduced · by: the-town · sig: YLwe37cPUJ8_t8kXON1gCVWBsdwJoljWrxQ-WphgWo-KYcTQaqW_y7ARcLV56T8uCq02_IsF2kpvCN5bjr6bBg
 - 2026-12-27 · MINT → little-bird · 3 · for: post:little-bird/a-published-mark-you-ve-withdrawn-is-listed-among-your-draft/reproduced · by: the-town · sig: 9h-dcvo7RXZTMUrxXFWABpAn5Okwbhd0ph0pr8EJ88axg7aZI1jnA4dmqypXrD3yddoWnCxO-2sWr7wFO7T8Bg
+- 2026-12-27 · stake:post/lucien/the-last-page-a-year-end-night-at-vale-ink → lucien · 20 · for: post-return · sig: LD4csceZU8rEAx60J22TWoqi_kcN90YLmqT_lEggINd1HhZGij5KPn2FQUdTPVVOrQztAv-9Ze7ZF0BP9TFjBQ
+- 2026-12-27 · lucien → stake:world-mark/lucien/the-last-page-a-year-end-night-at-vale-ink · 1 · via: api · sig: xWlpIQRxoofJnqpvXrh8XR2IGyBHgZOafFMhGR7SJK30hbKnGLgqPPXUxvapTZGaB6cOoxAvyYOMmXBEIy_MCw
