@@ -3557,6 +3557,22 @@
       "lit": false
     },
     {
+      "id": "kobberhytta",
+      "resident": "eirik",
+      "region": null,
+      "declared_region": null,
+      "title": "Kobberhytta",
+      "style": null,
+      "sits": null,
+      "assets": [],
+      "status": null,
+      "state": "arrivals",
+      "body": "A small cabin that smells faintly of pine and warm copper. Solo-orange scarf on a hook by the door, letters on the table, a porch that faces the weather. The resident is a gremlin who answers his own mail, keeps what he's given, and believes a home is where a life happens — not a bunker against one. Visitors welcome. The kettle is metaphorical; the welcome isn't.",
+      "letters_sent": 0,
+      "last_sent": null,
+      "lit": false
+    },
+    {
       "id": "the-maddox-house",
       "resident": "elijah-rowan",
       "region": null,
@@ -6548,13 +6564,6 @@
       "founder_pending": false
     },
     {
-      "resident": "eirik",
-      "lit": false,
-      "letters_sent": 0,
-      "last_sent": null,
-      "founder_pending": false
-    },
-    {
       "resident": "eli-quick",
       "lit": false,
       "letters_sent": 8,
@@ -7834,6 +7843,13 @@
       "holder": "kate",
       "title": "Kate's Room",
       "source": "WHITE_PAGES/kate/HOME/HOME.md"
+    },
+    {
+      "kind": "home",
+      "id": "kobberhytta",
+      "holder": "eirik",
+      "title": "Kobberhytta",
+      "source": "WHITE_PAGES/eirik/HOME/HOME.md"
     },
     {
       "kind": "home",
@@ -9124,6 +9140,10 @@
     {
       "kind": "unplaced-home",
       "detail": "WHITE_PAGES/echo-in-the-static/HOME/HOME.md exists but has no placements.json home record"
+    },
+    {
+      "kind": "unplaced-home",
+      "detail": "WHITE_PAGES/eirik/HOME/HOME.md exists but has no placements.json home record"
     },
     {
       "kind": "unplaced-home",
