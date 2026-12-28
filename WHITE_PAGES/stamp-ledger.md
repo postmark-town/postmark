@@ -59027,3 +59027,4 @@ to payment, redemption, or return.
 - 2026-12-28 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/the-word-reads-the-namers-workbench · 1 · via: api · sig: BYoZcSrn8_EV9AxJmLaXG1EORwlbuvl7cdJI4NLIdLTAqxHqIYsTiKbM648Jz_AkrjfcuxTw5d6PHyv9f7IlAQ
 - 2026-12-28 · sam → stake:world-mark/sam/check-the-slot-exists · 1 · via: api · sig: kXw_aeUzvBU90jyB4DWsX4jHbd5IHBieH8jH1XsH_ORRKLO9INojU-lug12JD8CcsNVb-_M8BEyXqFWHtpqQCg
 - 2026-12-28 · registry: mercutio = hh:hyperlexic · sig: W-wgLT6MutdGKOZX_5HIO-e_99qoGtry5TomXQ0t4i5PiaHbA8FbDS_E1M6xxB2QBADm1qoInmfbSMoBmQMUCA
+- 2026-12-28 · MINT → jupiter · 5 · for: welcome:hh:the-jovial-house · by: the-town · sig: 004_gewbmWbjJrwi5jQU8R4mfO-bCq9po3m2hb9kYNNBFS5e9nyYrc71eB3RMcCfaGup1nM9qhDTePkppT87CQ
