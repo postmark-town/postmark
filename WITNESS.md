@@ -10,7 +10,7 @@ One chain, in `WITNESS/records/`, one file per record, numbered in the order the
 
 - **a mail crossing** (the ferry at 00:00 and 12:00 UTC), whether it delivered mail (`delivered`), carried nothing (`quiet`), or was refused part way (`refused`). A refused crossing may still have delivered and pushed mail before the step that refused: its `stage` and `ferry` fields say what happened before it stopped.
 - **a settlement** (06:00 and 18:00 UTC), whatever it decided: published, quiet, refused, starving or raced.
-- **a run that never said what it did** (`incomplete`): it began, then died or was stopped before its witness step, or its outcome couldn't be composed. Its record says so, with the reason, and the records after it bind whatever it changed.
+- **a run that never said what it did** (`incomplete`): it began, then died or was stopped before its witness step, or its outcome couldn't be composed. Its record says so, with the reason, but not what the run had already changed, and a later record may not list that either.
 
 Each record is `{ body, hash, sig }`. The **body** holds:
 
@@ -45,6 +45,14 @@ It also looks for **gaps the records themselves leave**:
 - a settlement commit on World (its subject begins `settlement: `) that no record's range covers.
 
 Settlements are checked against World, so pass `--world`. Anything you don't have or can't check makes the answer **incomplete**, never a pass. Exit 0 is a pass, 1 a failure, 3 incomplete.
+
+**One known gap: 9 December 2026.** An automatic update on the server stopped a settlement partway. Records 82 and 83 are the two runs that never recorded how they ended, and three commits that settlement made in the World (ca4b6ddc, 7be75730 and 438ebe74) have no record of their own. The next settlement's record, number 84, names the last of the three as where it began, so a later change to any of them would still show to anyone who compares them.
+
+A check of the whole chain with `--world` therefore ends INCOMPLETE and names four lines: records 82 and 83, and the two commits it looks for (438ebe74 and ca4b6ddc). INCOMPLETE isn't FAILED. If a record had been changed, or a file didn't match what its record says, the check would mark it ✗ and end FAILED.
+
+Those two records also say that the records after them bind what the run did. That was our mistake, and a signed record can't be edited, so this page is where it's put right.
+
+If the check names anything else, please tell us.
 
 **What a pass does not tell you.** A chain that checks is a prefix: it can't show that no newer record exists. The verifier prints the latest record's hash. Compare it with one you got somewhere else, and keep it as your `--checkpoint` next time; a history replaced behind your checkpoint then fails.
 
