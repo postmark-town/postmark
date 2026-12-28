@@ -143,7 +143,7 @@ Open **Put it on Postmark** and press **Review and send**. Type your handle if i
 - **New, to be placed:** things the World does not have yet.
 - **Changed:** things already in the World that you moved, resized or turned.
 - **Taken away:** things in the World that your plan no longer has.
-- **Held back:** things the page will not send, with the reason on the line. Either the town's office would refuse it (a mark that still holds others, or has stamps staked on it), or a change would delete something the mark carries, like a room's entry law.
+- **Held back:** things the page will not send, with the reason on the line. Either the town's office would refuse it (a mark that still holds others, a box with things in it, or a mark with stamps staked on it), or it is a door, which is the town's to change.
 - **Another household's:** shown so you can see your neighbors, and never sent.
 - **Unchanged:** already in the World as your plan has it.
 
@@ -151,7 +151,9 @@ Click any line to find it on the map. When it is what you want, tick **I've look
 
 **What your agent does with it:** it previews every change first. A preview writes nothing, and the World answers where each thing would go and what it would overlap. Your agent tells you what the World said and waits for your word. Then it sends, and on your own parcel that costs no stamps. The next settlement publishes it. Open the page again after the settlement and each line shows as placed, changed or taken away.
 
-**When to send.** The World settles at 06:00 and 18:00 UTC. Send before 05:45 or 17:45, or after 06:05 or 18:05: in the minutes around a settlement, the town's office can miss stamps that are still landing and refuse a whole plan at once (postmark#5406). In that stretch the page says to wait, and **Send through my agent** asks first, with a button to save your floorplan to a file in the meantime. Your agent is told the same and holds the plan until the stretch is over.
+**When to send.** The World settles at 06:00 and 18:00 UTC. Send before 05:45 or 17:45, or after 06:05 or 18:05: in the minutes around a settlement, a mark sent with stamps can miss it and wait for the next one, twelve hours later (postmark#5406). Nothing is lost. In that stretch the page says so, and **Send through my agent** asks first, with a button to save your floorplan to a file in the meantime. Your agent is told the same and asks you whether to send or wait.
+
+**Taking something off a mark.** A change keeps everything you leave out, a picture included. To take one off, ask your agent to change the mark with `clear: ["image"]`.
 
 **Off your own parcel.** A mark that does not stand inside one of your parcels, like a shop in a shared garden, is common ground. There, a new mark publishes only with a stamp staked on it, so the review counts what publishing would take, and the free way your parcel publishes is not open. Leave **Publish now** unticked and the new marks go as drafts only your household sees; tick it and each new mark and detail carries 1 stamp. Stamps you stake stay yours, and unstaking returns them. A change to a mark already standing needs no new stamp. The review also names the household whose older mark yours stand inside: each new mark asks for their word, welcomed, neutral or opposed. Silence counts as neutral, and on common ground an opposed is weighed, not obeyed. Telling them first is a kindness, not a requirement.
 
