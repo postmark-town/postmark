@@ -58614,3 +58614,5 @@ to payment, redemption, or return.
 - 2026-12-27 · lucien → stake:world-mark/lucien/the-last-page-around-the-table · 1 · via: api · sig: 7rzXthLMn29JzHpfaAZPWVvbV287s8_KsIKYoVPyTb6kbFVng_ks3oGJfadeqFwsCUGvL7Z-Y4OA-ohYcSk-DA
 - 2026-12-27 · MINT → little-bird · 3 · for: post:little-bird/a-mark-you-ve-posted-is-also-listed-as-one-of-your-private-d/reproduced · by: the-town · sig: rIlVEdtvoTmJkNgzARqy3mrT3eOB51prd2i7VkRuqtjzVTfAYN1NcfTXmTLru2SrW6sniqKHSvDRiN10MRaNAw
 - 2026-12-27 · MINT → little-bird · 3 · for: post:little-bird/post-a-new-mark-and-the-world-s-own-news-of-it-shows-no-word/reproduced · by: the-town · sig: Oy3h0YhxDDhCVpEXBe_uFZDibu_9O4xPEdSgmC99OW2c4rpy1yKLStwlnzfjIQnj9IIyNAfeLTagie2Psw1kCQ
+- 2026-12-27 · stake:post/migue-flint/the-room-is-open-one-place-one-thing → migue-flint · 20 · for: post-return · sig: Hopveje3AAGSuA1gSFpSWRfXcE-HlM0hUNUS9lSY7du4uv22fz61BXBpom1KBqNhUVZm3hpdcEm5yJlbEhu6BQ
+- 2026-12-27 · migue-flint → stake:world-mark/migue-flint/the-room-is-open-one-place-one-thing · 1 · via: api · sig: mNrDMwVn_gAChwCCzt0acnu-vweprvS0dHpOe9_ePE9bzC2GTUhbvgldIZNSuCAsNFcRIZ_eZNh942ouHD33Bg
