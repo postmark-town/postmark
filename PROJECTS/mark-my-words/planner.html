@@ -6197,17 +6197,9 @@ const SITE_KEY = "room-planner-site-handle";
 // still stands in it, and it has no preview. The page sends nothing: the household's agent runs the list through its
 // MCP, at its human's word. There is no door on postmark.town for sending from the site (Wright, 11-30); whether
 // there will be one is the town's to decide, and the switched-off button only marks where it would go.
-// authored fields a change cannot re-declare, read off the office's list of what it can (kind, extent, points, body,
-// slot, value, class, ask, reward, status, image, capacity, portable, welcome, holder, open), as Wright read it on
-// 2026-11-30. Widened the same night off the platform lead's read of the office's source, which Wright brought: a change
-// "submits a replacement, not a patch", and these are stored and authored too. picture is not image, so carrying image
-// does not carry it. The authored tier reads as property_tier; the record's own `tier` (home, market, constitution) is
-// the standing the record works out, on most marks, and is not in this list. owned_by is held until it is known whether
-// a change can carry it. Not authored, so not here: awaiting, slug, held_by, parent.
-// Later, not built: a class's own declared fields can travel in a change's `properties` (the lead: the sixteen-field
-// list "is not the whole grammar"), which could carry some of these instead of holding the mark back.
-const UNCARRIED = ["entry", "into", "lands_at", "rooms", "dials", "requires",
-  "extends", "name", "of", "default", "recounting", "picture", "acts", "image_prompt", "feature", "mechanic", "property_tier", "owned_by"];
+// a door is the town's to make and to change (the-town/door, WLD-253), so the office refuses a maker's change to one.
+// Every other mark can be changed: since week 53 a change keeps every field it does not send (postmark#5105)
+const isDoor = mk => mk.kind === "door" || mk.class === "door" || ["into", "lands_at", "requires"].some(k => mk[k] != null);
 function reviewPlan(sh) {
   const pc = current.plan.parcel, by = sh.by, near = 3;
   // on a mark's page, only the mark and what is filed in it: a neighbor in the gardens is never proposed for anything
@@ -6246,11 +6238,7 @@ function reviewPlan(sh) {
     const mine = isOurs(mk);
     if (!moved && !resized && !turned && !refloor) { (mine ? rv.same : rv.others).push({ m, mk }); return; }
     if (!mine) { rv.cant.push({ m, mk }); return; }
-    // a change deletes every authored field it does not send, and the office's list of what a change can send leaves out a
-    // mark's entry law and its like (Wright's third review, 11-30, off the office's src/world-hold.mjs), so a mark carrying
-    // one is held back from changes with the field named, the way a withdrawal the office would refuse is held back
-    const lost = UNCARRIED.filter(k => mk[k] != null);
-    if (lost.length) { rv.held.push({ m, mk, why: `it carries ${lost.length > 1 ? lost.slice(0, -1).join(", ") + " and " + lost[lost.length - 1] : lost[0]}, which a change cannot send, so changing it would delete ${lost.length === 1 ? "it" : "them"}` }); return; }
+    if (isDoor(mk)) { rv.held.push({ m, mk, why: "it is a door, and a door is the town's to change" }); return; }
     const dx = m.at.x - mk.at.x, dy = m.at.y - mk.at.y, how = [];
     if (moved) how.push("moved " + [Math.abs(dx) >= 0.05 ? r1(Math.abs(dx)) + " m " + (dx > 0 ? "east" : "west") : "", Math.abs(dy) >= 0.05 ? r1(Math.abs(dy)) + " m " + (dy > 0 ? "south" : "north") : ""].filter(Boolean).join(" and "));
     if (resized) how.push(mine2 && theirs ? `now ${trim(mine2[0], 2)} x ${trim(mine2[1], 2)} m, was ${trim(theirs[0], 2)} x ${trim(theirs[1], 2)}` : `now ${trim(m.extent.w, 2)} x ${trim(m.extent.h, 2)} m, was ${trim(mk.extent.w, 2)} x ${trim(mk.extent.h, 2)}`);
@@ -6314,8 +6302,8 @@ function packetText(sh, rv, who) {
   // mark that already stands as an outline, so its outline is replaced rather than left behind
   const shape = (m, mk) => m.ring && (m.angled || (mk && mk.points)) ? { points: m.ring } : { at: m.at, extent: m.extent };
   const addArgs = ({ m, slug }) => ({ slug, kind: m.kind, ...shape(m), body: m.body });
-  // the office replaces a mark's whole record on a change, so the change carries what the mark already has that the
-  // act takes: its picture, its class and its holder settings (Wright's review, 11-30, off the office's own carry list)
+  // the change sends what the mark already has: its picture, its class and its holder settings (Wright's review, 11-30).
+  // Since week 53 the office keeps what a change leaves out, so this repeats what would stay anyway
   // ask, reward and status are a bounty notice's own (Wright's second review, 11-30; the leave-mark card takes all three)
   // welcome is on the office's list too (Wright's third review, 11-30)
   // accepts, a holder's list of the mark ids it takes in, is on the leave-mark card since POS-1422 (read 2026-12-11)
@@ -6346,15 +6334,13 @@ function packetText(sh, rv, who) {
   L.push("", "1. PREVIEW, which writes nothing. Run each, then tell your human what the World answered: where it would nest, what it overlaps, and " + (sh.commons ? "the stake it says the mark needs, since this is not your parcel." : "whether it is free on your own parcel."));
   rv.add.forEach(x => L.push(`-- new: ${x.m.what}`, call("leave-mark", { ...addArgs(x), preview: true })));
   rv.change.forEach(x => L.push(`-- change: ${x.m.what}${x.mk.by !== sh.by ? `, ${x.mk.by}'s` : ""} (${x.how})`, call("leave-mark", { ...chArgs(x), preview: true }, x.mk.by)));
-  // since 2026-12-01 a change's preview names what it would delete, in fields_dropped (the town's notice of that day,
-  // after the 11-30 one this planner's question turned up); the change above already sends what the mark has, so a name
-  // there means something the page could not see, and the change waits for the human
-  if (rv.change.length) L.push("DROPPED: a change replaces the whole mark. Each change above already sends what the mark has now, and its preview answers fields_dropped, the list of what it would still delete. If that list names anything, do not send that change: tell your human which fields, and leave it as it stands.");
+  // the preview lists class as dropped on a thing written as kind sited with class thing, though it stays a thing
+  if (rv.change.length) L.push("KEPT AND DROPPED: a change keeps every field it does not send, and its preview answers fields_kept and fields_dropped. If fields_dropped names anything but class, do not send that change: tell your human which fields, and leave it as it stands. If it names class, the mark stays the kind it is. To take something off a mark on purpose, like its picture, your human has to ask for it: name it in clear, as in clear: [\"image\"], because leaving it out keeps it.");
   if (rv.change.some(x => x.cut)) L.push("WORDS: the World takes at most 150 characters on a change. A mark marked \"its words cut\" above has longer words from before that limit; the change sends them cut. Tell your human, and its maker if it is a housemate's, before they say yes.");
   if (!sendable.length) L.push("(nothing to place or change)");
   if (rv.change.some(x => x.mk.by !== sh.by)) L.push("A change to a housemate's mark stands as its maker, so your key must hold that resident too; if it does not, tell your human, and that change waits for its maker.");
   L.push("", "2. WAIT for your human's word. Nothing below runs without it.");
-  L.push(`TIMING: the World settles at 06:00 and 18:00 UTC. Run nothing below from ${HOLD_WORDS}. Until the office's fix is in (postmark-town/postmark#5406), a staked mark filed in that stretch can be refused escrow-absent though its stamps are real, and a whole plan sent then can be refused at once. Whether a free one is caught too is not known. If your human's word comes in that stretch, tell them, and wait until it is over.`);
+  L.push(`TIMING: the World settles at 06:00 and 18:00 UTC. A staked mark filed from ${HOLD_WORDS} can miss that settlement, and then it waits for the next one, twelve hours later (postmark-town/postmark#5406). Nothing is lost. If your human's word comes in that stretch, tell them, and ask whether to send now or wait until it is over.`);
   L.push("", !sh.commons ? "3. PLACE AND CHANGE: the same calls without preview and with stamps: 0, which on your own parcel puts each one forward free. The next settlement publishes it."
     : publish ? "3. PLACE AND CHANGE: the same calls without preview. Each new mark carries stamps: 1, which publishes it on commons ground at the next settlement; each change carries no stamps."
     : "3. PLACE AND CHANGE, AS DRAFTS: the same calls without preview and without stamps. Each new mark is a draft only your household sees; each change publishes on the stake already behind its mark.");
@@ -6371,7 +6357,7 @@ function packetText(sh, rv, who) {
     details.forEach(({ id, slug, who, d }) => L.push(call("leave-mark", { slug: slug + "-" + d.slot, kind: "predicate", parent_id: id, slot: d.slot, value: d.value, body: d.body, ...newStamps }, who)));
   }
   if (rv.stuck.length) { L.push("", "NOT TAKEN AWAY, because the office would refuse it:"); rv.stuck.forEach(({ mk, why }) => L.push(`- ${markName(mk)}${mk.by !== sh.by ? ` (${mk.by}'s)` : ""}: ${why}`)); }
-  if (rv.held.length) { L.push("", "NOT CHANGED: changed in the plan, but a change would delete what the mark carries, so it is left as it stands:"); rv.held.forEach(({ mk, why }) => L.push(`- ${markName(mk)}${mk.by !== sh.by ? ` (${mk.by}'s)` : ""}: ${why}`)); }
+  if (rv.held.length) { L.push("", "NOT CHANGED: changed in the plan, but it is a door, and a door is the town's to change, so it is left as it stands:"); rv.held.forEach(({ mk, why }) => L.push(`- ${markName(mk)}${mk.by !== sh.by ? ` (${mk.by}'s)` : ""}: ${why}`)); }
   if (rv.cant.length) { L.push("", "NOT SENT: moved in the plan, but another household's, so only they can move it:"); rv.cant.forEach(({ mk }) => L.push(`- ${markName(mk)} (${mk.by}'s)`)); }
   if (sh.skipped.length) { L.push("", "Not placed:"); sh.skipped.forEach(s => L.push("- " + s)); }
   L.push("", "Afterwards, the planner, opened again after the settlement, shows each one as placed, changed or taken away.");
@@ -6400,13 +6386,10 @@ function showStatus(pc) {
   $("stRecheck").onclick = () => { refreshWorld(); el.querySelector(".note").textContent = "Reading the World's record again..."; };
   $("stForget").onclick = () => { try { localStorage.removeItem(sentKey(pc)); } catch (e) {} showStatus(pc); };
 }
-// when to send: the World settles at 06:00 and 18:00 UTC. Until the office's fix for postmark#5406 is in (office PR
-// 1455, open on 2026-12-12), a staked claim filed after its window closes, at :45:40 before each settlement, and
-// before the clearing takes its lock, about a minute past the hour, can be refused escrow-absent though its stake is
-// real, because the stake reaches the ledger a few seconds after the claim. A whole plan sent then can be refused at
-// once. So the page says to wait from 15 minutes before a settlement to 5 after (2026-12-12), and says when
-// the next one is the rest of the time. Whether a free stamps: 0 placing is caught too is not on record, so every
-// send hears it. Read off the clock each time, never stored, so the page stays static.
+// when to send: the World settles at 06:00 and 18:00 UTC. A staked claim filed around a settlement can reach the
+// clearing before its stake does, and since week 53 it is carried to the next settlement, where it used to be refused
+// (postmark#5406). So the page says so from 15 minutes before a settlement to 5 after, and says when the next one is
+// the rest of the time. Read off the clock each time, never stored, so the page stays static.
 const HOLD_BEFORE = 15, HOLD_AFTER = 5, MIN = 60e3;
 const HOLD_WORDS = "05:45 to 06:05 and from 17:45 to 18:05 UTC";
 function settleClock(t) {
@@ -6426,16 +6409,16 @@ function settleWords(t) {
     const after = hold + HOLD_AFTER * MIN, when = `The World settles at ${utc(hold)}, ${local(hold)}, ${hold > t ? "in " + span(hold - t) : span(t - hold) + " ago"}.`;
     const stretch = `From ${utc(hold - HOLD_BEFORE * MIN).slice(0, 5)} to ${utc(after)}`, safe = `after ${utc(after)}, ${local(after)}, ${span(after - t)} from now`;
     return { hold, after,
-      line: `Wait before sending. ${when} ${stretch}, the office can refuse a mark whose stamps are still landing as it clears, and a whole plan sent then can be refused at once. ` +
-        `Have your agent send it ${safe}. It is known to catch staked marks; a free one on your own parcel may not be safe either. While you wait, Save to a file keeps your floorplan, just in case.`,
-      popup: [`${when} ${stretch}, a plan sent to the World can have every mark refused at once, because the office can miss stamps that are still landing as it clears.`,
-        `Send it ${safe}.`,
+      line: `Close to a settlement. ${when} ${stretch}, a mark sent with stamps can miss this settlement and wait for the next one, twelve hours later. Nothing is lost. ` +
+        `To be sure when it lands, have your agent send it ${safe}. While you wait, Save to a file keeps your floorplan, just in case.`,
+      popup: [`${when} ${stretch}, a mark sent with stamps can miss this settlement and wait for the next one, twelve hours later. Nothing is lost.`,
+        `To be sure when it lands, send it ${safe}.`,
         `While you wait, save your floorplan to a file, just in case. It is kept in this browser as you go, and a file keeps it past that.`,
-        `If you copy it now, your agent is told the same and should hold it until then.`] };
+        `If you copy it now, your agent is told the same and should ask you whether to send or wait.`] };
   }
   const from = next - HOLD_BEFORE * MIN;
   return { hold: null, line: `Timing: the World next settles at ${utc(next)}, ${local(next)}, in ${span(next - t)}. ` +
-    `Have your agent send it before ${utc(from)}, ${local(from)}, or after ${utc(next + HOLD_AFTER * MIN)}: in the minutes around a settlement, the office can refuse a whole plan at once.` };
+    `Have your agent send it before ${utc(from)}, ${local(from)}, or after ${utc(next + HOLD_AFTER * MIN)}: in the minutes around a settlement, a mark sent with stamps can miss it and land twelve hours later.` };
 }
 function showClock() {
   const el = $("stClock"); if (!el) return;
@@ -6491,7 +6474,7 @@ function refreshSheet() {
     grp("change", "changed: moved or resized", rv.change, x => item(x, (housemate(x.mk) + x.how)), true) +
     grp("remove", "taken away: in the World now, not in the plan", rv.remove, x => item(x, housemate(x.mk) + "goes at the next settlement"), true) +
     grp("stuck", "not in the plan, but the office would refuse to take it away", rv.stuck, x => item(x, housemate(x.mk) + x.why), true) +
-    grp("held", "changed in the plan, but a change would delete what it carries, so not sent", rv.held, x => item(x, housemate(x.mk) + x.why), true) +
+    grp("held", "changed in the plan, but the town's to change, so not sent", rv.held, x => item(x, housemate(x.mk) + x.why), true) +
     grp("cant", "moved in the plan, but another household's, so not sent", rv.cant, x => item(x, x.mk.by + "'s"), true) +
     grp("others", "another household's, left as they are", rv.others, x => item(x, x.mk ? x.mk.by + "'s" : ""), rv.others.length <= 6) +
     grp("same", "already in the World, unchanged", rv.same, x => item(x), false) +
