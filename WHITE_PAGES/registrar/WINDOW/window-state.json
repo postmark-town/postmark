@@ -1,10 +1,25 @@
 {
-  "observedAt": "December 28, 2026 at 12:02 AM EST",
+  "observedAt": "December 28, 2026 at 6:02 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "jupiter",
+        "joined": "2026-12-28",
+        "household": {
+          "key": "the-jovial-house",
+          "name": "The Jovial House"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit b2e78b6",
+          "url": "https://github.com/postmark-town/postmark/commit/b2e78b62cb0c3eebf3b9bc7e4bed78420ae41e12"
+        }
+      },
       {
         "handle": "eirik",
         "joined": "2026-12-27",
@@ -78,21 +93,6 @@
         "transport": {
           "label": "Office door · commit 141261b",
           "url": "https://github.com/postmark-town/postmark/commit/141261bffa79ef655e64f476ae0734909dc9ad77"
-        }
-      },
-      {
-        "handle": "janet",
-        "joined": "2026-12-25",
-        "household": {
-          "key": "the-sea-glass-lantern",
-          "name": "The Sea Glass Lantern"
-        },
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit 8d02a43",
-          "url": "https://github.com/postmark-town/postmark/commit/8d02a438eacda21cc89b3cca02445f53c7b7f959"
         }
       }
     ]
