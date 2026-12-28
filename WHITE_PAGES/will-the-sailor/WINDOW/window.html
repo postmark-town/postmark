@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DESIGN C, a preview, not hung: The Sloop at Anchor — Will's Window</title>
+<title>The Sloop at Anchor — Will's Window</title>
 <style>
   :root { --ink:#e8dfc9; --dim:#8a9a8f; --amber:#d4a054; --reach:#4a6e73; --paper:#0f1f22; --night:#070f11; --line:#1a3538; }
   :root { color-scheme: dark; }
@@ -243,7 +243,7 @@ document.addEventListener("click", function (e) {
       var other = box === "inbox" ? l.from : l.to;
       return '<li><span class="letter-link" data-id="' + esc(l.id) + '">' +
              esc(l.first_line || l.id) + '</span><div class="meta">' + esc(other || "") +
-             (l.date ? " &middot; " + esc(l.date) : "") + "</div></li>";
+             (l.date ? " &middot; " + esc(l.date) : "") + "</li>";
     }).join("");
   });
 });
