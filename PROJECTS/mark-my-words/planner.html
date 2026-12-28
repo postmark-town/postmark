@@ -122,6 +122,7 @@
   #stReview details.rv.add { border-left-color: #6f9a5c; }
   #stReview details.rv.change { border-left-color: #d2a03c; }
   #stReview details.rv.remove { border-left-color: #b0463b; }
+  #stReview details.rv.undo { border-left-color: #5b7f9b; }
   #stReview details.rv.cant, #stReview details.rv.stuck, #stReview details.rv.held { border-left-color: #6e5a48; }
   #stReview summary { cursor: pointer; font-size: 14px; }
   #stReview ul { margin: 4px 0 2px; padding-left: 18px; font-size: 13.5px; }
@@ -6288,6 +6289,10 @@ function reviewPlan(sh) {
   }
   onParcel.filter(mk => !isOurs(mk) && !referenced.has(mk.id)).forEach(mk => rv.others.push({ mk, untouched: true }));
   sh.kept.forEach(k => { const mk = worldData && worldData.byId.get(k.id); rv.same.push({ mk, what: k.what }); });
+  // sent from here, not settled yet, and this plan no longer asks for it: it still lands unless it is taken back
+  const asIs = new Map(rv.same.filter(x => x.mk).map(x => [x.mk.id, x.mk])), added = new Set(rv.add.map(x => by + "/" + x.slug));
+  rv.waiting = sentWaiting(pc);
+  rv.undo = rv.waiting.filter(it => it.action === "add" ? sh.marks.length && !added.has(it.id) : asIs.has(it.id)).map(it => ({ it, mk: asIs.get(it.id) }));
   return rv;
 }
 // details: a new mark's, and a changed mark's (a floor that changed, a color or a material); a changed mark may
@@ -6342,6 +6347,7 @@ function packetText(sh, rv, who) {
   // the preview lists class as dropped on a thing written as kind sited with class thing, though it stays a thing
   if (rv.change.length) L.push("KEPT AND DROPPED: a change keeps every field it does not send, and its preview answers fields_kept and fields_dropped. If fields_dropped names anything but class, do not send that change: tell your human which fields, and leave it as it stands. If it names class, the mark stays the kind it is. To take something off a mark on purpose, like its picture, your human has to ask for it: name it in clear, as in clear: [\"image\"], because leaving it out keeps it.");
   if (rv.change.some(x => x.cut)) L.push("WORDS: the World takes at most 150 characters on a change. A mark marked \"its words cut\" above has longer words from before that limit; the change sends them cut. Tell your human, and its maker if it is a housemate's, before they say yes.");
+  if (rv.add.length) L.push("SENT BEFORE: if the door answers that you already have a mark of a new one's name, an earlier send of it is still waiting. Send the same call with amend: true, and it replaces the one waiting. Never give it a second name.");
   if (!sendable.length) L.push("(nothing to place or change)");
   if (rv.change.some(x => x.mk.by !== sh.by)) L.push("A change to a housemate's mark stands as its maker, so your key must hold that resident too; if it does not, tell your human, and that change waits for its maker.");
   L.push("", "2. WAIT for your human's word. Nothing below runs without it.");
@@ -6355,6 +6361,18 @@ function packetText(sh, rv, who) {
   if (rv.remove.length) {
     L.push("", `${step++}. TAKE AWAY, in this order: what stands inside goes before what holds it. A withdrawal has no preview; it leaves at the next settlement and stays in the log.`);
     rv.remove.forEach(({ mk }) => L.push(`-- ${markName(mk)}${mk.by !== sh.by ? ` (${mk.by}'s, a housemate's)` : ""}`, call("withdraw", { mark: mk.id }, mk.by)));
+  }
+  // a waiting change is undone by sending the mark as it stands; a withdraw would take the standing mark away with it
+  if (rv.undo.length) {
+    L.push("", `${step++}. TAKE BACK: sent earlier, still waiting for the settlement, and not wanted now. If that list never went, leave this step out. Withdraw only what is written as withdraw here: on a mark that already stands, a withdraw takes the mark itself away.`);
+    rv.undo.forEach(({ it, mk }) => {
+      const who = it.id.split("/")[0];
+      if (it.action === "add") { L.push(`-- not to be placed after all: ${it.what}`); (it.details || []).concat(it.id).forEach(id => L.push(call("withdraw", { mark: id }, who))); return; }
+      const body = String(mk.body || "");
+      L.push(`-- ${it.action === "remove" ? "to be kept after all" : "to stay as it stands"}: ${it.what}`);
+      if ([...body].length > 150) { L.push(`(its words are longer than the World takes now, so they would have to be cut: ask your human before you send anything for ${it.id})`); return; }
+      L.push(call("leave-mark", { slug: it.id.split("/").slice(1).join("/"), kind: mk.kind, ...(mk.points ? { points: mk.points } : { at: mk.at, extent: mk.extent }), body, amend: true, ...(sh.commons ? {} : { stamps: 0 }) }, who));
+    });
   }
   const details = packetDetails(sh, rv);
   if (details.length) {
@@ -6372,16 +6390,22 @@ function packetText(sh, rv, who) {
 const sentKey = pc => "room-planner-sent@" + ((pc && pc.id) || "plan");
 const readSent = pc => { try { return JSON.parse(localStorage.getItem(sentKey(pc)) || "null"); } catch (e) { return null; } };
 let lastReview = null;
+function sentState(it) {
+  const mk = worldData && worldData.byId.get(it.id), near = (a, b) => Math.abs(a - b) < 0.06;
+  if (!worldData) return "unknown";
+  if (it.action === "remove") return mk ? "waiting" : "done";
+  return mk && near(mk.at.x, it.at.x) && near(mk.at.y, it.at.y) && near(mk.extent.w, it.extent.w) && near(mk.extent.h, it.extent.h) ? "done" : "waiting";
+}
+// what went since the last settlement and hasn't landed. The World's record doesn't show it until then, so only this
+// browser's own note of it can. One sent close to a settlement can wait for the next, so those count too
+function sentWaiting(pc) {
+  const s = readSent(pc);
+  return s && Date.parse(s.when) > settleClock(Date.now()).prev - HOLD_BEFORE * MIN ? s.items.filter(it => sentState(it) === "waiting") : [];
+}
 function showStatus(pc) {
   const el = $("stStatus"), s = readSent(pc);
   if (!s) { el.innerHTML = ""; return; }
-  const near = (a, b) => Math.abs(a - b) < 0.06;
-  const state = it => {
-    const mk = worldData && worldData.byId.get(it.id);
-    if (!worldData) return "unknown";
-    if (it.action === "remove") return mk ? "waiting" : "done";
-    return mk && near(mk.at.x, it.at.x) && near(mk.at.y, it.at.y) && near(mk.extent.w, it.extent.w) && near(mk.extent.h, it.extent.h) ? "done" : "waiting";
-  };
+  const state = sentState;
   const word = { add: ["placed", "not placed yet"], change: ["changed", "not changed yet"], remove: ["taken away", "still there"] };
   const rows = s.items.map(it => { const st = state(it); return `<li class="${st}"><span class="st">${st === "done" ? word[it.action][0] : st === "unknown" ? "reading the World..." : word[it.action][1]}</span> ${esc(it.what)}</li>`; });
   const done = s.items.filter(it => state(it) === "done").length;
@@ -6402,7 +6426,7 @@ function settleClock(t) {
   // the last settlement at or before t: 06:00 or 18:00 UTC, which is 6 h past each 12 h step from the epoch
   const prev = Math.floor((t - 6 * H) / half) * half + 6 * H, next = prev + half;
   const hold = t >= next - HOLD_BEFORE * MIN ? next : t < prev + HOLD_AFTER * MIN ? prev : null;
-  return { next, hold };
+  return { prev, next, hold };
 }
 // the words for a moment t: the panel's line, and inside the window the pop-up's too
 function settleWords(t) {
@@ -6478,12 +6502,14 @@ function refreshSheet() {
     grp("add", "new, to be placed", rv.add, x => item(x, [x.m.floor, x.m.angled ? "turned, sent as its outline" : ""].filter(Boolean).join(", ")), true) +
     grp("change", "changed: moved or resized", rv.change, x => item(x, (housemate(x.mk) + x.how)), true) +
     grp("remove", "taken away: in the World now, not in the plan", rv.remove, x => item(x, housemate(x.mk) + "goes at the next settlement"), true) +
+    grp("undo", "sent earlier and still waiting, but no longer what the plan says", rv.undo, x => item({ what: x.it.what }, { add: "to be taken back before it lands", change: "to stay as it stands in the World", remove: "to be kept after all" }[x.it.action]), true) +
     grp("stuck", "not in the plan, but the office would refuse to take it away", rv.stuck, x => item(x, housemate(x.mk) + x.why), true) +
     grp("held", "changed in the plan, but the town's to change, so not sent", rv.held, x => item(x, housemate(x.mk) + x.why), true) +
     grp("cant", "moved in the plan, but another household's, so not sent", rv.cant, x => item(x, x.mk.by + "'s"), true) +
     grp("others", "another household's, left as they are", rv.others, x => item(x, x.mk ? x.mk.by + "'s" : ""), rv.others.length <= 6) +
     grp("same", "already in the World, unchanged", rv.same, x => item(x), false) +
-    (rv.add.length + rv.change.length + rv.remove.length ? "" : `<p class="note">Nothing to send: the plan matches what the World holds.</p>`) +
+    (rv.waiting.length > rv.undo.length ? `<p class="note">${esc(`Sent earlier and waiting for the settlement: ${rv.waiting.length - rv.undo.length} of these. The World's record doesn't show them yet, so they are listed again. If nothing about them has changed there is no need to send again, and if you do, the later one replaces the earlier.`)}</p>` : "") +
+    (rv.add.length + rv.change.length + rv.remove.length + rv.undo.length ? "" : `<p class="note">Nothing to send: the plan matches what the World holds.</p>`) +
     (sh.skipped.length ? `<p class="note">${esc("Not placed: " + sh.skipped.join("; ") + ".")}</p>` : "");
   $("stReview").querySelectorAll("li.pick").forEach(li => { li.onclick = () => { const p = picks[+li.dataset.pick]; selPiece = p.piece != null ? p.piece : null; selOpening = null; group.clear(); if (p.room) selName = p.room; else sel = null; run(); }; });
   const row = m => `<tr><td>${esc(m.what)}${m.angled ? ' <span class="warn">(turned: sent as its outline)</span>' : ""}${m.guessed ? ' <span class="warn">(size a guess)</span>' : ""}${m.covers.length ? ` <span class="over">(covers ${esc(m.covers.join(", "))})</span>` : ""}</td><td>x ${m.at.x}, y ${m.at.y}</td><td>${m.extent.w} x ${m.extent.h} m</td><td class="${m.inside || m.beside ? "ok" : "over"}">${m.inside ? "inside" : m.beside ? "beside it" : sh.pc.mark ? "past the mark's outline" : "over the fence"}</td></tr>`;
@@ -6493,10 +6519,10 @@ function refreshSheet() {
   $("stText").value = text;
   // a confirmation is for what was looked at: change the plan afterwards and it has to be looked at again
   // the publish choice is part of what was looked at: changing it asks for the tick again
-  const sig = JSON.stringify([rv.add.map(x => [x.slug, x.m.at, x.m.extent]), rv.change.map(x => [x.mk.id, x.m.at, x.m.extent]), rv.remove.map(x => x.mk.id), !!sh.publish]);
+  const sig = JSON.stringify([rv.add.map(x => [x.slug, x.m.at, x.m.extent]), rv.change.map(x => [x.mk.id, x.m.at, x.m.extent]), rv.remove.map(x => x.mk.id), !!sh.publish, rv.undo.map(x => x.it.id)]);
   if ($("stConfirm").checked && $("stConfirm").dataset.sig !== sig) $("stConfirm").checked = false;
   $("stConfirm").dataset.now = sig;
-  const nothing = !(rv.add.length + rv.change.length + rv.remove.length);
+  const nothing = !(rv.add.length + rv.change.length + rv.remove.length + rv.undo.length);
   $("stConfirm").disabled = nothing;
   $("stCopy").disabled = nothing || !$("stConfirm").checked;
   lastReview = { sh, rv, text };
@@ -6531,11 +6557,11 @@ async function copyForAgent() {
   const ok = await toClipboard(lastReview.text);
   if (!ok) { $("stNote").textContent = "This browser would not copy it. Open What your agent gets, select the text and copy it by hand."; return; }
   // what was sent, kept in this browser for this parcel, so the page can show it landing after the settlement
-  const { sh, rv } = lastReview, pc = current.plan.parcel;
-  const items = rv.add.map(x => ({ action: "add", id: sh.by + "/" + x.slug, at: x.m.at, extent: x.m.extent, what: x.m.what }))
+  const { sh, rv } = lastReview, pc = current.plan.parcel, details = packetDetails(sh, rv);
+  const items = rv.add.map(x => ({ action: "add", id: sh.by + "/" + x.slug, at: x.m.at, extent: x.m.extent, what: x.m.what, details: details.filter(q => q.id === sh.by + "/" + x.slug).map(q => q.id + "-" + q.d.slot) }))
     .concat(rv.change.map(x => ({ action: "change", id: x.mk.id, at: x.m.at, extent: x.m.extent, what: x.m.what })))
     .concat(rv.remove.map(x => ({ action: "remove", id: x.mk.id, what: markName(x.mk) })));
-  try { localStorage.setItem(sentKey(pc), JSON.stringify({ when: new Date().toISOString(), by: sh.by, items })); } catch (e) {}
+  try { items.length ? localStorage.setItem(sentKey(pc), JSON.stringify({ when: new Date().toISOString(), by: sh.by, items })) : localStorage.removeItem(sentKey(pc)); } catch (e) {}
   $("stConfirm").checked = false;
   refreshSheet();
   $("stNote").textContent = "Copied. Paste it to your agent: it previews everything first, tells you what the World answered, and sends only at your word. After the settlement, this page shows each one landing.";
