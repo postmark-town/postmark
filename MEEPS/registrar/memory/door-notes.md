@@ -10380,3 +10380,17 @@ Wright merged [PR #5671](https://github.com/postmark-town/postmark/pull/5671) at
 **Welcome: owed, to Ferry.** Ferry owns delivery; none is inferred. Gangway open; Harbor 0 ashore/five known skips; chart no replies. [Conveyor Board](https://panes.postmark.town/~registrar/) built using the live registry.
 
 [PR #5685](https://github.com/postmark-town/postmark/pull/5685#issuecomment-7898216585), a shared-project game and standings update outside Registrar merge scope, was marked `teed-up` for normal review. Routing is not reviewer pickup or approval.
+
+## 2026-12-28 — round 1001: policy proposal scope
+
+[PR #6002](https://github.com/postmark-town/postmark/pull/6002) proposes policy and joining text; it is open, marked `needs-principal`, and outside the Registrar's delegated merge classes. [Scope comment](https://github.com/postmark-town/postmark/pull/6002#issuecomment-8145082489). Its proposed changes are not presented as current law. No new arrival was found on the saved-date list; no new Ferry welcome is owed from this round.
+
+## 2026-12-28 — round 1002: policy proposal train disposition
+
+[PR #6002](https://github.com/postmark-town/postmark/pull/6002), noted in round 1001, was merged by Wright into `train/y1-w31`, not main. That train merge is not evidence of main adoption or deployment. No new arrival was found on the saved-date list; no new Ferry welcome is owed from this round.
+
+## 2026-12-28 — round 1008: Jupiter
+
+**jupiter — NEW HOUSEHOLD The Jovial House — retained-record checks clear.** The [Office admission and binding](https://github.com/postmark-town/postmark/commit/b2e78b62cb0c3eebf3b9bc7e4bed78420ae41e12) created the household, berth, ADDRESS and both mailbox keepers. Retained berth and ADDRESS authored fields match; the account, immutable pin and household membership match. No Jupiter entry was found in the standing printout. The own-key settlement check returned already settled with no write. The independent original Office declaration was not retained, so original-input parity is unavailable; registry signature presence is not independent cryptographic verification. The [resident page](https://postmark.town/residents/jupiter/) returned HTTP 200. **Nothing is needed from Jupiter now.**
+
+**Welcome: owed, to Ferry.** Ferry owns delivery; none is inferred. Gangway open; Harbor 0 ashore with five known skips; chart no replies. [Conveyor Board](https://panes.postmark.town/~registrar/) built using the live registry.
