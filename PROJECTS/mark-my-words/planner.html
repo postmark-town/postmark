@@ -4208,6 +4208,9 @@ function loadWorld() {
 }
 function prepWorld(sk, st) {
   const kids = new Map(), byId = new Map();
+  // how many things each holder has inside: a held thing stands nowhere, so it is on no map and in no kids
+  const inside = new Map();
+  (st.marks || []).forEach(m => { if (m.held_by) inside.set(m.held_by, (inside.get(m.held_by) || 0) + 1); });
   const marks = (st.marks || []).filter(m => m.at && m.extent && !WORLD_SKIP.has(m.kind) && !m.held_by && Math.max(m.extent.w, m.extent.h) <= 20000);
   marks.forEach(m => byId.set(m.id, m));
   marks.forEach(m => { const p = m.placementParent || m.parent; if (p) { if (!kids.has(p)) kids.set(p, []); kids.get(p).push(m); } });
@@ -4225,7 +4228,7 @@ function prepWorld(sk, st) {
   (st.marks || []).forEach(m => { if (m.by && m.declared_household && !hhOf.has(m.by)) hhOf.set(m.by, m.declared_household); });
   // marks with a place and no size are not drawn, but the World's view rule still counts them (see viewCandidates)
   const unsized = (st.marks || []).filter(m => m.at && !m.extent && !WORLD_SKIP.has(m.kind) && !m.held_by && !m.far);
-  return { regions, marks: small, parcels: st.parcels || [], water, kids, byId, asOf, heights, far: sk.far_features || [], townBounds: sk.mists && sk.mists.border_m, hhOf, unsized };
+  return { regions, marks: small, parcels: st.parcels || [], water, kids, byId, inside, asOf, heights, far: sk.far_features || [], townBounds: sk.mists && sk.mists.border_m, hhOf, unsized };
 }
 // ---------- the World's heights ----------
 // The town's own recipe, ported from postmark-world (tools/world-build.mjs assembleWorld, and buildHeightfield in
@@ -6264,8 +6267,8 @@ function reviewPlan(sh) {
     rv.change.push({ m, mk, how: how.join(", "), body, refloor, cut });
   });
   // taken away: only when the plan came from the World, so a plan drawn by hand never proposes clearing the parcel.
-  // The office refuses to withdraw a mark that still holds others, another household's included, or one with stamps
-  // staked on it, so those are named and held back; what stands inside goes before what holds it
+  // The office refuses to withdraw a mark that still holds others, another household's included, a box with things in
+  // it, or one with stamps staked on it, so those are named and held back; what stands inside goes before what holds it
   if (inPlan.size || sh.kept.length) {
     const cand = onParcel.filter(mk => isOurs(mk) && !referenced.has(mk.id)).sort((a, b) => b._d - a._d);
     let going = new Set(cand.map(mk => mk.id)), held = new Map(), changed = true;
@@ -6274,7 +6277,9 @@ function reviewPlan(sh) {
       cand.forEach(mk => {
         if (!going.has(mk.id)) return;
         const holds = (worldData.kids.get(mk.id) || []).filter(k => !going.has(k.id));
+        const things = worldData.inside.get(mk.id) || 0;
         const why = holds.length ? "still holds " + holds.slice(0, 3).map(k => markName(k) + (isOurs(k) ? "" : ", " + k.by + "'s")).join("; ") + (holds.length > 3 ? ", and more" : "")
+          : things ? `has ${things} thing${things === 1 ? "" : "s"} inside it, to be taken out first`
           : mk.stamps > 0 ? `has ${mk.stamps} stamp${mk.stamps === 1 ? "" : "s"} staked on it, to be unstaked first` : null;
         if (why) { going.delete(mk.id); held.set(mk.id, why); changed = true; }
       });

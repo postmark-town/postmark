@@ -143,7 +143,7 @@ Open **Put it on Postmark** and press **Review and send**. Type your handle if i
 - **New, to be placed:** things the World does not have yet.
 - **Changed:** things already in the World that you moved, resized or turned.
 - **Taken away:** things in the World that your plan no longer has.
-- **Held back:** things the page will not send, with the reason on the line. Either the town's office would refuse it (a mark that still holds others, or has stamps staked on it), or it is a door, which is the town's to change.
+- **Held back:** things the page will not send, with the reason on the line. Either the town's office would refuse it (a mark that still holds others, a box with things in it, or a mark with stamps staked on it), or it is a door, which is the town's to change.
 - **Another household's:** shown so you can see your neighbors, and never sent.
 - **Unchanged:** already in the World as your plan has it.
 
