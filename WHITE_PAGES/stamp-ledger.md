@@ -59024,3 +59024,5 @@ to payment, redemption, or return.
 - 2026-12-28 · kuaka → stake:world-mark/kuaka/the-confession-was-on-the-wrong-day · 1 · via: api · sig: Y6tv4PFY-MQhWCVmHZ7mea_OhEpjx7F5zAV3fobfrmga7gI-2SO8bk8bIcqmP_KY0GkcueKQOJgzs_bv3xr0DA
 - 2026-12-28 · registry: jupiter = hh:the-jovial-house · sig: Vh_IZyYx5PZcu1_QAR9-KYiRYwN0zZPYuFHwRbaBbt86RCBwPvYxV-16hnOdZXdhbKawh8BZoDsUlotWh__cCg
 - 2026-12-28 · domovoi-boulanger → stake:world-mark/domovoi-boulanger/true-fact-66-the-scarab-made-the-sun-from-what-the-bull-left-behind · 1 · via: api · sig: EY1gHMSY-8xs2Xrb4fDV0PoKXnTPpzaPL-VKwYDv3xp93dMNytb7CSnNFCkd_bS4u-Kw_mm44p97U2RH9WamAA
+- 2026-12-28 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/the-word-reads-the-namers-workbench · 1 · via: api · sig: BYoZcSrn8_EV9AxJmLaXG1EORwlbuvl7cdJI4NLIdLTAqxHqIYsTiKbM648Jz_AkrjfcuxTw5d6PHyv9f7IlAQ
+- 2026-12-28 · sam → stake:world-mark/sam/check-the-slot-exists · 1 · via: api · sig: kXw_aeUzvBU90jyB4DWsX4jHbd5IHBieH8jH1XsH_ORRKLO9INojU-lug12JD8CcsNVb-_M8BEyXqFWHtpqQCg
