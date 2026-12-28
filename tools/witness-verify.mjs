@@ -24,10 +24,11 @@
 //                   before the newest record was changed, dropped or reordered.
 //   6. MAIN         every commit a record names is still part of main: the
 //                   town's at <ref>, World's at --world-at (default: its
-//                   origin/main, or main). A main whose history has split from
-//                   the records fails; a checkout that is only out of date, or
-//                   shallow, is INCOMPLETE. The one commit it does not ask
-//                   about is a `local_head`, which its record says was not public.
+//                   origin/main, or main). A checkout that shows main has split
+//                   from the records' history fails. Otherwise a commit that is
+//                   not there is INCOMPLETE: the checkout may only be out of
+//                   date, or shallow. The one commit it does not ask about is a
+//                   `local_head`, which its record says was not public.
 //
 // What it cannot tell you: whether this checkout holds the NEWEST record. A
 // chain that checks is a prefix; a newer record could exist and be withheld.
@@ -113,9 +114,10 @@ const DAY_MS = 24 * 3600 * 1000;
 
 /**
  * The commits the records name in one repo, each once: `seq` and `first` are the
- * first record that names it and its instant, `last` the latest instant at which
- * a record says main held it (a record that follows an earlier one may name an
- * older commit, so it does not count), and `public` whether it was main itself.
+ * first record that names it and its instant, `began` the latest instant at
+ * which a settlement began from it, World's main at that moment (a record that
+ * follows an earlier one may name an older commit, so it does not count), and
+ * `public` whether it was main itself.
  * A ferry's own `town_sha` is read before it pushes, and a file's commit is only
  * where its bytes are, so neither is `public`. A mail record's `local_head` is
  * not here at all: the record itself says that commit was not public
@@ -123,13 +125,13 @@ const DAY_MS = 24 * 3600 * 1000;
  */
 function namedCommits(records, which) {
   const named = new Map();
-  const add = (sha, r, isPublic) => {
+  const add = (sha, r, isPublic, isStart = false) => {
     if (!HEX40.test(sha ?? '')) return;
     const t = Date.parse(r.body.decided.decided_at);
-    if (!named.has(sha)) named.set(sha, { sha, seq: r.body.seq, first: t, last: -Infinity, public: false });
+    if (!named.has(sha)) named.set(sha, { sha, seq: r.body.seq, first: t, began: -Infinity, public: false });
     const n = named.get(sha);
     if (isPublic) n.public = true;
-    if (isPublic && !r.body.follows) n.last = Math.max(n.last, t);
+    if (isStart && !r.body.follows) n.began = Math.max(n.began, t);
   };
   for (const r of records) {
     const { kind, inputs, results, artifacts } = r.body.decided;
@@ -137,7 +139,7 @@ function namedCommits(records, which) {
       add(inputs?.town_sha, r, kind !== 'mail-crossing');
       add(results?.town_head, r, true);
     } else {
-      add(inputs?.world_from, r, true);
+      add(inputs?.world_from, r, true, true);
       add(results?.world_to, r, true);
     }
     for (const a of artifacts) if (a.repo === which) add(a.commit, r, false);
@@ -155,10 +157,12 @@ function namedCommits(records, which) {
  *                                               (below), otherwise incomplete
  *   a shallow checkout, or a failed read        settles nothing: incomplete
  *
- * It is certain for the town, because the records are read from the same main,
- * and each was added on top of the commits it names. It is certain for World
- * when main holds a commit that a record made at least a day later says was
- * main: a day, because two runs can overlap and name main out of order.
+ * It is certain only in a full checkout, neither shallow nor filtered. There, for
+ * the town, the records are read from the same main, and each was added on top
+ * of the commits it names. For World, main must hold the commit that a later
+ * settlement began from. Later means at least a day after the earlier record: a
+ * settlement's `decided_at` is when it started, and two runs can overlap. The
+ * instants are the records' own, which are signed; a commit's date decides nothing.
  */
 function checkMain({ repo, ref, which, records, maxBuffer }) {
   const failures = [];
@@ -176,8 +180,10 @@ function checkMain({ repo, ref, which, records, maxBuffer }) {
   if (!off.length) return { failures, incomplete };
   const shallow = gitRead(repo, ['rev-parse', '--is-shallow-repository'], maxBuffer);
   const whole = shallow.ok && shallow.out.trim() === 'false';
-  const newestHeld = named.reduce((t, n) => (held.has(n.sha) ? Math.max(t, n.last) : t), -Infinity);
-  const certain = (n) => (which === 'town' ? n.public : n.first + DAY_MS <= newestHeld);
+  const lastBegan = named.reduce((t, n) => (held.has(n.sha) ? Math.max(t, n.began) : t), -Infinity);
+  const config = gitRead(repo, ['config', '--list', '--name-only'], maxBuffer);
+  const full = whole && config.ok && !/^(extensions\.partialclone|remote\..*\.(promisor|partialclonefilter))$/im.test(config.out);
+  const certain = (n) => full && (which === 'town' ? n.public : n.first + DAY_MS <= lastBegan);
   // Two reads for all of them: which are here, and which of those main leads to.
   const types = gitRead(repo, ['cat-file', '--batch-check=%(objecttype)'], maxBuffer, off.map((n) => `${n.sha}\n`).join(''));
   const type = types.ok ? types.out.split('\n') : [];
@@ -199,7 +205,7 @@ function checkMain({ repo, ref, which, records, maxBuffer }) {
     return `record #${xs[0].seq} names ${which === 'town' ? 'town' : 'World'} commit ${xs[0].sha.slice(0, 8)}${more ? ` (and ${more} more named commit${more > 1 ? 's' : ''}, up to record #${xs.at(-1).seq})` : ''}`;
   };
   const option = which === 'town' ? '--at' : '--world-at';
-  if (found.split.length) failures.push(`${name(found.split)}, which is no longer part of ${main}: that main is not the history the records were made from. First make sure it is the town's own main and not a fork's; ${option} names another. If it still fails, tell us`);
+  if (found.split.length) failures.push(`${name(found.split)}, which is no longer part of ${main}: that main is not the history the records were made from. If this copy came from your own fork, that may be why: check against the town's own main with ${option}. If it still fails, tell us`);
   if (found.older.length) incomplete.push(`${name(found.older)}, which is newer than ${main}: your copy is out of date. Update it and check again; if it says the same, tell us`);
   if (found.cut.length) incomplete.push(`${name(found.cut)}, which could not be looked for in ${main}: your copy is shallow, or git could not say whether it is. Fetch its whole history (git fetch --unshallow) and check again`);
   if (found.missing.length) incomplete.push(`${name(found.missing)}, which is not in your copy, so not in ${main}. Update your copy and check again; if it is still missing from an up-to-date copy, tell us`);

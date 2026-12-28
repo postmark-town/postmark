@@ -562,7 +562,7 @@ test('MAIN, WORLD, A COMMIT NOT IN THE COPY: it fails when main holds what a rec
   assert.equal(spawnSync('git', ['-C', copy, 'cat-file', '-e', w.c4]).status !== 0, true, 'the commit is not in the copy');
   const r = verify(town, 'origin/main', { world: copy });
   assert.deepEqual([r.verdict, r.failures.length], ['fail', 1], JSON.stringify(r.failures));
-  assert.match(r.failures[0], new RegExp(`^record #2 names World commit ${w.c3.slice(0, 8)} \\(and 1 more named commit, up to record #2\\), which is no longer part of World's main .*not a fork's; --world-at names another\\. If it still fails, tell us$`));
+  assert.match(r.failures[0], new RegExp(`^record #2 names World commit ${w.c3.slice(0, 8)} \\(and 1 more named commit, up to record #2\\), which is no longer part of World's main .*check against the town's own main with --world-at\\. If it still fails, tell us$`));
 });
 
 test('MAIN, WORLD, A COMMIT NOT IN THE COPY: records made within a day of each other settle nothing', (t) => {
@@ -583,6 +583,20 @@ test('MAIN, AN HONEST OLDER COPY stays incomplete when a record that follows an 
   gitIn(w.world)('branch', 'back-then', w.c1);
   const r = verify(town, 'origin/main', { world: copyOf(town, w.world, 'old.git', '--branch', 'back-then'), worldAt: 'back-then' });
   assert.deepEqual([r.verdict, r.failures], ['incomplete', []]);
+});
+
+test('MAIN, AN HONEST OLDER COPY stays incomplete when two runs overlapped, and the later one began from the older commit', (t) => {
+  let w;
+  const town = chainOf(t, (tw) => {
+    w = scratchWorld(t, tw);
+    return [settled('settlement:A', '2026-11-06T06:00:00.000Z', w.c0, w.c1, w.inventory(w.c0, w.c1)),
+      settled('settlement:B', '2026-11-06T18:00:00.000Z', w.c3, w.c4, w.inventory(w.c3, w.c4)),
+      { ...settled('settlement:C', '2026-11-06T18:20:00.000Z', w.c2, undefined, []), outcome: { status: 'refused', detail: 'invented' }, results: {} }];
+  });
+  gitIn(w.world)('branch', 'back-then', w.c2);
+  const r = verify(town, 'origin/main', { world: copyOf(town, w.world, 'old.git', '--branch', 'back-then'), worldAt: 'back-then' });
+  assert.deepEqual([r.verdict, r.failures], ['incomplete', []]);
+  assert.match(r.incomplete.join('\n'), new RegExp(`record #2 names World commit ${w.c3.slice(0, 8)} .*which is not in your copy`));
 });
 
 test('MAIN, HONEST COPIES: partial, partial and older, one old branch, shallow — none of them fails', (t) => {
@@ -615,7 +629,21 @@ test('MAIN, TOWN, A COMMIT NOT IN THE COPY: a whole copy fails, and a shallow on
   assert.notEqual(spawnSync('git', ['-C', copy, 'cat-file', '-e', first]).status, 0, 'the commit is not in the copy');
   const r = verifyChain({ repo: copy, at: 'another-main', ...key });
   assert.equal(r.verdict, 'fail');
-  assert.match(r.failures.join('\n'), new RegExp(`record #1 names town commit ${first.slice(0, 8)} .*which is no longer part of the town's main .*--at names another`));
+  assert.match(r.failures.join('\n'), new RegExp(`record #1 names town commit ${first.slice(0, 8)} .*which is no longer part of the town's main .*check against the town's own main with --at\\.`));
+});
+
+test('MAIN, A FILTERED COPY: a commit that is not in it is incomplete, never a failure', (t) => {
+  const town = publishedTown(t);
+  const g = gitIn(town.repo);
+  const first = JSON.parse(g('show', `origin/main:${recordPath(1)}`)).body.decided.results.town_head;
+  g('branch', 'another-main', split(town.repo, first, 'WHITE_PAGES/crossing-ledger.md', 'origin/main'));
+  const whole = copyOf(town, town.repo, 'whole.git', '--branch', 'another-main');
+  gitIn(whole)('config', 'uploadpack.allowFilter', 'true');
+  const filtered = copyOf(town, whole, 'filtered.git', '--branch', 'another-main', '--filter=blob:none');
+  assert.notEqual(spawnSync('git', ['-C', filtered, 'cat-file', '-e', first]).status, 0, 'the commit is not in the copy, nor where it came from');
+  const r = verifyChain({ repo: filtered, at: 'another-main', publicKeyPem: town.witnessKey.publicPem });
+  assert.deepEqual([r.verdict, r.failures], ['incomplete', []]);
+  assert.match(r.incomplete.join('\n'), new RegExp(`record #1 names town commit ${first.slice(0, 8)} .*which is not in your copy`));
 });
 
 test('MAIN, A RECORD\'S town_sha: a settlement\'s was the town\'s main, so its absence fails; a ferry\'s own is read before it pushes, so its absence is incomplete', (t) => {

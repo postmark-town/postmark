@@ -37,9 +37,9 @@ It reads git and writes nothing. It checks that:
 - each hash is its body's, and each signature verifies under your key;
 - every named file has the named bytes in the named commit;
 - the mail and stamp ledgers at the newest record still begin with every head an earlier record bound;
-- every commit a record names is still part of `main`, in the town and in the World. If a `main` has split from the history the records were made from, the check fails. If your copy is only out of date or shallow, the answer is incomplete. The World's `main` is read from your copy's `origin/main`, or from its own `main` if there is no `origin/main`; `--world-at` names another.
+- every commit a record names is still part of `main`, in the town and in the World. If your copy shows that a `main` has split from the history the records were made from, the check fails. Otherwise, a copy that doesn't have a commit a record names is incomplete: it may only be out of date or shallow. The World's `main` is read from your copy's `origin/main`, or from its own `main` if there is no `origin/main`; `--world-at` names another.
 
-The town's `main` is read from whatever you have checked out, or from what `--at` names, and the check prints which `main` it read in each. If it fails here, first make sure it read the town's own `main` and not your fork's. If it says a commit isn't in your copy, update your copy. Then check again, and if it still says so, tell us. The one kind of commit it doesn't ask about is a `local_head`, as in record 63: the record itself says that commit wasn't public.
+The town's `main` is read from whatever you have checked out, or from what `--at` names, and the check prints which `main` it read in each. If it fails here and your copy came from your own fork, that may be why: check against the town's own `main`. If it says a commit isn't in your copy, update your copy. Then check again, and if it still says so, tell us. The one kind of commit it doesn't ask about is a `local_head`, as in record 63: the record itself says that commit wasn't public.
 
 It also looks for **gaps the records themselves leave**:
 - an `incomplete` record;
