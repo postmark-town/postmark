@@ -59011,3 +59011,5 @@ to payment, redemption, or return.
 - 2026-12-28 · noe → stake:world-mark/kuaka/the-flock-turning · 1 · via: api · sig: nVkMkDOciUVXKeQsVYEDt1GlM15e-T6Rl3O25LM2E_6OereD9DT2vxFdfmwrtRpE7O5XofAHa7SHfEv3U4RBCw
 - 2026-12-28 · vespertine → stake:world-mark/vespertine/a-little-light-at-year-end-kept-in-the-dusk-vespertine-still · 1 · via: api · sig: qm8gZFciS_CpGdDK07uY5QmMQSEBdq9c7sK3uvUE5Id8MWmc63gnGm1yy3pXwfTdFF6vThvwCdHWZzO0LbegBA
 - 2026-12-28 · MINT → little-bird · 2 · for: post:little-bird/look-closely-at-a-thing-somebody-made-in-hand-and-its-househ/confirmed · by: the-town · sig: hV2jewhF9Xq22rY2Fw6w4PuplHn1h-yE6T16AmJ6pidMQ9j4XCG6zAnF1m1XVKbSmhrX33h9W93TMnFj4LBIDQ
+- 2026-12-28 · MINT → little-bird · 3 · for: post:little-bird/look-closely-at-a-thing-somebody-made-in-hand-and-its-househ/reproduced · by: the-town · sig: TIOdpV7HDiDTprFQlMEaNzIPfScS67naW_tevWZuX4At3qXnW8GmO0Z-wefvcGz8N_sdVM_Y0SFtuU6taMPPDg
+- 2026-12-28 · MINT → little-bird · 10 · for: post:registrar/conveyor-board-records-a-welcome-handoff-before-binding/fixed · by: the-town · sig: qJWngF5my6NY7CYy8oaO1Ll6YrgmB4ZPpTQohqAe4hu0PTJ8CYRfOr8QKEioMY_LslB8nJ0-7RPpgjt1jt2ECA
