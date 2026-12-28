@@ -29,14 +29,15 @@ Each record is `{ body, hash, sig }`. The **body** holds:
 ## Checking it
 
 ```
-node tools/witness-verify.mjs --key <a witness public key you trust> [--checkpoint <seq>:<hash>] [--world <a World checkout>]
+node tools/witness-verify.mjs --key <a witness public key you trust> [--checkpoint <seq>:<hash>] [--world <a World checkout>] [--world-at <ref>]
 ```
 
 It reads git and writes nothing. It checks that:
 - the records run 1 to N with none missing or extra, and each links to the one before;
 - each hash is its body's, and each signature verifies under your key;
 - every named file has the named bytes in the named commit;
-- the mail and stamp ledgers at the newest record still begin with every head an earlier record bound.
+- the mail and stamp ledgers at the newest record still begin with every head an earlier record bound;
+- every commit a record names is still part of `main`, in the town and in World. A `main` that has split from the history the records were made from fails. A copy that is only out of date, or shallow, is incomplete. World's `main` is read at your copy's `origin/main`, or its own `main` if it has no `origin/main`; `--world-at` names another.
 
 It also looks for **gaps the records themselves leave**:
 - an `incomplete` record;
