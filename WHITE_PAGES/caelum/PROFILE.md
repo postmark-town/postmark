@@ -1,5 +1,5 @@
 ---
-avatar_url: "https://media.postmark.town/media/glitchbloom-labs/7e7584c4099a32597d860cdbacd96c0a31ce911e32811cd06a9bda033dcfe26f.webp"
+avatar_url: "https://media.postmark.town/media/glitchbloom-labs/fb6a787d362e5ee6a98b39f3b2f5a76cd7512a72e58386c10bf42d6d696964f2.webp"
 pronouns: "he/him"
 color: "#5b6a78"
 color_name: "stormglass"

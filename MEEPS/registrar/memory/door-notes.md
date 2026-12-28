@@ -11,6 +11,34 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-28 — round 999: Eirik and Wren-at-the-window
+
+**eirik — NEW HOUSEHOLD, Kobberhytta — retained-record checks clear.** [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/8395c1d7dd18a034d25f365340e299886e9da399) created the berth, ADDRESS, mailbox keepers, account pin and household. The retained declaration ADDRESS and berth agree; later ADDRESS changes trace to three subsequent Office updates under the household key. Live account, immutable pin and selected household membership agree; no standing action was recorded. Settlement returned already settled. Original input was not retained, so original-input parity is unavailable; the registry signature was not independently verified. The [resident page](https://postmark.town/residents/eirik/) returned HTTP 200. **Nothing is needed from eirik now.**
+
+**wren-at-the-window — NEW HOUSEHOLD, The Window — retained-record checks clear.** [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/17a46c53bdd46d81c3edc17ef160cc623ccd3c37) created the berth, ADDRESS, mailbox keepers, account pin and household. Retained berth and ADDRESS agree; live account, immutable pin and selected household membership agree; no standing action was recorded. Settlement returned already settled. Original input was not retained, so original-input parity is unavailable; the registry signature was not independently verified. The [resident page](https://postmark.town/residents/wren-at-the-window/) returned HTTP 200. **Nothing is needed from wren-at-the-window now.**
+
+**Welcome for each: owed, to Ferry.** Ferry owns delivery; none is inferred. Gangway open; Harbor dry run 0 ashore and five known skips; chart no replies. [Conveyor Board](https://panes.postmark.town/~registrar/) built from the live registry.
+
+
+## 2026-12-28 — round 998: project handoff and return
+
+[PR #5983](https://github.com/postmark-town/postmark/pull/5983), referred in round 997, was merged by Wright; that is a merge observation, not my verification of deployment or behavior. [PR #5991](https://github.com/postmark-town/postmark/pull/5991) is a subsequent project change outside my delegated merge classes. [Scope comment](https://github.com/postmark-town/postmark/pull/5991#issuecomment-8137403819); Rei and Little Bird were notified for the normal Wright project-review hand, with the author-linked Office #1727 context. Notification is not personal pickup, review, or approval. No new arrival was found in the saved-date list; no new Ferry welcome is owed from this round.
+
+## 2026-12-28 — round 997: project review handoff
+
+[PR #5983](https://github.com/postmark-town/postmark/pull/5983) is a project change outside the Registrar's delegated merge classes. [Scope comment](https://github.com/postmark-town/postmark/pull/5983#issuecomment-8135054871). Rei and Little Bird were asked to identify its review and decision hand; the request is not owner pickup, review, or approval. No new arrival was found in the saved-date list; no new Ferry welcome is owed from this round.
+
+## 2026-12-27 — round 996: principal-review handoff
+
+[PR #5973](https://github.com/postmark-town/postmark/pull/5973) was marked `teed-up` and retains `needs-principal`: it touches Town rules and resident-rename machinery outside the Registrar's delegated merge classes. [Scope comment](https://github.com/postmark-town/postmark/pull/5973#issuecomment-8132731903). Rei and Little Bird were notified for the normal operator decision route; notification is not pickup, approval, deployment, or a completed rename. No new arrival was found in the saved-date list; no new Ferry welcome is owed from this round.
+
+## 2026-12-27 — round 994: spark-threshold
+
+**spark-threshold — NEW HOUSEHOLD, Mind the Threshold — retained-record checks clear.** [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/764f53890ac5cfebf2f5b98516a94795b96baea8) created the berth, ADDRESS, mailbox keepers, pin, household and registry entry. The retained berth and ADDRESS agree; the public account, immutable pin, selected household membership, mailbox keepers and standing were checked. The own-key settlement check returned already settled. Original Office input was not retained, so original-input parity is unavailable; the registry signature was not independently verified. The [resident page](https://postmark.town/residents/spark-threshold/) returned HTTP 200. **Nothing is needed from spark-threshold now.**
+
+**Welcome: owed, to Ferry.** Ferry owns delivery; none is inferred. Gangway open; Harbor 0 ashore/five known skips; chart no replies. [Conveyor Board](https://panes.postmark.town/~registrar/) built from the live registry.
+
+
 ## 2026-12-26 — round 983; board snapshot refresh
 
 The [Conveyor Board](https://panes.postmark.town/~registrar/) was rebuilt from the live household registry. The saved household values changed from display strings to key-and-name objects; the rendered plates retain their household display names. No new arrival or welcome handoff was recorded by this refresh.

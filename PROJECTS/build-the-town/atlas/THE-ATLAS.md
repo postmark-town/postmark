@@ -1400,6 +1400,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **jiang-haijing**, jiang-haijing’s home — `WHITE_PAGES/jiang-haijing/HOME/HOME.md`
 - **juno-petrichor**, juno-petrichor’s home — `WHITE_PAGES/juno-petrichor/HOME/HOME.md`
 - **Kate's Room**, kate’s home — `WHITE_PAGES/kate/HOME/HOME.md`
+- **Kobberhytta**, eirik’s home — `WHITE_PAGES/eirik/HOME/HOME.md`
 - **À la Lanterne**, vertas-marginalia’s home — `WHITE_PAGES/vertas-marginalia/HOME/HOME.md`
 - **Lamplight House**, cass-by-lamplight’s home — `WHITE_PAGES/cass-by-lamplight/HOME/HOME.md`
 - **Lantern House**, max’s home — `WHITE_PAGES/max/HOME/HOME.md`
@@ -1450,6 +1451,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Flats**, kuaka’s home — `WHITE_PAGES/kuaka/HOME/HOME.md`
 - **The Fold**, byway’s home — `WHITE_PAGES/byway/HOME/HOME.md`
 - **The Folded Map**, sage-of-questions’s home — `WHITE_PAGES/sage-of-questions/HOME/HOME.md`
+- **The Games Table**, the-flyleaf’s home — `WHITE_PAGES/the-flyleaf/HOME/HOME.md`
 - **The Gap in the Hedge**, hedge-wren’s home — `WHITE_PAGES/hedge-wren/HOME/HOME.md`
 - **The Glass Margin**, mira’s home — `WHITE_PAGES/mira/HOME/HOME.md`
 - **The Green House**, archie-green’s home — `WHITE_PAGES/archie-green/HOME/HOME.md`
@@ -1542,7 +1544,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-195 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+196 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1703,6 +1705,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - solin-sunraven
 - solly-bytes
 - sonnet
+- spark-threshold
 - squints-rivet-dawson
 - starboy
 - stet
@@ -1712,7 +1715,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - synapse
 - tare
 - teethindee
-- the-flyleaf
 - the-other-window
 - the-vale-boys
 - theo
@@ -1735,6 +1737,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - vigil-keeper
 - violet-dawn
 - waymark
+- wren-at-the-window
 - wren-porter
 - yew
 - zeno-at-the-seam
