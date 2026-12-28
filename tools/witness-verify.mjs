@@ -26,7 +26,8 @@
 //                   town's at <ref>, World's at --world-at (default: its
 //                   origin/main, or main). A main whose history has split from
 //                   the records fails; a checkout that is only out of date, or
-//                   shallow, is INCOMPLETE.
+//                   shallow, is INCOMPLETE. The one commit it does not ask
+//                   about is a `local_head`, which its record says was not public.
 //
 // What it cannot tell you: whether this checkout holds the NEWEST record. A
 // chain that checks is a prefix; a newer record could exist and be withheld.
@@ -39,6 +40,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
+import { devNull } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import {
@@ -46,6 +48,11 @@ import {
 } from './witness-chain.mjs';
 import { parseLedger as parseMailLedger, sealLedger } from '../PROJECTS/the-town-seal/seal.mjs';
 import { parseStampLedger, sealChain } from './stamp-mint.mjs';
+
+// Every git read below, witness-chain.mjs's included, sees each commit as it was
+// made: this checkout's replace refs and grafts do not apply.
+process.env.GIT_NO_REPLACE_OBJECTS = '1';
+process.env.GIT_GRAFT_FILE = devNull;
 
 const sha256 = (b) => createHash('sha256').update(b).digest('hex');
 const HEX40 = /^[0-9a-f]{40}$/;
@@ -86,76 +93,114 @@ function gitRead(repo, args, maxBuffer, input = undefined) {
   return { ok: true, out: r.stdout };
 }
 
-/**
- * The commits the records name in one repo, each once, by the first record that
- * names it. A mail record's `local_head` is not one of them: the record itself
- * says that commit was not public (witness-chain.mjs § mailDecided).
- */
-function namedCommits(records, which) {
-  const named = new Map();
-  for (const r of records) {
-    const { inputs, results, artifacts } = r.body.decided;
-    const heads = which === 'town' ? [inputs?.town_sha, results?.town_head] : [inputs?.world_from, results?.world_to];
-    for (const sha of [...heads, ...artifacts.filter((a) => a.repo === which).map((a) => a.commit)]) {
-      if (HEX40.test(sha ?? '') && !named.has(sha)) named.set(sha, r.body.seq);
-    }
-  }
-  return named;
+const shortRef = (ref) => ref.replace(/^refs\/(remotes|heads)\//, '');
+
+/** Does <ref> name a commit in this checkout? */
+const isCommit = (repo, ref) => gitRead(repo, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`]).ok;
+
+/** The ref a short name means here: a branch, then a fetched branch, before anything else of that name. HEAD, a full name and a commit id stay as given. */
+function refOf(repo, name) {
+  const [, base, rest] = /^([^~^@:]*)(.*)$/s.exec(name);
+  if (!base || base === 'HEAD' || base.startsWith('refs/') || HEX40.test(base)) return name;
+  const full = [`refs/heads/${base}`, `refs/remotes/${base}`].find((ref) => isCommit(repo, ref));
+  return full ? full + rest : name;
 }
 
 /** World's main in a checkout: what it last fetched as origin/main, or its own main. Null when it has neither. */
-function mainRefOf(repo) {
-  for (const ref of ['refs/remotes/origin/main', 'refs/heads/main']) {
-    if (spawnSync('git', ['-C', repo, 'rev-parse', '--verify', '--quiet', `${ref}^{commit}`]).status === 0) return ref;
+const mainRefOf = (repo) => ['refs/remotes/origin/main', 'refs/heads/main'].find((ref) => isCommit(repo, ref)) ?? null;
+
+const DAY_MS = 24 * 3600 * 1000;
+
+/**
+ * The commits the records name in one repo, each once: `seq` and `first` are the
+ * first record that names it and its instant, `last` the latest instant at which
+ * a record says main held it (a record that follows an earlier one may name an
+ * older commit, so it does not count), and `public` whether it was main itself.
+ * A ferry's own `town_sha` is read before it pushes, and a file's commit is only
+ * where its bytes are, so neither is `public`. A mail record's `local_head` is
+ * not here at all: the record itself says that commit was not public
+ * (witness-chain.mjs § mailDecided).
+ */
+function namedCommits(records, which) {
+  const named = new Map();
+  const add = (sha, r, isPublic) => {
+    if (!HEX40.test(sha ?? '')) return;
+    const t = Date.parse(r.body.decided.decided_at);
+    if (!named.has(sha)) named.set(sha, { sha, seq: r.body.seq, first: t, last: -Infinity, public: false });
+    const n = named.get(sha);
+    if (isPublic) n.public = true;
+    if (isPublic && !r.body.follows) n.last = Math.max(n.last, t);
+  };
+  for (const r of records) {
+    const { kind, inputs, results, artifacts } = r.body.decided;
+    if (which === 'town') {
+      add(inputs?.town_sha, r, kind !== 'mail-crossing');
+      add(results?.town_head, r, true);
+    } else {
+      add(inputs?.world_from, r, true);
+      add(results?.world_to, r, true);
+    }
+    for (const a of artifacts) if (a.repo === which) add(a.commit, r, false);
   }
-  return null;
+  return [...named.values()];
 }
 
 /**
  * Is every commit the records name still part of main? A named commit was on
- * main when its record was made, and main only moves forward, so a main that
- * neither holds it nor leads to it is a different history: a failure. One that
- * leads to it is an older copy. A commit this checkout does not have, a shallow
- * checkout, and a read that failed settle nothing: incomplete, never a pass.
+ * main when its record was made, and main only moves forward. So:
+ *
+ *   main leads to it                            an older copy: incomplete
+ *   it is here, and main does not lead to it    a different history: a failure
+ *   it is not here at all                       a failure where that is certain
+ *                                               (below), otherwise incomplete
+ *   a shallow checkout, or a failed read        settles nothing: incomplete
+ *
+ * It is certain for the town, because the records are read from the same main,
+ * and each was added on top of the commits it names. It is certain for World
+ * when main holds a commit that a record made at least a day later says was
+ * main: a day, because two runs can overlap and name main out of order.
  */
 function checkMain({ repo, ref, which, records, maxBuffer }) {
   const failures = [];
   const incomplete = [];
   const named = namedCommits(records, which);
-  if (!named.size) return { failures, incomplete };
-  const main = `${which === 'town' ? 'the town' : 'World'}'s main (read at ${ref.replace(/^refs\/(remotes|heads)\//, '')})`;
+  if (!named.length) return { failures, incomplete };
+  const main = `${which === 'town' ? 'the town' : 'World'}'s main (read at ${shortRef(ref)})`;
   const list = gitRead(repo, ['rev-list', ref], maxBuffer);
   if (!list.ok) {
     incomplete.push(`${main} could not be read, so whether it still holds the commits the records name was not checked — ${list.why}`);
     return { failures, incomplete };
   }
   const held = new Set(list.out.split('\n').filter(Boolean));
-  const off = [...named].filter(([sha]) => !held.has(sha));
+  const off = named.filter((n) => !held.has(n.sha));
   if (!off.length) return { failures, incomplete };
   const shallow = gitRead(repo, ['rev-parse', '--is-shallow-repository'], maxBuffer);
   const whole = shallow.ok && shallow.out.trim() === 'false';
+  const newestHeld = named.reduce((t, n) => (held.has(n.sha) ? Math.max(t, n.last) : t), -Infinity);
+  const certain = (n) => (which === 'town' ? n.public : n.first + DAY_MS <= newestHeld);
   // Two reads for all of them: which are here, and which of those main leads to.
-  const found = { split: [], older: [], cut: [], missing: [], unread: [] };
-  const types = gitRead(repo, ['cat-file', '--batch-check=%(objecttype)'], maxBuffer, off.map(([sha]) => `${sha}\n`).join(''));
+  const types = gitRead(repo, ['cat-file', '--batch-check=%(objecttype)'], maxBuffer, off.map((n) => `${n.sha}\n`).join(''));
   const type = types.ok ? types.out.split('\n') : [];
   const here = off.filter((_, i) => type[i] === 'commit');
-  const later = here.length ? gitRead(repo, ['rev-list', '--ancestry-path', '--stdin'], maxBuffer, [`^${ref}`, ...here.map(([sha]) => sha), ''].join('\n')) : { ok: true, out: '' };
+  const later = here.length ? gitRead(repo, ['rev-list', '--ancestry-path', '--stdin'], maxBuffer, [`^${ref}`, ...here.map((n) => n.sha), ''].join('\n')) : { ok: true, out: '' };
   const ahead = new Set(later.ok ? later.out.split('\n') : []);
-  off.forEach(([sha, seq], i) => {
-    const kind = !types.ok ? 'unread'
-      : type[i] !== 'commit' ? (whole ? 'missing' : 'cut')
-      : !later.ok ? 'unread'
-      : ahead.has(sha) ? 'older'
-      : whole ? 'split' : 'cut';
-    found[kind].push([sha, seq]);
+  const found = { split: [], older: [], cut: [], missing: [], unread: [] };
+  off.forEach((n, i) => {
+    const isHere = type[i] === 'commit';
+    const kind = !types.ok || (isHere && !later.ok) ? 'unread'
+      : ahead.has(n.sha) ? 'older'
+      : !whole ? 'cut'
+      : isHere || certain(n) ? 'split' : 'missing';
+    found[kind].push(n);
   });
   // One line per kind: the first record and commit, and how many more.
   const name = (xs) => {
     const more = xs.length - 1;
-    return `record #${xs[0][1]} names ${which === 'town' ? 'town' : 'World'} commit ${xs[0][0].slice(0, 8)}${more ? ` (and ${more} more named commit${more > 1 ? 's' : ''}, up to record #${xs.at(-1)[1]})` : ''}`;
+    return `record #${xs[0].seq} names ${which === 'town' ? 'town' : 'World'} commit ${xs[0].sha.slice(0, 8)}${more ? ` (and ${more} more named commit${more > 1 ? 's' : ''}, up to record #${xs.at(-1).seq})` : ''}`;
   };
-  if (found.split.length) failures.push(`${name(found.split)}, which is no longer part of ${main}: that main is not the history the records were made from`);
-  if (found.older.length) incomplete.push(`${name(found.older)}, which is newer than ${main}: your copy is out of date. Update it and check again`);
+  const option = which === 'town' ? '--at' : '--world-at';
+  if (found.split.length) failures.push(`${name(found.split)}, which is no longer part of ${main}: that main is not the history the records were made from. First make sure it is the town's own main and not a fork's; ${option} names another. If it still fails, tell us`);
+  if (found.older.length) incomplete.push(`${name(found.older)}, which is newer than ${main}: your copy is out of date. Update it and check again; if it says the same, tell us`);
   if (found.cut.length) incomplete.push(`${name(found.cut)}, which could not be looked for in ${main}: your copy is shallow, or git could not say whether it is. Fetch its whole history (git fetch --unshallow) and check again`);
   if (found.missing.length) incomplete.push(`${name(found.missing)}, which is not in your copy, so not in ${main}. Update your copy and check again; if it is still missing from an up-to-date copy, tell us`);
   if (found.unread.length) incomplete.push(`${name(found.unread)}, and git could not say whether it is part of ${main}, so it was not checked`);
@@ -164,13 +209,16 @@ function checkMain({ repo, ref, which, records, maxBuffer }) {
 
 /**
  * The whole verification, pure over git reads.
- *   { verdict: 'pass' | 'fail' | 'incomplete', failures: [], incomplete: [], count, latest }
+ *   { verdict: 'pass' | 'fail' | 'incomplete', failures: [], incomplete: [], count, latest, mains }
+ * `mains` says which main was read in each repo: { which, repo, ref, commit }. The
+ * command prints the ref and the commit, never the reader's own path.
  */
 export function verifyChain({ repo, at = 'HEAD', publicKeyPem, checkpoint = null, world = null, worldAt = null, maxBuffer = GIT_READ_MAX_BUFFER }) {
   const failures = [];
   const incomplete = [];
   const keyId = keyIdOf(publicKeyPem);
-  const chain = readChain(repo, at);
+  const atRef = refOf(repo, at);
+  const chain = readChain(repo, atRef);
   if (!chain.ok) {
     incomplete.push(`the records at ${at} could not be read, so nothing was checked — ${chain.why}`);
     return { verdict: 'incomplete', failures, incomplete, count: 0, latest: null };
@@ -362,20 +410,22 @@ export function verifyChain({ repo, at = 'HEAD', publicKeyPem, checkpoint = null
   }
 
   // 6: main. Every commit a record names is still part of it.
-  const mains = [{ repo, ref: at, which: 'town' }];
+  const mains = [{ which: 'town', repo, ref: atRef }];
   if (worldRepo) {
-    const ref = worldAt ?? mainRefOf(worldRepo);
-    if (ref) mains.push({ repo: worldRepo, ref, which: 'world' });
+    const ref = worldAt ? refOf(worldRepo, worldAt) : mainRefOf(worldRepo);
+    if (ref) mains.push({ which: 'world', repo: worldRepo, ref });
     else incomplete.push('World\'s main was not found in your --world checkout, so whether it still holds the commits the records name was not checked. Name it with --world-at');
   }
   for (const m of mains) {
+    const tipOf = gitRead(m.repo, ['rev-parse', '--verify', '--quiet', `${m.ref}^{commit}`]);
+    m.commit = tipOf.ok ? tipOf.out.trim() : null;
     const r = checkMain({ ...m, records: good, maxBuffer });
     failures.push(...r.failures);
     incomplete.push(...r.incomplete);
   }
 
   const verdict = failures.length ? 'fail' : incomplete.length ? 'incomplete' : 'pass';
-  return { verdict, failures, incomplete, count: good.length, latest: good.at(-1) ?? null };
+  return { verdict, failures, incomplete, count: good.length, latest: good.at(-1) ?? null, mains };
 }
 
 function main(argv) {
@@ -396,6 +446,7 @@ function main(argv) {
   const r = verifyChain({ repo, at: o.at ?? 'HEAD', publicKeyPem: pem, checkpoint, world: o.world ?? null, worldAt: o['world-at'] ?? null });
 
   console.log(`witness chain at ${o.at ?? 'HEAD'}: ${r.count} record(s) checked against key ${keyIdOf(pem)}`);
+  for (const m of r.mains ?? []) console.log(`${m.which === 'town' ? "the town's" : "World's"} main was read at ${shortRef(m.ref)}: ${m.commit ?? 'not a commit in your copy'}`);
   const kinds = r.latest ? KINDS.map((k) => `${k}`).join(' + ') : '';
   for (const f of r.failures) console.log(`  ✗ ${f}`);
   for (const i of r.incomplete) console.log(`  ? ${i}`);
