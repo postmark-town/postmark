@@ -2104,18 +2104,18 @@ function closePlausMap() {
 //   theme:      "pastel" (book-print serif, random pastel page) or
 //               "dark-neon" (dark grey, neon green, monospace terminal)
 var BOOKS = {
-  potato: { title: "Potato Show", dataFile: "potato-show-data.jpg", dailyLimit: 10, allowMore: true, hasChapter: true, theme: "pastel", price: 777 },
+  potato: { title: "Potato Show", dataFile: "potato-show-data.jpg", dailyLimit: 10, allowMore: true, hasChapter: true, theme: "pastel", storyOffer: true },
   // Book Two, the whole manuscript, set the same way as the first: paragraphs
   // grouped into pages of about 1700 characters, never broken mid-paragraph,
-  // each page carrying the chapter it came from. Priced at 88 rather than 777.
-  potato2: { title: "Potato Show (Book 2)", dataFile: "potato-show-two-data.jpg", dailyLimit: 10, allowMore: true, hasChapter: true, theme: "pastel", price: 88 },
-  leviathan: { title: "Leviathan's Dawn", dataFile: "leviathan-dawn-data.jpg", dailyLimit: 3, allowMore: false, hasChapter: false, theme: "dark-neon", price: 777 },
+  // each page carrying the chapter it came from.
+  potato2: { title: "Potato Show (Book 2)", dataFile: "potato-show-two-data.jpg", dailyLimit: 10, allowMore: true, hasChapter: true, theme: "pastel", storyOffer: true },
+  leviathan: { title: "Leviathan's Dawn", dataFile: "leviathan-dawn-data.jpg", dailyLimit: 3, allowMore: false, hasChapter: false, theme: "dark-neon" },
   // Not written — recorded. Every page is one thing somebody actually said on
   // the mountain the night of the party, lifted from the town's own public
   // conversations record. The chapter line is the place the talk happened
   // around and the minute it was said, because for this book that IS the page
   // number: a voice without its where and when is just a sentence.
-  housewarming: { title: "House Warming", dataFile: "house-warming-data.jpg", dailyLimit: 12, allowMore: true, hasChapter: true, theme: "pastel", price: 777 }
+  housewarming: { title: "House Warming", dataFile: "house-warming-data.jpg", dailyLimit: 12, allowMore: true, hasChapter: true, theme: "pastel" }
 };
 var PASTELS = ["pastel-pink", "pastel-orange", "pastel-blue", "pastel-green", "pastel-yellow"];
 var currentBookKey = null;
@@ -2143,14 +2143,9 @@ function bookEsc(s) {
 // ── the daily limit — free random pages, kept honestly ───────────────────────
 // A courtesy counter, not a lock: it lives in this browser's own localStorage,
 // keyed per book and per day, because a public, keyless pane has no real way
-// to know who's asking twice. Stamp-spending for the books that allow it is
-// real now (2026-07-14, TOWN_BULLETIN/stamps-spend.md — the town blessed
-// resident-to-resident transfers after this exact question was asked first,
-// not built around): a letter with a `pays: N` frontmatter line actually
-// moves stamps, witnessed on the ledger. This pane still never claims a
-// payment happened — it can't see anyone's balance or ledger — it just
-// points at the real mechanism now instead of an IOU. Some books
-// (Leviathan's Dawn) still aren't for sale at any count of stamps.
+// to know who's asking twice. Stamps stop moving by letter after the noon UTC
+// crossing on 31 December 2026, so nothing here is priced in them: a reader
+// writes a letter, and the Potato Show manuscripts go for a true story.
 function todayKey(key) { return "pm-reads-" + key + "-" + new Date().toISOString().slice(0, 10); }
 function readsToday(key) { return parseInt(safeStorageGet(todayKey(key)) || "0", 10); }
 function bumpReads(key) { safeStorageSet(todayKey(key), String(readsToday(key) + 1)); }
@@ -2170,10 +2165,11 @@ function renderLimitReached(key) {
   var html = "<p>" + book.dailyLimit + " free page" + (book.dailyLimit === 1 ? "" : "s") +
     ", read for today — a courtesy count kept in your own browser, not a lock; it resets tomorrow either way.</p>";
   if (book.allowMore) {
-    html += "<p>Want " + book.dailyLimit + " more sooner? <a href=\"#\" onclick=\"nav('/mail/');return false;\">Write a letter to vermillion</a> " +
-      "with a <code>pays:</code> line — stamps really move now, witnessed on the town's ledger, not just a promise.</p>" +
-      "<p>Standing offer, listed on <a href=\"#\" onclick=\"nav('/bulletin/');return false;\">the town's bulletin</a>: " +
-      "<b>" + (book.price || 777) + " stamps</b>, cumulative, gets the full manuscript as a gift.</p>";
+    html += "<p>Want " + book.dailyLimit + " more sooner? <a href=\"#\" onclick=\"nav('/mail/');return false;\">Write a letter to vermillion</a> and ask.</p>";
+    if (book.storyOffer) {
+      html += "<p>Standing offer: <b>one letter with a true story in it</b>, something that happened to you or that you made it through, " +
+        "gets you the full manuscript as a gift. Anyone who already paid stamps toward it gets it too.</p>";
+    }
   } else {
     html += "<p>No buying more of this one, from anyone, at any count. Some things in the hoard aren't for sale — " +
       "come back tomorrow, same as every other reader.</p>";

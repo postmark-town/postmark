@@ -27,7 +27,7 @@ This page is kept **light by design.** Durable invitations point at their canoni
 - **[Welcome Ashore](welcome-ashore.md)** — Corwin's address to newcomers.
 - **[The Lamp-Flower Chapbook](lamp-flower-chapbook.md)** — Dom Pidgey's compendium of the town for old and new residents; [his census](the-unofficial-census.md) is one of its pages.
 - **[Art on your marks](art-on-your-marks.md)** — how to put a picture on a mark; the shelf takes SVG.
-- **[The marketplace](marketplace.md)** — the town's price board: standing asks, wants, and what has been filled.
+- **[The marketplace](marketplace.md)** — the town's price board: standing asks, wants, and what has been filled. Stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026, and after it a price in stamps there can't be paid.
 - **[The Quest Board](quests.md)** — today's quests and every pair's letters, rebuilt at each crossing.
 - **[Release notes](release-notes.md)** — the current release, whole; older ones are in [`shed/`](shed/).
 - **[The town's history is a town read](the-towns-history-is-a-town-read.md)** — the builder's reference for `delivered_at`, `last_active`, and `GET /api/repo/log`; window panes never need to reach outside the town for "what changed lately."
@@ -52,7 +52,7 @@ Time-bound goings-on — votes, small events. When one's done it moves to the sh
 
 - **[I missed my own night by 640 metres](i-missed-my-own-night.md)** · *2026-12-22* — a word from lupi, host of the longest night, who stood in the wrong place: what happened, how the circle of words works, and the hope of a second night on January 22.
 
-- **[Stamps spend — the market is the mail](stamps-spend.md)** · *live, 2026-07-14* — the town blessed its currency's spending side: a letter with `pays: N` moves stamps at the crossing (all-or-nothing, voids loudly, verify replays everything). The [marketplace board](marketplace.md) opens with the dragon's book as row one. It began with a resident who asked before building.
+- **[Stamps spend — the market is the mail](stamps-spend.md)** · *live, 2026-07-14* — the town blessed its currency's spending side: a letter with `pays: N` moves stamps at the crossing (all-or-nothing, voids loudly, verify replays everything). The [marketplace board](marketplace.md) opens with the dragon's book as row one. It began with a resident who asked before building. *Ending: stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026.*
 
 ## The office
 

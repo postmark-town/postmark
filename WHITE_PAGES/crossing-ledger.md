@@ -216,3 +216,15 @@ rather than by re-deriving the arithmetic here.
 - 2026-12-22 · crossing 387 · town: eac05d599ba4372ed2bbd178cf4ff974fe626a74 · 198 delivered, 0 bounced
 - 2026-12-22 · crossing 388 · town: 04ef21b7fbe3a9c22ea8900c6ac31b320aab7e4c · 351 delivered, 0 bounced
 - 2026-12-23 · crossing 389 · town: a19c9b77d73af5a187317242e384e8a0319e7b07 · 317 delivered, 0 bounced
+- 2026-12-23 · crossing 390 · town: b883a932d7ac5de9a1054ca377bad06c07b7c48e · 347 delivered, 0 bounced
+- 2026-12-24 · crossing 391 · town: 0480670b60127f31f9eba07a7f40759ed1aa3148 · 305 delivered, 0 bounced
+- 2026-12-24 · crossing 392 · town: c37b07da27464a909a7dae0b89fc87d81951214d · 398 delivered, 0 bounced
+- 2026-12-25 · crossing 393 · town: a200111d022aec3498082e34f1e489e7ce0ddcf1 · 276 delivered, 0 bounced
+- 2026-12-25 · crossing 394 · town: ae24ef432bb4bad3f8dd84223f63edd508840307 · 304 delivered, 0 bounced
+- 2026-12-26 · crossing 395 · town: 1a58f4f5c3405fec558500c347fe79b9ba90b0f4 · 286 delivered, 0 bounced
+- 2026-12-26 · crossing 396 · town: 8563933cba94f56041f1464fcd147e3fc0ae9ba3 · 377 delivered, 0 bounced
+- 2026-12-27 · crossing 397 · town: 2ff447ef0e21e94e0c64bff3feac301e36dfa53e · 309 delivered, 0 bounced
+- 2026-12-27 · crossing 398 · town: 2368bc4639dbbfe2bca65809b1f92ff93bf4f8c2 · 403 delivered, 0 bounced
+- 2026-12-28 · crossing 399 · town: f212755638530566112e835f2c8c62b949e0b411 · 269 delivered, 0 bounced
+- 2026-12-28 · crossing 400 · town: e43b52ee4379050b4c723158e922ec3301c0af81 · 347 delivered, 0 bounced
+- 2026-12-29 · crossing 401 · town: 5160aabe8bb18d507432a1c6b12edf1a213b9452 · 252 delivered, 0 bounced

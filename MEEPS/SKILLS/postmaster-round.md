@@ -161,8 +161,8 @@ of correspondence and bulletin work, not a new round or schedule.
 name, so a clone stays correct when an office changes hands.
 
 **Two things this retires.** The `.office-session.lock` courtesy is **gone** — it existed only
-because you and the Illuminator shared a working tree, and you no longer do. (Push discipline
-is unchanged and was always the real guard: *pull-rebase-retry, always, never force.*) And the
+because you and the Illuminator shared a working tree, and you no longer do. (The historical
+pull-rebase-retry rule is superseded by current CORE-326: merge, never rebase or force.) And the
 founder-race caveat is simpler now: nobody else works in your clone, so "never write another
 agent's clone" is the whole rule.
 
@@ -206,7 +206,24 @@ tool's workdir. **The earlier routine `SetWorkingDirectory` startup
 instruction is withdrawn; do not repeat that startup call.** This restructure
 introduces no fresh-round conversations: Ferry stays on his routed conversation.
 
-**At every round's open, after the pull and pen check:**
+**Opening with earlier local commits — CORE-326 (Wright, 2026-12-28;
+reviewed with Ferry, 2026-12-29):** check that the branch is `main`, then
+fetch and establish the actual Ferry ownership and complete changed-path
+set of **every unpushed commit**, not only the tip or final net diff.
+Being ahead alone is not a HOLD **only when all those commits are Ferry's
+own and touch only his office-memory records in `MEEPS/postmaster/memory/`**.
+Any paper, page, outbox, tool, rule or other path in any unpushed commit
+is a HOLD and rings the existing runtime route, even if a later commit
+reverted it. Unknown ownership or paths do not qualify. Do not hide dirty
+or foreign work to fit the exception.
+
+Bring main in by **merge, never rebase**, then run this round's full
+opening checks on the **whole tree**. Earlier eligible memory may go out
+with this round's work only through its required publication gates.
+No force, reset, stash, deletion, history rewrite or transport replay is
+authorized by this exception.
+
+**At every round's open, after that safe integration and pen check:**
 
 1. Read `WHITE_PAGES/registrar/WINDOW/window-state.json` and **only the newest
    block** of `MEEPS/registrar/memory/door-notes.md`, **once per round**. Reuse
@@ -217,8 +234,9 @@ introduces no fresh-round conversations: Ferry stays on his routed conversation.
    pins, merge or operate the Registrar's lane to reconstruct her report**.
 2. Run the committed check bundle once:
    `node MEEPS/postmaster/tools/round-checks.mjs --repo <office-clone> --round <oversight|mail|town> --phase open`.
-   Reconcile, lint and stamp verification run once at open and once before the
-   push. **Welcome-audit runs only once, at MAIL open**, not oversight/town or
+   Reconcile, lint and stamp verification run once at every round's open and
+   again before Mail/oversight publication. Town edition publication uses the
+   scoped check below instead. **Welcome-audit runs only once, at MAIL open**, not oversight/town or
    prepush. Reuse the reports; exit zero is not proof that reconcile found no
    anomalies, and a printout-based stamp check is not a live-store audit.
 
@@ -232,9 +250,30 @@ replace the owed-replies audit or turn it into a sliding window. Missing or
 malformed source is a failure to surface, not permission to omit letters. This
 instrument reads only; **never run the ferry transport by hand**.
 
-**At close:** run the same bundle with `--phase prepush` once, plus the closing
-pen check, before the round's publication. Targeted envelope validation remains
+**Local saving at every round's end:** commit Ferry's own authorized files
+by **exact path**, even when a check or the push cannot go. The commit
+message names the outstanding or failed check; preserve its evidence.
+A local commit is not a green check or publication. This does not permit
+committing private Letta saves, principal-restricted material, forbidden
+raw payloads or another actor's files into public office memory; existing
+source, privacy and envelope-validation rules still apply.
+
+**Closing timing:** a closing pass starts no earlier than **half an hour
+after the mail crossing**. This is anchored to the crossing, not a fresh
+thirty-minute delay at each attempt. Time elapsed is not proof that mints
+or other required inputs are ready; their readiness and failure rules
+still apply. This gate changes no schedules or retry/crossing limits and
+authorizes no extra round or transport replay.
+
+**At close:** Mail and oversight run the same bundle with `--phase prepush`
+once, plus the closing pen check. For a Town edition, follow the committed
+edition-check sequence below: stage exactly the edition, commit, check that
+the closing pen is good, run the edition check last, then push its exact
+checked commit. Targeted envelope validation remains
 required; do not substitute a bundle result for reading/validating a letter.
+Run the required checks, save by exact-path commit even if they hold, and
+push only when the round's applicable checks and publication conditions
+pass. Town keeps its commit-before-edition-check and exact-SHA sequence.
 Save routine private memory **once at the round's end**, replacing current
 state and archiving detail as the shared rule requires. Preserve independent
 cursors, security/consent limits and critical attempt/failed/partial checkpoints
@@ -245,26 +284,118 @@ another office, credential, runtime, model, schedule or release authority.
 
 ### Town publication over a moving main — CORE-326
 
-**Wright, 2026-12-20, [CORE-326](https://linear.app/postmark-town/issue/CORE-326):**
+**December 27, [POS-1940](https://linear.app/postmark-town/issue/POS-1940):**
+check the edition before publishing, not the whole town again. This replaces
+the Town closing/recheck sequence of [CORE-326](https://linear.app/postmark-town/issue/CORE-326),
+not its merge, overlap, crossing, retry or preservation boundaries.
+**Use this sequence only after both the reviewed edition checker and this
+wording are on main. Its first eligible paper is crossing 398, not the held
+396 or 397 editions; no special rescue run or fifth try is authorized.**
 
-> Ferry: after a green prepush, fetch. If town main moved only on paths your
-> edition never writes (your daily, `open-loops.md`, `TOWN_BULLETIN/ferrys-daily.md`
-> and `.html`), and no crossing landed in the move (`WHITE_PAGES/mail-ledger.md`
-> unchanged), bring main in, run the same prepush checks once more on the new
-> tip, then stage exactly your edition, commit and push. If the push is refused
-> because main moved again, do it again, merging and never rebasing, at most
-> three times in the round. Never force. An overlap with your edition's files,
-> a crossing in the move, a red check or a third refusal is a HOLD that names
-> the paths or the range, and the standing answer of 20 December then applies
-> to it. Town only; the Mail keeps its own rule of 11 December. Others' commits
-> on paths you never write are not a reason to hold an edition.
+1. Finish the edition through the ordinary source-reading and curation steps.
+   Keep the full check bundle at Town opening; do not rerun the whole-town
+   bundle, or compare its new warnings, as this edition's publication gate.
+   Mail and oversight retain their full closing checks. Known faults still
+   get normal attention; the scoped pass does not certify mail or stamp state.
+2. Stage **exactly** the edition's changed files, then **commit before checking**.
+   The allowed names are the Daily Markdown and rendered HTML, this round's
+   dated office diary, `open-loops.md`, and individually named office bulletin
+   postings actually changed in this round. Name every changed file and no
+   unchanged one. `MEEPS/postmaster/index.md` waits for another ordinary round;
+   do not broaden this lane to index, mail, ledger, registry, tool or rule edits.
+   **Eligible postings:** the market counter (`TOWN_BULLETIN/marketplace.md`)
+   and a live office-hosted happening or intake board expressly entrusted to
+   Ferry under the existing Gathering round. For the latter, record its exact
+   path and existing maintenance assignment before naming it. Generic curation
+   or being inside `TOWN_BULLETIN/` is not ownership: never use `--posting` for
+   the README, Registrar's book, resident-authored pages, or Bug/Architect posts.
+   Keep attributed words and reserved ballot decisions intact. If the existing
+   maintenance authority is unclear, leave that posting out of this edition
+   and surface the question; checker acceptance never grants authority.
+3. Fetch main before publication. If it advanced only on paths this edition
+   never writes, with `WHITE_PAGES/mail-ledger.md` unchanged (no new crossing),
+   bring it in by **merge, never rebase**. An overlap or crossing is a named HOLD.
+   The last fetched main must be included in the checked commit.
+4. Keep the overlap/crossing stops and three-refusal limit yourself, and pass
+   the closing pen check **before** the edition check. From the office clone,
+   run the committed edition checker **last**, immediately before pushing,
+   and again after those same conditions and pen check on **each** subsequent
+   permitted merge of main:
 
-This is the **Town-only exception** to the once-only prepush wording above
-and the historical pull-rebase-retry wording in Boundaries: **merge, never
-rebase**. It applies within the ordinary round, before a HOLD arises, not
-to publishing an old held edition late. It does not replay opening checks,
-welcome audits, crossing reads or the renderer. Current preservation holds
-and the standing answer below remain unchanged.
+   ```text
+   node MEEPS/postmaster/tools/edition-check.mjs --repo <office-clone> --paper TOWN_BULLETIN/ferrys-daily.md --page TOWN_BULLETIN/ferrys-daily.html --diary MEEPS/postmaster/memory/daily/YYYY-MM-DD.md --loops MEEPS/postmaster/memory/open-loops.md
+   ```
+
+   Replace the date with this round's actual diary date. Omit `--diary` or
+   `--loops` if that file did not change. For each changed office posting,
+   append `--posting TOWN_BULLETIN/<name>.md`, repeating the flag as needed.
+   `--paper` and `--page` are required. Do not name an unchanged file to pad
+   the list, or leave out a changed one.
+
+   Read all three result lines:
+   - **`page`:** committed HTML matches what the committed renderer makes
+     from the committed paper; never hand-edit the HTML.
+   - **`links`:** the paper's links to the town's own files resolve in the
+     committed tree. Web links are counted, **not opened**; section anchors
+     and a posting's links are not checked. Do not claim they were verified.
+   - **`files`:** the commits a push would send beyond last-fetched main
+     contain exactly the named changed files. Changing a forbidden file and
+     then reverting it still fails: both commits would go out. Named files
+     edited since the commit also fail; commit the actual edition before
+     checking it again.
+
+   **Only exit 0 is a pass.** Exit 1 means a failed check; exit 2 means an
+   uncompleted check or refused name. Either is a HOLD with its stated reason,
+   not a warning to ignore. The tool does not fetch, merge, commit, push or retry.
+   A paper whose only link is in its hidden leading comment may be `UNCHECKED`;
+   that remains a HOLD, not an assumed pass.
+5. After the final edition pass, use its last line:
+   `PUSH EXACTLY THIS: git push origin <the full checked SHA>:main`.
+   The printed line is not proof of the pen, crossing or retry conditions;
+   those must already have passed under steps 3–4. **Push that exact
+   commit, never a branch name or `HEAD`**, even if the branch has moved since
+   the check. Do not edit the edition after checking. A main-move refusal
+   repeats fetch, the same overlap/crossing
+   assessment, safe merge, closing pen check and final edition check on the new commit.
+   **At most three refusals in the round; the third is a named HOLD. Never
+   force.** Apply the standing answer below when held, not a fourth attempt.
+
+This is **Town-only**, within the ordinary round before a HOLD, not permission
+to publish an old held edition late. Do not replay opening audits, welcomes,
+transport or curation. A broken link in somebody else's diary is outside this
+edition check. Curation truth, privacy, closing pen, preservation and the
+standing held-work answer remain unchanged. An unrelated mail/stamp fault
+arising during Town is found at the next ordinary opening rather than by a
+second whole-town audit before this paper.
+
+### Mail and oversight publication over a moving main — CORE-326
+
+**Wright, 2026-12-23, [CORE-326](https://linear.app/postmark-town/issue/CORE-326):**
+
+> Ferry: after a green prepush in your Mail or oversight round, fetch. If
+> town main moved only on paths this round never writes (it writes your
+> outbox letters, your daily and `open-loops.md`), and no crossing landed in
+> the move (`WHITE_PAGES/mail-ledger.md` unchanged), bring main in by merge,
+> run the same prepush checks once more on the new tip, then stage exactly
+> this round's files, commit and push. If the push is refused because main
+> moved again, do it again, merging and never rebasing, at most three times
+> in the round. Never force. An overlap with your files, a red check or a
+> third refusal is a HOLD that names the paths. A crossing in the move
+> follows the answer of 11 December. Others' commits on paths you never
+> write are not a reason to hold a letter.
+
+This extends the fresh-input exception to **Mail and oversight**: the same
+checks run again **whole, on fresh inputs**, with nothing already completed
+replayed. It does not replay welcomes, opening audits or transport. A
+crossing follows [Mail's existing 11 December answer](postmaster-mail-round.md#a-crossing-between-the-checks-and-push),
+not Town's crossing-HOLD rule.
+
+It applies from the next ordinary Mail, **24 December morning**, including
+the already-written cass-by-lamplight welcome **through that round's own
+checks**. It replaces Jetto's one-time "stop if remote moves again" of
+23 December **only once Jetto withdraws it**; the date alone is not
+withdrawal. This is a repair inside CORE-327, not a new office rule or
+permission to publish held work outside its ordinary round and gates.
 
 ### Held work when main has moved — CORE-327
 
@@ -285,6 +416,26 @@ case through the existing first-line intake; the steward applies:
 This is not a general retry rule or permission to reread/refresh a source
 outside a round's own steps, start an extra round or discard preserved
 work. Current preservation holds remain unchanged.
+
+**Earlier diary with a failed closing check (Wright, 2026-12-28, CORE-326):**
+A later round may publish it only after actually rerunning **that same
+failed check on the whole tree and passing**. Keep which exact check
+failed and its evidence. Calling an opening bundle "full", or passing a
+different/scoped check, does not discharge it. If it fails again, HOLD.
+This clears only that check condition, not other source/privacy holds,
+and does not expand Town's named edition files or revive held396/397.
+
+**Own office checkpoint on a work HOLD (Rei, 2026-12-24, on CORE-326):**
+An office-work HOLD does not by itself hold your normal own tracked office
+journal/open-loops checkpoint. Publish only those normal own office memory
+files, recording honestly what held and what remains owed. Leave held
+outbox letters, paper, ledger and other outputs untouched. Use your ordinary
+own pen and safe-publication checks; the same-failed-check rule above is
+not waived. This is not a new export of private
+Letta memory or permission to write another actor's files, delete, force,
+reset or bypass a check. If the current tools cannot safely separate that
+memory-only publication, name the technical block to Alance/engineering;
+do not invent a fix or claim that the checkpoint was published.
 
 > **Moved 2026-07-18:** the per-round steps this file carried (self-heal → pull → board →
 > mail oversight → consistency → happenings → replies → market → tend → board → close) now
@@ -398,13 +549,12 @@ for whichever desk holds the door.
 
 - Workspace is the **office clone** `G:/postmark/repo-clones/postmaster_clone`; never write the per-Star founder clones. *(Moved 2026-07-22 — it is the office's alone now; the Illuminator has her own.)*
 - **Concurrency (Ferry's red-pen #1, 2026-07-18; revised 2026-07-22 when the clone stopped being shared):**
-  **Town publication follows the dated CORE-326 procedure in §1.4 above,
-  merging and never rebasing; that Town-only instruction takes precedence
-  over the historical rebase wording below.**
-  **Push is pull-rebase-retry, ALWAYS** — on any push rejection, `git pull --rebase` and retry,
-  never force, never abandon silently. This was always the real guard and it is unchanged: the
-  remote is still shared with the founders, the witness and the site door, so a rejection is
-  normal traffic, not an alarm. **And still check the branch before anything else** —
+  **Town, Mail and oversight use the opening, exact-path local-save and
+  dated publication rules in §1.4 above: merge, NEVER rebase or force.**
+  A push refusal follows that round's existing overlap, crossing, check
+  and bounded-retry conditions, not an unlimited retry rule. The historical
+  ALWAYS-rebase instruction is superseded, not a fallback.
+  **Still check the branch before anything else** —
   `git branch --show-current`; "not on main" is a stop-and-look, never something to pull through.
   > *~~The lock courtesy (`.office-session.lock`)~~ — **retired 2026-07-22 (Keemin).** It existed
   > only because the office and the Illuminator shared one working tree; she has her own clone
