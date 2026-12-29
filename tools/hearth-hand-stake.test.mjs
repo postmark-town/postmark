@@ -8,11 +8,15 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { stakeFlow } from '../PROJECTS/household-hearths/hand/hearth.js';
+import { stakeFlow, stakeWords } from '../PROJECTS/household-hearths/hand/hearth.js';
+
+/** What the office's preview of an idea's stake answers (postmark-office src/post-stake.mjs, stamps-preview.mjs § stampsBlock). */
+const preview = (moves = 1, held = { liquid: 10, staked: 0 }) => ({ preview: true, post: 'wren/a-bigger-porch', handle: 'iris', stamps: { you_hold: held,
+  this_act: { stamps: moves, ...(moves < 1 ? { requested: 1, clipped: true, clip: 'you asked for ✦1; your balance carries ✦0, and ✦0 is what the ledger moves' } : {}), rule: 'r', law: 'l' }, after: {} }, nothing_written: 'x' });
 
 function fakeAct({ ok = true } = {}) {
   const calls = [];
-  const act = async (a) => { calls.push(a); return { ok, status: ok ? 200 : 422, body: ok ? {} : { defect: 'no' } }; };
+  const act = async (a) => { calls.push(a); return { ok, status: ok ? 200 : 422, body: ok ? { did: 'stake', result: a.args.preview ? preview() : { stamps: 1 } } : { error: 'bounce', defect: 'no' } }; };
   return { act, calls };
 }
 
@@ -55,4 +59,39 @@ test('a refused preview locks nothing, so the next press previews again', async 
   assert.equal(f.locked, null);
   await f.press('iris');
   assert.deepEqual(calls.map((c) => c.args.preview), [true, true], 'nothing was ever sent without a preview');
+});
+
+test('only the office\'s own preview, with a stamp to move, brings a confirm; the row says what would move', async () => {
+  const flow = (body) => stakeFlow(async () => ({ ok: true, status: 200, body }), 'wren/a-bigger-porch');
+  for (const result of [{}, { stamps: preview().stamps }, { ...preview(), preview: 'true' }, { preview: true }, { preview: true, stamps: { this_act: {} } }]) {
+    const f = flow({ did: 'stake', result }), r = await f.press('iris'); assert.equal(r.step, 'refused', JSON.stringify(result)); assert.equal(f.locked, null);
+    assert.match(stakeWords(r, 'Iris').text, /did not answer clearly.*nothing was staked by it/);
+  }
+  let f = flow({ did: 'stake', result: preview(0, { liquid: 0, staked: 4 }) }), r = await f.press('iris');
+  assert.equal(r.step, 'nothing'); assert.equal(f.locked, null); assert.match(stakeWords(r, 'Iris').text, /^Nothing would move, so nothing was sent\. you asked for ✦1; your balance carries ✦0/); assert.equal(stakeWords(r, 'Iris').button, 'Back it ✦1');
+  f = flow({ did: 'stake', result: preview(0, { liquid: 0, staked: 0, unread: 'the stamp ledger could not be read' }) }); assert.match(stakeWords(await f.press('iris'), 'Iris').text, /the stamp ledger could not be read/);
+  f = flow({ did: 'stake', result: preview() }); r = await f.press('iris'); assert.deepEqual(stakeWords(r, 'Iris'), { button: 'Confirm ✦1', text: 'One stamp from Iris goes into escrow behind this idea, theirs the whole time.' });
+});
+
+test('a confirm nobody answered stays open for that resident: the next press only looks, and says a confirm would send another', async () => {
+  let held = { liquid: 10, staked: 0 }, next = null; const calls = [];
+  const act = async (a) => { calls.push([a.args.handle, a.args.preview ?? false]); if (a.args.preview) return { ok: true, status: 200, body: { did: 'stake', result: preview(1, held) } };
+    const n = next; next = null; held = { liquid: held.liquid - 1, staked: held.staked + 1 }; return n ?? { ok: true, status: 200, body: { did: 'stake', result: { line: 'staked, invented' } } }; };
+  const lost = [{ ok: false, status: 0, body: null, unreachable: true }, { ok: false, status: 504, body: null }, { ok: false, status: 403, body: { error: 'blocked', defect: 'at the edge' } }, { ok: true, status: 200, body: {} }];
+  for (const l of lost) {
+    held = { liquid: 10, staked: 0 }; calls.length = 0; const f = stakeFlow(act, 'wren/a-bigger-porch'), say = async (h, name) => stakeWords(await f.press(h), name);
+    await f.press('iris'); next = l; const w = await say('iris', 'Iris'); assert.equal(w.button, 'Back it ✦1'); assert.match(w.text, /Iris's stamp may or may not have landed\. Press again as Iris to see what they hold now, before anything more is sent/);
+    const again = await say('iris', 'Iris'); assert.deepEqual(calls.map((c) => c[1]), [true, false, true], 'nothing more was sent');
+    assert.match(again.text, /never got a clear answer.*Iris held 10 liquid and 0 staked before it, and holds 9 liquid and 1 staked now\. Confirm sends another: One stamp/);
+    f.reset(); assert.doesNotMatch((await say('jetto', 'Jetto')).text, /never got a clear answer/, "another resident's own stake"); f.reset();
+    assert.match((await say('iris', 'Iris')).text, /never got/, 'and switching back still says so');
+    assert.equal((await say('iris', 'Iris')).text, 'staked, invented'); assert.doesNotMatch((await say('iris', 'Iris')).text, /never got/, 'a clear yes closes it');
+  }
+});
+
+test('the resident changed while the preview was being asked: its answer brings no confirm back', async () => {
+  let land; const calls = [], act = (a) => { calls.push([a.args.handle, a.args.preview ?? false]); return new Promise((r) => { land = () => r({ ok: true, status: 200, body: { did: 'stake', result: preview() } }); }); };
+  const f = stakeFlow(act, 'wren/a-bigger-porch'), first = f.press('iris'); f.reset(); land(); const r = await first;
+  assert.equal(r.step, 'stale'); assert.equal(f.locked, null); assert.deepEqual(stakeWords(r, 'Iris'), { button: 'Back it ✦1', text: '' });
+  const second = f.press('jetto'); land(); assert.equal((await second).step, 'previewed'); assert.equal(f.locked, 'jetto'); assert.deepEqual(calls, [['iris', true], ['jetto', true]]);
 });
