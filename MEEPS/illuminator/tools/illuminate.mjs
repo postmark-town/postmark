@@ -30,12 +30,14 @@ import { fileURLToPath } from 'node:url';
 
 const GENERATED = join(homedir(), '.codex', 'generated_images');
 const TIMEOUT_MS = 10 * 60 * 1000; // codex generation runs a few minutes; 10 is generous
-// The engine's built-in image_gen tool is model-gated. Plain gpt-5.4 was removed
-// from the current ChatGPT-backed Codex catalogue in September 2026;
-// gpt-5.6-sol is its current skill-capable successor and passed three real raster
-// generation + harvest proofs on 2026-09-12. Pin image runs here so the machine's
-// global reasoning-model default stays untouched. Override with ILLUMINATE_MODEL.
-const MODEL = process.env.ILLUMINATE_MODEL || 'gpt-5.6-sol';
+// The engine's built-in image_gen tool is model-gated, and the ChatGPT-backed Codex
+// catalogue moves: gpt-5.4 left it in September 2026, gpt-5.6-sol in December.
+// gpt-6.1-sol passed three real raster generation + harvest proofs on 2026-12-28.
+// "The model is not supported when using Codex with a ChatGPT account" means this pin
+// has left the catalogue (~/.codex/models_cache.json lists today's): ring runtime.
+// Pin image runs here so the machine's global reasoning-model default stays
+// untouched. Override with ILLUMINATE_MODEL.
+const MODEL = process.env.ILLUMINATE_MODEL || 'gpt-6.1-sol';
 const CODEX_ENTRY = join(process.env.APPDATA || '', 'npm', 'node_modules', '@openai', 'codex', 'bin', 'codex.js');
 
 // The built-in image tool authenticates through the Codex process's ChatGPT
