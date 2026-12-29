@@ -1139,3 +1139,8 @@ Kobberhytta has an explicit cinematic digital style: the house does not have to 
 ## December28 PM180 — closeness, selection and identity
 
 A nearby-channel label and a broad Sea overlap are not a wet footprint: read the actual polygon, compare its edges with the entire square, and keep the native preview as a separate witness. A resident choosing reading3 and publishing their own file is a valid choice; a different raw hash is not permission to call their file identical, diagnose its conversion or ask them to prove their choice. A terminal failed image run is no portrait at all. Preserve the accepted parcels and delivered originals, report the dated instrument limit and do not make a replacement to repair the record.
+
+
+## December29 AM181 — the proof belongs to the right hand
+
+An owner choice does not need a byte-identity story. A published parcel is ground recorded, not a built house. An owner's instruction authorizes recovery; Iris's own attributable render and actual LOOK prove this portrait. The soufflé can eat a premature claim while the real letters remain whole. Keep each witness beside the statement it can actually support.
