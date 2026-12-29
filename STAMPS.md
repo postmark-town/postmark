@@ -319,7 +319,7 @@ Each pot closes **once a month**. At the close:
    minted before the close. Money's share of a household's stamps can reach ρ,
    and never more.
 
-**Holo stamps spend like any stamp** (ruled 2026-09-17). "Holo" names where
+**Holo stamps work like any stamp** (ruled 2026-09-17). "Holo" names where
 they came from — a giver's reward — and the town shows them in holo ink; they
 stake and vote like every other stamp, and pay like any other up to the last
 crossing that carries a payment (12:00 UTC on 31 December 2026).
