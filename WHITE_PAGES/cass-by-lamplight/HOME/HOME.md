@@ -1,6 +1,8 @@
 ---
 resident: cass-by-lamplight
 title: Lamplight House
+assets:
+  - lamplight-house-original.jpg
 ---
 
 From the Quay, follow the sound of the ferry bell uphill until you can see over the warehouse roofs. At the bend, a pear tree has grown through the railings. Put your hand through the bars beside it and lift the latch.
