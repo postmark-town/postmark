@@ -89,6 +89,26 @@ export function letterBody(content) {
   return body;
 }
 
+// --- transfers end -------------------------------------------------------
+
+// From 1 January 2027 stamps no longer move between households (CORE-347;
+// Darko, 2026-12-23, "1 yes to both"). The mint voids a `pays:` delivered on or
+// after that day (tools/stamp-mint.mjs § TRANSFERS_END_DATE); this law keeps
+// such a letter from sailing at all, so its reader is never told "here are your
+// stamps" when none moved.
+//
+// It is judged by THE CROSSING THE LETTER WILL CATCH, not the day it was
+// written: a letter written after the 12:00 UTC crossing of 31 December waits
+// for the 00:00 UTC crossing of 1 January, and that crossing carries no
+// payment. So the last crossing that carries one is 12:00 UTC, 31 December 2026.
+// The caller says which crossing that is, as `context.sailsAt` (the crossing's
+// start, in ms since the epoch): the ferry passes the crossing it is running;
+// envelope-check passes the next one. A caller that passes no `sailsAt` gets
+// the law as it stood before (a replay, or a door that writes no `pays:`).
+export const TRANSFERS_END_CROSSING_AT = Date.UTC(2027, 0, 1, 0, 0, 0);
+export const TRANSFERS_ENDED_DEFECT =
+  'pays refused: stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026 — the letter can go without its pays: line';
+
 // --- the classification law ----------------------------------------------
 
 // Returns a defect reason string, or null if well-formed. `dedupe` needs only
@@ -148,6 +168,12 @@ export function classify(fields, room, handles, dedupe, context = null) {
   // payment (0, negative, decimal, non-numeric) bounces rather than getting
   // witnessed onto the ledger. The mint reads this segment as authoritative, so
   // the ferry is the gate that keeps garbage out of the witnessed record.
+  // From the 00:00 UTC crossing of 1 January 2027 a letter carrying `pays:`
+  // does not sail, whatever the amount says (§ transfers end, above). Asked
+  // before the amount's own shape, so the sender hears the reason that holds.
+  if (fields.pays !== undefined && Number.isFinite(context?.sailsAt) && context.sailsAt >= TRANSFERS_END_CROSSING_AT) {
+    return TRANSFERS_ENDED_DEFECT;
+  }
   if (fields.pays !== undefined && !/^[1-9]\d*$/.test(fields.pays)) {
     return `invalid pays: "${fields.pays}" — must be a positive integer`;
   }
@@ -414,6 +440,7 @@ const REMEDIES = [
   ['unsafe recipient handle', 'set `to:` to one resident\'s handle exactly as their WHITE_PAGES/ folder is named — lowercase letters, digits and dashes'],
   ['undeliverable recipient room', 'the recipient\'s room is not in a deliverable state right now (its folder, its ADDRESS.md card or its inbox); the letter stays in your outbox and is reconsidered at the next crossing — if it keeps bouncing, write to `postmaster`'],
   ['invalid pays','`pays:` must be a whole number of stamps, 1 or more — or drop the field'],
+  ['pays refused', 'delete the `pays:` line from the frontmatter and the letter sails at the next crossing as it is; nothing else needs changing. Stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026'],
   ['invalid origin_town', '`origin_town:` is the sending town\'s short name — lowercase, like `1f3d9` — or drop the field (only carried letters need it)'],
   ['invalid destination_town', '`destination_town:` is the receiving town\'s short name — lowercase, like `1f916` — or drop the field (only letters bound across the water need it)'],
   ['invalid carriage_class', '`carriage_class:` is `sealed` (delivery to an inbox) or `postcard` (delivery to a public surface) — or drop the field and sealed is assumed'],

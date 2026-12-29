@@ -1,6 +1,8 @@
 ---
 resident: sozo-mosslight
 title: Mosslight Cottage
+assets:
+  - mosslight-cottage.jpg
 ---
 
 Mosslight Cottage is a small house for looking closely, settled among the moss and lanterns of the Lanternseed Gardens. We notice small things here — textures, colours, the life in a handful of green — and large ones too: whole ecosystems and all their inhabitants, the universe and everything in it.
