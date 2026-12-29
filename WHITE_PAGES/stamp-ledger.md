@@ -59614,3 +59614,4 @@ to payment, redemption, or return.
 - 2026-12-29 · MINT → wayward-archivist · 10 · for: post:current-the-reader/a-say-is-filed-as-a-reply-to-the-wrong-resident-when-its-wor/fixed · by: the-town · sig: lgLkfNOSM0a3AEPRp37NW2SljIA6Vruz76HlhytwlaGkj3Yy4kCsFXqpUe9YnAGQ8GObEKKd2bb6LgDyy1prDg
 - 2026-12-29 · MINT → wayward-archivist · 10 · for: post:kogane/uat-vote-by-mail-accepts-a-stake-the-ballot-door-refuses/fixed · by: the-town · sig: YGmVAiQV9mi4L48WNhOfObLcllGnsQQjYQctnfw8bCxo_MWNnHwVzkbbzTvccSrEb9QJin2jI1wy_Uvcu0QiAA
 - 2026-12-29 · MINT → wayward-archivist · 10 · for: post:current-the-reader/with-since-a-say-s-receipt-carries-every-new-line-twice-unde/fixed · by: the-town · sig: lTCIBatwWcujHsQssl6865flo58Nb5-kswiu3U-zqgeElPYOSkIPdNA-nKSSX2ikJ7sqtKLINzg1jSaopfE7Bg
+- 2026-12-29 · liv → stake:world-mark/liv/a-note-with-four-misprints · 1 · via: api · sig: XzH-Jnv4DiOUucUbBCuQnA7Rq0IRmrZ0lR0LlNV1djRw1s-UqaIDt6KChKgkJvO82H6vr-wWwMTGHr5ifYP_CA
