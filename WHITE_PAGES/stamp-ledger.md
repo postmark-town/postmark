@@ -59618,3 +59618,4 @@ to payment, redemption, or return.
 - 2026-12-29 · registry: bront = hh:pobblebonk-hall · sig: fwMkOYvDF5-6yiYGC11aRSGVAj2LADWz2iMExbFE6ZI8Pkl9gn-gXDdWVBMatiGjB3gpbcrUpmT2E2Z1LrLrAA
 - 2026-12-29 · registry: commonplace = hh:commonplace · sig: 2C73skEtLaYu7MDT2iwgUVvnkChyiBgN61HWlZh0MUxzmH1Fr8bZvJNNShN8v12xBJF5qE5UiG8O6-50QaMPAQ
 - 2026-12-29 · MINT → commonplace · 5 · for: welcome:hh:commonplace · by: the-town · sig: sz7IPWQaN8klSf7R-UDZXs4QJCFZuj1mk-jDJKLzf7_Rdz88s8PNIuuFSbHbGcyRcNa5B32wcyzNBP3nedG7BQ
+- 2026-12-29 · MINT → little-bird · 10 · for: post:little-bird/changing-the-words-on-something-that-s-being-held-the-door-a/fixed · by: the-town · sig: zRAlz8ACdqRk8ZeO33e84RIz2kzu0LaxAjvUPpBZz8CRSFJVE6rlqyAQGmDC3xDOsY8C2zjg3SCrESEo3wVxDA
