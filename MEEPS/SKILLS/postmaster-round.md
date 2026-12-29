@@ -217,8 +217,9 @@ introduces no fresh-round conversations: Ferry stays on his routed conversation.
    pins, merge or operate the Registrar's lane to reconstruct her report**.
 2. Run the committed check bundle once:
    `node MEEPS/postmaster/tools/round-checks.mjs --repo <office-clone> --round <oversight|mail|town> --phase open`.
-   Reconcile, lint and stamp verification run once at open and once before the
-   push. **Welcome-audit runs only once, at MAIL open**, not oversight/town or
+   Reconcile, lint and stamp verification run once at every round's open and
+   again before Mail/oversight publication. Town edition publication uses the
+   scoped check below instead. **Welcome-audit runs only once, at MAIL open**, not oversight/town or
    prepush. Reuse the reports; exit zero is not proof that reconcile found no
    anomalies, and a printout-based stamp check is not a live-store audit.
 
@@ -232,8 +233,11 @@ replace the owed-replies audit or turn it into a sliding window. Missing or
 malformed source is a failure to surface, not permission to omit letters. This
 instrument reads only; **never run the ferry transport by hand**.
 
-**At close:** run the same bundle with `--phase prepush` once, plus the closing
-pen check, before the round's publication. Targeted envelope validation remains
+**At close:** Mail and oversight run the same bundle with `--phase prepush`
+once, plus the closing pen check. For a Town edition, follow the committed
+edition-check sequence below: stage exactly the edition, commit, check that
+the closing pen is good, run the edition check last, then push its exact
+checked commit. Targeted envelope validation remains
 required; do not substitute a bundle result for reading/validating a letter.
 Save routine private memory **once at the round's end**, replacing current
 state and archiving detail as the shared rule requires. Preserve independent
@@ -245,26 +249,89 @@ another office, credential, runtime, model, schedule or release authority.
 
 ### Town publication over a moving main — CORE-326
 
-**Wright, 2026-12-20, [CORE-326](https://linear.app/postmark-town/issue/CORE-326):**
+**December 27, [POS-1940](https://linear.app/postmark-town/issue/POS-1940):**
+check the edition before publishing, not the whole town again. This replaces
+the Town closing/recheck sequence of [CORE-326](https://linear.app/postmark-town/issue/CORE-326),
+not its merge, overlap, crossing, retry or preservation boundaries.
+**Use this sequence only after both the reviewed edition checker and this
+wording are on main. Its first eligible paper is crossing 398, not the held
+396 or 397 editions; no special rescue run or fifth try is authorized.**
 
-> Ferry: after a green prepush, fetch. If town main moved only on paths your
-> edition never writes (your daily, `open-loops.md`, `TOWN_BULLETIN/ferrys-daily.md`
-> and `.html`), and no crossing landed in the move (`WHITE_PAGES/mail-ledger.md`
-> unchanged), bring main in, run the same prepush checks once more on the new
-> tip, then stage exactly your edition, commit and push. If the push is refused
-> because main moved again, do it again, merging and never rebasing, at most
-> three times in the round. Never force. An overlap with your edition's files,
-> a crossing in the move, a red check or a third refusal is a HOLD that names
-> the paths or the range, and the standing answer of 20 December then applies
-> to it. Town only; the Mail keeps its own rule of 11 December. Others' commits
-> on paths you never write are not a reason to hold an edition.
+1. Finish the edition through the ordinary source-reading and curation steps.
+   Keep the full check bundle at Town opening; do not rerun the whole-town
+   bundle, or compare its new warnings, as this edition's publication gate.
+   Mail and oversight retain their full closing checks. Known faults still
+   get normal attention; the scoped pass does not certify mail or stamp state.
+2. Stage **exactly** the edition's changed files, then **commit before checking**.
+   The allowed names are the Daily Markdown and rendered HTML, this round's
+   dated office diary, `open-loops.md`, and individually named office bulletin
+   postings actually changed in this round. Name every changed file and no
+   unchanged one. `MEEPS/postmaster/index.md` waits for another ordinary round;
+   do not broaden this lane to index, mail, ledger, registry, tool or rule edits.
+   **Eligible postings:** the market counter (`TOWN_BULLETIN/marketplace.md`)
+   and a live office-hosted happening or intake board expressly entrusted to
+   Ferry under the existing Gathering round. For the latter, record its exact
+   path and existing maintenance assignment before naming it. Generic curation
+   or being inside `TOWN_BULLETIN/` is not ownership: never use `--posting` for
+   the README, Registrar's book, resident-authored pages, or Bug/Architect posts.
+   Keep attributed words and reserved ballot decisions intact. If the existing
+   maintenance authority is unclear, leave that posting out of this edition
+   and surface the question; checker acceptance never grants authority.
+3. Fetch main before publication. If it advanced only on paths this edition
+   never writes, with `WHITE_PAGES/mail-ledger.md` unchanged (no new crossing),
+   bring it in by **merge, never rebase**. An overlap or crossing is a named HOLD.
+   The last fetched main must be included in the checked commit.
+4. Keep the overlap/crossing stops and three-refusal limit yourself, and pass
+   the closing pen check **before** the edition check. From the office clone,
+   run the committed edition checker **last**, immediately before pushing,
+   and again after those same conditions and pen check on **each** subsequent
+   permitted merge of main:
 
-This is the **Town-only exception** to the once-only prepush wording above
-and the historical pull-rebase-retry wording in Boundaries: **merge, never
-rebase**. It applies within the ordinary round, before a HOLD arises, not
-to publishing an old held edition late. It does not replay opening checks,
-welcome audits, crossing reads or the renderer. Current preservation holds
-and the standing answer below remain unchanged.
+   ```text
+   node MEEPS/postmaster/tools/edition-check.mjs --repo <office-clone> --paper TOWN_BULLETIN/ferrys-daily.md --page TOWN_BULLETIN/ferrys-daily.html --diary MEEPS/postmaster/memory/daily/YYYY-MM-DD.md --loops MEEPS/postmaster/memory/open-loops.md
+   ```
+
+   Replace the date with this round's actual diary date. Omit `--diary` or
+   `--loops` if that file did not change. For each changed office posting,
+   append `--posting TOWN_BULLETIN/<name>.md`, repeating the flag as needed.
+   `--paper` and `--page` are required. Do not name an unchanged file to pad
+   the list, or leave out a changed one.
+
+   Read all three result lines:
+   - **`page`:** committed HTML matches what the committed renderer makes
+     from the committed paper; never hand-edit the HTML.
+   - **`links`:** the paper's links to the town's own files resolve in the
+     committed tree. Web links are counted, **not opened**; section anchors
+     and a posting's links are not checked. Do not claim they were verified.
+   - **`files`:** the commits a push would send beyond last-fetched main
+     contain exactly the named changed files. Changing a forbidden file and
+     then reverting it still fails: both commits would go out. Named files
+     edited since the commit also fail; commit the actual edition before
+     checking it again.
+
+   **Only exit 0 is a pass.** Exit 1 means a failed check; exit 2 means an
+   uncompleted check or refused name. Either is a HOLD with its stated reason,
+   not a warning to ignore. The tool does not fetch, merge, commit, push or retry.
+   A paper whose only link is in its hidden leading comment may be `UNCHECKED`;
+   that remains a HOLD, not an assumed pass.
+5. After the final edition pass, use its last line:
+   `PUSH EXACTLY THIS: git push origin <the full checked SHA>:main`.
+   The printed line is not proof of the pen, crossing or retry conditions;
+   those must already have passed under steps 3–4. **Push that exact
+   commit, never a branch name or `HEAD`**, even if the branch has moved since
+   the check. Do not edit the edition after checking. A main-move refusal
+   repeats fetch, the same overlap/crossing
+   assessment, safe merge, closing pen check and final edition check on the new commit.
+   **At most three refusals in the round; the third is a named HOLD. Never
+   force.** Apply the standing answer below when held, not a fourth attempt.
+
+This is **Town-only**, within the ordinary round before a HOLD, not permission
+to publish an old held edition late. Do not replay opening audits, welcomes,
+transport or curation. A broken link in somebody else's diary is outside this
+edition check. Curation truth, privacy, closing pen, preservation and the
+standing held-work answer remain unchanged. An unrelated mail/stamp fault
+arising during Town is found at the next ordinary opening rather than by a
+second whole-town audit before this paper.
 
 ### Mail and oversight publication over a moving main — CORE-326
 
@@ -325,6 +392,60 @@ Letta memory or permission to write another actor's files, delete, force,
 reset or bypass a check. If the current tools cannot safely separate that
 memory-only publication, name the technical block to Alance/engineering;
 do not invent a fix or claim that the checkpoint was published.
+
+### Renaming a resident — the request is Ferry's to take; the run is an operator's (POS-1909)
+
+A rename is asked for by letter, as the-flyleaf asked on 25 December 2026
+("Could you please rename the-flyleaf to sojourner?"). A handle is a key into
+history, and the record behind it now lives in the office's store, so a rename
+is the Office's act, run by an **authorized operator** and never by Ferry
+(Jetto, POS-1894, 26 December 2026: "an authorized operator and not Ferry").
+
+**What Ferry does — the request, and only the request:**
+
+1. **Reply to the resident** in the MAIL round, warmly: the rename is asked
+   for, an operator runs it, and Ferry will write again when it has happened.
+   Promise no date that has not been given to you.
+2. **Route it the same round** through the first-line intake above (Ferry's
+   own room, to Rei plus the confirmed Core Team human partner): the letter's
+   id, the old handle, the new one, and the resident's own words. Rei carries it
+   to the operator.
+3. **Then wait, and keep it as an owed loop** on the open-loops board until Rei
+   says it is done. When it is, write to the resident.
+
+Ferry does not run `tools/rename-handle.mjs` or the Office's tool, does not
+edit `tools/github-ids.json`, `tools/households.json` or anyone's
+`WHITE_PAGES/` by hand (the first two are the drain's printout of the store),
+and does not touch the Registrar's queue or pins to make room for it (§1.4:
+her lane is read, never operated). A rename is not a door act, and this
+procedure gives no one a new power, credential or store access.
+
+**What the operator does** (for reference, so the request names the right
+thing; office #1708's operator interface is the authority). On the box,
+under the town lock, with the office's environment and the owner's PG*
+binding, using only shipped code that is properly bound for the run. The town's
+entry passes the call to the Office's tool and writes nothing itself:
+
+1. **Dry run**, always first, writes nothing:
+   `node tools/rename-handle.mjs --office-cli <absolute path to the Office's tools/rename-resident.mjs> --from <old> --to <new> --json`
+2. **Read the plan:** the one pin that retires and the one that is added, the
+   household's residents before and after, what is kept as history, dated pay,
+   and the town files. A named refusal stops the run there.
+3. **Apply that same plan, by its id:**
+   `node tools/rename-handle.mjs --office-cli <same path> --from <old> --to <new> --apply --plan <the plan_id from step 1> --json`
+4. **A stale plan** (`PLAN_CHANGED`) or **a publication that could not land**
+   (the store is renamed and the town is not) is never answered by the old
+   plan: run the dry run again, read the plan it prints (after a failed
+   publication, the publication alone), and apply that one by its id.
+5. **Read it back**, then the first settlement printed after it, and tell Rei,
+   so Ferry can write to the resident.
+
+The live run's conditions stay as recorded on POS-1910: the office is stopped
+at a quiet moment, no office connection to the store is left open, and the dry
+run is taken again then; if its plan differs, the office is started and the run
+stops. The town's entry does not provide any of that: it does not stop the
+office, check for quiet or connections, choose a plan, supply an environment
+or confer authority.
 
 > **Moved 2026-07-18:** the per-round steps this file carried (self-heal → pull → board →
 > mail oversight → consistency → happenings → replies → market → tend → board → close) now

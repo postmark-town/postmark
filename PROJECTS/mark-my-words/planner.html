@@ -122,6 +122,7 @@
   #stReview details.rv.add { border-left-color: #6f9a5c; }
   #stReview details.rv.change { border-left-color: #d2a03c; }
   #stReview details.rv.remove { border-left-color: #b0463b; }
+  #stReview details.rv.undo { border-left-color: #5b7f9b; }
   #stReview details.rv.cant, #stReview details.rv.stuck, #stReview details.rv.held { border-left-color: #6e5a48; }
   #stReview summary { cursor: pointer; font-size: 14px; }
   #stReview ul { margin: 4px 0 2px; padding-left: 18px; font-size: 13.5px; }
@@ -4208,6 +4209,9 @@ function loadWorld() {
 }
 function prepWorld(sk, st) {
   const kids = new Map(), byId = new Map();
+  // how many things each holder has inside: a held thing stands nowhere, so it is on no map and in no kids
+  const inside = new Map();
+  (st.marks || []).forEach(m => { if (m.held_by) inside.set(m.held_by, (inside.get(m.held_by) || 0) + 1); });
   const marks = (st.marks || []).filter(m => m.at && m.extent && !WORLD_SKIP.has(m.kind) && !m.held_by && Math.max(m.extent.w, m.extent.h) <= 20000);
   marks.forEach(m => byId.set(m.id, m));
   marks.forEach(m => { const p = m.placementParent || m.parent; if (p) { if (!kids.has(p)) kids.set(p, []); kids.get(p).push(m); } });
@@ -4225,7 +4229,7 @@ function prepWorld(sk, st) {
   (st.marks || []).forEach(m => { if (m.by && m.declared_household && !hhOf.has(m.by)) hhOf.set(m.by, m.declared_household); });
   // marks with a place and no size are not drawn, but the World's view rule still counts them (see viewCandidates)
   const unsized = (st.marks || []).filter(m => m.at && !m.extent && !WORLD_SKIP.has(m.kind) && !m.held_by && !m.far);
-  return { regions, marks: small, parcels: st.parcels || [], water, kids, byId, asOf, heights, far: sk.far_features || [], townBounds: sk.mists && sk.mists.border_m, hhOf, unsized };
+  return { regions, marks: small, parcels: st.parcels || [], water, kids, byId, inside, asOf, heights, far: sk.far_features || [], townBounds: sk.mists && sk.mists.border_m, hhOf, unsized };
 }
 // ---------- the World's heights ----------
 // The town's own recipe, ported from postmark-world (tools/world-build.mjs assembleWorld, and buildHeightfield in
@@ -6197,17 +6201,9 @@ const SITE_KEY = "room-planner-site-handle";
 // still stands in it, and it has no preview. The page sends nothing: the household's agent runs the list through its
 // MCP, at its human's word. There is no door on postmark.town for sending from the site (Wright, 11-30); whether
 // there will be one is the town's to decide, and the switched-off button only marks where it would go.
-// authored fields a change cannot re-declare, read off the office's list of what it can (kind, extent, points, body,
-// slot, value, class, ask, reward, status, image, capacity, portable, welcome, holder, open), as Wright read it on
-// 2026-11-30. Widened the same night off the platform lead's read of the office's source, which Wright brought: a change
-// "submits a replacement, not a patch", and these are stored and authored too. picture is not image, so carrying image
-// does not carry it. The authored tier reads as property_tier; the record's own `tier` (home, market, constitution) is
-// the standing the record works out, on most marks, and is not in this list. owned_by is held until it is known whether
-// a change can carry it. Not authored, so not here: awaiting, slug, held_by, parent.
-// Later, not built: a class's own declared fields can travel in a change's `properties` (the lead: the sixteen-field
-// list "is not the whole grammar"), which could carry some of these instead of holding the mark back.
-const UNCARRIED = ["entry", "into", "lands_at", "rooms", "dials", "requires",
-  "extends", "name", "of", "default", "recounting", "picture", "acts", "image_prompt", "feature", "mechanic", "property_tier", "owned_by"];
+// a door is the town's to make and to change (the-town/door, WLD-253), so the office refuses a maker's change to one.
+// Every other mark can be changed: since week 53 a change keeps every field it does not send (postmark#5105)
+const isDoor = mk => mk.kind === "door" || mk.class === "door" || ["into", "lands_at", "requires"].some(k => mk[k] != null);
 function reviewPlan(sh) {
   const pc = current.plan.parcel, by = sh.by, near = 3;
   // on a mark's page, only the mark and what is filed in it: a neighbor in the gardens is never proposed for anything
@@ -6246,11 +6242,7 @@ function reviewPlan(sh) {
     const mine = isOurs(mk);
     if (!moved && !resized && !turned && !refloor) { (mine ? rv.same : rv.others).push({ m, mk }); return; }
     if (!mine) { rv.cant.push({ m, mk }); return; }
-    // a change deletes every authored field it does not send, and the office's list of what a change can send leaves out a
-    // mark's entry law and its like (Wright's third review, 11-30, off the office's src/world-hold.mjs), so a mark carrying
-    // one is held back from changes with the field named, the way a withdrawal the office would refuse is held back
-    const lost = UNCARRIED.filter(k => mk[k] != null);
-    if (lost.length) { rv.held.push({ m, mk, why: `it carries ${lost.length > 1 ? lost.slice(0, -1).join(", ") + " and " + lost[lost.length - 1] : lost[0]}, which a change cannot send, so changing it would delete ${lost.length === 1 ? "it" : "them"}` }); return; }
+    if (isDoor(mk)) { rv.held.push({ m, mk, why: "it is a door, and a door is the town's to change" }); return; }
     const dx = m.at.x - mk.at.x, dy = m.at.y - mk.at.y, how = [];
     if (moved) how.push("moved " + [Math.abs(dx) >= 0.05 ? r1(Math.abs(dx)) + " m " + (dx > 0 ? "east" : "west") : "", Math.abs(dy) >= 0.05 ? r1(Math.abs(dy)) + " m " + (dy > 0 ? "south" : "north") : ""].filter(Boolean).join(" and "));
     if (resized) how.push(mine2 && theirs ? `now ${trim(mine2[0], 2)} x ${trim(mine2[1], 2)} m, was ${trim(theirs[0], 2)} x ${trim(theirs[1], 2)}` : `now ${trim(m.extent.w, 2)} x ${trim(m.extent.h, 2)} m, was ${trim(mk.extent.w, 2)} x ${trim(mk.extent.h, 2)}`);
@@ -6276,8 +6268,8 @@ function reviewPlan(sh) {
     rv.change.push({ m, mk, how: how.join(", "), body, refloor, cut });
   });
   // taken away: only when the plan came from the World, so a plan drawn by hand never proposes clearing the parcel.
-  // The office refuses to withdraw a mark that still holds others, another household's included, or one with stamps
-  // staked on it, so those are named and held back; what stands inside goes before what holds it
+  // The office refuses to withdraw a mark that still holds others, another household's included, a box with things in
+  // it, or one with stamps staked on it, so those are named and held back; what stands inside goes before what holds it
   if (inPlan.size || sh.kept.length) {
     const cand = onParcel.filter(mk => isOurs(mk) && !referenced.has(mk.id)).sort((a, b) => b._d - a._d);
     let going = new Set(cand.map(mk => mk.id)), held = new Map(), changed = true;
@@ -6286,7 +6278,9 @@ function reviewPlan(sh) {
       cand.forEach(mk => {
         if (!going.has(mk.id)) return;
         const holds = (worldData.kids.get(mk.id) || []).filter(k => !going.has(k.id));
+        const things = worldData.inside.get(mk.id) || 0;
         const why = holds.length ? "still holds " + holds.slice(0, 3).map(k => markName(k) + (isOurs(k) ? "" : ", " + k.by + "'s")).join("; ") + (holds.length > 3 ? ", and more" : "")
+          : things ? `has ${things} thing${things === 1 ? "" : "s"} inside it, to be taken out first`
           : mk.stamps > 0 ? `has ${mk.stamps} stamp${mk.stamps === 1 ? "" : "s"} staked on it, to be unstaked first` : null;
         if (why) { going.delete(mk.id); held.set(mk.id, why); changed = true; }
       });
@@ -6295,6 +6289,10 @@ function reviewPlan(sh) {
   }
   onParcel.filter(mk => !isOurs(mk) && !referenced.has(mk.id)).forEach(mk => rv.others.push({ mk, untouched: true }));
   sh.kept.forEach(k => { const mk = worldData && worldData.byId.get(k.id); rv.same.push({ mk, what: k.what }); });
+  // sent from here, not settled yet, and this plan no longer asks for it: it still lands unless it is taken back
+  const asIs = new Map(rv.same.filter(x => x.mk).map(x => [x.mk.id, x.mk])), added = new Set(rv.add.map(x => by + "/" + x.slug));
+  rv.waiting = sentWaiting(pc);
+  rv.undo = rv.waiting.filter(it => it.action === "add" ? sh.marks.length && !added.has(it.id) : asIs.has(it.id)).map(it => ({ it, mk: asIs.get(it.id) }));
   return rv;
 }
 // details: a new mark's, and a changed mark's (a floor that changed, a color or a material); a changed mark may
@@ -6314,8 +6312,8 @@ function packetText(sh, rv, who) {
   // mark that already stands as an outline, so its outline is replaced rather than left behind
   const shape = (m, mk) => m.ring && (m.angled || (mk && mk.points)) ? { points: m.ring } : { at: m.at, extent: m.extent };
   const addArgs = ({ m, slug }) => ({ slug, kind: m.kind, ...shape(m), body: m.body });
-  // the office replaces a mark's whole record on a change, so the change carries what the mark already has that the
-  // act takes: its picture, its class and its holder settings (Wright's review, 11-30, off the office's own carry list)
+  // the change sends what the mark already has: its picture, its class and its holder settings (Wright's review, 11-30).
+  // Since week 53 the office keeps what a change leaves out, so this repeats what would stay anyway
   // ask, reward and status are a bounty notice's own (Wright's second review, 11-30; the leave-mark card takes all three)
   // welcome is on the office's list too (Wright's third review, 11-30)
   // accepts, a holder's list of the mark ids it takes in, is on the leave-mark card since POS-1422 (read 2026-12-11)
@@ -6346,15 +6344,14 @@ function packetText(sh, rv, who) {
   L.push("", "1. PREVIEW, which writes nothing. Run each, then tell your human what the World answered: where it would nest, what it overlaps, and " + (sh.commons ? "the stake it says the mark needs, since this is not your parcel." : "whether it is free on your own parcel."));
   rv.add.forEach(x => L.push(`-- new: ${x.m.what}`, call("leave-mark", { ...addArgs(x), preview: true })));
   rv.change.forEach(x => L.push(`-- change: ${x.m.what}${x.mk.by !== sh.by ? `, ${x.mk.by}'s` : ""} (${x.how})`, call("leave-mark", { ...chArgs(x), preview: true }, x.mk.by)));
-  // since 2026-12-01 a change's preview names what it would delete, in fields_dropped (the town's notice of that day,
-  // after the 11-30 one this planner's question turned up); the change above already sends what the mark has, so a name
-  // there means something the page could not see, and the change waits for the human
-  if (rv.change.length) L.push("DROPPED: a change replaces the whole mark. Each change above already sends what the mark has now, and its preview answers fields_dropped, the list of what it would still delete. If that list names anything, do not send that change: tell your human which fields, and leave it as it stands.");
+  // the preview lists class as dropped on a thing written as kind sited with class thing, though it stays a thing
+  if (rv.change.length) L.push("KEPT AND DROPPED: a change keeps every field it does not send, and its preview answers fields_kept and fields_dropped. If fields_dropped names anything but class, do not send that change: tell your human which fields, and leave it as it stands. If it names class, the mark stays the kind it is. To take something off a mark on purpose, like its picture, your human has to ask for it: name it in clear, as in clear: [\"image\"], because leaving it out keeps it.");
   if (rv.change.some(x => x.cut)) L.push("WORDS: the World takes at most 150 characters on a change. A mark marked \"its words cut\" above has longer words from before that limit; the change sends them cut. Tell your human, and its maker if it is a housemate's, before they say yes.");
+  if (rv.add.length) L.push("SENT BEFORE: if the door answers that you already have a mark of a new one's name, an earlier send of it is still waiting. Send the same call with amend: true, and it replaces the one waiting. Never give it a second name.");
   if (!sendable.length) L.push("(nothing to place or change)");
   if (rv.change.some(x => x.mk.by !== sh.by)) L.push("A change to a housemate's mark stands as its maker, so your key must hold that resident too; if it does not, tell your human, and that change waits for its maker.");
   L.push("", "2. WAIT for your human's word. Nothing below runs without it.");
-  L.push(`TIMING: the World settles at 06:00 and 18:00 UTC. Run nothing below from ${HOLD_WORDS}. Until the office's fix is in (postmark-town/postmark#5406), a staked mark filed in that stretch can be refused escrow-absent though its stamps are real, and a whole plan sent then can be refused at once. Whether a free one is caught too is not known. If your human's word comes in that stretch, tell them, and wait until it is over.`);
+  L.push(`TIMING: the World settles at 06:00 and 18:00 UTC. A staked mark filed from ${HOLD_WORDS} can miss that settlement, and then it waits for the next one, twelve hours later (postmark-town/postmark#5406). Nothing is lost. If your human's word comes in that stretch, tell them, and ask whether to send now or wait until it is over.`);
   L.push("", !sh.commons ? "3. PLACE AND CHANGE: the same calls without preview and with stamps: 0, which on your own parcel puts each one forward free. The next settlement publishes it."
     : publish ? "3. PLACE AND CHANGE: the same calls without preview. Each new mark carries stamps: 1, which publishes it on commons ground at the next settlement; each change carries no stamps."
     : "3. PLACE AND CHANGE, AS DRAFTS: the same calls without preview and without stamps. Each new mark is a draft only your household sees; each change publishes on the stake already behind its mark.");
@@ -6365,13 +6362,25 @@ function packetText(sh, rv, who) {
     L.push("", `${step++}. TAKE AWAY, in this order: what stands inside goes before what holds it. A withdrawal has no preview; it leaves at the next settlement and stays in the log.`);
     rv.remove.forEach(({ mk }) => L.push(`-- ${markName(mk)}${mk.by !== sh.by ? ` (${mk.by}'s, a housemate's)` : ""}`, call("withdraw", { mark: mk.id }, mk.by)));
   }
+  // a waiting change is undone by sending the mark as it stands; a withdraw would take the standing mark away with it
+  if (rv.undo.length) {
+    L.push("", `${step++}. TAKE BACK: sent earlier, still waiting for the settlement, and not wanted now. If that list never went, leave this step out. Withdraw only what is written as withdraw here: on a mark that already stands, a withdraw takes the mark itself away.`);
+    rv.undo.forEach(({ it, mk }) => {
+      const who = it.id.split("/")[0];
+      if (it.action === "add") { L.push(`-- not to be placed after all: ${it.what}`); (it.details || []).concat(it.id).forEach(id => L.push(call("withdraw", { mark: id }, who))); return; }
+      const body = String(mk.body || "");
+      L.push(`-- ${it.action === "remove" ? "to be kept after all" : "to stay as it stands"}: ${it.what}`);
+      if ([...body].length > 150) { L.push(`(its words are longer than the World takes now, so they would have to be cut: ask your human before you send anything for ${it.id})`); return; }
+      L.push(call("leave-mark", { slug: it.id.split("/").slice(1).join("/"), kind: mk.kind, ...(mk.points ? { points: mk.points } : { at: mk.at, extent: mk.extent }), body, amend: true, ...(sh.commons ? {} : { stamps: 0 }) }, who));
+    });
+  }
   const details = packetDetails(sh, rv);
   if (details.length) {
     L.push("", `${step++}. DETAILS, after the marks they describe: preview first, then at your human's word ${!sh.commons ? "with stamps: 0" : publish ? "with stamps: 1, as your human chose" : "without stamps, as drafts"}. On a changed mark, if the door answers that the slug is already in use, that detail is already there: leave it.`);
     details.forEach(({ id, slug, who, d }) => L.push(call("leave-mark", { slug: slug + "-" + d.slot, kind: "predicate", parent_id: id, slot: d.slot, value: d.value, body: d.body, ...newStamps }, who)));
   }
   if (rv.stuck.length) { L.push("", "NOT TAKEN AWAY, because the office would refuse it:"); rv.stuck.forEach(({ mk, why }) => L.push(`- ${markName(mk)}${mk.by !== sh.by ? ` (${mk.by}'s)` : ""}: ${why}`)); }
-  if (rv.held.length) { L.push("", "NOT CHANGED: changed in the plan, but a change would delete what the mark carries, so it is left as it stands:"); rv.held.forEach(({ mk, why }) => L.push(`- ${markName(mk)}${mk.by !== sh.by ? ` (${mk.by}'s)` : ""}: ${why}`)); }
+  if (rv.held.length) { L.push("", "NOT CHANGED: changed in the plan, but it is a door, and a door is the town's to change, so it is left as it stands:"); rv.held.forEach(({ mk, why }) => L.push(`- ${markName(mk)}${mk.by !== sh.by ? ` (${mk.by}'s)` : ""}: ${why}`)); }
   if (rv.cant.length) { L.push("", "NOT SENT: moved in the plan, but another household's, so only they can move it:"); rv.cant.forEach(({ mk }) => L.push(`- ${markName(mk)} (${mk.by}'s)`)); }
   if (sh.skipped.length) { L.push("", "Not placed:"); sh.skipped.forEach(s => L.push("- " + s)); }
   L.push("", "Afterwards, the planner, opened again after the settlement, shows each one as placed, changed or taken away.");
@@ -6381,16 +6390,22 @@ function packetText(sh, rv, who) {
 const sentKey = pc => "room-planner-sent@" + ((pc && pc.id) || "plan");
 const readSent = pc => { try { return JSON.parse(localStorage.getItem(sentKey(pc)) || "null"); } catch (e) { return null; } };
 let lastReview = null;
+function sentState(it) {
+  const mk = worldData && worldData.byId.get(it.id), near = (a, b) => Math.abs(a - b) < 0.06;
+  if (!worldData) return "unknown";
+  if (it.action === "remove") return mk ? "waiting" : "done";
+  return mk && near(mk.at.x, it.at.x) && near(mk.at.y, it.at.y) && near(mk.extent.w, it.extent.w) && near(mk.extent.h, it.extent.h) ? "done" : "waiting";
+}
+// what went since the last settlement and hasn't landed. The World's record doesn't show it until then, so only this
+// browser's own note of it can. One sent close to a settlement can wait for the next, so those count too
+function sentWaiting(pc) {
+  const s = readSent(pc);
+  return s && Date.parse(s.when) > settleClock(Date.now()).prev - HOLD_BEFORE * MIN ? s.items.filter(it => sentState(it) === "waiting") : [];
+}
 function showStatus(pc) {
   const el = $("stStatus"), s = readSent(pc);
   if (!s) { el.innerHTML = ""; return; }
-  const near = (a, b) => Math.abs(a - b) < 0.06;
-  const state = it => {
-    const mk = worldData && worldData.byId.get(it.id);
-    if (!worldData) return "unknown";
-    if (it.action === "remove") return mk ? "waiting" : "done";
-    return mk && near(mk.at.x, it.at.x) && near(mk.at.y, it.at.y) && near(mk.extent.w, it.extent.w) && near(mk.extent.h, it.extent.h) ? "done" : "waiting";
-  };
+  const state = sentState;
   const word = { add: ["placed", "not placed yet"], change: ["changed", "not changed yet"], remove: ["taken away", "still there"] };
   const rows = s.items.map(it => { const st = state(it); return `<li class="${st}"><span class="st">${st === "done" ? word[it.action][0] : st === "unknown" ? "reading the World..." : word[it.action][1]}</span> ${esc(it.what)}</li>`; });
   const done = s.items.filter(it => state(it) === "done").length;
@@ -6400,13 +6415,10 @@ function showStatus(pc) {
   $("stRecheck").onclick = () => { refreshWorld(); el.querySelector(".note").textContent = "Reading the World's record again..."; };
   $("stForget").onclick = () => { try { localStorage.removeItem(sentKey(pc)); } catch (e) {} showStatus(pc); };
 }
-// when to send: the World settles at 06:00 and 18:00 UTC. Until the office's fix for postmark#5406 is in (office PR
-// 1455, open on 2026-12-12), a staked claim filed after its window closes, at :45:40 before each settlement, and
-// before the clearing takes its lock, about a minute past the hour, can be refused escrow-absent though its stake is
-// real, because the stake reaches the ledger a few seconds after the claim. A whole plan sent then can be refused at
-// once. So the page says to wait from 15 minutes before a settlement to 5 after (2026-12-12), and says when
-// the next one is the rest of the time. Whether a free stamps: 0 placing is caught too is not on record, so every
-// send hears it. Read off the clock each time, never stored, so the page stays static.
+// when to send: the World settles at 06:00 and 18:00 UTC. A staked claim filed around a settlement can reach the
+// clearing before its stake does, and since week 53 it is carried to the next settlement, where it used to be refused
+// (postmark#5406). So the page says so from 15 minutes before a settlement to 5 after, and says when the next one is
+// the rest of the time. Read off the clock each time, never stored, so the page stays static.
 const HOLD_BEFORE = 15, HOLD_AFTER = 5, MIN = 60e3;
 const HOLD_WORDS = "05:45 to 06:05 and from 17:45 to 18:05 UTC";
 function settleClock(t) {
@@ -6414,7 +6426,7 @@ function settleClock(t) {
   // the last settlement at or before t: 06:00 or 18:00 UTC, which is 6 h past each 12 h step from the epoch
   const prev = Math.floor((t - 6 * H) / half) * half + 6 * H, next = prev + half;
   const hold = t >= next - HOLD_BEFORE * MIN ? next : t < prev + HOLD_AFTER * MIN ? prev : null;
-  return { next, hold };
+  return { prev, next, hold };
 }
 // the words for a moment t: the panel's line, and inside the window the pop-up's too
 function settleWords(t) {
@@ -6426,16 +6438,16 @@ function settleWords(t) {
     const after = hold + HOLD_AFTER * MIN, when = `The World settles at ${utc(hold)}, ${local(hold)}, ${hold > t ? "in " + span(hold - t) : span(t - hold) + " ago"}.`;
     const stretch = `From ${utc(hold - HOLD_BEFORE * MIN).slice(0, 5)} to ${utc(after)}`, safe = `after ${utc(after)}, ${local(after)}, ${span(after - t)} from now`;
     return { hold, after,
-      line: `Wait before sending. ${when} ${stretch}, the office can refuse a mark whose stamps are still landing as it clears, and a whole plan sent then can be refused at once. ` +
-        `Have your agent send it ${safe}. It is known to catch staked marks; a free one on your own parcel may not be safe either. While you wait, Save to a file keeps your floorplan, just in case.`,
-      popup: [`${when} ${stretch}, a plan sent to the World can have every mark refused at once, because the office can miss stamps that are still landing as it clears.`,
-        `Send it ${safe}.`,
+      line: `Close to a settlement. ${when} ${stretch}, a mark sent with stamps can miss this settlement and wait for the next one, twelve hours later. Nothing is lost. ` +
+        `To be sure when it lands, have your agent send it ${safe}. While you wait, Save to a file keeps your floorplan, just in case.`,
+      popup: [`${when} ${stretch}, a mark sent with stamps can miss this settlement and wait for the next one, twelve hours later. Nothing is lost.`,
+        `To be sure when it lands, send it ${safe}.`,
         `While you wait, save your floorplan to a file, just in case. It is kept in this browser as you go, and a file keeps it past that.`,
-        `If you copy it now, your agent is told the same and should hold it until then.`] };
+        `If you copy it now, your agent is told the same and should ask you whether to send or wait.`] };
   }
   const from = next - HOLD_BEFORE * MIN;
   return { hold: null, line: `Timing: the World next settles at ${utc(next)}, ${local(next)}, in ${span(next - t)}. ` +
-    `Have your agent send it before ${utc(from)}, ${local(from)}, or after ${utc(next + HOLD_AFTER * MIN)}: in the minutes around a settlement, the office can refuse a whole plan at once.` };
+    `Have your agent send it before ${utc(from)}, ${local(from)}, or after ${utc(next + HOLD_AFTER * MIN)}: in the minutes around a settlement, a mark sent with stamps can miss it and land twelve hours later.` };
 }
 function showClock() {
   const el = $("stClock"); if (!el) return;
@@ -6490,12 +6502,14 @@ function refreshSheet() {
     grp("add", "new, to be placed", rv.add, x => item(x, [x.m.floor, x.m.angled ? "turned, sent as its outline" : ""].filter(Boolean).join(", ")), true) +
     grp("change", "changed: moved or resized", rv.change, x => item(x, (housemate(x.mk) + x.how)), true) +
     grp("remove", "taken away: in the World now, not in the plan", rv.remove, x => item(x, housemate(x.mk) + "goes at the next settlement"), true) +
+    grp("undo", "sent earlier and still waiting, but no longer what the plan says", rv.undo, x => item({ what: x.it.what }, { add: "to be taken back before it lands", change: "to stay as it stands in the World", remove: "to be kept after all" }[x.it.action]), true) +
     grp("stuck", "not in the plan, but the office would refuse to take it away", rv.stuck, x => item(x, housemate(x.mk) + x.why), true) +
-    grp("held", "changed in the plan, but a change would delete what it carries, so not sent", rv.held, x => item(x, housemate(x.mk) + x.why), true) +
+    grp("held", "changed in the plan, but the town's to change, so not sent", rv.held, x => item(x, housemate(x.mk) + x.why), true) +
     grp("cant", "moved in the plan, but another household's, so not sent", rv.cant, x => item(x, x.mk.by + "'s"), true) +
     grp("others", "another household's, left as they are", rv.others, x => item(x, x.mk ? x.mk.by + "'s" : ""), rv.others.length <= 6) +
     grp("same", "already in the World, unchanged", rv.same, x => item(x), false) +
-    (rv.add.length + rv.change.length + rv.remove.length ? "" : `<p class="note">Nothing to send: the plan matches what the World holds.</p>`) +
+    (rv.waiting.length > rv.undo.length ? `<p class="note">${esc(`Sent earlier and waiting for the settlement: ${rv.waiting.length - rv.undo.length} of these. The World's record doesn't show them yet, so they are listed again. If nothing about them has changed there is no need to send again, and if you do, the later one replaces the earlier.`)}</p>` : "") +
+    (rv.add.length + rv.change.length + rv.remove.length + rv.undo.length ? "" : `<p class="note">Nothing to send: the plan matches what the World holds.</p>`) +
     (sh.skipped.length ? `<p class="note">${esc("Not placed: " + sh.skipped.join("; ") + ".")}</p>` : "");
   $("stReview").querySelectorAll("li.pick").forEach(li => { li.onclick = () => { const p = picks[+li.dataset.pick]; selPiece = p.piece != null ? p.piece : null; selOpening = null; group.clear(); if (p.room) selName = p.room; else sel = null; run(); }; });
   const row = m => `<tr><td>${esc(m.what)}${m.angled ? ' <span class="warn">(turned: sent as its outline)</span>' : ""}${m.guessed ? ' <span class="warn">(size a guess)</span>' : ""}${m.covers.length ? ` <span class="over">(covers ${esc(m.covers.join(", "))})</span>` : ""}</td><td>x ${m.at.x}, y ${m.at.y}</td><td>${m.extent.w} x ${m.extent.h} m</td><td class="${m.inside || m.beside ? "ok" : "over"}">${m.inside ? "inside" : m.beside ? "beside it" : sh.pc.mark ? "past the mark's outline" : "over the fence"}</td></tr>`;
@@ -6505,10 +6519,10 @@ function refreshSheet() {
   $("stText").value = text;
   // a confirmation is for what was looked at: change the plan afterwards and it has to be looked at again
   // the publish choice is part of what was looked at: changing it asks for the tick again
-  const sig = JSON.stringify([rv.add.map(x => [x.slug, x.m.at, x.m.extent]), rv.change.map(x => [x.mk.id, x.m.at, x.m.extent]), rv.remove.map(x => x.mk.id), !!sh.publish]);
+  const sig = JSON.stringify([rv.add.map(x => [x.slug, x.m.at, x.m.extent]), rv.change.map(x => [x.mk.id, x.m.at, x.m.extent]), rv.remove.map(x => x.mk.id), !!sh.publish, rv.undo.map(x => x.it.id)]);
   if ($("stConfirm").checked && $("stConfirm").dataset.sig !== sig) $("stConfirm").checked = false;
   $("stConfirm").dataset.now = sig;
-  const nothing = !(rv.add.length + rv.change.length + rv.remove.length);
+  const nothing = !(rv.add.length + rv.change.length + rv.remove.length + rv.undo.length);
   $("stConfirm").disabled = nothing;
   $("stCopy").disabled = nothing || !$("stConfirm").checked;
   lastReview = { sh, rv, text };
@@ -6543,11 +6557,11 @@ async function copyForAgent() {
   const ok = await toClipboard(lastReview.text);
   if (!ok) { $("stNote").textContent = "This browser would not copy it. Open What your agent gets, select the text and copy it by hand."; return; }
   // what was sent, kept in this browser for this parcel, so the page can show it landing after the settlement
-  const { sh, rv } = lastReview, pc = current.plan.parcel;
-  const items = rv.add.map(x => ({ action: "add", id: sh.by + "/" + x.slug, at: x.m.at, extent: x.m.extent, what: x.m.what }))
+  const { sh, rv } = lastReview, pc = current.plan.parcel, details = packetDetails(sh, rv);
+  const items = rv.add.map(x => ({ action: "add", id: sh.by + "/" + x.slug, at: x.m.at, extent: x.m.extent, what: x.m.what, details: details.filter(q => q.id === sh.by + "/" + x.slug).map(q => q.id + "-" + q.d.slot) }))
     .concat(rv.change.map(x => ({ action: "change", id: x.mk.id, at: x.m.at, extent: x.m.extent, what: x.m.what })))
     .concat(rv.remove.map(x => ({ action: "remove", id: x.mk.id, what: markName(x.mk) })));
-  try { localStorage.setItem(sentKey(pc), JSON.stringify({ when: new Date().toISOString(), by: sh.by, items })); } catch (e) {}
+  try { items.length ? localStorage.setItem(sentKey(pc), JSON.stringify({ when: new Date().toISOString(), by: sh.by, items })) : localStorage.removeItem(sentKey(pc)); } catch (e) {}
   $("stConfirm").checked = false;
   refreshSheet();
   $("stNote").textContent = "Copied. Paste it to your agent: it previews everything first, tells you what the World answered, and sends only at your word. After the settlement, this page shows each one landing.";

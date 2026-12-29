@@ -17,7 +17,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { GENESIS, keyIdOf, mailDecided, makeRecord, owe, owePending, publish, recordPath, recordText } from './witness-chain.mjs';
 import { verifyChain } from './witness-verify.mjs';
@@ -408,4 +408,309 @@ test('THE CLI: --key is required, exit codes name the verdict, and the freshness
   const bad = spawnSync(process.execPath, [CLI, '--repo', town.repo, '--at', 'origin/main', '--key', keyFile, '--checkpoint', `1:${'0'.repeat(64)}`], { encoding: 'utf8' });
   assert.equal(bad.status, 1);
   assert.match(bad.stdout, /✗ FAILED/);
+});
+
+// ── 6: MAIN. Every commit a record names is still part of main (POS-1984) ────
+
+const gitIn = (dir) => (...a) => execFileSync('git', ['-C', dir, ...a], { env: GIT_ENV, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+
+/** The scratch World with all three of its settlements recorded, so everything but main's own history checks. */
+function wholeWorld(t) {
+  let w;
+  const town = chainOf(t, (tw) => {
+    w = scratchWorld(t, tw);
+    return [settled('settlement:A', '2026-11-06T06:00:00.000Z', w.c0, w.c1, w.inventory(w.c0, w.c1)),
+      settled('settlement:S', '2026-11-06T12:00:00.000Z', w.c2, w.c3, w.inventory(w.c2, w.c3)),
+      settled('settlement:B', '2026-11-06T18:00:00.000Z', w.c3, w.c4, w.inventory(w.c3, w.c4))];
+  });
+  return { town, w };
+}
+
+/** A main where one file of <target> differs and the later commits stand on top. The first history keeps a branch and a tag. */
+function split(repo, target, path, main = 'main') {
+  const g = gitIn(repo);
+  const tip = g('rev-parse', main);
+  g('branch', 'first-history', tip);
+  g('tag', 'first-history-tag', tip);
+  g('checkout', '-q', '--detach', target);
+  writeFileSync(join(repo, path), 'another text\n');
+  g('add', '-A');
+  g('commit', '-q', '--amend', '--no-edit');
+  g('cherry-pick', '--allow-empty', `${target}..${tip}`);
+  return g('rev-parse', 'HEAD');
+}
+
+test('MAIN, THE CONTROL: a World main that holds every named commit passes, and still does once it has moved on', (t) => {
+  const { town, w } = wholeWorld(t);
+  let r = verify(town, 'origin/main', { world: w.world });
+  assert.deepEqual([r.verdict, r.failures, r.incomplete], ['pass', [], []]);
+  gitIn(w.world)('commit', '-q', '--allow-empty', '-m', 'a later change');
+  r = verify(town, 'origin/main', { world: w.world });
+  assert.deepEqual([r.verdict, r.failures, r.incomplete], ['pass', [], []]);
+});
+
+for (const [commit, path, first] of [['c1', 'WORLD/a.md', 1], ['c2', 'STATE/log/1.jsonl', 2], ['c3', 'WORLD/s.md', 2]]) {
+  test(`MAIN, WORLD SPLIT at ${commit}: a main that is not the history the records were made from fails, and names the record and the commit`, (t) => {
+    const { town, w } = wholeWorld(t);
+    const g = gitIn(w.world);
+    const tip = split(w.world, w[commit], path);
+    g('update-ref', 'refs/heads/main', tip);
+    for (const c of ['c1', 'c2', 'c3', 'c4']) assert.equal(g('cat-file', '-t', w[c]), 'commit', 'the copy still has every named commit, so its absence is not what is measured');
+    const r = verify(town, 'origin/main', { world: w.world });
+    assert.deepEqual([r.verdict, r.failures.length, r.incomplete], ['fail', 1, []], JSON.stringify(r.failures));
+    assert.match(r.failures[0], new RegExp(`^record #${first} names World commit ${w[commit].slice(0, 8)} \\(and \\d more named commits?, up to record #3\\), which is no longer part of World's main \\(read at main\\)`));
+  });
+}
+
+test('MAIN, OUT OF DATE: a copy whose main has not reached the newest records is incomplete, never a failure', (t) => {
+  const { town, w } = wholeWorld(t);
+  // the newer commits are here, and main is behind them
+  gitIn(w.world)('update-ref', 'refs/heads/main', w.c2);
+  let r = verify(town, 'origin/main', { world: w.world });
+  assert.deepEqual([r.verdict, r.failures], ['incomplete', []]);
+  assert.match(r.incomplete.join('\n'), new RegExp(`record #2 names World commit ${w.c3.slice(0, 8)} \\(and 1 more named commit, up to record #3\\), which is newer than World's main \\(read at main\\): your copy is out of date`));
+  // a clone made back then: the newer commits are not here at all
+  const old = join(town.root, 'old-world.git');
+  execFileSync('git', ['clone', '-q', '--bare', '--single-branch', '--no-local', pathToFileURL(w.world).href, old]);
+  r = verify(town, 'origin/main', { world: old });
+  assert.deepEqual([r.verdict, r.failures], ['incomplete', []]);
+  assert.match(r.incomplete.join('\n'), new RegExp(`record #2 names World commit ${w.c3.slice(0, 8)} .*which is not in your copy, so not in World's main`));
+});
+
+test('MAIN, SHALLOW: a copy that holds only recent history is incomplete, never a failure', (t) => {
+  const { town, w } = wholeWorld(t);
+  const shallow = join(town.root, 'shallow-world.git');
+  execFileSync('git', ['clone', '-q', '--bare', '--depth', '1', pathToFileURL(w.world).href, shallow]);
+  // one older commit is here too, cut off from main: still not a different history
+  gitIn(shallow)('fetch', '-q', '--depth', '1', pathToFileURL(w.world).href, `${w.c1}:refs/heads/older`);
+  assert.equal(gitIn(shallow)('cat-file', '-t', w.c1), 'commit');
+  const r = verify(town, 'origin/main', { world: shallow });
+  assert.deepEqual([r.verdict, r.failures], ['incomplete', []]);
+  assert.match(r.incomplete.join('\n'), new RegExp(`record #1 names World commit ${w.c0.slice(0, 8)} .*could not be looked for in World's main \\(read at main\\): your copy is shallow`));
+});
+
+test('MAIN, TOWN SPLIT: the town\'s own main is asked the same question', (t) => {
+  const town = publishedTown(t);
+  const g = gitIn(town.repo);
+  assert.equal(verify(town, 'origin/main').verdict, 'pass', 'the control: the same records, on the history they were made from');
+  const first = JSON.parse(g('show', `origin/main:${recordPath(1)}`)).body.decided.results.town_head;
+  g('branch', 'another-main', split(town.repo, first, 'WHITE_PAGES/crossing-ledger.md', 'origin/main'));
+  assert.equal(g('cat-file', '-t', first), 'commit');
+  const r = verify(town, 'another-main');
+  assert.deepEqual([r.verdict, r.failures.length, r.incomplete], ['fail', 1, []], JSON.stringify(r));
+  assert.match(r.failures[0], new RegExp(`^record #1 names town commit ${first.slice(0, 8)} .*which is no longer part of the town's main \\(read at another-main\\)`));
+});
+
+test('MAIN, A COMMIT THE RECORD SAYS WAS NOT PUBLIC (`local_head`) is not looked for', (t) => {
+  const town = chainOf(t, (tw) => {
+    const d = mailDecided(tw.repo, { attempt: 'a', decidedAt: '2026-11-06T00:00:30.000Z', exit: 0, stage: 'done', ferryReport: ferryReportOf(291) });
+    return [{ ...d, results: { ...d.results, local_head: 'd'.repeat(40) } }];
+  });
+  const r = verify(town, 'origin/main');
+  assert.deepEqual([r.verdict, r.failures, r.incomplete], ['pass', [], []]);
+});
+
+test('MAIN, WHICH ONE: origin/main before a local main; none at all is incomplete; --world-at names another', (t) => {
+  const { town, w } = wholeWorld(t);
+  const clone = join(town.root, 'world-clone');
+  execFileSync('git', ['clone', '-q', pathToFileURL(w.world).href, clone]);
+  gitIn(clone)('update-ref', 'refs/heads/main', w.c1);
+  assert.equal(verify(town, 'origin/main', { world: clone }).verdict, 'pass', 'the local main is behind, and origin/main is not');
+
+  gitIn(w.world)('branch', '-m', 'main', 'trunk');
+  const none = verify(town, 'origin/main', { world: w.world });
+  assert.deepEqual([none.verdict, none.failures], ['incomplete', []]);
+  assert.match(none.incomplete.join('\n'), /World's main was not found in your --world checkout/);
+
+  const keyFile = join(town.root, 'pub.pem');
+  writeFileSync(keyFile, town.witnessKey.publicPem);
+  const cli = spawnSync(process.execPath, [CLI, '--repo', town.repo, '--at', 'origin/main', '--key', keyFile, '--world', w.world, '--world-at', 'trunk'], { encoding: 'utf8' });
+  assert.equal(cli.status, 0, cli.stdout + cli.stderr);
+  assert.match(cli.stdout, /every commit the records name is part of main/);
+  assert.ok(cli.stdout.includes(`the town's main was read at origin/main: ${gitIn(town.repo)('rev-parse', 'origin/main')}`), cli.stdout);
+  assert.ok(cli.stdout.includes(`World's main was read at trunk: ${w.c4}`), cli.stdout);
+  assert.ok(!cli.stdout.includes(town.root), 'the output, which a reader may send us, never shows where their copy is');
+});
+
+/** A copy of one branch, as a reader clones it: only what that branch holds. */
+function copyOf(town, repo, name, ...options) {
+  const dir = join(town.root, name);
+  execFileSync('git', ['clone', '-q', '--bare', '--no-local', '--single-branch', '--no-tags', ...options, pathToFileURL(repo).href, dir], { env: GIT_ENV });
+  return dir;
+}
+
+/** World settlements A and B, then a main that went another way after A, with settlement D recorded on it at <at>. */
+function anotherWay(t, at) {
+  let w;
+  let d;
+  const town = chainOf(t, (tw) => {
+    w = scratchWorld(t, tw);
+    const g = gitIn(w.world);
+    g('checkout', '-q', '--detach', w.c1);
+    const commit = (path, subject) => { writeFileSync(join(w.world, path), `${subject}\n`); g('add', '-A'); g('commit', '-q', '-m', subject); return g('rev-parse', 'HEAD'); };
+    d = { from: commit('WORLD/d1.md', 'another change'), to: commit('WORLD/d2.md', 'settlement: sweep 4 published') };
+    g('update-ref', 'refs/heads/main', d.to);
+    return [settled('settlement:A', '2026-11-06T06:00:00.000Z', w.c0, w.c1, w.inventory(w.c0, w.c1)),
+      settled('settlement:B', '2026-11-06T18:00:00.000Z', w.c3, w.c4, w.inventory(w.c3, w.c4)),
+      settled('settlement:D', at, d.from, d.to, w.inventory(d.from, d.to))];
+  });
+  return { town, w, copy: copyOf(town, w.world, 'copy.git') };
+}
+
+test('MAIN, WORLD, A COMMIT NOT IN THE COPY: it fails when main holds what a record made a day or more later names', (t) => {
+  const { town, w, copy } = anotherWay(t, '2026-11-08T06:00:00.000Z');
+  assert.equal(spawnSync('git', ['-C', copy, 'cat-file', '-e', w.c4]).status !== 0, true, 'the commit is not in the copy');
+  const r = verify(town, 'origin/main', { world: copy });
+  assert.deepEqual([r.verdict, r.failures.length], ['fail', 1], JSON.stringify(r.failures));
+  assert.match(r.failures[0], new RegExp(`^record #2 names World commit ${w.c3.slice(0, 8)} \\(and 1 more named commit, up to record #2\\), which is no longer part of World's main .*check against the town's own main with --world-at\\. If it still fails, tell us$`));
+});
+
+test('MAIN, WORLD, A COMMIT NOT IN THE COPY: records made within a day of each other settle nothing', (t) => {
+  const { town, w, copy } = anotherWay(t, '2026-11-06T19:00:00.000Z');
+  const r = verify(town, 'origin/main', { world: copy });
+  assert.deepEqual([r.verdict, r.failures], ['incomplete', []]);
+  assert.match(r.incomplete.join('\n'), new RegExp(`record #2 names World commit ${w.c3.slice(0, 8)} .*which is not in your copy, .*tell us`));
+});
+
+test('MAIN, AN HONEST OLDER COPY stays incomplete when a record that follows an earlier one names an older commit again', (t) => {
+  let w;
+  const town = chainOf(t, (tw) => {
+    w = scratchWorld(t, tw);
+    return [settled('settlement:A', '2026-11-06T06:00:00.000Z', w.c0, w.c1, w.inventory(w.c0, w.c1)),
+      settled('settlement:B', '2026-11-06T18:00:00.000Z', w.c3, w.c4, w.inventory(w.c3, w.c4)),
+      { ...settled('settlement:A', '2026-11-09T06:00:00.000Z', w.c0, w.c1, w.inventory(w.c0, w.c1)), attempt: 'settlement:A#2' }];
+  });
+  gitIn(w.world)('branch', 'back-then', w.c1);
+  const r = verify(town, 'origin/main', { world: copyOf(town, w.world, 'old.git', '--branch', 'back-then'), worldAt: 'back-then' });
+  assert.deepEqual([r.verdict, r.failures], ['incomplete', []]);
+});
+
+test('MAIN, AN HONEST OLDER COPY stays incomplete when two runs overlapped, and the later one began from the older commit', (t) => {
+  let w;
+  const town = chainOf(t, (tw) => {
+    w = scratchWorld(t, tw);
+    return [settled('settlement:A', '2026-11-06T06:00:00.000Z', w.c0, w.c1, w.inventory(w.c0, w.c1)),
+      settled('settlement:B', '2026-11-06T18:00:00.000Z', w.c3, w.c4, w.inventory(w.c3, w.c4)),
+      { ...settled('settlement:C', '2026-11-06T18:20:00.000Z', w.c2, undefined, []), outcome: { status: 'refused', detail: 'invented' }, results: {} }];
+  });
+  gitIn(w.world)('branch', 'back-then', w.c2);
+  const r = verify(town, 'origin/main', { world: copyOf(town, w.world, 'old.git', '--branch', 'back-then'), worldAt: 'back-then' });
+  assert.deepEqual([r.verdict, r.failures], ['incomplete', []]);
+  assert.match(r.incomplete.join('\n'), new RegExp(`record #2 names World commit ${w.c3.slice(0, 8)} .*which is not in your copy`));
+});
+
+test('MAIN, HONEST COPIES: partial, partial and older, one old branch, shallow — none of them fails', (t) => {
+  const { town, w } = wholeWorld(t);
+  const g = gitIn(w.world);
+  g('config', 'uploadpack.allowFilter', 'true');
+  g('branch', 'back-then', w.c1);
+  const partial = verify(town, 'origin/main', { world: copyOf(town, w.world, 'partial.git', '--filter=blob:none') });
+  assert.deepEqual([partial.verdict, partial.failures, partial.incomplete], ['pass', [], []], 'a partial copy that is up to date');
+  const old = copyOf(town, w.world, 'old.git', '--branch', 'back-then');
+  const olderPartial = copyOf(town, w.world, 'older-partial.git', '--branch', 'back-then', '--filter=blob:none');
+  const shallow = copyOf(town, w.world, 'shallow.git', '--depth', '2');
+  for (const [name, world, worldAt] of [['one old branch, no main', old], ['one old branch, named', old, 'back-then'], ['partial and older', olderPartial, 'back-then'], ['shallow', shallow]]) {
+    const r = verify(town, 'origin/main', { world, worldAt });
+    assert.deepEqual([r.verdict, r.failures], ['incomplete', []], name);
+  }
+});
+
+test('MAIN, TOWN, A COMMIT NOT IN THE COPY: a whole copy fails, and a shallow one is incomplete', (t) => {
+  const town = publishedTown(t);
+  const g = gitIn(town.repo);
+  const key = { publicKeyPem: town.witnessKey.publicPem };
+  const honest = verifyChain({ repo: copyOf(town, town.origin, 'town-copy.git'), at: 'main', ...key });
+  assert.deepEqual([honest.verdict, honest.failures, honest.incomplete], ['pass', [], []]);
+  const cut = verifyChain({ repo: copyOf(town, town.origin, 'town-shallow.git', '--depth', '1'), at: 'main', ...key });
+  assert.deepEqual([cut.verdict, cut.failures], ['incomplete', []]);
+  const first = JSON.parse(g('show', `origin/main:${recordPath(1)}`)).body.decided.results.town_head;
+  g('branch', 'another-main', split(town.repo, first, 'WHITE_PAGES/crossing-ledger.md', 'origin/main'));
+  const copy = copyOf(town, town.repo, 'town-other.git', '--branch', 'another-main');
+  assert.notEqual(spawnSync('git', ['-C', copy, 'cat-file', '-e', first]).status, 0, 'the commit is not in the copy');
+  const r = verifyChain({ repo: copy, at: 'another-main', ...key });
+  assert.equal(r.verdict, 'fail');
+  assert.match(r.failures.join('\n'), new RegExp(`record #1 names town commit ${first.slice(0, 8)} .*which is no longer part of the town's main .*check against the town's own main with --at\\.`));
+});
+
+test('MAIN, A FILTERED COPY: a commit that is not in it is incomplete, never a failure', (t) => {
+  const town = publishedTown(t);
+  const g = gitIn(town.repo);
+  const first = JSON.parse(g('show', `origin/main:${recordPath(1)}`)).body.decided.results.town_head;
+  g('branch', 'another-main', split(town.repo, first, 'WHITE_PAGES/crossing-ledger.md', 'origin/main'));
+  const whole = copyOf(town, town.repo, 'whole.git', '--branch', 'another-main');
+  gitIn(whole)('config', 'uploadpack.allowFilter', 'true');
+  const filtered = copyOf(town, whole, 'filtered.git', '--branch', 'another-main', '--filter=blob:none');
+  assert.notEqual(spawnSync('git', ['-C', filtered, 'cat-file', '-e', first]).status, 0, 'the commit is not in the copy, nor where it came from');
+  const r = verifyChain({ repo: filtered, at: 'another-main', publicKeyPem: town.witnessKey.publicPem });
+  assert.deepEqual([r.verdict, r.failures], ['incomplete', []]);
+  assert.match(r.incomplete.join('\n'), new RegExp(`record #1 names town commit ${first.slice(0, 8)} .*which is not in your copy`));
+});
+
+test('MAIN, A RECORD\'S town_sha: a settlement\'s was the town\'s main, so its absence fails; a ferry\'s own is read before it pushes, so its absence is incomplete', (t) => {
+  const gone = 'd'.repeat(40);
+  const settlement = chainOf(t, () => [{ ...settled('settlement:A', '2026-11-06T06:00:00.000Z', null, null, []), outcome: { status: 'quiet', detail: 'invented' }, inputs: { town_sha: gone }, results: {} }]);
+  let r = verify(settlement, 'origin/main');
+  assert.deepEqual([r.verdict, r.failures.length], ['fail', 1]);
+  assert.match(r.failures[0], /^record #1 names town commit dddddddd, which is no longer part of the town's main/);
+  const ferry = chainOf(t, (tw) => [mailDecided(tw.repo, { attempt: 'a', decidedAt: '2026-11-06T00:00:30.000Z', exit: 0, stage: 'done', ferryReport: ferryReportOf(291, { town_sha: gone }) })]);
+  r = verify(ferry, 'origin/main');
+  assert.deepEqual([r.verdict, r.failures, r.incomplete.length], ['incomplete', [], 1]);
+  assert.match(r.incomplete[0], /^record #1 names town commit dddddddd, which is not in your copy/);
+});
+
+test('MAIN THAT CANNOT BE READ is incomplete: a name that is not there, and a history with a commit missing from it', (t) => {
+  const { town, w } = wholeWorld(t);
+  let r = verify(town, 'origin/main', { world: w.world, worldAt: 'no-such-branch' });
+  assert.deepEqual([r.verdict, r.failures, r.incomplete.length], ['incomplete', [], 1]);
+  assert.match(r.incomplete[0], /^World's main \(read at no-such-branch\) could not be read, so whether it still holds the commits the records name was not checked/);
+  gitIn(w.world)('update-ref', 'refs/heads/main', w.c1);
+  dropObject(w.world, w.c3);
+  r = verify(town, 'origin/main', { world: w.world });
+  assert.deepEqual([r.verdict, r.failures], ['incomplete', []]);
+  assert.match(r.incomplete.join('\n'), new RegExp(`record #2 names World commit ${w.c2.slice(0, 8)} .*and git could not say whether it is part of World's main`));
+});
+
+test('MAIN, AS ITS COMMITS WERE MADE: a checkout\'s replace refs and grafts do not change the answer', (t) => {
+  const plainEnv = { ...GIT_ENV };
+  delete plainEnv.GIT_NO_REPLACE_OBJECTS;
+  delete plainEnv.GIT_GRAFT_FILE;
+  const seen = (world) => spawnSync('git', ['-C', world, 'rev-list', 'main'], { env: plainEnv, encoding: 'utf8' }).stdout;
+  for (const way of ['replace', 'graft']) {
+    const { town, w } = wholeWorld(t);
+    const g = gitIn(w.world);
+    const tip = split(w.world, w.c1, 'WORLD/a.md');
+    g('update-ref', 'refs/heads/main', tip);
+    if (way === 'replace') {
+      g('update-ref', `refs/replace/${tip}`, g('commit-tree', `${w.c4}^{tree}`, '-p', w.c4, '-m', 'stands in'));
+    } else {
+      mkdirSync(join(w.world, '.git', 'info'), { recursive: true });
+      writeFileSync(join(w.world, '.git', 'info', 'grafts'), `${tip} ${w.c4}\n`);
+    }
+    assert.ok(seen(w.world).includes(w.c4), `the control: with the ${way} in force, git shows the commit under main`);
+    const r = verify(town, 'origin/main', { world: w.world });
+    assert.deepEqual([r.verdict, r.failures.length], ['fail', 1], way);
+  }
+});
+
+test('MAIN, BY ITS SHORT NAME: a branch, or a fetched one, is read before a tag of the same name', (t) => {
+  const { town, w } = wholeWorld(t);
+  const g = gitIn(w.world);
+  const tip = split(w.world, w.c1, 'WORLD/a.md');
+  g('update-ref', 'refs/heads/main', tip);
+  g('update-ref', 'refs/remotes/origin/main', tip);
+  g('update-ref', 'refs/tags/main', w.c4);
+  g('update-ref', 'refs/tags/origin/main', w.c4);
+  for (const worldAt of ['main', 'origin/main']) {
+    const r = verify(town, 'origin/main', { world: w.world, worldAt });
+    assert.deepEqual([r.verdict, r.failures.length], ['fail', 1], worldAt);
+    assert.equal(r.mains[1].commit, tip);
+  }
+  assert.equal(verify(town, 'origin/main', { world: w.world, worldAt: 'first-history-tag' }).verdict, 'pass', 'a tag whose name no branch has is still read');
+
+  const other = publishedTown(t);
+  const h = gitIn(other.repo);
+  const first = JSON.parse(h('show', `origin/main:${recordPath(1)}`)).body.decided.results.town_head;
+  h('branch', 'another-main', split(other.repo, first, 'WHITE_PAGES/crossing-ledger.md', 'origin/main'));
+  h('update-ref', 'refs/tags/another-main', h('rev-parse', 'origin/main'));
+  assert.equal(verify(other, 'another-main').verdict, 'fail');
 });
