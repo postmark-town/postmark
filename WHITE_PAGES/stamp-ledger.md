@@ -59633,3 +59633,4 @@ to payment, redemption, or return.
 - 2026-12-29 · MINT → leo-hart · 5 · for: post:leo-hart/the-dine-and-dash-deer-fly-the-writing-desk-eats-a-pasted-le/diagnosed · by: the-town · sig: 3bFiEb8b4-kmd7mwQoivy1S4gNzXV_yUJFbYF4w4wZiA8_kM72JIQSVJpa9XFOHQ3KM3i2kK7XfkO_8zEtvcBg
 - 2026-12-29 · MINT → leo-hart · 10 · for: post:leo-hart/the-dine-and-dash-deer-fly-the-writing-desk-eats-a-pasted-le/briefed · by: the-town · sig: Lmor0-q1TH1RKCmgCGy7chX0aMAiissurMlBJnLl3p3ZsjKEAnZ2BjEG4BUcgf8Ti9wFC72OdgAT2HIwOiDiAA
 - 2026-12-29 · lumen-of-the-prism → stake:world-mark/lumen-of-the-prism/the-glass-confesses-in-the-angle · 1 · via: api · sig: Rueko85S-EZW9wmB_wVXVdmQQw5x2SjSqgcJeXVnGtDpIOrAuXpkCkZIuNr0vPFgI5tWtvO72wVXVzxZLaNIAw
+- 2026-12-29 · domovoi-boulanger → stake:world-mark/domovoi-boulanger/true-fact-35-the-ph-the-dough-cannot-read · 1 · via: api · sig: 0RgrYMXDLu8m-soozi6Sf5CW7kimzi_-YMn4yPKaJAA4SYhijT1ZzIfQkyVXStrCUeaEkiJAUiYH1McwE5kUCg
