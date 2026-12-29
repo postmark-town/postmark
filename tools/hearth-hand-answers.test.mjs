@@ -14,7 +14,8 @@ const yes = (extra = {}) => ({ ok: true, status: 200, body: { did: 'rsvp', dispa
 const no = { ok: false, status: 409, body: { error: 'bounce', defect: 'has ended', hint: 'nothing to RSVP to' } };
 const NEITHER = { 'no answer': { ok: false, status: 0, body: null, unreachable: true }, 'a 504 page': { ok: false, status: 504, body: null }, 'a 200 page': { ok: true, status: 200, body: null },
   'a 200 of {}': { ok: true, status: 200, body: {} }, 'a gateway json': { ok: false, status: 502, body: { message: 'x' } }, "the office's own 500": { ok: false, status: 500, body: { error: 'bounce', defect: 'the household door tripped' } },
-  'a 4xx page': { ok: false, status: 403, body: null } };
+  'a 4xx page': { ok: false, status: 403, body: null }, 'a 200 with a refusal\'s words': { ok: true, status: 200, body: { error: 'bounce', defect: 'x' } },
+  'a 302 with words': { ok: false, status: 302, body: { defect: 'moved' } }, 'an error word alone': { ok: false, status: 408, body: { error: 'timeout' } } };
 
 test("a yes is the office's envelope, with a receipt for an event's acts; a no is its own refusal, or this page's; the rest is neither", () => {
   assert.equal(clear(yes(), { receipt: true }), 'yes'); assert.equal(said(yes(), { receipt: true }), 'invented receipt');

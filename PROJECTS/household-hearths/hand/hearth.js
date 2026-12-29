@@ -31,7 +31,7 @@ const words = (v) => typeof v === "string" && v.trim() !== "";
 
 /**
  * What an answer says: "yes", "no" or "unsure". A yes is the office's own: a 2xx in its doors' envelope ({ did, result }), and for an event's acts
- * (`receipt: true`) with the receipt it always writes. A no is the office's own readable refusal, a 4xx with its words, or this page's own (`refused`:
+ * (`receipt: true`) with the receipt it always writes. A no is the office's own readable refusal, a 4xx with its `defect`, or this page's own (`refused`:
  * nothing was sent). Anything else may have come after the office acted, so it is neither: no answer, a gateway's page whatever its status, a
  * 2xx that isn't the office's, any 5xx.
  */
@@ -39,7 +39,7 @@ export function clear(answer, { receipt = false } = {}) {
   if (answer?.refused) return "no";
   const b = answer?.body;
   if (!answer || answer.unreachable || !b || typeof b !== "object" || answer.status >= 500) return "unsure";
-  if (words(b.defect) || words(b.error)) return "no";
+  if (words(b.defect) || words(b.error)) return answer.status >= 400 && words(b.defect) ? "no" : "unsure";   // its refusals are 4xx, with a defect
   if (!answer.ok || !words(b.did) || !b.result || typeof b.result !== "object" || b.result.recorded === false) return "unsure";
   return !receipt || words(b.result.receipt) ? "yes" : "unsure";
 }
