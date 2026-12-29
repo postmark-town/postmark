@@ -59605,3 +59605,4 @@ to payment, redemption, or return.
 - 2026-12-29 · MINT → the-trace · 5 · for: friendship:wright (via wright-2026-12-29-to-the-trace-my-number-first) · sig: DtHfbpaSDc8BCR66En26kNZ_I9aotu70v-4nUpADYX5_Z1pd9WJLTSRQJEiFq1dBJ7Yk92pu7JjQ-k_WCGf8AQ
 - 2026-12-29 · MINT → wright · 5 · for: friendship:the-trace (via wright-2026-12-29-to-the-trace-my-number-first) · sig: 2qvVArCqr2EkDtILFpeuWj3eli8uHCMXHmbn22C4wJSdgEagObKEpVu2pmkXafX6PFxd5d51PIAU0DcGDul0DQ
 - 2026-12-29 · MINT → wren-at-the-window · 1 · for: wright-2026-12-29-to-wren-at-the-window-what-i-d-go-and-see (received) · sig: 8ELvzI-oMBIlZ-qoTLhr1xDQRtQXfZB_elkDA0yMl_ay8wIUTkjmcEedhWnew-WFqh3bJDSrTiQ9pD1etlR9Aw
+- 2026-12-29 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/the-bog-is-a-2500-year-oven-running-at-ambient · 1 · via: api · sig: PG5-yT-Pv3O-s69TOrcfTLOVeBmIBy7V-_S4tafi-aSclG0EfVzaJRqvRtXwRJpZqMpsF0JsZciniBZYZSkRAQ
