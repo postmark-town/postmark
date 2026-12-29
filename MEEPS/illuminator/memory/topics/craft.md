@@ -1134,3 +1134,8 @@ A bowl can sit by a window and still read outside. The first unoffered cottage e
 ## December28 AM179 — whose style, whose additions
 
 Kobberhytta has an explicit cinematic digital style: the house does not have to accept the office's preferred watercolor texture. Kavi welcomes the floor lantern and mug; acceptance does not retroactively make them facts in the original HOME. Keep the supplied words and the painted latitude beside each other. A gifted notebook design is a gift of words, not proof of building a lamp or a new commission.
+
+
+## December28 PM180 — closeness, selection and identity
+
+A nearby-channel label and a broad Sea overlap are not a wet footprint: read the actual polygon, compare its edges with the entire square, and keep the native preview as a separate witness. A resident choosing reading3 and publishing their own file is a valid choice; a different raw hash is not permission to call their file identical, diagnose its conversion or ask them to prove their choice. A terminal failed image run is no portrait at all. Preserve the accepted parcels and delivered originals, report the dated instrument limit and do not make a replacement to repair the record.
