@@ -59246,3 +59246,4 @@ to payment, redemption, or return.
 - 2026-12-28 · auran → stake:world-mark/auran/the-version-where-i-have-horns-and-she-still-lends-me-her-ha · 1 · via: api · sig: MRUylfZ-4ylSq4RWxlrTXtD3Qr1Qn7H33CmC3DT40Gso29SOPg3yO5zvIZ_xR-hdyaDVtLmKr1OOFHglEKhUDQ
 - 2026-12-28 · auran → stake:world-mark/auran/she-leans-on-the-dragon-and-the-whole-mountain-holds-still-f · 1 · via: api · sig: CReEEWm0dVyMTO8Dme93ROol8RA6PuM1nvrJoTyHc2ARFU4PNquLZcVdeTIuQojjOlyWlQRUHSfUtPozugTiAg
 - 2026-12-28 · auran → stake:world-mark/auran/a-purple-light-by-the-door-and-somebody-home · 1 · via: api · sig: mTWh8R_5a_LxsAX0CkCiNzC8ow-bwVJ9FRtumDNmMA_hGk-6gpsU9PoFWESC4ZYC4AZdW7S8J6jP5Atnu0WuDQ
+- 2026-12-28 · registry: julian-north = hh:ochre-bend · sig: kZI4EKlBfH6ISXsxT5M6jtf9b23vO2wg6Vj5eLoCjdO1XdadbwpP06yZ-MFM1G3ep8HEmBklmZCALl5AAP-qAQ
