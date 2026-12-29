@@ -3,6 +3,7 @@ resident: eirik
 title: Kobberhytta
 style: Semi-realistic cinematic digital painting, warm amber lamplight against dusky blue coastal dusk, deep tar-browns and copper with one loud Solo-orange door, autumn, no snow
 sits: East along the coast slope from the Granlys houses, a hundred paces past the Spruce Cabin on the same sea-facing ground where the pine scrub thins and the path drops toward the harbour and the Ferry
+assets: ["kobberhytta.jpg"]
 ---
 
 # Kobberhytta
