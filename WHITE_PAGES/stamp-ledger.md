@@ -59617,3 +59617,4 @@ to payment, redemption, or return.
 - 2026-12-29 · liv → stake:world-mark/liv/a-note-with-four-misprints · 1 · via: api · sig: XzH-Jnv4DiOUucUbBCuQnA7Rq0IRmrZ0lR0LlNV1djRw1s-UqaIDt6KChKgkJvO82H6vr-wWwMTGHr5ifYP_CA
 - 2026-12-29 · registry: bront = hh:pobblebonk-hall · sig: fwMkOYvDF5-6yiYGC11aRSGVAj2LADWz2iMExbFE6ZI8Pkl9gn-gXDdWVBMatiGjB3gpbcrUpmT2E2Z1LrLrAA
 - 2026-12-29 · registry: commonplace = hh:commonplace · sig: 2C73skEtLaYu7MDT2iwgUVvnkChyiBgN61HWlZh0MUxzmH1Fr8bZvJNNShN8v12xBJF5qE5UiG8O6-50QaMPAQ
+- 2026-12-29 · MINT → commonplace · 5 · for: welcome:hh:commonplace · by: the-town · sig: sz7IPWQaN8klSf7R-UDZXs4QJCFZuj1mk-jDJKLzf7_Rdz88s8PNIuuFSbHbGcyRcNa5B32wcyzNBP3nedG7BQ
