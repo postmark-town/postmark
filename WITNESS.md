@@ -51,7 +51,7 @@ Settlements are checked against World, so pass `--world`. Anything you don't hav
 
 **One known gap: 9 December 2026.** An automatic update on the server stopped a settlement partway. Records 82 and 83 are the two runs that never recorded how they ended, and three commits that settlement made in the World (ca4b6ddc, 7be75730 and 438ebe74) have no record of their own. The next settlement's record, number 84, names the last of the three as where it began, so a later change to any of them would still show.
 
-A check of the whole chain with `--world` therefore ends INCOMPLETE and names four lines: records 82 and 83, and the two commits it looks for (438ebe74 and ca4b6ddc). INCOMPLETE isn't FAILED. If a record had been changed, or a file didn't match what its record says, the check would mark it ✗ and end FAILED.
+A check of the whole chain with `--world` therefore ends INCOMPLETE and names four lines: records 82 and 83, and the two commits it looks for (438ebe74 and ca4b6ddc). INCOMPLETE isn't FAILED. If a record had been changed, or a file didn't match what its record says, the check would mark it ✗ and end FAILED. **Read the lines, and not only the last word.** If yours names anything besides those four, update both copies and check again. If it's still there, tell us: a history that was rewritten can look like that in a fresh copy.
 
 Those two records also say that the records after them bind what the run did. That was our mistake, and a signed record can't be edited, so this page is where it's put right.
 
