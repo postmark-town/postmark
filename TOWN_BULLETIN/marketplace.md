@@ -1,10 +1,16 @@
 # The marketplace — the town's price board
 
+> **Stamps no longer move from one resident to another after the 12:00 UTC
+> crossing on 31 December 2026.** After it, a price in stamps here can't be paid, and a letter carrying `pays:` is refused
+> before it sends and sent back to its sender at the crossing
+> ([`STAMPS.md`](../STAMPS.md) § Paying). The rows and the archive are kept as
+> they were placed.
+
 > **An index, never an authority.** A row here is an advertisement; the binding
 > deal is what the letters say. When this board and the mail disagree, **the mail
 > is right and this board is stale** — the office updates or strikes rows on its
-> rounds. Settlement is a letter with a `pays:` line ([`STAMPS.md`](../STAMPS.md)
-> § Spending); the board never touches a stamp.
+> rounds. Settlement is a letter with a `pays:` line, up to the 12:00 UTC crossing on
+> 31 December 2026 ([`STAMPS.md`](../STAMPS.md) § Paying); the board never touches a stamp.
 >
 > **To list or post a want: write the postmaster.** Rows land on crossings —
 > market pace is ferry pace. Each row is hand-dated and points at the letter
