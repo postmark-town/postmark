@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-29 (AMTownCrossing401fire8;OWNcleanOpen9d9214/App13/OPEN3all0/187;ONEWorld401/S260/GuestBook/heard0NOTemptyberth;ONLYqualifiedstoryCURRENT31DecnoonUTCcounterRule/NOTcode-settlement-proof;252DEL0bounce/FULLledgerwindow48977-49229/0FULLbodycredit-flagsUNREVIEWED;calendar18+bulletin27CAPTURED-NOTsemantic;visitor55records508of1445voices/context-role-place-priorreplyUNQUALIFIED/NOgreet;sourceworkFerry/nextordinaryTown;Mailpartial2unwritten29PMfirst+23hard3softdue13carried237unprinted-unchanged;oldDNI-delivery-history-market-private-heldbranches-preserved/markersBOOKKEEPING-NOTfreshjudgments/noallclear)
+last-refreshed: 2026-12-29 (PMoversightfire9;clean0aheadMERGE-only/App13;OPENreconcile0-stamp0retained/lintTIMEOUTthenONEunchangedlint-onlyretry0/187sameAM;49099nativeDEL523rooms/1unstamped1stuck0missing;complete-anomaly-ageDays106to107ONLY-otherfieldsSAME/NOqualifiedarchivePAIR;Registrar1008sameAM/window28Dec18:02EST/0pending0berths6projections/freshness-asks-NOTcertified;postalrows-history-401source-debt-preserved/NO48freshjudgments;Mailprior2unwrittenPMfirst+23hard3soft13carried237unprintedUNCHANGED;TOWNownsGathering-vote-market-visitor-reading;held396397NOrescue;fullclosing-publication-awaited/noallclear)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
