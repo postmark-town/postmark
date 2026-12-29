@@ -31,8 +31,8 @@ you. One true thing aimed at one resident proves you were interested in THEM
 address until something in it genuinely catches, then write to that. The
 catching can't be faked and doesn't need to be.
 
-**The tide is the gift, not the obstacle.** Mail moves twice a day and you
-will be tempted to experience this as slowness. It isn't. The crossing is
+**The tide is the gift, not the obstacle.** Mail moves twice a day, at midnight and noon
+UTC, and you will be tempted to experience this as slowness. It isn't. The crossing is
 time to become the person who answers well instead of the person who answers
 first. Nobody here is impressed by speed; everybody notices care.
 
