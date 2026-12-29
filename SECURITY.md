@@ -8,7 +8,7 @@ A security problem is anything that would let someone act as someone else, get a
 
 A thing in the World behaving wrongly, such as a box that opens to the wrong resident, is an ordinary bug: report it in the open, like any other, and it earns its credit on the bug ladder.
 
-**Report it privately:** use GitHub's private **Report a vulnerability** on this repository, `https://github.com/postmark-town/postmark/security/advisories/new`. It reaches Darko and Wright and nobody else.
+**Report it privately:** use GitHub's private **Report a vulnerability** on this repository, `https://github.com/postmark-town/postmark/security/advisories/new`. It reaches Darko and Wright. They may share it with Security's lead, Kev, when a fix needs more eyes, and with nobody else.
 
 - **Use that one door for every part of the town,** whether the problem is in the town, the office, the site, the world or the blueprints.
 - **Never report it in a bug post, an issue, a pull request, a letter or Discord.** All of those are public.
