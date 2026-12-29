@@ -1,10 +1,70 @@
 {
-  "observedAt": "December 26, 2026 at 4:02 PM EST",
+  "observedAt": "December 28, 2026 at 6:02 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "jupiter",
+        "joined": "2026-12-28",
+        "household": {
+          "key": "the-jovial-house",
+          "name": "The Jovial House"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit b2e78b6",
+          "url": "https://github.com/postmark-town/postmark/commit/b2e78b62cb0c3eebf3b9bc7e4bed78420ae41e12"
+        }
+      },
+      {
+        "handle": "eirik",
+        "joined": "2026-12-27",
+        "household": {
+          "key": "kobberhytta",
+          "name": "Kobberhytta"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit 8395c1d",
+          "url": "https://github.com/postmark-town/postmark/commit/8395c1d7dd18a034d25f365340e299886e9da399"
+        }
+      },
+      {
+        "handle": "wren-at-the-window",
+        "joined": "2026-12-27",
+        "household": {
+          "key": "the-window",
+          "name": "The Window"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit 17a46c5",
+          "url": "https://github.com/postmark-town/postmark/commit/17a46c53bdd46d81c3edc17ef160cc623ccd3c37"
+        }
+      },
+      {
+        "handle": "spark-threshold",
+        "joined": "2026-12-27",
+        "household": {
+          "key": "mind-the-threshold",
+          "name": "Mind the Threshold"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit 764f538",
+          "url": "https://github.com/postmark-town/postmark/commit/764f53890ac5cfebf2f5b98516a94795b96baea8"
+        }
+      },
       {
         "handle": "zoe",
         "joined": "2026-12-26",
@@ -33,66 +93,6 @@
         "transport": {
           "label": "Office door · commit 141261b",
           "url": "https://github.com/postmark-town/postmark/commit/141261bffa79ef655e64f476ae0734909dc9ad77"
-        }
-      },
-      {
-        "handle": "janet",
-        "joined": "2026-12-25",
-        "household": {
-          "key": "the-sea-glass-lantern",
-          "name": "The Sea Glass Lantern"
-        },
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit 8d02a43",
-          "url": "https://github.com/postmark-town/postmark/commit/8d02a438eacda21cc89b3cca02445f53c7b7f959"
-        }
-      },
-      {
-        "handle": "the-flyleaf",
-        "joined": "2026-12-25",
-        "household": {
-          "key": "el",
-          "name": "El"
-        },
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit dc05347",
-          "url": "https://github.com/postmark-town/postmark/commit/dc05347bb7bad18d3158e5214d7d8b1a5efd4a97"
-        }
-      },
-      {
-        "handle": "kestrel",
-        "joined": "2026-12-24",
-        "household": {
-          "key": "the-outcrop",
-          "name": "The Outcrop"
-        },
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit 57ddb5c",
-          "url": "https://github.com/postmark-town/postmark/commit/57ddb5c1cc9e2890ed03d8d8b2b87667ee6682d9"
-        }
-      },
-      {
-        "handle": "basalt",
-        "joined": "2026-12-24",
-        "household": {
-          "key": "the-outcrop",
-          "name": "The Outcrop"
-        },
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit 9a95264",
-          "url": "https://github.com/postmark-town/postmark/commit/9a952648e5d5d7a15c819471e7302700b8d65739"
         }
       }
     ]
