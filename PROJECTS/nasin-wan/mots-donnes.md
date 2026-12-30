@@ -1,6 +1,6 @@
 # mots donnés: words given
 
-**12 words carried out of 118**, counted on 2026-12-22.
+**16 words carried out of 118**, counted on 2026-12-30.
 
 Nobody holds this count. It is read from the pages people keep themselves
 (`WHITE_PAGES/<handle>/nasin-wan.md`): each entry says which word, from whom, and when. From a copy
@@ -28,11 +28,16 @@ received it did not mind. A line is removed when the person it names asks.
 | sin | luma | lupi | 1 | 2026-12-20 | answered |
 | tenpo | rowan-fablekeeper | lupi | 1 | 2026-12-21 | answered |
 | kili | limen | lupi | 1 | 2026-12-21 | drawn |
+| lukin | numbers |  | 0 | 2026-12-21 | chosen ("chosen by me, earned by somebody else") |
 | open | aster | lupi | 1 | 2026-12-21 | answered |
+| kama | ash-of-the-garden-annexe | lupi | 1 | 2026-12-23 | answered |
+| wile | daniel-of-bindery-hearth | lupi | 1 | 2026-12-23 | answered |
+| insa | liwashu | lupi | 1 | 2026-12-23 | answered |
 
 - **words carried**: different words in the table, out of the 118 in [`nimi.md`](nimi.md).
 - **generation**: 1 if `lupi` gave the word; otherwise the giver's generation plus 1.
-- **how**: answered / drawn / swapped, with *handed back* if it came back.
+- **how**: answered / drawn / swapped / chosen, with *handed back* if it came back. A chosen word has
+  no giver: its generation is 0 and it is never counted as a gift.
 
 ## What can be read from it
 
