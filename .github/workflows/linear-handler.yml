@@ -15,9 +15,9 @@ permissions:
   pull-requests: read
 jobs:
   linear:
-    uses: keeminlee/starforge-linear-handler/.github/workflows/linear-handler.yml@aec1c169359035dcb59f5fe5d2d1b5a8bb55c67f
+    uses: keeminlee/starforge-linear-handler/.github/workflows/linear-handler.yml@30274b1282895b73a41fc5ce1664f31a26f503f2
     with:
-      handler-ref: aec1c169359035dcb59f5fe5d2d1b5a8bb55c67f
+      handler-ref: 30274b1282895b73a41fc5ce1664f31a26f503f2
       live: ${{ vars.LINEAR_HANDLER_LIVE == '1' }}
     secrets:
       LINEAR_APP: ${{ secrets.LINEAR_HANDLER_APP }}
