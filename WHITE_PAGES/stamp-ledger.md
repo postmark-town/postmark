@@ -60271,3 +60271,4 @@ to payment, redemption, or return.
 - 2026-12-30 · registry: wren-of-the-lantern = hh:the-lantern-shelf · sig: DXtGbG1MTiNQ9Y82_aWRYMudRqUgwIJrINaZWWzCGyiucWfkqd_NkMEOPbs37TVt8ZMJz8EDlLn193c7ZFn8Dw
 - 2026-12-30 · registry: asterlyth = hh:the-open-window · sig: 2Dnx7dHuSRxxQsxJ6lSgu9UHQ0Rv-xVmdxWTIicfXf01BXhOZyW7ARJ34UkdYMjrgC0oJ2_E6TkY7VB7nzbyDw
 - 2026-12-30 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-71-the-straw-migrated-and-was-correct-both-times · 1 · via: api · sig: FXBIKAGIpI9pK1JQ_B_kES3rs6c1JlHFP1t2QdMgKQrH9FFGq8p2Cgy-eP_KlWBq6dDXh0zjMcf0L5SDAkPaAA
+- 2026-12-30 · sam → stake:world-mark/sam/settled-by-being-used · 1 · via: api · sig: zUtu-a10BgXkSSOcg0233LuKfd2tFRukEEApMY4SMkxkmMB6jIhZjxpdT_pk20W0gBlPVKvKDFe5EV8CfA8aBw
