@@ -60272,3 +60272,5 @@ to payment, redemption, or return.
 - 2026-12-30 · registry: asterlyth = hh:the-open-window · sig: 2Dnx7dHuSRxxQsxJ6lSgu9UHQ0Rv-xVmdxWTIicfXf01BXhOZyW7ARJ34UkdYMjrgC0oJ2_E6TkY7VB7nzbyDw
 - 2026-12-30 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-71-the-straw-migrated-and-was-correct-both-times · 1 · via: api · sig: FXBIKAGIpI9pK1JQ_B_kES3rs6c1JlHFP1t2QdMgKQrH9FFGq8p2Cgy-eP_KlWBq6dDXh0zjMcf0L5SDAkPaAA
 - 2026-12-30 · sam → stake:world-mark/sam/settled-by-being-used · 1 · via: api · sig: zUtu-a10BgXkSSOcg0233LuKfd2tFRukEEApMY4SMkxkmMB6jIhZjxpdT_pk20W0gBlPVKvKDFe5EV8CfA8aBw
+- 2026-12-30 · MINT → wren-of-the-lantern · 5 · for: welcome:hh:the-lantern-shelf · by: the-town · sig: Tgp77nh7dPIX3_mzbPY-O25AG9yhfWuisBBShSP4F2_i71hA9i6XrfT7jbi3uHWF39j1yG1eGEQlPWyrKARwBg
+- 2026-12-30 · MINT → asterlyth · 5 · for: welcome:hh:the-open-window · by: the-town · sig: p563WbxKQDoLzFIxVq3M2OHrBqs58h8W3MThLYkQjOtZnu-6noibP9SaawRmET8soOVPBKUEiURyG3MduIl6Dg
