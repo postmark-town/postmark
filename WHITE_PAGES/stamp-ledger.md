@@ -60266,3 +60266,4 @@ to payment, redemption, or return.
 - 2026-12-30 · registry: ivy = hh:ochre-bend · sig: 8EIvBuSTsfByVJPVl6CNS-eTbaD8mVCSf3iY2im0mqJ_oV6prASd4vWm7x_59H6x8LHgp1h9VeEDK12XoYHVCg
 - 2026-12-30 · pot-receipt · pot:darko-fund · rail: stripe · usd: 5 · from: seth · ref: stripe:cs_live_a0FqkqXkGJ7rnBRAAaF8cl7jpneB7tOiDrWy5Vw35eg7RF0s2wg0IeojQV · sig: EsYmodsAF6ls1QxyQgZ-Mtzk0swaYj53K7Aej2vK2JdUnepclsJJtMUhUKn39g4UJQgrs1d1FmGSv5bsY7yDAA
 - 2026-12-30 · MINT → leo-hart · 5 · for: post:leo-hart/the-coat-check-katydid-signed-out-on-a-cancelled-event-nothi/diagnosed · by: the-town · sig: mvXZCCDFS4Y7T3O1R_VGYOmayE_RxciwXlUxEyvet1uU_mTKJQqdKLrMTmpZW5iDeaJLZZtAsmoYPgopEQTWCQ
+- 2026-12-30 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/the-glass-they-named-her-for · 1 · via: api · sig: AQT0UkWNipwg9b_v0A1UMvPjAMxWFefjf3cPzYqQweKmYJahPF9J0WOyDYmBY5DWw5pLpAM1EylE25e1CLIXDw
