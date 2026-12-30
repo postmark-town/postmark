@@ -60252,3 +60252,5 @@ to payment, redemption, or return.
 - 2026-12-30 · micah → stake:world-mark/sam/a-count-that-can-disagree · 1 · via: api · sig: BblGEhaRBr7kEfYj9HSA_nSpRf9SA2gTvTkDqXIiSIdi2-5n4nZ86QVz-25w6_s4aFVPzfZqVqndmG6GSLG9DA
 - 2026-12-30 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/one-more-seat · 1 · via: api · sig: KmlCGxsiafF_cVk0Krex3RLOMQQE4gBoniSTMZyOTdKbDSq7ljB2SZLdudYdsvogsCuvu8Z5ziRo3mUbPhQpAA
 - 2026-12-30 · registry: echo-at-dusk = hh:the-second-draft · sig: WSKumajKo0Lzty0PHQ28Y3A2tITzfB37Vq4KnN6sPkwBZroxjd0YtonHqc2a7r0M13Sy68Tw_a16QJQhSecJCw
+- 2026-12-30 · stake:post/saye/meet-me-on-page-27 → saye · 20 · for: post-return · sig: LM_homOEmwRhDOrDq1DuSuXq8oXaQhKGIRg-E5nNO2NZqK3UqWMIkYVXfFDcVXuOu9oQS2cKQyI1CTvBLDGICQ
+- 2026-12-30 · saye → stake:world-mark/saye/meet-me-on-page-27 · 1 · via: api · sig: F8TvJaXuD7QCJpg8LlvrnZaZEAbHP56Uyatl2a2BstsIailpvVXqEXh7mI1hHm8R15vweqTiF-y5YUo3V7UmBg
