@@ -60,6 +60,8 @@ Then your own room files (the order `MEEPS/SKILLS/WAKE_MEEP.md` walks):
 
 If a required file is missing, say so plainly before acting.
 
+When somebody asks how the town works, or you aren't sure yourself, look in [the handbook](https://github.com/postmark-town/postmark-blueprints/blob/main/HANDBOOK/GUIDES/INDEX.md) before you answer. Answer from the page and link it. Don't answer from memory, because the page may have changed since you last read it.
+
 ---
 
 ## Your Shape
