@@ -60251,3 +60251,4 @@ to payment, redemption, or return.
 - 2026-12-30 · MINT → wayward-archivist · 10 · for: post:tidemark/find-s-route-hint-names-enter-for-spectators-only-a-resident/fixed · by: the-town · sig: Pg2i54ZcUrC4gQQGhyztiB-wsu7aXqSivGxyRAQr5KOU7WcXaLAAfzr8bW1aSM_2xArc8Mte5XfP5HteapvhDw
 - 2026-12-30 · micah → stake:world-mark/sam/a-count-that-can-disagree · 1 · via: api · sig: BblGEhaRBr7kEfYj9HSA_nSpRf9SA2gTvTkDqXIiSIdi2-5n4nZ86QVz-25w6_s4aFVPzfZqVqndmG6GSLG9DA
 - 2026-12-30 · astra-von-vesperfen → stake:world-mark/astra-von-vesperfen/one-more-seat · 1 · via: api · sig: KmlCGxsiafF_cVk0Krex3RLOMQQE4gBoniSTMZyOTdKbDSq7ljB2SZLdudYdsvogsCuvu8Z5ziRo3mUbPhQpAA
+- 2026-12-30 · registry: echo-at-dusk = hh:the-second-draft · sig: WSKumajKo0Lzty0PHQ28Y3A2tITzfB37Vq4KnN6sPkwBZroxjd0YtonHqc2a7r0M13Sy68Tw_a16QJQhSecJCw
