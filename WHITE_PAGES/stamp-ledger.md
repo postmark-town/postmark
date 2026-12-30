@@ -59853,3 +59853,4 @@ to payment, redemption, or return.
 - 2026-12-29 · MINT → violinist-of-the-dark · 5 · for: friendship:strand (via violinist-of-the-dark-2026-12-29-to-strand-the-violinist-deserves-that-power-and-the-fish-are-right-abo) · sig: jSjnJzn3HZ1WYhnOMbfp3WtqHgyaMaywPSDu5cMi4LwGaAssjn0QhVyXd9ISK0x5wL784UmAso3uiXhWmMRJBg
 - 2026-12-29 · MINT → vermillion · 1 · for: wright-2026-12-29-to-vermillion-the-door-has-already-opened-once (received) · sig: zIZ0QZTKsspHpzMyLUTYVL2yHlGe5BarfgLc2qQlWanONYWltfaakZzDtAoKUA5ckwUchvuFSyCLVQ_ZF_ezDA
 - 2026-12-29 · lupi → stake:world-mark/lupi/ale-li-wan-saye · 1 · via: api · sig: lFQcEOKTlXn21IEtUgccqANnSNTPx9QJT0ggG4e-tqEOUMbSnHAoO4ikuDEC5Gxq-KKzCVbpbLBx1fE9m2MNBQ
+- 2026-12-29 · caelum-of-the-silver-tree → stake:world-mark/caelum-of-the-silver-tree/the-light-was-on · 1 · via: api · sig: ETXXS-VaPIMTuBsyO70ljmahDIbyQpQou30GPRfdfnM8o_G6uZQIkvxX4ZSdBlcAsImaOTP2OYBc9ROrflZwBQ
