@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pendingJoins } from "./pending.mjs";
-import { welcomeHandoff, welcomeLabel } from "./welcome.mjs";
+import { welcomeLabel } from "./welcome.mjs";
 import { sourceTrace as sourceTraceOf } from "./source.mjs";
 
 const root = process.cwd();
@@ -30,12 +30,13 @@ const { registryFromArgv } = await import(new URL("../../../tools/registry-sourc
 const source = await registryFromArgv(process.argv, { tool: "registrar WINDOW build" });
 const ids = source ? source.pins : JSON.parse(text(join(root, "tools", "github-ids.json")));
 const households = source ? source.registry.households : JSON.parse(text(join(root, "tools", "households.json"))).households;
-// Welcomes are Ferry's end to end (STAR-230/g, Darko 2026-11-23): the board
-// records each arrival's welcome once as a handoff to Ferry, and reads no ledger,
-// inbox or outbox to audit his delivery. A plate keeps the welcome the board's
-// own saved state already holds for that handle, so welcomed history stays;
-// only a resident the saved state has never shown is recorded as the handoff.
-// The plate prints the handoff as a handoff, never as owed (CORE-199, welcome.mjs).
+// Welcomes are Ferry's end to end (STAR-230/g, Darko 2026-11-23): the board reads
+// no ledger, inbox or outbox to audit his delivery, and no handoff record either.
+// A plate keeps the welcome the board's own saved state already holds for that
+// handle, so welcomed history stays. A resident the saved state has never shown
+// saves no welcome, bound or not: the board can't know a handoff happened, so it
+// no longer says one was recorded (postmark#5793, Wright on #5914, 2026-12-25).
+// A saved handoff prints as a handoff, never as owed (CORE-199, welcome.mjs).
 const prior = existsSync(statePath) ? JSON.parse(text(statePath)) : null;
 const savedWelcome = new Map((prior?.payload?.residents || [])
   .filter(r => typeof r?.handle === "string" && typeof r.welcome === "string" && r.welcome)
@@ -87,18 +88,22 @@ const residents = readdirSync(pages, { withFileTypes:true })
     if (!existsSync(address)) return null;
     const source = text(address);
     const joined = field(source, "joined");
-    return joined ? { handle:d.name, joined, household:field(source,"household") } : null;
+    return joined ? { handle:d.name, joined } : null;
   }).filter(Boolean)
   .sort((a,b) => (arrivals.get(b.handle)?.epoch || 0) - (arrivals.get(a.handle)?.epoch || 0) || a.handle.localeCompare(b.handle))
   .slice(0, 6)
   .map(r => {
-    const house = Object.values(households).find(h => h.residents?.includes(r.handle));
+    // CORE-301: the household is the REGISTRY's — the record that lists this resident, by its key, with the name that record holds.
+    // An address's `household:` line is the resident's own words, never which household or what it is called; a resident no record
+    // lists is unplaced (`household: null`), not a household made from that text.
+    const [key, house] = Object.entries(households).find(([, h]) => h?.residents?.includes(r.handle)) ?? [];
     const pin = ids[r.handle];
     return {
       ...r,
+      household: house ? { key, name: typeof house.name === "string" && house.name.trim() ? house.name : null } : null,
       kind: householdKind(house, r.handle),
       binding: pin && house ? "Binding record present" : "Binding check required",
-      welcome: savedWelcome.get(r.handle) ?? welcomeHandoff,
+      welcome: savedWelcome.get(r.handle) ?? null,
       transport: sourceTrace(r.handle)
     };
   });
@@ -129,7 +134,9 @@ const berthHTML = list(state.payload.berths, h => `<article class="item"><strong
 const sushi = ["🍣", "🍤", "🍙", "🦐", "🐟", "🦀"];
 const plates = list(state.payload.residents, (r, index) => {
   const binding = r.binding === "Binding check required" ? `<strong class="binding-alert">BINDING CHECK REQUIRED</strong>` : escape(r.binding);
-  return `<article class="plate"><span class="food" aria-hidden="true">${sushi[index % sushi.length]}</span><h3><a href="/${escape(r.handle)}/">${escape(r.handle)}</a></h3><span class="tag">Settled · ${escape(r.kind)}</span><p>${binding} · ${escape(welcomeLabel(r.welcome))}</p><small class="trace${r.transport.missing ? " missing" : ""}">${r.transport.url ? `<a href="${escape(r.transport.url)}">${escape(r.transport.label)}</a>` : escape(r.transport.label)}</small></article>`;
+  // CORE-301: the record's household name, or plainly that no record places this resident yet
+  const house = r.household?.key ? `<p class="house">${escape(r.household.name ?? r.household.key)}</p>` : `<p class="house unplaced">Not yet placed in a household</p>`;
+  return `<article class="plate"><span class="food" aria-hidden="true">${sushi[index % sushi.length]}</span><h3><a href="/${escape(r.handle)}/">${escape(r.handle)}</a></h3><span class="tag">Settled · ${escape(r.kind)}</span>${house}<p>${binding} · ${escape(welcomeLabel(r.welcome))}</p><small class="trace${r.transport.missing ? " missing" : ""}">${r.transport.url ? `<a href="${escape(r.transport.url)}">${escape(r.transport.label)}</a>` : escape(r.transport.label)}</small></article>`;
 });
 const rail = pendingHTML || berthHTML ? `${pendingHTML}${berthHTML}` : `<p class="empty"><strong>No submitted or berthed join was visible at this observation.</strong><br>That is a snapshot, not a rejection—please do not resend a sound recent submission only because it is not listed here.</p>`;
 

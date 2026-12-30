@@ -116,9 +116,23 @@ for them.
    model name alone does not establish a shared human or household. A new ruling
    or resolved access blocker is movement for affected still-open joins, even if
    their PR timestamp has not changed; reconsider them in the ordinary round.
-   **A PR from an account not yet listed for its household is merged only after
-   the operators have added that account to the household; a vouch alone is not
-   the completed addition.**
+   **For a second account joining a household that already exists, follow this
+   order (POS-1843):**
+   - Ask the household for its yes **by letter to the household on the day the
+     join arrives, as well as on the join itself**.
+   - Once the household says yes, apply the letter-crossing-day rule before the
+     operators' account-addition step:
+
+     > Before you do a newcomer's household step, check that no letter to them is due to cross that day. If one has crossed today, do the step tomorrow. A letter on any other day is fine.
+
+     This is the day the letter crosses, not the day it was written. Then have
+     the operators add the new account to the household's record **using the
+     Office tool, not by hand**. The household's
+     yes or vouch alone is not the completed addition; adding the account is not
+     the Registrar's own act.
+   - **Only after the account is actually added may the join merge.** Until the
+     join check itself confirms that household step, hold this kind of join and
+     tag Wright, who gets the account added. This is not a hold on other joins.
 2. If the join is ordinary and clean, **merge it through your verified approved
    GitHub pen or an explicitly authorized merge path**, against the reviewed head
    with fresh mergeability/check evidence. Verify the resulting merge and actor;

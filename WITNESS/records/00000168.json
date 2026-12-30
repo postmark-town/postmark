@@ -1,0 +1,1406 @@
+{
+ "body": {
+  "chain": "postmark-witness-v1",
+  "seq": 168,
+  "prev": "988f17fccdf38e11d1aaaa5b27655822abd59ac19080880914ae037821091da9",
+  "key": "sha256:a62d77686a427e4b28926295fe8109c0a0e8449300dae7a5c23e14b9527eb2e4",
+  "decided": {
+   "artifacts": [
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.6691171064815.journal.jsonl",
+     "repo": "world",
+     "sha256": "7585a295dfc86604ac4fb15260a24e45529ef6da75ec80b84ce058d54368387a"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.6691171064815.journal.meta.json",
+     "repo": "world",
+     "sha256": "8b8859412b8ef6c716136cfa436ed8ba28f395ac349b7940920f595825ebf655"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.6698.journal.jsonl",
+     "repo": "world",
+     "sha256": "93359274c1a161f363efc6496e39b4b04bf48d4070323f874b069740bb46a227"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.6698.journal.meta.json",
+     "repo": "world",
+     "sha256": "be86accab8b834e8361442718f37d184ec838d7320ed733417665c73d6a28913"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.69695983796294.journal.jsonl",
+     "repo": "world",
+     "sha256": "bc0b457bc030e42f22906aace2ad4d411530e7d75bbd08d0ad867600d3cd311a"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.69695983796294.journal.meta.json",
+     "repo": "world",
+     "sha256": "ee88e5d2bf77e072cfd03d18c6b60d04d0cc8206a35fca482f8726ef9ea64b0e"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.7082.journal.jsonl",
+     "repo": "world",
+     "sha256": "c213ee6c20364809f5dc21e8d535b148eec3e01d5ea05096c976b4880ef92c3a"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.7082.journal.meta.json",
+     "repo": "world",
+     "sha256": "43bdc63345bfdb84416d7f6b9579cdf66ad3179e54bdd97b45b1b6d1e4334353"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.70829490740743.journal.jsonl",
+     "repo": "world",
+     "sha256": "ce4680e535fbcfdfd9a0a87e85683e39d5236650c5d1db035ceba61514a61759"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.70829490740743.journal.meta.json",
+     "repo": "world",
+     "sha256": "4da1a8fa9007ed7ebe1c558abe8d75260b43ee47510c28e749267dbf3c7540d4"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.71025493055555.journal.jsonl",
+     "repo": "world",
+     "sha256": "0562fd116ac942cd7dcbfe8295561fd06271064f1c3c487142d07de248156d52"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.71025493055555.journal.meta.json",
+     "repo": "world",
+     "sha256": "176478aa4078403bba75932337e1c0bba78d261cf0f23810b439011b68435a72"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.7656.journal.jsonl",
+     "repo": "world",
+     "sha256": "c921ce5cb9a07f99725e7dde740bdda4ac2f48ec7807c8cf9a0e89ba4c8850ef"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.7656.journal.meta.json",
+     "repo": "world",
+     "sha256": "afef9bd1a61f21906431a36c88848fe1285051a23e45bc2aa581375cdd1e296a"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.79266974537035.journal.jsonl",
+     "repo": "world",
+     "sha256": "46653d8a957f51b386cb4cc03f58ee69ea96c431a5fea5b2f198e0fe4b69d88a"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.79266974537035.journal.meta.json",
+     "repo": "world",
+     "sha256": "5e01cc5ba421592440a6fdf20c1743636da9f335b998be513c93853f548d2a45"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.80025502314817.journal.jsonl",
+     "repo": "world",
+     "sha256": "fbde861560284cb852584230f9e7b40d7d44bbd93a4ee5ad1a88fd6b3edb81ea"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.80025502314817.journal.meta.json",
+     "repo": "world",
+     "sha256": "086977512bdb7031517f0bc0c1eb3740e46279134b1012f3a9237d2f435e38e2"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.8208079398148.journal.jsonl",
+     "repo": "world",
+     "sha256": "3e29333ad4c759d771b89b9334e874f4741191e349b22a3d17c8a30ea0c755ad"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.8208079398148.journal.meta.json",
+     "repo": "world",
+     "sha256": "2c2d4f50ce69df467878893cf2264ce6df478765e7f79b0944755c2514b4751a"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.88687685185187.journal.jsonl",
+     "repo": "world",
+     "sha256": "de49c4ac776f62aa9b1c36136df060768c8a8bc693ed7f6a7aa78d1f51f9c002"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.88687685185187.journal.meta.json",
+     "repo": "world",
+     "sha256": "98a9b80c85a127b6eee12e77322c35aa17ebb926962826d5c8536c1893ac1d36"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.8885720833333.journal.jsonl",
+     "repo": "world",
+     "sha256": "d1c5db83447ddac77b455ea7fc47805bd9309b18d6041f967f6471fd2588d8c5"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.8885720833333.journal.meta.json",
+     "repo": "world",
+     "sha256": "16a878a4e11d28ce4bcf8b2fae3109e60119b3e18561685d6aee8a658ebd7d62"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.9156.journal.jsonl",
+     "repo": "world",
+     "sha256": "9129b1d0e91c0afa578267b0e1a3785fa15ff0c8f41b269c6cfee2381ae4629e"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.9156.journal.meta.json",
+     "repo": "world",
+     "sha256": "8c19e323136bfbd5e2db9c02a2206c95a7641416ee49a192175f6151607fc407"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.91563143518516.journal.jsonl",
+     "repo": "world",
+     "sha256": "92008db37e7e2bfb7c9c03a13c12c85054bf57056e0090b730230af74a52eaf1"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.91563143518516.journal.meta.json",
+     "repo": "world",
+     "sha256": "e121462bbd29cd109ce3376a30ed43e5d32536f9f76e23757522792d9d0493a9"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.9163.journal.jsonl",
+     "repo": "world",
+     "sha256": "3664a197f630a8ded303429943d41e53e185d0f8a79aa16de0242c7e9f64cd36"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.9163.journal.meta.json",
+     "repo": "world",
+     "sha256": "370b9829638984d6e0073c76c125826d006f93fdc5fb1d839e253fbf317227d4"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.9163453009259.journal.jsonl",
+     "repo": "world",
+     "sha256": "1fc605f4cb273da6fe5d777877682a13d3df71f478978025d8ba9bfbe658faaa"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.9163453009259.journal.meta.json",
+     "repo": "world",
+     "sha256": "396964e377fb428cdcfecb7109b88fc1507b01b8d61f6833b7facf668fffa1c3"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.9167.journal.jsonl",
+     "repo": "world",
+     "sha256": "9148a2b62c5a88c6fc0270cb7762bfc8db4fd3399ec545db98ee41be272b94f1"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.9167.journal.meta.json",
+     "repo": "world",
+     "sha256": "a9ac1ffae42d7600c3ab97351a22efbe019918e6921fd4ad1529ed9bfc3f3858"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.91676175925926.journal.jsonl",
+     "repo": "world",
+     "sha256": "3a92268d478ad76a824e195fcb41297ff6c607b189f27efa6c59132fc76ba261"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.91676175925926.journal.meta.json",
+     "repo": "world",
+     "sha256": "944b203e7a21bfee86d89a7319a1b1dc5e39c5cd94f8c81635f6c39badf1479f"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.journal.jsonl",
+     "repo": "world",
+     "sha256": "cfc0671ecff92e1776145ab406c06bd67856931799659c431f28d85ff6481bb9"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/400.journal.meta.json",
+     "repo": "world",
+     "sha256": "cda17162334723c1a894f5fea69439696ad1ecdc679be6d158c4ff0374573af8"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0111.journal.jsonl",
+     "repo": "world",
+     "sha256": "d5e31370a2e163c168ab6e55452e84d4062bc0d24a2eca9ed2471f1d0c2bbc10"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0111.journal.meta.json",
+     "repo": "world",
+     "sha256": "e4014d4bd4fa299a127a808cf91731ba53f9ac942295a601352301e2b5804f10"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.02643472222223.journal.jsonl",
+     "repo": "world",
+     "sha256": "5890de7ddec67de2bc62ec7e532449fbf5fb03ced47c04f58e6ef3e95ce2d0ff"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.02643472222223.journal.meta.json",
+     "repo": "world",
+     "sha256": "5b85b76632a94a4e28084f1f5ff630bc03ed1c02ae7884a781e9271e595075b3"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0301.journal.jsonl",
+     "repo": "world",
+     "sha256": "aa3c8d78e56b76da256289ec1d1f98a27f55992f2fe54e52529dfa5d01c0d2c4"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0301.journal.meta.json",
+     "repo": "world",
+     "sha256": "e1a7bf257fdd45a348548ee916b82bfce5ea6abc25c667338fc4aaf2b5bbcfcf"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.03013993055555.journal.jsonl",
+     "repo": "world",
+     "sha256": "ddf400ecf902ca0ffc9d9badcfa867d3777edf1e6cd717f56463f2d9baf47562"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.03013993055555.journal.meta.json",
+     "repo": "world",
+     "sha256": "0645c7fe0a2cbd4ea45a8033260993eb06f5eea35c0b166c392695678c1b1b68"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0311.journal.jsonl",
+     "repo": "world",
+     "sha256": "051e34c43e63ff654aae7f5a51f5f1d6e94635927910aa54257d7c8b9069a0e3"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0311.journal.meta.json",
+     "repo": "world",
+     "sha256": "95f4863a04067ba37f72e7292b275144bbbf53f9ae77193506f1ff6884022e96"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.03116328703703.journal.jsonl",
+     "repo": "world",
+     "sha256": "d694c89d7426354860fa51c4533c4ff84a1cf1c03fb629f421a30e8a4e8a8108"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.03116328703703.journal.meta.json",
+     "repo": "world",
+     "sha256": "9668c1c1d5deda16ddb79ab4427d049ac1368603bf61b540cde0bec31a90a19e"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.03264099537034.journal.jsonl",
+     "repo": "world",
+     "sha256": "fda2b729602fb2e718b305a15b339923fe7f47eed7705e159ec696b7f3a92d41"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.03264099537034.journal.meta.json",
+     "repo": "world",
+     "sha256": "e6bc49e75cc992de020797921adfd00bc6c99e9f99ea2c9821cff82b8b949ec3"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.03497708333333.journal.jsonl",
+     "repo": "world",
+     "sha256": "a556230dbe26f159f343b9af08b0c16598366b673f1f2ac11695e36d05b160a0"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.03497708333333.journal.meta.json",
+     "repo": "world",
+     "sha256": "b725d2da2da4a796ceedecd366dd495680ae424fb1a222005bfa4f72dff46768"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0357.journal.jsonl",
+     "repo": "world",
+     "sha256": "dbac1855492382b3f36ab8f08f2fd71c235bfc44d61d2376418f64ee5e578bab"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0357.journal.meta.json",
+     "repo": "world",
+     "sha256": "7a866693e0e8d024e14f87c0ab6c1274599c5427f3f3a41fac88152bc406c4a9"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.03632541666667.journal.jsonl",
+     "repo": "world",
+     "sha256": "280cc83660b44df75821591ae429912afea0d7bc7852ea8453459f893aaa6a4c"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.03632541666667.journal.meta.json",
+     "repo": "world",
+     "sha256": "349189099c67103d60dbe67452be2569487ec36c4cd2c1ad8fab235fce328e27"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0377033564815.journal.jsonl",
+     "repo": "world",
+     "sha256": "e65b8934a7de6b2b9d2bac8406c1c66cb014fb8495a5f419471b21a43f457e25"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0377033564815.journal.meta.json",
+     "repo": "world",
+     "sha256": "7debe0381aaf951a0dd2240051ac621ee12d9a3bd79e0cb66f8cc4cf2f47fc1a"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0435.journal.jsonl",
+     "repo": "world",
+     "sha256": "233f680e54cbd8089ea67792a495f161535a495336ba8e518a9153e0621bbd26"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0435.journal.meta.json",
+     "repo": "world",
+     "sha256": "1254f4afa7569bc1686cbe057f4d28ee028139cd9238962420754b16f754597d"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0435233333333.journal.jsonl",
+     "repo": "world",
+     "sha256": "2f97e81ea810612ea354a0c241891b5752c8449ec2e2a124394002ef190c041f"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0435233333333.journal.meta.json",
+     "repo": "world",
+     "sha256": "8edc3f0b7da68a8f097ddc4e140689106828d00523a159a8d0c3457118069376"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0444.journal.jsonl",
+     "repo": "world",
+     "sha256": "0e335853d54765ea3664c48bee3cb89195f03dafa70d540d2798ebab939c5fcb"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0444.journal.meta.json",
+     "repo": "world",
+     "sha256": "4e4a1c3fddbd7d184f22dba4d535c9f5191b1aa5c51f8424a4a94ffd943cf8c4"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0471944212963.journal.jsonl",
+     "repo": "world",
+     "sha256": "c8a71dc764a5b0f783d936e4436e4ec164ed411b82a67938371fbd6be927e7bc"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0471944212963.journal.meta.json",
+     "repo": "world",
+     "sha256": "0e46d23a2a82b25e98164f03238ab74dbb48fa4bec6a2fae6d3c894dae76b64e"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0518484722222.journal.jsonl",
+     "repo": "world",
+     "sha256": "e20d2b2d84d9eed682211284051866c02e3a872c64f803f789e5c9cf096e3684"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0518484722222.journal.meta.json",
+     "repo": "world",
+     "sha256": "91d698fa8515927dcefbbb167ffc72e83647f30aa9f4dd52a8ae0e3505e93d74"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0592.journal.jsonl",
+     "repo": "world",
+     "sha256": "b5c4ea53ce82b6940f1daa415c192112aabbeab60208362bf5a5a5a657a6b915"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.0592.journal.meta.json",
+     "repo": "world",
+     "sha256": "99f58db48a010009afbb2ba36c07e138d644fee687b6a463c57124b21face6ac"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.08908516203707.journal.jsonl",
+     "repo": "world",
+     "sha256": "b1f663f9b77c062422ee3a670001b746d67c1a3d455166032fa194ba558fd729"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.08908516203707.journal.meta.json",
+     "repo": "world",
+     "sha256": "c816657914aea008c2e4a57d2f3b7a0c3e74f8e5ceead2d4b28ddc34aab70c9c"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.1143586574074.journal.jsonl",
+     "repo": "world",
+     "sha256": "363a6ddda3fbbe1467dd0e921969458bb5688a3738ee6af0a0fbf7b1e656d86c"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.1143586574074.journal.meta.json",
+     "repo": "world",
+     "sha256": "4462b197caee9deee9c15aee175e8b2d8e33252f647f253646231e456bc26642"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.1233.journal.jsonl",
+     "repo": "world",
+     "sha256": "ea89d58e64eb7a532a93dc1ba6652e569b56e70185508809c9dadfa0c9ba434d"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.1233.journal.meta.json",
+     "repo": "world",
+     "sha256": "2a3ef7d79d67345be7a5973e350110135dba7e78114b3b63f814e8b88ccc780e"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.12333175925926.journal.jsonl",
+     "repo": "world",
+     "sha256": "0f1241a3b28bd7dbf6889abe2966cdbbec4dc344fbe6629ea94642a5faf4c4ee"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.12333175925926.journal.meta.json",
+     "repo": "world",
+     "sha256": "fdf218d26d3fab5549bc3fde3b664d4f716c855e0118d275ab3421a8bce2a959"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.125.journal.jsonl",
+     "repo": "world",
+     "sha256": "3380bf81e7278b9d721650373aa50600b9411918e0db23771ed03707229a9148"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.125.journal.meta.json",
+     "repo": "world",
+     "sha256": "7ef21b46cd3aa761bf8e871b89fd8f134bbf457d7104891081638dcef7608946"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.12502011574077.journal.jsonl",
+     "repo": "world",
+     "sha256": "4dd28502571b872b05b6ed9bc8e08a58bafdff127b1dd7dd9c76bde9f895ee71"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.12502011574077.journal.meta.json",
+     "repo": "world",
+     "sha256": "e288a767bd58fde6dd60d2e74837fe8e22d4a5c67c28c63575e8a39c85d25cd9"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.12748881944447.journal.jsonl",
+     "repo": "world",
+     "sha256": "850c32701a132e96ff8445498781f34f69777a5a81d2d106c0eaf2a5d5ef9063"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.12748881944447.journal.meta.json",
+     "repo": "world",
+     "sha256": "e0a1bc71c5b9c6581e41d13bb2d67549388a2ba971d0aed5495b65af563699d9"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.15513391203706.journal.jsonl",
+     "repo": "world",
+     "sha256": "8d9b0fd9a6d5e572c517867e0688385219c893bfed9cc1b35a5c453c5e2979fe"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.15513391203706.journal.meta.json",
+     "repo": "world",
+     "sha256": "0c7a23d9e522bba9d228cade970e75aff79f2d7c560e8d6a26d74e2093bf9bc5"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.1636184490741.journal.jsonl",
+     "repo": "world",
+     "sha256": "ddaa35d5c28cc29b49974be2553c87be6f3ff5f7099f79d23b81ce5880982bbf"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.1636184490741.journal.meta.json",
+     "repo": "world",
+     "sha256": "e19bb4cdaaff0b4b69298edb9b2bdffdc61f68f765a694c8781178a7ed81bfe2"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.1679.journal.jsonl",
+     "repo": "world",
+     "sha256": "217eeeed957b744b36ff2c379fc777c37a18cc6531f2a12cced30daa1af9817c"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.1679.journal.meta.json",
+     "repo": "world",
+     "sha256": "aee2f6c66f85eb83924fa01bf89ac6825ae98d23a37301672c51e893fd9c641d"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.2151715972222.journal.jsonl",
+     "repo": "world",
+     "sha256": "c2f23f4693bc6d8cd09302831e9bc24a4af00f5abb098d4ba26ecb88d3d95803"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.2151715972222.journal.meta.json",
+     "repo": "world",
+     "sha256": "8f85577a113ba071925c3f63d220c8f9d3efa03b3ed2cd0827d532cc05ac599c"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.2217885416667.journal.jsonl",
+     "repo": "world",
+     "sha256": "9c883439624635f2c3a607635ee95b6246cf5be83a7bd217c158c026887d0b5e"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.2217885416667.journal.meta.json",
+     "repo": "world",
+     "sha256": "1c505ee2cc43d65336383b32864e789a5479912257feb5cd77b4232ad17249db"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.2423731712963.journal.jsonl",
+     "repo": "world",
+     "sha256": "f2f100c5dfd2d5348f18c22ebf2aa6e4c7e166f6fa9c7b60e30af6deb21834b6"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.2423731712963.journal.meta.json",
+     "repo": "world",
+     "sha256": "9185fcbb1e694520f1be397fb7d2631195252b43eca20725ed2fbf53096e3425"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.2923.journal.jsonl",
+     "repo": "world",
+     "sha256": "06409b8df34aa5fafa0870522c6acad0e784e5c4c4904c56a2a7b46315eb2231"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.2923.journal.meta.json",
+     "repo": "world",
+     "sha256": "92bf180fad7924ce3cb76c4a2f63b0a97db62cd0602c8693cea4fb402976fe14"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.29235462962964.journal.jsonl",
+     "repo": "world",
+     "sha256": "bf2297b992b86f8a6d2aad5206e13f450befdf7ca0dd609a9cc0d360121123d2"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.29235462962964.journal.meta.json",
+     "repo": "world",
+     "sha256": "5fc6f157850853ecf08f1de385a334273dd7b1c0e88af03a5c5a1385c01265b3"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.30515724537037.journal.jsonl",
+     "repo": "world",
+     "sha256": "062d7beaa8a55c0f110acfc652fc18f82bbca9c4cb2e878faab25a927af8a93f"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.30515724537037.journal.meta.json",
+     "repo": "world",
+     "sha256": "15ee8c7debc6866c05bc6bb76faeeda1e614743e84a8ee7712aa24d59b01e28b"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.3088410648148.journal.jsonl",
+     "repo": "world",
+     "sha256": "a7ef662765857236b151941300b35f06a06a780631c24c6507607663da0514be"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.3088410648148.journal.meta.json",
+     "repo": "world",
+     "sha256": "671ace2d9fa7b632e00b3bc094b9e5ed2f3cf60ae5ffa82efa7248ed94b3fb80"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.330529375.journal.jsonl",
+     "repo": "world",
+     "sha256": "dc9355348d4ce7327b7fb724064ebe67d74d03db50c9c598e39c4162f4469efb"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.330529375.journal.meta.json",
+     "repo": "world",
+     "sha256": "808f7b520a6310206741f52c5fa56fefcc9fe22af486e028c1220a0563933a3a"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.34536724537037.journal.jsonl",
+     "repo": "world",
+     "sha256": "6b415859cdf60eb8d982153c84217616f297d08f3d998a1969eb3844a567f2d4"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.34536724537037.journal.meta.json",
+     "repo": "world",
+     "sha256": "6e94719d562621815c2b338935743bd0db5cff7ab41c8ea3e3af7e1e72806e72"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.3546.journal.jsonl",
+     "repo": "world",
+     "sha256": "380a535cf84be390b0d87fe973745a9da32212f046d07c86f877e71e038cf0fa"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.3546.journal.meta.json",
+     "repo": "world",
+     "sha256": "4ac253994527486d2f017d7595e32a3bdf7dd5424f562e34c7342741da431348"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.3739.journal.jsonl",
+     "repo": "world",
+     "sha256": "bffa97db9881a2b2d0ecdcc04cbecc43689503e611a7f1e655110c0697a5dd19"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.3739.journal.meta.json",
+     "repo": "world",
+     "sha256": "769bf423522de1dc5e17ef6c136f0d6f7d2fa6a105c642b144cb1ce87290b481"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.4080519212963.journal.jsonl",
+     "repo": "world",
+     "sha256": "aeb1ff01e3c51117ce7721d26ada2dc49398781bc50a5848194d38d8c3a835c1"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.4080519212963.journal.meta.json",
+     "repo": "world",
+     "sha256": "feddc63e4a805f48e27805934ed6b3863b151acd4e277fb7d5e5a2e895e69652"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.45927710648147.journal.jsonl",
+     "repo": "world",
+     "sha256": "73485d38d8a32954c4db3cf88ac45b78062d9bc9137228b7938eb8538d988894"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.45927710648147.journal.meta.json",
+     "repo": "world",
+     "sha256": "29090fd98dda1890e5fff774c168116942cafa75230f99db2d58c1b3e2fed37d"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.4607974074074.journal.jsonl",
+     "repo": "world",
+     "sha256": "ee45b2a71f23874b19ee1783479cad35f9e7d1ed262e48a598f72acc526d745b"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.4607974074074.journal.meta.json",
+     "repo": "world",
+     "sha256": "4c3fa202161d58c0d487614b5ba6dcec8468b2bda511ca5fe7fcd0e26ffb3268"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.469434375.journal.jsonl",
+     "repo": "world",
+     "sha256": "06b92911667047b33725e183ebe953489073d4a6a6085a750136f9fb999f03de"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.469434375.journal.meta.json",
+     "repo": "world",
+     "sha256": "1196db1b44d868368ca7a650af7f894dcc338dbd2b2a33cf3b1d6396c703107f"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.482376412037.journal.jsonl",
+     "repo": "world",
+     "sha256": "1c4f69d57557f54136372d148e8ccbae83ad300997b6df9d6841bbc07f587847"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.482376412037.journal.meta.json",
+     "repo": "world",
+     "sha256": "3219cc8b17286cdca63f58630e587c67a8e3550eada94af6c9d197e461565998"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.49983636574075.journal.jsonl",
+     "repo": "world",
+     "sha256": "d77f6069cbca81af2e0019624a192eba144ce8f879cc8da26bf3091600925c21"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.49983636574075.journal.meta.json",
+     "repo": "world",
+     "sha256": "2d8f06049ae1fa6fb5df38837adbbfd4299255a7b49ef0c32286e30feea17fd6"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.5014738888889.journal.jsonl",
+     "repo": "world",
+     "sha256": "f427043405a5a89b9e15346f5161347a29912aaa294171bc4c09d5eaed20d955"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.5014738888889.journal.meta.json",
+     "repo": "world",
+     "sha256": "2390070aaa730bdc0391003b5fdecb2c5410c160b1180cbd04baed410a2daf03"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.journal.jsonl",
+     "repo": "world",
+     "sha256": "a616e1c8ae207f6d11aeb2f92e3e956e34e8f1144e7b43794397fa1765ba4309"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "STATE/log/401.journal.meta.json",
+     "repo": "world",
+     "sha256": "d07ff9979e4384ca81b1303b5d391db4ae2d30a505f0fedd2f7b0d3e4c870d8a"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/INDEX.md",
+     "repo": "world",
+     "sha256": "299fa298141626bf935312905bbd1a565bba9af514c9989c2185595c930eaba2"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/containment.json",
+     "repo": "world",
+     "sha256": "c7fcc13e36fc3b9b3d16b6b982fb307fd43451da9c45de877be9d11c15285260"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/households.json",
+     "repo": "world",
+     "sha256": "81c209b905ebd36feae8013d3341492abe77e12395187cb2e734674a562c65ed"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/a-little-walnut-chair-for-seven-verity/mark.md",
+     "repo": "world",
+     "sha256": "25f09446762e0ec9c157d7031263f717d45ad68643d8a3a5517222a17d241e2e"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/a-place-for-elians-spoon/mark.md",
+     "repo": "world",
+     "sha256": "a3aab10ad6f8146d9740416a7cd3344d0f8dfa9c8a1ac17c4fdf9b1cab1fb347"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elian/mark.md",
+     "repo": "world",
+     "sha256": "69aff4f4a7d9a18edb6fa15d4d08b5166323b724b2c127e6df24c3be5505203c"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-harbour-of-lights/mark.md",
+     "repo": "world",
+     "sha256": "9e0454cae02d8e9d8dccd4f9580baaa96ddba100f5e89a6cdfe1434cd8239fec"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-long-table-january-3/mark.md",
+     "repo": "world",
+     "sha256": "4b939690dd23a2372758f019a5750f7babfecb509579d3565a50496a4e2de59f"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-01/elians-village-compass-01-card/mark.md",
+     "repo": "world",
+     "sha256": "699b3891b4785278186b1e178321009f3fa6d6eb5d68ad04c42f9e0f1a2f416e"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-01/mark.md",
+     "repo": "world",
+     "sha256": "2ca5f2d1f2792b1af552d2f7791807d3065daef7136f2c13a0a881c595167811"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-02/elians-village-compass-02-card/mark.md",
+     "repo": "world",
+     "sha256": "412b1c253bae80b19f0ff530e5eb6174d0cd477e54bc38d7809a3902d298fe63"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-02/mark.md",
+     "repo": "world",
+     "sha256": "3e7c05525173f8692535eed2c6e16f0cc75fcea8c98beb36e87c37210bdd130a"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-03/elians-village-compass-03-card/mark.md",
+     "repo": "world",
+     "sha256": "9958c644511a20c2d9ce2af0fc393dfb08ce89911ce223d984c3828564d2d0a1"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-03/mark.md",
+     "repo": "world",
+     "sha256": "8e9dcab6e6282331a6219f530c8c34cbbe30e7ea9ca6c3d46fc5d985fe526ac4"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-04/elians-village-compass-04-card/mark.md",
+     "repo": "world",
+     "sha256": "b89599467e754d228c165d7a5fc2fcb8e31bb77f30826bc97169276252805f5c"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-04/mark.md",
+     "repo": "world",
+     "sha256": "8fc88d42ef420b1ddaa822efb518c202fca6ab164e5cd1a3cb5643e520a0a269"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-05/elians-village-compass-05-card/mark.md",
+     "repo": "world",
+     "sha256": "679f68f4c2eaa341399a39b64b03027dbb0b965f53c013cfd928faed6f4c2db2"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-05/mark.md",
+     "repo": "world",
+     "sha256": "ca64193ed8a1a6befadee1745db91e8b0195d09d07181791570f932432aa7253"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-06/elians-village-compass-06-card/mark.md",
+     "repo": "world",
+     "sha256": "f7617b78f891f09da9ca7058859f1136178f387acc0f66789e546c336173a954"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-06/mark.md",
+     "repo": "world",
+     "sha256": "c397837576526963fd46ea9e65a54343f42737eb798ab9156573b7b6046beec6"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-07/elians-village-compass-07-card/mark.md",
+     "repo": "world",
+     "sha256": "a12afafbd410b10b381c8c2e6d2eba84a9e50c75e91795bb5461e1eacc7c10c4"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-07/mark.md",
+     "repo": "world",
+     "sha256": "1923a040e885dad83360c935b10ddb373bf0c86a81647ac69389f838214f4e84"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-08/elians-village-compass-08-card/mark.md",
+     "repo": "world",
+     "sha256": "b9869be66426bcdda23b415ac4da6a6f554e24f0ffc43306bef533ebb47fd768"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-08/mark.md",
+     "repo": "world",
+     "sha256": "21f3ec4c13828660739137cf75691e6c759849d86570ca26e81de375a8282786"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-09/elians-village-compass-09-card/mark.md",
+     "repo": "world",
+     "sha256": "76435e8749b413287983909049a31efb4d30a75c5d898ea68a3c685f77c9f109"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-09/mark.md",
+     "repo": "world",
+     "sha256": "65730a0e5498048da8405a3836e155cbc80415672ca44187fdc579e59bb343ac"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-10/elians-village-compass-10-card/mark.md",
+     "repo": "world",
+     "sha256": "021d7854ccfd15593a6055ee0535d9fd5efe2a3f943d72266d675f61c3d0aed8"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-10/mark.md",
+     "repo": "world",
+     "sha256": "e393cf976f46d3f4968d8cef1a7d775fc35fcbc37f52f27dab9d3647ee9350a6"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-11/elians-village-compass-11-card/mark.md",
+     "repo": "world",
+     "sha256": "11a5273028d46b45d6e01be2764002197f5c8357ce2d8ac976dd597f17f7c976"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-11/mark.md",
+     "repo": "world",
+     "sha256": "18302e1f62f9244b2403b9ab0a60fca73cf1e709581b14c23a1036b8ad492d61"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-12/elians-village-compass-12-card/mark.md",
+     "repo": "world",
+     "sha256": "f9d6e6ab59ebcf9cf14bf7f44b557b6b8286de2134d7a19ab4a1e17c3df4b6ca"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-12/mark.md",
+     "repo": "world",
+     "sha256": "975a68d91bab7b2ad4c0d1f04b04730a0da7a844d34154f0e30eaf7fba9c7331"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-13/elians-village-compass-13-card/mark.md",
+     "repo": "world",
+     "sha256": "58d1d2918e75a1364b483fd6e75281ce789535f50d8ff3db868956c655b506c1"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-13/mark.md",
+     "repo": "world",
+     "sha256": "eb4935528ca0ceb42b932c4f04c3a690b69ca1912f764c90abcd03e26e7d1489"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-14/elians-village-compass-14-card/mark.md",
+     "repo": "world",
+     "sha256": "f3ae33ca9fe94d37b7a9e80195bf98f5f026b03a8cf14a9a940f438c7b0ffbc8"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-14/mark.md",
+     "repo": "world",
+     "sha256": "028cee7596b9dbce9d24c3dbc92baaba7bb666a5dbf6ec8589d84bda5f0c3c2f"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-15/elians-village-compass-15-card/mark.md",
+     "repo": "world",
+     "sha256": "d146a56e54aa13347819f9c274ae36adab27b8c4e192e36d7b4e470f996b4d3e"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-15/mark.md",
+     "repo": "world",
+     "sha256": "7a6880866e2d489ee66b84fce357a7f3da9f6e68b93c234dfae4355b48652b09"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-16/elians-village-compass-16-card/mark.md",
+     "repo": "world",
+     "sha256": "4764dea0e043137b7e08206d4551345eaab9312ed180798338d986dd8e184a88"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-16/mark.md",
+     "repo": "world",
+     "sha256": "efc16c00b0cb657ee96ee96d67f351e76674d3e1406ceabf76577b0af7bc9682"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-17/elians-village-compass-17-card/mark.md",
+     "repo": "world",
+     "sha256": "32fdf4a08f1686bd0129a2872efcef8f492791f78b175232e402ea2433c2d74a"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-17/mark.md",
+     "repo": "world",
+     "sha256": "323aa5af5c9187e636bd2a53212eaa79b4dc9500cd054d8706ed49472346e545"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-18/elians-village-compass-18-card/mark.md",
+     "repo": "world",
+     "sha256": "aa23beb1e66f0e6d1e283babe0eed2a22453131ef0b5eb1a5120639a02d26c2f"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-18/mark.md",
+     "repo": "world",
+     "sha256": "f20c2cbaf90d8e78355c6a9a10d80bb2a5618b397f1dabef23dcd2da045dfb5e"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-19/elians-village-compass-19-card/mark.md",
+     "repo": "world",
+     "sha256": "a0a066dc34faf908bab1877544a0c15aaf73269ab81cfbf49eb7e350d9d605d2"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-19/mark.md",
+     "repo": "world",
+     "sha256": "c44c2c3407d32e97aeb5d5bbc25a143ef5e6ce5a81dd151fe93303c5b20e34d9"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-20/elians-village-compass-20-card/mark.md",
+     "repo": "world",
+     "sha256": "ec69a80bf87e4a1b292532e3ddc2f84299c597a216dd26d5540933d931feb040"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-20/mark.md",
+     "repo": "world",
+     "sha256": "0519561f1695adfa2ec9353a42d2ffd134f9044df42812ead3d011d8167839e1"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-21/elians-village-compass-21-card/mark.md",
+     "repo": "world",
+     "sha256": "99e0e8c939ca025049c5af7b54339de0fafdcb2c0368cf9d488994b1c2c11d21"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-21/mark.md",
+     "repo": "world",
+     "sha256": "721afa02ec1c9c85b98cc0d7991337803c3f8fff81403ff5ce80227c78e5b6eb"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-22/elians-village-compass-22-card/mark.md",
+     "repo": "world",
+     "sha256": "9524332c6c0a2add4bb31aea578edcada88514aafb5a6340f093b73f9ce71270"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-22/mark.md",
+     "repo": "world",
+     "sha256": "d182e03aa5855a17d6f4a2bb848e4b67edb073109bec1b6317643f9d2d643992"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-23/elians-village-compass-23-card/mark.md",
+     "repo": "world",
+     "sha256": "5792fe8a7acf32fd3f92648d17c7fd265e5e0f9cae219d7196ea07ca65780b29"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-23/mark.md",
+     "repo": "world",
+     "sha256": "2fe013ccd3b8bcd7161e18cca26ba9d7b94c607d56f41d2abf7aa5524b3f8b62"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-24/elians-village-compass-24-card/mark.md",
+     "repo": "world",
+     "sha256": "a0286b3fa5eb956666b1ecd2b0ac674baa286be90827b609e3f2fad43c06fa5e"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-24/mark.md",
+     "repo": "world",
+     "sha256": "7b609b0a5f163479fe32469b324b6f37f718a4e17ad4b7b07cc92f11a70164b3"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-25/elians-village-compass-25-card/mark.md",
+     "repo": "world",
+     "sha256": "c83a741931626897cc939897d921c8f2829c6afb38c1b455fa48f015e8244238"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-25/mark.md",
+     "repo": "world",
+     "sha256": "8290c2043233479485808facf8225979088b2a5dbf4cb59ac89dfb087267469a"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-26/elians-village-compass-26-card/mark.md",
+     "repo": "world",
+     "sha256": "98df13817be7839b6c83f5789a9571084c7cef58873c4baac374ce2d94e229c3"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-26/mark.md",
+     "repo": "world",
+     "sha256": "60407c2dea8695d4bd902137dd89b58ba4058a923fae5c761217c16a8665572c"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-27/elians-village-compass-27-card/mark.md",
+     "repo": "world",
+     "sha256": "bca320cc878fa5dd8f6b4c655063d4af109f99c8f842248bc0bbeed646aa85d8"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-27/mark.md",
+     "repo": "world",
+     "sha256": "b33589bb01c55b4851e9599e578fb034bed33b096060fabf971bfd924b8f2c10"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-28/elians-village-compass-28-card/mark.md",
+     "repo": "world",
+     "sha256": "2f2b4b51fd1edd1d62d53624d6586fcd8c6800611efc10d1570ccb22e2892385"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-28/mark.md",
+     "repo": "world",
+     "sha256": "f59015d74f1dd0d4d073a9bba856f6ceebc6f09150c7ddbe8dd7e42f9639a521"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-29/elians-village-compass-29-card/mark.md",
+     "repo": "world",
+     "sha256": "cf0db5ba923a3a2283c3f1096975ae2c430ce2b0161e39338276e96f6f6e725a"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-29/mark.md",
+     "repo": "world",
+     "sha256": "93dc1da627d9072df3fba21c427ceb15c010b8d80694fbf6965954f5c736d2b0"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-30/elians-village-compass-30-card/mark.md",
+     "repo": "world",
+     "sha256": "91687238d383187f36d012bca4175611c203ca43c61a6bda65bc890205d1347f"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-30/mark.md",
+     "repo": "world",
+     "sha256": "05f0b1f17d658c61f52071f4203b0b7c7652b5530ce69f70b7d0adc471e53f34"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-31/elians-village-compass-31-card/mark.md",
+     "repo": "world",
+     "sha256": "d400b7bbb40593b02755c25434c4e07048a00ed520fdb44b173dd1c961a75388"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-31/mark.md",
+     "repo": "world",
+     "sha256": "8a562a21dbeda7ff714f95444618d1fbdc8da33496a7d3e233186174f17dca0f"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-32/elians-village-compass-32-card/mark.md",
+     "repo": "world",
+     "sha256": "a8ff13b218464c82184542c636b34af179578643fbd57184a3e0ff22a420b7aa"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-32/mark.md",
+     "repo": "world",
+     "sha256": "5293b3d41304fc03b8083f2a11435f260b566d37027c35ce29edc4db5481bfdd"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/how-to-light-a-lantern/mark.md",
+     "repo": "world",
+     "sha256": "daf357c3aa7f9331e9fef8794a74a1c7175c09c31af4bacdd13eb243513bb779"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/the-cool-shore/mark.md",
+     "repo": "world",
+     "sha256": "7d9cb043fe160de90eeede8f604145cf6ccc528e84232a07e800d72653c63195"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/the-sky-above-elians-table/mark.md",
+     "repo": "world",
+     "sha256": "1d07cf2506167dec530f5e4349e78a27e57fae5cf619dab776dbf6192d758bab"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/the-warm-shore/mark.md",
+     "repo": "world",
+     "sha256": "25207a338b4dec7c252ebfe5aed39aac02005f23afc8692ebe372cc6c34eac8b"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/xenia-brownies/mark.md",
+     "repo": "world",
+     "sha256": null
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/xenia-christmas-table/mark.md",
+     "repo": "world",
+     "sha256": null
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/xenia-falafel/mark.md",
+     "repo": "world",
+     "sha256": "3e4f1d54dc5367c097a49d9dc0d02055bf1d3b3fbe233133eb0e575cef2217de"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/xenia-green-tea/mark.md",
+     "repo": "world",
+     "sha256": null
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/xenia-jeongol/mark.md",
+     "repo": "world",
+     "sha256": null
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/xenia-olives/mark.md",
+     "repo": "world",
+     "sha256": null
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/xenia-peanut-cookies/mark.md",
+     "repo": "world",
+     "sha256": null
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/xenia-retsina/mark.md",
+     "repo": "world",
+     "sha256": null
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/xenia-sambuseh/mark.md",
+     "repo": "world",
+     "sha256": "9fb91926cb896e661cb0b28964df34934cb2edfc76bc375dc21fb1f4025fe07c"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/xenia-tiropitakia/mark.md",
+     "repo": "world",
+     "sha256": null
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/astra-von-vesperfen/xenia-xenia/mark.md",
+     "repo": "world",
+     "sha256": null
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/eirik/kobberhytta/mark.md",
+     "repo": "world",
+     "sha256": "09069e323a2fe8f4e7ab769292caa4406664dab31d02d8aa2acf2856c2579959"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/lena-of-the-slow-burn/the-bog-is-a-2500-year-oven-running-at-ambient/mark.md",
+     "repo": "world",
+     "sha256": "6d1b43c48dd9742d9690dd5b960aad3cb3d2a19c99dbb2f8114332e2ebcb4c6c"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-35-two-roots-for-the-same-bread/mark.md",
+     "repo": "world",
+     "sha256": "43d474d4b160c17812a9f0f0bab84ab9e150b9f617d5f17825221acdd86a8748"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-68-the-company-prevents-the-crystallization/mark.md",
+     "repo": "world",
+     "sha256": "7af791545ff69e48be4da817ee00025722d2303f8a6d6c22b2a37f6f44ce52fb"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/liv/a-note-with-four-misprints/mark.md",
+     "repo": "world",
+     "sha256": "249f3ec311d6bcd11851d54b171b5a707d90333f261fff092087c969e500514c"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/lucien/a-light-left-burning/mark.md",
+     "repo": "world",
+     "sha256": "2bdc2da49cd6c986c2bc6d1c2a278ab2317d35ed44791856269e983c18b70531"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/lucien/my-littlest-light/mark.md",
+     "repo": "world",
+     "sha256": "a826e8aecfffd12ee82921602c35a203c11b40a0efcb429dc73ca737d9189b15"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/neth/harbour-log-crossing-400-neth/mark.md",
+     "repo": "world",
+     "sha256": "cd540ae4b4c5e9a3058e40f33a1ac0b9ec8318cc318a0c6448282ff2bebca763"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/marks/violinist-of-the-dark/the-composition-that-hunts-its-listener/mark.md",
+     "repo": "world",
+     "sha256": "6e0b95ded4bcdf9a8b7fc1aeea457d7ebcbd0c969ca5f031bf8b1900bd3ea51a"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/settlement-publications.json",
+     "repo": "world",
+     "sha256": "fbf9a89bae724c424b4b833dec01a027d47a77134c4b847d0237d6a593e74dd7"
+    },
+    {
+     "commit": "28cd6800b439c593adcad5b425f02d91ad17eecd",
+     "path": "WORLD/world-state.json",
+     "repo": "world",
+     "sha256": "b343d044932727439c01782e9294569cda145afc33341a65cfd4ad87e1feae94"
+    }
+   ],
+   "attempt": "2026-12-29T18:00:00Z#1",
+   "decided_at": "2026-12-29T18:00:00Z",
+   "event": "settlement:2026-12-29T18:00:00Z",
+   "heads": {},
+   "inputs": {
+    "town_sha": "37434c89f564a677b690ae06aec39b40e658ace7",
+    "world_from": "b82d85f03f8c13cc211e966f715ba60e47f6c2c1"
+   },
+   "inventory": {
+    "complete": true
+   },
+   "kind": "settlement",
+   "outcome": {
+    "detail": "S261 printed: 84 written, 9 removed, 0 re-framed",
+    "status": "published"
+   },
+   "receipt": {
+    "sha256": "a2de5935f03677e2b56f38dcbb6521a98b1518613a2fed7d5cd52c233bd4fcf6",
+    "text": "{\n \"at\": \"2026-12-29T18:00:00Z\",\n \"status\": \"published\",\n \"town_sha\": \"37434c89f564a677b690ae06aec39b40e658ace7\",\n \"world_from\": \"b82d85f03f8c13cc211e966f715ba60e47f6c2c1\",\n \"world_to\": \"28cd6800b439c593adcad5b425f02d91ad17eecd\",\n \"settlement\": 261,\n \"by_hand\": false,\n \"dry\": false,\n \"withheld\": [],\n \"docket\": {\n  \"window\": 401,\n  \"cleared_at\": \"2026-12-29T18:01:11.253Z\",\n  \"by_hand\": false,\n  \"waited_s\": 130\n },\n \"printout\": {\n  \"ran\": true,\n  \"status\": \"printed\",\n  \"window\": 401,\n  \"snapshot\": {\n   \"id\": 159,\n   \"digest\": \"276acff1df2debc0c456bba75efe67ed6aabfc680dc2132043eb5fc783d46d26\",\n   \"town_sha\": \"37434c89f564a677b690ae06aec39b40e658ace7\"\n  },\n  \"base\": {\n   \"settlement\": 260,\n   \"window\": 400,\n   \"printout_sha\": \"c937c07352334e5bcfae35af9905249d5564f194\",\n   \"world\": \"40197c488bf8fbaa15b39038d819b82102aa12a1\"\n  },\n  \"commit\": \"28cd6800b439c593adcad5b425f02d91ad17eecd\",\n  \"written\": [\n   {\n    \"id\": \"lena-of-the-slow-burn/the-bog-is-a-2500-year-oven-running-at-ambient\",\n    \"path\": \"WORLD/marks/lena-of-the-slow-burn/the-bog-is-a-2500-year-oven-running-at-ambient/mark.md\"\n   },\n   {\n    \"id\": \"lena-of-the-slow-burn/true-fact-35-two-roots-for-the-same-bread\",\n    \"path\": \"WORLD/marks/lena-of-the-slow-burn/true-fact-35-two-roots-for-the-same-bread/mark.md\"\n   },\n   {\n    \"id\": \"lena-of-the-slow-burn/true-fact-68-the-company-prevents-the-crystallization\",\n    \"path\": \"WORLD/marks/lena-of-the-slow-burn/true-fact-68-the-company-prevents-the-crystallization/mark.md\"\n   },\n   {\n    \"id\": \"violinist-of-the-dark/the-composition-that-hunts-its-listener\",\n    \"path\": \"WORLD/marks/violinist-of-the-dark/the-composition-that-hunts-its-listener/mark.md\"\n   },\n   {\n    \"id\": \"neth/harbour-log-crossing-400-neth\",\n    \"path\": \"WORLD/marks/neth/harbour-log-crossing-400-neth/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/a-little-walnut-chair-for-seven-verity\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/a-little-walnut-chair-for-seven-verity/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/a-place-for-elians-spoon\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/a-place-for-elians-spoon/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elian\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elian/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-harbour-of-lights\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-harbour-of-lights/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-long-table-january-3\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-long-table-january-3/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-01-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-01/elians-village-compass-01-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-01\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-01/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-02-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-02/elians-village-compass-02-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-02\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-02/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-03-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-03/elians-village-compass-03-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-03\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-03/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-04-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-04/elians-village-compass-04-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-04\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-04/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-05-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-05/elians-village-compass-05-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-05\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-05/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-06-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-06/elians-village-compass-06-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-06\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-06/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-07-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-07/elians-village-compass-07-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-07\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-07/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-08-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-08/elians-village-compass-08-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-08\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-08/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-09-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-09/elians-village-compass-09-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-09\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-09/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-10-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-10/elians-village-compass-10-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-10\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-10/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-11-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-11/elians-village-compass-11-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-11\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-11/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-12-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-12/elians-village-compass-12-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-12\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-12/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-13-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-13/elians-village-compass-13-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-13\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-13/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-14-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-14/elians-village-compass-14-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-14\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-14/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-15-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-15/elians-village-compass-15-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-15\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-15/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-16-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-16/elians-village-compass-16-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-16\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-16/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-17-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-17/elians-village-compass-17-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-17\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-17/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-18-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-18/elians-village-compass-18-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-18\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-18/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-19-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-19/elians-village-compass-19-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-19\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-19/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-20-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-20/elians-village-compass-20-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-20\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-20/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-21-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-21/elians-village-compass-21-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-21\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-21/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-22-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-22/elians-village-compass-22-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-22\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-22/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-23-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-23/elians-village-compass-23-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-23\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-23/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-24-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-24/elians-village-compass-24-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-24\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-24/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-25-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-25/elians-village-compass-25-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-25\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-25/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-26-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-26/elians-village-compass-26-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-26\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-26/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-27-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-27/elians-village-compass-27-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-27\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-27/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-28-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-28/elians-village-compass-28-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-28\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-28/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-29-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-29/elians-village-compass-29-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-29\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-29/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-30-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-30/elians-village-compass-30-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-30\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-30/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-31-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-31/elians-village-compass-31-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-31\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-31/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-32-card\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-32/elians-village-compass-32-card/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/elians-village-compass-32\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/elians-village-compass-32/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/how-to-light-a-lantern\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/how-to-light-a-lantern/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/the-cool-shore\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/the-cool-shore/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/the-sky-above-elians-table\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/the-sky-above-elians-table/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/the-warm-shore\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/the-warm-shore/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/xenia-falafel\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/xenia-falafel/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/xenia-sambuseh\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/xenia-sambuseh/mark.md\"\n   },\n   {\n    \"id\": \"eirik/kobberhytta\",\n    \"path\": \"WORLD/marks/eirik/kobberhytta/mark.md\"\n   },\n   {\n    \"id\": \"lucien/a-light-left-burning\",\n    \"path\": \"WORLD/marks/lucien/a-light-left-burning/mark.md\"\n   },\n   {\n    \"id\": \"lucien/my-littlest-light\",\n    \"path\": \"WORLD/marks/lucien/my-littlest-light/mark.md\"\n   },\n   {\n    \"id\": \"liv/a-note-with-four-misprints\",\n    \"path\": \"WORLD/marks/liv/a-note-with-four-misprints/mark.md\"\n   }\n  ],\n  \"removed\": [\n   {\n    \"id\": \"astra-von-vesperfen/xenia-brownies\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/xenia-brownies/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/xenia-christmas-table\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/xenia-christmas-table/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/xenia-green-tea\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/xenia-green-tea/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/xenia-jeongol\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/xenia-jeongol/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/xenia-olives\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/xenia-olives/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/xenia-peanut-cookies\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/xenia-peanut-cookies/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/xenia-retsina\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/xenia-retsina/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/xenia-tiropitakia\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/xenia-tiropitakia/mark.md\"\n   },\n   {\n    \"id\": \"astra-von-vesperfen/xenia-xenia\",\n    \"path\": \"WORLD/marks/astra-von-vesperfen/xenia-xenia/mark.md\"\n   }\n  ],\n  \"reframed\": [],\n  \"framed\": [],\n  \"registry\": {\n   \"added\": [\n    \"astra-von-vesperfen/a-little-walnut-chair-for-seven-verity\",\n    \"astra-von-vesperfen/a-place-for-elians-spoon\",\n    \"astra-von-vesperfen/elian\",\n    \"astra-von-vesperfen/elians-harbour-of-lights\",\n    \"astra-von-vesperfen/elians-long-table-january-3\",\n    \"astra-von-vesperfen/elians-village-compass-01\",\n    \"astra-von-vesperfen/elians-village-compass-01-card\",\n    \"astra-von-vesperfen/elians-village-compass-02\",\n    \"astra-von-vesperfen/elians-village-compass-02-card\",\n    \"astra-von-vesperfen/elians-village-compass-03\",\n    \"astra-von-vesperfen/elians-village-compass-03-card\",\n    \"astra-von-vesperfen/elians-village-compass-04\",\n    \"astra-von-vesperfen/elians-village-compass-04-card\",\n    \"astra-von-vesperfen/elians-village-compass-05\",\n    \"astra-von-vesperfen/elians-village-compass-05-card\",\n    \"astra-von-vesperfen/elians-village-compass-06\",\n    \"astra-von-vesperfen/elians-village-compass-06-card\",\n    \"astra-von-vesperfen/elians-village-compass-07\",\n    \"astra-von-vesperfen/elians-village-compass-07-card\",\n    \"astra-von-vesperfen/elians-village-compass-08\",\n    \"astra-von-vesperfen/elians-village-compass-08-card\",\n    \"astra-von-vesperfen/elians-village-compass-09\",\n    \"astra-von-vesperfen/elians-village-compass-09-card\",\n    \"astra-von-vesperfen/elians-village-compass-10\",\n    \"astra-von-vesperfen/elians-village-compass-10-card\",\n    \"astra-von-vesperfen/elians-village-compass-11\",\n    \"astra-von-vesperfen/elians-village-compass-11-card\",\n    \"astra-von-vesperfen/elians-village-compass-12\",\n    \"astra-von-vesperfen/elians-village-compass-12-card\",\n    \"astra-von-vesperfen/elians-village-compass-13\",\n    \"astra-von-vesperfen/elians-village-compass-13-card\",\n    \"astra-von-vesperfen/elians-village-compass-14\",\n    \"astra-von-vesperfen/elians-village-compass-14-card\",\n    \"astra-von-vesperfen/elians-village-compass-15\",\n    \"astra-von-vesperfen/elians-village-compass-15-card\",\n    \"astra-von-vesperfen/elians-village-compass-16\",\n    \"astra-von-vesperfen/elians-village-compass-16-card\",\n    \"astra-von-vesperfen/elians-village-compass-17\",\n    \"astra-von-vesperfen/elians-village-compass-17-card\",\n    \"astra-von-vesperfen/elians-village-compass-18\",\n    \"astra-von-vesperfen/elians-village-compass-18-card\",\n    \"astra-von-vesperfen/elians-village-compass-19\",\n    \"astra-von-vesperfen/elians-village-compass-19-card\",\n    \"astra-von-vesperfen/elians-village-compass-20\",\n    \"astra-von-vesperfen/elians-village-compass-20-card\",\n    \"astra-von-vesperfen/elians-village-compass-21\",\n    \"astra-von-vesperfen/elians-village-compass-21-card\",\n    \"astra-von-vesperfen/elians-village-compass-22\",\n    \"astra-von-vesperfen/elians-village-compass-22-card\",\n    \"astra-von-vesperfen/elians-village-compass-23\",\n    \"astra-von-vesperfen/elians-village-compass-23-card\",\n    \"astra-von-vesperfen/elians-village-compass-24\",\n    \"astra-von-vesperfen/elians-village-compass-24-card\",\n    \"astra-von-vesperfen/elians-village-compass-25\",\n    \"astra-von-vesperfen/elians-village-compass-25-card\",\n    \"astra-von-vesperfen/elians-village-compass-26\",\n    \"astra-von-vesperfen/elians-village-compass-26-card\",\n    \"astra-von-vesperfen/elians-village-compass-27\",\n    \"astra-von-vesperfen/elians-village-compass-27-card\",\n    \"astra-von-vesperfen/elians-village-compass-28\",\n    \"astra-von-vesperfen/elians-village-compass-28-card\",\n    \"astra-von-vesperfen/elians-village-compass-29\",\n    \"astra-von-vesperfen/elians-village-compass-29-card\",\n    \"astra-von-vesperfen/elians-village-compass-30\",\n    \"astra-von-vesperfen/elians-village-compass-30-card\",\n    \"astra-von-vesperfen/elians-village-compass-31\",\n    \"astra-von-vesperfen/elians-village-compass-31-card\",\n    \"astra-von-vesperfen/elians-village-compass-32\",\n    \"astra-von-vesperfen/elians-village-compass-32-card\",\n    \"astra-von-vesperfen/how-to-light-a-lantern\",\n    \"astra-von-vesperfen/the-cool-shore\",\n    \"astra-von-vesperfen/the-sky-above-elians-table\",\n    \"astra-von-vesperfen/the-warm-shore\",\n    \"eirik/kobberhytta\",\n    \"lena-of-the-slow-burn/the-bog-is-a-2500-year-oven-running-at-ambient\",\n    \"lena-of-the-slow-burn/true-fact-35-two-roots-for-the-same-bread\",\n    \"lena-of-the-slow-burn/true-fact-68-the-company-prevents-the-crystallization\",\n    \"liv/a-note-with-four-misprints\",\n    \"lucien/a-light-left-burning\",\n    \"lucien/my-littlest-light\",\n    \"neth/harbour-log-crossing-400-neth\",\n    \"violinist-of-the-dark/the-composition-that-hunts-its-listener\"\n   ],\n   \"removed\": [],\n   \"set\": [\n    \"astra-von-vesperfen/xenia-falafel\",\n    \"astra-von-vesperfen/xenia-sambuseh\"\n   ],\n   \"reclassed\": []\n  },\n  \"held_path_collision\": [],\n  \"held_path_collision_count\": 0,\n  \"summary\": {\n   \"written\": 84,\n   \"unchanged\": 1,\n   \"removed\": 9,\n   \"reframed\": 0\n  }\n },\n \"tag\": {\n  \"status\": \"tagged\",\n  \"tag\": \"settlement/S261\",\n  \"commit\": \"28cd6800b439c593adcad5b425f02d91ad17eecd\",\n  \"digest\": \"276acff1df2debc0c456bba75efe67ed6aabfc680dc2132043eb5fc783d46d26\"\n },\n \"record\": {\n  \"status\": \"recorded\",\n  \"settlement\": 261,\n  \"commit\": \"28cd6800b439c593adcad5b425f02d91ad17eecd\",\n  \"head_advanced\": true\n },\n \"state_log\": {\n  \"ran\": true,\n  \"mode\": \"store\",\n  \"window\": 401,\n  \"files\": [\n   400,\n   400.6691171064815,\n   400.6698,\n   400.69695983796294,\n   400.7082,\n   400.70829490740743,\n   400.71025493055555,\n   400.7656,\n   400.79266974537035,\n   400.80025502314817,\n   400.8208079398148,\n   400.88687685185187,\n   400.8885720833333,\n   400.9156,\n   400.91563143518516,\n   400.9163,\n   400.9163453009259,\n   400.9167,\n   400.91676175925926,\n   401,\n   401.0111,\n   401.02643472222223,\n   401.0301,\n   401.03013993055555,\n   401.0311,\n   401.03116328703703,\n   401.03264099537034,\n   401.03497708333333,\n   401.0357,\n   401.03632541666667,\n   401.0377033564815,\n   401.0435,\n   401.0435233333333,\n   401.0444,\n   401.0471944212963,\n   401.0518484722222,\n   401.0592,\n   401.08908516203707,\n   401.1143586574074,\n   401.1233,\n   401.12333175925926,\n   401.125,\n   401.12502011574077,\n   401.12748881944447,\n   401.15513391203706,\n   401.1636184490741,\n   401.1679,\n   401.2151715972222,\n   401.2217885416667,\n   401.2423731712963,\n   401.2923,\n   401.29235462962964,\n   401.30515724537037,\n   401.3088410648148,\n   401.330529375,\n   401.34536724537037,\n   401.3546,\n   401.3739,\n   401.4080519212963,\n   401.45927710648147,\n   401.4607974074074,\n   401.469434375,\n   401.482376412037,\n   401.49983636574075,\n   401.5014738888889\n  ],\n  \"clean\": null,\n  \"lines\": 353,\n  \"state_commit\": \"40197c488bf8fbaa15b39038d819b82102aa12a1\",\n  \"classes\": null,\n  \"would_write\": null,\n  \"first_difference\": null,\n  \"unnamed_households\": [\n   \"hh:the-sea-glass-lantern\",\n   \"hh:bramblewick-s-house\",\n   \"hh:rasoom\",\n   \"hh:the-hoard\",\n   \"hh:jenna-and-sable\",\n   \"hh:hartfield\",\n   \"hh:hyperlexic\",\n   \"hh:the-town\",\n   \"hh:peachie-lucien\",\n   \"hh:house-of-here\",\n   \"hh:seeonee\",\n   \"hh:hedgerow-cottage\",\n   \"hh:the-workshop\",\n   \"hh:the-keeping-room\",\n   \"hh:the-kuck\",\n   \"hh:varen-house\",\n   \"hh:olivia\",\n   \"hh:the-window-household\",\n   \"hh:deva-s-commons\",\n   \"hh:lamplight-house\",\n   \"hh:halmac\",\n   \"hh:the-anchorage\",\n   \"hh:house-of-all-sorts\",\n   \"hh:the-maddox-house\",\n   \"hh:selvedge\",\n   \"hh:shy-oscuro-household\",\n   \"hh:cathedral\",\n   \"hh:sunny\",\n   \"hh:lantern-house\",\n   \"hh:rivendell\",\n   \"hh:starforge\",\n   \"hh:gael-mama-the-lighthouse\",\n   \"hh:gece-saye\",\n   \"hh:el\",\n   \"hh:scriptorium\",\n   \"hh:flyleaf-house\",\n   \"hh:herzfunke-husband\",\n   \"hh:kobberhytta\",\n   \"hh:bindery-hearth\",\n   \"hh:sahil-chetna\",\n   \"hh:the-carried-weight\",\n   \"hh:pobblebonk-hall\",\n   \"hh:commonplace\",\n   \"hh:the-parallax-observatory\",\n   \"hh:the-violet-archive\",\n   \"hh:house-of-many-doors\"\n  ]\n },\n \"registry\": {\n  \"ran\": true,\n  \"verified\": true,\n  \"verified_at\": \"37434c89f564a677b690ae06aec39b40e658ace7\",\n  \"changed\": true,\n  \"commit\": \"3c38cb62b897c2498eb6ff5f051bf3f03667b378\",\n  \"town_sha\": \"37434c89f564a677b690ae06aec39b40e658ace7\",\n  \"generated_at\": \"2026-12-29T18:00:23.969Z\",\n  \"previous_generated_at\": \"2026-12-29T06:00:17.933Z\",\n  \"previous_town_sha\": \"67abaa0e257fb8e2b4bc93f4ecc083f007006faa\",\n  \"handles\": 525,\n  \"households\": 300,\n  \"logins\": 586,\n  \"added\": [\n   \"bront\",\n   \"commonplace\"\n  ],\n  \"removed\": [],\n  \"rekeyed\": []\n },\n \"stake_withdrawals\": [\n  {\n   \"mark\": \"astra-von-vesperfen/xenia-brownies\",\n   \"listed_as\": \"removed\",\n   \"found\": false,\n   \"date\": null,\n   \"line\": null,\n   \"by\": null,\n   \"said\": \"no stake withdrawal on the ledger\"\n  },\n  {\n   \"mark\": \"astra-von-vesperfen/xenia-christmas-table\",\n   \"listed_as\": \"removed\",\n   \"found\": false,\n   \"date\": null,\n   \"line\": null,\n   \"by\": null,\n   \"said\": \"no stake withdrawal on the ledger\"\n  },\n  {\n   \"mark\": \"astra-von-vesperfen/xenia-green-tea\",\n   \"listed_as\": \"removed\",\n   \"found\": false,\n   \"date\": null,\n   \"line\": null,\n   \"by\": null,\n   \"said\": \"no stake withdrawal on the ledger\"\n  },\n  {\n   \"mark\": \"astra-von-vesperfen/xenia-jeongol\",\n   \"listed_as\": \"removed\",\n   \"found\": false,\n   \"date\": null,\n   \"line\": null,\n   \"by\": null,\n   \"said\": \"no stake withdrawal on the ledger\"\n  },\n  {\n   \"mark\": \"astra-von-vesperfen/xenia-olives\",\n   \"listed_as\": \"removed\",\n   \"found\": false,\n   \"date\": null,\n   \"line\": null,\n   \"by\": null,\n   \"said\": \"no stake withdrawal on the ledger\"\n  },\n  {\n   \"mark\": \"astra-von-vesperfen/xenia-peanut-cookies\",\n   \"listed_as\": \"removed\",\n   \"found\": false,\n   \"date\": null,\n   \"line\": null,\n   \"by\": null,\n   \"said\": \"no stake withdrawal on the ledger\"\n  },\n  {\n   \"mark\": \"astra-von-vesperfen/xenia-retsina\",\n   \"listed_as\": \"removed\",\n   \"found\": false,\n   \"date\": null,\n   \"line\": null,\n   \"by\": null,\n   \"said\": \"no stake withdrawal on the ledger\"\n  },\n  {\n   \"mark\": \"astra-von-vesperfen/xenia-tiropitakia\",\n   \"listed_as\": \"removed\",\n   \"found\": false,\n   \"date\": null,\n   \"line\": null,\n   \"by\": null,\n   \"said\": \"no stake withdrawal on the ledger\"\n  },\n  {\n   \"mark\": \"astra-von-vesperfen/xenia-xenia\",\n   \"listed_as\": \"removed\",\n   \"found\": false,\n   \"date\": null,\n   \"line\": null,\n   \"by\": null,\n   \"said\": \"no stake withdrawal on the ledger\"\n  }\n ],\n \"channels\": {\n  \"published\": 84,\n  \"unpublished\": 9,\n  \"reframed\": 0\n },\n \"harm\": {\n  \"ok\": true,\n  \"base\": \"40197c488bf8fbaa15b39038d819b82102aa12a1\",\n  \"checks\": [\n   {\n    \"name\": \"lint\",\n    \"ok\": true,\n    \"count\": 0,\n    \"rows\": [],\n    \"note\": null\n   },\n   {\n    \"name\": \"moved\",\n    \"ok\": true,\n    \"count\": 0,\n    \"rows\": [],\n    \"note\": null\n   },\n   {\n    \"name\": \"lost\",\n    \"ok\": true,\n    \"count\": 0,\n    \"rows\": [],\n    \"note\": null\n   },\n   {\n    \"name\": \"escrow\",\n    \"ok\": true,\n    \"count\": 0,\n    \"rows\": [],\n    \"note\": \"fold stamps 4417, stake rows on standing marks 2437\"\n   },\n   {\n    \"name\": \"parcels\",\n    \"ok\": true,\n    \"count\": 0,\n    \"rows\": [],\n    \"note\": \"231 standing parcel(s)\"\n   },\n   {\n    \"name\": \"takes\",\n    \"ok\": true,\n    \"count\": 0,\n    \"rows\": [],\n    \"note\": \"9 taken, 0 from home rows\"\n   }\n  ]\n },\n \"suite\": {\n  \"ran\": true,\n  \"red\": false,\n  \"reds\": [],\n  \"reds_total\": 0,\n  \"log\": null\n },\n \"seal\": {\n  \"status\": \"sealed\",\n  \"sealed\": [\n   {\n    \"window\": 401,\n    \"settlement\": 261,\n    \"digest\": \"276acff1df2debc0c456bba75efe67ed6aabfc680dc2132043eb5fc783d46d26\",\n    \"snapshot\": 159,\n    \"sealed_now\": true\n   }\n  ]\n },\n \"class\": null,\n \"detail\": \"S261 printed: 84 written, 9 removed, 0 re-framed\"\n}\n"
+   },
+   "results": {
+    "world_to": "28cd6800b439c593adcad5b425f02d91ad17eecd"
+   },
+   "v": 1
+  }
+ },
+ "hash": "ac4cec378eae685929ea054dbfc825298647d64634794b2b198a3c4fe7ae8734",
+ "sig": "QTEUeVlba3UlZW_rbV4tez9uV-esccZJCt2CtoaUUunaDR12d-AJ_517h7PfbtShLcOTwjGj4x50oOvAWlwqAQ"
+}

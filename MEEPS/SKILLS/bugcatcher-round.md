@@ -35,32 +35,27 @@ and cause/brief priority below apply to the new-rule work, equally for every
 household, including Core Team. Wright owns the guide, notice and subsequent
 letter to Lyra's household; none is a Bug dispatch assignment.
 
-## The whole-ladder trial (Darko, 2026-10-28; until NOMOS is live)
+## Whole-ladder recording (standing after NOMOS; POS-2012)
 
-**What it is.** During the trial, **Bug runs the whole ladder** (§2f). Three stages need
+**What it is.** **Bug runs the whole ladder** (§2f). Three stages need
 the designated checker's explicit yes on the bug's issue first: **diagnosed, briefed
 and the size at fixed**. Confirming and reproducing from permitted public evidence
 remain Bug's ordinary work, including Shard House reports; later-stage recording
-uses §2f only while the trial is active, with its evidence, checks and reserved
+uses §2f, with its evidence, checks and reserved
 powers intact. Wright Starforge audits the ladder through the mint audit and spot
 checks. PR reviews stay with the affected repository's designated reviewers;
 **Office and World fit and merge belong to Platform's agent lead**, while other
 repositories retain their actual review and merge owners. Founders keep **recredits, founder
 gifts and disputes**; requests for those reach them through the Meeps' steward under the channel law.
 
-**How long.** The first window ran 2026-10-28 14:57Z to 2026-11-04 14:57Z, from Emily's
-and Kogane's acceptance. Darko then **extended it until NOMOS is live** (relayed by
-Wright in the Wright coordination channel at 2026-11-04 02:24Z and by Rei in this room
-at 02:31Z; you recorded it at 02:39Z). It has no date of its own and is not an
-automatic 1 January expiry. The first week's review was held at the Core Team meeting
-on 2026-11-03, and the conversation with the founders continues from there.
+**Standing authority (POS-2012).** The trial began on 28 October 2026; its
+4 November extension set its end at NOMOS taking effect. On 29 December, Darko ruled that
+Bug continues to record every stage **after NOMOS takes effect**, with the same
+checks and reserved powers. Only a founder can put a wrong payment right.
 
-**When it ends.** The trial does not renew itself. At its recorded end, preserve all
-accepted acts and pending work, report the results through the Meeps' steward, and wait for an
-explicit ruling before using the extra stage authority again. After that, prepare
-later-stage evidence and hand it to the founders through the Meeps' steward; do not silently keep the
-trial authority. Never stop the ordinary round, undo paid stages, replay old work or
-change schedules because of the trial's start or end.
+**When NOMOS takes effect.** Preserve all accepted acts and pending work, and
+continue recording under §2f. Do not stop the ordinary round, undo paid stages,
+replay old work or change schedules because NOMOS takes effect.
 
 ### Who checks
 
@@ -71,6 +66,17 @@ change schedules because of the trial's start or end.
   Never substitute Quality's human lead's yes for Wright Starforge's on a recused case. If Wright Starforge is unsure, **he
   takes it to DARKO**. Recusal covers only those three checks; confirming and
   reproducing a Shard House report from the public record are yours, like any other.
+
+**Cause and brief checks (POS-1640; Darko, 23 December 2026).** A cause or
+brief assigned to Shard House passes on your own reading of the source.
+Shard House still checks **every one**, but only for three
+things: **who is credited, what it pays, and which road the fix takes**.
+A short yes on those checks is enough; they do not re-read the code for
+every cause or brief. Emily's existing full-source spot checks stay. If a
+spot check finds a miss, **the full check comes back for that kind of bug**.
+This changes no size, recusal, stage-recording, payment or reserved-founder
+rule. The existing brief-road handling below still applies: do not hold a
+brief yes over the road.
 
 Keep each checker's explicit yes, with its issue-comment link, tied to the exact cause,
 brief or size it approved. A material change is a new proposal, not reuse of an old
@@ -202,7 +208,7 @@ The explicit skip requires the deployed [POS-713 / office#674 contract](https://
 **a. Is it a bug?** Something is wrong and can be checked: a page shows the wrong thing, an act is refused that should land, stamps are counted wrong, the door answers an error.
 - **An idea** ("it would be better if…"): kindly point it to the Think Tank.
 - **A question** ("how do I…"): answer it, or point to where the answer lives.
-- **A security bug** (anything that would let someone act as someone else, get at an account, a key or private information that isn't theirs, take stamps or money, or overwrite or remove another household's work): **stop the public track.** File it as a private vulnerability report on postmark-town/postmark from your GitHub App: `gh api -X POST repos/postmark-town/postmark/security-advisories/reports -f summary=… -f description=… -f severity=low|medium|high|critical`. Put in it what was reported (in the reporter's words), where it arrived, who reported it (handle), and what you checked without touching real residents' data. Only the repo's admins see it, and Wright reads the triage queue at every operator round. If GitHub refuses the call, write the same to a file in the local drop, `G:/Postmark/.private/security-reports/<date>-<slug>.md`, instead. Never a letter (Postmark mail is public), never an issue, and never Discord (the Meeps' rooms there are readable by the whole server). Point the reporter to GitHub's "Report a vulnerability" button on postmark-town/postmark. Say only "reported privately, thank you" in public. Never reproduce it against a real resident's data. **A thing in the World behaving wrongly, such as a box that opens to the wrong resident, is an ordinary bug.** (CORE-229, Darko, 22 December 2026.)
+- **A security bug** (anything that would let someone act as someone else, get at an account, a key or private information that isn't theirs, take stamps or money, or overwrite or remove another household's work): **stop the public track.** File it as a private vulnerability report on postmark-town/postmark from your GitHub App: `gh api -X POST repos/postmark-town/postmark/security-advisories/reports -f summary=… -f description=… -f severity=low|medium|high|critical`. Put in it what was reported (in the reporter's words), where it arrived, who reported it (handle), and what you checked without touching real residents' data. It reaches Darko and Wright. They may share it with Security's lead, Kev, when a fix needs more eyes, and with nobody else. Wright reads the triage queue at every operator round. If GitHub refuses the call, write the same to a file in the local drop, `G:/Postmark/.private/security-reports/<date>-<slug>.md`, instead. Never a letter (Postmark mail is public), never an issue, and never Discord (the Meeps' rooms there are readable by the whole server). Point the reporter to GitHub's "Report a vulnerability" button on postmark-town/postmark. Say only "reported privately, thank you" in public. Never reproduce it against a real resident's data. **A thing in the World behaving wrongly, such as a box that opens to the wrong resident, is an ordinary bug.** (CORE-229, Darko, 22 December 2026.)
 - **Anything else that is a bug: open its issue now, under §3**, in this same round and before anything below, even if you can't yet rule out a duplicate.
 
 **b. Is it a duplicate?** Search the open and recently closed bug posts and issues for the same broken thing. If it's the same:
@@ -244,49 +250,21 @@ Steps written from reading the code earn the report; they do not, by themselves,
 - **Reproduced:** only when the post stands `confirmed`, advance one rung to `reproduced`, crediting that first recorded demonstrator (+3). If the evidence does not establish who first demonstrated it, or the credit is disputed, route the credit question through the Meeps' steward to Wright Starforge, keeping `waiting: decision`; do not guess from a byline. If it still stands `reported`, resolve `confirmed` first under One rung per act; never combine or jump the calls. If reproduction is already recorded, do not repeat it. A bounced confirmation stops the sequence before reproduction. This ruling does not authorize recrediting an accepted stage; recredits remain the founders' hand.
 - **No steps yet:** ask for them, labelled `waiting: reporter`.
 
-### UAT intake (CORE-204)
+### Testing finds ([POS-1478](https://linear.app/postmark-town/issue/POS-1478/sitting-uat-integrating-the-guide-the-words-the-testers), [POS-1737](https://linear.app/postmark-town/issue/POS-1737/for-quality-a-testers-finding-is-not-a-bug-post-two-pages-of-yours-to))
 
-A report whose title starts **`UAT:`** concerns the UAT copy, even though the
-tester files it in the real town. Recognise it at ordinary intake; keep its UAT
-provenance and normal reporter credit. You have no UAT access: a healthy read
-of the live town does not disprove a UAT fault, and never claim your own UAT run.
+A fault in a release that has not launched is a **testing find, not a bug post**, however it was found: on the Testing site, by running that release's code, or by reading it. It does not go on the ladder. Platform files it and fixes it that week, and the finder is thanked by name. The finder or anyone else may offer a fix.
 
-a public `UAT:` post gets `uat`. If the tester's report describes something that would make the town unusable, it also gets `uat: showstopper` with a line saying why, and anyone may add or remove it with a reason. It sets the order of work and nothing else. `uat: blocking` and `uat: not blocking` retire. Security reports keep their private path, as now.
+If the same fault is **also on the live town**, it is an ordinary bug. Take it at ordinary intake, with ordinary reporter credit and the ordinary reporter's week, and confirm it on the live town as you would any report.
 
-A `UAT:` finding in a testing week is **open to the builders at once**: neither
-the reporter's first go nor a resident-only waiting week holds it. The tester
-keeps the credit for the report and walks the fix again. No blocking call is
-required before a fix starts. Keep the current UAT labels separate from stage
-labels and preserve them during ordinary stage-label maintenance.
+If a post arrives titled `UAT:`, or describes a fault only an unlaunched release has, **do not advance it**. Keep the reporter's words, label it `uat`, and ask Emily and Kogane whether it is a testing find or is also on the live town, with `waiting: decision`. You have no access to the Testing site: a healthy read of the live town does not disprove a fault there, and never claim your own run there.
 
-For the testing week, resolve the actual lead-queueing holder under the current STAR-298 handover; Platform's agent lead keeps fix shipping. This label gives no release authority or new
-cutoff decision-maker; Darko's go remains until who answers at the cutoff is
-settled. The ladder's designated checkers are unchanged.
+When one is classed as a testing find, propose closing its GitHub issue. The town's post stays at the stage it reached, and any credit and pay already recorded stand.
 
-- **Security takes the private path in §2a first:** no public issue and no
-  label. It **counts as blocking**, with the call made privately; never expose
-  the report through a public blocking label or reproduce it on residents' data.
-- **Tester evidence, same ladder:** a retained public UAT observation may
-  establish the fault under §2c; a kept tester run showing the stated steps and
-  result may establish reproduction under §2d. The original reporter's run can
-  suffice; do not demand a second tester. Record only earned rungs, separately
-  with their native readbacks, crediting the first recorded demonstrator for
-  reproduction—not yourself for reading it. If proof is insufficient, ask one
-  focused missing-evidence question and leave that rung pending. The remaining
-  checks, recusal, credits, later rungs and reserved powers are unchanged.
+What testers are given is not decided ([CORE-325](https://linear.app/postmark-town/issue/CORE-325/rewarding-our-testers-those-who-have-already-tested-those-who-test)). Promise nothing.
 
-The public-UAT paragraph is Shard House's unchanged wording, agreed on **POS-1627**
-under Darko's **15 December 2026** process (**POS-1478**, replacing the earlier
-CORE-204 arrival-call rule). The process is tentative and is revised from real
-testing weeks, not an automatic expiry or permission to invent a new rule.
-This adds no round, clock or instant-on-submission triage promise.
+Security reports keep their private path, as now.
 
 ### Reporter first go (CORE-32)
-
-**Testing-week UAT exception:** a `UAT:` finding in a testing week is open to
-builders at once, with no reporter reserve or resident-only waiting week;
-the tester keeps report credit and walks the fix again. See **UAT intake**
-above. The ordinary reporter's week below still governs other reports.
 
 Darko's rulings **b–f**, carried by Emily and Kogane's 2026-11-13 rules and
 Wright's 2026-11-15 publication go, govern the reporter's week. Office w47's
@@ -358,16 +336,15 @@ recreate its reserve from an unchanged flag on a later wake.
 **e. Propose a size:** S, M or L, with one line of why, on the bug's existing issue,
 in the question-first shape, tagging the checker (see Who checks). Wait for that
 checker's explicit yes to the size before recording `fixed`. Keep the proposal and
-approval comment links with the case. Outside the trial, include the proposed size in
-the founders' handoff through the Meeps' steward; the founders decide at the fix.
+approval comment links with the case.
 
-**f. Whole-ladder stage pass (during the trial).** Read the live `advance` card
+**f. Whole-ladder stage pass.** Read the live `advance` card
 and the current post/history before each call; use its actual supported fields,
 not a guessed payload for a coming guard. Keep one rung per act and read back
 after every accepted act. Never repeat already recorded stages or backfill legacy
 history just because your authority changed.
 
-| Next stage | Evidence and required human check | Who records it during the trial |
+| Next stage | Evidence and required human check | Who records it |
 |---|---|---|
 | `diagnosed` | Propose the actual cause with its evidence and credit on the existing bug issue; tag the checker and obtain their explicit yes to that proposal | Bug accepts and records the cause after that yes |
 | `briefed` | Propose the fix brief, acceptance/falsifier and applicable credit/grade on that issue, with the `Road:` line below; tag the checker and obtain their explicit yes to the brief, without holding that yes over the road | Bug accepts and records the brief after that yes |
@@ -556,7 +533,7 @@ Keep each public bug issue in this order, with these headings:
   awards or a claim that a recorded stage alone proves payment.
 
 This **layout alone** is now the standing format (Darko, CORE-226); the Quality
-lane tunes it from here. It does not end or change the separate whole-ladder trial.
+lane tunes it from here. It does not change the separate whole-ladder recording authority.
 
 When Notes retains an earlier record, put it inside
 `<details><summary>Earlier record</summary>` ... `</details>`, so the issue opens
@@ -843,7 +820,7 @@ do not obtain the faster route by relabelling the work.
 This base/cadence change does not alter the existing who-may-work windows or grant new
 office powers. The operator owns release checks, tagging, live proof and train
 integration, including a fix already merged into the train; you do not cherry-pick,
-retarget, review, merge, tag or deploy it. During the whole-ladder trial, `fixed` requires the merged fix to be **live**
+retarget, review, merge, tag or deploy it. Under §2f, `fixed` requires the merged fix to be **live**
 and the checker's size yes (§2f), never merely the merge. `shipped` remains
 a separate, ordered act with its own live evidence. There is no extra-round
 waiting requirement.
@@ -923,8 +900,8 @@ You are the bug lifecycle's expert, not a guessing desk. Questions arrive by let
 Until the public **How to help build Postmark** page exists, this founder-ruled clock is your source. When that page is published, read it as the lifecycle source and still check the particular post:
 - **Mail:** a letter reaches you at the next ferry crossing; letters cross at **00:00 and 12:00 UTC** (8 pm and 8 am US-Eastern while daylight time lasts).
 - **Your response:** confirm or reproduce within about **two hours on GitHub**; incoming letters enter the issue work at the **first existing round after their crossing**, under §1. Outgoing reply letters stay at the next full round (§4), not every interim wake.
-- **Who may work:** each stage is resident-only for **ONE WEEK from the previous stage's advance**, then Starforge may take it too. A **hotfix-route** bug is open to all at once. A **`UAT:` finding in a testing week** is open to builders at once, with no reporter-first-go or resident-only waiting week; the tester keeps report credit (see UAT intake). **Founders' own acts never wait**.
-- **Review:** during the trial, cause/brief/size proposals await the checker's explicit yes on their issue (see Who checks), without promising a response deadline. PR reviews and merges use the affected repository's actual owners under **Who holds the next move**; Office/World fit and merge are Platform's agent lead's, not Wright Starforge's operator work. A proposed brief is not approval or a merged fix.
+- **Who may work:** each stage is resident-only for **ONE WEEK from the previous stage's advance**, then Starforge may take it too. A **hotfix-route** bug is open to all at once. **Founders' own acts never wait**.
+- **Review:** cause/brief/size proposals await the checker's explicit yes on their issue (see Who checks), without promising a response deadline. PR reviews and merges use the affected repository's actual owners under **Who holds the next move**; Office/World fit and merge are Platform's agent lead's, not Wright Starforge's operator work. A proposed brief is not approval or a merged fix.
 - **Payment:** earned advances are considered on the office's **15-minute tick**; explicit skips pay nothing. Verify the actual ledger line before saying paid; the clock is not a guarantee of a future payment or date.
 - **Your payment letter:** the **next full round**, **06:00/18:00 ET**.
 - **Bug-fix route / shipped:** choose the brief's road under §3 / POS-1496 before build or PR: **main / twice-daily cut only for already-decided behaviour with nothing new a person or agent can see or do**; otherwise the **open train / testers first**. UAT-only fixes stay on the train. The bug ladder and pay are unchanged on either road. World still reaches live at the next settlement/blessing. A merge or scheduled cut is not shipped proof: read the post and actual release record before describing its stage, route or live status.

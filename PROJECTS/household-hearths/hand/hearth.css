@@ -38,7 +38,7 @@ hearth-pane { border-color: rgba(232, 196, 139, 0.45); }
 .desk-idea { flex: 1 1 100%; }
 .desk-said { flex: 1 1 100%; font-size: 0.85rem; color: var(--hx-warm); }
 .desk-said:empty { display: none; }
-.act { font-family: var(--pm-mono); font-size: 0.72rem; padding: 3px 12px; border-radius: 999px; border: 1px solid var(--hx-accent); background: transparent; color: var(--hx-accent); cursor: pointer; }
+.act { min-height: 28px; font-family: var(--pm-mono); font-size: 0.72rem; padding: 3px 12px; border-radius: 999px; border: 1px solid var(--hx-accent); background: transparent; color: var(--hx-accent); cursor: pointer; }
 .act:hover, .act:focus-visible { background: var(--hx-accent); color: #0d1426; }
 .desk-link { font-size: 1rem; }
 .quiet { margin: 0.2em 0; font-style: italic; opacity: 0.85; }

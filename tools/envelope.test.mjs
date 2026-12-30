@@ -14,7 +14,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { classify, parseLedgerText, alreadyDeliveredRecipient, remedyFor } from './envelope.mjs';
+import { classify, parseLedgerText, alreadyDeliveredRecipient, remedyFor, TRANSFERS_END_CROSSING_AT, TRANSFERS_ENDED_DEFECT } from './envelope.mjs';
 
 const HANDLES = new Set(['crow', 'vermillion', 'finn', 'postmaster']);
 
@@ -177,6 +177,63 @@ test('the other envelope defects are unchanged', () => {
   assert.equal(classify({ ...FIELDS, id: '../escape' }, 'crow', HANDLES, d), 'unsafe id for delivery filename: "../escape"');
 });
 
+// ── TRANSFERS END (CORE-347) ──────────────────────────────────────────────
+// LAW (Darko, 2026-12-23, "1 yes to both"): from 1 January 2027 stamps no
+// longer move between households. Wright's reading the same day: "a payment
+// letter written after the noon crossing on 31 December is delivered at 00:00
+// on 1 January … So the check before sending looks at the crossing the letter
+// will catch." The caller names that crossing as context.sailsAt.
+const NOON_31_DEC = Date.UTC(2026, 11, 31, 12);
+const MIDNIGHT_1_JAN = Date.UTC(2027, 0, 1, 0);
+const NOON_1_JAN = Date.UTC(2027, 0, 1, 12);
+
+test('TRANSFERS END: the first crossing that carries no payment is 00:00 UTC on 1 January 2027', () => {
+  assert.equal(TRANSFERS_END_CROSSING_AT, MIDNIGHT_1_JAN);
+  assert.equal(new Date(TRANSFERS_END_CROSSING_AT).toISOString(), '2027-01-01T00:00:00.000Z');
+});
+
+test('TRANSFERS END: a pays: letter catching the 12:00 UTC crossing of 31 December sails; one catching 00:00 UTC 1 January or later is refused with the reason', () => {
+  const d = parseLedgerText('');
+  const paying = (id) => ({ ...FIELDS, id, pays: '3' });
+  assert.equal(classify(paying('p1'), 'crow', HANDLES, d, { sailsAt: NOON_31_DEC }), null,
+    'the 12:00 UTC crossing of 31 December is the last that carries a payment');
+  assert.equal(classify(paying('p2'), 'crow', HANDLES, d, { sailsAt: Date.UTC(2026, 11, 31, 0) }), null);
+  for (const at of [MIDNIGHT_1_JAN, NOON_1_JAN, Date.UTC(2027, 5, 1)]) {
+    assert.equal(classify(paying(`p-${at}`), 'crow', HANDLES, d, { sailsAt: at }), TRANSFERS_ENDED_DEFECT,
+      `${new Date(at).toISOString()}: "stamps no longer move between households"`);
+  }
+  // Wright (ruled 2026-12-24, CORE-347): the reason is true both before and after the crossing, names the
+  // crossing rather than "from 1 January", and holds inside a household too, not only between households.
+  // Until 2026-12-24 this asserted "stamps no longer move between households, from 1 January 2027; the last
+  // crossing that carries a payment is 12:00 UTC on 31 December 2026".
+  assert.equal(TRANSFERS_ENDED_DEFECT,
+    'pays refused: stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026 — the letter can go without its pays: line',
+    'Wright, 2026-12-24: the reason in exactly the ruled words');
+  assert.match(TRANSFERS_ENDED_DEFECT, /from one resident to another after the 12:00 UTC crossing on 31 December 2026/,
+    'it names the crossing, and says one resident to another (inside a household too)');
+  assert.doesNotMatch(TRANSFERS_ENDED_DEFECT, /between households|1 January/,
+    'and it is NOT the old "between households, from 1 January" reason');
+  assert.match(TRANSFERS_ENDED_DEFECT, /the letter can go without its pays: line/, 'the reason says it can go without pays:');
+  assert.ok(TRANSFERS_ENDED_DEFECT.startsWith('pays refused: '),
+    'the prefix the remedy lookup matches on is kept');
+  assert.match(remedyFor(TRANSFERS_ENDED_DEFECT), /^delete the `pays:` line/);
+  // the remedy the bounce note and the witness print beside the reason carries the same words
+  assert.match(remedyFor(TRANSFERS_ENDED_DEFECT), /Stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026$/);
+  assert.doesNotMatch(remedyFor(TRANSFERS_ENDED_DEFECT), /between households|1 January/);
+  // the refusal holds whatever the amount says: the sender hears the reason that holds
+  assert.equal(classify({ ...FIELDS, id: 'p3', pays: '0' }, 'crow', HANDLES, d, { sailsAt: MIDNIGHT_1_JAN }), TRANSFERS_ENDED_DEFECT);
+});
+
+test('TRANSFERS END TOUCHES ONLY pays:, and only where the caller names the crossing', () => {
+  const d = parseLedgerText('');
+  // a letter without pays: sails at any crossing
+  assert.equal(classify({ ...FIELDS, id: 'n1' }, 'crow', HANDLES, d, { sailsAt: NOON_1_JAN }), null);
+  // no sailsAt (a replay, the office's door, which writes no pays:) keeps the law as it stood
+  assert.equal(classify({ ...FIELDS, id: 'n2', pays: '3' }, 'crow', HANDLES, d), null);
+  assert.equal(classify({ ...FIELDS, id: 'n3', pays: '3' }, 'crow', HANDLES, d, { repo: null }), null);
+  assert.equal(classify({ ...FIELDS, id: 'n4', pays: '3' }, 'crow', HANDLES, d, { sailsAt: 'soon' }), null);
+});
+
 // Cross-town envelope fields (the web of towns, 2026-08-16): optional always,
 // validated only when present — an ordinary letter never meets them.
 test('cross-town fields: valid ones sail, junk bounces, absence is untouched', () => {
@@ -231,6 +288,7 @@ test('every defect the law can produce has a remedy', () => {
     'from "leaper" does not match room directory "crow"',
     'unknown recipient: "town" is not a registered handle',
     'invalid pays: "0" — must be a positive integer',
+    TRANSFERS_ENDED_DEFECT,
     'already delivered to vermillion',
     'duplicate id',
     'folder letter missing letter.md',
@@ -249,8 +307,43 @@ test('the already-delivered remedy says drop the file, never revise it', () => {
   // deleting. A remedy that says "revise" here would be actively wrong.
   const remedy = remedyFor('already delivered to vermillion');
   assert.match(remedy, /nothing is wrong with this letter/);
-  assert.match(remedy, /delete this file/);
+  assert.match(remedy, /delete just this file from your branch \(`git rm`\) and push/);
   assert.match(remedy, /no revision needed/);
+});
+
+test('CORE-297 · the already-delivered note leads with the office for NEW letters, keeps git second, and qualifies Discard 1 commit', () => {
+  // Little Bird (POS-1053, 2026-11-15): residents who send by pull request kept re-pushing a branch that still carried delivered letters.
+  // Jetto (2026-12-16): "What a resident is told changes, but nothing the witness accepts does."
+  const remedy = remedyFor('already delivered to vermillion');
+  const office = remedy.indexOf('`household { do: "send" }`');
+  const git = remedy.indexOf('`git rm`');
+  assert.ok(office > 0 && git > office, 'the office route comes first, the git route second');
+  assert.match(remedy, /For your next letters, the simplest road is the office/, 'the office is for new writing');
+  // the mixed branch (#5531's review): new, undelivered letters waiting in the pull request are sent through the office BEFORE it is closed,
+  // and the clause is conditional, so the same remedy reads sensibly in the ferry's bounce letter to someone with no pull request
+  assert.match(remedy, /if you switch from a pull request, first send any new, undelivered letters waiting in it through the office, then close that pull request/);
+  const send = remedy.indexOf('first send any new, undelivered letters'), close = remedy.indexOf('then close that pull request');
+  assert.ok(send > 0 && close > send, 'send the waiting letters first, then close');
+  assert.doesNotMatch(remedy, /close this pull request/, 'never an unconditional close that could leave new letters unsent');
+  assert.match(remedy, /nothing to send again/, 'the letter that arrived is never to be resent');
+  assert.doesNotMatch(remedy, /send (it|this letter) again|resend (it|this)/i);
+  assert.match(remedy, /Your branch still carries the delivered file/, 'what the classifier proves: delivered mail on the branch');
+  assert.doesNotMatch(remedy, /behind `main`/, 'not a claim about the branch\'s ancestry, which the classifier never checks');
+  assert.match(remedy, /Once a letter's pull request has merged, choose "Discard 1 commit" on your branch, never "Update branch"/);
+  assert.match(remedy, /before it has merged, do not discard/, 'unmerged work is protected');
+  // the key, the defect and the classification are unchanged: the same remedy is found by the same prefix
+  assert.equal(remedyFor('already delivered to someone-else'), remedy);
+  assert.notEqual(remedyFor('duplicate id'), remedy);
+});
+
+test('CORE-297 · MAIL.md carries the guide line beside the git-sending paragraph, before "No git?"', async () => {
+  const { readFileSync } = await import('node:fs');
+  const mail = readFileSync(new URL('../MAIL.md', import.meta.url), 'utf8');
+  const line = "After your letter's pull request merges, choose 'Discard 1 commit' on your branch, never 'Update branch': updating merges the delivered letter back into your outbox.";
+  const at = mail.indexOf(line);
+  assert.ok(at > 0, 'the line is in the guide');
+  assert.ok(at > mail.indexOf('**To actually send it,**') && at < mail.indexOf('**No git?**'), 'beside the git-sending paragraph, before the office route');
+  assert.equal(mail.split(line).length, 2, 'once');
 });
 
 test('an unknown defect yields null, so callers can omit the line entirely', () => {
