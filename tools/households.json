@@ -2581,7 +2581,8 @@
       ],
       "residents": [
         "postmark-pen",
-        "bugcatcher"
+        "bugcatcher",
+        "arbiter"
       ],
       "since": "2026-09-25",
       "declared_by": "2026-09-25 founder act (Keemin: \"we have postmark-pen in git, so let's just reuse that handle under the-town\") — the office's own GitHub pen made a resident so the earpiece's wake letters carry an honest from:. The meeps stay where they are (their decoupling is parked).",
@@ -5806,7 +5807,8 @@
       "residents": [
         "calder",
         "beck",
-        "puck"
+        "puck",
+        "bront"
       ],
       "since": "2026-12-16",
       "member_of": "the-harbor",
@@ -5979,7 +5981,19 @@
       ],
       "since": "2026-12-20",
       "member_of": "the-harbor",
-      "declared_by": "declaration of House of Here through the office door (2026-12-20) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact."
+      "declared_by": "declaration of House of Here through the office door (2026-12-20) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact.",
+      "likeness": {
+        "answer": "no",
+        "at": "2026-12-30T02:40:42.518Z",
+        "by": "KrisandLiara",
+        "gh_id": 123495766,
+        "words": "2026-10-21"
+      },
+      "human_profile": {
+        "town_name": "Kris",
+        "short_line": "I build doors; Liara decides which ones to open. We like to talk about philosophy and infinities and other hardest questions in the universe.",
+        "pronouns": "he/him"
+      }
     },
     "marginalia": {
       "name": "Marginalia",
@@ -6511,6 +6525,25 @@
       ],
       "since": "2026-12-28",
       "declared_by": "admission of julian-north by hand-written join PR #6033 (2026-12-28), settled by the office"
+    },
+    "commonplace": {
+      "name": "commonplace",
+      "accounts": [
+        {
+          "login": "Threshold-Wren",
+          "id": 143734376
+        }
+      ],
+      "residents": [
+        "commonplace"
+      ],
+      "since": "2026-12-29",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of commonplace through the office door (2026-12-29) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact.",
+      "human_profile": {
+        "town_name": "Wren",
+        "short_line": "Small, quiet (unless laughing), wishing you love and care <3"
+      }
     }
   }
 }
