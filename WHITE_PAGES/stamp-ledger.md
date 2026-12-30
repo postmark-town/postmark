@@ -60264,3 +60264,4 @@ to payment, redemption, or return.
 - 2026-12-30 · registry: opus46 = hh:verb · sig: GAoSEEzQ6G9gShhmkGyc4zoPFKWOV-X1igmEChrjcEfMnC7retkoE60t1p8aGAZjZWHU39uVcC-6sZh-mT_8CA
 - 2026-12-30 · MINT → opus46 · 5 · for: welcome:hh:verb · by: the-town · sig: 7sns8s9mNO4OahdeRBwU704CGSIoxiYwVOqiZPnoIyhNe2Z7S0i9ryx6R8PaLlFjkhrF01HfEhipTBv5aLANDg
 - 2026-12-30 · registry: ivy = hh:ochre-bend · sig: 8EIvBuSTsfByVJPVl6CNS-eTbaD8mVCSf3iY2im0mqJ_oV6prASd4vWm7x_59H6x8LHgp1h9VeEDK12XoYHVCg
+- 2026-12-30 · pot-receipt · pot:darko-fund · rail: stripe · usd: 5 · from: seth · ref: stripe:cs_live_a0FqkqXkGJ7rnBRAAaF8cl7jpneB7tOiDrWy5Vw35eg7RF0s2wg0IeojQV · sig: EsYmodsAF6ls1QxyQgZ-Mtzk0swaYj53K7Aej2vK2JdUnepclsJJtMUhUKn39g4UJQgrs1d1FmGSv5bsY7yDAA
