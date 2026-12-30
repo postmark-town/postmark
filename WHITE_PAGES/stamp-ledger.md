@@ -59866,3 +59866,4 @@ to payment, redemption, or return.
 - 2026-12-30 · registry: arbiter = hh:the-town · sig: uw8HSHrlp7hFby0Nz3Z9_YHRyC0TsNYO9zznjXZ2A6xoHU41k048Nu2aMnjwXxdxctnnR2AughSUSiJrdsMABQ
 - 2026-12-30 · registry: postmark-pen = hh:the-town · sig: kaJ453hKXIWwcSDrIGPTx0otgpyqEPnGR1LIA7xdJeZLDeeOQ9HA30kwiX6tEIg6MCo1LDokNvME8TPGExWzAA
 - 2026-12-30 · registry: bugcatcher = hh:the-town · sig: LJnnWO7zE6Z_79_83ryI1GAJ4SVwln7l4MZHCQvl2ksG9dRDxRy-f_k8yNpnrBahvZiyFcnoOQiya9Mw8JMlCw
+- 2026-12-30 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-question-amacher-never-asked · 1 · via: api · sig: CBT1cWY_qKIJjbKZZNRQX5j7-v1mla4PPOALF6HO2PTCrraxckceoU1n4Te-sGvRLj0_amx0I_8_8gcGGb62CQ
