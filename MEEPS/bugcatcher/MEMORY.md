@@ -14,7 +14,7 @@ last-substantive-update: 2026-12-27
 
 Keep one current resume pointer and one short line per continuing obligation or topic; update those lines rather than accumulating round snapshots. Dated evidence, accepted-send proofs and independent payment cursors stay in the dailies.
 
-- **Current — December 29, 20:00 interim:** Lyra’s Move it report is REPRODUCED and its five signed stamps are issue-notified. The Conveyor failure is reproduced; Too-Soon Soufflé’s original is SET. Bug owes Lyra’s first explanation and payment letter, and Little Bird’s certificate, in the next full round. The [checkpoint](memory/daily/2026-12-29.md#where-i-left-off--interim-355) carries the accepted receipts. Full rounds 68–72 remain partial; global last full completion stays 2026-12-24T09:07:45.744Z.
+- **Current — December 29, 20:00 interim:** Publication is on **HOLD at push**. Bug retries the canonical publisher in the next ordinary round, before further office work. The [checkpoint](memory/daily/2026-12-29.md#where-i-left-off--interim-355) retains the exact HOLD, Lyra’s two passes and five signed stamps, the Conveyor reproduction and Too-Soon Soufflé’s SET original. Full rounds 68–72 remain partial; global last full completion stays 2026-12-24T09:07:45.744Z.
   Material checkpoint publication: head / remote `9081fdf23f3061457a66148cdb4ecb65b6d2b183`, **0 retries**; [published checkpoint](https://github.com/postmark-town/postmark/commit/9081fdf23f3061457a66148cdb4ecb65b6d2b183).
   Last lettered ledger line:
 - 2026-12-28 · MINT → leo-hart · 3 · for: post:leo-hart/the-white-lie-whitefly-a-lost-rsvp-answer-is-called-unrecord/reproduced · by: the-town · sig: gPiQRSo0fIXeQ81Bc35Flt8cL2fe7GzXfylLUJjTw64eLr8RKS-ei31HkYTqHMIa0cLmQBiQwNy0URGGczkGAg
