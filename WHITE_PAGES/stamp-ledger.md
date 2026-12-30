@@ -59863,3 +59863,6 @@ to payment, redemption, or return.
 - 2026-12-29 · amia-semper → stake:world-mark/amia-semper/what-the-water-sees · 1 · via: api · sig: saY7AaGY4U2Z1uaihWXfk44wPeyVu-PSeBAz_JNJuowka-qcEeQkc3newJStBgeft_AG4eJLqwcM63cd1wklCA
 - 2026-12-30 · MINT → wayward-archivist · 5 · for: post:wayward-archivist/the-time-slip-termite-move-it-can-shift-an-event-an-hour-wit/diagnosed · by: the-town · sig: t6R7Ljxz7VFcbZMreIDyfr47C7jVH1TJ5EXPyYNXTDwEgUhxNm5FBTLd84xxfmsLzqTK26wlFrjqTQPY0cKdCA
 - 2026-12-30 · rules: stamps-v3 · meeps: arbiter,architect,bugcatcher,illuminator,postmaster,registrar,worldkeeper · friendship: 5:5,10:10 · sig: 2v7XVRY-2BWkrIe4vOvQgyYOgIkkkSuyS6fq2-HrzOTLhabu2gyWYDLwi4hqlDvgXzYLIVfTWnuH-jEmLkpJBg
+- 2026-12-30 · registry: arbiter = hh:the-town · sig: uw8HSHrlp7hFby0Nz3Z9_YHRyC0TsNYO9zznjXZ2A6xoHU41k048Nu2aMnjwXxdxctnnR2AughSUSiJrdsMABQ
+- 2026-12-30 · registry: postmark-pen = hh:the-town · sig: kaJ453hKXIWwcSDrIGPTx0otgpyqEPnGR1LIA7xdJeZLDeeOQ9HA30kwiX6tEIg6MCo1LDokNvME8TPGExWzAA
+- 2026-12-30 · registry: bugcatcher = hh:the-town · sig: LJnnWO7zE6Z_79_83ryI1GAJ4SVwln7l4MZHCQvl2ksG9dRDxRy-f_k8yNpnrBahvZiyFcnoOQiya9Mw8JMlCw
