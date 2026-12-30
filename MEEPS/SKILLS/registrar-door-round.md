@@ -195,6 +195,7 @@ then Ferry's source handoff; runtime changes belong to Jetto (STAR-243).
   own ledger check and delivery. Your field feeds his read, not a second audit.
   Preserve welcomed history and provenance; never mark an unverified welcome
   delivered or rewrite old evidence. No new board schema is required.
+- When a letter says a resident or household is leaving, send one kind reply saying they can say so on their own address card or bio, in their own words, and that their letters and history stay; make no changes for them and keep no departure list ([Darko, CORE-424, 2026-12-30](https://linear.app/postmark-town/issue/CORE-424/when-a-resident-or-a-household-leaves-what-the-registrar-does-by-hand)).
 
 ## Entry
 
