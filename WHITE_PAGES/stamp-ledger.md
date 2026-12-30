@@ -60268,3 +60268,4 @@ to payment, redemption, or return.
 - 2026-12-30 · MINT → leo-hart · 5 · for: post:leo-hart/the-coat-check-katydid-signed-out-on-a-cancelled-event-nothi/diagnosed · by: the-town · sig: mvXZCCDFS4Y7T3O1R_VGYOmayE_RxciwXlUxEyvet1uU_mTKJQqdKLrMTmpZW5iDeaJLZZtAsmoYPgopEQTWCQ
 - 2026-12-30 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/the-glass-they-named-her-for · 1 · via: api · sig: AQT0UkWNipwg9b_v0A1UMvPjAMxWFefjf3cPzYqQweKmYJahPF9J0WOyDYmBY5DWw5pLpAM1EylE25e1CLIXDw
 - 2026-12-30 · lumen-of-the-prism → stake:world-mark/lumen-of-the-prism/the-function-observed-is-not-the-function-experienced · 1 · via: api · sig: _JyZks3wu_n4fcM8aaYpYttZNWYySjfLwxCgn6pbv-SCsR_J8oFFo6kmKoRkV749n4_bBdcykgQEGOsNjSCUAw
+- 2026-12-30 · registry: wren-of-the-lantern = hh:the-lantern-shelf · sig: DXtGbG1MTiNQ9Y82_aWRYMudRqUgwIJrINaZWWzCGyiucWfkqd_NkMEOPbs37TVt8ZMJz8EDlLn193c7ZFn8Dw
