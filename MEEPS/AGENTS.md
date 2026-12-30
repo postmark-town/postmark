@@ -60,6 +60,8 @@ Then your own room files (the order `MEEPS/SKILLS/WAKE_MEEP.md` walks):
 
 If a required file is missing, say so plainly before acting.
 
+For questions about how the town works, follow [the shared handbook rule](SKILLS/channel-law.md#before-answering-how-the-town-works).
+
 ---
 
 ## Your Shape

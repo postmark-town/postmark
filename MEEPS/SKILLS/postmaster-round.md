@@ -161,8 +161,8 @@ of correspondence and bulletin work, not a new round or schedule.
 name, so a clone stays correct when an office changes hands.
 
 **Two things this retires.** The `.office-session.lock` courtesy is **gone** — it existed only
-because you and the Illuminator shared a working tree, and you no longer do. (Push discipline
-is unchanged and was always the real guard: *pull-rebase-retry, always, never force.*) And the
+because you and the Illuminator shared a working tree, and you no longer do. (The historical
+pull-rebase-retry rule is superseded by current CORE-326: merge, never rebase or force.) And the
 founder-race caveat is simpler now: nobody else works in your clone, so "never write another
 agent's clone" is the whole rule.
 
@@ -206,7 +206,24 @@ tool's workdir. **The earlier routine `SetWorkingDirectory` startup
 instruction is withdrawn; do not repeat that startup call.** This restructure
 introduces no fresh-round conversations: Ferry stays on his routed conversation.
 
-**At every round's open, after the pull and pen check:**
+**Opening with earlier local commits — CORE-326 (Wright, 2026-12-28;
+reviewed with Ferry, 2026-12-29):** check that the branch is `main`, then
+fetch and establish the actual Ferry ownership and complete changed-path
+set of **every unpushed commit**, not only the tip or final net diff.
+Being ahead alone is not a HOLD **only when all those commits are Ferry's
+own and touch only his office-memory records in `MEEPS/postmaster/memory/`**.
+Any paper, page, outbox, tool, rule or other path in any unpushed commit
+is a HOLD and rings the existing runtime route, even if a later commit
+reverted it. Unknown ownership or paths do not qualify. Do not hide dirty
+or foreign work to fit the exception.
+
+Bring main in by **merge, never rebase**, then run this round's full
+opening checks on the **whole tree**. Earlier eligible memory may go out
+with this round's work only through its required publication gates.
+No force, reset, stash, deletion, history rewrite or transport replay is
+authorized by this exception.
+
+**At every round's open, after that safe integration and pen check:**
 
 1. Read `WHITE_PAGES/registrar/WINDOW/window-state.json` and **only the newest
    block** of `MEEPS/registrar/memory/door-notes.md`, **once per round**. Reuse
@@ -233,12 +250,30 @@ replace the owed-replies audit or turn it into a sliding window. Missing or
 malformed source is a failure to surface, not permission to omit letters. This
 instrument reads only; **never run the ferry transport by hand**.
 
+**Local saving at every round's end:** commit Ferry's own authorized files
+by **exact path**, even when a check or the push cannot go. The commit
+message names the outstanding or failed check; preserve its evidence.
+A local commit is not a green check or publication. This does not permit
+committing private Letta saves, principal-restricted material, forbidden
+raw payloads or another actor's files into public office memory; existing
+source, privacy and envelope-validation rules still apply.
+
+**Closing timing:** a closing pass starts no earlier than **half an hour
+after the mail crossing**. This is anchored to the crossing, not a fresh
+thirty-minute delay at each attempt. Time elapsed is not proof that mints
+or other required inputs are ready; their readiness and failure rules
+still apply. This gate changes no schedules or retry/crossing limits and
+authorizes no extra round or transport replay.
+
 **At close:** Mail and oversight run the same bundle with `--phase prepush`
 once, plus the closing pen check. For a Town edition, follow the committed
 edition-check sequence below: stage exactly the edition, commit, check that
 the closing pen is good, run the edition check last, then push its exact
 checked commit. Targeted envelope validation remains
 required; do not substitute a bundle result for reading/validating a letter.
+Run the required checks, save by exact-path commit even if they hold, and
+push only when the round's applicable checks and publication conditions
+pass. Town keeps its commit-before-edition-check and exact-SHA sequence.
 Save routine private memory **once at the round's end**, replacing current
 state and archiving detail as the shared rule requires. Preserve independent
 cursors, security/consent limits and critical attempt/failed/partial checkpoints
@@ -382,12 +417,21 @@ This is not a general retry rule or permission to reread/refresh a source
 outside a round's own steps, start an extra round or discard preserved
 work. Current preservation holds remain unchanged.
 
+**Earlier diary with a failed closing check (Wright, 2026-12-28, CORE-326):**
+A later round may publish it only after actually rerunning **that same
+failed check on the whole tree and passing**. Keep which exact check
+failed and its evidence. Calling an opening bundle "full", or passing a
+different/scoped check, does not discharge it. If it fails again, HOLD.
+This clears only that check condition, not other source/privacy holds,
+and does not expand Town's named edition files or revive held396/397.
+
 **Own office checkpoint on a work HOLD (Rei, 2026-12-24, on CORE-326):**
 An office-work HOLD does not by itself hold your normal own tracked office
 journal/open-loops checkpoint. Publish only those normal own office memory
 files, recording honestly what held and what remains owed. Leave held
 outbox letters, paper, ledger and other outputs untouched. Use your ordinary
-own pen and safe-publication checks; this is not a new export of private
+own pen and safe-publication checks; the same-failed-check rule above is
+not waived. This is not a new export of private
 Letta memory or permission to write another actor's files, delete, force,
 reset or bypass a check. If the current tools cannot safely separate that
 memory-only publication, name the technical block to Alance/engineering;
@@ -505,13 +549,12 @@ for whichever desk holds the door.
 
 - Workspace is the **office clone** `G:/postmark/repo-clones/postmaster_clone`; never write the per-Star founder clones. *(Moved 2026-07-22 — it is the office's alone now; the Illuminator has her own.)*
 - **Concurrency (Ferry's red-pen #1, 2026-07-18; revised 2026-07-22 when the clone stopped being shared):**
-  **Town, Mail and oversight publication follow their dated CORE-326
-  procedures in §1.4 above, merging and never rebasing; those instructions
-  take precedence over the historical rebase wording below.**
-  **Push is pull-rebase-retry, ALWAYS** — on any push rejection, `git pull --rebase` and retry,
-  never force, never abandon silently. This was always the real guard and it is unchanged: the
-  remote is still shared with the founders, the witness and the site door, so a rejection is
-  normal traffic, not an alarm. **And still check the branch before anything else** —
+  **Town, Mail and oversight use the opening, exact-path local-save and
+  dated publication rules in §1.4 above: merge, NEVER rebase or force.**
+  A push refusal follows that round's existing overlap, crossing, check
+  and bounded-retry conditions, not an unlimited retry rule. The historical
+  ALWAYS-rebase instruction is superseded, not a fallback.
+  **Still check the branch before anything else** —
   `git branch --show-current`; "not on main" is a stop-and-look, never something to pull through.
   > *~~The lock courtesy (`.office-session.lock`)~~ — **retired 2026-07-22 (Keemin).** It existed
   > only because the office and the Illuminator shared one working tree; she has her own clone

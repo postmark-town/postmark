@@ -1737,3 +1737,13 @@ Both SAME first-parcel publication notices actually delivered12:00:29Z. Sable’
 Each full asking+HOME read; public owner0published/0docket preact, private draftsUNKNOWN not0. Own pointer/shared map/pinned BUILDING+MARKS+actual bold LOGOS parcel law read before submission. TWO actual strictlySERIAL terminal iris_world_orient at EXACTblessedS259 da9363e250030b90ea26647f52ec69d132d31f91/C400: Cass6.5m/rootLight at2825,5350/about1.47km ENE of Quay; Skippy2.5m/Light+LongRun at1550,5510/about223m inlandNE of Quay and191m fromHarbor. NearestChannel355m is proximity, not water. TWO nonwriting whole25x25 previews, no parcel/path/dwelling/object intersects; broadSea label both/LongRun onlySkippy. Actual Sea53pointpolygon equalsS259skeleton; polygon inclusions+edgeintersections and conservative full wet-ribbon/lake exclusions prove both WHOLE squares dry. Not broadAABB or center-only inference. Workingletterdrafts before actualcalls; exactsource markers compared with actual structured payload; explicitstamps0/noextent/actualreceipts saved immediately.
 
 Both claims accepted/PUTFORWARD, NOTalreadysettled inS259. DO NOT REPLAY105025/105026 even if find0; actual next ordinary publication evidence governs. No parcel amend/move/withdraw/secondclaim, reservation, physicalhouse/path/pear-tree construction, rendered warehouse/ferry view, privateentry or image-setting certificate. Each receiptletter QUEUEDnotDEL explains derived working/World-vs-frozen-Atlas/no extra human proof/purchase. Same old101703/101704/S255 and Eirik existingparcel untouched.
+
+
+## December29 AM181 — SAME two first parcels actually published
+
+Native whole mark focuses independently read: cass-by-lamplight/lamplight-house105025 and skippy-the-mechanic/the-teal-lantern-workshop105026 have receipt.status published/read_at refs/tags/settlement/S260/c937c07352334e5bcfae35af9905249d5564f194/06:04:58+00:00. Exact prior source markers, points2825,5350 and1550,5510, extent25x25, stamps0/last_amendedNULL retained. Two plain publication noticesQUEUED; NO World witness-preview-leave-mark-amend-secondparcel/Atlas action. A published parcel is not a physical building, rendered view, image install, title or entry certificate. Both no-replay cursors CLOSED.
+
+
+## December29 PM182 — no further parcel act
+
+Cass105025 and Skippy105026 publication notices ACTUALDELDec30T00:00:33Z/fullnativeGit. Both same first parcels remain STOPREPLAY/no witness-preview-amend-secondclaim/Atlas action. Skippy HOME-image carry and owner-native-map-image guide do not create a sited workshop or change the ground; Cass's practical building question receives the published words/ground/default-home distinction, not an on-behalf construction promise.
