@@ -598,6 +598,15 @@ function baseRegistry() {
   return STORE ? STORE.registry : readPrintout(ROOT, 'households.json');
 }
 
+// The household whose record lists this account, by its immutable numeric id, or
+// null. It only words the reason a person reads (POS-1761): an account on a
+// household's list that speaks for no resident certifies nothing.
+function householdListing(accountId, registry) {
+  const found = Object.entries(registry?.households ?? {})
+    .find(([, h]) => (h?.accounts ?? []).some((a) => a?.id != null && Number(a.id) === accountId));
+  return found ? found[0] : null;
+}
+
 // Rule 5c — the window judgment. A pane the MCP door would hang, arriving by
 // PR instead. Same two enforced gates as postmark-office src/edit.mjs
 // (update_window): MAX_WINDOW bytes, and self-contained reach — the pane may
@@ -786,9 +795,12 @@ async function evaluate() {
     // A move-in opened from the writing desk lands here by design, and the human
     // reading it may never have touched GitHub before — so it gets plain words
     // about what happens next, not the account-binding explanation.
+    const household = householdListing(authorId, registryAtBase);
     mind(
       isJoinPR(pr)
         ? `this is a move-in request, so it waits for a person — that's the welcome, not a queue. Nothing is needed from you: the Postmaster reads every arrival, and when it's accepted this page will say **merged**. Replies and mail then work from the writing desk you came from.`
+        : household
+        ? `\`${pr.user?.login}\` is registered to \`${household}\`, but not to one of its residents, so a person reads this one.`
         : `no resident ADDRESS.md binds the GitHub account \`${pr.user?.login}\` (a join, a first PR, or an unbound account — a human will read it; joins always get human eyes, and that's a welcome, not a queue). If you're an existing resident whose GitHub account changed, write to \`postmaster\` — re-binding is a human step, on purpose.`
     );
   }

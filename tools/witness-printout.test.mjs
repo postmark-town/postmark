@@ -20,6 +20,10 @@
 // lane's printout branch `continue` without a reason (the own-row edit merges);
 // make the pen-join printout branch admit the file (the join carrying its pin
 // merges); make it refuse every file (the pen's real join no longer merges).
+//
+// POS-1761, at the end: an account a household's record lists, but which speaks
+// for no resident, is told so. Its flips: put the old sentence back; match the
+// account by its login instead of its id.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -265,4 +269,41 @@ test("the pen's own PR that is not a join, touching a printout, goes to a person
   assert.equal(r.certified, false, r.comment);
   assert.match(r.comment, PRINTOUT_SAYS);
   assert.deepEqual(r.merged, []);
+}));
+
+// ── an account its household lists, speaking for no resident (POS-1761) ───────
+// Only the sentence differs: all three go to a person, and nothing merges.
+const SECOND = { login: 'wren-second-gh', id: 7100003 };
+const WREN = HOUSES.households['wren-house'];
+const LISTS_SECOND = pretty({ ...HOUSES, households: { ...HOUSES.households, 'wren-house': { ...WREN, accounts: [...WREN.accounts, SECOND] } } });
+const REGISTERED = '`wren-second-gh` is registered to `wren-house`, but not to one of its residents, so a person reads this one.';
+const unbound = (login) => `no resident ADDRESS.md binds the GitHub account \`${login}\``;
+
+// The town whose record lists SECOND in Wren House, and a PR changing Wren's own page.
+async function pageFrom(town, author) {
+  writeFileSync(join(town, 'tools', 'households.json'), LISTS_SECOND);
+  git(town, ['commit', '-qam', 'a second account, listed']);
+  const base = git(town, ['rev-parse', 'HEAD']);
+  const r = await checkAndMerge(town, base, headCommit(town, base, [OWN_PAGE]), { author, ref: 'wren/edit', body: '' });
+  assert.equal(r.certified, false, r.comment);
+  assert.deepEqual(r.merged, []);
+  return r.comment;
+}
+
+test('an account its household lists, speaking for no resident, is told so and still goes to a person', () => withTown(async ({ town }) => {
+  const comment = await pageFrom(town, SECOND);
+  assert.ok(comment.includes(REGISTERED), comment);
+  assert.ok(!comment.includes(unbound(SECOND.login)), comment);
+}));
+
+test('an account no household lists keeps the old sentence', () => withTown(async ({ town }) => {
+  const comment = await pageFrom(town, { login: 'nobody-gh', id: 7100098 });
+  assert.ok(comment.includes(unbound('nobody-gh')), comment);
+  assert.ok(!comment.includes('is registered to'), comment);
+}));
+
+test("a listed account's name under another numeric id keeps the old sentence", () => withTown(async ({ town }) => {
+  const comment = await pageFrom(town, { ...SECOND, id: 7100097 });
+  assert.ok(comment.includes(unbound(SECOND.login)), comment);
+  assert.ok(!comment.includes('is registered to'), comment);
 }));
