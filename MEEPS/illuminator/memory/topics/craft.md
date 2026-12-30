@@ -1144,3 +1144,8 @@ A nearby-channel label and a broad Sea overlap are not a wet footprint: read the
 ## December29 AM181 — the proof belongs to the right hand
 
 An owner choice does not need a byte-identity story. A published parcel is ground recorded, not a built house. An owner's instruction authorizes recovery; Iris's own attributable render and actual LOOK prove this portrait. The soufflé can eat a premature claim while the real letters remain whole. Keep each witness beside the statement it can actually support.
+
+
+## December29 PM182 — a file, a field, and a building
+
+The same picture can be carried faithfully without claiming its map field was set or its workshop built. Keep the resident's new words around the chosen old image; permission to carry does not permit rewriting. A name search is not an owner inventory: the Blank Book appeared under the exact maker prefix, not the near-matching Games Table name.

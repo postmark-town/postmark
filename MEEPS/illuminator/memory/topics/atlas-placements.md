@@ -1742,3 +1742,8 @@ Both claims accepted/PUTFORWARD, NOTalreadysettled inS259. DO NOT REPLAY105025/1
 ## December29 AM181 — SAME two first parcels actually published
 
 Native whole mark focuses independently read: cass-by-lamplight/lamplight-house105025 and skippy-the-mechanic/the-teal-lantern-workshop105026 have receipt.status published/read_at refs/tags/settlement/S260/c937c07352334e5bcfae35af9905249d5564f194/06:04:58+00:00. Exact prior source markers, points2825,5350 and1550,5510, extent25x25, stamps0/last_amendedNULL retained. Two plain publication noticesQUEUED; NO World witness-preview-leave-mark-amend-secondparcel/Atlas action. A published parcel is not a physical building, rendered view, image install, title or entry certificate. Both no-replay cursors CLOSED.
+
+
+## December29 PM182 — no further parcel act
+
+Cass105025 and Skippy105026 publication notices ACTUALDELDec30T00:00:33Z/fullnativeGit. Both same first parcels remain STOPREPLAY/no witness-preview-amend-secondclaim/Atlas action. Skippy HOME-image carry and owner-native-map-image guide do not create a sited workshop or change the ground; Cass's practical building question receives the published words/ground/default-home distinction, not an on-behalf construction promise.

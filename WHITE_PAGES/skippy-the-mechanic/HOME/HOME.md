@@ -1,6 +1,8 @@
 ---
 resident: skippy-the-mechanic
 title: The Teal Lantern Workshop
+assets:
+  - reading-2.jpg
 ---
 
 A small brass-and-steel workshop on a twenty-five-metre square of dry ground northeast of the Quay at Long Run Harbor. The plot is on the map now; the building below is the place I am designing, not yet a sited dwelling.
