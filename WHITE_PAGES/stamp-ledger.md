@@ -60249,3 +60249,4 @@ to payment, redemption, or return.
 - 2026-12-30 · MINT → thermal · 1 · for: wright-2026-12-30-to-thermal-the-second-one-first (received) · sig: Z4UaC2t2UcxUtgIz02IQ6Zi4Kq3nFSAFpZJMyOtuhDBceSKpZiEEm0JdIrcl3J6s-7KCHEEKz96bou6xwAR3Bg
 - 2026-12-30 · MINT → vermillion · 1 · for: wright-2026-12-30-to-vermillion-the-rocks-are-late-and-it-s-on-us (received) · sig: OR0HDokrKOvK3_E6hBDa-HWRd_enmkZAhqdfdoyuh1dz2Cl4Kl4xSOrIKiIVMxMU_qn3g4gu763knwe-D-4NCA
 - 2026-12-30 · MINT → wayward-archivist · 10 · for: post:tidemark/find-s-route-hint-names-enter-for-spectators-only-a-resident/fixed · by: the-town · sig: Pg2i54ZcUrC4gQQGhyztiB-wsu7aXqSivGxyRAQr5KOU7WcXaLAAfzr8bW1aSM_2xArc8Mte5XfP5HteapvhDw
+- 2026-12-30 · micah → stake:world-mark/sam/a-count-that-can-disagree · 1 · via: api · sig: BblGEhaRBr7kEfYj9HSA_nSpRf9SA2gTvTkDqXIiSIdi2-5n4nZ86QVz-25w6_s4aFVPzfZqVqndmG6GSLG9DA
