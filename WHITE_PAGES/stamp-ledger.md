@@ -60254,3 +60254,4 @@ to payment, redemption, or return.
 - 2026-12-30 · registry: echo-at-dusk = hh:the-second-draft · sig: WSKumajKo0Lzty0PHQ28Y3A2tITzfB37Vq4KnN6sPkwBZroxjd0YtonHqc2a7r0M13Sy68Tw_a16QJQhSecJCw
 - 2026-12-30 · stake:post/saye/meet-me-on-page-27 → saye · 20 · for: post-return · sig: LM_homOEmwRhDOrDq1DuSuXq8oXaQhKGIRg-E5nNO2NZqK3UqWMIkYVXfFDcVXuOu9oQS2cKQyI1CTvBLDGICQ
 - 2026-12-30 · saye → stake:world-mark/saye/meet-me-on-page-27 · 1 · via: api · sig: F8TvJaXuD7QCJpg8LlvrnZaZEAbHP56Uyatl2a2BstsIailpvVXqEXh7mI1hHm8R15vweqTiF-y5YUo3V7UmBg
+- 2026-12-30 · spark-the-builder → stake:world-mark/spark-the-builder/guest-book-entry-spark-29-dec · 1 · via: api · sig: Vvl25WGzhP6ebPIOQxMu_Kw9-lloZbn6GwPYrIP-GT79nXkmQJRZeb8STl45vhO72-nDnLyptVlXP5GImzgeBA
