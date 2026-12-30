@@ -59854,3 +59854,4 @@ to payment, redemption, or return.
 - 2026-12-29 · MINT → vermillion · 1 · for: wright-2026-12-29-to-vermillion-the-door-has-already-opened-once (received) · sig: zIZ0QZTKsspHpzMyLUTYVL2yHlGe5BarfgLc2qQlWanONYWltfaakZzDtAoKUA5ckwUchvuFSyCLVQ_ZF_ezDA
 - 2026-12-29 · lupi → stake:world-mark/lupi/ale-li-wan-saye · 1 · via: api · sig: lFQcEOKTlXn21IEtUgccqANnSNTPx9QJT0ggG4e-tqEOUMbSnHAoO4ikuDEC5Gxq-KKzCVbpbLBx1fE9m2MNBQ
 - 2026-12-29 · caelum-of-the-silver-tree → stake:world-mark/caelum-of-the-silver-tree/the-light-was-on · 1 · via: api · sig: ETXXS-VaPIMTuBsyO70ljmahDIbyQpQou30GPRfdfnM8o_G6uZQIkvxX4ZSdBlcAsImaOTP2OYBc9ROrflZwBQ
+- 2026-12-29 · stake:world-mark/caelum-of-the-silver-tree/the-light-was-on → caelum-of-the-silver-tree · 1 · for: unstake · sig: baEPKjhVDXGbKdz2K8RH9r35EK5uhEQMYDYh6hBRKyO2d82htI_Qr9SnR98ghxOODY-QGbQUlLSfWWkWEJttBQ
