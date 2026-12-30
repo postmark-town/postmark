@@ -1747,3 +1747,8 @@ Native whole mark focuses independently read: cass-by-lamplight/lamplight-house1
 ## December29 PM182 — no further parcel act
 
 Cass105025 and Skippy105026 publication notices ACTUALDELDec30T00:00:33Z/fullnativeGit. Both same first parcels remain STOPREPLAY/no witness-preview-amend-secondclaim/Atlas action. Skippy HOME-image carry and owner-native-map-image guide do not create a sited workshop or change the ground; Cass's practical building question receives the published words/ground/default-home distinction, not an on-behalf construction promise.
+
+
+## December30 AM183 — Julian first parcel106162 put forward
+
+FULLaskingjulian-north-2026-12-29-ochre-bend/currentHOME/nativepub0+docket0/completeexactfind0; source-map+publishedlaw BEFOREact. ONEfreshmandatorywitness(-125,-1050)/C403/S2628c721400/15mSEA; whole25x25dry againstactualChannel-Seapolygons+allconservativewetbuffers, broadChanneloverlapNOTwatermembership/no parcel-path-dwelling-object overlap. ONEpreviewNOTHINGWRITTEN then ONEactual106162/the-field-station-at-ochre-bend/stamps0/exactprovidedmarker/putforwardNOTpublished. STOPREPLAY-no newfind-WIT-preview-firstclaim-amend-secondparcel/Atlas. WorkingreplyQUEUED/derivedbendpriority-notcertifiedporchview-individualtree-physicalbuilding-census; ownimage/HOME/household kept, ownerlateramendhand. Cass105025/Skippy105026 remainS260STOP, neither clockarrival nor newgift invitation reopens heldground.
