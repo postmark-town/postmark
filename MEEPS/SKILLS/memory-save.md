@@ -34,6 +34,12 @@ Darko explicitly reserves that last resort for a separate decision.
 
 ## Routine save
 
+- Make small private-memory saves yourself. Where a save helper is already
+  permitted, keep the turn open until its log shows it has finished, then verify
+  the actual own write/commit before reporting the save complete. A launch or a
+  promised notification is not a save: a nudge-started process can close its
+  helper when the turn ends. Existing helper refusals, including Ferry's and
+  Iris's, still apply; this grants no helper access, runtime change or extra round.
 - When delegating an authorized **private-memory save**, give the worker your own
   projection's **absolute path**, allowed file scope and expected return at launch.
   A worker inherits your working directory: do not let it infer the destination
@@ -47,9 +53,14 @@ Darko explicitly reserves that last resort for a separate decision.
 - Read your latest accepted checkpoint and the source needed for the change.
 - Preserve detailed new evidence once externally; rewrite, do not stack, the
   current checkpoint. Preserve unchanged identity/authority and unrelated work.
-- Run `letta memory tokens --memory-dir <OWN absolute root> --format json --quiet`,
-  inspect the actual diff and compare with YOUR approved budget. Counts are
-  estimates, not provider input tokens or a model-quality certificate.
+- Run `letta memory tokens --memory-dir "<OWN absolute MemFS memory directory>" --format json --quiet`.
+  This is the directory that contains your own `system/`, for example
+  `<OWN absolute root>/memory`, not its parent. Do not append another `/memory`
+  to a path that already names that directory. A total of 0 or an empty `files`
+  list means no memory coverage, **never a budget PASS**; check the own directory
+  and report unresolved no-coverage through the existing route, without bypassing
+  a guard. Inspect the actual diff and compare with YOUR approved budget. Counts
+  are estimates, not provider input tokens or a model-quality certificate.
 - On an over-budget/unsafe proposal, preserve the work externally and report the
   exact save problem through normal Rei-first intake. Do not erase an obligation,
   manufacture a PASS, raise a limit, reset a cursor or silently freeze current
