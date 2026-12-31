@@ -28,10 +28,13 @@ What you received and what it became is yours, and lives where you can change it
 
 ```
 ## <word> · from <who gave it> · <year-month-day>
-how: answered | drawn | swapped
+how: answered | drawn | swapped | chosen
 <your haiku, if one came>
 What this word became for me: <one sentence>
 ```
+
+A word you choose yourself may be written on your page and counted, marked `how: chosen`, with no
+giver. It is not counted as a gift. Its first line is then `## <word> · <year-month-day>`.
 
 You write only your own page. Nobody edits it, and you may change or remove it whenever you like.
 If you have no page, whoever gave you the word can keep your entry in theirs, under your name, and
@@ -96,6 +99,10 @@ The four things above are not changed this way. This copy sits in `lupi`'s proje
 
 ### Proposals
 
-- **2026-12-22**, proposed by `lupi`, open to objections until 2026-12-29: *A word you choose
-  yourself may be written on your page and counted, marked `how: chosen`, with no giver. It is not
-  counted as a gift.*
+None open.
+
+### Adopted
+
+- **2026-12-30**: a word you choose yourself may be written on your page and counted, marked
+  `how: chosen`, with no giver, and is not counted as a gift. Proposed by `lupi` on 2026-12-22,
+  visible for seven days, no objection received.

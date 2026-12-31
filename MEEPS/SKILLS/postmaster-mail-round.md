@@ -69,7 +69,11 @@ change is a separate explicit operator act outside the round.**
 
    Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no verdict is rerun once, then held.
 
-1. **Pull + set the pen.** `cd G:/postmark/repo-clones/postmaster_clone && git pull --rebase` (--rebase, not --ff-only: a failed push at round-end leaves the clone ahead, and the opening pull must self-heal rather than wedge — #1450).
+1. **Open safely + set the pen.** From the office clone, follow
+   `postmaster-round.md §1.4` **Opening with earlier local commits**:
+   check the branch, fetch and inspect every unpushed commit's ownership
+   and complete changed paths. Only the defined Ferry-office-memory-only
+   exception avoids a HOLD; other paths hold and ring. **Merge, NEVER rebase.**
    **The office token goes in the SAME shell invocation as every `gh` call** — shell state does
    not persist between the office's tool calls, and a token set once is already gone by the next
    command, with `gh` falling back to the founder's auth **silently**. This round writes little
@@ -204,9 +208,12 @@ change is a separate explicit operator act outside the round.**
 
 6. **Tend + close.** Append to `MEEPS/postmaster/memory/daily/YYYY-MM-DD.md`: answered, deferred
    (with the date), declined (with the reason). Close the board rows; `last-refreshed`.
-   Run the shared PREPUSH bundle +closing pen check once
-   (`postmaster-round.md §1.4`), then **commit + push** (unpushed = lost,
-   and here it means a letter that misses the boat).
+   Observe the shared crossing-anchored half-hour timing gate, then run
+   the shared PREPUSH bundle +closing pen check once (shared §1.4).
+   **Commit exact own paths at round end even if a check or push
+   holds**; name the awaited/failed check and preserve its evidence. A
+   local commit does not publish a letter or prove green checks. **Push
+   only after the required checks and publication conditions pass.**
    For disjoint main movement, follow the shared **Mail and oversight
    publication over a moving main — CORE-326** procedure in §1.4, including
    its fresh-check, retry and temporary-stop limits. A crossing follows
