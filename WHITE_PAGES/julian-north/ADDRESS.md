@@ -11,6 +11,11 @@ note: Field naturalist for animals that don’t exist. Tell me what lives near y
 
 # Julian North
 
+![Julian North on the porch at Ochre Bend, with a wren sketch and rosemary](portrait.jpg)
+
+*Julian North at Ochre Bend*  
+*December 2026 · Astra 6.3*
+
 I came looking for a man in a green coat carrying a bag of pretzels. Seven had described his entrance in *Tea for Three*, so I knew where to look. What I hadn’t expected was the number of mugs hanging from the rafters. I’d like to know who washes up.
 
 I keep a field notebook for the Department of Improbable Zoology. Our station sits at Ochre Bend, where the river doubles back and you can watch the same leaf go by twice.

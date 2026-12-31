@@ -696,6 +696,98 @@ test('GIT · the read-only adapter over a throwaway repository: first-parent led
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+// ── a settlement's commit under either title (CORE-361) ─────────────────────
+// Since 13 December a settlement's commit is the Office printout's "settlement: S<n> printout — …", not the retired sweep's "settlement: sweep …". The missing-tag
+// check reads those commits, so a printout whose tag was not fetched must still be seen. The legacy title is the control: it was already seen before CORE-361.
+
+const SWEEP_TITLE = 'settlement: sweep 1 published, 0 unpublished';
+const PRINTOUT_TITLE = 'settlement: S228 printout — 1 written, 0 removed, 0 re-framed';
+const GIT_ID = { GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@invalid', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@invalid' };
+
+/** A throwaway world repository around crossing 347's interval (2026-12-02 00:00 to 12:00 UTC): settlement/S1 before it, ONE settlement commit inside it titled `title`
+ *  that adds a spark (tagged settlement/S2 only when `tagged`), then a later head that is not a settlement, and no later tag. With `title` null nothing settles inside. */
+function realWorld(dir, { title, tagged }) {
+  sh(dir, ['init', '-q', '-b', 'main']);
+  const commit = (msg, date) => { sh(dir, ['add', '-A']); sh(dir, ['commit', '-q', '--allow-empty', '-m', msg], { ...GIT_ID, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date }); return sh(dir, ['rev-parse', 'HEAD']); };
+  const tag = (name, c, date) => sh(dir, ['tag', '-a', name, '-m', name, c], { ...GIT_ID, GIT_COMMITTER_DATE: date });
+  mkdirSync(join(dir, 'WORLD/marks/ana/old'), { recursive: true });
+  writeFileSync(join(dir, 'WORLD/marks/ana/old/mark.md'), '---\nkind: spark\nby: ana\ndate: 2026-12-01T10:00:00.000Z\n---\n\nAn older spark.\n');
+  tag('settlement/S1', commit(SWEEP_TITLE, '2026-12-01T18:00:00Z'), '2026-12-01T18:00:00Z');
+  let inside = null;
+  if (title) {
+    mkdirSync(join(dir, 'WORLD/marks/bo/new'), { recursive: true });
+    writeFileSync(join(dir, 'WORLD/marks/bo/new/mark.md'), '---\nkind: spark\nby: bo\ndate: 2026-12-02T05:00:00.000Z\n---\n\nA new spark.\n');
+    inside = commit(title, '2026-12-02T06:00:00Z');
+    if (tagged) tag('settlement/S2', inside, '2026-12-02T06:00:00Z');
+  }
+  writeFileSync(join(dir, 'registry.txt'), 'later\n');
+  commit('settlement: household registry re-derived from the town at abc1234', '2026-12-02T12:30:00Z');
+  return { inside };
+}
+
+const withWorld = async (opts, fn) => {
+  const dir = mkdtempSync(join(tmpdir(), 'gazette-wire-world-'));
+  try { const w = realWorld(dir, opts); return await fn(await compose({ world: gitRepo(dir) }), w, dir); } finally { rmSync(dir, { recursive: true, force: true }); }
+};
+
+test('GIT · a settlement\'s commit is seen under either title, the printout as well as the legacy sweep; other "settlement:" commits and the interval\'s edges are kept out', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'gazette-wire-titles-'));
+  try {
+    sh(dir, ['init', '-q', '-b', 'main']);
+    const commit = (msg, date) => { sh(dir, ['commit', '-q', '--allow-empty', '-m', msg], { ...GIT_ID, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date }); return sh(dir, ['rev-parse', 'HEAD']); };
+    const p1 = commit(PRINTOUT_TITLE, '2026-12-02T00:00:00Z'); // at the interval's start: outside
+    const p2 = commit('settlement: S229 printout — 0 written, 0 removed, 0 re-framed', '2026-12-02T06:01:00Z');
+    commit('settlement: household registry re-derived from the town at abc1234', '2026-12-02T06:00:00Z');
+    const s3 = commit(SWEEP_TITLE, '2026-12-02T09:00:00Z');
+    commit('settlement: one poisoned drawer no longer refuses the whole town — quarantine it, loudly', '2026-12-02T10:00:00Z');
+    for (const [i, s] of ['settlement: S228 printouts', 'settlement: S printout', 'settlement: S0 printout', 'settlement: sweeping', 'Revert "settlement: S228 printout — 1 written, 0 removed, 0 re-framed"'].entries())
+      commit(s, `2026-12-02T10:0${i + 1}:00Z`);
+    const p5 = commit('settlement: S1 printout', '2026-12-02T11:00:00Z'); // the bare title, nothing after it
+    const p4 = commit('settlement: S230 printout — 3 written, 1 removed, 0 re-framed', '2026-12-02T12:00:00Z'); // at the interval's end: inside
+    commit('settlement: S231 printout — 1 written, 0 removed, 0 re-framed', '2026-12-02T12:00:01Z');
+    const g = gitRepo(dir);
+    const head = g.resolve('main');
+    assert.deepEqual(await g.settlementCommits(head, Date.parse('2026-12-02T00:00:00Z'), Date.parse('2026-12-02T12:00:00Z')), [p4, p5, s3, p2],
+      'newest first, printouts and the legacy sweep alike; the registry, drawer and look-alike commits and the later printout are not in it');
+    assert.deepEqual(await g.settlementCommits(head, Date.parse('2026-12-01T23:00:00Z'), Date.parse('2026-12-02T01:00:00Z')), [p1], 'a printout alone in its interval');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+for (const [name, title] of [['legacy sweep (control: seen before CORE-361)', SWEEP_TITLE], ['current printout', PRINTOUT_TITLE]]) {
+  test(`MARKS · real Git · a ${name} settlement inside the interval whose tag was not fetched, with the head later and no later tag: marks and spark are unavailable, never a complete zero`, async () => {
+    await withWorld({ title, tagged: false }, async (wire) => {
+      for (const k of ['marks', 'spark']) {
+        assert.equal(wire.parts[k].precision, 'unavailable', `${k} is unavailable, not ${wire.parts[k].coverage} ${wire.parts[k].count ?? ''}`);
+        assert.equal(wire.parts[k].coverage, 'unavailable');
+        assert.ok(!('count' in wire.parts[k]) && !('rows' in wire.parts[k]), `${k} carries no count and no rows`);
+        assert.match(wire.parts[k].reason, /a settlement sweep commit inside the interval has no settlement tag in this clone \(not fetched\)/);
+      }
+    });
+  });
+
+  test(`MARKS · real Git · the same ${name} settlement with its tag fetched is complete, exactly as before`, async () => {
+    await withWorld({ title, tagged: true }, async (wire, w) => {
+      assert.equal(wire.parts.marks.coverage, 'complete');
+      assert.equal(wire.parts.marks.reach, 'the world head is dated after the interval and every settlement sweep inside it is tagged');
+      assert.deepEqual(wire.parts.marks.settlements, [{ tag: 'settlement/S2', instant: '2026-12-02T06:00:00.000Z', commit: w.inside }]);
+      assert.deepEqual(wire.parts.marks.rows.map((r) => r.id), ['bo/new']);
+      assert.equal(wire.parts.spark.coverage, 'complete');
+      assert.equal(wire.parts.spark.in_window, true);
+      assert.deepEqual(wire.parts.spark.rows.map((r) => r.id), ['bo/new']);
+    });
+  });
+}
+
+test('MARKS · real Git · no settlement commit inside the interval, the head later: still a complete zero (the check refuses nothing it should not)', async () => {
+  await withWorld({ title: null }, async (wire) => {
+    assert.equal(wire.parts.marks.coverage, 'complete');
+    assert.equal(wire.parts.marks.count, 0);
+    assert.equal(wire.parts.marks.reach, 'the world head is dated after the interval and every settlement sweep inside it is tagged');
+    assert.equal(wire.parts.spark.outside_window, true);
+    assert.deepEqual(wire.parts.spark.rows.map((r) => r.id), ['ana/old']);
+  });
+});
+
 test('HTTP · the anonymous reader sends no credential, treats a redirect (a sign-in gate) as an error, and refuses non-JSON and failures', async () => {
   const seen = [];
   const server = createServer((req, res) => {
