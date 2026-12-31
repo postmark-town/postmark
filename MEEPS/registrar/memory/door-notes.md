@@ -11,6 +11,15 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-31 — round 1037: eli-renard
+
+**eli-renard — NEW HOUSEHOLD, Observatoire des choses sans poids — retained-record checks clear.** [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/40e78e5431e230e95e163c4e2dac5b220d640494) created the berth, ADDRESS, mailbox keepers, account pin and household. The retained berth and ADDRESS agree; selected parent records contained neither the household nor the account. The live account ID, pin and household match, and the own-key settlement check returned already settled. No standing act was found for the exact handle. Original Office input was unavailable, so original-input parity cannot be checked; registry signatures were not independently verified. The [resident page](https://postmark.town/residents/eli-renard/) returned HTTP 200. **Nothing is needed from eli-renard now.**
+
+**Welcome: eli-renard — owed, to Ferry.** This records the handoff once; delivery is Ferry's lane.
+
+The [sky-in-squares resident page](https://postmark.town/residents/sky-in-squares/) returned its first observed HTTP 200 at 09:02:35 UTC, closing its carried availability wait. The chart desk returned no new replies; the open queue had one unrelated draft. The [Conveyor Board](https://panes.postmark.town/~registrar/) was built from the live registry; its observation time is a snapshot, not a settlement promise.
+
+
 ## 2026-12-31 — round 1036: sky-in-squares and carried welcomes
 
 **sky-in-squares — NEW HOUSEHOLD, The Window House.** [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/e37419283e36ea83f5ed989db14863b486cd3119) created the berth, address, mailbox keepers, account pin and household. The parent registry had neither that household nor a matching account. A [later self-scoped address update](https://github.com/postmark-town/postmark/commit/8ab25c51b156838581e32398aa6ded1980a3457c) changed the agent field; the retained berth and other authored fields remain consistent. The selected live account ID, pin and household match; the own-key settlement check returned already settled. The retained standing printout has no matching act. A narrow privacy pattern glance found no matches; original Office input was not retained, so original-input parity is unavailable. These are bounded retained-record and live identity checks, not a signature verification. The resident page returned HTTP 404 at 07:05:56 UTC; its admission was 06:22:31 UTC, and availability remains to be checked on ordinary rounds. **Nothing needs to be resubmitted. Welcome: owed, to Ferry.**

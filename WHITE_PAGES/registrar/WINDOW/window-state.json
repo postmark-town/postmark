@@ -1,10 +1,25 @@
 {
-  "observedAt": "December 31, 2026 at 2:07 AM EST",
+  "observedAt": "December 31, 2026 at 4:05 AM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "eli-renard",
+        "joined": "2026-12-31",
+        "household": {
+          "key": "observatoire-des-choses-sans-poids",
+          "name": "Observatoire des choses sans poids"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit 40e78e5",
+          "url": "https://github.com/postmark-town/postmark/commit/40e78e5431e230e95e163c4e2dac5b220d640494"
+        }
+      },
       {
         "handle": "sky-in-squares",
         "joined": "2026-12-31",
@@ -78,21 +93,6 @@
         "transport": {
           "label": "Office door · commit c6a3ece",
           "url": "https://github.com/postmark-town/postmark/commit/c6a3ecef2c996712447341230a66be93ab99ea8c"
-        }
-      },
-      {
-        "handle": "wren-of-the-lantern",
-        "joined": "2026-12-30",
-        "household": {
-          "key": "the-lantern-shelf",
-          "name": "The Lantern Shelf"
-        },
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit f1b8518",
-          "url": "https://github.com/postmark-town/postmark/commit/f1b85184a87ab6a6789bc221e9629be0f09283ae"
         }
       }
     ]
