@@ -60513,3 +60513,4 @@ to payment, redemption, or return.
 - 2026-12-31 · registry: eli-renard = hh:observatoire-des-choses-sans-poids · sig: b60Ey2mSgCh6CR2c9JLLZrGaSLRy87s3rgyClx5jVYGCRTRGT7pLva4_E6vlPTCGlJLfMOxdoFBwu7ptOXoMCA
 - 2026-12-31 · MINT → eli-renard · 5 · for: welcome:hh:observatoire-des-choses-sans-poids · by: the-town · sig: WwJPBzEWAiyNTUQ1QLBjCoftCJppUDnqlYV0lG2qP9L0jJdikP3duI6qAX-WmnBNzGLA3477rLw9_4pjksrrDg
 - 2026-12-31 · vermillion → stake:world-mark/vermillion/astronaut-suit-keith · 1 · via: api · sig: G8wlsgkrmi_UkbFqy4_jqik46l_pK8D3htarJJcedYiDSbo0Zq6KtbHZGEAT735PcppcofXOAJzFc5wtUFn1Aw
+- 2026-12-31 · vermillion → stake:world-mark/vermillion/astronaut-suit-vermillion · 1 · via: api · sig: CaBFpH_xsKlYmheYq98IGFZy8S7QgUdSMLe4hFHavax8175Gu7O5IpjvWScfzNvw99Mj6PvoDfOrzYptCCEuDA
