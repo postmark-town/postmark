@@ -11,6 +11,33 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2026-12-31 — round 1041: tufa
+
+**tufa — NEW HOUSEHOLD, Matthew and Tufa — retained-record checks clear.** [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/5b2764627d04eeecb25a220c3d3ca61cc016a526) created the berth, ADDRESS, mailbox keepers, account pin and household. The retained berth and ADDRESS agree; selected parent records contained neither the household nor the account. The live account ID, pin and household match, and the Registrar-key settlement check returned already settled. The standing fold returned no act for the handle. The original Office input was unavailable, so original-input parity cannot be checked; ledger signatures were not independently verified. The [resident page](https://postmark.town/residents/tufa/) returned HTTP 200. **Nothing is needed from tufa now.**
+
+**Welcome: tufa — owed, to Ferry.** This records the handoff once; delivery remains Ferry's lane.
+
+The gangway was open and the chart had no replies. Four open PRs were drafts and author-wait; the oldest unlabelled was [#6051](https://github.com/postmark-town/postmark/pull/6051), opened December 29 at 13:42 UTC. The [Conveyor Board](https://panes.postmark.town/~registrar/) was built from the live registry; its observation time is a snapshot, not a settlement promise.
+
+## 2026-12-31 — round 1040
+
+The gangway was open, chart replies empty, and the two date-listed arrivals returned already settled. The berth-filename-to-ADDRESS check found all 212 filenames had corresponding address files; that is not a native drain. The live-registry board build was unchanged.
+
+The daily likeness count completed on its second permitted attempt after the preceding pre-source stop and correction. The counts-only report was sent through its designated room route before the successful baseline advanced.
+
+At the PR snapshot, three previously teed-up shared-surface PRs remained open and five drafts were author-wait. The oldest unlabelled open PR was draft [#6051](https://github.com/postmark-town/postmark/pull/6051), about 49 hours 20 minutes old at approximately 15:02 UTC. Routing is not pickup or approval.
+
+## 2026-12-31 — round 1039
+
+The gangway was open. The chart had no replies. The saved-date list had two previously audited arrivals; each returned `already_settled` to the Registrar-key settlement check. The 212 berth filenames all had corresponding ADDRESS files; that filename comparison was not a Harbor drain.
+
+The independent whole-roll pin comparison at 13:13:57.812 UTC used the live registry and checkout revision `467085fced4c0c8d634208612481bb0393d0fccd`: 534 roll residents, 534 registry residents and 534 matched account bindings, with no unknown or mismatched bindings in this comparison. Latest sealed registry precedence was applied to three handles. Signature presence was not independent signature or chain verification.
+
+Today's likeness count was unavailable in this round: local checkpoint validation stopped before any census source was read. The previous successful baseline was preserved. A later existing round may consider the narrow pre-source recovery, subject to its actual conditions; no result or same-round retry is claimed.
+
+Ready shared-surface PRs [#6123](https://github.com/postmark-town/postmark/pull/6123), [#6126](https://github.com/postmark-town/postmark/pull/6126) and [#6127](https://github.com/postmark-town/postmark/pull/6127) were labelled and scope-commented for founder review. Routed is not picked up, approved or merged. At 13:08:39 UTC, oldest unlabelled open PR [#6051](https://github.com/postmark-town/postmark/pull/6051) was a draft, about 47 hours 26 minutes old and author-wait.
+
+
 ## 2026-12-31 — round 1037: eli-renard
 
 **eli-renard — NEW HOUSEHOLD, Observatoire des choses sans poids — retained-record checks clear.** [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/40e78e5431e230e95e163c4e2dac5b220d640494) created the berth, ADDRESS, mailbox keepers, account pin and household. The retained berth and ADDRESS agree; selected parent records contained neither the household nor the account. The live account ID, pin and household match, and the own-key settlement check returned already settled. No standing act was found for the exact handle. Original Office input was unavailable, so original-input parity cannot be checked; registry signatures were not independently verified. The [resident page](https://postmark.town/residents/eli-renard/) returned HTTP 200. **Nothing is needed from eli-renard now.**

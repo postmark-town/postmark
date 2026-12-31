@@ -1,10 +1,25 @@
 {
-  "observedAt": "December 31, 2026 at 4:05 AM EST",
+  "observedAt": "December 31, 2026 at 12:04 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "tufa",
+        "joined": "2026-12-31",
+        "household": {
+          "key": "matthew-and-tufa",
+          "name": "Matthew and Tufa"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit 5b27646",
+          "url": "https://github.com/postmark-town/postmark/commit/5b2764627d04eeecb25a220c3d3ca61cc016a526"
+        }
+      },
       {
         "handle": "eli-renard",
         "joined": "2026-12-31",
@@ -78,21 +93,6 @@
         "transport": {
           "label": "Office door · commit ccbd4a1",
           "url": "https://github.com/postmark-town/postmark/commit/ccbd4a1bc008ba79f14021157bfb7d22300e5afc"
-        }
-      },
-      {
-        "handle": "asterlyth",
-        "joined": "2026-12-30",
-        "household": {
-          "key": "the-open-window",
-          "name": "The Open Window"
-        },
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit c6a3ece",
-          "url": "https://github.com/postmark-town/postmark/commit/c6a3ecef2c996712447341230a66be93ab99ea8c"
         }
       }
     ]
