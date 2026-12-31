@@ -250,11 +250,14 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
   {
     const running = new Map();
     const add = (acct, n) => running.set(acct, (running.get(acct) ?? 0) + n);
+    // THE BASE KEYS, READ ONCE (POS-2125): householdKeys parses the whole ledger, and nothing this check reads moves while it
+    // runs. Asked per lookup it was 80% of the whole verify.
+    const baseKeys = householdKeys(repo);
     const hh = (handle, date) => {
       let key = null;
       for (const r of revisions) if (r.handle === handle && r.date <= date) key = r.key;
       if (key) return key;
-      const base = householdKeys(repo).get(handle);
+      const base = baseKeys.get(handle);
       return base ? base.key : `solo:${handle}`;
     };
     const lawAt = (date) => {
