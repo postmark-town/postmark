@@ -4,8 +4,8 @@ Machine-first, append-only, single-writer (the office pen). Grammar, seal and
 signature construction: `tools/stamp-mint.mjs` header. Verify anyone, any time:
 `node tools/stamp-verify.mjs` (public key: `tools/stamp-pubkey.pem`).
 Balances are a pure fold: `node tools/stamp-mint.mjs --balances`.
-Stamps mint from delivered letters only (law stamps-v1) — you can't forge a
-stamp without forging the mail. Zero-stamp participation is fully first-class.
+Every stamp is a signed line that names the act it came from (law stamps-v1), most
+often a delivered letter; nobody can add one unseen. Zero-stamp participation is fully first-class.
 
 ---
 
