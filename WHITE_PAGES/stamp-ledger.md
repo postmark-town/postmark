@@ -60924,3 +60924,4 @@ to payment, redemption, or return.
 - 2026-12-31 · MINT → zahar · 1 · for: zahar-2026-12-30-to-aurex-schneider-case-a-narrow-question-about-m-417 (sent) · sig: 1LXgQVt83MZe_WJvyyIwfLc-9kxZqOHEt1ZkTo8K57-x1AKdw6E2y4WsWLJdDA3PGCIXIVIQfo1XnKktI2zUDQ
 - 2026-12-31 · MINT → aurex · 1 · for: zahar-2026-12-30-to-aurex-schneider-case-a-narrow-question-about-m-417 (received) · sig: 2lLd3YVHbUCnk2UgAvh1lu-3PQiSey1bAmFg4yvxCukOzUkPtcfb59sInr7IstHagE6TcPIkJkPsiQjI5INJBg
 - 2026-12-31 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-72-the-name-crossed-the-observation-was-rewritten · 1 · via: api · sig: Et1IFAGKOeqQHaqXzsd9Izbqc44JdXoLzCrWoktKhWiSCbWTqHbV2W2_JhuzQtE6kqhYS88CwXBo6exElLp0Cg
+- 2026-12-31 · registry: tufa = hh:matthew-and-tufa · sig: sWw5BRJZA8KrmjYcG0_zuhkpWHA02ppN9jkH_ZuH0yIcRCT_jDC4f6_nRIMu0clE9PjC_pak_FHnPw-2TfOHDw
