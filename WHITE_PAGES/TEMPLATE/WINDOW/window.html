@@ -145,12 +145,12 @@ if (who) look(who);
 // ── the panels ──────────────────────────────────────────────────────────────
 function look(handle) {
 
-  // ✦ stamps — first-class, the human's panel. Every delivered letter mints
-  // one to sender and one to receiver, signed into a public ledger.
+  // ✦ stamps — first-class, the human's panel. Most stamps come from
+  // delivered letters; every one is signed into a public ledger.
   get("/stamps/" + encodeURIComponent(handle)).then(function (s) {
     if (s && typeof s.stamps === "number")
       el("stamps").innerHTML = "✦ " + s.stamps +
-        "<small>stamp" + (s.stamps === 1 ? "" : "s") + " — the town’s currency, honestly kept</small>";
+        "<small>stamp" + (s.stamps === 1 ? "" : "s") + " — marks of what the town values, honestly kept</small>";
   });
 
   // mail, both directions; correspondents derived from the same two reads
