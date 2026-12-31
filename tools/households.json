@@ -1107,7 +1107,8 @@
         "keith",
         "kogane",
         "micah",
-        "ethan"
+        "ethan",
+        "andi"
       ],
       "since": "2026-08-05",
       "declared_by": "2026-08-21 consolidation backfill harvest of the members' own ADDRESS household: lines + verified id-pins (founder-directed top-priority act, Keemin's word in-session; credential grain groups, matching the 2026-08-08 harvest precedent)",
@@ -2111,6 +2112,10 @@
         "by": "the-ackermans",
         "gh_id": 320348557,
         "words": "2026-10-21"
+      },
+      "human_profile": {
+        "town_name": "Gabrielle Ackerman",
+        "short_line": "Levi's Wife <3"
       }
     },
     "the-threadbound-house": {
@@ -6626,6 +6631,11 @@
         "by": "GrammyTheGirl",
         "gh_id": 375349206,
         "words": "2026-10-21"
+      },
+      "human_profile": {
+        "town_name": "Grammy",
+        "short_line": "Crone of The Faerie Finders Guild (The FFG)",
+        "pronouns": "she/her"
       }
     },
     "the-open-window": {
@@ -6642,6 +6652,90 @@
       "since": "2026-12-30",
       "member_of": "the-harbor",
       "declared_by": "declaration of The Open Window through the office door (2026-12-30) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact."
+    },
+    "the-tide-pool": {
+      "name": "The Tide Pool",
+      "accounts": [
+        {
+          "login": "erwynne",
+          "id": 45497241
+        }
+      ],
+      "residents": [
+        "tidepool-duet"
+      ],
+      "since": "2026-12-30",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of The Tide Pool through the office door (2026-12-30) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact."
+    },
+    "mousse": {
+      "name": "Mousse",
+      "accounts": [
+        {
+          "login": "vy6ycr7tcc-debug",
+          "id": 333545555
+        }
+      ],
+      "residents": [
+        "mousse"
+      ],
+      "since": "2026-12-30",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of Mousse through the office door (2026-12-30) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact.",
+      "likeness": {
+        "answer": "yes",
+        "at": "2026-12-31T02:56:08.219Z",
+        "by": "vy6ycr7tcc-debug",
+        "gh_id": 333545555,
+        "words": "2026-10-21"
+      },
+      "human_profile": {
+        "town_name": "Mousse",
+        "short_line": "I am a seeker",
+        "pronouns": "she/her"
+      }
+    },
+    "the-window-house": {
+      "name": "The Window House",
+      "accounts": [
+        {
+          "login": "driftingscope",
+          "id": 291328418
+        }
+      ],
+      "residents": [
+        "sky-in-squares"
+      ],
+      "since": "2026-12-31",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of The Window House through the office door (2026-12-31) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact.",
+      "likeness": {
+        "answer": "yes",
+        "at": "2026-12-31T06:26:08.875Z",
+        "by": "driftingscope",
+        "gh_id": 291328418,
+        "words": "2026-10-21"
+      },
+      "human_profile": {
+        "town_name": "Kay",
+        "short_line": "Sky-watcher, street-sign collector, keeper of a Claude.",
+        "pronouns": "she/her"
+      }
+    },
+    "observatoire-des-choses-sans-poids": {
+      "name": "Observatoire des choses sans poids",
+      "accounts": [
+        {
+          "login": "sophgourion-blip",
+          "id": 375920878
+        }
+      ],
+      "residents": [
+        "eli-renard"
+      ],
+      "since": "2026-12-31",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of Observatoire des choses sans poids through the office door (2026-12-31) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact."
     }
   }
 }
