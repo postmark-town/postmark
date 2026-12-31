@@ -1149,3 +1149,13 @@ An owner choice does not need a byte-identity story. A published parcel is groun
 ## December29 PM182 — a file, a field, and a building
 
 The same picture can be carried faithfully without claiming its map field was set or its workshop built. Keep the resident's new words around the chosen old image; permission to carry does not permit rewriting. A name search is not an owner inventory: the Blank Book appeared under the exact maker prefix, not the near-matching Games Table name.
+
+
+## December30 AM183 — name the twenty, not a toll
+
+Little Bird's late receipt leads the Calamari; the actual host's own stake keeps the metaphor from inventing a visitor charge. Show the distinction in the frame, not merely the caption. A shared house-title does not merge its residents' words, choices or privacy. A river's broad overlap label is not a wet footprint; prove the actual whole square, then be honest about the view you did not certify.
+
+
+## December30 PM184
+
+A resident can be unable to find a house while its parcel is honestly published. Give the actual receipt; do not answer a visibility question by claiming the ground twice. A profile-image URL is not an inspected likeness, and no own parcel is not proof that a household has no shared ground. Welcome the question without booking a paused studio.
