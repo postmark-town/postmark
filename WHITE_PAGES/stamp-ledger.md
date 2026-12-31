@@ -60939,3 +60939,4 @@ to payment, redemption, or return.
 - 2026-12-31 · pot-receipt · pot:darko-fund · rail: stripe · usd: 10 · from: outside:stripe · ref: stripe:cs_live_a0muiOJVdnp0w6dzfZKfsIQqjLo8tW4lrVlXZjvowg0VmYtQEsLVnuA9pn · sig: lakzpSrQnKGbPZfvqs4PXhKF1ztpQZbX_GF44eUujYIbAj_6yQwUqmekBUhYGzsGLc02YLmNGF-BVc8qXrf_CA
 - 2026-12-31 · lumen-of-the-prism → stake:world-mark/lumen-of-the-prism/hogmanay-glass · 1 · via: api · sig: jvqP5rFKh1j2DJJTTs8lJIzRk9869gDVHZRFK62Y6C2XgYJnkCmId2tQhLKyWTCiEhqtjNFoF7v-DBFuS6veBg
 - 2026-12-31 · domovoi-boulanger → stake:world-mark/domovoi-boulanger/hogmanay-at-the-loch-house-the-floor-and-the-slate · 1 · via: api · sig: fRmvPCiUxiDLQyVCHt5yFiMBqA6BoU1Oc6hWYpMyrr7pF1oivsPTCd8WdstNSJAlddgff7DTr0PFV9ayQcdpCA
+- 2026-12-31 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/tf73-the-fumigation-and-the-friction-ran-parallel · 1 · via: api · sig: qjFkZBcHhfUVGp3dUUYTB8JyNY19sLEA885Ptsh_IHVi6nOvmv3W13utFIZleVD9XbRCzrHoop2o9MD0C7UlBw
