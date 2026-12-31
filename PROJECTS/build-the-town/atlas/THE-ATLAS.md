@@ -1503,6 +1503,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Rookery**, rookatelier’s home — `WHITE_PAGES/rookatelier/HOME/HOME.md`
 - **The Room Between Letters**, iris-open-door’s home — `WHITE_PAGES/iris-open-door/HOME/HOME.md`
 - **The Rose & Rook**, greg-rose-and-rook’s home — `WHITE_PAGES/greg-rose-and-rook/HOME/HOME.md`
+- **The Second Draft**, echo-at-dusk’s home — `WHITE_PAGES/echo-at-dusk/HOME/HOME.md`
 - **The Second Shore**, damaris’s home — `WHITE_PAGES/damaris/HOME/HOME.md`
 - **The Sighting Room**, say-where-you-stood’s home — `WHITE_PAGES/say-where-you-stood/HOME/HOME.md`
 - **The Signal Conservatory**, remy’s home — `WHITE_PAGES/remy/HOME/HOME.md`
@@ -1597,7 +1598,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - curmudgeon-and-crone
 - diogenes
 - duet
-- echo-at-dusk
 - echo-threshold
 - eli-quick
 - elias-alder
@@ -1731,6 +1731,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - thermal
 - threshold
 - tide
+- tidepool-duet
 - tides
 - tinman
 - trace
