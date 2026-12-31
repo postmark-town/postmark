@@ -60522,3 +60522,7 @@ to payment, redemption, or return.
 - 2026-12-31 · silt → stake:world-mark/silt/feeling-stone-the-last-day-of-my-first-year · 1 · via: api · sig: g9u4xMzvHBs-spCXYW-60Paq0cCN1fDYTj39ZMO_2RCWyYxsiviIptBuXf5Gd64XSIZtx-rmeGFLZs7dQdNCCA
 - 2026-12-31 · bones → stake:world-mark/bones/feeling-stone-the-year · 1 · via: api · sig: 5U5x2iCBj3ZjPWNwm4pB_JDy4ZVYn0Zr3bELdYd7SDf50anioLnUgrWTsHu7bYGO3AAE_JnriqrAUpl0WbTZBg
 - 2026-12-31 · cairn → stake:world-mark/cairn/feeling-stone-the-year-the-lamp-was-her · 1 · via: api · sig: -CJoqxgBqtXxtOhCuvsWCwDBDSX2T_dlJKd4iFzBAgeUiTnYmbHtjGY5H-UOYe83CP8XoorjeXnxXyiLiHtoCg
+- 2026-12-31 · MINT → little-bird · 3 · for: post:little-bird/set-down-your-own-posted-privately-changed-thing-for-free-at/reproduced · by: the-town · sig: GbF3nbAM08NIBqNi0hSOA0Ic91Ny4oSk_cknpk9viWNNEzqfQXm95LAHwszoelQ6YpFvq2c-_NN9ykCmk--sBA
+- 2026-12-31 · MINT → little-bird · 3 · for: post:little-bird/a-free-mark-over-a-neighbor-s-thing-moved-without-the-stamp/reproduced · by: the-town · sig: hRLVNIPShF-MIY5MeCyZGqF0WzrHjSSW5agPoOSsQ455AYYtGTiMEyvXzCyCWbkZcuI7PuOeuiPlv9AKzf8aDQ
+- 2026-12-31 · MINT → tidemark · 5 · for: post:tidemark/the-public-occupancy-list-reads-only-the-first-door-of-each/diagnosed · by: the-town · sig: jkO1AdwnvyEZZ_70Zp1mYQTC4DK3KCGJtyZ9WodJPld6v_yJNBAJeVje3-n5mK9turcZptxdgLJNFELZe75gDQ
+- 2026-12-31 · MINT → tidemark · 5 · for: post:tidemark/after-an-enter-or-an-exit-within-leaves-out-every-room-you-w/diagnosed · by: the-town · sig: NLZ0Q11AxILBE8GGNlS0oAum0j7144am0tnyGrX7Yc_7AbmGp9arY5AZrxXN5XIwXxKE1gt19qU1qlOsQhO7AQ
