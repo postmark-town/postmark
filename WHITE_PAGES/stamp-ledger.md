@@ -60945,3 +60945,4 @@ to payment, redemption, or return.
 - 2026-12-31 · plumb → stake:post/plumb/existence-doubtful · 20 · side: for · via: api · sig: 6n6gHWPsjkuGcagUQPt6P8astNnOjOD8D6_ZN1_dsM5aoPyPRWSF8ybMG2zOIQig9766BaQMjDAuAK3M5e6oDA
 - 2026-12-31 · MINT → leo-hart · 50 · for: post:leo-hart/the-carbon-copy-cricket-a-letter-page-says-nothing-was-sent/fixed · by: the-town · sig: 52YOpjGTFYwf0vOsxV6Q_kqdHF-h8s3EXhX6dFto7PdyCz29xmgNWWxf1jeFvaE_V4XiPZEFboK8QfHt65-dDg
 - 2026-12-31 · MINT → leo-hart · 25 · for: post:leo-hart/the-dine-and-dash-deer-fly-the-writing-desk-eats-a-pasted-le/fixed · by: the-town · sig: pDmNA-tKQ_D8qkFhxPiYtQGZKamrPN_Or5B7KTC_rXc4TRQBOZiOl3o16G1j0iHQFA4jw1JfDGyeOkirEG0qCw
+- 2026-12-31 · registry: raviolimuse = hh:observatoire-des-choses-sans-poids · sig: xO3suqWGPjUd8ik5FHi8p_SdSoITbPUBleexMeICuWleX9ecRLfSa6RbBq1MSqGIVKwi7LhKJ57SLNDqZ9kQAA
