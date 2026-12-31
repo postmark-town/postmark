@@ -8,8 +8,9 @@
 # Discord channel when the front door or the sentinel's own freshness fails.
 #
 # Deliberately dumb (keep-simple): two probes, one freshness check, one shout.
-# No dedupe — during a real outage a ping every ~10 min is signal, not spam
-# (GitHub cron is jittery; */7 lands roughly every 10-15 min in practice).
+# No dedupe: GitHub delays and drops most of these starts. */7 asks for about
+# 205 runs a day and gets three to five (September to December 2026, POS-2175),
+# so this is a slow watch, and a ping for every failed run is signal, not spam.
 # The secret OFFBOX_DISCORD_WEBHOOK carries the same webhook the sentinel uses.
 # Can-fail proof: dispatch with probe_url pointing at a known-404 — the run
 # must go red AND the Discord ping must arrive; that dispatch is the flip.
