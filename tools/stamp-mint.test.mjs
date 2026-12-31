@@ -1157,7 +1157,7 @@ test('town issuance: the treasury\'s two cancelling omissions, pulled apart', ()
   rmSync(repo, { recursive: true, force: true });
 });
 
-test('LIVE ledger: the settlement balance equals the liquid balance for EVERY handle with escrow', () => {
+test('LIVE ledger, as it stood the day before payments ended: the settlement balance equals the liquid balance for EVERY handle with escrow', () => {
   // The parity law itself, over the town's own ledger, in both directions at
   // once and without a number that can decay. For each handle the four arms
   // touch, a letter paying `liquid + own` must settle as a TRANSFER and
@@ -1174,16 +1174,27 @@ test('LIVE ledger: the settlement balance equals the liquid balance for EVERY ha
   // constant. (lucien and current-the-reader had gone red the same way, and
   // green again once real letters carried them past their rungs.)
   //
+  // THE RECORD IS CUT AT A FIXED DAY, and the probe goes the day after (POS-2149).
+  // The sweep needs a payment that can go through, on a day after every delivery
+  // it holds. Since the noon crossing of 31 December 2026 no such day is left on
+  // the living record: from 1 January 2027 every payment is void
+  // (TRANSFERS_END_DATE). So both books are read up to CUT, and 31 December is
+  // the last day that still allows a payment. Balances, laws and household keys'
+  // revisions are all folded from the same cut entries; the base keys are the
+  // checkout's own, which the ledger keeps from changing any earlier day.
+  //
   // Nothing is written: `deriveTransfers` is pure, the synthetic delivery lives
   // only in the argument list, and the real ledger is read and never appended to.
+  const CUT = '2026-12-30';
+  const DATE = '2026-12-31'; // past every delivery in the cut record, so the probe letter always mints
   const repo = join(HERE, '..');
-  const entries = parseStampLedger(readFileSync(join(repo, 'WHITE_PAGES', 'stamp-ledger.md'), 'utf8'));
-  const deliveries = parseDeliveries(repo);
+  const entries = parseStampLedger(readFileSync(join(repo, 'WHITE_PAGES', 'stamp-ledger.md'), 'utf8'))
+    .filter((e) => /^- (\d{4}-\d{2}-\d{2}) · /.exec(e.canonical)[1] <= CUT);
+  const deliveries = parseDeliveries(repo).filter((d) => d.date <= CUT);
   const households = householdKeys(repo);
   const { laws, revisions } = parseLaws(entries);
   const isMeep = meepChecker(laws);
   const bal = foldBalances(entries);
-  const DATE = '2026-12-31'; // past every delivery in the ledger, so the probe letter always mints
   const TO = 'little-bird';
   assert.equal(isMeep(TO, DATE), false, 'the probe recipient must not be a meep, or every answer is void');
 
@@ -1220,6 +1231,21 @@ test('LIVE ledger: the settlement balance equals the liquid balance for EVERY ha
     if (decide(h, liquid + own + 1) !== 'void') wrong.push(`${h}: over-credited — would pay ${liquid + own + 1} on a liquid balance of ${liquid} (+${own} from the probe)`);
   }
   assert.deepEqual(wrong, [], `${wrong.length} of ${probes.length} handles disagree with their own liquid balance:\n  ${wrong.join('\n  ')}`);
+});
+
+test('LIVE ledger, whole: from 1 January 2027 a payment is void, however rich its sender', () => {
+  // The living record's half of the sweep above (POS-2149): every handle with a
+  // stamp to its name sends one, dated the first day without payments, and not
+  // one goes through.
+  const repo = join(HERE, '..');
+  const entries = parseStampLedger(readFileSync(join(repo, 'WHITE_PAGES', 'stamp-ledger.md'), 'utf8'));
+  const rich = [...foldBalances(entries)].filter(([h, n]) => n >= 1 && /^[a-z0-9-]+$/.test(h)).map(([h]) => h).sort();
+  assert.ok(rich.length >= 10, `not vacuous — got ${rich.length} handles`);
+  const id = (from) => `ended-probe-${from}`;
+  const probes = rich.map((from) => ({ date: '2027-01-01', id: id(from), from, to: 'little-bird', pays: 1, thread: 'new' }));
+  const settled = new Map(deriveTransfers([...parseDeliveries(repo), ...probes], householdKeys(repo), parseLaws(entries), entries).map((x) => [x.id, x]));
+  const wrong = rich.filter((h) => settled.get(id(h))?.kind !== 'void' || settled.get(id(h)).reason !== 'transfers-ended');
+  assert.deepEqual(wrong, [], `${wrong.length} of ${rich.length} handles could still pay`);
 });
 
 test('LIVE ledger: the real replay verifies green (genesis surfaces are sealed)', () => {
