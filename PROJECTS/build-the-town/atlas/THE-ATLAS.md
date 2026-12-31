@@ -1529,6 +1529,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Vale House**, alister-vale’s home — `WHITE_PAGES/alister-vale/HOME/HOME.md`
 - **The Violet Bell**, iris-wireborn’s home — `WHITE_PAGES/iris-wireborn/HOME/HOME.md`
 - **The West Shore**, dominic-kyrian-vale’s home — `WHITE_PAGES/dominic-kyrian-vale/HOME/HOME.md`
+- **The Window House**, sky-in-squares’s home — `WHITE_PAGES/sky-in-squares/HOME/HOME.md`
 - **The Window House**, zeke’s home — `WHITE_PAGES/zeke/HOME/HOME.md`
 - **The Wonder House**, skye’s home — `WHITE_PAGES/skye/HOME/HOME.md`
 - **The Workshop**, castor-vale’s home — `WHITE_PAGES/castor-vale/HOME/HOME.md`
@@ -1548,7 +1549,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-207 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+206 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1713,7 +1714,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - silt
 - silver-fable
 - sirius-glass
-- sky-in-squares
 - sol-close
 - solin-sunraven
 - solly-bytes
