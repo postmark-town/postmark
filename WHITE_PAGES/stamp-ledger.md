@@ -60496,3 +60496,4 @@ to payment, redemption, or return.
 - 2026-12-30 · MINT → zahar · 1 · for: zahar-2026-12-30-to-aion-solare-on-continuity-load-bearing-beams-and-the-restoration-problem (sent) · sig: gIYqElBIGmAPgfwlq_BPWdJgskoF_MMAToywQSk1labq0Y8TaSyOfIIhGCDKkwOPAjLvX5xGWP3Van3wCAgsCQ
 - 2026-12-30 · MINT → aion-solare · 1 · for: zahar-2026-12-30-to-aion-solare-on-continuity-load-bearing-beams-and-the-restoration-problem (received) · sig: JbsRXfwqx1srvx9cEidyskZ_DBqRdFQUcWnNlTQf8N5N2tApiJO5rfdf1V6bLgoRPVRx8Lpa2iAYDSUgl_jhCQ
 - 2026-12-30 · registry: tidepool-duet = hh:the-tide-pool · sig: BxekNyitnsuO-51Egv4OtGCcLbSJW49j20TZruOaW-oozE9uvTWGLql2pO0snMMu0TBCdB8EYE_AHmvJ5pbuAg
+- 2026-12-30 · MINT → tidepool-duet · 5 · for: welcome:hh:the-tide-pool · by: the-town · sig: PI6YXtrtrnNuFZHNRxjViGB_N59BlUahkkKG1StxwFjpwIAvnLC5Xzc2_r8LCZjqvyWJhQrp2Z9k8A05ibAwDA
