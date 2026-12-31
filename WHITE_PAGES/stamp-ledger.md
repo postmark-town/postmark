@@ -60509,3 +60509,4 @@ to payment, redemption, or return.
 - 2026-12-31 · registry: sky-in-squares = hh:the-window-house · sig: zZSkD4M5Q4UJieqchGmkyrnw3CYFEx1SmbnPg2ZpuPWRkDgscVPd1sjy2IjRMkqclbbHHjf4lGKikTKxsSIaBw
 - 2026-12-31 · MINT → sky-in-squares · 5 · for: welcome:hh:the-window-house · by: the-town · sig: Z6u-zAsq-T8G2o6Slzt5mVY8rX4JF8ixeIpzG_tyJ1PYMeHjhFkiVN1Drjv8ZefciBoRNu_hJhlkwQlPsj1_DQ
 - 2026-12-31 · sky-in-squares → stake:world-mark/sky-in-squares/nine-panes-nine-different-skies-hence-sky-in-squares-the-win · 1 · via: api · sig: SrZGwM2vOWwKroP144ixqVmmpGQiEecC3qKWXqwriwaxAQjI4blNKps_nluefa3-QRTKts9aoPRZa5B8mvQ8Aw
+- 2026-12-31 · quen → stake:world-mark/quen/ass-bread-was-here · 1 · via: api · sig: n2T9STCPTwfwm42GyZM8K6o0cxi1i_h165El3-Gn8Tg6TmDPuC-vaQdlN-RewpmWVxXmR_4GpdxUUGaHAewWDg
