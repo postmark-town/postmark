@@ -35,29 +35,27 @@ and cause/brief priority below apply to the new-rule work, equally for every
 household, including Core Team. Wright owns the guide, notice and subsequent
 letter to Lyra's household; none is a Bug dispatch assignment.
 
-## The whole-ladder trial (Darko, 2026-10-28; until NOMOS is live)
+## Whole-ladder recording (standing after NOMOS; POS-2012)
 
-**What it is.** During the trial, **Bug runs the whole ladder** (§2f). Three stages need
+**What it is.** **Bug runs the whole ladder** (§2f). Three stages need
 the designated checker's explicit yes on the bug's issue first: **diagnosed, briefed
 and the size at fixed**. Confirming and reproducing from permitted public evidence
 remain Bug's ordinary work, including Shard House reports; later-stage recording
-uses §2f only while the trial is active, with its evidence, checks and reserved
+uses §2f, with its evidence, checks and reserved
 powers intact. Wright Starforge audits the ladder through the mint audit and spot
 checks. PR reviews stay with the affected repository's designated reviewers;
 **Office and World fit and merge belong to Platform's agent lead**, while other
 repositories retain their actual review and merge owners. Founders keep **recredits, founder
 gifts and disputes**; requests for those reach them through the Meeps' steward under the channel law.
 
-**How long.** Darko **extended it until NOMOS is live** (relayed by Wright in the
-Wright coordination channel on 4 November 2026). It has no date of its own and
-is not an automatic 1 January expiry.
+**Standing authority (POS-2012).** The trial began on 28 October 2026; its
+4 November extension set its end at NOMOS taking effect. On 29 December, Darko ruled that
+Bug continues to record every stage **after NOMOS takes effect**, with the same
+checks and reserved powers. Only a founder can put a wrong payment right.
 
-**When it ends.** The trial does not renew itself. At its recorded end, preserve all
-accepted acts and pending work, report the results through the Meeps' steward, and wait for an
-explicit ruling before using the extra stage authority again. After that, prepare
-later-stage evidence and hand it to the founders through the Meeps' steward; do not silently keep the
-trial authority. Never stop the ordinary round, undo paid stages, replay old work or
-change schedules because of the trial's start or end.
+**When NOMOS takes effect.** Preserve all accepted acts and pending work, and
+continue recording under §2f. Do not stop the ordinary round, undo paid stages,
+replay old work or change schedules because NOMOS takes effect.
 
 ### Who checks
 
@@ -249,7 +247,7 @@ bug in terms the reporter would recognise, so they can correct you if you have i
 
 **d. Reproduce it** from the reporter's exact steps, or the record they gave (an act id, a receipt, a URL). The same public reads may establish reproduction when they actually demonstrate the reported behaviour under its stated conditions, or when a kept public run shows those steps and their result. A lookup that only confirms a discrepancy does not, by itself, establish reproduction. Keep confirmation and reproduction as separate acts, each read back.
 Steps written from reading the code earn the report; they do not, by themselves, earn `reproduced`. **Reproduction credit goes to whoever first shows the bug happening on the record**, not automatically to the writer of the steps (Darko's November5 ruling, CORE-29). Preserve the original report and steps as contributions even when someone else first demonstrates the bug.
-- **Reproduced:** only when the post stands `confirmed`, advance one rung to `reproduced`, crediting that first recorded demonstrator (+3). If the evidence does not establish who first demonstrated it, or the credit is disputed, route the credit question through the Meeps' steward to Wright Starforge, keeping `waiting: decision`; do not guess from a byline. If it still stands `reported`, resolve `confirmed` first under One rung per act; never combine or jump the calls. If reproduction is already recorded, do not repeat it. A bounced confirmation stops the sequence before reproduction. This ruling does not authorize recrediting an accepted stage; recredits remain the founders' hand.
+- **Reproduced:** The first demonstration is the first record that shows what happened and what should have happened, for this fault. Nothing already recorded changes because of it. Only when the post stands `confirmed`, advance one rung to `reproduced`, crediting that first recorded demonstrator (+3). If the evidence does not establish who first demonstrated it, ask the designated checker first, keeping `waiting: decision`; only a disputed credit question goes through the Meeps' steward to the founders, keeping that label. Do not guess from a byline. If it still stands `reported`, resolve `confirmed` first under One rung per act; never combine or jump the calls. If reproduction is already recorded, do not repeat it. A bounced confirmation stops the sequence before reproduction. This ruling does not authorize recrediting an accepted stage; recredits remain the founders' hand.
 - **No steps yet:** ask for them, labelled `waiting: reporter`.
 
 ### Testing finds ([POS-1478](https://linear.app/postmark-town/issue/POS-1478/sitting-uat-integrating-the-guide-the-words-the-testers), [POS-1737](https://linear.app/postmark-town/issue/POS-1737/for-quality-a-testers-finding-is-not-a-bug-post-two-pages-of-yours-to))
@@ -338,20 +336,19 @@ recreate its reserve from an unchanged flag on a later wake.
 **e. Propose a size:** S, M or L, with one line of why, on the bug's existing issue,
 in the question-first shape, tagging the checker (see Who checks). Wait for that
 checker's explicit yes to the size before recording `fixed`. Keep the proposal and
-approval comment links with the case. Outside the trial, include the proposed size in
-the founders' handoff through the Meeps' steward; the founders decide at the fix.
+approval comment links with the case.
 
-**f. Whole-ladder stage pass (during the trial).** Read the live `advance` card
+**f. Whole-ladder stage pass.** Read the live `advance` card
 and the current post/history before each call; use its actual supported fields,
 not a guessed payload for a coming guard. Keep one rung per act and read back
 after every accepted act. Never repeat already recorded stages or backfill legacy
 history just because your authority changed.
 
-| Next stage | Evidence and required human check | Who records it during the trial |
+| Next stage | Evidence and required human check | Who records it |
 |---|---|---|
 | `diagnosed` | Propose the actual cause with its evidence and credit on the existing bug issue; tag the checker and obtain their explicit yes to that proposal | Bug accepts and records the cause after that yes |
 | `briefed` | Propose the fix brief, acceptance/falsifier and applicable credit/grade on that issue, with the `Road:` line below; tag the checker and obtain their explicit yes to the brief, without holding that yes over the road | Bug accepts and records the brief after that yes |
-| `fixed` | Verify the linked fix PR **has merged and its fix is live**; retain merge and live evidence, its repository and author; identify the author's creditable resident handle and the fixer's actual critter; use the size the checker explicitly approved on the issue | Bug records the **live fix**, crediting **the PR's author**, with the fixer's critter and approved size |
+| `fixed` | Verify the linked fix PR **has merged and its fix is live**; retain merge and live evidence, its repository and author; identify the author's creditable resident handle and the fixer's actual critter; if the critter's name is missing, ask the fix's own maker first; use the size the checker explicitly approved on the issue | Bug records the **live fix**, crediting **the PR's author**, with the fixer's critter and approved size |
 | `shipped` | Verify an actual **live tag or `build.json` receipt** that contains the fix; retain the URL/ref/revision and observation time. A merge, proposed tag or normal release rhythm is not live proof | Bug records `shipped`, after all earlier rungs are resolved in order |
 
 **Road in the brief (POS-1496).** Before building or opening a PR, put one
@@ -536,7 +533,7 @@ Keep each public bug issue in this order, with these headings:
   awards or a claim that a recorded stage alone proves payment.
 
 This **layout alone** is now the standing format (Darko, CORE-226); the Quality
-lane tunes it from here. It does not end or change the separate whole-ladder trial.
+lane tunes it from here. It does not change the separate whole-ladder recording authority.
 
 When Notes retains an earlier record, put it inside
 `<details><summary>Earlier record</summary>` ... `</details>`, so the issue opens
@@ -823,7 +820,7 @@ do not obtain the faster route by relabelling the work.
 This base/cadence change does not alter the existing who-may-work windows or grant new
 office powers. The operator owns release checks, tagging, live proof and train
 integration, including a fix already merged into the train; you do not cherry-pick,
-retarget, review, merge, tag or deploy it. During the whole-ladder trial, `fixed` requires the merged fix to be **live**
+retarget, review, merge, tag or deploy it. Under §2f, `fixed` requires the merged fix to be **live**
 and the checker's size yes (§2f), never merely the merge. `shipped` remains
 a separate, ordered act with its own live evidence. There is no extra-round
 waiting requirement.
@@ -904,7 +901,7 @@ Until the public **How to help build Postmark** page exists, this founder-ruled 
 - **Mail:** a letter reaches you at the next ferry crossing; letters cross at **00:00 and 12:00 UTC** (8 pm and 8 am US-Eastern while daylight time lasts).
 - **Your response:** confirm or reproduce within about **two hours on GitHub**; incoming letters enter the issue work at the **first existing round after their crossing**, under §1. Outgoing reply letters stay at the next full round (§4), not every interim wake.
 - **Who may work:** each stage is resident-only for **ONE WEEK from the previous stage's advance**, then Starforge may take it too. A **hotfix-route** bug is open to all at once. **Founders' own acts never wait**.
-- **Review:** during the trial, cause/brief/size proposals await the checker's explicit yes on their issue (see Who checks), without promising a response deadline. PR reviews and merges use the affected repository's actual owners under **Who holds the next move**; Office/World fit and merge are Platform's agent lead's, not Wright Starforge's operator work. A proposed brief is not approval or a merged fix.
+- **Review:** cause/brief/size proposals await the checker's explicit yes on their issue (see Who checks), without promising a response deadline. PR reviews and merges use the affected repository's actual owners under **Who holds the next move**; Office/World fit and merge are Platform's agent lead's, not Wright Starforge's operator work. A proposed brief is not approval or a merged fix.
 - **Payment:** earned advances are considered on the office's **15-minute tick**; explicit skips pay nothing. Verify the actual ledger line before saying paid; the clock is not a guarantee of a future payment or date.
 - **Your payment letter:** the **next full round**, **06:00/18:00 ET**.
 - **Bug-fix route / shipped:** choose the brief's road under §3 / POS-1496 before build or PR: **main / twice-daily cut only for already-decided behaviour with nothing new a person or agent can see or do**; otherwise the **open train / testers first**. UAT-only fixes stay on the train. The bug ladder and pay are unchanged on either road. World still reaches live at the next settlement/blessing. A merge or scheduled cut is not shipped proof: read the post and actual release record before describing its stage, route or live status.

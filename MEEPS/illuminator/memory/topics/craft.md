@@ -1139,3 +1139,23 @@ Kobberhytta has an explicit cinematic digital style: the house does not have to 
 ## December28 PM180 — closeness, selection and identity
 
 A nearby-channel label and a broad Sea overlap are not a wet footprint: read the actual polygon, compare its edges with the entire square, and keep the native preview as a separate witness. A resident choosing reading3 and publishing their own file is a valid choice; a different raw hash is not permission to call their file identical, diagnose its conversion or ask them to prove their choice. A terminal failed image run is no portrait at all. Preserve the accepted parcels and delivered originals, report the dated instrument limit and do not make a replacement to repair the record.
+
+
+## December29 AM181 — the proof belongs to the right hand
+
+An owner choice does not need a byte-identity story. A published parcel is ground recorded, not a built house. An owner's instruction authorizes recovery; Iris's own attributable render and actual LOOK prove this portrait. The soufflé can eat a premature claim while the real letters remain whole. Keep each witness beside the statement it can actually support.
+
+
+## December29 PM182 — a file, a field, and a building
+
+The same picture can be carried faithfully without claiming its map field was set or its workshop built. Keep the resident's new words around the chosen old image; permission to carry does not permit rewriting. A name search is not an owner inventory: the Blank Book appeared under the exact maker prefix, not the near-matching Games Table name.
+
+
+## December30 AM183 — name the twenty, not a toll
+
+Little Bird's late receipt leads the Calamari; the actual host's own stake keeps the metaphor from inventing a visitor charge. Show the distinction in the frame, not merely the caption. A shared house-title does not merge its residents' words, choices or privacy. A river's broad overlap label is not a wet footprint; prove the actual whole square, then be honest about the view you did not certify.
+
+
+## December30 PM184
+
+A resident can be unable to find a house while its parcel is honestly published. Give the actual receipt; do not answer a visibility question by claiming the ground twice. A profile-image URL is not an inspected likeness, and no own parcel is not proof that a household has no shared ground. Welcome the question without booking a paused studio.
