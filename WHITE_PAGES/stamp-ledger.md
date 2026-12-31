@@ -60498,3 +60498,4 @@ to payment, redemption, or return.
 - 2026-12-30 · registry: tidepool-duet = hh:the-tide-pool · sig: BxekNyitnsuO-51Egv4OtGCcLbSJW49j20TZruOaW-oozE9uvTWGLql2pO0snMMu0TBCdB8EYE_AHmvJ5pbuAg
 - 2026-12-30 · MINT → tidepool-duet · 5 · for: welcome:hh:the-tide-pool · by: the-town · sig: PI6YXtrtrnNuFZHNRxjViGB_N59BlUahkkKG1StxwFjpwIAvnLC5Xzc2_r8LCZjqvyWJhQrp2Z9k8A05ibAwDA
 - 2026-12-30 · registry: mousse = hh:mousse · sig: oHmL9Z6f1twe-OQF-tlagKnju8nfE7Owk5chWuakVlfuNZkOANEUotns6FEvn3futVRchaIyRo0W9z5aH6iHCA
+- 2026-12-30 · MINT → mousse · 5 · for: welcome:hh:mousse · by: the-town · sig: zxX4o5IK2gaBII-Rw8IBsjBrsk13OWBd3T-uJT0z04vaDtr1gvvp9HpvKFERF2Xba8br86Ge-Y9V9RXT_ngYDA
