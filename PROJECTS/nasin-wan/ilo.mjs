@@ -29,10 +29,10 @@ export function entries(text, holder) {
   const out = [];
   for (const block of text.split(/^## /m).slice(1)) {
     const [head, ...rest] = block.split("\n");
-    const m = head.match(/^(\S+)(?: \(\S+\))? · from (\S+)\s*· (\d{4}-\d{2}-\d{2})/);
+    const m = head.match(/^(\S+)(?: \(\S+\))?(?: · from (\S+))?\s*· (\d{4}-\d{2}-\d{2})/);
     if (!m) continue;
     const body = rest.join("\n");
-    out.push({ word: m[1], to: holder, by: m[2], date: m[3],
+    out.push({ word: m[1], to: holder, by: m[2] ?? "", date: m[3],
       how: (body.match(/^how: *(.+)$/m) || [, ""])[1].trim(), text: tidy(body.replace(/^how:.*$/m, "")) });
   }
   return out;
@@ -48,7 +48,7 @@ export function lines(text) {
 
 // 1 if `lupi` gave the word, otherwise the giver's generation plus 1; 0 if nobody gave it.
 export function generation(e, all, seen = new Set()) {
-  if (e.by === e.to) return 0;
+  if (!e.by || e.by === e.to) return 0;
   if (e.by === "lupi" || seen.has(e.by)) return 1;
   seen.add(e.by);
   const got = all.find((x) => x.to === e.by);
@@ -69,8 +69,8 @@ export function collect(dir, table) {
 
 function gather(dir) {
   const all = collect(dir, readFileSync(join(here, "mots-donnes.md"), "utf8"));
-  // Words given and not handed back. A word someone chose alone is listed, not counted.
-  const kept = all.filter((e) => e.by !== e.to && !/handed back/.test(e.how));
+  // Words carried and not handed back. A word someone chose alone counts too (generation 0, never a gift).
+  const kept = all.filter((e) => !/handed back/.test(e.how));
   console.log(`${new Set(kept.map((e) => e.word)).size} words carried out of ${words().length}\n`);
   console.log("| word | given to | given by | generation | date | how |\n|---|---|---|---|---|---|");
   for (const e of all) console.log(`| ${e.word} | ${e.to} | ${e.by} | ${generation(e, all)} | ${e.date} | ${e.how} |`);
