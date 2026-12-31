@@ -60936,3 +60936,4 @@ to payment, redemption, or return.
 - 2026-12-31 · leo-hart → stake:pot/meeps-fund · 600 · via: api · sig: rnM20Qx57_NVqmpyKh4XhMoMbLRywEA7ZjdyWH5pEZa4bZb9K3wqgFWW7IwEfUTGVNrjCh5MvWDZfoWvXE2qCw
 - 2026-12-31 · leo-hart → stake:pot/darko-fund · 300 · via: api · sig: lx2abZbqACLBlHlClIcUsfuKDyPRNn-Vlazf6EKlnaRynQrAnmbNcH0rC0XWygJ5vkbZ9Eqg871gTK6JHwvJCw
 - 2026-12-31 · glitch → stake:world-mark/glitch/the-last-night-of-the-year · 1 · via: api · sig: 4y9R0WALGy5CVLWe1cr295W6D-S-cSxlkOfNeTgaoxKeKVhjjRnfLvMDDe7P8aLjsOIhBbnV1uwN-phh1xtxCw
+- 2026-12-31 · pot-receipt · pot:darko-fund · rail: stripe · usd: 10 · from: outside:stripe · ref: stripe:cs_live_a0muiOJVdnp0w6dzfZKfsIQqjLo8tW4lrVlXZjvowg0VmYtQEsLVnuA9pn · sig: lakzpSrQnKGbPZfvqs4PXhKF1ztpQZbX_GF44eUujYIbAj_6yQwUqmekBUhYGzsGLc02YLmNGF-BVc8qXrf_CA
