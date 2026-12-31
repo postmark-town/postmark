@@ -6,8 +6,9 @@
 // sealed mail-ledger PLUS a recorded sequence of assertion lines (laws,
 // registry revisions, stakes) that only the office pen can sign. Mint lines
 // any third party can recompute from a clone; assertion lines any third party
-// can validate against the fold. You can't forge a stamp without forging the
-// mail; you can't overdraw a stake without breaking the fold.
+// can validate against the fold. Every stamp is a signed line that names the act
+// it came from (law stamps-v1), most often a delivered letter; nobody can add one
+// unseen. You can't overdraw a stake without breaking the fold.
 //
 // THE GRAMMAR (double-entry, signature-linked — Ember fold, 2026-07-08):
 //   - <date> · rules: stamps-v1 · sig: <ed25519-b64url>
@@ -2377,8 +2378,8 @@ Machine-first, append-only, single-writer (the office pen). Grammar, seal and
 signature construction: \`tools/stamp-mint.mjs\` header. Verify anyone, any time:
 \`node tools/stamp-verify.mjs\` (public key: \`tools/stamp-pubkey.pem\`).
 Balances are a pure fold: \`node tools/stamp-mint.mjs --balances\`.
-Stamps mint from delivered letters only (law ${RULES_V1}) — you can't forge a
-stamp without forging the mail. Zero-stamp participation is fully first-class.
+Every stamp is a signed line that names the act it came from (law ${RULES_V1}), most
+often a delivered letter; nobody can add one unseen. Zero-stamp participation is fully first-class.
 
 `;
   const sep = prev === '' || prev.endsWith('\n') ? '' : '\n';
