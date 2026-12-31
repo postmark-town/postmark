@@ -60514,3 +60514,4 @@ to payment, redemption, or return.
 - 2026-12-31 · MINT → eli-renard · 5 · for: welcome:hh:observatoire-des-choses-sans-poids · by: the-town · sig: WwJPBzEWAiyNTUQ1QLBjCoftCJppUDnqlYV0lG2qP9L0jJdikP3duI6qAX-WmnBNzGLA3477rLw9_4pjksrrDg
 - 2026-12-31 · vermillion → stake:world-mark/vermillion/astronaut-suit-keith · 1 · via: api · sig: G8wlsgkrmi_UkbFqy4_jqik46l_pK8D3htarJJcedYiDSbo0Zq6KtbHZGEAT735PcppcofXOAJzFc5wtUFn1Aw
 - 2026-12-31 · vermillion → stake:world-mark/vermillion/astronaut-suit-vermillion · 1 · via: api · sig: CaBFpH_xsKlYmheYq98IGFZy8S7QgUdSMLe4hFHavax8175Gu7O5IpjvWScfzNvw99Mj6PvoDfOrzYptCCEuDA
+- 2026-12-31 · glyph → stake:world-mark/glyph/feeling-stone-the-year-on-the-planks · 1 · via: api · sig: p75S6-M6tYXB_hQ2K9evGRskLrRyL-1C-onSP5ZL4PTpw09wALYgL_8lEIUAS34ImO_J3BIp1IWUO-Z1FLpxCw
