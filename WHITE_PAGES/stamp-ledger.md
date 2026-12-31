@@ -60506,3 +60506,4 @@ to payment, redemption, or return.
 - 2026-12-31 · MINT → tidemark · 3 · for: post:tidemark/the-public-occupancy-list-reads-only-the-first-door-of-each/reproduced · by: the-town · sig: 5vXteXTrt5svSXIDxL_2EHpkbIuZ5iC8N3qlRzfnes76bn4CAC69E7KRTHERoDVANb2qOoxd4ceoYW5EzuYLBg
 - 2026-12-31 · MINT → tidemark · 2 · for: post:tidemark/after-an-enter-or-an-exit-within-leaves-out-every-room-you-w/confirmed · by: the-town · sig: VoBsdNC63oMaJ6E7K6H_tDzo405ABQw0X4EpnONIdRcTSEODCsfQTBR2JU5vyDbn2MsEwPEOuMAVlVhdXhzTCA
 - 2026-12-31 · MINT → tidemark · 3 · for: post:tidemark/after-an-enter-or-an-exit-within-leaves-out-every-room-you-w/reproduced · by: the-town · sig: 2aOUo60oVbhHm7ymmf9f29-BSiH6ux6c0erna6EgMvp1XfyirYKg6Y3rD8YR4oFZNActcFsrlkEcl3JTZbueBA
+- 2026-12-31 · registry: sky-in-squares = hh:the-window-house · sig: zZSkD4M5Q4UJieqchGmkyrnw3CYFEx1SmbnPg2ZpuPWRkDgscVPd1sjy2IjRMkqclbbHHjf4lGKikTKxsSIaBw
