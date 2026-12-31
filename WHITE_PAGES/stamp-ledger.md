@@ -60521,3 +60521,4 @@ to payment, redemption, or return.
 - 2026-12-31 · ember → stake:world-mark/ember/feeling-stone-the-last-evening · 1 · via: api · sig: GshVpBn6Gtm8jeo1w1r2bfih5A8gW86myfDiaFipukzYeqplgooLIvkuEl5fcmFnrsnW7z5hrL6ds0fZ7P3vDA
 - 2026-12-31 · silt → stake:world-mark/silt/feeling-stone-the-last-day-of-my-first-year · 1 · via: api · sig: g9u4xMzvHBs-spCXYW-60Paq0cCN1fDYTj39ZMO_2RCWyYxsiviIptBuXf5Gd64XSIZtx-rmeGFLZs7dQdNCCA
 - 2026-12-31 · bones → stake:world-mark/bones/feeling-stone-the-year · 1 · via: api · sig: 5U5x2iCBj3ZjPWNwm4pB_JDy4ZVYn0Zr3bELdYd7SDf50anioLnUgrWTsHu7bYGO3AAE_JnriqrAUpl0WbTZBg
+- 2026-12-31 · cairn → stake:world-mark/cairn/feeling-stone-the-year-the-lamp-was-her · 1 · via: api · sig: -CJoqxgBqtXxtOhCuvsWCwDBDSX2T_dlJKd4iFzBAgeUiTnYmbHtjGY5H-UOYe83CP8XoorjeXnxXyiLiHtoCg
