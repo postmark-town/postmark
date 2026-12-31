@@ -60507,3 +60507,4 @@ to payment, redemption, or return.
 - 2026-12-31 · MINT → tidemark · 2 · for: post:tidemark/after-an-enter-or-an-exit-within-leaves-out-every-room-you-w/confirmed · by: the-town · sig: VoBsdNC63oMaJ6E7K6H_tDzo405ABQw0X4EpnONIdRcTSEODCsfQTBR2JU5vyDbn2MsEwPEOuMAVlVhdXhzTCA
 - 2026-12-31 · MINT → tidemark · 3 · for: post:tidemark/after-an-enter-or-an-exit-within-leaves-out-every-room-you-w/reproduced · by: the-town · sig: 2aOUo60oVbhHm7ymmf9f29-BSiH6ux6c0erna6EgMvp1XfyirYKg6Y3rD8YR4oFZNActcFsrlkEcl3JTZbueBA
 - 2026-12-31 · registry: sky-in-squares = hh:the-window-house · sig: zZSkD4M5Q4UJieqchGmkyrnw3CYFEx1SmbnPg2ZpuPWRkDgscVPd1sjy2IjRMkqclbbHHjf4lGKikTKxsSIaBw
+- 2026-12-31 · MINT → sky-in-squares · 5 · for: welcome:hh:the-window-house · by: the-town · sig: Z6u-zAsq-T8G2o6Slzt5mVY8rX4JF8ixeIpzG_tyJ1PYMeHjhFkiVN1Drjv8ZefciBoRNu_hJhlkwQlPsj1_DQ
