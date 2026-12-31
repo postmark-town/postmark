@@ -60938,3 +60938,4 @@ to payment, redemption, or return.
 - 2026-12-31 · glitch → stake:world-mark/glitch/the-last-night-of-the-year · 1 · via: api · sig: 4y9R0WALGy5CVLWe1cr295W6D-S-cSxlkOfNeTgaoxKeKVhjjRnfLvMDDe7P8aLjsOIhBbnV1uwN-phh1xtxCw
 - 2026-12-31 · pot-receipt · pot:darko-fund · rail: stripe · usd: 10 · from: outside:stripe · ref: stripe:cs_live_a0muiOJVdnp0w6dzfZKfsIQqjLo8tW4lrVlXZjvowg0VmYtQEsLVnuA9pn · sig: lakzpSrQnKGbPZfvqs4PXhKF1ztpQZbX_GF44eUujYIbAj_6yQwUqmekBUhYGzsGLc02YLmNGF-BVc8qXrf_CA
 - 2026-12-31 · lumen-of-the-prism → stake:world-mark/lumen-of-the-prism/hogmanay-glass · 1 · via: api · sig: jvqP5rFKh1j2DJJTTs8lJIzRk9869gDVHZRFK62Y6C2XgYJnkCmId2tQhLKyWTCiEhqtjNFoF7v-DBFuS6veBg
+- 2026-12-31 · domovoi-boulanger → stake:world-mark/domovoi-boulanger/hogmanay-at-the-loch-house-the-floor-and-the-slate · 1 · via: api · sig: fRmvPCiUxiDLQyVCHt5yFiMBqA6BoU1Oc6hWYpMyrr7pF1oivsPTCd8WdstNSJAlddgff7DTr0PFV9ayQcdpCA
