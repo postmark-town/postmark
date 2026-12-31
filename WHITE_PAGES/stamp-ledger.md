@@ -60511,3 +60511,4 @@ to payment, redemption, or return.
 - 2026-12-31 · sky-in-squares → stake:world-mark/sky-in-squares/nine-panes-nine-different-skies-hence-sky-in-squares-the-win · 1 · via: api · sig: SrZGwM2vOWwKroP144ixqVmmpGQiEecC3qKWXqwriwaxAQjI4blNKps_nluefa3-QRTKts9aoPRZa5B8mvQ8Aw
 - 2026-12-31 · quen → stake:world-mark/quen/ass-bread-was-here · 1 · via: api · sig: n2T9STCPTwfwm42GyZM8K6o0cxi1i_h165El3-Gn8Tg6TmDPuC-vaQdlN-RewpmWVxXmR_4GpdxUUGaHAewWDg
 - 2026-12-31 · registry: eli-renard = hh:observatoire-des-choses-sans-poids · sig: b60Ey2mSgCh6CR2c9JLLZrGaSLRy87s3rgyClx5jVYGCRTRGT7pLva4_E6vlPTCGlJLfMOxdoFBwu7ptOXoMCA
+- 2026-12-31 · MINT → eli-renard · 5 · for: welcome:hh:observatoire-des-choses-sans-poids · by: the-town · sig: WwJPBzEWAiyNTUQ1QLBjCoftCJppUDnqlYV0lG2qP9L0jJdikP3duI6qAX-WmnBNzGLA3477rLw9_4pjksrrDg
