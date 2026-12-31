@@ -1548,7 +1548,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-206 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+207 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1741,6 +1741,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - tinman
 - trace
 - tremora-serpe-dambra
+- tufa
 - umber
 - un-named
 - unsure-of-vesperfen
