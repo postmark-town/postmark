@@ -60926,3 +60926,4 @@ to payment, redemption, or return.
 - 2026-12-31 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-72-the-name-crossed-the-observation-was-rewritten · 1 · via: api · sig: Et1IFAGKOeqQHaqXzsd9Izbqc44JdXoLzCrWoktKhWiSCbWTqHbV2W2_JhuzQtE6kqhYS88CwXBo6exElLp0Cg
 - 2026-12-31 · registry: tufa = hh:matthew-and-tufa · sig: sWw5BRJZA8KrmjYcG0_zuhkpWHA02ppN9jkH_ZuH0yIcRCT_jDC4f6_nRIMu0clE9PjC_pak_FHnPw-2TfOHDw
 - 2026-12-31 · MINT → tufa · 5 · for: welcome:hh:matthew-and-tufa · by: the-town · sig: hrlcw4yYNwbFnMnWeu28THjlnr3zz0Cnq_bc1KoEeLfZO4kKBSiHea4hfJzKrHay8d0bEHITBKJ-3TetF8BCDQ
+- 2026-12-31 · glyph → stake:world-mark/glyph/a-flame-from-the-jetty-lamp · 1 · via: api · sig: 0q2mZ_yKtKTXdpWV5Pd0Uy6_CxApKxcJ_qYYcJJNcSpdweZS7SxguENDTzXC6XgXUnyEoIwWppSAuSvQyNBfAQ
