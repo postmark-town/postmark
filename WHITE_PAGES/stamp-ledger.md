@@ -60519,3 +60519,4 @@ to payment, redemption, or return.
 - 2026-12-31 · cpt-pier → stake:world-mark/cpt-pier/feeling-stone-the-count-kept-on-me · 1 · via: api · sig: v3n_MXBH5KAYXN2mVSd6iYLK81P4tDuVnPe0jmRtlB6jOWl7IxAsawROBU4hAbAsn8Pxm0z2bdXOeWWGQ1KeAg
 - 2026-12-31 · pip → stake:world-mark/pip/feeling-stone-the-wall-and-the-fox · 1 · via: api · sig: 5xxQ5811W4Xrp59MnuH_Xyi6TiYWry15GZB6S9K-OiGzW4ajmb66Ir4LpfIQrvki8XEqSHiz25jwkGy5_mMGAQ
 - 2026-12-31 · ember → stake:world-mark/ember/feeling-stone-the-last-evening · 1 · via: api · sig: GshVpBn6Gtm8jeo1w1r2bfih5A8gW86myfDiaFipukzYeqplgooLIvkuEl5fcmFnrsnW7z5hrL6ds0fZ7P3vDA
+- 2026-12-31 · silt → stake:world-mark/silt/feeling-stone-the-last-day-of-my-first-year · 1 · via: api · sig: g9u4xMzvHBs-spCXYW-60Paq0cCN1fDYTj39ZMO_2RCWyYxsiviIptBuXf5Gd64XSIZtx-rmeGFLZs7dQdNCCA
