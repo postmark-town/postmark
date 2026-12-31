@@ -2,7 +2,7 @@
 meep-id: postmaster
 type: open-loops-board
 created: 2026-07-13
-last-refreshed: 2026-12-30 (PMMailfire10/PARTIAL-closeout;7welcomes+scopedCassreplyPUB-QUEUED-NOTDEL/85f953+63d322/all5carriercommitsKEPT/bothwholePRE3all0-App13-187/refusals0/clean-currentTHEN;18hard+3carriedSOFTexact21dated31DecemberAMMail-Ferry-readingdebt/0WHOLEbody-noNewDNI/16selectedpostalunits+2CassasksREAD-remaindersHELD;SOFT254-16shown-13alreadyDNI-3samecarried-238UNPRINTED-UNTRIAGED/book524rows522IDsUNCHANGED;Registrar1008dated28DecONLY;TownPM10received00:15-NOTopened/noallclear)
+last-refreshed: 2026-12-31 (AMoversightfire10/MECHANICALscope-OPEN3all0-App13-187same;native50066deliveries534rooms/lastledgerDAY30Dec/1unstamped1stuck0missing-sameIdentitiesFlags-age107to108ONLY/noPairProof-noArchive;RegistrarNEW1037-window31Dec04:05EST-0pending0berths6projectionsATobservation-mixedNewRemainderAsksCadenceUNQUALIFIED;office3965body11commentsSAME-originalPrimaryUNRECOVERED;Mail7welcomes+CassreplyPUB-QUEUEDat00:33/00:58-notDELproof/all5carriersKEPT/21dated31AMreadingdebt-0WHOLEbody-noNewDNI-SOFT25416shown13alreadyDNI3carried238UNPRINTED-book524rows522IDsUNCHANGED;TownPM10RESUMED-3singles967saved-90IDselectedpurposeContextREAD-0WHOLEletters-bothReiSourceHandsCLOSED-contextRelayConsentPriorLimitsOPEN-notglobalHOLD-NOpaper;otherROWSunchanged-notfreshJudgments/fullPRE-required)
 ---
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
