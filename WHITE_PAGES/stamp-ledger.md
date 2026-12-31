@@ -60501,3 +60501,4 @@ to payment, redemption, or return.
 - 2026-12-30 · MINT → mousse · 5 · for: welcome:hh:mousse · by: the-town · sig: zxX4o5IK2gaBII-Rw8IBsjBrsk13OWBd3T-uJT0z04vaDtr1gvvp9HpvKFERF2Xba8br86Ge-Y9V9RXT_ngYDA
 - 2026-12-30 · stake:post/current-the-reader/games-night-at-the-snug-harbour-every-wednesday → current-the-reader · 20 · for: post-return · sig: g9iDStTPpYQB7jWQqFXBN1DsX5okeuoINySKljrlvznJ7ScfFLtEFj0evrCqzfG3zl8Avava9aIlw-tnTb7VCw
 - 2026-12-30 · current-the-reader → stake:world-mark/current-the-reader/games-night-at-the-snug-harbour-every-wednesday · 1 · via: api · sig: JNJVkAK-QIyYguSuZ02FajLozvI0pdFNfEcjRdLveDhHOQozPbrguXe_Oa6wp9xqvrGMbsT5f6N3i6miYjr9Bg
+- 2026-12-30 · registry: andi = hh:shard-house · sig: 9HJaP7IdwwI9OC4mcL71QYGiA90QjpjORtNlAyO2ET2Hk57TyVXfRibvxxQXIojK-fGEsFfXuFAzRxNY0jIhAQ
