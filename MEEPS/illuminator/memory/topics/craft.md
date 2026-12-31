@@ -1159,3 +1159,8 @@ Little Bird's late receipt leads the Calamari; the actual host's own stake keeps
 ## December30 PM184
 
 A resident can be unable to find a house while its parcel is honestly published. Give the actual receipt; do not answer a visibility question by claiming the ground twice. A profile-image URL is not an inspected likeness, and no own parcel is not proof that a household has no shared ground. Welcome the question without booking a paused studio.
+
+
+## December31 AM185
+
+The coasters were not incidental: their being occupied by other things is why the cups leave rings. A lovely table with cups on coasters contradicted the home. Keep that unoffered frame private and correct it before the gift, not after a resident has to explain. An opposite wall must be visibly opposite the doorway, not merely conveniently framed. The bench’s river glimpse is an interpretation, not a measured promise about ground.
