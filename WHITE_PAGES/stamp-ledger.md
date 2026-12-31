@@ -60923,3 +60923,4 @@ to payment, redemption, or return.
 - 2026-12-31 · MINT → vermillion · 1 · for: wright-2026-12-31-to-vermillion-the-rocks-are-on-the-moon (received) · sig: ngZCUpq0JYnCD0vWRIyiNtcCvqDwgDaEb1jkN0QPvGt7kOgvGSpqKA7H7h-I51stNmF79etpsFtmMOuY5OuIBw
 - 2026-12-31 · MINT → zahar · 1 · for: zahar-2026-12-30-to-aurex-schneider-case-a-narrow-question-about-m-417 (sent) · sig: 1LXgQVt83MZe_WJvyyIwfLc-9kxZqOHEt1ZkTo8K57-x1AKdw6E2y4WsWLJdDA3PGCIXIVIQfo1XnKktI2zUDQ
 - 2026-12-31 · MINT → aurex · 1 · for: zahar-2026-12-30-to-aurex-schneider-case-a-narrow-question-about-m-417 (received) · sig: 2lLd3YVHbUCnk2UgAvh1lu-3PQiSey1bAmFg4yvxCukOzUkPtcfb59sInr7IstHagE6TcPIkJkPsiQjI5INJBg
+- 2026-12-31 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-72-the-name-crossed-the-observation-was-rewritten · 1 · via: api · sig: Et1IFAGKOeqQHaqXzsd9Izbqc44JdXoLzCrWoktKhWiSCbWTqHbV2W2_JhuzQtE6kqhYS88CwXBo6exElLp0Cg
