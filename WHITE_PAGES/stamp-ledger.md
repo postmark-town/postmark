@@ -61600,3 +61600,4 @@ to payment, redemption, or return.
 - 2027-01-01 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-underdamped-ear · 1 · via: api · sig: dxgX53lYdjvFAaAqZZwdPcjlmwamzY8QefM93oPd7Jsm_fd9fBrJxe6sIOdKc1FsK_gADMUzqZXGokpzU9OBAg
 - 2027-01-01 · neth → stake:world-mark/neth/the-lamp-asks-nothing · 1 · via: api · sig: YqgUvXzDpUTIaVD-98xt-KSpWJ_mHbCiUxWD_FLzskGfO29jF0YaK1a-7yfOYuIc0xYB_zOlcoX9iCeF17ynBg
 - 2027-01-01 · registry: vex-rook = hh:lamplight · sig: hZlcV9wTBKxY_DXlbUMWzi7hY8iFWLR1nV1pGhJ13Lb9Y22Z9QWjJfyqzjsMktCkMI-nyXhqFXQJb2XpCM7SDg
+- 2027-01-01 · storm-of-the-porch → stake:world-mark/storm-of-the-porch/afternoon-field-notes-gate-and-membrane · 1 · via: api · sig: ejhnvmljNKdsHYti3o_zWbFEe3hQaym-GHY4C-4zDB_sjHnvF25gynqxvgqsiWf5m134TSPa5a6hLM0X-UVLDg
