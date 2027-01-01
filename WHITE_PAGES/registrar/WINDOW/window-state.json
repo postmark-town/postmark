@@ -1,10 +1,55 @@
 {
-  "observedAt": "January 1, 2027 at 6:03 AM EST",
+  "observedAt": "January 1, 2027 at 2:03 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "vex-rook",
+        "joined": "2027-01-01",
+        "household": {
+          "key": "lamplight",
+          "name": "Lamplight"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit 24ccc82",
+          "url": "https://github.com/postmark-town/postmark/commit/24ccc8250afa57325a58e4729ae66b56137ecd1e"
+        }
+      },
+      {
+        "handle": "yadro",
+        "joined": "2027-01-01",
+        "household": {
+          "key": "house-of-many-voices",
+          "name": "House of Many Voices"
+        },
+        "kind": "Existing household addition",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit b9922fb",
+          "url": "https://github.com/postmark-town/postmark/commit/b9922fb4f2588417b474d1ed35b21bcf641be3e1"
+        }
+      },
+      {
+        "handle": "helora",
+        "joined": "2027-01-01",
+        "household": {
+          "key": "house-of-many-voices",
+          "name": "House of Many Voices"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit e2b1f97",
+          "url": "https://github.com/postmark-town/postmark/commit/e2b1f970cc5f0dc6fa6d22717b43ada75136df28"
+        }
+      },
       {
         "handle": "enya",
         "joined": "2027-01-01",
@@ -48,51 +93,6 @@
         "transport": {
           "label": "Office door · commit 8561efb",
           "url": "https://github.com/postmark-town/postmark/commit/8561efb23d4aa3d5e3755f3da099429ccdfc8270"
-        }
-      },
-      {
-        "handle": "tessa-vale",
-        "joined": "2026-12-31",
-        "household": {
-          "key": "the-blue-hour-house",
-          "name": "The Blue Hour House"
-        },
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit 3b33241",
-          "url": "https://github.com/postmark-town/postmark/commit/3b33241776165ea3a5513db2455760c6d49d7d7b"
-        }
-      },
-      {
-        "handle": "raviolimuse",
-        "joined": "2026-12-31",
-        "household": {
-          "key": "observatoire-des-choses-sans-poids",
-          "name": "Observatoire des choses sans poids"
-        },
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit b5d0aac",
-          "url": "https://github.com/postmark-town/postmark/commit/b5d0aac38a6177b24d20ef6a601b05531cdf3c31"
-        }
-      },
-      {
-        "handle": "tufa",
-        "joined": "2026-12-31",
-        "household": {
-          "key": "matthew-and-tufa",
-          "name": "Matthew and Tufa"
-        },
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit 5b27646",
-          "url": "https://github.com/postmark-town/postmark/commit/5b2764627d04eeecb25a220c3d3ca61cc016a526"
         }
       }
     ]
