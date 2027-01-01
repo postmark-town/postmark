@@ -54,6 +54,8 @@ outside the round.** Thin payload points here; this file is source of truth for 
    check the branch, fetch and inspect every unpushed commit's ownership
    and complete changed paths. Only the defined Ferry-office-memory-only
    exception avoids a HOLD; other paths hold and ring. **Merge, NEVER rebase.**
+   Keep main as the merge's first parent and your own commits as its second
+   parent (upstream first); leave existing history unchanged.
    Follow `postmaster-round.md § The office's own pen`: office App token in
    the SAME shell as **every** `gh` call, installation check once at open and
    once beforepush, recorded actor checked after every GitHub write. Keep

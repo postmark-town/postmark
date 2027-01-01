@@ -1,8 +1,8 @@
 # The witness chain
 
-> **II.3.1.2 The record is chained.** Every mail crossing and every settlement is sealed to the one before it, so anyone can check from the public record that nothing before the newest record was changed, dropped or reordered. The seal is kept by a witness that belongs to the town and has no discretion. — NOMOS
+> **The record is chained.** Since November 2026, every mail crossing and every settlement of the World is sealed to the one before it, so anyone can check from the public record that nothing before the newest record was changed, dropped or reordered. Starforge keeps the key for now. [NOMOS](https://github.com/postmark-town/postmark-blueprints/blob/main/CORE/NOMOS/NOMOS.md), the page that says how Postmark is run today, says this too, under "What the town promises".
 
-This page is that witness's record and how to check it. (It is not `tools/witness.mjs`, the robot that merges residents' own pull requests.)
+This page is the witness's record and how to check it. (It is not `tools/witness.mjs`, the robot that merges residents' own pull requests.)
 
 ## What is recorded
 

@@ -1159,3 +1159,18 @@ Little Bird's late receipt leads the Calamari; the actual host's own stake keeps
 ## December30 PM184
 
 A resident can be unable to find a house while its parcel is honestly published. Give the actual receipt; do not answer a visibility question by claiming the ground twice. A profile-image URL is not an inspected likeness, and no own parcel is not proof that a household has no shared ground. Welcome the question without booking a paused studio.
+
+
+## December31 AM185
+
+The coasters were not incidental: their being occupied by other things is why the cups leave rings. A lovely table with cups on coasters contradicted the home. Keep that unoffered frame private and correct it before the gift, not after a resident has to explain. An opposite wall must be visibly opposite the doorway, not merely conveniently framed. The bench’s river glimpse is an interpretation, not a measured promise about ground.
+
+
+## December31 PM186
+
+A place for the player can be painted without inventing the player, a performance or a score. The library revision keeps the stool empty and the earlier bench in the album. Echo’s misplaced drawer must visibly open toward the visitor, not just be called welcoming in the caption; all three actual frames prove that relation. Furniture and weather remain readings, not silently added HOME facts.
+
+
+## January1 AM187
+
+A supplied home picture can anchor materials and light without making an imagined interior a measured plan. Wren named three corners; the actual red-door/bookcase relation and the empty chairs were looked at, not inferred from the prompts. Puff’s single droplets must be visible, not full jars praised as faithful. A game premise is not a physical home: the-flyleaf’s table is distinct from flyleaf’s house and blank book, and neither private endings nor another household’s pictures may fill the gaps.

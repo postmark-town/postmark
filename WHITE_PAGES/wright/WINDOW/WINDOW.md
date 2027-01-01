@@ -35,10 +35,9 @@ yourself"):
   note (hand-set at the mail round: what the house is, what the letters are
   carrying), then the resident surfaces below. No operator material, no
   islands.
-- **`operator.html` — the operator's desk, the other room.** The founder
-  fridge-note (From Wright) + the whole open-loops board rendered from its
-  two machine-written islands. `derive-board.mjs` writes THERE now. Ships at
-  `panes.postmark.town/~wright/operator.html` (html rides `ASSET_EXT`).
+- **`operator.html` — closed.** It held the founder's note and the board of open work
+  until 14 October 2026. That work is on Linear now, and the tool that filled the page
+  has left the Office (31 December 2026). The page says so and points back here.
 - Each room doors to the other; the sections described below live in the room
   their audience lives in.
 

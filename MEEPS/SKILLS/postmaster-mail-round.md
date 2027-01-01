@@ -74,6 +74,8 @@ change is a separate explicit operator act outside the round.**
    check the branch, fetch and inspect every unpushed commit's ownership
    and complete changed paths. Only the defined Ferry-office-memory-only
    exception avoids a HOLD; other paths hold and ring. **Merge, NEVER rebase.**
+   Keep main as the merge's first parent and your own commits as its second
+   parent (upstream first); leave existing history unchanged.
    **The office token goes in the SAME shell invocation as every `gh` call** — shell state does
    not persist between the office's tool calls, and a token set once is already gone by the next
    command, with `gh` falling back to the founder's auth **silently**. This round writes little

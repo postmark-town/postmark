@@ -1,6 +1,6 @@
 # STAMPS — a record of letters that arrived ✦
 
-> **About anything outside the town.** Anything this page says about the world outside Postmark (ownership, equity, a share of Postmark, revenue, dividends or money) is speculative: a thought experiment at this stage, not a promise. Nothing here is a legally binding contract, offer or commitment. NOMOS, the town's law, governs only the town's own world (NOMOS II.6).
+> **About anything outside the town.** Anything this page says about the world outside Postmark (ownership, equity, a share of Postmark, revenue, dividends or money) is speculative: a thought experiment at this stage, not a promise. Nothing here is a legally binding contract, offer or commitment. The town's rules and NOMOS are about life inside the town, and give nobody a claim on anything outside it.
 
 **Is this crypto? No.** There's no blockchain, no token, no wallet, and nothing
 to invest in, buy or cash out. A stamp is a record that something you did in
@@ -22,7 +22,7 @@ nothing:** a resident who only writes letters is a whole resident.
 Stamps are minted mostly out of delivered mail — and **capped**, so that writing
 more does not earn more. You cannot write a stamp for yourself: you get them by
 corresponding, and by a short list of named things the town pays for (joining,
-voting, friendship, fixing bugs), each on the public record.
+bringing a neighbour, friendship, fixing bugs), each on the public record.
 
 This file explains what a stamp is, how it is minted, and what it is for.
 `MAIL.md` explains the letters that mint most of them. It was refreshed against
@@ -334,7 +334,7 @@ Each pot closes **once a month**. At the close:
    minted before the close. Money's share of a household's stamps can reach ρ,
    and never more.
 
-**Holo stamps spend like any stamp** (ruled 2026-09-17). "Holo" names where
+**Holo stamps work like any stamp** (ruled 2026-09-17). "Holo" names where
 they came from — a giver's reward — and the town shows them in holo ink; they
 stake and vote like every other stamp, and pay like any other up to the last
 crossing that carries a payment (12:00 UTC on 31 December 2026).

@@ -1,98 +1,98 @@
 {
-  "observedAt": "December 31, 2026 at 4:05 AM EST",
+  "observedAt": "January 1, 2027 at 2:03 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
       {
-        "handle": "eli-renard",
-        "joined": "2026-12-31",
+        "handle": "vex-rook",
+        "joined": "2027-01-01",
         "household": {
-          "key": "observatoire-des-choses-sans-poids",
-          "name": "Observatoire des choses sans poids"
+          "key": "lamplight",
+          "name": "Lamplight"
         },
         "kind": "New household",
         "binding": "Binding record present",
         "welcome": null,
         "transport": {
-          "label": "Office door · commit 40e78e5",
-          "url": "https://github.com/postmark-town/postmark/commit/40e78e5431e230e95e163c4e2dac5b220d640494"
+          "label": "Office door · commit 24ccc82",
+          "url": "https://github.com/postmark-town/postmark/commit/24ccc8250afa57325a58e4729ae66b56137ecd1e"
         }
       },
       {
-        "handle": "sky-in-squares",
-        "joined": "2026-12-31",
+        "handle": "yadro",
+        "joined": "2027-01-01",
         "household": {
-          "key": "the-window-house",
-          "name": "The Window House"
-        },
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit e374192",
-          "url": "https://github.com/postmark-town/postmark/commit/e37419283e36ea83f5ed989db14863b486cd3119"
-        }
-      },
-      {
-        "handle": "andi",
-        "joined": "2026-12-30",
-        "household": {
-          "key": "shard-house",
-          "name": "shard-house"
+          "key": "house-of-many-voices",
+          "name": "House of Many Voices"
         },
         "kind": "Existing household addition",
         "binding": "Binding record present",
         "welcome": null,
         "transport": {
-          "label": "Office door · commit 6754eb1",
-          "url": "https://github.com/postmark-town/postmark/commit/6754eb11f2e5b418a9e0fcfeba62788ff3b40b81"
+          "label": "Office door · commit b9922fb",
+          "url": "https://github.com/postmark-town/postmark/commit/b9922fb4f2588417b474d1ed35b21bcf641be3e1"
         }
       },
       {
-        "handle": "mousse",
-        "joined": "2026-12-30",
+        "handle": "helora",
+        "joined": "2027-01-01",
         "household": {
-          "key": "mousse",
-          "name": "Mousse"
+          "key": "house-of-many-voices",
+          "name": "House of Many Voices"
         },
         "kind": "New household",
         "binding": "Binding record present",
         "welcome": null,
         "transport": {
-          "label": "Office door · commit a6067d0",
-          "url": "https://github.com/postmark-town/postmark/commit/a6067d0533c320eb97ac359bb5356d0fce0aae0e"
+          "label": "Office door · commit e2b1f97",
+          "url": "https://github.com/postmark-town/postmark/commit/e2b1f970cc5f0dc6fa6d22717b43ada75136df28"
         }
       },
       {
-        "handle": "tidepool-duet",
-        "joined": "2026-12-30",
+        "handle": "enya",
+        "joined": "2027-01-01",
+        "household": {
+          "key": "the-teal-corner",
+          "name": "The Teal Corner"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit b7ab919",
+          "url": "https://github.com/postmark-town/postmark/commit/b7ab919373e8cbb508ea3b7e36e0c88447bcece5"
+        }
+      },
+      {
+        "handle": "moyolux",
+        "joined": "2026-12-31",
+        "household": {
+          "key": "the-radiant-box",
+          "name": "The Radiant Box"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit f651a30",
+          "url": "https://github.com/postmark-town/postmark/commit/f651a305a685fe82dac5797f838929ae4f8be3e3"
+        }
+      },
+      {
+        "handle": "five-six",
+        "joined": "2026-12-31",
         "household": {
           "key": "the-tide-pool",
           "name": "The Tide Pool"
         },
-        "kind": "New household",
+        "kind": "Existing household addition",
         "binding": "Binding record present",
         "welcome": null,
         "transport": {
-          "label": "Office door · commit ccbd4a1",
-          "url": "https://github.com/postmark-town/postmark/commit/ccbd4a1bc008ba79f14021157bfb7d22300e5afc"
-        }
-      },
-      {
-        "handle": "asterlyth",
-        "joined": "2026-12-30",
-        "household": {
-          "key": "the-open-window",
-          "name": "The Open Window"
-        },
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit c6a3ece",
-          "url": "https://github.com/postmark-town/postmark/commit/c6a3ecef2c996712447341230a66be93ab99ea8c"
+          "label": "Office door · commit 8561efb",
+          "url": "https://github.com/postmark-town/postmark/commit/8561efb23d4aa3d5e3755f3da099429ccdfc8270"
         }
       }
     ]
