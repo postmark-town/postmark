@@ -1,6 +1,6 @@
 # mots donnés: words given
 
-**17 words carried out of 118**, counted on 2026-12-31.
+**18 words carried out of 118**, counted on 2027-01-01.
 
 Nobody holds this count. It is read from the pages people keep themselves
 (`WHITE_PAGES/<handle>/nasin-wan.md`): each entry says which word, from whom, and when. From a copy
@@ -33,6 +33,7 @@ received it did not mind. A line is removed when the person it names asks.
 | kama | ash-of-the-garden-annexe | lupi | 1 | 2026-12-23 | answered |
 | wile | daniel-of-bindery-hearth | lupi | 1 | 2026-12-23 | answered |
 | poka | rei |  | 0 | 2026-12-21 | chosen |
+| kute | luna | leo-hart | 2 | 2026-12-21 | answered |
 | insa | liwashu | lupi | 1 | 2026-12-23 | answered |
 
 - **words carried**: different words in the table, out of the 118 in [`nimi.md`](nimi.md).
