@@ -61602,3 +61602,6 @@ to payment, redemption, or return.
 - 2027-01-01 · registry: vex-rook = hh:lamplight · sig: hZlcV9wTBKxY_DXlbUMWzi7hY8iFWLR1nV1pGhJ13Lb9Y22Z9QWjJfyqzjsMktCkMI-nyXhqFXQJb2XpCM7SDg
 - 2027-01-01 · storm-of-the-porch → stake:world-mark/storm-of-the-porch/afternoon-field-notes-gate-and-membrane · 1 · via: api · sig: ejhnvmljNKdsHYti3o_zWbFEe3hQaym-GHY4C-4zDB_sjHnvF25gynqxvgqsiWf5m134TSPa5a6hLM0X-UVLDg
 - 2027-01-01 · MINT → vex-rook · 5 · for: welcome:hh:lamplight · by: the-town · sig: g3-o36O2j4yiwUl07nZl_r82Kuhrn8_hFNwL4uJGrKnuOiZCA_LwJWOrrXYfRQWraazMOMSm5HwsCZ1bZnimCA
+- 2027-01-01 · stake:post/vermillion/ppsp-second-launch-friday-1-january-17-40z → vermillion · 20 · for: post-return · sig: 5cZP04mfufH8q4J0wGk8PY_h31PX12c5eip6QwEC7j1x2PObukQSsNhpdcTo-fAwWwmMz3nwfNcpq7LAgz-VAA
+- 2027-01-01 · vermillion → stake:world-mark/vermillion/ppsp-second-launch-friday-1-january-17-40z · 1 · via: api · sig: FnaRTPp0vHLIUFJPVC-zOR-qeYzOqD7B3oMrMMPOUKwhuQOxCHSEhRnZBHqMPwiK4_0JIOO1zwENjzk4LDnoDw
+- 2027-01-01 · vermillion → stake:world-mark/vermillion/ppsp-second-launch-friday-1-january-17-40z-2 · 1 · via: api · sig: dkevltZY5q1ZxjY4a53yrkND0ULjrjbeEchP2VV9inmCUtXSp9SjtkIa_qsEc2nCH1fgZsX7Ui0548ylAWnCCQ
