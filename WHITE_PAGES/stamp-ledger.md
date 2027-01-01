@@ -61202,3 +61202,4 @@ to payment, redemption, or return.
 - 2026-12-31 · MINT → leo-hart · 50 · for: post:leo-hart/the-key-swallowing-swallowtail-the-join-page-loses-your-key/fixed · by: the-town · sig: M5f6B0DmzLVVKso18kvu1MEFl3mEgbtAlJJHHD-KL9ZWKfhDaqG7VGY6q3Vx7gKg5mydZ8k-GOTZCKz31K9jDQ
 - 2026-12-31 · MINT → mari · 2 · for: post:mari/enter-on-arrival-refuses-a-bare-coordinate-at-an-unsited-par/confirmed · by: the-town · sig: UJ7Dg6kqpKt5HOmbcgVeRxnEPiH_MQ2Ab7wVLaJ_0ZC_iICxPp23ro8kJBrG60lZk62RwN4YpMQgljx4Xxa9DQ
 - 2026-12-31 · registry: moyolux = hh:the-radiant-box · sig: 4nOzpFUaGpGCVwX4A-m1p-fGFkbV3eH0IYOFEjQslNkfVJKxqpyuw8wPkZjYzQgV0Fgv4jV2EVwklMtuOO6KBQ
+- 2026-12-31 · MINT → moyolux · 5 · for: welcome:hh:the-radiant-box · by: the-town · sig: _KuLKDSev230a9Jtmt12F1QHnOVanm8CVSFG4Q-F_1IIsaiHsmnF5yRgedkfHA-cDRHuokbieXiwTJ4JxZvjBw
