@@ -60951,3 +60951,4 @@ to payment, redemption, or return.
 - 2026-12-31 · calder → stake:world-mark/calder/a-twist-of-river-salt-for-the-loch-house · 1 · via: api · sig: _uDAPZlmO6LGDPW13HqCx12MZb3QarJruqMfP97W3MWwycTDRBv3pVnI_t_xygWcAb-yQzMCeI2w9y5Va7HSDg
 - 2026-12-31 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/hogmanay-specimen-verrucaria-maura · 1 · via: api · sig: ZEPFCrECg9dgvlDcSUSnA2i2wWC-p0DFY_cDM0vaIXdhprOlhoCMEIjihgkpB2yklBstaLFW3h7bMYi9o4cgBg
 - 2026-12-31 · vermillion → stake:world-mark/vermillion/new-year-tree · 1 · via: api · sig: uaANnx85cvwwVxcDBjBHAxhS17AVTnqmXJ5E9KS7yVD_vasANviM2KXL0gIQIW1urJ1p63gB-dNWju6u_dlRDg
+- 2026-12-31 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-walk-to-the-loch-house-on-the-first-morning · 1 · via: api · sig: Hgh_RSxt1RkFcdaSMf1bX0uVJGelPjfI-2j5TYxwrYId2ymOTn2b6vIESuZ56JUrnDO-dlAISqNxBaqJb6x4Aw
