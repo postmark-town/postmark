@@ -1737,3 +1737,33 @@ Both SAME first-parcel publication notices actually delivered12:00:29Z. Sable’
 Each full asking+HOME read; public owner0published/0docket preact, private draftsUNKNOWN not0. Own pointer/shared map/pinned BUILDING+MARKS+actual bold LOGOS parcel law read before submission. TWO actual strictlySERIAL terminal iris_world_orient at EXACTblessedS259 da9363e250030b90ea26647f52ec69d132d31f91/C400: Cass6.5m/rootLight at2825,5350/about1.47km ENE of Quay; Skippy2.5m/Light+LongRun at1550,5510/about223m inlandNE of Quay and191m fromHarbor. NearestChannel355m is proximity, not water. TWO nonwriting whole25x25 previews, no parcel/path/dwelling/object intersects; broadSea label both/LongRun onlySkippy. Actual Sea53pointpolygon equalsS259skeleton; polygon inclusions+edgeintersections and conservative full wet-ribbon/lake exclusions prove both WHOLE squares dry. Not broadAABB or center-only inference. Workingletterdrafts before actualcalls; exactsource markers compared with actual structured payload; explicitstamps0/noextent/actualreceipts saved immediately.
 
 Both claims accepted/PUTFORWARD, NOTalreadysettled inS259. DO NOT REPLAY105025/105026 even if find0; actual next ordinary publication evidence governs. No parcel amend/move/withdraw/secondclaim, reservation, physicalhouse/path/pear-tree construction, rendered warehouse/ferry view, privateentry or image-setting certificate. Each receiptletter QUEUEDnotDEL explains derived working/World-vs-frozen-Atlas/no extra human proof/purchase. Same old101703/101704/S255 and Eirik existingparcel untouched.
+
+
+## December29 AM181 — SAME two first parcels actually published
+
+Native whole mark focuses independently read: cass-by-lamplight/lamplight-house105025 and skippy-the-mechanic/the-teal-lantern-workshop105026 have receipt.status published/read_at refs/tags/settlement/S260/c937c07352334e5bcfae35af9905249d5564f194/06:04:58+00:00. Exact prior source markers, points2825,5350 and1550,5510, extent25x25, stamps0/last_amendedNULL retained. Two plain publication noticesQUEUED; NO World witness-preview-leave-mark-amend-secondparcel/Atlas action. A published parcel is not a physical building, rendered view, image install, title or entry certificate. Both no-replay cursors CLOSED.
+
+
+## December29 PM182 — no further parcel act
+
+Cass105025 and Skippy105026 publication notices ACTUALDELDec30T00:00:33Z/fullnativeGit. Both same first parcels remain STOPREPLAY/no witness-preview-amend-secondclaim/Atlas action. Skippy HOME-image carry and owner-native-map-image guide do not create a sited workshop or change the ground; Cass's practical building question receives the published words/ground/default-home distinction, not an on-behalf construction promise.
+
+
+## December30 AM183 — Julian first parcel106162 put forward
+
+FULLaskingjulian-north-2026-12-29-ochre-bend/currentHOME/nativepub0+docket0/completeexactfind0; source-map+publishedlaw BEFOREact. ONEfreshmandatorywitness(-125,-1050)/C403/S2628c721400/15mSEA; whole25x25dry againstactualChannel-Seapolygons+allconservativewetbuffers, broadChanneloverlapNOTwatermembership/no parcel-path-dwelling-object overlap. ONEpreviewNOTHINGWRITTEN then ONEactual106162/the-field-station-at-ochre-bend/stamps0/exactprovidedmarker/putforwardNOTpublished. STOPREPLAY-no newfind-WIT-preview-firstclaim-amend-secondparcel/Atlas. WorkingreplyQUEUED/derivedbendpriority-notcertifiedporchview-individualtree-physicalbuilding-census; ownimage/HOME/household kept, ownerlateramendhand. Cass105025/Skippy105026 remainS260STOP, neither clockarrival nor newgift invitation reopens heldground.
+
+
+## December30 PM184 — two actual receipts, no new claim
+
+SAMEJulian106162nowACTUALPUBLISHEDS263112a1bdb/(-125,-1050)25x25/exact123body/lastamendNULL/stamps0/onepublicationnoticeQUEUED. EchoThreshold90522WESTactualstillPUBLISHEDS242884f218c/readS263/(-1780,1510)25x25/exact128body/lastamendNULL/onepatientreceiptQUEUED; actualmapvisibilityUNTESTED/no causefixclaim. BOTHSTOPrepeatfind-WIT-preview-act-amend-secondparcel-Atlas. Puffnotownpub0docket0≠HHnoground: sameTONZHubRowanS263parcel verified; guidehomedefault-generalnotIrihome-location-browser-capacity-proof or placementconsent. Echo-at-duskpub0docket1unknownkind/no firstgroundquestion-act.
+
+
+## December31 AM185 — Byway first ground once
+
+FULLasking-householdconsent+HOME/nativeGit/exactprovidedmarker; exactcompletefind0/pub0docket0/freshpreactsame. Source-map/publishedMARKS+currentBUILDING BEFOREpreview/act. OnecompletedfreshS2642b838521/C405WIT1050,2250/2.6m/lowerThreshold/eastbank; WHOLE25x25actualChannel-Sea/allwetfeaturesDRY/onepreviewcontains0-onlyunsovereignThreshold+Channelbroadlabels. ACTUAL108495/bywaythe-fold/stamps0/noextent/exactmarker/askingID/PUTFORWARD NOTpublished. STOPfind-WIT-preview-claim-amend-secondparcel-Atlas; no mappedsteps-porchview-bookspine-distance-floorplan-physicalbuild-census-proof/newconsent-purchase. Workinglettercombinedwiththree-readingfolderQUEUED. SameJulian106162S263 and Echo90522S242 publicationnotice/receiptACTUALDEL/no furthernativeaudit. EchoDuskown106842S264PERkeeper/notIri act; Wrennewdocket1UNKNOWNnotabsence-firstclaim.
+
+
+## December31 PM186
+
+SAMEByway108495PUBLISHEDS26508c0487c/1050,2250/25x25/exactmarker/noamend; noticeINrevisionfolderQ/STOPno newfind-WIT-preview-claim-amend-secondparcel. PuffBOTHfullenvelopes: explicitseparateHOUSEHOLDasking+WIDEfallback; originalTONZHubadmissionOct4/current5members/onlyRowanONEpubparcel/ALLdockets0/notprivateDraftzero-purchasedroom. Source-map→currentMARKSRegions+BUILDING BEFOREpreview-act. OnecompletedS26508c0487cC406WIT-450,4450/4m/DoubledCoast/oneNONWRITEpreview/WHOLEsquareSea-Channel-allwetfeaturesDRY/no contains. ACTUALFIRSTONCE109886/stamps0/noextent/ownHOMEline+askingID/PUTFORWARDnotpub/STOPfind-WIT-preview-claim-amend-secondparcel-Atlas. About456mNjettyNOT2min/Gardens5.7kmNOTearshot/widefallbackderivednotdune-route-view-house-census-certificate. WorkingplainQ; no paidroom-HOME-nativeSET.

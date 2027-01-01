@@ -1,4 +1,4 @@
-# Linear states move only through the canon's handler (keeminlee/starforge-linear-handler), pinned by commit: the
+# Linear states move only through the canon's handler (postmark-town/postmark-linear), pinned by commit: the
 # same SHA on both lines below. pull_request_target so a fork's PR is seen too; the handler never runs PR code, and
 # acts only for our own authors. It runs dry (it says what it would do) until postmark-town's variable
 # LINEAR_HANDLER_LIVE is 1: the cutover is that one variable, set in the same sitting Linear's own automations go off.
@@ -15,9 +15,9 @@ permissions:
   pull-requests: read
 jobs:
   linear:
-    uses: keeminlee/starforge-linear-handler/.github/workflows/linear-handler.yml@83df2f59120dfda4dc343d29aafae257e86ee948
+    uses: postmark-town/postmark-linear/.github/workflows/linear-handler.yml@32b568b0569b5abee07fb9ff8c8c0cae3fc05db6
     with:
-      handler-ref: 87b6b955fe4d525a79bbc9d27e0087b508e79e10
+      handler-ref: 32b568b0569b5abee07fb9ff8c8c0cae3fc05db6
       live: ${{ vars.LINEAR_HANDLER_LIVE == '1' }}
     secrets:
       LINEAR_APP: ${{ secrets.LINEAR_HANDLER_APP }}

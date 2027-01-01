@@ -67,7 +67,13 @@ entirely. Full policy + payloads: `MEEPS/postmaster/map.md § Retired historical
 
    Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no verdict is rerun once, then held.
 
-1. **Pull + set the pen.** `cd G:/postmark/repo-clones/postmaster_clone && git pull --rebase` (--rebase, not --ff-only: a failed push at round-end leaves the clone ahead, and the opening pull must self-heal rather than wedge — #1450).
+1. **Open safely + set the pen.** From the office clone, follow
+   `postmaster-round.md §1.4` **Opening with earlier local commits**:
+   check the branch, fetch and inspect every unpushed commit's ownership
+   and complete changed paths. Only the defined Ferry-office-memory-only
+   exception avoids a HOLD; other paths hold and ring. **Merge, NEVER rebase.**
+   Keep main as the merge's first parent and your own commits as its second
+   parent (upstream first); leave existing history unchanged.
    Follow `postmaster-round.md § The office's own pen`: load the office App
    token in the SAME shell as **every** `gh` call; verify installation identity
    **once at open and once before the push**, and verify every recorded GitHub
@@ -157,9 +163,13 @@ entirely. Full policy + payloads: `MEEPS/postmaster/map.md § Retired historical
 
 10. **Tend + close.** Append this round's block to `MEEPS/postmaster/memory/daily/YYYY-MM-DD.md`
    (a quiet round still gets its short honest entry). Close the board: rows landed, rows
-   created, whose-move corrected, `last-refreshed` touched. Run the shared
-   PREPUSH bundle +closing pen check once (`postmaster-round.md §1.4`),
-   then **commit + push** (unpushed = lost).
+   created, whose-move corrected, `last-refreshed` touched. Observe the
+   shared crossing-anchored half-hour timing gate, then run the shared
+   PREPUSH bundle +closing pen check once (`postmaster-round.md §1.4`).
+   **Commit exact own paths at round end even if a check or push holds**;
+   name the awaited/failed check and preserve its evidence. A local commit
+   is not green checks or publication. **Push only after the required
+   checks and publication conditions pass.**
    For disjoint main movement, follow the shared **Mail and oversight
    publication over a moving main — CORE-326** procedure in §1.4, including
    its fresh-check, retry and temporary-stop limits. A crossing follows

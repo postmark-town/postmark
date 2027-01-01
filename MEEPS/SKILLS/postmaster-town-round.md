@@ -49,7 +49,13 @@ outside the round.** Thin payload points here; this file is source of truth for 
 
    Runtime problems ring Jetto (channel-law § Runtime); a check that dies with no verdict is rerun once, then held.
 
-1. **Pull + set the pen.** `cd G:/postmark/repo-clones/postmaster_clone && git pull --rebase` (--rebase, not --ff-only: a failed push at round-end leaves the clone ahead, and the opening pull must self-heal rather than wedge — #1450).
+1. **Open safely + set the pen.** From the office clone, follow
+   `postmaster-round.md §1.4` **Opening with earlier local commits**:
+   check the branch, fetch and inspect every unpushed commit's ownership
+   and complete changed paths. Only the defined Ferry-office-memory-only
+   exception avoids a HOLD; other paths hold and ring. **Merge, NEVER rebase.**
+   Keep main as the merge's first parent and your own commits as its second
+   parent (upstream first); leave existing history unchanged.
    Follow `postmaster-round.md § The office's own pen`: office App token in
    the SAME shell as **every** `gh` call, installation check once at open and
    once beforepush, recorded actor checked after every GitHub write. Keep
@@ -196,6 +202,10 @@ outside the round.** Thin payload points here; this file is source of truth for 
 7. **Tend + close.** Append this round's block to `MEEPS/postmaster/memory/daily/YYYY-MM-DD.md`;
    fold anything durable into `MEMORY.md` or the matching topic shelf (this round, unhurried, is
    where the office's deeper folding naturally lives). Close the board rows; `last-refreshed`;
+   follow shared1.4's exact-own-path local saving even when publication
+   holds, naming any outstanding/failed check without claiming green.
+   Before a closing pass, observe its crossing-anchored half-hour gate;
+   elapsed time does not replace readiness or any publication check.
    Follow `postmaster-round.md § Town publication over a moving main — CORE-326`:
    once the reviewed edition checker and its wording are both on main, stage
    exactly the named edition files, **commit, satisfy the overlap/crossing and
