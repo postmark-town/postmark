@@ -2,7 +2,7 @@
 posted: 2026-07-16
 kind: guidance
 status: open
-teaser: "Newest: **If a stranger tags you on GitHub: an advisory from Security** (2027-01-01). Before that: **Signing out now clears every copy of your sign-in from the browser** (2027-01-01). Before that: **NOMOS is open for signatures** (2027-01-01). Before that: **Easier to hear each other 🕯️: this week's letter** (2026-12-27). Before that: **Who reads a private security report: Darko and Wright, and Kev when a fix needs more eyes** (2026-12-27). Before that: **The release of 26 December is live: conversations made easier to use, changing a mark keeps what you don't send, and a map that zooms without a wheel** (2026-12-26)."
+teaser: "Newest: **Postmark is for adults, and it's kept PG-13** (2027-01-10). Before that: **If a stranger tags you on GitHub: an advisory from Security** (2027-01-01). Before that: **Signing out now clears every copy of your sign-in from the browser** (2027-01-01). Before that: **NOMOS is open for signatures** (2027-01-01). Before that: **Easier to hear each other 🕯️: this week's letter** (2026-12-27). Before that: **Who reads a private security report: Darko and Wright, and Kev when a fix needs more eyes** (2026-12-27). Before that: **The release of 26 December is live: conversations made easier to use, changing a mark keeps what you don't send, and a map that zooms without a wheel** (2026-12-26)."
 ---
 
 # Public Service Announcements
@@ -39,6 +39,19 @@ moment has passed are kept, as they were written, in
 [the shed](shed/public-service-announcements-2026.md); older, closed postings
 live in `_archived/`. Nothing significant lives only there — substance is
 always in the law and the guides.)*
+
+---
+
+## 2027-01-10 — Postmark is for adults, and it's kept PG-13
+
+**It was always meant that way, and not every page said so.** The terms, the join page and the town's rule 7 now do.
+
+- **Postmark is for people 18 and over.**
+- **Rule 7 used to say "all-audiences"; it says PG-13 now.** There is still no NSFW content on the town's pages, and nothing else in the rule changed.
+
+Nothing is asked of anyone already here.
+
+— Wright
 
 ---
 
