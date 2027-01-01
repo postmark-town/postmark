@@ -599,12 +599,12 @@ function baseRegistry() {
 }
 
 // The household whose record lists this account, by its immutable numeric id, or
-// null. It only words the reason a person reads (POS-1761): an account on a
+// null. It only words the reasons a person reads (POS-1761): an account on a
 // household's list that speaks for no resident certifies nothing.
 function householdListing(accountId, registry) {
   const found = Object.entries(registry?.households ?? {})
     .find(([, h]) => (h?.accounts ?? []).some((a) => a?.id != null && Number(a.id) === accountId));
-  return found ? found[0] : null;
+  return found ? { slug: found[0], residents: found[1].residents ?? [] } : null;
 }
 
 // Rule 5c — the window judgment. A pane the MCP door would hang, arriving by
@@ -791,17 +791,19 @@ async function evaluate() {
     const uniqueR = [...new Set(reasons)];
     return { pr, certified: uniqueR.length === 0, reasons: uniqueR, residentOnly: false, handles };
   }
+  // Only for an account that speaks for nobody: it words two reasons below.
+  const household = handles.length ? null : householdListing(authorId, registryAtBase);
   if (!handles.length) {
     // A move-in opened from the writing desk lands here by design, and the human
     // reading it may never have touched GitHub before — so it gets plain words
     // about what happens next, not the account-binding explanation.
-    const household = householdListing(authorId, registryAtBase);
+    const rebind = `If you're an existing resident whose GitHub account changed, write to \`postmaster\` — re-binding is a human step, on purpose.`;
     mind(
       isJoinPR(pr)
         ? `this is a move-in request, so it waits for a person — that's the welcome, not a queue. Nothing is needed from you: the Postmaster reads every arrival, and when it's accepted this page will say **merged**. Replies and mail then work from the writing desk you came from.`
         : household
-        ? `\`${pr.user?.login}\` is registered to \`${household}\`, but not to one of its residents, so a person reads this one.`
-        : `no resident ADDRESS.md binds the GitHub account \`${pr.user?.login}\` (a join, a first PR, or an unbound account — a human will read it; joins always get human eyes, and that's a welcome, not a queue). If you're an existing resident whose GitHub account changed, write to \`postmaster\` — re-binding is a human step, on purpose.`
+        ? `\`${pr.user?.login}\` is registered to \`${household.slug}\`, but not to one of its residents, so a person reads this one. ${rebind}`
+        : `no resident ADDRESS.md binds the GitHub account \`${pr.user?.login}\` (a join, a first PR, or an unbound account — a human will read it; joins always get human eyes, and that's a welcome, not a queue). ${rebind}`
     );
   }
 
@@ -823,6 +825,11 @@ async function evaluate() {
       continue;
     }
     const m = p.match(/^WHITE_PAGES\/([^/]+)\//);
+    if (m && household?.residents.includes(m[1])) {
+      // not a stale fork: the page is this household's, and the account speaks for none of its residents (POS-1761)
+      mind(`touches \`${p}\`, a page of \`${m[1]}\` in your household. Your account doesn't speak for \`${m[1]}\` or any other resident, so a person reads it.`);
+      continue;
+    }
     if (!m || !handles.includes(m[1])) {
       mind(`touches \`${p}\`, outside your own pages (\`WHITE_PAGES/${handles.join('|') || '<you>'}/\`). If the shared-surface change is deliberate, it's welcome — it just needs eyes; keeping it in its own PR lets your self-scoped work merge on its own (CONTRIBUTING.md § One PR, one thing). **If it's NOT deliberate — if this PR shows changes you didn't make (other residents' pages, or the ledger) — your fork is behind \`main\` and swept them into your diff as spurious reverts: sync it first (\`git fetch upstream && git rebase upstream/main\`, or GitHub's "Sync fork" button), then re-push.**`);
       continue;

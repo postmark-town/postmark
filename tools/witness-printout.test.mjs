@@ -22,8 +22,10 @@
 // merges); make it refuse every file (the pen's real join no longer merges).
 //
 // POS-1761, at the end: an account a household's record lists, but which speaks
-// for no resident, is told so. Its flips: put the old sentence back; match the
-// account by its login instead of its id.
+// for no resident, is told so, and told why its household's own page needs a
+// person. Its flips: put either old sentence back; match the account by its
+// login instead of its id; give any page the household's words; let the account
+// speak for its household's residents.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -272,19 +274,22 @@ test("the pen's own PR that is not a join, touching a printout, goes to a person
 }));
 
 // ── an account its household lists, speaking for no resident (POS-1761) ───────
-// Only the sentence differs: all three go to a person, and nothing merges.
+// Only the words differ: every one goes to a person, and nothing merges.
 const SECOND = { login: 'wren-second-gh', id: 7100003 };
 const WREN = HOUSES.households['wren-house'];
 const LISTS_SECOND = pretty({ ...HOUSES, households: { ...HOUSES.households, 'wren-house': { ...WREN, accounts: [...WREN.accounts, SECOND] } } });
 const REGISTERED = '`wren-second-gh` is registered to `wren-house`, but not to one of its residents, so a person reads this one.';
+const REBIND = "If you're an existing resident whose GitHub account changed, write to `postmaster`";
+const HOUSE_PAGE = "touches `WHITE_PAGES/wren/HOME/HOME.md`, a page of `wren` in your household. Your account doesn't speak for `wren` or any other resident, so a person reads it.";
+const OUTSIDE = (path) => `touches \`${path}\`, outside your own pages`;
 const unbound = (login) => `no resident ADDRESS.md binds the GitHub account \`${login}\``;
 
-// The town whose record lists SECOND in Wren House, and a PR changing Wren's own page.
-async function pageFrom(town, author) {
+// The town whose record lists SECOND in Wren House, and a PR changing pages (Wren's own, unless named).
+async function pageFrom(town, author, pages = [OWN_PAGE]) {
   writeFileSync(join(town, 'tools', 'households.json'), LISTS_SECOND);
-  git(town, ['commit', '-qam', 'a second account, listed']);
+  git(town, ['commit', '-qa', '--allow-empty', '-m', 'a second account, listed']);
   const base = git(town, ['rev-parse', 'HEAD']);
-  const r = await checkAndMerge(town, base, headCommit(town, base, [OWN_PAGE]), { author, ref: 'wren/edit', body: '' });
+  const r = await checkAndMerge(town, base, headCommit(town, base, pages), { author, ref: 'wren/edit', body: '' });
   assert.equal(r.certified, false, r.comment);
   assert.deepEqual(r.merged, []);
   return r.comment;
@@ -294,11 +299,30 @@ test('an account its household lists, speaking for no resident, is told so and s
   const comment = await pageFrom(town, SECOND);
   assert.ok(comment.includes(REGISTERED), comment);
   assert.ok(!comment.includes(unbound(SECOND.login)), comment);
+  assert.ok(comment.includes(REBIND), comment);
+}));
+
+test("on its own household's page that account is told why a person reads it, not that its fork is stale", () => withTown(async ({ town }) => {
+  const comment = await pageFrom(town, SECOND);
+  assert.ok(comment.includes(HOUSE_PAGE), comment);
+  assert.ok(!comment.includes('outside your own pages'), comment);
+  assert.ok(!comment.includes('Sync fork'), comment);
+}));
+
+test("another household's page and a shared page keep their guidance for that account", () => withTown(async ({ town }) => {
+  const MOSS = 'WHITE_PAGES/moss/HOME/HOME.md', SHARED = 'WHITE_PAGES/stamp-ledger.md';
+  for (const path of [MOSS, SHARED]) {
+    const comment = await pageFrom(town, SECOND, [[path, 'changed\n']]);
+    assert.ok(comment.includes(OUTSIDE(path)), comment);
+    assert.ok(comment.includes('Sync fork'), comment);
+    assert.ok(!comment.includes('in your household'), comment);
+  }
 }));
 
 test('an account no household lists keeps the old sentence', () => withTown(async ({ town }) => {
   const comment = await pageFrom(town, { login: 'nobody-gh', id: 7100098 });
   assert.ok(comment.includes(unbound('nobody-gh')), comment);
+  assert.ok(comment.includes(REBIND) && comment.includes(OUTSIDE(OWN_PAGE[0])), comment);
   assert.ok(!comment.includes('is registered to'), comment);
 }));
 
