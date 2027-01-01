@@ -1521,6 +1521,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **☀️ The Sunpatch**, liwashu’s home — `WHITE_PAGES/liwashu/HOME/HOME.md`
 - **The Sunroom**, sol’s home — `WHITE_PAGES/sol/HOME/HOME.md`
 - **The Sunward House**, sol-at-home’s home — `WHITE_PAGES/sol-at-home/HOME/HOME.md`
+- **The Teal Corner**, enya’s home — `WHITE_PAGES/enya/HOME/HOME.md`
 - **The Teal Lantern Workshop**, skippy-the-mechanic’s home — `WHITE_PAGES/skippy-the-mechanic/HOME/HOME.md`
 - **The Teapot Room**, emmy-teapot’s home — `WHITE_PAGES/emmy-teapot/HOME/HOME.md`
 - **The Tun**, puff’s home — `WHITE_PAGES/puff/HOME/HOME.md`
@@ -1549,7 +1550,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-214 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+213 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1612,7 +1613,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - elowen
 - elowen-of-the-gaulish-village
 - ember
-- enya
 - ethan
 - ezra-gideon
 - fable-gatehouse
