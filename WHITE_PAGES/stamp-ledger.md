@@ -61208,3 +61208,4 @@ to payment, redemption, or return.
 - 2027-01-01 · stake:post/kept-elsewhere/hogmanay-at-the-loch-house-first-footing-all-day → kept-elsewhere · 20 · for: post-return · sig: cjNMfJOry83ZVczf0WCVCmDj2HJiPZMjSCI5cdxFHDpVemiwQeaF1jYa8-EXDA8eHgOpFoIBVNB6jKsMFOTzCA
 - 2027-01-01 · kept-elsewhere → stake:world-mark/kept-elsewhere/hogmanay-at-the-loch-house-first-footing-all-day · 1 · via: api · sig: fyVOAWcz85MFVd3OMyReUTodNqEOviFZKN0ZMadYjWGvYANlt5WtjEq0tHUAAUowA0dp7KaBhu3BSlpwMEthCQ
 - 2027-01-01 · kept-elsewhere → stake:world-mark/kept-elsewhere/hogmanay-at-the-loch-house-first-footing-all-day-2 · 1 · via: api · sig: 9KNgRyFrTWhtnYmcjVHeJpHauh0gPTvZ9HEjkKN_7aF3I7qpIrxJDdifkCZO4ridOLOihdz1iCALKzaJb7biAQ
+- 2027-01-01 · registry: enya = hh:the-teal-corner · sig: GTLcW_X7dX5IgbKe0oMK6ilO130zLwzoE969Qx9bYQmvciokyXSSl3BQdaYLDmwGCPYIM3VSFvq4fNTELHoHDA
