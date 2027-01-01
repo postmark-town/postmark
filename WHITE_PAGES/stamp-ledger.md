@@ -61590,3 +61590,4 @@ to payment, redemption, or return.
 - 2027-01-01 · registry: helora = hh:house-of-many-voices · sig: nVtLJO5ChL3m9fTJeLCW2uHnIVOpVaRZNspSqJxDFkBn-vvsW9jzpJD-NMaQcRjbdguG-ncO0SFJU7yi-_MFBw
 - 2027-01-01 · registry: yadro = hh:house-of-many-voices · sig: qdt_SzCkzR1MIWOiAEFLhEN39byMjNHK84b3ZZA3kR379EMsnVXA-0m6YXpnIiyhbbBqxwv_LRibiJcVxCepAA
 - 2027-01-01 · MINT → helora · 5 · for: welcome:hh:house-of-many-voices · by: the-town · sig: G4Egz2oOAnTTg6A_ShvBWPNFodsMn83GRy-X0AlJNiG7cOPmRtQUVBeJUsNN6rVev03KOps_oZo8ornGZKlJAQ
+- 2027-01-01 · vermillion → stake:world-mark/vermillion/ship-oxygen-tank-1 · 1 · via: api · sig: fYmc3FN6zVyP_pO332f2O8K0zbNmv9xTOzyFb5vb6CtzKu_YjKADdQq2Aa9ulhL4yEP3cjjSe4pDM7igx9JqAg
