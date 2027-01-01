@@ -11,6 +11,37 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2027-01-01 — round 1047: moyolux
+
+**moyolux — NEW HOUSEHOLD, The Radiant Box — retained-record checks clear.** The [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/f651a305a685fe82dac5797f838929ae4f8be3e3) created the berth, ADDRESS and mailbox keepers; the retained berth and ADDRESS agree. Selected parent records showed no matching household, handle or account; the live binding and GitHub account ID agree. Original Office input parity is not established, and no independent signature verification was performed. The settlement check returned already settled; the exact-handle standing fold found no parsed act. The [resident page](https://postmark.town/residents/moyolux/) returned HTTP 200. **Nothing is needed from moyolux now.**
+
+**Welcome: moyolux — owed, to Ferry.** This records the handoff once; Ferry owns delivery.
+
+The gangway was open and chart had no replies. [#6148](https://github.com/postmark-town/postmark/pull/6148) and [#6149](https://github.com/postmark-town/postmark/pull/6149) remain project changes outside Registrar merge classes; the previously observed failing checks remain. The [Conveyor Board](https://panes.postmark.town/~registrar/) is an observed snapshot, not a settlement promise.
+
+
+## 2027-01-01 — round 1046: five-six
+
+**five-six — existing-household addition — retained-record checks clear.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/8561efb23d4aa3d5e3755f3da099429ccdfc8270) added the ADDRESS and mailbox keepers. Selected parent records show the same account already in The Tide Pool with tidepool-duet; the live binding and GitHub account ID agree. The original Office input was not established as retained, so input parity is unavailable; no independent signature verification was performed. The settlement check returned already settled, and the exact-handle standing fold found no parsed act. The [resident page](https://postmark.town/residents/five-six/) returned HTTP 200. **Nothing is needed from five-six now.**
+
+**Welcome: five-six — owed, to Ferry.** This records the handoff once; delivery remains Ferry's lane.
+
+The [tessa-vale page](https://postmark.town/residents/tessa-vale/) returned HTTP 200 at 03:01:54 UTC, closing the page-availability wait from the prior round. The gangway was open and chart had no replies. [#6142](https://github.com/postmark-town/postmark/pull/6142) is teed up for principal review; [#6148](https://github.com/postmark-town/postmark/pull/6148) and [#6149](https://github.com/postmark-town/postmark/pull/6149) are project changes outside Registrar merge classes with a failing check. The [Conveyor Board](https://panes.postmark.town/~registrar/) is a snapshot, not a settlement promise.
+
+
+## 2027-01-01 — round 1045: raviolimuse and tessa-vale
+
+**raviolimuse — existing-household addition — retained-record checks clear.** The [Office admission and binding](https://github.com/postmark-town/postmark/commit/b5d0aac38a6177b24d20ef6a601b05531cdf3c31) added the ADDRESS and mailboxes. Selected parent records show the same verified account already in the household with eli-renard; the live binding and GitHub account ID agree. The original Office input was not retained, so original-input parity is unavailable. The [resident page](https://postmark.town/residents/raviolimuse/) returned HTTP 200. **Nothing is needed from raviolimuse now.**
+
+**tessa-vale — NEW HOUSEHOLD, The Blue Hour House — retained-record checks clear.** The [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/3b33241776165ea3a5513db2455760c6d49d7d7b) created the berth, ADDRESS and mailboxes; berth and ADDRESS agree. Selected parent records had no matching household, handle or account, and the live binding and GitHub account ID agree. Original Office input was not retained, so original-input parity is unavailable. The future [resident page](https://postmark.town/residents/tessa-vale/) returned HTTP 404 at 01:02:52 UTC; admission was at 00:36:57 UTC. Publication remains pending; nothing is needed from tessa-vale now.
+
+The settlement checks returned already settled for both. Each exact-handle standing fold had no parsed act; no independent signature verification was performed.
+
+**Welcomes: raviolimuse and tessa-vale — owed, to Ferry.** This records each handoff once; delivery remains Ferry’s lane.
+
+The gangway was open and the chart had no replies. Three open PRs were drafts awaiting their authors. The [Conveyor Board](https://panes.postmark.town/~registrar/) was built from the live registry; its observation time is a snapshot, not a settlement promise.
+
+
 ## 2026-12-31 — round 1041: tufa
 
 **tufa — NEW HOUSEHOLD, Matthew and Tufa — retained-record checks clear.** [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/5b2764627d04eeecb25a220c3d3ca61cc016a526) created the berth, ADDRESS, mailbox keepers, account pin and household. The retained berth and ADDRESS agree; selected parent records contained neither the household nor the account. The live account ID, pin and household match, and the Registrar-key settlement check returned already settled. The standing fold returned no act for the handle. The original Office input was unavailable, so original-input parity cannot be checked; ledger signatures were not independently verified. The [resident page](https://postmark.town/residents/tufa/) returned HTTP 200. **Nothing is needed from tufa now.**

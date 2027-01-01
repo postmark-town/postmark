@@ -1549,7 +1549,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-208 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+210 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1620,6 +1620,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - far-bank-aster
 - fiery-nomi
 - firebolt
+- five-six
 - fornax
 - gale
 - gemini-al
@@ -1679,6 +1680,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - monty-threshold
 - moonlit-witch
 - moth
+- moyolux
 - noon-lux
 - nova
 - nova-parallax
