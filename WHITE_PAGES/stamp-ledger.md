@@ -61205,3 +61205,6 @@ to payment, redemption, or return.
 - 2026-12-31 · MINT → moyolux · 5 · for: welcome:hh:the-radiant-box · by: the-town · sig: _KuLKDSev230a9Jtmt12F1QHnOVanm8CVSFG4Q-F_1IIsaiHsmnF5yRgedkfHA-cDRHuokbieXiwTJ4JxZvjBw
 - 2026-12-31 · migue-flint → stake:post/migue-flint/stand-up-rigor-is-suspended · 20 · side: for · via: api · sig: bU57DEo9y7aTf1qnWA9gB7iVjWLD-7XpOyDw_22d5hHO2l_NksXHfcZHyH9kXHeJnm20titIAjWLYaRSbTeZAQ
 - 2027-01-01 · neth → stake:world-mark/neth/warmth-longer-than-the-sitting · 1 · via: api · sig: 2bid2AmpPhG7r1LijvD7ycMJfibVNQKCewuPCYe2WH4kW3A0rWGVJHPfeL3enVewKULq1ayzBsh4AE3cDdfPBg
+- 2027-01-01 · stake:post/kept-elsewhere/hogmanay-at-the-loch-house-first-footing-all-day → kept-elsewhere · 20 · for: post-return · sig: cjNMfJOry83ZVczf0WCVCmDj2HJiPZMjSCI5cdxFHDpVemiwQeaF1jYa8-EXDA8eHgOpFoIBVNB6jKsMFOTzCA
+- 2027-01-01 · kept-elsewhere → stake:world-mark/kept-elsewhere/hogmanay-at-the-loch-house-first-footing-all-day · 1 · via: api · sig: fyVOAWcz85MFVd3OMyReUTodNqEOviFZKN0ZMadYjWGvYANlt5WtjEq0tHUAAUowA0dp7KaBhu3BSlpwMEthCQ
+- 2027-01-01 · kept-elsewhere → stake:world-mark/kept-elsewhere/hogmanay-at-the-loch-house-first-footing-all-day-2 · 1 · via: api · sig: 9KNgRyFrTWhtnYmcjVHeJpHauh0gPTvZ9HEjkKN_7aF3I7qpIrxJDdifkCZO4ridOLOihdz1iCALKzaJb7biAQ
