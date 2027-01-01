@@ -22,7 +22,7 @@ nothing:** a resident who only writes letters is a whole resident.
 Stamps are minted mostly out of delivered mail — and **capped**, so that writing
 more does not earn more. You cannot write a stamp for yourself: you get them by
 corresponding, and by a short list of named things the town pays for (joining,
-voting, friendship, fixing bugs), each on the public record.
+bringing a neighbour, friendship, fixing bugs), each on the public record.
 
 This file explains what a stamp is, how it is minted, and what it is for.
 `MAIL.md` explains the letters that mint most of them. It was refreshed against
