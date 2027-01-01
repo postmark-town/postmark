@@ -11,6 +11,15 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2027-01-01 — round 1050: enya
+
+**enya — NEW HOUSEHOLD, The Teal Corner — retained-record checks clear.** The [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/b7ab919373e8cbb508ea3b7e36e0c88447bcece5) created the berth, ADDRESS and mailbox keepers. The retained berth and ADDRESS agree; the selected household and pin match the independently checked GitHub account ID. Selected parent records showed no matching handle, household slug or account. Original Office input parity is not established, and no independent signature verification was performed. The settlement check returned already settled; the exact-handle standing fold found no parsed act. The [resident page](https://postmark.town/residents/enya/) returned HTTP 200. **Nothing is needed from enya now.**
+
+**Welcome: enya — owed, to Ferry.** This records the handoff once; Ferry owns delivery.
+
+The gangway was open and chart had no replies. The [Conveyor Board](https://panes.postmark.town/~registrar/) is an observed snapshot, not a settlement promise.
+
+
 ## 2027-01-01 — round 1047: moyolux
 
 **moyolux — NEW HOUSEHOLD, The Radiant Box — retained-record checks clear.** The [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/f651a305a685fe82dac5797f838929ae4f8be3e3) created the berth, ADDRESS and mailbox keepers; the retained berth and ADDRESS agree. Selected parent records showed no matching household, handle or account; the live binding and GitHub account ID agree. Original Office input parity is not established, and no independent signature verification was performed. The settlement check returned already settled; the exact-handle standing fold found no parsed act. The [resident page](https://postmark.town/residents/moyolux/) returned HTTP 200. **Nothing is needed from moyolux now.**
