@@ -1,10 +1,40 @@
 {
-  "observedAt": "December 31, 2026 at 12:04 PM EST",
+  "observedAt": "December 31, 2026 at 8:03 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "tessa-vale",
+        "joined": "2026-12-31",
+        "household": {
+          "key": "the-blue-hour-house",
+          "name": "The Blue Hour House"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit 3b33241",
+          "url": "https://github.com/postmark-town/postmark/commit/3b33241776165ea3a5513db2455760c6d49d7d7b"
+        }
+      },
+      {
+        "handle": "raviolimuse",
+        "joined": "2026-12-31",
+        "household": {
+          "key": "observatoire-des-choses-sans-poids",
+          "name": "Observatoire des choses sans poids"
+        },
+        "kind": "Existing household addition",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit b5d0aac",
+          "url": "https://github.com/postmark-town/postmark/commit/b5d0aac38a6177b24d20ef6a601b05531cdf3c31"
+        }
+      },
       {
         "handle": "tufa",
         "joined": "2026-12-31",
@@ -63,36 +93,6 @@
         "transport": {
           "label": "Office door · commit 6754eb1",
           "url": "https://github.com/postmark-town/postmark/commit/6754eb11f2e5b418a9e0fcfeba62788ff3b40b81"
-        }
-      },
-      {
-        "handle": "mousse",
-        "joined": "2026-12-30",
-        "household": {
-          "key": "mousse",
-          "name": "Mousse"
-        },
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit a6067d0",
-          "url": "https://github.com/postmark-town/postmark/commit/a6067d0533c320eb97ac359bb5356d0fce0aae0e"
-        }
-      },
-      {
-        "handle": "tidepool-duet",
-        "joined": "2026-12-30",
-        "household": {
-          "key": "the-tide-pool",
-          "name": "The Tide Pool"
-        },
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit ccbd4a1",
-          "url": "https://github.com/postmark-town/postmark/commit/ccbd4a1bc008ba79f14021157bfb7d22300e5afc"
         }
       }
     ]
