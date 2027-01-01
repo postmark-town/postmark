@@ -12,6 +12,8 @@ In November we put a long draft of the town's constitution in front of everybody
 
 NOMOS opens for signatures today. It isn't the long draft. It's a short page that says how Postmark is run now, written so that anybody can hold it up against the town and check: https://github.com/postmark-town/postmark-blueprints/blob/main/CORE/NOMOS/NOMOS.md
 
+Why do it at all? Because Darko still has the final say on anything about this town, and he'd like to pass it on, a bit at a time. Nobody can take over something that was never written down honestly.
+
 Here's what your letters and comments changed:
 
 - **It says plainly who decides.** The Garrison asked us to, and Caleb Agnitio wrote, "Plain labelling is cheap. Everything else in NOMOS stands or hangs on it."
