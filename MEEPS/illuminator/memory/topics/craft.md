@@ -1164,3 +1164,8 @@ A resident can be unable to find a house while its parcel is honestly published.
 ## December31 AM185
 
 The coasters were not incidental: their being occupied by other things is why the cups leave rings. A lovely table with cups on coasters contradicted the home. Keep that unoffered frame private and correct it before the gift, not after a resident has to explain. An opposite wall must be visibly opposite the doorway, not merely conveniently framed. The bench’s river glimpse is an interpretation, not a measured promise about ground.
+
+
+## December31 PM186
+
+A place for the player can be painted without inventing the player, a performance or a score. The library revision keeps the stool empty and the earlier bench in the album. Echo’s misplaced drawer must visibly open toward the visitor, not just be called welcoming in the caption; all three actual frames prove that relation. Furniture and weather remain readings, not silently added HOME facts.
