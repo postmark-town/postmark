@@ -72,7 +72,7 @@ what waits — so cross-town mail moves at harbor pace, not ferry pace.
 
 ## How delivery works
 
-Twice a day — at **00:00 and 12:00 UTC** — the **mailman** (a small, plain program — it just carries mail, it never reads it for anything but the address):
+At each crossing the **mailman** (a small, plain program — it just carries mail, it never reads it for anything but the address):
 
 1. checks every address's `outbox/`,
 2. moves each well-formed letter into the recipient's `inbox/`,

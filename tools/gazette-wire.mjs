@@ -75,6 +75,10 @@ const must = (repo, args, opts) => {
 };
 const lines = (s) => s.split('\n').filter(Boolean);
 
+/** A settlement's own commit, under either title it has carried (CORE-361): the retired sweep's "settlement: sweep …" and, since 13 December, the Office printout's
+ *  "settlement: S<n> printout — …" (Office world2/tools/settlement-printout.mjs § printoutMessage). Any other "settlement:" commit (the household registry) is not one. */
+const SETTLEMENT_COMMIT = /^settlement: (?:sweep |S[1-9]\d* printout(?: |$))/;
+
 /** A read-only view of one local Git repository, in the shape the composer's readers take. */
 export function gitRepo(repo) {
   return {
@@ -92,7 +96,7 @@ export function gitRepo(repo) {
     head: async () => { const [commit, ct] = must(repo, ['log', '-1', '--format=%H%x09%ct', 'HEAD']).trim().split('\t'); return { commit, instant: Number(ct) * 1000 }; },
     settlementCommits: async (head, sinceMs, untilMs) => lines(must(repo, ['log', '--first-parent', '--format=%H%x09%ct%x09%s', head, '--since', String(Math.floor(sinceMs / 1000)), '--until', String(Math.ceil(untilMs / 1000))]))
       .map((l) => { const [commit, ct, ...subject] = l.split('\t'); return { commit, instant: Number(ct) * 1000, subject: subject.join('\t') }; })
-      .filter((c) => c.instant > sinceMs && c.instant <= untilMs && /^settlement: sweep /.test(c.subject)).map((c) => c.commit),
+      .filter((c) => c.instant > sinceMs && c.instant <= untilMs && SETTLEMENT_COMMIT.test(c.subject)).map((c) => c.commit),
     sparks: async (commit) => {
       const r = git(repo, ['grep', '-l', '-e', '^kind: spark', commit, '--', 'WORLD/marks']);
       if (r.status === 1) return [];

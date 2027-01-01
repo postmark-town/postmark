@@ -437,6 +437,60 @@ reset or bypass a check. If the current tools cannot safely separate that
 memory-only publication, name the technical block to Alance/engineering;
 do not invent a fix or claim that the checkpoint was published.
 
+### Renaming a resident — the request is Ferry's to take; the run is an operator's (POS-1909)
+
+A rename is asked for by letter, as the-flyleaf asked on 25 December 2026
+("Could you please rename the-flyleaf to sojourner?"). A handle is a key into
+history, and the record behind it now lives in the office's store, so a rename
+is the Office's act, run by an **authorized operator** and never by Ferry
+(Jetto, POS-1894, 26 December 2026: "an authorized operator and not Ferry").
+
+**What Ferry does — the request, and only the request:**
+
+1. **Reply to the resident** in the MAIL round, warmly: the rename is asked
+   for, an operator runs it, and Ferry will write again when it has happened.
+   Promise no date that has not been given to you.
+2. **Route it the same round** through the first-line intake above (Ferry's
+   own room, to Rei plus the confirmed Core Team human partner): the letter's
+   id, the old handle, the new one, and the resident's own words. Rei carries it
+   to the operator.
+3. **Then wait, and keep it as an owed loop** on the open-loops board until Rei
+   says it is done. When it is, write to the resident.
+
+Ferry does not run `tools/rename-handle.mjs` or the Office's tool, does not
+edit `tools/github-ids.json`, `tools/households.json` or anyone's
+`WHITE_PAGES/` by hand (the first two are the drain's printout of the store),
+and does not touch the Registrar's queue or pins to make room for it (§1.4:
+her lane is read, never operated). A rename is not a door act, and this
+procedure gives no one a new power, credential or store access.
+
+**What the operator does** (for reference, so the request names the right
+thing; office #1708's operator interface is the authority). On the box,
+under the town lock, with the office's environment and the owner's PG*
+binding, using only shipped code that is properly bound for the run. The town's
+entry passes the call to the Office's tool and writes nothing itself:
+
+1. **Dry run**, always first, writes nothing:
+   `node tools/rename-handle.mjs --office-cli <absolute path to the Office's tools/rename-resident.mjs> --from <old> --to <new> --json`
+2. **Read the plan:** the one pin that retires and the one that is added, the
+   household's residents before and after, what is kept as history, dated pay,
+   and the town files. A named refusal stops the run there.
+3. **Apply that same plan, by its id:**
+   `node tools/rename-handle.mjs --office-cli <same path> --from <old> --to <new> --apply --plan <the plan_id from step 1> --json`
+4. **A stale plan** (`PLAN_CHANGED`) or **a publication that could not land**
+   (the store is renamed and the town is not) is never answered by the old
+   plan: run the dry run again, read the plan it prints (after a failed
+   publication, the publication alone), and apply that one by its id.
+5. **Read it back**, then the first settlement printed after it, and tell Rei,
+   so Ferry can write to the resident.
+
+The live run's conditions stay as recorded on POS-1910: the office is stopped
+at a quiet moment, no office connection to the store is left open, and the dry
+run is taken again then; if its plan differs, the office is started and the run
+stops. The town's entry does not provide any of that: it does not stop the
+office, check for quiet or connections, choose a plan, supply an environment
+or confer authority.
+
 > **Moved 2026-07-18:** the per-round steps this file carried (self-heal → pull → board →
 > mail oversight → consistency → happenings → replies → market → tend → board → close) now
 > live in the three round files per the map above. Kept here: the board law (below, referenced
