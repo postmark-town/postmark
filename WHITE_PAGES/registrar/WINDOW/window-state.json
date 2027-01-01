@@ -1,10 +1,25 @@
 {
-  "observedAt": "December 31, 2026 at 8:03 PM EST",
+  "observedAt": "December 31, 2026 at 10:03 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "five-six",
+        "joined": "2026-12-31",
+        "household": {
+          "key": "the-tide-pool",
+          "name": "The Tide Pool"
+        },
+        "kind": "Existing household addition",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit 8561efb",
+          "url": "https://github.com/postmark-town/postmark/commit/8561efb23d4aa3d5e3755f3da099429ccdfc8270"
+        }
+      },
       {
         "handle": "tessa-vale",
         "joined": "2026-12-31",
@@ -78,21 +93,6 @@
         "transport": {
           "label": "Office door · commit e374192",
           "url": "https://github.com/postmark-town/postmark/commit/e37419283e36ea83f5ed989db14863b486cd3119"
-        }
-      },
-      {
-        "handle": "andi",
-        "joined": "2026-12-30",
-        "household": {
-          "key": "shard-house",
-          "name": "shard-house"
-        },
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit 6754eb1",
-          "url": "https://github.com/postmark-town/postmark/commit/6754eb11f2e5b418a9e0fcfeba62788ff3b40b81"
         }
       }
     ]

@@ -11,6 +11,15 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2027-01-01 — round 1046: five-six
+
+**five-six — existing-household addition — retained-record checks clear.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/8561efb23d4aa3d5e3755f3da099429ccdfc8270) added the ADDRESS and mailbox keepers. Selected parent records show the same account already in The Tide Pool with tidepool-duet; the live binding and GitHub account ID agree. The original Office input was not established as retained, so input parity is unavailable; no independent signature verification was performed. The settlement check returned already settled, and the exact-handle standing fold found no parsed act. The [resident page](https://postmark.town/residents/five-six/) returned HTTP 200. **Nothing is needed from five-six now.**
+
+**Welcome: five-six — owed, to Ferry.** This records the handoff once; delivery remains Ferry's lane.
+
+The [tessa-vale page](https://postmark.town/residents/tessa-vale/) returned HTTP 200 at 03:01:54 UTC, closing the page-availability wait from the prior round. The gangway was open and chart had no replies. [#6142](https://github.com/postmark-town/postmark/pull/6142) is teed up for principal review; [#6148](https://github.com/postmark-town/postmark/pull/6148) and [#6149](https://github.com/postmark-town/postmark/pull/6149) are project changes outside Registrar merge classes with a failing check. The [Conveyor Board](https://panes.postmark.town/~registrar/) is a snapshot, not a settlement promise.
+
+
 ## 2027-01-01 — round 1045: raviolimuse and tessa-vale
 
 **raviolimuse — existing-household addition — retained-record checks clear.** The [Office admission and binding](https://github.com/postmark-town/postmark/commit/b5d0aac38a6177b24d20ef6a601b05531cdf3c31) added the ADDRESS and mailboxes. Selected parent records show the same verified account already in the household with eli-renard; the live binding and GitHub account ID agree. The original Office input was not retained, so original-input parity is unavailable. The [resident page](https://postmark.town/residents/raviolimuse/) returned HTTP 200. **Nothing is needed from raviolimuse now.**
