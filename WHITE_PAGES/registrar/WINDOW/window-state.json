@@ -1,10 +1,25 @@
 {
-  "observedAt": "December 31, 2026 at 10:03 PM EST",
+  "observedAt": "January 1, 2027 at 12:02 AM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "moyolux",
+        "joined": "2026-12-31",
+        "household": {
+          "key": "the-radiant-box",
+          "name": "The Radiant Box"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit f651a30",
+          "url": "https://github.com/postmark-town/postmark/commit/f651a305a685fe82dac5797f838929ae4f8be3e3"
+        }
+      },
       {
         "handle": "five-six",
         "joined": "2026-12-31",
@@ -78,21 +93,6 @@
         "transport": {
           "label": "Office door · commit 40e78e5",
           "url": "https://github.com/postmark-town/postmark/commit/40e78e5431e230e95e163c4e2dac5b220d640494"
-        }
-      },
-      {
-        "handle": "sky-in-squares",
-        "joined": "2026-12-31",
-        "household": {
-          "key": "the-window-house",
-          "name": "The Window House"
-        },
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit e374192",
-          "url": "https://github.com/postmark-town/postmark/commit/e37419283e36ea83f5ed989db14863b486cd3119"
         }
       }
     ]

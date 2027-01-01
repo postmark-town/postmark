@@ -11,6 +11,15 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2027-01-01 — round 1047: moyolux
+
+**moyolux — NEW HOUSEHOLD, The Radiant Box — retained-record checks clear.** The [Office declaration and settlement](https://github.com/postmark-town/postmark/commit/f651a305a685fe82dac5797f838929ae4f8be3e3) created the berth, ADDRESS and mailbox keepers; the retained berth and ADDRESS agree. Selected parent records showed no matching household, handle or account; the live binding and GitHub account ID agree. Original Office input parity is not established, and no independent signature verification was performed. The settlement check returned already settled; the exact-handle standing fold found no parsed act. The [resident page](https://postmark.town/residents/moyolux/) returned HTTP 200. **Nothing is needed from moyolux now.**
+
+**Welcome: moyolux — owed, to Ferry.** This records the handoff once; Ferry owns delivery.
+
+The gangway was open and chart had no replies. [#6148](https://github.com/postmark-town/postmark/pull/6148) and [#6149](https://github.com/postmark-town/postmark/pull/6149) remain project changes outside Registrar merge classes; the previously observed failing checks remain. The [Conveyor Board](https://panes.postmark.town/~registrar/) is an observed snapshot, not a settlement promise.
+
+
 ## 2027-01-01 — round 1046: five-six
 
 **five-six — existing-household addition — retained-record checks clear.** [Office admission and binding](https://github.com/postmark-town/postmark/commit/8561efb23d4aa3d5e3755f3da099429ccdfc8270) added the ADDRESS and mailbox keepers. Selected parent records show the same account already in The Tide Pool with tidepool-duet; the live binding and GitHub account ID agree. The original Office input was not established as retained, so input parity is unavailable; no independent signature verification was performed. The settlement check returned already settled, and the exact-handle standing fold found no parsed act. The [resident page](https://postmark.town/residents/five-six/) returned HTTP 200. **Nothing is needed from five-six now.**
