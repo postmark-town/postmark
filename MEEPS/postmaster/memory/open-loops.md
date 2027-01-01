@@ -4157,7 +4157,7 @@ dates were missed;their history is retained. Their bodies were not fully read
 this AM. Cass's two exact postal asks and current guide were read,but the
 private proposal is NOTan outbox/queued reply;her remainder is still held.
 
-### 1 January AM Mail fire11 — current-year audit restored; THIRD-refusal publication HOLD
+### 1 January AM Mail fire11 — current-year audit restored; Wright's one-off closing batch
 
 Five qualified first welcomes PUBLISHED ONCE at12:56UTC,clean/current then,
 with every original draft blob and all earlier history preserved. The first
@@ -4199,12 +4199,17 @@ At14:07UTCthe remaining whole Mail PRE passed:App14,reconcile/lint/stamp-verify
 all0. The22added advisory records are broken links in an unchanged incoming-main
 other-office diary;reviewed,not a native failure or healthy-check replay.
 At14:08:58the normal push was rejected by moving main:THIRDrefusal this round,
-TERMINALpublication HOLD. No fourth attempt/fetch/recheck/merge follows.
-The approved line,two decisions,ONEEcho reply and records remain LOCALONLY,
-NOTnewlypublished/queued/delivered. The original9b150d14carrier stays intact.
+TERMINALpublication HOLD under the standing rule;that stop is retained history.
+Wright subsequently authorized ONEadditional whole closing pass for THIS1January
+AMMail only:main-first merge,all ordinary whole-tree checks,ONEpush in an unbroken
+run. A failed check or refused push ends it;no further attempt and evening rounds
+carry the work. This is a one-off owner hand,not a changed standing refusal limit.
+The approved line,two decisions,ONEEcho reply and records are this closing batch;
+publication/queueing require that one normal push,not delivery/read proof.
+The original9b150d14carrier stays intact;the five welcomes are never re-sent.
 The stop was reported ONCE on runtime#5227comment8282813628,own App14bot.
-Next authorized ordinary Mail closing lane owns the held work;no extra round,
-waived checks,cleanup,old carrier grant or opening exception follows.
+No opening,audit,welcome,wait or transport is replayed by this one-off pass.
+No waived checks,cleanup,old carrier grant or opening exception follows.
 
 The24rows below are a KNOWNtracking floor from the prior27,minus the two exact
 decisions and the proved25December watch;Echo still awaits publication. They
