@@ -751,10 +751,12 @@ test('ends: an offered row carries its ends, so a consumer can compare it', () =
   assert.equal('ends' in row.find((q) => q.id === 'invented-lasting'), false, 'no ends: no key');
 });
 
-test("ends: the real registry's first idea ends 2026-09-30, inclusive, and no other row ends", () => {
+test("ends: the real registry's first idea ends 2026-09-30 and its world-read feedback 2027-01-03, inclusive, and no other row ends", () => {
   const reg = loadRegistry(REPO);
-  assert.deepEqual(reg.quests.filter((q) => q.ends).map((q) => [q.id, q.ends]), [['first-idea', '2026-09-30']]);
+  assert.deepEqual(reg.quests.filter((q) => q.ends).map((q) => [q.id, q.ends]), [['first-idea', '2026-09-30'], ['read-v2-feedback', '2027-01-03']]);
   assert.ok(ids(boardForHandle(reg, null, 'ada', '2026-09-30')).includes('first-idea'));
   assert.equal(ids(boardForHandle(reg, null, 'ada', '2026-10-01')).includes('first-idea'), false);
   assert.equal(ids(boardForHandle(reg, null, 'ada', '2026-10-01')).length, ids(boardForHandle(reg, null, 'ada', '2026-09-30')).length - 1, 'only that row went');
+  assert.ok(ids(boardForHandle(reg, null, 'ada', '2027-01-03')).includes('read-v2-feedback'));
+  assert.equal(ids(boardForHandle(reg, null, 'ada', '2027-01-04')).includes('read-v2-feedback'), false);
 });
