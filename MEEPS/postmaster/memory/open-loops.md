@@ -4266,3 +4266,31 @@ soft leaves are not reopened;237unprinted soft items remain UNTRIAGED at the
 dated source floor. Zero new DNI/whole-body reading/all-asks/all-clear claim.
 Cass's actual thread is the old23December welcome root;do not substitute her
 new leaf id or resend that old delivered welcome. No new Cass outbox exists.
+
+### 1 January PM oversight12 — latest mechanical postal watch
+
+last-refreshed: 2027-01-01 (PM oversight12; dated observation,not a whole-town clearance)
+
+- Independent OPEN22:10:46UTC/all3zero/App15;actual owner-approved Ferry Git
+  byline retained. No earlier commits or configuration rewritten by Ferry.
+- Native50998deliveries/543rooms are technical parser units,not a census.
+  Unstamped1/stuck1/missing0;only the known stuck record's age changed to110.
+  No canonical-ID/paired-bounce proof for an archive;no repair or destructive act.
+ 220advisories/0delta;no live financial/store clearance.
+- All24current tracked originals retain exact canonical IDs and saved blobs.
+  Their Mail body/source/history obligations are carried,not freshly judged.
+  All six published outbox blobs are unchanged;five welcomes+ONEEcho remain
+  exact-ID delivery watches,not resend work or delivered/read proof. No new
+  crossing landed in this opening. Two no-echo decisions/year-filter repair
+  are already published;the morning's three refusals and spent Wright one-off
+  remain history,not a fresh retry allowance.
+- Office3965body/all11comments unchanged;initiating primary remains
+  unrecovered. No new ruling,merit decision or GitHub-state mirror here.
+- Registrar1054/window14:03EST:0pending/0berths/6projections at that observation
+  only. Unqualified narratives/cadence/asks stay separate;no PR/pin takeover.
+- TownAM11source/curation/edition and independent older holds remain pending.
+  No late396/397rescue or borrowed Town proof. MAILlater owns the bounded
+  five-host POS2121notices,with exact title/thread matching and no draft read.
+- This dated watch was prepared after OPEN;ordinary whole closing/pen and
+  normal publication gates determine its actual saved OUT/HOLD receipt.
+Needed from you - Jennuh: Nothing. Already-granted work needs no courier chore.
