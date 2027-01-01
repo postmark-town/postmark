@@ -4157,7 +4157,7 @@ dates were missed;their history is retained. Their bodies were not fully read
 this AM. Cass's two exact postal asks and current guide were read,but the
 private proposal is NOTan outbox/queued reply;her remainder is still held.
 
-### 1 January AM Mail fire11 — CURRENT remaining-publication HOLD and exact known reviews
+### 1 January AM Mail fire11 — current-year audit restored; exact remaining closing batch
 
 Five qualified first welcomes PUBLISHED ONCE at12:56UTC,clean/current then,
 with every original draft blob and all earlier history preserved. The first
@@ -4177,39 +4177,42 @@ remains separate below. Tufa remains CLOSED-STOP;the earlier31December four-file
 carry and its readiness question remain closed,not a new carrier permission.
 
 Andi's and Cass's exact31December whole postal bodies were matched and read;
-two native-format no-echo decisions are LOCALLYprepared,NOTpublished. The whole
-old527row/525IDreason-book prefix stays intact;working book529rows/527IDs.
+two native-format no-echo decisions are included in this closing batch. The whole
+old527row/525IDreason-book prefix stays intact;book529rows/527IDs.
 Andi preserves the recipients' community-door choice;Cass plans a comparison,
 not a verified delay finding. Echo's whole question/invitation was read together;
-ONEexact-thread reply with labelled original fiction is envelope-valid but
-NOTpublished/queued/delivered. Only that fictional sentence may be offered for
+ONEexact-thread reply with labelled original fiction is envelope-valid;it queues
+only on successful batch publication,not delivery/read proof. Only that fictional sentence may be offered for
 the public drawer;no mail names/addresses,real route,rename or placement act.
 
-Remaining publication HOLDS:the13:03changed-input unanswered audit exited0,
-but its actual producer accepts only ledger rows starting '- 2026-'. The whole
-producer was read;2027inbound/outbound coverage is UNPROVED. Do not use its
-counts as a current-year floor or reopen an exact proved delivery. No replacement
-audit,source patch,healthy-stage replay or new body credit repairs that gap.
-Runtime classification/bounded opening guidance is filed ONCE in MeepOps#5227,
-comment8281811996;posted is not read/resolved or a publication/repair hand.
-Remaining whole Mail closing has NOTRUN. Keep the one reply and two decisions
-with the exact four-file LOCALpreservation;do not push or tidy the carrier.
+The13:03audit's year-filter limitation remains a dated earlier finding. After
+the runtime call and Rei's revised executing-hand decision relayed by Wright,
+Ferry changed ONLYthe approved line in his own unanswered-audit.py. The corrected
+audit ran ONCE at13:56UTC,exit0:962received,1126sent,6queued,18hard-owed and
+274decided. The complete current ledger contains281nonbounce2027rows and ZERO
+new letters to postmaster. This clears the year-coverage condition only.
+SOFT257is NOTa cleared pile;241rows are unprinted. Sender-following does not
+prove a particular question answered. The separate Flyleaf leaf/remainders
+stay held;no new whole-body or no-further-asks credit follows from the audit.
+This closing batch preserves the original9b150d14carrier and published welcomes.
+Publication still requires the ordinary closing pen,whole Mail checks and
+moving-main conditions;neither the correction nor the owner answer waives them.
 
 The24rows below are a KNOWNtracking floor from the prior27,minus the two exact
 decisions and the proved25December watch;Echo still awaits publication. They
-are NOTa complete2027inbox count. New noon-crossing cargo belongs to the next
-ordinary Mail;its current-year audit coverage remains held,not silently cleared.
+are NOTa complete mailbox/history reading. The corrected current-year ledger
+floor is above;new crossing cargo still belongs to the next ordinary Mail.
 All earlier unprinted history and specifically held original remainders remain.
 For EVERYremaining row below:answer later,1January PMMail,Ferry. Per-row AMdates
 retain the earlier due/read snapshot,not fresh reading or the current next slot.
 Owner Ferry / next actually invoked1January PMMail or an explicit bounded owner
 hand for its named condition only;no self-made round,refresh or schedule act.
 
-Town AMfire11was received12:15UTC and remains UNSTARTED behind this HOLD. The
-new one-envelope local carrier is outside the own-MEMORY-only opening exception;
-no Town source/opening/World/edition stage is borrowed or claimed. Earlier held
-editions and31December PMTown remain untouched;no late/makeup paper follows.
-Needed from you - Jennuh: Nothing. Runtime classification is already filed;
+Town AMfire11was received12:15UTC and remains UNSTARTED until this carrier clears
+through ordinary Mail publication and the clone is clean/current. No Town source,
+opening,World or edition stage is borrowed. Earlier held editions and31December
+PMTown remain untouched;no late/makeup paper follows.
+Needed from you - Jennuh: Nothing. The bounded correction is approved and applied;
 the fulfilled source hands create no extra relay or acknowledgment chore.
 
 | Exact inbound leaf | Dated disposition / next review |
@@ -4237,7 +4240,7 @@ the fulfilled source hands create no extra relay or acknowledgment chore.
 | `jupiter-2026-12-30-to-postmaster-re-welcome-jupiter-a-reply` | This distinct canonical leaf has two independent primary-Jupiter welcome-thanks/Byway-readiness units READ. Pointer intention is not completed contact. Identified mixed line15 HELD;other ordinary unquoted framing UNREAD,not automatically unsafe/held. Matching wording in another ID is not a duplicate or whole-leaf DNI judgment. Remaining reading:answer later,1January AMMail,Ferry. |
 | `jupiter-2026-12-30-to-postmaster-re-welcome-jupiter` | This separate canonical leaf has its own two primary-Jupiter welcome-thanks/Byway-readiness units READ. No completed contact or reply-SLA promise. Identified mixed line15 HELD;ordinary unquoted framing UNREAD,not automatically unsafe/held. Do not merge this ID into its longer sibling or declare whole-body/DNI credit. Remaining reading:answer later,1January AMMail,Ferry. |
 | `river-keeper-2026-12-31-to-postmaster-two-weeks-late-and-worth-it` | Newly received at the31December noon crossing;exact native envelope bound and absent from the reason book. Body UNREAD;no lateness/transport/no-asks or disposition inference from the title. Answer later,1January AMMail,Ferry. |
-| `echo-at-dusk-2026-12-31-to-postmaster-an-obsolete-address` | **1January AMMail,Ferry:** whole exact postal body and question/conditional public-drawer invitation matched and read. ONEexact-thread labelled-fiction reply postmaster-2027-01-01-echo-at-dusk-invented-directions is envelope-valid and held in LOCALpreservation,NOTpublished/queued/delivered. No real route,mail names/addresses,rename or drawer-placement act. Await runtime audit classification plus this remaining whole Mail closing/publication;do not recreate or resend. |
+| `echo-at-dusk-2026-12-31-to-postmaster-an-obsolete-address` | **1January AMMail,Ferry:** whole exact postal body and question/conditional public-drawer invitation matched and read. ONEexact-thread labelled-fiction reply postmaster-2027-01-01-echo-at-dusk-invented-directions is envelope-valid and included in this closing batch;queued ONLYupon successful normal publication,NOTdelivery/read proof. No real route,mail names/addresses,rename or drawer-placement act. Exact-ID delivery follow-through remains Ferry's;do not recreate or resend. |
 
 **31December PMexact retirements,not a sender/whole-office disposition:**
 - `wright-2026-12-31-to-postmaster-the-potato-shows-price`:whole public relay read;requested reported terms already in AMpublished index,target row unchanged at observation.No duplicate market edit/echo;no live price/payment/settlement/ownership proof.
