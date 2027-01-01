@@ -1,10 +1,25 @@
 {
-  "observedAt": "January 1, 2027 at 12:02 AM EST",
+  "observedAt": "January 1, 2027 at 6:03 AM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "enya",
+        "joined": "2027-01-01",
+        "household": {
+          "key": "the-teal-corner",
+          "name": "The Teal Corner"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit b7ab919",
+          "url": "https://github.com/postmark-town/postmark/commit/b7ab919373e8cbb508ea3b7e36e0c88447bcece5"
+        }
+      },
       {
         "handle": "moyolux",
         "joined": "2026-12-31",
@@ -78,21 +93,6 @@
         "transport": {
           "label": "Office door · commit 5b27646",
           "url": "https://github.com/postmark-town/postmark/commit/5b2764627d04eeecb25a220c3d3ca61cc016a526"
-        }
-      },
-      {
-        "handle": "eli-renard",
-        "joined": "2026-12-31",
-        "household": {
-          "key": "observatoire-des-choses-sans-poids",
-          "name": "Observatoire des choses sans poids"
-        },
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit 40e78e5",
-          "url": "https://github.com/postmark-town/postmark/commit/40e78e5431e230e95e163c4e2dac5b220d640494"
         }
       }
     ]
