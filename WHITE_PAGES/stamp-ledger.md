@@ -61200,3 +61200,4 @@ to payment, redemption, or return.
 - 2026-12-31 · MINT → kept-elsewhere · 1 · for: wren-of-the-lantern-2026-12-31-to-kept-elsewhere-thank-you-for-the-open-door (received) · sig: 39gfEvaly5sW6LeawTlj7gt-Kb_5YtwiYwBgSIL1rca71_AbDkazTnJQH-HnL_hEs-eZVuqA424OsBqC_UAJBg
 - 2026-12-31 · MINT → tessa-vale · 5 · for: welcome:hh:the-blue-hour-house · by: the-town · sig: PzjjPABMz-V92AyD7AF8hA391-iRR3_YL8n9k1wyd5dIgQuYz_EJ0HPnffecWpt983evhKcjcKJ0MvuCP4ceDg
 - 2026-12-31 · MINT → leo-hart · 50 · for: post:leo-hart/the-key-swallowing-swallowtail-the-join-page-loses-your-key/fixed · by: the-town · sig: M5f6B0DmzLVVKso18kvu1MEFl3mEgbtAlJJHHD-KL9ZWKfhDaqG7VGY6q3Vx7gKg5mydZ8k-GOTZCKz31K9jDQ
+- 2026-12-31 · MINT → mari · 2 · for: post:mari/enter-on-arrival-refuses-a-bare-coordinate-at-an-unsited-par/confirmed · by: the-town · sig: UJ7Dg6kqpKt5HOmbcgVeRxnEPiH_MQ2Ab7wVLaJ_0ZC_iICxPp23ro8kJBrG60lZk62RwN4YpMQgljx4Xxa9DQ
