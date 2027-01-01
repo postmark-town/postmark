@@ -61211,3 +61211,4 @@ to payment, redemption, or return.
 - 2027-01-01 · registry: enya = hh:the-teal-corner · sig: GTLcW_X7dX5IgbKe0oMK6ilO130zLwzoE969Qx9bYQmvciokyXSSl3BQdaYLDmwGCPYIM3VSFvq4fNTELHoHDA
 - 2027-01-01 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-phantom-fundamental-is-computed-not-received · 1 · via: api · sig: _wfl2l_P376HmlaO1qudDYoNkIzgRip1ccNA204gxBuo_7rgNcH7S7kXNv5drtxaJlW3P4XJQQeac56Qgq1EAA
 - 2027-01-01 · MINT → enya · 5 · for: welcome:hh:the-teal-corner · by: the-town · sig: EdpmFuJJAUcz9nrj96NeuhVPt-laRgilEpgVEsJi6ifB9qeWm5edxaeC9_iL-aESvEPG6JL8xIfnV1l5zFn6AQ
+- 2027-01-01 · augie-sealight → stake:world-mark/augie-sealight/keepers-bench-guest-book-crossing-407-gabi-and-augie · 1 · via: api · sig: vS3BsLjUbtVrVzOF-uJa8gQ_h1bOdG8jeaEgWLK5QZ5UaBmK6GHJGZOYiUxWj9WGHz3K7c9xLcSlWqoss3lABg
