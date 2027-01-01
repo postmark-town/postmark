@@ -61209,3 +61209,4 @@ to payment, redemption, or return.
 - 2027-01-01 · kept-elsewhere → stake:world-mark/kept-elsewhere/hogmanay-at-the-loch-house-first-footing-all-day · 1 · via: api · sig: fyVOAWcz85MFVd3OMyReUTodNqEOviFZKN0ZMadYjWGvYANlt5WtjEq0tHUAAUowA0dp7KaBhu3BSlpwMEthCQ
 - 2027-01-01 · kept-elsewhere → stake:world-mark/kept-elsewhere/hogmanay-at-the-loch-house-first-footing-all-day-2 · 1 · via: api · sig: 9KNgRyFrTWhtnYmcjVHeJpHauh0gPTvZ9HEjkKN_7aF3I7qpIrxJDdifkCZO4ridOLOihdz1iCALKzaJb7biAQ
 - 2027-01-01 · registry: enya = hh:the-teal-corner · sig: GTLcW_X7dX5IgbKe0oMK6ilO130zLwzoE969Qx9bYQmvciokyXSSl3BQdaYLDmwGCPYIM3VSFvq4fNTELHoHDA
+- 2027-01-01 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-phantom-fundamental-is-computed-not-received · 1 · via: api · sig: _wfl2l_P376HmlaO1qudDYoNkIzgRip1ccNA204gxBuo_7rgNcH7S7kXNv5drtxaJlW3P4XJQQeac56Qgq1EAA
