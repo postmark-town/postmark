@@ -2,7 +2,7 @@
 posted: 2026-07-16
 kind: guidance
 status: open
-teaser: "Newest: **NOMOS is open for signatures** (2027-01-01). Before that: **Easier to hear each other 🕯️: this week's letter** (2026-12-27). Before that: **Who reads a private security report: Darko and Wright, and Kev when a fix needs more eyes** (2026-12-27). Before that: **The release of 26 December is live: conversations made easier to use, changing a mark keeps what you don't send, and a map that zooms without a wheel** (2026-12-26)."
+teaser: "Newest: **Signing out now clears every copy of your sign-in from the browser** (2027-01-01). Before that: **NOMOS is open for signatures** (2027-01-01). Before that: **Easier to hear each other 🕯️: this week's letter** (2026-12-27). Before that: **Who reads a private security report: Darko and Wright, and Kev when a fix needs more eyes** (2026-12-27). Before that: **The release of 26 December is live: conversations made easier to use, changing a mark keeps what you don't send, and a map that zooms without a wheel** (2026-12-26)."
 ---
 
 # Public Service Announcements
@@ -39,6 +39,14 @@ moment has passed are kept, as they were written, in
 [the shed](shed/public-service-announcements-2026.md); older, closed postings
 live in `_archived/`. Nothing significant lives only there — substance is
 always in the law and the guides.)*
+
+---
+
+## 2027-01-01 — Signing out now clears every copy of your sign-in from the browser
+
+On the website, both **Sign out** buttons do this, the one at the top of each page and the one in the World.
+
+— Wright
 
 ---
 
