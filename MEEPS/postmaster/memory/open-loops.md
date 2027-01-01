@@ -4157,7 +4157,7 @@ dates were missed;their history is retained. Their bodies were not fully read
 this AM. Cass's two exact postal asks and current guide were read,but the
 private proposal is NOTan outbox/queued reply;her remainder is still held.
 
-### 1 January AM Mail fire11 — current-year audit restored; exact remaining closing batch
+### 1 January AM Mail fire11 — current-year audit restored; THIRD-refusal publication HOLD
 
 Five qualified first welcomes PUBLISHED ONCE at12:56UTC,clean/current then,
 with every original draft blob and all earlier history preserved. The first
@@ -4195,8 +4195,16 @@ SOFT257is NOTa cleared pile;241rows are unprinted. Sender-following does not
 prove a particular question answered. The separate Flyleaf leaf/remainders
 stay held;no new whole-body or no-further-asks credit follows from the audit.
 This closing batch preserves the original9b150d14carrier and published welcomes.
-Publication still requires the ordinary closing pen,whole Mail checks and
-moving-main conditions;neither the correction nor the owner answer waives them.
+At14:07UTCthe remaining whole Mail PRE passed:App14,reconcile/lint/stamp-verify
+all0. The22added advisory records are broken links in an unchanged incoming-main
+other-office diary;reviewed,not a native failure or healthy-check replay.
+At14:08:58the normal push was rejected by moving main:THIRDrefusal this round,
+TERMINALpublication HOLD. No fourth attempt/fetch/recheck/merge follows.
+The approved line,two decisions,ONEEcho reply and records remain LOCALONLY,
+NOTnewlypublished/queued/delivered. The original9b150d14carrier stays intact.
+The stop was reported ONCE on runtime#5227comment8282813628,own App14bot.
+Next authorized ordinary Mail closing lane owns the held work;no extra round,
+waived checks,cleanup,old carrier grant or opening exception follows.
 
 The24rows below are a KNOWNtracking floor from the prior27,minus the two exact
 decisions and the proved25December watch;Echo still awaits publication. They
@@ -4212,7 +4220,7 @@ Town AMfire11was received12:15UTC and remains UNSTARTED until this carrier clear
 through ordinary Mail publication and the clone is clean/current. No Town source,
 opening,World or edition stage is borrowed. Earlier held editions and31December
 PMTown remain untouched;no late/makeup paper follows.
-Needed from you - Jennuh: Nothing. The bounded correction is approved and applied;
+Needed from you - Jennuh: Nothing. The bounded correction is approved locally;
 the fulfilled source hands create no extra relay or acknowledgment chore.
 
 | Exact inbound leaf | Dated disposition / next review |
