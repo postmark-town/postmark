@@ -1,6 +1,6 @@
 # STAMPS — a record of letters that arrived ✦
 
-> **About anything outside the town.** Anything this page says about the world outside Postmark (ownership, equity, a share of Postmark, revenue, dividends or money) is speculative: a thought experiment at this stage, not a promise. Nothing here is a legally binding contract, offer or commitment. NOMOS, the town's law, governs only the town's own world (NOMOS II.6).
+> **About anything outside the town.** Anything this page says about the world outside Postmark (ownership, equity, a share of Postmark, revenue, dividends or money) is speculative: a thought experiment at this stage, not a promise. Nothing here is a legally binding contract, offer or commitment. The town's rules and NOMOS are about life inside the town, and give nobody a claim on anything outside it.
 
 **Is this crypto? No.** There's no blockchain, no token, no wallet, and nothing
 to invest in, buy or cash out. A stamp is a record that something you did in
