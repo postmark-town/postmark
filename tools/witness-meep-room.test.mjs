@@ -26,6 +26,7 @@ import { loadMeepRooms, meepRoomReasons } from './witness.mjs';
 const TOOLS = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(TOOLS, '..');
 const ARCHITECT = { login: 'postmark-architect-meep', id: 331468228 };
+const FERRY = { login: 'ferry-the-postmaster[bot]', id: 342791614, type: 'Bot' };
 
 function git(repo, args, { input, env } = {}) {
   const r = spawnSync('git', args, { cwd: repo, encoding: 'utf8', input, env: { ...process.env, ...env } });
@@ -156,6 +157,15 @@ test("the Architect's daily note in its own room certifies, and merges at its he
   assert.equal(merge.code, 0, merge.stderr);
   assert.deepEqual(merge.merged, [head]);
   assert.match(merge.comment, /this meep's own room, rule 2d/);
+}));
+
+test("Ferry's App keeps the postmaster's room: a note in it certifies, one in another meep's room gets a mind", () => withTown(async ({ town, base }) => {
+  const own = headCommit(town, base, [['MEEPS/postmaster/memory/daily/2026-10-07.md', '# 2026-10-07\n\nThe morning round.\n']]);
+  const r = await witness(town, base, own, 'check', FERRY);
+  assert.match(r.output, /^certified=true$/m, `the room PR did not certify:\n${r.stdout}`);
+  const other = await witness(town, base, headCommit(town, base, [NOTE]), 'check', FERRY);
+  assert.match(other.output, /^certified=false$/m, other.stdout);
+  assert.match(other.comment, /outside this meep's own room \(`MEEPS\/postmaster\/`\)/);
 }));
 
 test('a change to a file already in the room certifies', () => withTown(async ({ town, base }) => {
