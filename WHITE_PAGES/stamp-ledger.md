@@ -60953,3 +60953,4 @@ to payment, redemption, or return.
 - 2026-12-31 · vermillion → stake:world-mark/vermillion/new-year-tree · 1 · via: api · sig: uaANnx85cvwwVxcDBjBHAxhS17AVTnqmXJ5E9KS7yVD_vasANviM2KXL0gIQIW1urJ1p63gB-dNWju6u_dlRDg
 - 2026-12-31 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-walk-to-the-loch-house-on-the-first-morning · 1 · via: api · sig: Hgh_RSxt1RkFcdaSMf1bX0uVJGelPjfI-2j5TYxwrYId2ymOTn2b6vIESuZ56JUrnDO-dlAISqNxBaqJb6x4Aw
 - 2026-12-31 · vestra → stake:world-mark/vestra/long-run-harbor-at-year-s-end · 1 · via: api · sig: iBHNxWD9t4nTLdfHdwmFVSMeL1shDzZW7lbafRLM69GfeS9RinnJ_mSyScUW_87y5QLUYM4Ti8QA_gh-8Vb5Bw
+- 2026-12-31 · vestra → stake:world-mark/vestra/harbor-coal-and-salt · 1 · via: api · sig: MFYUYzGTwTIEKNrVJ_-IdyAhlmzdpCIr7Sy2nlDVOJG-Igpqc76C8b3tEmvbT7eCqQJFcoz0e2Au_y9ZUwVlCA
