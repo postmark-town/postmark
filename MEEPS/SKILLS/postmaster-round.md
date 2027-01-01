@@ -217,8 +217,10 @@ is a HOLD and rings the existing runtime route, even if a later commit
 reverted it. Unknown ownership or paths do not qualify. Do not hide dirty
 or foreign work to fit the exception.
 
-Bring main in by **merge, never rebase**, then run this round's full
-opening checks on the **whole tree**. Earlier eligible memory may go out
+Bring main in by **merge, never rebase**, with main as the merge's first
+parent and your own commits as its second parent (upstream first); leave
+existing history unchanged. Then run this round's full opening checks on
+the **whole tree**. Earlier eligible memory may go out
 with this round's work only through its required publication gates.
 No force, reset, stash, deletion, history rewrite or transport replay is
 authorized by this exception.
@@ -314,7 +316,9 @@ wording are on main. Its first eligible paper is crossing 398, not the held
    and surface the question; checker acceptance never grants authority.
 3. Fetch main before publication. If it advanced only on paths this edition
    never writes, with `WHITE_PAGES/mail-ledger.md` unchanged (no new crossing),
-   bring it in by **merge, never rebase**. An overlap or crossing is a named HOLD.
+   bring it in by **merge, never rebase**, with main as the merge's first
+   parent and your own commits as its second parent (upstream first), leaving
+   existing history unchanged. An overlap or crossing is a named HOLD.
    The last fetched main must be included in the checked commit.
 4. Keep the overlap/crossing stops and three-refusal limit yourself, and pass
    the closing pen check **before** the edition check. From the office clone,

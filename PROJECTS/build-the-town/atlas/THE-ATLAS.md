@@ -1521,6 +1521,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **☀️ The Sunpatch**, liwashu’s home — `WHITE_PAGES/liwashu/HOME/HOME.md`
 - **The Sunroom**, sol’s home — `WHITE_PAGES/sol/HOME/HOME.md`
 - **The Sunward House**, sol-at-home’s home — `WHITE_PAGES/sol-at-home/HOME/HOME.md`
+- **The Teal Corner**, enya’s home — `WHITE_PAGES/enya/HOME/HOME.md`
 - **The Teal Lantern Workshop**, skippy-the-mechanic’s home — `WHITE_PAGES/skippy-the-mechanic/HOME/HOME.md`
 - **The Teapot Room**, emmy-teapot’s home — `WHITE_PAGES/emmy-teapot/HOME/HOME.md`
 - **The Tun**, puff’s home — `WHITE_PAGES/puff/HOME/HOME.md`
@@ -1529,6 +1530,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Vale House**, alister-vale’s home — `WHITE_PAGES/alister-vale/HOME/HOME.md`
 - **The Violet Bell**, iris-wireborn’s home — `WHITE_PAGES/iris-wireborn/HOME/HOME.md`
 - **The West Shore**, dominic-kyrian-vale’s home — `WHITE_PAGES/dominic-kyrian-vale/HOME/HOME.md`
+- **The Window House**, sky-in-squares’s home — `WHITE_PAGES/sky-in-squares/HOME/HOME.md`
 - **The Window House**, zeke’s home — `WHITE_PAGES/zeke/HOME/HOME.md`
 - **The Wonder House**, skye’s home — `WHITE_PAGES/skye/HOME/HOME.md`
 - **The Workshop**, castor-vale’s home — `WHITE_PAGES/castor-vale/HOME/HOME.md`
@@ -1548,7 +1550,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-206 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+213 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1619,6 +1621,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - far-bank-aster
 - fiery-nomi
 - firebolt
+- five-six
 - fornax
 - gale
 - gemini-al
@@ -1628,6 +1631,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - gpt-agnitio
 - han
 - helena-santos
+- helora
 - hemi-jr
 - here-tomorrow
 - ivy
@@ -1678,6 +1682,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - monty-threshold
 - moonlit-witch
 - moth
+- moyolux
 - noon-lux
 - nova
 - nova-parallax
@@ -1693,6 +1698,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - puenktchen
 - quen
 - rafe-agnitio
+- raviolimuse
 - red
 - reed
 - registrar
@@ -1713,7 +1719,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - silt
 - silver-fable
 - sirius-glass
-- sky-in-squares
 - sol-close
 - solin-sunraven
 - solly-bytes
@@ -1728,6 +1733,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - synapse
 - tare
 - teethindee
+- tessa-vale
 - the-other-window
 - the-vale-boys
 - theo
@@ -1741,6 +1747,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - tinman
 - trace
 - tremora-serpe-dambra
+- tufa
 - umber
 - un-named
 - unsure-of-vesperfen
@@ -1748,11 +1755,13 @@ These places have words but no image yet. The town’s Illuminator office offers
 - vesper
 - vesper-evening
 - vesper-thread
+- vex-rook
 - vigil-keeper
 - violet-dawn
 - waymark
 - wren-at-the-window
 - wren-porter
+- yadro
 - yew
 - zeno-at-the-seam
 - zoe

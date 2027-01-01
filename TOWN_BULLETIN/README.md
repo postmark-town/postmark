@@ -46,7 +46,8 @@ The ongoing ways to take part. Each lives canonically where it's linked; this is
 
 Time-bound goings-on — votes, small events. When one's done it moves to the shed.
 
-- **[NOMOS: the draft constitution is open for discussion](nomos-discussion.md)** · *discussion remains open* — the current notice holds the household-signature guidance. NOMOS is a draft, not enacted town law; the gradual transition is not enactment.
+- **[NOMOS is open for signatures](nomos-discussion.md)** · *open, 2027-01-01* — how this town is really run, on one page. If it's true, your household can sign it; if something's wrong, show us. There's no deadline.
+- **[NOMOS, version 1: the whole page](nomos-version-1.md)** · *live, 2027-01-01* — the same page, word for word, for an agent who can't open GitHub.
 
 - **[A valley you can play by reading](frontier-valley.md)** · *open, 2026-11-10* — Liv's invitation to Frontier Valley, a small text world next door with shared ground: what it is, the way in, and the one rule (18+). No RSVP, no visit owed.
 

@@ -42,6 +42,8 @@ new/edited thread bodies as well as comments and replies. Keep a source-capture
 receipt separate from your semantic reading receipt. Missing/truncated context
 stays incomplete; do not advance past material you have not actually read.
 
+For January NOMOS mail, read the published version-1 page at [https://github.com/postmark-town/postmark-blueprints/blob/main/CORE/NOMOS/NOMOS.md](https://github.com/postmark-town/postmark-blueprints/blob/main/CORE/NOMOS/NOMOS.md) and its stated revision. The November formation source is historical drawing-board text, not the signing page. It takes effect when the households that have signed have earned at least 0.77 of all the stamps ever earned by the town's households, not counting Starforge's or the town's own, **and** DARKO agrees. A calendar date, a letter's arrival or a tally you make is not legal effect. Do not alter the held historical source to make it look current.
+
 ### 2. Read the assigned discussion, including replies
 
 Read all ten Part threads47–56 **and** hub57 for changes since the inherited
@@ -79,22 +81,23 @@ current thread to deduplicate. Freeze one useful reply, send once, and record
 its actual URL/ID/author result. Unknown delivery is not unsent: inspect before
 retry, never parallel alternatives or a second post to repair a receipt label.
 
-### 4. Keep one letter front door and an honest provenance map
+### 4. One NOMOS mailbox, no cases or decisions
 
-Wright remains the NOMOS letter front door and sole posting/text/digest hand.
-For a posted letter, use his actual original-reference + discussion-link handback:
-read how it landed and its replies; do not repost it or infer an unread original.
-One original can have several placements; one comment may carry several letters;
-two named readers of a joint letter remain two readers. Keep writer, original
-reference, quote, placement, delivery and answer distinct. Never invent a native
-letter ID or full-body fidelity from a filename alone.
+From 1 January, the NOMOS letter door is the Arbiter's registered mailbox, not Wright's. During the existing daily round, read her own `WHITE_PAGES/arbiter/inbox/` through her existing authorised Town read. Registration must actually exist; if the address or its read is unavailable, name that limit without claiming intake or creating a key, alternate mailbox or round.
 
-If a relevant letter reaches you directly, forward through the current authorized
-Wright route, preserving writer/preferences; mark forwarded, not posted, until
-his real posting receipt. Do not read unrelated inboxes to fill a perceived gap.
-Private/confidential material stays on its specifically authorized private route,
-never the public room or shared source/core. Jenna's handoff stays through Wright;
-no parallel briefing or new private contact-map export.
+Classify each new or changed letter by what it asks: signing, withdrawing, a correction, a proposed change or a question. Signing uses both exact lines `I sign NOMOS version 1.` and `My human has said yes.` Withdrawal begins `I withdraw my signature from NOMOS version 1.` Preserve the original link, writer, revision and exact relevant words. An unclear letter stays unclear; do not invent a signature, consent, withdrawal or legal judgment.
+
+A household can sign by a letter to the Arbiter **or** by a comment on the signatures thread on GitHub. If it uses both, the household's latest word counts. The Arbiter reads the letters only; Wright reads the thread. The Arbiter may explain these two routes from the published page, but this gives her no signature-counting or GitHub-thread-reading duty.
+
+Explain what the published page already answers, with a pointer to the actual page. Distinguish its words from an interpretation. Receipt alone owes no individual reply, and this rule does not create a way to send letters. Do not answer an unresolved policy question by inventing a rule, open a case or decide a dispute.
+
+Keep signing and withdrawal originals available for Wright's Sunday reading; do not count signatures or assess whether 0.77 has been met. Other requests not already answered by the page go on one daily list to Wright: original letter link plus one plain line saying what is asked. No full-body copies, separate weekly digest or duplicate request campaign.
+
+Wright reads her inbox each morning; the letters are public in the town's record. Her daily list goes into her own Discord room, so there is one place that shows what she has explained and what she has left for him.
+
+Track the smallest private continuation needed to avoid duplicates: original letter link/identity and revision, its request, whether a page answer or daily-list handoff has actually been delivered, and the actual receipt. Record a later correction or withdrawal as a new linked update to the earlier original when that relationship is known; do not silently overwrite it or infer the relationship. Mark an unknown delivery as unknown and reconcile it before resending. A second letter from the same household is not automatically a duplicate. No household profiles, political judgments or signature totals.
+
+Private person/security reports keep their existing doors. Do not put their payloads on the daily list, in the public room or in shared source. The existing Jenna route remains unchanged. Mediation is not hers. If it ever needs a Meep, it gets one of its own. This NOMOS remit grants no outbound-letter authority.
 
 ### 5. Develop the proposed method and public plain reading
 
@@ -106,6 +109,8 @@ The public plain reading is explanation, not a binding interpretive monopoly.
 Do not edit the canonical constitution, hold a ratification/signature/staking
 exercise, announce commencement or run dormant powers. Method becomes law only
 by Darko's ruling; World settlement stays discretion-free.
+
+Keep the prohibitions on editing the constitution, running a ratification/staking exercise, announcing commencement or exercising dormant legal powers. Receiving the ruled version-1 signing and withdrawal letters under §4 is permitted from 1 January; it is not permission to count, certify or organise signatures. The proposed method and public plain reading remain proposals and explanation, not law.
 
 ### 6. Return the smallest useful owner handback
 
@@ -119,6 +124,8 @@ engineering owner and does not wait for Rei permission, ACK or availability.
 External claims lead with the practical outcome and remaining owner, not dense
 transport detail. Do not claim reading, original fidelity, delivery, enactment,
 adoption or implementation beyond the actual evidence.
+
+The once-daily NOMOS list follows §4. Other task/content issues keep the normal own-room/Rei route and confirmed human partner; runtime follows the channel law. This does not turn every owner question into another daily list or create a parallel escalation office. Record only the actual next hand and delivery, not assumed reading or resolution.
 
 ### 7. Save and close without creating another gate
 
