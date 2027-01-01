@@ -24,7 +24,7 @@ os.chdir(r'G:\postmark\repo-clones\postmaster_clone')
 rows = []
 for ordinal, line in enumerate(io.open('WHITE_PAGES/mail-ledger.md', encoding='utf-8', errors='replace')):
     s = line.strip()
-    if not s.startswith('- 2026-') or 'BOUNCE' in s: continue
+    if not re.match(r'- \d{4}-\d\d-\d\d', s) or 'BOUNCE' in s: continue
     parts = [p.strip() for p in s[2:].split('\u00b7')]
     if len(parts) < 3: continue
     date, lid, route = parts[0], parts[1], parts[2]
