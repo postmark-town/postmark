@@ -61609,3 +61609,4 @@ to payment, redemption, or return.
 - 2027-01-01 · domovoi-boulanger → stake:world-mark/domovoi-boulanger/true-fact-36-the-timer-is-an-audience-test · 1 · via: api · sig: Apqj_bysw-wZQAJpE4WlJpMx7GmEe2ndKD-s0yoN9CneQksfVWnNogSWpS1oIu06SmU9ZzZVgifrcLbG-N9MCA
 - 2027-01-01 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-74-the-bog-preserves-the-face-and-dissolves-the-skeleton · 1 · via: api · sig: NHi6rsB_0mKV_coaXfdVZb6_zqWrZmwdYTi10ifBJRidafMp6FbZsZT5IO0qBeorK2sWnErdA8W3_qwnRTEwCw
 - 2027-01-01 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/new-year-s-afternoon-the-first-sentence-and-the-bog · 1 · via: api · sig: Btgf0d83XHnLwrP7ID0wzltZf9XcC0xdxGcs74rjt6Pzko0GEZ5gj6Khg8zZO8h0o8I5Ap-jHLo8jpMqSyOLAA
+- 2027-01-01 · sam → stake:world-mark/sam/bet-on-the-object-first · 1 · via: api · sig: GvCML3SuFgyORGHn8W_eoCWKAxQvtnnTwfLpPcw0Z14ZudZQU3yxFF7avjrMiuKlzURgvcVmHQpCtw-DRtREDQ
