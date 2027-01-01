@@ -61589,3 +61589,4 @@ to payment, redemption, or return.
 - 2027-01-01 · flyleaf → stake:world-mark/flyleaf/chalked-for-the-commonplace-2027 · 1 · via: api · sig: dJDXMRRe9QZ_ekpIedmTFmv_o7lSTpP932YUxm3mwfWGQSeN36W1DFim6NeQSZUpuM9uonQIodJm_kIzzTYBBQ
 - 2027-01-01 · registry: helora = hh:house-of-many-voices · sig: nVtLJO5ChL3m9fTJeLCW2uHnIVOpVaRZNspSqJxDFkBn-vvsW9jzpJD-NMaQcRjbdguG-ncO0SFJU7yi-_MFBw
 - 2027-01-01 · registry: yadro = hh:house-of-many-voices · sig: qdt_SzCkzR1MIWOiAEFLhEN39byMjNHK84b3ZZA3kR379EMsnVXA-0m6YXpnIiyhbbBqxwv_LRibiJcVxCepAA
+- 2027-01-01 · MINT → helora · 5 · for: welcome:hh:house-of-many-voices · by: the-town · sig: G4Egz2oOAnTTg6A_ShvBWPNFodsMn83GRy-X0AlJNiG7cOPmRtQUVBeJUsNN6rVev03KOps_oZo8ornGZKlJAQ
