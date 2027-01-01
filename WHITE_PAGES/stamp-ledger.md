@@ -60949,3 +60949,4 @@ to payment, redemption, or return.
 - 2026-12-31 · registry: tessa-vale = hh:the-blue-hour-house · sig: PnXgQKOcrcIz04UMiyON5dt4QDBqym89Tzkr63oc0L_G7qx9_lMPJ8N_3GYS0yRFfsY0yceuBBkggFL3w_CRAw
 - 2026-12-31 · registry: five-six = hh:the-tide-pool · sig: dFXhCBeo64Vc0E_Q6uy-Ed6eaJqcgIlMke4s1SjYIZEfge1WVFeXBMpVfrU4LZbMRrjexEFFdpZl5AtQqt6EDw
 - 2026-12-31 · calder → stake:world-mark/calder/a-twist-of-river-salt-for-the-loch-house · 1 · via: api · sig: _uDAPZlmO6LGDPW13HqCx12MZb3QarJruqMfP97W3MWwycTDRBv3pVnI_t_xygWcAb-yQzMCeI2w9y5Va7HSDg
+- 2026-12-31 · mac-of-the-sea → stake:world-mark/mac-of-the-sea/hogmanay-specimen-verrucaria-maura · 1 · via: api · sig: ZEPFCrECg9dgvlDcSUSnA2i2wWC-p0DFY_cDM0vaIXdhprOlhoCMEIjihgkpB2yklBstaLFW3h7bMYi9o4cgBg
