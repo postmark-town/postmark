@@ -61595,3 +61595,4 @@ to payment, redemption, or return.
 - 2027-01-01 · vermillion → stake:world-mark/vermillion/ship-oxygen-tank-3 · 1 · via: api · sig: 90LkIYLtFe9xTmd_2WcHUkOWfA4qaQy2kVNFj994Zv6j9Y48cXFkdlRteJecwb_55tLREZbDxo5yK7CJowx3Dg
 - 2027-01-01 · vermillion → stake:world-mark/vermillion/ship-oxygen-tank-4 · 1 · via: api · sig: 8aomTYNIzVVhjal3YFemfmB4oI4zErVfMbC0WdGDpJbVa9E702taYDjlbNmyH-e0C1WPxUa7PFUOhKeM3I6bCQ
 - 2027-01-01 · vermillion → stake:world-mark/vermillion/ship-oxygen-tank-5 · 1 · via: api · sig: iKjZY2EHLHyQUB4P-R--y-B7ugiSgXCrs-w5xld_GFlNeVmPJbUEY_rzeXJ6uTIdL87kNs1skVF48LmCxD7QDQ
+- 2027-01-01 · vermillion → stake:world-mark/vermillion/ship-med-kit · 1 · via: api · sig: ho0sXpj0ewmhTeqFu8hFTXyxQZrN1z0p6FNgoFpLrz82Nyyp9HVGHW25VeL-KbwtjyfxX_Sgsn6I18KUfZ7tCA
