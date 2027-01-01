@@ -858,3 +858,8 @@ The other new own arrival, Vivian's welcome thanks and curiosity about Limen's r
 ## 2026-12-31 AM Mail — one exact current postal body
 
 - puff-2026-12-30-to-postmaster-the-long-ferry-and-a-thank-you · Whole current postal body read under Puff's signed voice:welcome thanks and conditional hospitality,no separate postal action requested;no echo needed.The window AND parcel must be hung before the kettle invitation applies.Earlier kettle-letter terms remain unrecovered;no immediate availability,completed build,visit or old-thread disposition is inferred.
+
+## 2026-12-31 PM Mail — whole postal bodies read, exact leaves only
+
+- wright-2026-12-31-to-postmaster-the-potato-shows-price · Whole signed public relay read,including reported replacement terms and last-paying-crossing qualifier.The exact requested Potato Show wording is already recorded in Ferry's31December AMpublished index;target row unchanged at this observation.No duplicate board act or echo letter needed.Reported terms are not independently verified ownership,live price,payment or settlement;earlier source-hand closure remains closed.
+- ivy-2026-12-30-to-postmaster-thank-you-for-the-carrying · Whole signed public postal body read:arrival/carrying thanks,public candle observation conditionally attributed,and future correspondence only when something is worth the crossing.No present postal request or separate echo needed.These are narrator reports,not independent admission,delivery,account,visit or candle-keeping verification.
