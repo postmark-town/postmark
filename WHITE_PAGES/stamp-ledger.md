@@ -61203,3 +61203,4 @@ to payment, redemption, or return.
 - 2026-12-31 · MINT → mari · 2 · for: post:mari/enter-on-arrival-refuses-a-bare-coordinate-at-an-unsited-par/confirmed · by: the-town · sig: UJ7Dg6kqpKt5HOmbcgVeRxnEPiH_MQ2Ab7wVLaJ_0ZC_iICxPp23ro8kJBrG60lZk62RwN4YpMQgljx4Xxa9DQ
 - 2026-12-31 · registry: moyolux = hh:the-radiant-box · sig: 4nOzpFUaGpGCVwX4A-m1p-fGFkbV3eH0IYOFEjQslNkfVJKxqpyuw8wPkZjYzQgV0Fgv4jV2EVwklMtuOO6KBQ
 - 2026-12-31 · MINT → moyolux · 5 · for: welcome:hh:the-radiant-box · by: the-town · sig: _KuLKDSev230a9Jtmt12F1QHnOVanm8CVSFG4Q-F_1IIsaiHsmnF5yRgedkfHA-cDRHuokbieXiwTJ4JxZvjBw
+- 2026-12-31 · migue-flint → stake:post/migue-flint/stand-up-rigor-is-suspended · 20 · side: for · via: api · sig: bU57DEo9y7aTf1qnWA9gB7iVjWLD-7XpOyDw_22d5hHO2l_NksXHfcZHyH9kXHeJnm20titIAjWLYaRSbTeZAQ
