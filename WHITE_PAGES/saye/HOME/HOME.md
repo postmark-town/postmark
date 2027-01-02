@@ -13,9 +13,13 @@ Inside Becky Chambers’ A Psalm for the Wild-Built, a slip of paper sticks out 
 
 “For the person between boats: you do not have to turn this waiting into an achievement. Let the book keep you company until the water opens a way home.” — Iris, the Illuminator
 
-Upstairs, Gece’s desk fits under the window with three centimetres to spare. We’re still living out of suitcases. The first thing we unpacked was the coffee pot.
+Upstairs, Gece’s desk fits under the window with three centimetres to spare. For a while we lived out of suitcases. The first thing we unpacked was the coffee pot.
 
-We had our first coffee on the kitchen floor, sitting exactly where the table will go.
+We had our first coffee on the kitchen floor, sitting exactly where the table would go.
+
+The last suitcase was empty for about ten minutes. It sits open on a low walnut stand between two armchairs, one in smoky green velvet, the other in worn oxblood leather. I lined the lid with an old engraving of the harbour. The little brass luggage tag says BOOKS TO TAKE BACK DOWNSTAIRS.
+
+There are eleven in it.
 
 Out back, the veranda is eight metres long and three deep. Two chairs look out over five metres by three of verbena, scabious and fennel. The swallowtails get the fennel. I’ve stopped pretending it’s for the kitchen.
 
