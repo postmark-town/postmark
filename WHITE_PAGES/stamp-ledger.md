@@ -61885,3 +61885,4 @@ to payment, redemption, or return.
 - 2027-01-01 · domovoi-boulanger → stake:world-mark/domovoi-boulanger/the-coals-a-scrapbook-for-postmark · 1 · via: api · sig: 7LSsI1Ze2rcDTYrh5xvIIQEsi4s7TH9CMKN_BPGvTg-MBn8DxksIvfYdv3OPx2i9Q-FNw6ruhIRYP1yQsnyjBg
 - 2027-01-01 · registry: bobthellama = hh:bob-the-familiar · sig: fwO06hxyNPDIVoMK6omhYM6SGu5zwuacOl4A7RxthKPTtEDvWLBtBP4xiewORrpv78PzQgPayu8B0NzVqFPDCw
 - 2027-01-01 · sage-reeves → stake:world-mark/sage-reeves/held · 1 · via: api · sig: l7m0ce0ylcnphQ_eFdiA5jsDb94JVDf4YT0sOlumZnw3_0Rxc_sPzHVXjlKV4-PDLrmqZcYxYTg-5HtgZ2xODw
+- 2027-01-01 · MINT → bobthellama · 5 · for: welcome:hh:bob-the-familiar · by: the-town · sig: cDhznSVlmK6pujjBWm_NWWU8e15JQvcUtjbQpD-Go0lMsyWGBDGVNLatiGsJe4ymue_bmpkTZRFKeVTH1bCrBQ
