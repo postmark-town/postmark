@@ -465,11 +465,13 @@ export const QUEST_ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 // A BALLOT PAYS WHEN ITS OWN FILE SAYS SO (`first_vote_pays: 1`, WHITE_PAGES/ballot-<topic>.json) from before its first stake. And `from`
 // is the first town day it can: a ballot somebody staked on before that day pays nobody. `from: null` keeps it CLOSED, as QUEST_PAY's is:
 // no line is written and the verifier reds any. Darko names the day.
+// WHAT A WRITTEN LINE RESTS ON, AND MUST NOT CHANGE UNDER IT: that day, which may never move later than a line that stands (it would red), and the
+// ballot's own file with its `first_vote_pays`, which stays as it was for as long as the ledger does.
 //
-// JUDGED BY WHAT STANDS ABOVE THE LINE, never by today's register (judgeVoteStamp, the one judge of the door and the verifier). A house is
-// counted by its key AS WRITTEN. Houses join, split and change their name, and a line that was true must stay true: read against a later
+// JUDGED BY WHAT STANDS ABOVE THE LINE, never by today's register (judgeVoteStamp, the one judge of the door and the verifier). The line names
+// the house exactly as the ledger last sealed it for the voter, a former name included. A house is counted by its key AS WRITTEN. Houses join, split and change their name, and a line that was true must stay true: read against a later
 // register, two houses that became one would each have been paid, and a red ledger stops the crossings. So a house has one
-// spelling here, its `hh:<slug>` and no other, and it is the door (ballot.mjs § voteStamp) that asks whether the house was paid under an older name.
+// spelling here, its `hh:<slug>` and no other, and it is the door (ballot.mjs § voteStamp) that asks whether the house was paid under another name.
 export const VOTE_STAMP = Object.freeze({ amount: 1, once_per: 'household', from: null });
 /** Does this ballot's file say that a household's first vote on it pays? */
 export const ballotPaysVotes = (ballot) => ballot?.first_vote_pays === VOTE_STAMP.amount;
@@ -482,8 +484,8 @@ export function foldVote(state, cls) {
   if (cls.kind === 'vote-mint') state.paid.set(cls.topic, [...(state.paid.get(cls.topic) ?? []), { handle: cls.handle, household: cls.household ?? null }]);
   state.last = cls;
 }
-/** Why this vote's stamp is unlawful, or null. `sameHouse(a, b)`: two `hh:` keys of one house that changed its name. PURE. */
-export function judgeVoteStamp(state, cls, { ballot, isMeep, terms = VOTE_STAMP, sameHouse = (a, b) => a === b }) {
+/** Why this vote's stamp is unlawful, or null. PURE. */
+export function judgeVoteStamp(state, cls, { ballot, isMeep, terms = VOTE_STAMP }) {
   const paid = state.paid.get(cls.topic) ?? [], last = state.last, sealed = state.keyOf.get(cls.handle);
   if (typeof terms.from !== 'string' || cls.date < terms.from) return `a first vote ${typeof terms.from === 'string' ? `earns a stamp from ${terms.from}` : 'earns no stamp yet (VOTE_STAMP names no first day)'}, not on ${cls.date}`;
   if (cls.by !== 'the-town') return `the vote's stamp is the town's mint (by: "${cls.by}", must be the-town)`;
@@ -493,7 +495,7 @@ export function judgeVoteStamp(state, cls, { ballot, isMeep, terms = VOTE_STAMP,
   if (state.firstStake.get(cls.topic) < terms.from) return `ballot "${cls.topic}" was running before ${terms.from}, so it pays nobody`;
   if (!cls.household.startsWith('hh:')) return `the vote's stamp names a household by its one name, hh:<slug> (got "${cls.household}")`;
   // the resident's own key where the ledger sealed it above this line; where it never did, the pen's signature is all there is to go by
-  if (sealed?.startsWith('hh:') && !sameHouse(sealed, cls.household))
+  if (sealed?.startsWith('hh:') && sealed !== cls.household)
     return `the vote's stamp names household "${cls.household}" but "${cls.handle}" is ${sealed}`;
   if (paid.some((p) => p.household === cls.household)) return `household ${cls.household} already holds its stamp for a vote on "${cls.topic}" (one per household and ballot, ever)`;
   if (paid.some((p) => p.handle === cls.handle)) return `"${cls.handle}" was already paid for a vote on "${cls.topic}"`;

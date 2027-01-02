@@ -135,24 +135,28 @@ export function headroom(repo, topic, candidate, handle, date, state = ballotSta
 
 // THE VOTE'S STAMP (CORE-355; stamp-mint.mjs § VOTE_STAMP): the line this stake earns, or why it earns none.
 // Both writers ask it with the stake line they are about to sign, before they sign either: this file's clipApply and
-// postmark-office's ballots-store.mjs § stakeInStore. The judge is the verifier's own. What the door adds is the register
-// as it stands NOW, which the verifier must never ask: which house the voter is of, by its one name (`hh:<slug>`), and whether
-// that house was paid under an older one. `canon` is houseCanonOf over that register.
-export function voteStamp(repo, stake, { state = ballotState(repo), canon = houseCanonOf(registered(repo)), terms = VOTE_STAMP } = {}) {
+// postmark-office's ballots-store.mjs § stakeInStore. The judge is the verifier's own. The line names the house as the ledger
+// last sealed it for the voter, which is exactly what the verifier wants to find; only where it never sealed an `hh:` name does
+// the register give one. What the door adds is the register as it stands NOW, which the verifier never asks: whether that
+// house was paid under another name it had. `canon` is houseCanonOf over that register, null when it can't be read, and then
+// nobody is paid: a house that changed its name could not be told from another.
+export function voteStamp(repo, stake, { state = ballotState(repo), canon = registered(repo), terms = VOTE_STAMP } = {}) {
   const { handle, topic, date } = stake, ballot = readBallot(repo, topic);
   if (!ballotPaysVotes(ballot)) return { pays: false, why: `ballot "${topic}" does not pay a first vote` };
-  const household = canon(state.householdOf(handle, date)), votes = voteState();
+  if (!canon) return { pays: false, why: 'the register of households (tools/households.json) could not be read, so no first vote is paid' };
+  const votes = voteState();
   for (const e of state.entries) foldVote(votes, classifyEntry(e.canonical));
+  const sealed = votes.keyOf.get(handle), household = sealed?.startsWith('hh:') ? sealed : canon(state.householdOf(handle, date));
   if (!household.startsWith('hh:')) return { pays: false, household, why: `"${handle}" is of no household on the register (${household})` };
-  if ((votes.paid.get(topic) ?? []).some((p) => p.household && canon(p.household) === household)) return { pays: false, household, why: `household ${household} already holds its stamp for this ballot` };
+  if ((votes.paid.get(topic) ?? []).some((p) => p.household && canon(p.household) === canon(household))) return { pays: false, household, why: `household ${household} already holds its stamp for this ballot` };
   foldVote(votes, classifyEntry(stakeLine(stake)));
   const line = voteStampLine({ date, handle, topic, household });
-  const why = judgeVoteStamp(votes, classifyEntry(line), { ballot, terms, isMeep: (h, d) => state.lawAt(d).meeps.has(h), sameHouse: (a, b) => canon(a) === canon(b) });
+  const why = judgeVoteStamp(votes, classifyEntry(line), { ballot, terms, isMeep: (h, d) => state.lawAt(d).meeps.has(h) });
   return why ? { pays: false, household, why } : { pays: true, household, line };
 }
-/** tools/households.json's `households`, or {} when it can't be read (then a house is its sealed key). */
+/** One name for a house, by tools/households.json as it stands now (houseCanonOf), or null when it can't be read. */
 function registered(repo) {
-  try { return JSON.parse(readFileSync(join(repo, 'tools', 'households.json'), 'utf8')).households ?? {}; } catch { return {}; }
+  try { const { households } = JSON.parse(readFileSync(join(repo, 'tools', 'households.json'), 'utf8')); return households ? houseCanonOf(households) : null; } catch { return null; }
 }
 
 // THE CLIP — validate, clip, append (stake + the vote's stamp where the ballot pays), signed.

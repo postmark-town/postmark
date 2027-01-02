@@ -13,7 +13,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
-import { existsSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, renameSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
@@ -134,6 +134,12 @@ test('2 · one name for a house: its account\'s key is written as hh:, and a hou
   write(repo, `- ${AT} · registry: lark = hh:reed-and-rush`);
   assert.deepEqual([vote(repo, 'lark').vote_minted, vote(repo, 'wren', { candidate: 'no' }).vote_minted], [false, false]);
   green(repo);
+  // a register that can't be read pays nobody: two names of one house could not be told from two houses
+  for (const broken of ['{', '{}', null]) {
+    if (broken === null) renameSync(join(repo, 'tools', 'households.json'), join(repo, 'tools', 'households.away')); else writeFileSync(join(repo, 'tools', 'households.json'), broken);
+    const none = voteStamp(repo, { date: AT, handle: 'finch', topic: 'the-bell', candidate: 'yes', n: 1, via: 'api' }, { terms: TERMS });
+    assert.deepEqual([none.pays, /could not be read/.test(none.why)], [false, true], String(broken));
+  }
   register(repo, {});
   const stray = voteStamp(repo, { date: AT, handle: 'finch', topic: 'the-bell', candidate: 'yes', n: 1, via: 'api' }, { terms: TERMS });
   assert.deepEqual([stray.pays, /of no household on the register/.test(stray.why)], [false, true]);
@@ -144,7 +150,8 @@ test('2 · one name for a house: its account\'s key is written as hh:, and a hou
 test('3 · it reds every line that isn\'t lawful, each for its own reason', () => over((town) => {
   for (const [what, why, ...add] of [
     ['no vote above it', /does not stand directly under that vote/, V('wren', 'hh:reed')],
-    ['something between the vote and its stamp', /directly under/, S('wren'), S('finch'), V('wren', 'hh:reed')],
+    ['another vote between the vote and its stamp', /directly under/, S('wren'), S('finch'), V('wren', 'hh:reed')],
+    ['a register line between them', /directly under/, S('wren'), `- ${AT} · registry: moss = hh:fern`, V('wren', 'hh:reed')],
     ['another\'s vote above it', /directly under/, S('finch'), V('wren', 'hh:reed')],
     ['the vote of another day', /directly under/, S('wren', { date: '2026-08-01' }), V('wren', 'hh:reed')],
     ['a second for the house', /household hh:reed already holds its stamp/, S('wren'), V('wren', 'hh:reed'), S('lark'), V('lark', 'hh:reed')],
@@ -156,7 +163,8 @@ test('3 · it reds every line that isn\'t lawful, each for its own reason', () =
     ['two stamps', /REPLAY DIVERGES — unrecognized grammar/, S('wren'), V('wren', 'hh:reed', { n: 2 })],
     ['before the first day', /earns a stamp from 2026-08-01/, S('wren', { date: '2026-07-31' }), V('wren', 'hh:reed', { date: '2026-07-31' })],
     ['July 2026\'s form under today\'s law', /it ended with stamps-v2/, S('wren'), voteMintLine({ date: AT, handle: 'wren', topic: 'the-bell' })],
-  ]) { const repo = town(); write(repo, ...add); try { red(repo, why); } catch (e) { e.message = `${what}: ${e.message}`; throw e; } }
+    ['its house by the name it has today, where the ledger sealed the former one', /names household "hh:willow" but "wren" is hh:reed/, `- ${AT} · registry: wren = hh:reed`, S('wren'), V('wren', 'hh:willow')],
+  ]) { const repo = town(); if (/former/.test(what)) register(repo, { ...HOUSES, reed: undefined, willow: { ...HOUSES.reed, formerly: ['reed'] } }); write(repo, ...add); try { red(repo, why); } catch (e) { e.message = `${what}: ${e.message}`; throw e; } }
   const quiet = town({ 'the-bell': {} }); write(quiet, S('wren'), V('wren', 'hh:reed')); red(quiet, /does not pay a first vote/);
   const running = town(); write(running, S('finch', { date: '2026-07-30' }), S('wren'), V('wren', 'hh:reed')); red(running, /was running before 2026-08-01, so it pays nobody/);
   assert.equal(vote(running, 'moss').vote_minted, false, 'and the door says the same');
@@ -170,6 +178,17 @@ test('3 · what was lawful stays green whatever the register says later: two pai
   register(repo, {}); green(repo);
   // and the same town day: a register line sealed AFTER the stamp says nothing about it
   const day = town(); vote(day, 'wren'); write(day, `- ${AT} · registry: wren = hh:dune`); green(day);
+}));
+
+test('3 · a voter sealed under their house\'s former name: the line says that name, and stays green when somebody else takes it and leaves it again', () => over((town) => {
+  const repo = town(), willow = { ...HOUSES.reed, formerly: ['reed'] };
+  write(repo, `- ${AT} · registry: wren = hh:reed`, `- ${AT} · registry: lark = hh:willow`);
+  register(repo, { ...HOUSES, reed: undefined, willow });
+  assert.equal(vote(repo, 'wren').vote_household, 'hh:reed', 'as the ledger sealed it');
+  assert.equal(vote(repo, 'lark').vote_minted, false, 'one house under two names, paid once');
+  green(repo);
+  for (const more of [{ reed: HOUSES.fern }, { rush: { ...HOUSES.fern, formerly: ['reed'] } }, { willow: HOUSES.reed }]) { register(repo, { dune: HOUSES.dune, willow, ...more }); green(repo); }
+  renameSync(join(repo, 'tools', 'households.json'), join(repo, 'tools', 'households.away')); green(repo);
 }));
 
 // ── 4 · closed until a day is named; no past vote earns anything ────────────

@@ -1000,8 +1000,7 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
 
       if (cls.kind === 'vote-mint' && cls.household) {
         if (!ballots.has(cls.topic)) ballots.set(cls.topic, ballotFile(repo, cls.topic));
-        // of today's register only a house's former names are read: a name is added there and never taken away
-        const wrong = judgeVoteStamp(votes, cls, { ballot: ballots.get(cls.topic), isMeep, terms: voteTerms, sameHouse: (a, b) => canonHouse(a) === canonHouse(b) });
+        const wrong = judgeVoteStamp(votes, cls, { ballot: ballots.get(cls.topic), isMeep, terms: voteTerms });   // never today's register
         if (wrong) { problems.push(`line ${lineNo}: LAWFUL fails — ${wrong}`); break; }
       } else if (cls.kind === 'vote-mint') {
         if (!['stamps-v1', 'stamps-v2'].includes(lawAt(cls.date).rules)) {
