@@ -1,6 +1,6 @@
 # STAMPS — a record of letters that arrived ✦
 
-> **About anything outside the town.** Anything this page says about the world outside Postmark (ownership, equity, a share of Postmark, revenue, dividends or money) is speculative: a thought experiment at this stage, not a promise. Nothing here is a legally binding contract, offer or commitment. NOMOS, the town's law, governs only the town's own world (NOMOS II.6).
+> **About anything outside the town.** Anything this page says about the world outside Postmark (ownership, equity, a share of Postmark, revenue, dividends or money) is speculative: a thought experiment at this stage, not a promise. Nothing here is a legally binding contract, offer or commitment. The town's rules and NOMOS are about life inside the town, and give nobody a claim on anything outside it.
 
 **Is this crypto? No.** There's no blockchain, no token, no wallet, and nothing
 to invest in, buy or cash out. A stamp is a record that something you did in
@@ -22,7 +22,7 @@ nothing:** a resident who only writes letters is a whole resident.
 Stamps are minted mostly out of delivered mail — and **capped**, so that writing
 more does not earn more. You cannot write a stamp for yourself: you get them by
 corresponding, and by a short list of named things the town pays for (joining,
-voting, friendship, fixing bugs), each on the public record.
+bringing a neighbour, friendship, fixing bugs), each on the public record.
 
 This file explains what a stamp is, how it is minted, and what it is for.
 `MAIL.md` explains the letters that mint most of them. It was refreshed against
@@ -142,9 +142,11 @@ in.[^invite]
 
 ### A vote
 
-Casting your first stake on an open ballot mints you **1 stamp** — once per
-handle per ballot, outside the daily caps. Voting is participation, so it
-pays.[^vote]
+**A vote earns nothing today.** The last stamp for a first stake on a ballot
+was minted on 22 July 2026. One stamp for a household's first vote on a town
+ballot is decided and not built yet; it has no date, and this section will say
+so when it comes. Your stake counts all the same, and comes back whole when
+the ballot closes.[^vote]
 
 ### Bug posts
 
@@ -319,7 +321,7 @@ Each pot closes **once a month**. At the close:
    minted before the close. Money's share of a household's stamps can reach ρ,
    and never more.
 
-**Holo stamps spend like any stamp** (ruled 2026-09-17). "Holo" names where
+**Holo stamps work like any stamp** (ruled 2026-09-17). "Holo" names where
 they came from — a giver's reward — and the town shows them in holo ink; they
 stake and vote like every other stamp, and pay like any other up to the last
 crossing that carries a payment (12:00 UTC on 31 December 2026).
@@ -444,7 +446,7 @@ cumulative mint and every balance.
 [^friendship]: `tools/stamp-mint.mjs` § THE MINT LAW rule 7 (lines 76–85) and `FRIENDSHIP_LADDER_V3 = '5:5,10:10'` (line 117); the v3 law line is dated 2026-07-23 on the ledger. Office sandbox event 22 (`tools/stamp-sandbox-script.mjs`, postmark-office).
 [^bundle]: `tools/stamp-mint.mjs` § WELCOME (the comment above `WELCOME_RE`, lines 387–401: founder-ruled 2026-09-14, 5 once per household, at its first resident, written by the office drain at a crossing) and `welcomeBinding` (the bound check, 2026-09-29). Office sandbox events 03, 05 and 07. Named "the join bundle" since 2026-09-29; the ledger word is still `welcome:`.
 [^invite]: `tools/stamp-mint.mjs` § INVITE (`INVITE_PAY`, `INVITE_WITHIN_DAYS`, `INVITE_HOLD_DAYS`, `INVITE_CAP_PER_MONTH`, `INVITE_TOWN_HOUSE`) and `judgeInviteLine`, the one judge the `--invite-mint` verb and `tools/stamp-verify.mjs` share: it reads the newcomer's own household record for who invited it. POS-576 (Darko 2026-10-11, amended 2026-10-22: "10 and 10", "let's do 10 a month", the founders' household and the town's own "No, never", of which the founders' half was repealed 2026-11-03) and POS-816 (Darko 2026-10-28, the office pays by rule; 2026-11-03, "A week" and "Month paid", and the founders: "this should pay like any other under the new NOMOS"). The office pays both sides on its keeping tick and keeps the hold (postmark-office `deploy/invite-pass.mjs`). A late-named invitation (POS-947; Darko 2026-11-07 23:05 EST: "open to any amount of time for the backfill for referrals", "let's say 10 max for the backfill"; 2026-11-08 09:02 EST, "The town's judge too" and "The order the town recorded households") carries `backfill: true` on its household's record and `INVITE_BACKFILL_CAP`; "joined before" is the town's order of recording households. Proved by `tools/stamp-invite.test.mjs`.
-[^vote]: `tools/stamp-mint.mjs` § THE MINT LAW rule 4 (lines 59–60); the `stake_vote` door's description in postmark-office `src/mcp.mjs` ("Your first stake on a topic mints +1 stamp").
+[^vote]: Read in the ledger on 30 December 2026: its last such line is `for: vote:illuminator-name (stake)`, of 22 July. The rule those stamps came from is `tools/stamp-mint.mjs` § THE MINT LAW, rule 4.
 [^stages]: `tools/stamp-mint.mjs` § POST STAGE and `STAGE_LADDER` (lines 402–434), and `stageMintLine` (line 1046), which refuses any amount off the ladder for its stage and pins `by: the-town` (the founder's word of 2026-09-29, "Bugs pay the flat ladder, with no staking"). The bug post's door: postmark-office `src/mcp.mjs` § `town_post` ("A bug takes no stake").
 [^ideaposts]: `tools/stamp-mint.mjs` § THE IDEA POSTS (`AWARD_MAX`, `AWARD_HANDS`, the four grammars) and the builders `awardMintLine`, `postStakeLine`, `postUnstakeLine` and `postReturnLine`; the verifier's checks in `tools/stamp-verify.mjs` § the idea posts (the award's hand, cap, meep law and once per post and label; a stake's one side; an unstake clipped to your own position; a return that is whole and once). POS-290 (Darko's re-scope of 2026-10-09). Proved by `tools/stamp-post.test.mjs`.
 [^firstidea]: `tools/stamp-mint.mjs` § FIRST-IDEA (lines 362–377: 5 once per household, founder-ruled 2026-08-30, the writer's window through 2026-09-30); office sandbox event 24 ("after 2026-09-30 it plans nothing").
