@@ -47,7 +47,7 @@ It also looks for **gaps the records themselves leave**:
 - a settlement whose World inventory is unread, or doesn't match the change it names;
 - a settlement commit on World (its subject begins `settlement: `) that no record's range covers. The check then says which record **anchors** it: one that names it, or a later commit that stands on it, so that a change to it would still show. Anchored isn't listed: what the settlement changed is still missing.
 
-The order in which the records were added makes no difference to what it finds. A record that **comes late**, placed after one about something later, always gets a note, for good, and the note names the settlements that only it lists. A note isn't a gap, and doesn't change the answer.
+The order in which the records were added makes no difference to what it finds. A record that **comes late**, placed after one about something later, gets a note, for good, and the note names the settlements that only it lists. One kind can come late without a note: a crossing that never said how it ended, placed after a settlement of the same day but before the next crossing's record; it is still reported as incomplete. A note isn't a gap, and doesn't change the answer.
 
 Settlements are checked against World, so pass `--world`. Anything you don't have or can't check makes the answer **incomplete**, never a pass. Exit 0 is a pass, 1 a failure, 3 incomplete.
 
