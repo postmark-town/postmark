@@ -29,7 +29,7 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   parseStampLedger, parseLaws, classifyEntry, foldBalances,
-  householdKeys, appendSigned, stakeLine, voteMintLine, returnLine,
+  householdKeys, appendSigned, stakeLine, voteMintLine, returnLine, residentOf,
 } from './stamp-mint.mjs';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
@@ -61,8 +61,13 @@ export function ballotState(repo) {
   const stakes = [];            // every stake line, classified
   const voteMinted = new Set(); // `${handle}|${topic}`
   const mailStaked = new Set(); // letter ids already carried into the ledger
+  // CORE-404: a stake is its resident's under the name they go by now, so a close returns it there, and a vote-mint already
+  // had under the old name is had
+  const who = residentOf(entries);
   for (const e of entries) {
     const c = classifyEntry(e.canonical);
+    // `named`: the name the line was written under, for the household it was judged in on its day (a rename keeps the house)
+    if (c.handle) { c.named = c.handle; c.handle = who(c.handle); }
     if (c.kind === 'stake') {
       stakes.push(c);
       if (c.via.startsWith('mail:')) mailStaked.add(c.via.slice(5));
@@ -102,7 +107,7 @@ export function tally(repo, topic, state = ballotState(repo)) {
   for (const s of state.stakes) {
     if (s.topic !== topic) continue;
     perCandidate.set(s.candidate, (perCandidate.get(s.candidate) ?? 0) + s.n);
-    const hkey = state.householdOf(s.handle, s.date);
+    const hkey = state.householdOf(s.named ?? s.handle, s.date);
     const k = `${s.candidate}|${hkey}`;
     const row = perHousehold.get(k) ?? { household: hkey, candidate: s.candidate, applied: 0, handles: {} };
     row.applied += s.n;
@@ -127,7 +132,7 @@ export function headroom(repo, topic, candidate, handle, date, state = ballotSta
   const hkey = state.householdOf(handle, date);
   let staked = 0;
   for (const s of state.stakes)
-    if (s.topic === topic && s.candidate === candidate && state.householdOf(s.handle, s.date) === hkey)
+    if (s.topic === topic && s.candidate === candidate && state.householdOf(s.named ?? s.handle, s.date) === hkey)
       staked += s.n;
   return Math.max(0, cap - staked);
 }

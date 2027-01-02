@@ -64,6 +64,7 @@ import {
   PARCEL_PRICE, PARCEL_SETTLED_BY_DAY, PARCEL_ROOM_FROM,
   houseCanonOf, invitationOf, inviteState, judgeInviteLine, foldInviteLine,
   liveResidentRefusal, registryPins,
+  registryAt, renameEvidenceRefusal,
 } from './stamp-mint.mjs';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
@@ -219,7 +220,7 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
 
   // 3. replay from the witnessed mail, under the recorded law spans
   const recorded = entries.map((e) => e.canonical);
-  const { laws, revisions } = parseLaws(entries);
+  const { laws, revisions, renames } = parseLaws(entries);
   const deliveries = parseDeliveries(repo);
   const genesisDate = deliveries[0]?.date ?? '2026-06-12';
   if (recorded[0] !== rulesLine(genesisDate))
@@ -228,8 +229,9 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
   // the full derived subsequence: correspondence mints + the stamps-v3 friendship
   // milestone mints, in ledger order. Friendship mints ride the replay exactly
   // like correspondence mints, so a forged one turns REPLAY red.
-  const corrMints = deriveMints(deliveries, households, { laws, revisions });
-  const friendMints = deriveFriendshipMints(deliveries, households, { laws, revisions });
+  // CORE-404: after each rename's mail frontier the letters count its two names as one resident (§ the rename, below)
+  const corrMints = deriveMints(deliveries, households, { laws, revisions, renames });
+  const friendMints = deriveFriendshipMints(deliveries, households, { laws, revisions, renames });
   const mints = combineDerived(deliveries, corrMints, friendMints);
   const walk = walkLedger(recorded.slice(1), mints, 1);
   for (const p of walk.problems) problems.push(p);
@@ -332,6 +334,72 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
     const isMeep = meepChecker(laws);
     const seenSettlements = new Set();   // pays-delivery ids the ledger has settled
 
+    // ── THE RENAME (CORE-404; Darko, 2026-12-29: "they follow the resident") ──
+    // Before a rename line, every line is judged by the names it carries, exactly as before (history replays as it was, the
+    // extra stamp of August included). AT the line, everything this fold keeps for the old name moves to the new one: the
+    // running balance, every open position, the stakes a vote-mint stands on, the stage lines a correction answers to. AFTER
+    // it, the old name never acts again: a line naming it is refused (a void keeps its letter's own words, and moves nothing).
+    const retired = new Map();           // old name -> { to, lineNo }
+    const deliveryAt = new Map(deliveries.map((d, k) => [d.id, k]));
+    // how many derived lines the mail owes through delivery k, by the same derivation the replay checked
+    const derivedThrough = (k) => mints.filter((m) => (deliveryAt.get(m.cause) ?? Infinity) <= k).length;
+    let derivedSeen = 0;                 // mint and friendship lines recorded before the current line
+    const rekey = (map, from, to, merge) => {
+      for (const [k, v] of [...map]) {
+        const parts = k.split('|');
+        const at = parts.indexOf(from);
+        if (at === -1) continue;
+        parts[at] = to;
+        const nk = parts.join('|');
+        map.delete(k);
+        map.set(nk, map.has(nk) ? merge(map.get(nk), v) : v);
+      }
+    };
+    const rekeySet = (set, from, to) => {
+      for (const k of [...set]) {
+        const parts = k.split('|');
+        const at = parts.indexOf(from);
+        if (at === -1) continue;
+        parts[at] = to;
+        set.delete(k); set.add(parts.join('|'));
+      }
+    };
+    const renameRefusal = (cls, i) => {
+      if (cls.from === cls.to) return 'the two names are the same';
+      if (retired.has(cls.from)) return `"${cls.from}" was already renamed to "${retired.get(cls.from).to}" on line ${retired.get(cls.from).lineNo} (one rename of a name, ever)`;
+      if (retired.has(cls.to)) return `"${cls.to}" is a retired name (renamed on line ${retired.get(cls.to).lineNo}): an old name stays taken, a rename back included`;
+      if (isMeep(cls.from, cls.date) || isMeep(cls.to, cls.date)) return 'a meep holds no stamps, so it has none to carry';
+      const house = canonHouse(cls.household);
+      if (canonHouse(hh(cls.from, cls.date)) !== house) return `"${cls.from}" is ${hh(cls.from, cls.date)} at ${cls.date}, not ${cls.household}`;
+      if (canonHouse(hh(cls.to, cls.date)) !== house) return `"${cls.to}" is ${hh(cls.to, cls.date)} at ${cls.date}, not ${cls.household} (another household's name)`;
+      const k = deliveryAt.get(cls.afterMail);
+      if (k == null) return `after-mail "${cls.afterMail}" is no delivered letter`;
+      if (deliveries[k].date > cls.date) return `after-mail "${cls.afterMail}" was delivered ${deliveries[k].date}, after the rename's own day`;
+      const owed = derivedThrough(k);
+      if (derivedSeen !== owed)
+        return `after-mail "${cls.afterMail}" is not where the ledger's mints stand: the mail owes ${owed} mint line(s) through it and ${derivedSeen} are recorded before this line (a rename is appended right after its frontier's mints, and no later ones)`;
+      for (const [pk, v] of postPosition) {
+        const [post, h] = pk.split('|');
+        const mine = h === cls.from && postPosition.get(`${post}|${cls.to}`);
+        if (mine && mine.n > 0 && v.n > 0 && mine.side !== v.side) return `both names hold a position on post ${post} on different sides (a position has one side)`;
+      }
+      const ev = registryAt(repo, cls.registryAt);
+      if (!ev) { notes.push(`line ${i + 1}: rename ${cls.from} = ${cls.to} — identity evidence UNCHECKED, registry-at ${cls.registryAt.slice(0, 12)} cannot be read in this checkout`); return null; }
+      return renameEvidenceRefusal(ev, cls, canonHouse);
+    };
+    const moveRenamed = (from, to) => {
+      const sum = (a, b) => a + b;
+      if (running.has(from)) { running.set(to, (running.get(to) ?? 0) + running.get(from)); running.delete(from); }
+      rekey(markPosition, from, to, sum);
+      rekey(potPosition, from, to, sum);
+      rekey(postPosition, from, to, (a, b) => ({ ...a, n: a.n + b.n }));
+      rekeySet(postReturned, from, to);
+      rekeySet(hasStake, from, to);
+      rekeySet(voteMinted, from, to);
+      for (const v of stageLineOf.values()) if (v.handle === from) v.handle = to;
+      for (const v of stageLineBySig.values()) if (v.handle === from) v.handle = to;
+    };
+
     // ── the funding seam's state (keeping pots) ──────────────────────────────
     const potPosition = new Map();       // `${pot}|${handle}` -> open keeping escrow
     const potReceipts = new Map();       // ref -> the receipt row (mint-at-entry: one ref, ever)
@@ -391,6 +459,20 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
       const c = entries[i].canonical;
       const cls = classifyEntry(c);
       const lineNo = i + 1;
+
+      // CORE-404: a retired name never acts again (§ THE RENAME); a void keeps its letter's own words, and a correction names
+      // the receipt's hand as it was written, so only its new hand is held to this
+      if (retired.size && cls.kind !== 'rename' && cls.kind !== 'void') {
+        const named = (cls.kind === 'pot-correction' ? [cls.to] : [cls.handle, cls.from, cls.to, cls.friendWith]).find((h) => h && retired.has(h));
+        if (named) { problems.push(`line ${lineNo}: LAWFUL fails — "${named}" was renamed to "${retired.get(named).to}" on line ${retired.get(named).lineNo}; a retired name never acts again`); break; }
+      }
+      if (cls.kind === 'rename') {
+        const why = renameRefusal(cls, i);
+        if (why) { problems.push(`line ${lineNo}: LAWFUL fails — rename ${cls.from} = ${cls.to}: ${why}`); break; }
+        moveRenamed(cls.from, cls.to);
+        retired.set(cls.from, { to: cls.to, lineNo });
+      }
+      if (cls.kind === 'mint' || cls.kind === 'friendship') derivedSeen++;
 
       if (cls.kind === 'stake') {
         if (lawAt(cls.date).meeps.has(cls.handle)) {

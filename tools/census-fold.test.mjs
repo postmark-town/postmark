@@ -165,6 +165,9 @@ const CORPUS = [
     { kind: 'friendship', date: D, handle: 'alice', n: 5, friendWith: 'bob', cause: 'l7' }],
   ['transfer', mint.transferLine({ date: D, from: 'alice', to: 'bob', n: 3, id: 'l8' }),
     { kind: 'transfer', date: D, from: 'alice', to: 'bob', n: 3, id: 'l8' }],
+  // CORE-404: the office's zero-mint assertion that two names are one resident
+  ['rename', mint.renameLine({ date: D, from: 'alice', to: 'alicia', household: 'hh:the-alices', afterMail: 'l9', registryAt: 'a'.repeat(40) }),
+    { kind: 'rename', date: D, from: 'alice', to: 'alicia', household: 'hh:the-alices', afterMail: 'l9', registryAt: 'a'.repeat(40) }],
   ['a line in no grammar', `- ${D} · nonsense · alice`, { kind: 'unknown' }],
 ];
 

@@ -310,8 +310,51 @@ const KEEPING_MINT_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · minted �
 // counted and re-counted at every later close.
 export const HOLO_MINT_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · holo · (\S+) · (\d+) · pot:(${POT_ID_CLASS}) · epoch:(${EPOCH_CLASS}) · ref: (\S+)$`);
 
+// ── a renamed resident (CORE-404; Darko, 2026-12-29: "they follow the resident") ──
+// The office's signed assertion that two names are one resident: nothing mints, nothing moves between households. Everything the
+// old name held, staked, minted or earned towards is the new name's from this line on, and the old name never acts again:
+//   - <date> · rename: <old> = <new> · household: <hh:key> · after-mail: <delivery id> · registry-at: <town commit>
+// `household` is the resident's canonical house, unchanged by the rename; `after-mail` is the last delivery the old rules paid, so
+// the letters after it count the two names as one; `registry-at` is the town revision whose registry carried the old name, the
+// identity evidence. stamp-verify holds each to its rule (§ the rename in its lawful fold).
+const RENAME_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · rename: (\S+) = (\S+) · household: (${HOUSEHOLD_KEY}) · after-mail: (\S+) · registry-at: ([0-9a-f]{40})$`);
+
+/**
+ * The rename lines, in ledger order: `[{ date, from, to, household, afterMail, registryAt, index }]`. PURE. Private to this file
+ * (the census's surface stays the seven names it reads): stamp-mint.mjs keeps the engine's own public copy of this resolver, and
+ * tools/stamp-rename.test.mjs holds the two to the same answer.
+ */
+function renamesOf(entries) {
+  const out = [];
+  entries.forEach((e, index) => {
+    const c = classifyEntry(e.canonical);
+    if (c.kind === 'rename') out.push({ ...c, index });
+  });
+  return out;
+}
+
+/**
+ * The resident a name belongs to now: each rename's old name resolves through the chain to the newest name (a → b → c is c). A
+ * name never renamed is itself. Every fold that keys a holding by name asks this, so a stake under the old name and its return
+ * under the new one are one position, and a balance is the resident's across both spellings. PURE; a cycle (which the verifier
+ * refuses) stops at the first repeat.
+ */
+function residentOf(entries) {
+  const next = new Map();
+  for (const r of renamesOf(entries)) if (!next.has(r.from)) next.set(r.from, r.to);
+  if (!next.size) return (h) => h;
+  return (h) => {
+    let cur = h;
+    const seen = new Set([cur]);
+    while (next.has(cur) && !seen.has(next.get(cur))) { cur = next.get(cur); seen.add(cur); }
+    return cur;
+  };
+}
+
 export function classifyEntry(canonical) {
   let m;
+  if ((m = RENAME_RE.exec(canonical)))
+    return { kind: 'rename', date: m[1], from: m[2], to: m[3], household: m[4], afterMail: m[5], registryAt: m[6] };
   if ((m = RULES_RE.exec(canonical)))
     return { kind: 'rules', date: m[1], rules: m[2], meeps: m[3] ? m[3].split(',') : [], friendship: m[4] ? parseLadder(m[4]) : null };
   if ((m = REGISTRY_RE.exec(canonical)))
@@ -421,10 +464,12 @@ export function parseStampLedger(text) {
 // foldMintCount, all sources, which is what the doors and the tenses ask.
 export function foldPrimaryMint(entries) {
   const mc = new Map(); // handle -> cumulative primary mint
+  // CORE-404: what a resident ever minted is theirs under every name; a renamed name's mint is its current name's
+  const who = residentOf(entries);
   for (const e of entries) {
     const m = /^- \d{4}-\d{2}-\d{2} · (\S+) → (\S+) · (\d+) · /.exec(e.canonical);
     if (!m) continue; // markers
-    if (m[1] === 'MINT') mc.set(m[2], (mc.get(m[2]) ?? 0) + Number(m[3]));
+    if (m[1] === 'MINT') { const h = who(m[2]); mc.set(h, (mc.get(h) ?? 0) + Number(m[3])); }
   }
   return mc;
 }

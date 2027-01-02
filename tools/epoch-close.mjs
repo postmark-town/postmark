@@ -105,11 +105,12 @@ function loadLedger(repo) {
 // the causally-prior assumption), forward-dated against the ledger.
 function requireSettledTail(repo, entries, date) {
   if (entries.length === 0) die('ledger not yet founded — nothing to append onto');
-  const { laws, revisions } = parseLaws(entries);
+  const { laws, revisions, renames } = parseLaws(entries);
   const deliveries = parseDeliveries(repo);
   const households = householdKeys(repo);
-  const corr = deriveMints(deliveries, households, { laws, revisions });
-  const friend = deriveFriendshipMints(deliveries, households, { laws, revisions });
+  // CORE-404: the same derivation the verifier replays, renames included
+  const corr = deriveMints(deliveries, households, { laws, revisions, renames });
+  const friend = deriveFriendshipMints(deliveries, households, { laws, revisions, renames });
   const mints = combineDerived(deliveries, corr, friend);
   const { problems, owed } = walkLedger(entries.map((e) => e.canonical).slice(1), mints, 1);
   if (problems.length) die(`recorded ledger diverges from derivation — run stamp-verify.mjs; nothing appended\n${problems[0]}`);

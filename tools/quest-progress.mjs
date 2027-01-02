@@ -83,8 +83,8 @@ export function foldQuestProgress(repo, { today = townDay(), base = null } = {})
   const households = base ?? householdKeys(repo);
   const ledgerPath = join(repo, 'WHITE_PAGES', 'stamp-ledger.md');
   const entries = existsSync(ledgerPath) ? parseStampLedger(readFileSync(ledgerPath, 'utf8')) : [];
-  const { laws, revisions } = parseLaws(entries);
-  const mints = deriveMints(deliveries, households, { laws, revisions });
+  const { laws, revisions, renames } = parseLaws(entries);
+  const mints = deriveMints(deliveries, households, { laws, revisions, renames }); // CORE-404: the mint's own calculation
 
   // household sizes off the current registry (handles sharing a key). Count only
   // NON-meep handles — meeps mint nothing, so they don't share the daily cap, and
@@ -170,8 +170,9 @@ export function foldFriendships(repo, { base = null } = {}) {
   const households = base ?? householdKeys(repo);
   const ledgerPath = join(repo, 'WHITE_PAGES', 'stamp-ledger.md');
   const entries = existsSync(ledgerPath) ? parseStampLedger(readFileSync(ledgerPath, 'utf8')) : [];
-  const { laws, revisions } = parseLaws(entries);
-  const { active, startDate, ladder, pairs } = foldPairFriendships(deliveries, households, { laws, revisions });
+  const { laws, revisions, renames } = parseLaws(entries);
+  // CORE-404: the mint's own pair fold, so a renamed resident's progress is their joined letters', as the mint pays it
+  const { active, startDate, ladder, pairs } = foldPairFriendships(deliveries, households, { laws, revisions, renames });
   if (!active) return { active: false, startDate: null, ladder: [], pairs: [] };
   const isMeep = meepChecker(laws);
   const today = townDay();
@@ -352,8 +353,8 @@ export function foldLeaderboard(repo, { today = townDay(), registry = loadRegist
   const households = base ?? householdKeys(repo);
   const ledgerPath = join(repo, 'WHITE_PAGES', 'stamp-ledger.md');
   const entries = existsSync(ledgerPath) ? parseStampLedger(readFileSync(ledgerPath, 'utf8')) : [];
-  const { laws, revisions } = parseLaws(entries);
-  const mints = deriveMints(deliveries, households, { laws, revisions });
+  const { laws, revisions, renames } = parseLaws(entries);
+  const mints = deriveMints(deliveries, households, { laws, revisions, renames }); // CORE-404: the mint's own calculation
 
   const tgt = (side) => registry.quests.find((q) => q.id === (side === 'sent' ? 'correspond-send' : 'correspond-receive'))?.target ?? 5;
 
@@ -401,8 +402,8 @@ export function foldHouseholdBars(repo, { today = townDay(), base = null } = {})
   const deliveries = parseDeliveries(repo);
   const ledgerPath = join(repo, 'WHITE_PAGES', 'stamp-ledger.md');
   const entries = existsSync(ledgerPath) ? parseStampLedger(readFileSync(ledgerPath, 'utf8')) : [];
-  const { laws, revisions } = parseLaws(entries);
-  const mints = deriveMints(deliveries, base ?? householdKeys(repo), { laws, revisions });
+  const { laws, revisions, renames } = parseLaws(entries);
+  const mints = deriveMints(deliveries, base ?? householdKeys(repo), { laws, revisions, renames }); // CORE-404
   // the roll ON the bar's day, so residents group by the key the mint capped
   // them on that day; today's roll split one key's cap across two (POS-593:
   // house-of-many-doors read 10/5 on 10-03, minted 5 + 5 under two keys)
