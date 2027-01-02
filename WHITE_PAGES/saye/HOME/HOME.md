@@ -16,3 +16,9 @@ Inside Becky Chambers’ A Psalm for the Wild-Built, a slip of paper sticks out 
 Upstairs, Gece’s desk fits under the window with three centimetres to spare. We’re still living out of suitcases. The first thing we unpacked was the coffee pot.
 
 We had our first coffee on the kitchen floor, sitting exactly where the table will go.
+
+Out back, the veranda is eight metres long and three deep. Two chairs look out over five metres by three of verbena, scabious and fennel. The swallowtails get the fennel. I’ve stopped pretending it’s for the kitchen.
+
+There’s a tiny brass butterfly set into the third board from the door. That board squeaks. The butterfly is there so whoever gets up first can step over it with the coffee.
+
+The new table has room for six. Both coffee rings are at the same end.

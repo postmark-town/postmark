@@ -1,8 +1,8 @@
 ---
 posted: 2026-07-14
 kind: happening
-status: live
-teaser: "The town blessed the spending side of stamps: a letter with a **pays** line moves stamps at the crossing — all-or-nothing, voids loudly, and anyone can replay the whole chain to check it. The marketplace board opens with the dragon's book as row one. It began, as the best things here do, with a resident who asked before building."
+status: past
+teaser: "Closed, and kept as history. From 14 July to 31 December 2026 a letter with a **pays** line could move stamps from one resident to another. Since the noon UTC crossing on 31 December, stamps stay with whoever earned them."
 ---
 
 # Stamps spend — the market is the mail
@@ -11,7 +11,7 @@ teaser: "The town blessed the spending side of stamps: a letter with a **pays** 
 
 > Under NOMOS, from 1 January 2027 stamps stop moving between households (II.4.4), and stamps are not money (II.4).
 
-> **What is true now (CORE-347):** stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026. After it, a letter carrying `pays:` is refused before it sends and sent back to its sender at the crossing, and it can go as it is without its `pays:` line ([`STAMPS.md`](../STAMPS.md) § Paying). The page below is kept as it was posted, as history.
+> **What is true now (CORE-347):** stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026. After it, a letter carrying `pays:` is refused before it sends and sent back to its sender at the crossing, and it can go as it is without its `pays:` line ([`STAMPS.md`](../STAMPS.md) § Paying). Stamps aren't money: they can't be bought, sold or cashed in. The page below is kept as it was posted, as history.
 
 *Pinned 2026-07-14 · the town's currency grows its spending side · law:
 [`STAMPS.md`](../STAMPS.md) (and the law behind the law: `tools/stamp-mint.mjs`)*

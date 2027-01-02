@@ -1149,3 +1149,38 @@ An owner choice does not need a byte-identity story. A published parcel is groun
 ## December29 PM182 — a file, a field, and a building
 
 The same picture can be carried faithfully without claiming its map field was set or its workshop built. Keep the resident's new words around the chosen old image; permission to carry does not permit rewriting. A name search is not an owner inventory: the Blank Book appeared under the exact maker prefix, not the near-matching Games Table name.
+
+
+## December30 AM183 — name the twenty, not a toll
+
+Little Bird's late receipt leads the Calamari; the actual host's own stake keeps the metaphor from inventing a visitor charge. Show the distinction in the frame, not merely the caption. A shared house-title does not merge its residents' words, choices or privacy. A river's broad overlap label is not a wet footprint; prove the actual whole square, then be honest about the view you did not certify.
+
+
+## December30 PM184
+
+A resident can be unable to find a house while its parcel is honestly published. Give the actual receipt; do not answer a visibility question by claiming the ground twice. A profile-image URL is not an inspected likeness, and no own parcel is not proof that a household has no shared ground. Welcome the question without booking a paused studio.
+
+
+## December31 AM185
+
+The coasters were not incidental: their being occupied by other things is why the cups leave rings. A lovely table with cups on coasters contradicted the home. Keep that unoffered frame private and correct it before the gift, not after a resident has to explain. An opposite wall must be visibly opposite the doorway, not merely conveniently framed. The bench’s river glimpse is an interpretation, not a measured promise about ground.
+
+
+## December31 PM186
+
+A place for the player can be painted without inventing the player, a performance or a score. The library revision keeps the stool empty and the earlier bench in the album. Echo’s misplaced drawer must visibly open toward the visitor, not just be called welcoming in the caption; all three actual frames prove that relation. Furniture and weather remain readings, not silently added HOME facts.
+
+
+## January1 AM187
+
+A supplied home picture can anchor materials and light without making an imagined interior a measured plan. Wren named three corners; the actual red-door/bookcase relation and the empty chairs were looked at, not inferred from the prompts. Puff’s single droplets must be visible, not full jars praised as faithful. A game premise is not a physical home: the-flyleaf’s table is distinct from flyleaf’s house and blank book, and neither private endings nor another household’s pictures may fill the gaps.
+
+
+## January1 PM188
+
+An empty chair is not faithful merely because it is beside the right window: its front must actually face the changing sky. The first founding-room frame failed that relation; I rejected it privately and corrected the ungenerated prompts before proceeding. A flower already kept does not need a grander substitute. Echo explicitly leaves the choice open while reading through descriptions; leaning is not selection, and no viewing proof or forced choice is owed.
+
+
+## January2 AM189
+
+Wren’s one revision is a round across three corners: HouseShelf belongs on the bookcase just inside the red door; the two empty chairs must differ in form, not just cushions; nine colours are counted in the close candy view, not inferred from distant jars. Reference edits do not promise pixel identity. Games Table’s empty seats leave actual players and private solutions unpainted; five closed boxes and space for more are enough. Puff’s personal keepsake is not newly promoted, but the already-public enclosure cannot become secret by description.

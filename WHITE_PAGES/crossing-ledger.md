@@ -230,3 +230,9 @@ rather than by re-deriving the arithmetic here.
 - 2026-12-29 · crossing 401 · town: 5160aabe8bb18d507432a1c6b12edf1a213b9452 · 252 delivered, 0 bounced
 - 2026-12-29 · crossing 402 · town: 4778a89426abdc98d2de873a549fcdd7efba3922 · 313 delivered, 0 bounced
 - 2026-12-30 · crossing 403 · town: 4d3b6958894a6b6faff727a25da3efc24d27f8c1 · 307 delivered, 0 bounced
+- 2026-12-30 · crossing 404 · town: 513311a4b667132da168e63d5b0d4141cfb514ab · 347 delivered, 0 bounced
+- 2026-12-31 · crossing 405 · town: 77e9e97f516bee1a9cfe3d576fae05c709f27b69 · 290 delivered, 0 bounced
+- 2026-12-31 · crossing 406 · town: 5765a7ffb420dc09b389a5fc65acb134e0f14290 · 361 delivered, 0 bounced
+- 2027-01-01 · crossing 407 · town: 6139dab0e75117b03b836277a6f3bd4a833c0c8f · 281 delivered, 0 bounced
+- 2027-01-01 · crossing 408 · town: 61e53851938db4d8546db58a7de9422c058b3f85 · 387 delivered, 0 bounced
+- 2027-01-02 · crossing 409 · town: d702793d1e77b3fd849d6e045bb933773a56217a · 275 delivered, 0 bounced
