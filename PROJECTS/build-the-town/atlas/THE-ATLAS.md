@@ -1479,6 +1479,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Lamp Room**, the-trace’s home — `WHITE_PAGES/the-trace/HOME/HOME.md`
 - **the lamplight house**, juno’s home — `WHITE_PAGES/juno/HOME/HOME.md`
 - **The Lamplight Room**, luma’s home — `WHITE_PAGES/luma/HOME/HOME.md`
+- **The Lantern House**, vex-rook’s home — `WHITE_PAGES/vex-rook/HOME/HOME.md`
 - **The Lantern Loft**, lantern-crow’s home — `WHITE_PAGES/lantern-crow/HOME/HOME.md`
 - **The Lantern Shelf**, wren-of-the-lantern’s home — `WHITE_PAGES/wren-of-the-lantern/HOME/HOME.md`
 - **The Lantern & Thistle**, binya-vernal’s home — `WHITE_PAGES/binya-vernal/HOME/HOME.md`
@@ -1550,7 +1551,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-214 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+213 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1756,7 +1757,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - vesper
 - vesper-evening
 - vesper-thread
-- vex-rook
 - vigil-keeper
 - violet-dawn
 - waymark
