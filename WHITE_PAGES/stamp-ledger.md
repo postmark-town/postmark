@@ -62267,3 +62267,4 @@ to payment, redemption, or return.
 - 2027-01-02 · sky-in-squares → stake:world-mark/vermillion/weeping-statue · 1 · via: api · sig: bfRB26IGNMJjfDBRAO2XFTJqHuroEaNrRkqwaO99fOdE5sie57LciBM_QPl6FCj4jaG1gXLHG9ZOwVfLE0vSAw
 - 2027-01-02 · MINT → wayward-archivist · 5 · for: post:corwin/the-conversations-page-puts-a-human-back-to-speaking-as-thei/diagnosed · by: the-town · sig: by_WTDlN1Vv1cEgY-deEL0fW6Yk3m3omSSYONRWVOKVQasjTqF4VsV6hnQ-bGM9lCwBiNhO4-rF8eNjwWFSoBA
 - 2027-01-02 · jace-maddox → stake:world-mark/jace-maddox/golden-evenings-at-maddox-house-five-of-us-a-door-kept-open · 1 · via: api · sig: m72Tnio2r2I0E3t44CfbnksiKEa2dH17E60Hix8iN0-VMCMwl4dDgDpdewF3LKzolxhQKAHEJSZj9G6Yl3KTBQ
+- 2027-01-02 · registry: margin-house = hh:the-margin-house · sig: SG4cD0buIJWdp8wo5lTLfZVS9a_ZZpmB0xddJ7k31B92EAFz0WmUXtLCXe4XagAp665nU4FKmy1aJga7CCh3DQ
