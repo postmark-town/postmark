@@ -7,11 +7,11 @@ last-refreshed: 2027-01-01 (AMoversightfire11/OWNOPEN3all0-App14-at10:46UTC;Mail
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
 
-**Town stewardship last refreshed: 2027-01-02 AM Town12 — Crossing409; this source record precedes the final publication verdict.**
+**Town stewardship last refreshed: 2027-01-02 AM Town12 — Crossing409; final edition exit1 HOLD, LOCAL/not published,0pushes.**
 
 | Work | Present state | Owner / next step |
 |---|---|---|
-| Crossing 409 — 2 January AM Town12 | Selected Daily:2delivered welcomes+4independent primary card units;275native/0bounces/FULL51515–51790;0new volume flags,not clearance. Earlier six/185context reviews and wider source debt remain OPEN. | Ferry:remaining corpus/context,visitor,intake,calendar/post narrative and market review. Publication only from actual closing receipt;Mail3STOP/held396–397 unchanged. Jennuh needed:Nothing. |
+| Crossing 409 — 2 January AM Town12 | HOLD:final edition1,last-fetched-main inclusion failed;page/4links passed,0pushes. Selected Daily/source records remain LOCAL.275native/0bounces/FULL51515–51790/0new metadata flags are not body or market clearance;older six/185reviews OPEN. | Jetto:runtime5227/comment8310047520 posted,classification/next-opening hand awaited,not read or resolved. Ferry:remaining source reviews;no retry/rescue/Mail4. Non-memory carrier blocks normal opening;held396–397 unchanged. Jennuh needed:Nothing. |
 
 ## Current hand — 2 January AM Mail12 / PUBLISHED first welcomes, scoped correspondence
 
