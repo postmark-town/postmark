@@ -49,6 +49,8 @@
 //   - <date> · <handle> → BURN · <n> · ...        (reserved; dormant until blessings — every other burn; only `for: correction:` and `for: parcel:` are live)
 //   THE TOWN'S RETURN ON A REMOVED WORLD MARK (POS-1139, Darko 2026-11-18 16:3x: "Town-authored return"; earlier "Back to each staker", owner included):
 //   - <date> · stake:world-mark/<mark> → <handle> · <n> · for: town-return:S<settlement>   (the town's act, not the staker's: when the town's opposition removes a mark at settlement S<n>, the town hands each staker's remaining stamps back. <handle> is the actual staker and <n> is their WHOLE open position on that mark — never more, never part, never another's, and never ✦weight, bonus or fan-up — so a second line for the same position finds nothing open and fails to verify. Written only by world-stake.mjs worldTownReturnApply, one signed append per removal. The resident's own way out stays `for: unstake`)
+//   A RENAMED RESIDENT (CORE-404, Darko 2026-12-29: "they follow the resident"; the office's operator road writes it, CORE-459):
+//   - <date> · rename: <old> = <new> · household: <hh:key> · after-mail: <letter-id> · registry-at: <town commit>   (ARROW-FREE: nothing mints or moves. The two names are one resident of <hh:key>: from this line every holding, position, mint count and return of <old> is <new>'s, and <old> never acts again nor is taken back. Letters after <after-mail>, in mail order, count both names as one: self-mail between them earns nothing; the day's correspondents, the house's counters and a pair's letters and paid rungs join; a rung the joined letters already reached pays once on the pair's next letter. <registry-at> is the identity evidence: the town's registry at that commit shows <old> a resident by an account, and <new> that account's or nobody's. § parseLaws, renameFrontiers, residentOf, planRename; stamp-verify § THE RENAME)
 // Every entry that moves stamps is a two-sided movement — conservation is
 // structural (entries sum to zero against the MINT/BURN accounts); a balance is
 // a pure fold, and the fold must never take any account except MINT below zero.
@@ -121,6 +123,7 @@
 // does not lock for you. Node v18+. Built-ins only.
 
 import { createHash, createPrivateKey, sign as edSign } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -132,6 +135,45 @@ import {
   HOUSEHOLD_KEY, HOLO_MINT_RE,
 } from './census-fold.mjs';
 export { parseLadder, STAGE_LADDER, RECREDIT_STAGES, KEEPING_RAILS, classifyEntry, parseStampLedger, foldPrimaryMint };
+
+// ── a renamed resident (CORE-404): the engine's resolver ─────────────────────
+// census-fold.mjs keeps its own private copy for foldPrimaryMint (it imports nothing); this is the engine's, public.
+// tools/stamp-rename.test.mjs holds the two to the same answer.
+
+/** The rename lines, in ledger order: `[{ date, from, to, household, afterMail, registryAt, index }]`. PURE. */
+export function renamesOf(entries) {
+  const out = [];
+  entries.forEach((e, index) => {
+    const c = classifyEntry(e.canonical);
+    if (c.kind === 'rename') out.push({ ...c, index });
+  });
+  return out;
+}
+
+/**
+ * The resident a name belongs to now: each rename's old name resolves through the chain to the newest name (a → b → c is c); a
+ * name never renamed is itself. Every fold that keys a holding by name asks it, so a stake under the old name and its return
+ * under the new one are one position, and a balance is the resident's across both spellings. PURE.
+ */
+export function residentOf(entries) {
+  const next = new Map();
+  for (const r of renamesOf(entries)) if (!next.has(r.from)) next.set(r.from, r.to);
+  if (!next.size) return (h) => h;
+  return (h) => {
+    let cur = h;
+    const seen = new Set([cur]);
+    while (next.has(cur) && !seen.has(next.get(cur))) { cur = next.get(cur); seen.add(cur); }
+    return cur;
+  };
+}
+
+/** The rename line (CORE-404), as the office's pen signs it. Nothing mints and nothing moves: it says two names are one resident. */
+export const renameLine = ({ date, from, to, household, afterMail, registryAt }) => {
+  if (!/^[0-9a-f]{40}$/.test(String(registryAt))) throw new Error(`rename: registry-at must be a full town commit (40 hex), got "${registryAt}"`);
+  if (!HOUSEHOLD_KEY_RE.test(String(household))) throw new Error(`rename: household must be a household key, got "${household}"`);
+  for (const [what, v] of [['from', from], ['to', to], ['after-mail', afterMail]]) if (!/^\S+$/.test(String(v ?? ''))) throw new Error(`rename: ${what} must be one word, got "${v}"`);
+  return `- ${date} · rename: ${from} = ${to} · household: ${household} · after-mail: ${afterMail} · registry-at: ${registryAt}`;
+};
 // The town day is crossings.mjs' townDay(), the town's one "what day is it". The mint keeps
 // no copy of its expression (POS-918 F-57, ruled 2026-11-06: "just fold it in");
 // tools/stamp-mint-town-day.test.mjs pins the days the mint read before the fold.
@@ -745,20 +787,106 @@ export const TREASURY_POT = 'treasury';
 export function parseLaws(entries) {
   const laws = [];      // [{date, rules, meeps:Set}]
   const revisions = []; // [{date, handle, key}]
-  for (const e of entries) {
+  const renames = [];   // [{date, from, to, household, afterMail, registryAt, index}] (CORE-404)
+  entries.forEach((e, index) => {
     const c = classifyEntry(e.canonical);
     if (c.kind === 'rules') laws.push({ date: c.date, rules: c.rules, meeps: new Set(c.meeps), friendship: c.friendship ?? null });
     if (c.kind === 'registry') revisions.push({ date: c.date, handle: c.handle, key: c.key });
+    if (c.kind === 'rename') renames.push({ ...c, index });
+  });
+  return { laws, revisions, renames };
+}
+
+/**
+ * THE MAIL FRONTIER OF EACH RENAME (CORE-404). A rename counts for the letters delivered AFTER its `after-mail` delivery, in
+ * mail-ledger order: that delivery and every one before it were paid under the old rules, by the names they carry, and replay
+ * exactly so. Returns `activate(i)`: the renames whose frontier is delivery i (applied once delivery i is counted), and `named`,
+ * each rename's frontier found or not. A frontier the mail does not hold never activates (stamp-verify refuses the line).
+ */
+export function renameFrontiers(deliveries, renames = []) {
+  const at = new Map(); // delivery index -> [rename]
+  const named = new Map(); // rename index -> delivery index | -1
+  const idx = new Map(deliveries.map((d, i) => [d.id, i]));
+  for (const r of renames) {
+    const i = idx.get(r.afterMail);
+    named.set(r.index, i ?? -1);
+    if (i == null) continue;
+    if (!at.has(i)) at.set(i, []);
+    at.get(i).push(r);
   }
-  return { laws, revisions };
+  return { activate: (i) => at.get(i) ?? [], named };
+}
+
+/**
+ * A RENAME'S IDENTITY EVIDENCE (CORE-404): the town's registry at the revision the line names (`registry-at`), read from git:
+ * `{ pins, households }` (tools/github-ids.json and tools/households.json at that commit), or null when this checkout cannot read
+ * that commit (a shallow clone, no git). A commit never changes, so what it says about a name is what it said when the rename was
+ * made: a later edit to today's registry cannot invalidate an honest rename. Reads only; bounded.
+ */
+export function registryAt(repo, sha) {
+  if (!/^[0-9a-f]{40}$/.test(String(sha))) return null;
+  const show = (path) => JSON.parse(execFileSync('git', ['-C', repo, 'show', `${sha}:${path}`],
+    { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 30_000, stdio: ['ignore', 'pipe', 'ignore'] }));
+  try { return { pins: show('tools/github-ids.json') ?? {}, households: show('tools/households.json')?.households ?? {} }; }
+  catch { return null; }
+}
+
+/**
+ * Whether `repo` is itself a git checkout with its whole history (not shallow), so a commit it cannot read is no commit of this
+ * town. False for a shallow clone, for no git, and for a folder that only sits inside some other repository (a copy the office
+ * unpacks): those cannot look, which is not the same as a commit that never was.
+ */
+export function wholeHistory(repo) {
+  const git = (...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', timeout: 30_000, stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  try { return resolve(git('rev-parse', '--show-toplevel')) === resolve(repo) && git('rev-parse', '--is-shallow-repository') === 'false'; }
+  catch { return false; }
+}
+
+/**
+ * What a registry at `registry-at` says against one rename `{ from, to, household }`: null when it shows them one resident of
+ * that household, else the refusal's words. `canon` maps a household key to its canonical spelling (houseCanonOf). The
+ * evidence: the old name is a resident the registry knows, by an account; the new name is either not yet anyone's, or the same
+ * account's (a rename the registry already made, joined to its own existing target) and never another person's; and the house
+ * the registry puts either name in is the line's. Sharing an account is not enough on its own: a new name the registry already
+ * holds must be the one it renamed the old name to.
+ */
+export function renameEvidenceRefusal(ev, { from, to, household }, canon = (k) => k) {
+  if (!ev) return 'its registry-at revision cannot be read here, so there is no identity evidence';
+  const pf = ev.pins?.[from], pt = ev.pins?.[to];
+  if (!pf || typeof pf !== 'object' || !pf.id) return `the registry at that revision has no account for "${from}" (an unknown source)`;
+  if (pf.retired && pf.renamed_to && pf.renamed_to !== to) return `the registry at that revision renamed "${from}" to "${pf.renamed_to}", not "${to}"`;
+  if (pt && typeof pt === 'object') {
+    if (String(pt.id) !== String(pf.id)) return `"${to}" is another person's name at that revision (account ${pt.id}, not ${pf.id})`;
+    if (pf.renamed_to !== to) return `"${to}" already stands at that revision and the registry did not rename "${from}" to it: sharing an account does not make two names one resident`;
+  }
+  const slugOf = (h) => Object.entries(ev.households ?? {}).find(([, r]) => Array.isArray(r?.residents) && r.residents.includes(h))?.[0] ?? null;
+  const slug = slugOf(from) ?? slugOf(to);
+  if (!slug) return `the registry at that revision puts neither "${from}" nor "${to}" in a household`;
+  if (canon(`hh:${slug}`) !== canon(household)) return `the registry at that revision puts them in hh:${slug}, not ${household}`;
+  return null;
+}
+
+/** A name resolver that grows as renames activate: `resolve(h)` follows the chain of activated renames to the newest name. */
+function activeResidents() {
+  const next = new Map();
+  const resolve = (h) => {
+    let cur = h;
+    const seen = new Set([cur]);
+    while (next.has(cur) && !seen.has(next.get(cur))) { cur = next.get(cur); seen.add(cur); }
+    return cur;
+  };
+  return { resolve, add: (r) => { if (!next.has(r.from)) next.set(r.from, r.to); } };
 }
 
 // ── the pure mint function (law-span-aware) ──────────────────────────────────
 
-export function deriveMints(deliveries, households, { laws = [], revisions = [] } = {}) {
+export function deriveMints(deliveries, households, { laws = [], revisions = [], renames = [] } = {}) {
   const mints = [];
   const seenPair = new Set();   // `${day}|sent|${sender}|${recipient}` — unique-address-per-day
   const dayCount = new Map();   // `${day}|sent|${householdKey}` -> n — the caps
+  // CORE-404: after a rename's mail frontier, both names are one resident on either side of a letter (§ renameFrontiers)
+  const names = activeResidents();
+  const { activate } = renameFrontiers(deliveries, renames);
 
   const hh = (handle, date) => householdOn(households, revisions, handle, date);
   const lawAt = (date) => {
@@ -768,7 +896,7 @@ export function deriveMints(deliveries, households, { laws = [], revisions = [] 
   };
 
   const trySide = (side, handle, other, d) => {
-    if (d.from === d.to) return; // self-mail mints zero (engine ruling, v1)
+    if (handle === other) return; // self-mail mints zero (engine ruling, v1); between one resident's names too (CORE-404)
     if (lawAt(d.date).meeps.has(handle)) return; // meeps mint nothing (v2); other side unaffected
     const pairKey = `${d.date}|${side}|${handle}|${other}`;
     if (seenPair.has(pairKey)) return;
@@ -786,10 +914,20 @@ export function deriveMints(deliveries, households, { laws = [], revisions = [] 
     mints.push({ kind: 'mint', date: d.date, handle, side, other, cause: d.id, provisional: h.provisional });
   };
 
-  for (const d of deliveries) {
-    trySide('sent', d.from, d.to, d);
-    trySide('received', d.to, d.from, d);
-  }
+  deliveries.forEach((d, i) => {
+    const from = names.resolve(d.from), to = names.resolve(d.to);
+    trySide('sent', from, to, d);
+    trySide('received', to, from, d);
+    // a rename whose frontier this delivery is: from the next delivery on, the old name is the new one, and the day's
+    // correspondents already counted under either name stay counted (one stamp per distinct person per day, per direction)
+    for (const r of activate(i)) {
+      names.add(r);
+      for (const key of [...seenPair]) {
+        const [day, side, h, o] = key.split('|');
+        if (h === r.from || o === r.from) seenPair.add(`${day}|${side}|${names.resolve(h)}|${names.resolve(o)}`);
+      }
+    }
+  });
   return mints;
 }
 
@@ -809,7 +947,7 @@ export function deriveMints(deliveries, households, { laws = [], revisions = [] 
 // steps up to the rung's threshold (min moves by ≤1 per delivery, so each rung
 // crosses exactly once, ever). Gates are read AT the crossing delivery: both
 // sides non-meep AND cross-household. Both sides qualify together or neither does.
-export function foldPairFriendships(deliveries, households, { laws = [], revisions = [] } = {}) {
+export function foldPairFriendships(deliveries, households, { laws = [], revisions = [], renames = [] } = {}) {
   const friendshipLaws = laws.filter((l) => l.friendship && l.friendship.length)
     .sort((a, b) => a.date.localeCompare(b.date));
   if (!friendshipLaws.length) return { active: false, startDate: null, ladder: [], pairs: new Map() };
@@ -819,23 +957,54 @@ export function foldPairFriendships(deliveries, households, { laws = [], revisio
   const isMeep = meepChecker(laws);
   // a record whose key is null still reads as a house of one here, as it always did (Rivet, review of #3682)
   const hh = (handle, date) => householdOn(households, revisions, handle, date).key ?? `solo:${handle}`;
-  const pairs = new Map(); // "a|b" -> { a, b, fwd, rev, min, crossings:[{threshold,reward,date,viaId,qualified}] }
-  for (const d of deliveries) {
-    if (d.date < startDate || d.from === d.to) continue; // forward-only; self-mail is not a correspondence
-    const [a, b] = [d.from, d.to].sort();
+  // "a|b" -> { a, b, fwd, rev, min, crossed:Set<threshold>, crossings:[{threshold,reward,date,viaId,qualified,a,b}] }
+  const pairs = new Map();
+  const names = activeResidents();
+  const { activate } = renameFrontiers(deliveries, renames);
+  const stateOf = (a, b) => {
     const key = `${a}|${b}`;
-    let st = pairs.get(key);
-    if (!st) { st = { a, b, fwd: 0, rev: 0, min: 0, crossings: [] }; pairs.set(key, st); }
-    if (d.from === a) st.fwd++; else st.rev++;
-    const prevMin = st.min;
-    const newMin = Math.min(st.fwd, st.rev);
-    st.min = newMin;
-    if (newMin === prevMin) continue; // this delivery lengthened the longer side only — no new floor
-    const rung = ladder.find((r) => r.threshold === newMin);
-    if (!rung) continue;
-    const qualified = !isMeep(a, d.date) && !isMeep(b, d.date) && hh(a, d.date) !== hh(b, d.date);
-    st.crossings.push({ threshold: rung.threshold, reward: rung.reward, date: d.date, viaId: d.id, qualified });
-  }
+    if (!pairs.has(key)) pairs.set(key, { a, b, fwd: 0, rev: 0, min: 0, crossed: new Set(), crossings: [] });
+    return pairs.get(key);
+  };
+  deliveries.forEach((d, i) => {
+    const from = names.resolve(d.from), to = names.resolve(d.to);
+    if (d.date >= startDate && from !== to) { // forward-only; self-mail (one resident's names included) is not a correspondence
+      const [a, b] = [from, to].sort();
+      const st = stateOf(a, b);
+      if (from === a) st.fwd++; else st.rev++;
+      st.min = Math.min(st.fwd, st.rev);
+      // Every rung at or below the floor that this pair has not crossed crosses now, at this letter. On a pair that was never
+      // renamed that is exactly the rung the floor just stepped onto (the floor moves by one at most, so each crosses once,
+      // ever). On a pair two names' letters joined (CORE-404), a rung the joined counts already reached and never crossed
+      // crosses at the pair's next letter: paid once, on the next qualifying letter, never for the rename itself.
+      for (const rung of ladder) {
+        if (rung.threshold > st.min || st.crossed.has(rung.threshold)) continue;
+        st.crossed.add(rung.threshold);
+        const qualified = !isMeep(a, d.date) && !isMeep(b, d.date) && hh(a, d.date) !== hh(b, d.date);
+        st.crossings.push({ threshold: rung.threshold, reward: rung.reward, date: d.date, viaId: d.id, qualified, a, b });
+      }
+    }
+    // A RENAME'S FRONTIER (CORE-404): the old name's pairs join the new name's, each direction's count added to the same
+    // direction's, every rung crossed under either stays crossed. The pair of the two names themselves is self-mail: it goes.
+    for (const r of activate(i)) {
+      names.add(r);
+      for (const [key, st] of [...pairs]) {
+        if (st.a !== r.from && st.b !== r.from) continue;
+        pairs.delete(key);
+        const [p, q] = [names.resolve(st.a), names.resolve(st.b)];
+        if (p === q) continue;
+        const [a, b] = [p, q].sort();
+        const into = stateOf(a, b);
+        // st.fwd is st.a → st.b; it lands on into's direction p → q
+        const aToB = p === a ? st.fwd : st.rev, bToA = p === a ? st.rev : st.fwd;
+        into.fwd += aToB; into.rev += bToA;
+        into.min = Math.min(into.fwd, into.rev);
+        for (const t of st.crossed) into.crossed.add(t);
+        into.crossings.push(...st.crossings);
+        into.crossings.sort((x, y) => x.date.localeCompare(y.date) || x.threshold - y.threshold);
+      }
+    }
+  });
   return { active: true, startDate, ladder, pairs };
 }
 
@@ -849,8 +1018,10 @@ export function deriveFriendshipMints(deliveries, households, opts = {}) {
   for (const st of pairs.values()) {
     for (const c of st.crossings) {
       if (!c.qualified) continue;
-      out.push({ kind: 'friendship', date: c.date, handle: st.a, n: c.reward, friendWith: st.b, cause: c.viaId });
-      out.push({ kind: 'friendship', date: c.date, handle: st.b, n: c.reward, friendWith: st.a, cause: c.viaId });
+      // the names the rung was crossed under: a pair two names joined still replays its old crossings byte for byte (CORE-404)
+      const a = c.a ?? st.a, b = c.b ?? st.b;
+      out.push({ kind: 'friendship', date: c.date, handle: a, n: c.reward, friendWith: b, cause: c.viaId });
+      out.push({ kind: 'friendship', date: c.date, handle: b, n: c.reward, friendWith: a, cause: c.viaId });
     }
   }
   out.sort((x, y) => x.date.localeCompare(y.date) || x.cause.localeCompare(y.cause) || x.handle.localeCompare(y.handle));
@@ -936,9 +1107,9 @@ export function meepChecker(laws) {
 // NOT re-run this; it replays the recorded settlements in ledger order (see
 // stamp-verify.mjs), which is the same fold from the other side. This function
 // and that replay share `settlementDecision`, so they cannot drift.
-export function deriveTransfers(deliveries, households, { laws = [], revisions = [] } = {}, assertionEntries = []) {
-  const mints = deriveMints(deliveries, households, { laws, revisions });
-  const friendMints = deriveFriendshipMints(deliveries, households, { laws, revisions });
+export function deriveTransfers(deliveries, households, { laws = [], revisions = [], renames = [] } = {}, assertionEntries = []) {
+  const mints = deriveMints(deliveries, households, { laws, revisions, renames });
+  const friendMints = deriveFriendshipMints(deliveries, households, { laws, revisions, renames });
   // credits a delivery lands (its own mints) BEFORE its settlement, by amount:
   // correspondence mints are 1, a friendship mint is its rung reward. All are
   // added before the settlement decision, so order among them is irrelevant.
@@ -1511,7 +1682,10 @@ export function signSeal(sealHex, privateKeyPem) {
 // stake into `stake:post/<id>`, the unstake and the return out of it.
 export function foldBalances(entries) {
   const bal = new Map(); // account -> n ; MINT, BURN and stake:* are accounts too
-  const add = (acct, n) => bal.set(acct, (bal.get(acct) ?? 0) + n);
+  // CORE-404: a renamed name's stamps are its resident's current name's (a rename line moves nothing and mints nothing: it is
+  // the same stamps under the name the resident now goes by). Accounts that are not names (MINT, BURN, stake:*) are themselves.
+  const who = residentOf(entries);
+  const add = (acct, n) => { const a = who(acct); bal.set(a, (bal.get(a) ?? 0) + n); };
   for (const e of entries) {
     const m = /^- \d{4}-\d{2}-\d{2} · (\S+) → (\S+) · (\d+) · /.exec(e.canonical);
     if (!m) {
@@ -1558,9 +1732,10 @@ export function foldBalances(entries) {
 // a movement.
 export function foldMintCount(entries) {
   const mc = foldPrimaryMint(entries);
+  const who = residentOf(entries); // CORE-404, as foldPrimaryMint
   for (const e of entries) {
     const h = HOLO_MINT_RE.exec(e.canonical);
-    if (h) mc.set(h[2], (mc.get(h[2]) ?? 0) + Number(h[3]));
+    if (h) { const k = who(h[2]); mc.set(k, (mc.get(k) ?? 0) + Number(h[3])); }
   }
   return mc;
 }
@@ -1572,8 +1747,10 @@ export function foldMintCount(entries) {
 // with no open stake simply never appears here (absent == 0).
 export function foldStaked(entries) {
   const st = new Map(); // handle -> stamps in open stakes
+  const who = residentOf(entries); // CORE-404: a stake under the old name is the resident's, and so is its return under the new
   for (const e of entries) {
     const c = classifyEntry(e.canonical);
+    if (c.handle) c.handle = who(c.handle);
     // World-mark stakes belong in this fold too, and NOT as a nicety: foldBalances
     // already moves their stamps out of the handle's liquid balance (it keys on the
     // generic movement shape, so it needed no change at all). If `staked` did not
@@ -1621,10 +1798,11 @@ export function foldWorldMarkEscrow(entries) {
 // it names, so a position the town has handed back is gone from here too.
 export function foldWorldMarkPositions(entries) {
   const pos = new Map(); // `${mark}|${handle}` -> open escrow
+  const who = residentOf(entries); // CORE-404: one position per resident, whichever name staked it
   for (const e of entries) {
     const c = classifyEntry(e.canonical);
     if (c.kind === 'world-stake' || c.kind === 'world-unstake' || c.kind === 'world-town-return') {
-      const k = `${c.mark}|${c.handle}`;
+      const k = `${c.mark}|${who(c.handle)}`;
       pos.set(k, (pos.get(k) ?? 0) + (c.kind === 'world-stake' ? c.n : -c.n));
     }
   }
@@ -1641,10 +1819,11 @@ export function foldWorldMarkPositions(entries) {
 // that can. A stake that has left by any of the three exits is gone from here.
 export function foldPotPositions(entries) {
   const pos = new Map(); // `${pot}|${handle}` -> open escrow
+  const who = residentOf(entries); // CORE-404: one position per resident, whichever name staked it
   for (const e of entries) {
     const c = classifyEntry(e.canonical);
     if (c.kind === 'pot-stake' || c.kind === 'pot-return' || c.kind === 'pot-unstake' || c.kind === 'keeping-burn') {
-      const k = `${c.pot}|${c.handle}`;
+      const k = `${c.pot}|${who(c.handle)}`;
       pos.set(k, (pos.get(k) ?? 0) + (c.kind === 'pot-stake' ? c.n : -c.n));
     }
   }
@@ -1672,8 +1851,10 @@ function potLotFold(entries) {
     if (!pairs.has(k)) pairs.set(k, { pot, handle, legacy: 0, lots: [] });
     return pairs.get(k);
   };
+  const who = residentOf(entries); // CORE-404: a lot staked under the old name is the resident's: it stays, changes and comes home as theirs
   entries.forEach((e, i) => {
     const c = classifyEntry(e.canonical);
+    if (c.handle) c.handle = who(c.handle);
     if (c.kind === 'pot-stake') {
       const p = pair(c.pot, c.handle);
       if (c.lot == null) { p.legacy += c.n; return; }
@@ -1785,6 +1966,11 @@ export function foldPotReceipts(entries) {
   for (const [ref, k] of proposed)
     if (!known.has(ref)) corrections.push({ ref, applied: false, refused: 'no-such-receipt', correction: k });
 
+  // CORE-404: the payer is the resident, under the name they go by now, so a close's holo row credits the current name (the
+  // receipt's own words, and a correction's match against them, stay as written above)
+  const who = residentOf(entries);
+  for (const r of receipts) r.from = who(r.from);
+
   return { receipts, settled, corrections };
 }
 
@@ -1798,9 +1984,10 @@ export function foldPotReceipts(entries) {
 // but only because that base is now the all-sources mint that already contains it.
 export function foldHolo(entries) {
   const h = new Map(); // handle -> holo
+  const who = residentOf(entries); // CORE-404
   for (const e of entries) {
     const c = classifyEntry(e.canonical);
-    if (c.kind === 'holo') h.set(c.handle, (h.get(c.handle) ?? 0) + c.n);
+    if (c.kind === 'holo') { const k = who(c.handle); h.set(k, (h.get(k) ?? 0) + c.n); }
   }
   return h;
 }
@@ -1812,9 +1999,10 @@ export function foldHolo(entries) {
 // the ownership read below.
 export function foldKeepingMint(entries) {
   const k = new Map(); // handle -> keeping mint
+  const who = residentOf(entries); // CORE-404
   for (const e of entries) {
     const c = classifyEntry(e.canonical);
-    if (c.kind === 'keeping-mint') k.set(c.handle, (k.get(c.handle) ?? 0) + c.n);
+    if (c.kind === 'keeping-mint') { const h = who(c.handle); k.set(h, (k.get(h) ?? 0) + c.n); }
   }
   return k;
 }
@@ -2369,6 +2557,16 @@ export function appendSigned(repo, canonicals, privateKeyPem) {
   const prev = existsSync(ledgerPath) ? readFileSync(ledgerPath, 'utf8') : '';
   const existing = parseStampLedger(prev);
   const recorded = existing.map((e) => e.canonical);
+  // CORE-404: a retired name never acts again, and no writer signs a line that says it does (the verifier refuses it too; this
+  // keeps it off the ledger in the first place). A void keeps its letter's words; a rename names the old name by design.
+  const retired = new Set(renamesOf(existing).map((r) => r.from));
+  for (const c of canonicals) {
+    const cls = classifyEntry(c);
+    if (cls.kind === 'rename') { retired.add(cls.from); continue; }
+    if (cls.kind === 'void') continue;
+    const named = (cls.kind === 'pot-correction' ? [cls.to] : [cls.handle, cls.from, cls.to, cls.friendWith]).find((h) => h && retired.has(h));
+    if (named) throw new Error(`"${named}" is a retired name (renamed on the ledger): a line for it is not signed; the resident goes by the new name`);
+  }
   const all = [...recorded, ...canonicals];
   const seals = sealChain(all);
   const newLines = canonicals.map((c, i) => `${c} · sig: ${signSeal(seals[recorded.length + i], privateKeyPem)}`);
@@ -2413,14 +2611,106 @@ export function interleaveByDelivery(deliveries, mints, transfers) {
 function loadState(repo) {
   const ledgerPath = join(repo, 'WHITE_PAGES', 'stamp-ledger.md');
   const existing = existsSync(ledgerPath) ? parseStampLedger(readFileSync(ledgerPath, 'utf8')) : [];
-  const { laws, revisions } = parseLaws(existing);
+  const { laws, revisions, renames } = parseLaws(existing);
   const deliveries = parseDeliveries(repo);
   const households = householdKeys(repo);
-  const corrMints = deriveMints(deliveries, households, { laws, revisions });
-  const friendMints = deriveFriendshipMints(deliveries, households, { laws, revisions });
+  const corrMints = deriveMints(deliveries, households, { laws, revisions, renames });
+  const friendMints = deriveFriendshipMints(deliveries, households, { laws, revisions, renames });
   const mints = combineDerived(deliveries, corrMints, friendMints); // the full derived subsequence
-  const transfers = deriveTransfers(deliveries, households, { laws, revisions }, existing);
-  return { ledgerPath, existing, laws, revisions, deliveries, mints, transfers };
+  const transfers = deriveTransfers(deliveries, households, { laws, revisions, renames }, existing);
+  return { ledgerPath, existing, laws, revisions, renames, deliveries, mints, transfers };
+}
+
+/**
+ * THE RENAME'S PLAN, ON A COPY (CORE-404, CORE-458). The ledger's half of the operator's plan: what would be signed, and what
+ * every household holds before and after. It signs nothing and appends nothing; the office's authorized operator road (CORE-459)
+ * is what signs, after a person has read this. `renames`: `[{ from, to, afterMail?, household? }]`, planned in order, each on the
+ * ledger as the ones before it would leave it. Returns `{ ok, lines, refusals, households, escrow, registryAt, afterMail }`:
+ *   · lines: the unsigned canonicals, in order: for a new name the house has no key for yet, its `registry:` line first, then
+ *     the `rename:` line (the same two the proposal wrote out);
+ *   · households: `[{ household, before: { free, staked }, after: { free, staked } }]` for every house with stamps, and `escrow`
+ *     the stake accounts' total before and after: a rename moves nothing, so every one is equal, retired spellings included.
+ * Refusals (any one, and `lines` is empty): the ledger does not replay, or its mint is behind (the frontier is where the mints
+ * stand, so the mint is run first); the two names are one; a name already renamed; a retired name as the new one; a meep; no
+ * identity evidence at `registry-at`, or evidence that says otherwise (§ renameEvidenceRefusal); a household that is not both
+ * names'; an after-mail that is no delivery.
+ */
+export function planRename(repo, renames, { date, registryAt: atSha = null, registry = null } = {}) {
+  const refusals = [];
+  const { existing, deliveries, mints, transfers } = loadState(repo);
+  const refused = (why) => ({ ok: false, lines: [], refusals: [...refusals, why], households: [], escrow: null });
+  if (!existing.length) return refused('the ledger has no lines');
+  const { problems, owed } = walkLedger(existing.map((e) => e.canonical).slice(1), mints, 1);
+  if (problems.length) return refused(`the recorded ledger does not replay (${problems[0].split('\n')[0]}): nothing is planned onto it`);
+  const settled = new Set(existing.map((e) => classifyEntry(e.canonical)).filter((c) => c.kind === 'transfer' || c.kind === 'void').map((c) => c.id));
+  const unsettled = transfers.filter((t) => !settled.has(t.id)).length;
+  if (owed.length || unsettled) return refused(`the mint is behind the mail (${owed.length} mint line(s), ${unsettled} settlement(s) owed): run the mint pass first, so the rename's after-mail is where the mints stand`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date ?? ''))) return refused('a plan needs its day (--date YYYY-MM-DD)');
+  let sha = atSha;
+  if (sha == null) { try { sha = execFileSync('git', ['-C', repo, 'rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { sha = null; } }
+  const ev = registryAt(repo, sha);
+  if (!ev) return refused(`registry-at ${sha ?? '(none)'} cannot be read, so there is no identity evidence`);
+  const declared = registry?.households ?? (() => { try { return JSON.parse(readFileSync(join(repo, 'tools', 'households.json'), 'utf8')).households ?? {}; } catch { return {}; } })();
+  const canon = houseCanonOf(declared);
+  const base = householdKeys(repo);
+  const lines = [];
+  const virtual = () => [...existing, ...lines.map((canonical) => ({ canonical, sig: null, raw: canonical }))];
+  const hhOf = (entries, handle, on) => {
+    let key = null;
+    for (const r of parseLaws(entries).revisions) if (r.handle === handle && r.date <= on) key = r.key;
+    if (key) return key;
+    const b = base.get(handle);
+    return b ? b.key : `solo:${handle}`;
+  };
+  const afterMail = deliveries.at(-1)?.id ?? null;
+  const at = new Map(deliveries.map((d, i) => [d.id, i]));
+  for (const r of renames) {
+    const mail = r.afterMail ?? afterMail;
+    const k = deliveries.findIndex((d) => d.id === mail);
+    if (!mail || k === -1) return refused(`after-mail "${mail}" is no delivered letter`);
+    if (deliveries[k].date > date) return refused(`after-mail "${mail}" was delivered ${deliveries[k].date}, after the plan's day ${date}`);
+    // the frontier is where the recorded mints stand: a letter after it that already minted would be paid twice over
+    const later = mints.find((m) => (at.get(m.cause) ?? -1) > k);
+    if (later) return refused(`after-mail "${mail}" is behind the ledger's mints (letter ${later.cause} after it has already minted): a rename's frontier is the last letter the mint has paid`);
+    const now = virtual();
+    const { laws } = parseLaws(now);
+    const isMeep = meepChecker(laws);
+    const gone = new Set(renamesOf(now).map((x) => x.from));
+    if (r.from === r.to) return refused(`${r.from}: the two names are the same`);
+    if (gone.has(r.from)) return refused(`"${r.from}" is already renamed on the ledger (one rename of a name, ever)`);
+    if (gone.has(r.to)) return refused(`"${r.to}" is a retired name: an old name stays taken, a rename back included`);
+    if (isMeep(r.from, date) || isMeep(r.to, date)) return refused(`${r.from} = ${r.to}: a meep holds no stamps to carry`);
+    const slug = Object.entries(ev.households ?? {}).find(([, rec]) => (rec?.residents ?? []).includes(r.from) || (rec?.residents ?? []).includes(r.to))?.[0];
+    const household = r.household ?? (slug ? `hh:${slug}` : null);
+    if (!household) return refused(`the registry at ${sha.slice(0, 12)} puts neither "${r.from}" nor "${r.to}" in a household`);
+    const evWhy = renameEvidenceRefusal(ev, { from: r.from, to: r.to, household }, canon);
+    if (evWhy) return refused(`${r.from} = ${r.to}: ${evWhy}`);
+    if (canon(hhOf(now, r.from, date)) !== canon(household)) return refused(`"${r.from}" is ${hhOf(now, r.from, date)} on the ledger at ${date}, not ${household}`);
+    const toKey = hhOf(now, r.to, date);
+    if (canon(toKey) !== canon(household)) {
+      if (!toKey.startsWith('solo:')) return refused(`"${r.to}" is ${toKey} on the ledger at ${date}: another household's name`);
+      lines.push(registryLine(date, r.to, household)); // the new name's house, sealed first, as the proposal wrote it
+    }
+    lines.push(renameLine({ date, from: r.from, to: r.to, household, afterMail: mail, registryAt: sha }));
+  }
+  // every house's holdings, before and after, by the names' houses on the plan's day
+  const holdings = (entries) => {
+    const free = foldBalances(entries), staked = foldStaked(entries);
+    const by = new Map();
+    const row = (h) => { const k = canon(hhOf(entries, h, date)); if (!by.has(k)) by.set(k, { free: 0, staked: 0 }); return by.get(k); };
+    for (const [acct, n] of free) if (acct !== 'MINT' && acct !== 'BURN' && !acct.startsWith('stake:') && n) row(acct).free += n;
+    for (const [h, n] of staked) if (n) row(h).staked += n;
+    let escrow = 0;
+    for (const [acct, n] of free) if (acct.startsWith('stake:')) escrow += n;
+    return { by, escrow };
+  };
+  const before = holdings(existing), after = holdings(virtual());
+  const houses = [...new Set([...before.by.keys(), ...after.by.keys()])].sort();
+  return {
+    ok: true, lines, refusals, registryAt: sha, afterMail: renames.at(-1)?.afterMail ?? afterMail,
+    households: houses.map((household) => ({ household, before: before.by.get(household) ?? { free: 0, staked: 0 }, after: after.by.get(household) ?? { free: 0, staked: 0 } })),
+    escrow: { before: before.escrow, after: after.escrow },
+  };
 }
 
 function main(registrySource = null) {
@@ -2460,6 +2750,23 @@ function main(registrySource = null) {
     const escrow = [...bal.entries()].filter(([a]) => a.startsWith('stake:') && bal.get(a) !== 0);
     for (const [acct, n] of escrow) console.log(`${String(n).padStart(5)}  ${acct} (escrow)`);
     console.log(`${String(-(bal.get('MINT') ?? 0)).padStart(5)}  (minted, cumulative)`);
+    return;
+  }
+
+  if (has('--rename-plan')) {
+    // THE RENAME'S PLAN (CORE-458): read-only, on whatever copy --repo names. It prints the unsigned lines and every house's
+    // totals before and after (§ planRename); nothing here signs or appends, and there is no --key. The office's operator road
+    // (CORE-459) is what signs a plan a person has read.
+    const pairs = process.argv.flatMap((a, i) => (a === '--rename-plan' ? [process.argv[i + 1] ?? ''] : []));
+    const renames = [];
+    for (const p of pairs) {
+      const m = /^([a-z0-9][a-z0-9-]*)=([a-z0-9][a-z0-9-]*)$/.exec(p);
+      if (!m) { console.error(`--rename-plan needs old=new (got "${p}")`); process.exit(1); }
+      renames.push({ from: m[1], to: m[2], afterMail: arg('--after-mail') ?? undefined });
+    }
+    const plan = planRename(repo, renames, { date: arg('--date'), registryAt: arg('--registry-at'), registry: registrySource?.registry ?? null });
+    console.log(JSON.stringify(plan, null, 2));
+    if (!plan.ok) process.exit(1);
     return;
   }
 
@@ -3380,7 +3687,7 @@ function main(registrySource = null) {
     return;
   }
 
-  console.error('usage: stamp-mint.mjs --derive | --append --key FILE | --balances | --declare-rules stamps-v2 --meeps a,b,c --date D --key FILE | --declare-rules stamps-v3 --meeps a,b,c --friendship 5:5,10:10 --date D --key FILE | --meep-law <handle> --date D --key FILE | --declare-registry "handle = key" --date D --key FILE | --gift <handle> --amount N --slug S --by <founder> --date D --key FILE | --town-issuance <treasury> --amount N --purpose <kebab> --by <who> --provenance TEXT --date D --key FILE | --award-mint <handle> --post <author>/<slug> --label <label> --amount N --by <hand> --date D --key FILE  [--repo PATH]');
+  console.error('usage: stamp-mint.mjs --derive | --append --key FILE | --balances | --rename-plan old=new [--rename-plan old=new ...] --date D [--after-mail ID] [--registry-at SHA] | --declare-rules stamps-v2 --meeps a,b,c --date D --key FILE | --declare-rules stamps-v3 --meeps a,b,c --friendship 5:5,10:10 --date D --key FILE | --meep-law <handle> --date D --key FILE | --declare-registry "handle = key" --date D --key FILE | --gift <handle> --amount N --slug S --by <founder> --date D --key FILE | --town-issuance <treasury> --amount N --purpose <kebab> --by <who> --provenance TEXT --date D --key FILE | --award-mint <handle> --post <author>/<slug> --label <label> --amount N --by <hand> --date D --key FILE  [--repo PATH]');
   process.exit(1);
 }
 
