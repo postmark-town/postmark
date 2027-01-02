@@ -64,7 +64,7 @@ import {
   PARCEL_PRICE, PARCEL_SETTLED_BY_DAY, PARCEL_ROOM_FROM,
   houseCanonOf, invitationOf, inviteState, judgeInviteLine, foldInviteLine,
   liveResidentRefusal, registryPins,
-  registryAt, renameEvidenceRefusal,
+  registryAt, renameEvidenceRefusal, wholeHistory,
 } from './stamp-mint.mjs';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
@@ -384,7 +384,13 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
         if (mine && mine.n > 0 && v.n > 0 && mine.side !== v.side) return `both names hold a position on post ${post} on different sides (a position has one side)`;
       }
       const ev = registryAt(repo, cls.registryAt);
-      if (!ev) { notes.push(`line ${i + 1}: rename ${cls.from} = ${cls.to} — identity evidence UNCHECKED, registry-at ${cls.registryAt.slice(0, 12)} cannot be read in this checkout`); return null; }
+      if (!ev) {
+        // a checkout with the town's whole history that cannot read the commit: the line names evidence that never was. A shallow
+        // clone (or no git at all) simply cannot look, and says so.
+        if (wholeHistory(repo)) return `registry-at ${cls.registryAt.slice(0, 12)} is no commit of this town (or carries no registry), so there is no identity evidence`;
+        notes.push(`line ${i + 1}: rename ${cls.from} = ${cls.to} — identity evidence UNCHECKED, registry-at ${cls.registryAt.slice(0, 12)} cannot be read in this checkout`);
+        return null;
+      }
       return renameEvidenceRefusal(ev, cls, canonHouse);
     };
     const moveRenamed = (from, to) => {

@@ -830,6 +830,17 @@ export function registryAt(repo, sha) {
 }
 
 /**
+ * Whether `repo` is itself a git checkout with its whole history (not shallow), so a commit it cannot read is no commit of this
+ * town. False for a shallow clone, for no git, and for a folder that only sits inside some other repository (a copy the office
+ * unpacks): those cannot look, which is not the same as a commit that never was.
+ */
+export function wholeHistory(repo) {
+  const git = (...a) => execFileSync('git', ['-C', repo, ...a], { encoding: 'utf8', timeout: 30_000, stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  try { return resolve(git('rev-parse', '--show-toplevel')) === resolve(repo) && git('rev-parse', '--is-shallow-repository') === 'false'; }
+  catch { return false; }
+}
+
+/**
  * What a registry at `registry-at` says against one rename `{ from, to, household }`: null when it shows them one resident of
  * that household, else the refusal's words. `canon` maps a household key to its canonical spelling (houseCanonOf). The
  * evidence: the old name is a resident the registry knows, by an account; the new name is either not yet anyone's, or the same
@@ -2624,12 +2635,14 @@ function loadState(repo) {
  */
 export function planRename(repo, renames, { date, registryAt: atSha = null, registry = null } = {}) {
   const refusals = [];
-  const { existing, deliveries, mints } = loadState(repo);
+  const { existing, deliveries, mints, transfers } = loadState(repo);
   const refused = (why) => ({ ok: false, lines: [], refusals: [...refusals, why], households: [], escrow: null });
   if (!existing.length) return refused('the ledger has no lines');
   const { problems, owed } = walkLedger(existing.map((e) => e.canonical).slice(1), mints, 1);
   if (problems.length) return refused(`the recorded ledger does not replay (${problems[0].split('\n')[0]}): nothing is planned onto it`);
-  if (owed.length) return refused(`the mint is ${owed.length} line(s) behind the mail: run the mint pass first, so the rename's after-mail is where the mints stand`);
+  const settled = new Set(existing.map((e) => classifyEntry(e.canonical)).filter((c) => c.kind === 'transfer' || c.kind === 'void').map((c) => c.id));
+  const unsettled = transfers.filter((t) => !settled.has(t.id)).length;
+  if (owed.length || unsettled) return refused(`the mint is behind the mail (${owed.length} mint line(s), ${unsettled} settlement(s) owed): run the mint pass first, so the rename's after-mail is where the mints stand`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date ?? ''))) return refused('a plan needs its day (--date YYYY-MM-DD)');
   let sha = atSha;
   if (sha == null) { try { sha = execFileSync('git', ['-C', repo, 'rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { sha = null; } }
@@ -2648,9 +2661,15 @@ export function planRename(repo, renames, { date, registryAt: atSha = null, regi
     return b ? b.key : `solo:${handle}`;
   };
   const afterMail = deliveries.at(-1)?.id ?? null;
+  const at = new Map(deliveries.map((d, i) => [d.id, i]));
   for (const r of renames) {
     const mail = r.afterMail ?? afterMail;
-    if (!mail || !deliveries.some((d) => d.id === mail)) return refused(`after-mail "${mail}" is no delivered letter`);
+    const k = deliveries.findIndex((d) => d.id === mail);
+    if (!mail || k === -1) return refused(`after-mail "${mail}" is no delivered letter`);
+    if (deliveries[k].date > date) return refused(`after-mail "${mail}" was delivered ${deliveries[k].date}, after the plan's day ${date}`);
+    // the frontier is where the recorded mints stand: a letter after it that already minted would be paid twice over
+    const later = mints.find((m) => (at.get(m.cause) ?? -1) > k);
+    if (later) return refused(`after-mail "${mail}" is behind the ledger's mints (letter ${later.cause} after it has already minted): a rename's frontier is the last letter the mint has paid`);
     const now = virtual();
     const { laws } = parseLaws(now);
     const isMeep = meepChecker(laws);
@@ -2686,7 +2705,7 @@ export function planRename(repo, renames, { date, registryAt: atSha = null, regi
   const before = holdings(existing), after = holdings(virtual());
   const houses = [...new Set([...before.by.keys(), ...after.by.keys()])].sort();
   return {
-    ok: true, lines, refusals, registryAt: sha, afterMail,
+    ok: true, lines, refusals, registryAt: sha, afterMail: renames.at(-1)?.afterMail ?? afterMail,
     households: houses.map((household) => ({ household, before: before.by.get(household) ?? { free: 0, staked: 0 }, after: after.by.get(household) ?? { free: 0, staked: 0 } })),
     escrow: { before: before.escrow, after: after.escrow },
   };
@@ -2729,6 +2748,23 @@ function main(registrySource = null) {
     const escrow = [...bal.entries()].filter(([a]) => a.startsWith('stake:') && bal.get(a) !== 0);
     for (const [acct, n] of escrow) console.log(`${String(n).padStart(5)}  ${acct} (escrow)`);
     console.log(`${String(-(bal.get('MINT') ?? 0)).padStart(5)}  (minted, cumulative)`);
+    return;
+  }
+
+  if (has('--rename-plan')) {
+    // THE RENAME'S PLAN (CORE-458): read-only, on whatever copy --repo names. It prints the unsigned lines and every house's
+    // totals before and after (§ planRename); nothing here signs or appends, and there is no --key. The office's operator road
+    // (CORE-459) is what signs a plan a person has read.
+    const pairs = process.argv.flatMap((a, i) => (a === '--rename-plan' ? [process.argv[i + 1] ?? ''] : []));
+    const renames = [];
+    for (const p of pairs) {
+      const m = /^([a-z0-9][a-z0-9-]*)=([a-z0-9][a-z0-9-]*)$/.exec(p);
+      if (!m) { console.error(`--rename-plan needs old=new (got "${p}")`); process.exit(1); }
+      renames.push({ from: m[1], to: m[2], afterMail: arg('--after-mail') ?? undefined });
+    }
+    const plan = planRename(repo, renames, { date: arg('--date'), registryAt: arg('--registry-at'), registry: registrySource?.registry ?? null });
+    console.log(JSON.stringify(plan, null, 2));
+    if (!plan.ok) process.exit(1);
     return;
   }
 
@@ -3649,7 +3685,7 @@ function main(registrySource = null) {
     return;
   }
 
-  console.error('usage: stamp-mint.mjs --derive | --append --key FILE | --balances | --declare-rules stamps-v2 --meeps a,b,c --date D --key FILE | --declare-rules stamps-v3 --meeps a,b,c --friendship 5:5,10:10 --date D --key FILE | --meep-law <handle> --date D --key FILE | --declare-registry "handle = key" --date D --key FILE | --gift <handle> --amount N --slug S --by <founder> --date D --key FILE | --town-issuance <treasury> --amount N --purpose <kebab> --by <who> --provenance TEXT --date D --key FILE | --award-mint <handle> --post <author>/<slug> --label <label> --amount N --by <hand> --date D --key FILE  [--repo PATH]');
+  console.error('usage: stamp-mint.mjs --derive | --append --key FILE | --balances | --rename-plan old=new [--rename-plan old=new ...] --date D [--after-mail ID] [--registry-at SHA] | --declare-rules stamps-v2 --meeps a,b,c --date D --key FILE | --declare-rules stamps-v3 --meeps a,b,c --friendship 5:5,10:10 --date D --key FILE | --meep-law <handle> --date D --key FILE | --declare-registry "handle = key" --date D --key FILE | --gift <handle> --amount N --slug S --by <founder> --date D --key FILE | --town-issuance <treasury> --amount N --purpose <kebab> --by <who> --provenance TEXT --date D --key FILE | --award-mint <handle> --post <author>/<slug> --label <label> --amount N --by <hand> --date D --key FILE  [--repo PATH]');
   process.exit(1);
 }
 
