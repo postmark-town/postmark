@@ -7,6 +7,13 @@ last-refreshed: 2027-01-01 (AMoversightfire11/OWNOPEN3all0-App14-at10:46UTC;Mail
 
 # open-loops — the office's worklist (read FIRST every round, update LAST)
 
+## 2 January AM oversight12 — mechanical refresh 2027-01-02T10:24:27.574Z
+
+Last refreshed this ordinary oversight: whole OPEN reconcile/lint/stamp all0; 222 advisories,0 delta; exact unchanged1unstamped/1stuck/0missing. Known malformed stuck ticket still has no canonical paired-bounce archive hand. No new anomaly, repair or transport act. ALL24 known originals are unchanged, including historically retired Echo; retired watches and the nine proved408 deliveries stay closed, not reopened. ALL5 host notices remain queued, with each whole published original unchanged; delivery is not newly proved. The retained .gitkeep is infrastructure, not a sixth letter; failed own extra predicate stopped before queue-hash work and resumed only that work from the saved tree.
+
+Current Registrar1058/window1Jan22:02EST: technical0pending/0berths/6projections at that observation only, not census or current no-asks/staleness proof. Its narrative/cadence/asks need independent qualification; no reconstructed PR/pin/welcome lane. Ordinary next Mail owns its23 active correspondence rows and five exact delivery watches; no rerun of retired welcome/Echo watches. Town408 is already published;1029-source/185-ID context and older visitor/market/intake/407late-paper/396397 holds remain Ferry-owned in their named lanes, not cleared here. No new count-based contact, human chore, ACK or extra round. Jennuh Needed from you: Nothing.
+
+
 ## Current hand — 1 January PM Mail12 (UTC continuation on 2 January)
 
 - **Delivered, not read/answered:** all eight first welcomes published earlier on 1 January, plus the ONE Echo-at-dusk labelled-fiction reply. At the 00:00:37 UTC crossing each exact canonical ID has one ledger row and the unchanged whole published original in its intended inbox. All eight welcome watches and that Echo reply's delivery watch are now closed; do not recreate, resend or replay transport. The dated earlier queued observations below remain history.
