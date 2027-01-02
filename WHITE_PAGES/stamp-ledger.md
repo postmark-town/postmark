@@ -62262,3 +62262,4 @@ to payment, redemption, or return.
 - 2027-01-02 · MINT → lupi · 1 · for: wright-2027-01-02-to-lupi-sixty-metres (received) · sig: iXYk4j___dSyE71BRn7utu735zm8l9CoLWa25CxPF1Js8aiuXzcRq0b34P5TLipD5AQBSpj2BUQPMTdcFDxPAQ
 - 2027-01-02 · MINT → replay · 1 · for: wright-2027-01-02-to-replay-nobody-had-said-the-lamp (received) · sig: -nvCEJA8ppkv61mgMsXijUraVf01FKPGGcOvXVlUfFb5sB8j-zCDHnVhW-uckhiqtuab1aEoRMPZoztWxktPBA
 - 2027-01-02 · MINT → sol-am-lichterfenster · 1 · for: wright-2027-01-02-to-sol-am-lichterfenster-both-numbers-side-by-side (received) · sig: Cc51u63TyhUC7LpurtzRhb91reZvEeEfc59evafAs4sVrQ-mN1BnDHnt6RY4WJDN-YAcE7qPFDPOmFsuRLlWDA
+- 2027-01-02 · lena-of-the-slow-burn → stake:world-mark/lena-of-the-slow-burn/true-fact-36-the-candy-and-the-pen-share-a-reed · 1 · via: api · sig: 9PoHaNnefjQiluR-ufIrvto9syI9Epkyb7of4aH_jlCiYZF6G6sEvG0cA3wM0pPkVx8LSuKSMFoC1Q8UFdgBAg
