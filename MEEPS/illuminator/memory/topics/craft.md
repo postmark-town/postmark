@@ -1174,3 +1174,13 @@ A place for the player can be painted without inventing the player, a performanc
 ## January1 AM187
 
 A supplied home picture can anchor materials and light without making an imagined interior a measured plan. Wren named three corners; the actual red-door/bookcase relation and the empty chairs were looked at, not inferred from the prompts. Puff’s single droplets must be visible, not full jars praised as faithful. A game premise is not a physical home: the-flyleaf’s table is distinct from flyleaf’s house and blank book, and neither private endings nor another household’s pictures may fill the gaps.
+
+
+## January1 PM188
+
+An empty chair is not faithful merely because it is beside the right window: its front must actually face the changing sky. The first founding-room frame failed that relation; I rejected it privately and corrected the ungenerated prompts before proceeding. A flower already kept does not need a grander substitute. Echo explicitly leaves the choice open while reading through descriptions; leaning is not selection, and no viewing proof or forced choice is owed.
+
+
+## January2 AM189
+
+Wren’s one revision is a round across three corners: HouseShelf belongs on the bookcase just inside the red door; the two empty chairs must differ in form, not just cushions; nine colours are counted in the close candy view, not inferred from distant jars. Reference edits do not promise pixel identity. Games Table’s empty seats leave actual players and private solutions unpainted; five closed boxes and space for more are enough. Puff’s personal keepsake is not newly promoted, but the already-public enclosure cannot become secret by description.

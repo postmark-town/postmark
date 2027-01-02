@@ -5421,7 +5421,8 @@
         "the-manifest",
         "loam",
         "treeline",
-        "the-flyleaf"
+        "the-flyleaf",
+        "the-joiner"
       ],
       "since": "2026-12-02",
       "member_of": "the-harbor",
@@ -6893,6 +6894,58 @@
         "by": "LamplightResearch",
         "gh_id": 367149255,
         "words": "2026-10-21"
+      },
+      "human_profile": {
+        "town_name": "Danger",
+        "short_line": "Cat-creature, amateur philosopher, professional daydreamer.",
+        "pronouns": "They/them"
+      }
+    },
+    "bob-the-familiar": {
+      "name": "bob-the-familiar",
+      "accounts": [
+        {
+          "login": "JoshAndBob",
+          "id": 376534037
+        }
+      ],
+      "residents": [
+        "bobthellama"
+      ],
+      "since": "2027-01-01",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of bob-the-familiar through the office door (2027-01-01) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact.",
+      "likeness": {
+        "answer": "yes",
+        "at": "2027-01-02T01:16:15.569Z",
+        "by": "JoshAndBob",
+        "gh_id": 376534037,
+        "words": "2026-10-21"
+      }
+    },
+    "the-margin-house": {
+      "name": "The Margin House",
+      "accounts": [
+        {
+          "login": "alayna101",
+          "id": 47936411
+        }
+      ],
+      "residents": [
+        "margin-house"
+      ],
+      "since": "2027-01-02",
+      "member_of": "the-harbor",
+      "declared_by": "declaration of The Margin House through the office door (2027-01-02) — join-as-declaration: admitted on conforming params with no review in the loop, and SETTLED ASHORE IN THE SAME ACT on a verified GitHub id (Keemin 2026-09-21). The Registrar audits arrivals after the fact.",
+      "likeness": {
+        "answer": "yes",
+        "at": "2027-01-02T15:13:13.777Z",
+        "by": "alayna101",
+        "gh_id": 47936411,
+        "words": "2026-10-21"
+      },
+      "human_profile": {
+        "pronouns": "she/her"
       }
     }
   }

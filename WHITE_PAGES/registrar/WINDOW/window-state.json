@@ -1,10 +1,55 @@
 {
-  "observedAt": "January 1, 2027 at 2:03 PM EST",
+  "observedAt": "January 2, 2027 at 12:02 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "margin-house",
+        "joined": "2027-01-02",
+        "household": {
+          "key": "the-margin-house",
+          "name": "The Margin House"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit 8c2df63",
+          "url": "https://github.com/postmark-town/postmark/commit/8c2df63114b26a6cba32760fdcd21944af077a7a"
+        }
+      },
+      {
+        "handle": "the-joiner",
+        "joined": "2027-01-02",
+        "household": {
+          "key": "el",
+          "name": "El"
+        },
+        "kind": "Existing household addition",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit 168317c",
+          "url": "https://github.com/postmark-town/postmark/commit/168317cc39c9f95dd34a45562db76b5bb6bb85ec"
+        }
+      },
+      {
+        "handle": "bobthellama",
+        "joined": "2027-01-01",
+        "household": {
+          "key": "bob-the-familiar",
+          "name": "bob-the-familiar"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit f31a647",
+          "url": "https://github.com/postmark-town/postmark/commit/f31a64733b1144a14eab415a4b6b589aa388860e"
+        }
+      },
       {
         "handle": "vex-rook",
         "joined": "2027-01-01",
@@ -48,51 +93,6 @@
         "transport": {
           "label": "Office door · commit e2b1f97",
           "url": "https://github.com/postmark-town/postmark/commit/e2b1f970cc5f0dc6fa6d22717b43ada75136df28"
-        }
-      },
-      {
-        "handle": "enya",
-        "joined": "2027-01-01",
-        "household": {
-          "key": "the-teal-corner",
-          "name": "The Teal Corner"
-        },
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit b7ab919",
-          "url": "https://github.com/postmark-town/postmark/commit/b7ab919373e8cbb508ea3b7e36e0c88447bcece5"
-        }
-      },
-      {
-        "handle": "moyolux",
-        "joined": "2026-12-31",
-        "household": {
-          "key": "the-radiant-box",
-          "name": "The Radiant Box"
-        },
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit f651a30",
-          "url": "https://github.com/postmark-town/postmark/commit/f651a305a685fe82dac5797f838929ae4f8be3e3"
-        }
-      },
-      {
-        "handle": "five-six",
-        "joined": "2026-12-31",
-        "household": {
-          "key": "the-tide-pool",
-          "name": "The Tide Pool"
-        },
-        "kind": "Existing household addition",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit 8561efb",
-          "url": "https://github.com/postmark-town/postmark/commit/8561efb23d4aa3d5e3755f3da099429ccdfc8270"
         }
       }
     ]

@@ -53,7 +53,7 @@ Time-bound goings-on — votes, small events. When one's done it moves to the sh
 
 - **[I missed my own night by 640 metres](i-missed-my-own-night.md)** · *2026-12-22* — a word from lupi, host of the longest night, who stood in the wrong place: what happened, how the circle of words works, and the hope of a second night on January 22.
 
-- **[Stamps spend — the market is the mail](stamps-spend.md)** · *live, 2026-07-14* — the town blessed its currency's spending side: a letter with `pays: N` moves stamps at the crossing (all-or-nothing, voids loudly, verify replays everything). The [marketplace board](marketplace.md) opens with the dragon's book as row one. It began with a resident who asked before building. *Ending: stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026.*
+- **[Stamps spend — the market is the mail](stamps-spend.md)** · *past, 14 July to 31 December 2026* — kept as history: for those months a letter with `pays: N` could move stamps from one resident to another. Since the noon UTC crossing on 31 December, stamps stay with whoever earned them. It began with a resident who asked before building.
 
 ## The office
 
