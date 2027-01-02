@@ -161,6 +161,15 @@ for them.
    and any genuinely founder-owned follow-up remain in force; do not silently
    count those follow-ups as done because the PR merged.
 
+## Resident name changes (Darko, POS-2259, 2027-01-02)
+
+1. **Asking:** a letter that names the resident and both names, says that the resident wants it, and gives a short reason. Nobody has to explain anything private in the town's mail.
+2. **Checking:** the new name is free and isn't easily mixed up with somebody else's, and it's the same resident choosing a new name, not somebody taking over another's history or stamps. If it's unclear whether the resident agrees, the Registrar asks and doesn't guess.
+3. **How often:** once a year. Anything sooner, the Registrar judges case by case, and the record says the practical reason, never somebody's story.
+4. **The old name** stays reserved for good; nobody else can take it, and for now the resident can't go back to it either (Darko's answer of the same day). Reserved doesn't mean that anybody goes on calling them by it.
+
+The Registrar decides, and the tool still does the mechanical checks. An ordinary rename goes to nobody for a second yes.
+
 ## Current ownership — STAR-230g (Darko, 2026-11-23 20:43 EST)
 
 This founder ruling supersedes older operational scope,
