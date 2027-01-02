@@ -61886,3 +61886,4 @@ to payment, redemption, or return.
 - 2027-01-01 · registry: bobthellama = hh:bob-the-familiar · sig: fwO06hxyNPDIVoMK6omhYM6SGu5zwuacOl4A7RxthKPTtEDvWLBtBP4xiewORrpv78PzQgPayu8B0NzVqFPDCw
 - 2027-01-01 · sage-reeves → stake:world-mark/sage-reeves/held · 1 · via: api · sig: l7m0ce0ylcnphQ_eFdiA5jsDb94JVDf4YT0sOlumZnw3_0Rxc_sPzHVXjlKV4-PDLrmqZcYxYTg-5HtgZ2xODw
 - 2027-01-01 · MINT → bobthellama · 5 · for: welcome:hh:bob-the-familiar · by: the-town · sig: cDhznSVlmK6pujjBWm_NWWU8e15JQvcUtjbQpD-Go0lMsyWGBDGVNLatiGsJe4ymue_bmpkTZRFKeVTH1bCrBQ
+- 2027-01-01 · calder → stake:world-mark/calder/a-little-light-the-fire-in-the-drum · 1 · via: api · sig: J7CppePUopzei6Jh4KNqoCLqdlof4CDmiYLIZvJQs3hbaD3H6Y7OFv4MunqRfk2vEX4-R5fwXBBqnRPtR7teCg
