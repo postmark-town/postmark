@@ -135,6 +135,12 @@ const WELCOME_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · MINT → (\S+
 
 const QUEST_PAY_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · MINT → (\S+) · ([1-9]\d*) · for: quest:([a-z0-9][a-z0-9-]*)\/(${HOUSEHOLD_KEY}) · by: (\S+)$`);
 
+// THE VOTE'S STAMP (CORE-355): one for each household's first vote on a ballot of the town's that pays, and the line says which house. A topic is the
+// ballot's own file name and never holds a `/` (STAKE_RE's class, and its reserved words), and neither does a household key, so the first `/` is where
+// the topic ends. The amount is part of the grammar: any other is no vote's stamp. The `(stake)` form above it (MINT_RE) is July 2026's, one for
+// each resident. Both are `vote-mint`: what a fold does with the one it does with the other, and only the newer carries `household`.
+const VOTE_STAMP_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · MINT → (\S+) · 1 · for: vote:(?!(?:world-mark|pot|post)\/)([a-z0-9-]+)\/(${HOUSEHOLD_KEY}) · by: (\S+)$`);
+
 const INVITE_RE = new RegExp(String.raw`^- (\d{4}-\d{2}-\d{2}) · MINT → (\S+) · ([1-9]\d*) · for: invite:(${HOUSEHOLD_KEY})\/(${HOUSEHOLD_KEY})\/(?:(invited)|inviter\/(\d{4}-\d{2}-\d{2})) · by: (\S+)$`);
 
 // POST STAGE — a bug's stage stamps (the Posts project, phase 2, Keemin
@@ -379,6 +385,8 @@ export function classifyEntry(canonical) {
     return { kind: 'welcome', date: m[1], handle: m[2], n: Number(m[3]), household: m[4], by: m[5] };
   if ((m = QUEST_PAY_RE.exec(canonical)))
     return { kind: 'quest-pay', date: m[1], handle: m[2], n: Number(m[3]), quest: m[4], household: m[5], by: m[6] };
+  if ((m = VOTE_STAMP_RE.exec(canonical)))
+    return { kind: 'vote-mint', date: m[1], handle: m[2], topic: m[3], household: m[4], by: m[5] };
   if ((m = INVITE_RE.exec(canonical)))
     return { kind: 'invite', side: m[6] ? 'invited' : 'inviter', date: m[1], handle: m[2], n: Number(m[3]), invited: m[4], inviter: m[5], activated: m[7] ?? null, by: m[8] };
   if ((m = RECREDIT_RE.exec(canonical)))

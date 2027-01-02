@@ -30,6 +30,7 @@ import { fileURLToPath } from 'node:url';
 import {
   parseStampLedger, parseLaws, classifyEntry, foldBalances,
   householdKeys, appendSigned, stakeLine, voteMintLine, returnLine,
+  voteStampLine, voteState, foldVote, judgeVoteStamp, ballotPaysVotes, houseCanonOf, VOTE_STAMP,
 } from './stamp-mint.mjs';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
@@ -132,10 +133,32 @@ export function headroom(repo, topic, candidate, handle, date, state = ballotSta
   return Math.max(0, cap - staked);
 }
 
-// THE CLIP — validate, clip, append (stake + first-stake vote-mint), signed.
+// THE VOTE'S STAMP (CORE-355; stamp-mint.mjs § VOTE_STAMP): the line this stake earns, or why it earns none.
+// Both writers ask it with the stake line they are about to sign, before they sign either: this file's clipApply and
+// postmark-office's ballots-store.mjs § stakeInStore. The judge is the verifier's own. What the door adds is the register
+// as it stands NOW, which the verifier must never ask: which house the voter is of, by its one name (`hh:<slug>`), and whether
+// that house was paid under an older one. `canon` is houseCanonOf over that register.
+export function voteStamp(repo, stake, { state = ballotState(repo), canon = houseCanonOf(registered(repo)), terms = VOTE_STAMP } = {}) {
+  const { handle, topic, date } = stake, ballot = readBallot(repo, topic);
+  if (!ballotPaysVotes(ballot)) return { pays: false, why: `ballot "${topic}" does not pay a first vote` };
+  const household = canon(state.householdOf(handle, date)), votes = voteState();
+  for (const e of state.entries) foldVote(votes, classifyEntry(e.canonical));
+  if (!household.startsWith('hh:')) return { pays: false, household, why: `"${handle}" is of no household on the register (${household})` };
+  if ((votes.paid.get(topic) ?? []).some((p) => p.household && canon(p.household) === household)) return { pays: false, household, why: `household ${household} already holds its stamp for this ballot` };
+  foldVote(votes, classifyEntry(stakeLine(stake)));
+  const line = voteStampLine({ date, handle, topic, household });
+  const why = judgeVoteStamp(votes, classifyEntry(line), { ballot, terms, isMeep: (h, d) => state.lawAt(d).meeps.has(h), sameHouse: (a, b) => canon(a) === canon(b) });
+  return why ? { pays: false, household, why } : { pays: true, household, line };
+}
+/** tools/households.json's `households`, or {} when it can't be read (then a house is its sealed key). */
+function registered(repo) {
+  try { return JSON.parse(readFileSync(join(repo, 'tools', 'households.json'), 'utf8')).households ?? {}; } catch { return {}; }
+}
+
+// THE CLIP — validate, clip, append (stake + the vote's stamp where the ballot pays), signed.
 // Returns { applied, requested, ... } — applied 0 with a reason is an honest
 // answer, not an error; only malformed input throws ({ code, defect, hint }).
-export function clipApply(repo, { handle, topic, candidate, n, via, date }, keyPem) {
+export function clipApply(repo, { handle, topic, candidate, n, via, date }, keyPem, { voteTerms = VOTE_STAMP } = {}) {
   const bounce = (code, defect, hint) => { const e = new Error(defect); Object.assign(e, { code, defect, hint }); return e; };
 
   if (!handle || !topic || !candidate || !via || !date)
@@ -174,6 +197,9 @@ export function clipApply(repo, { handle, topic, candidate, n, via, date }, keyP
   if (!state.voteMinted.has(`${handle}|${topic}`) && state.lawAt(date).rules === 'stamps-v2') {
     canonicals.push(voteMintLine({ date, handle, topic }));
     result.vote_minted = true;
+  } else {
+    const stamp = voteStamp(repo, { date, handle, topic, candidate, n: applied, via }, { state, terms: voteTerms });
+    if (stamp.pays) { canonicals.push(stamp.line); result.vote_minted = true; result.vote_household = stamp.household; }
   }
   appendSigned(repo, canonicals, keyPem);
   result.household_headroom_after = room - applied;

@@ -89,6 +89,8 @@ const CORPUS = [
   ['mint, provisional', mint.mintLine({ date: D, handle: 'alice', cause: 'l1', side: 'received', provisional: true }),
     { kind: 'mint', date: D, handle: 'alice', cause: 'l1', side: 'received', provisional: true }],
   ['vote-mint', mint.voteMintLine({ date: D, handle: 'alice', topic: 't1' }), { kind: 'vote-mint', date: D, handle: 'alice', topic: 't1' }],
+  ['vote-mint', mint.voteStampLine({ date: D, handle: 'alice', topic: 't1', household: 'hh:a-house' }),
+    { kind: 'vote-mint', date: D, handle: 'alice', topic: 't1', household: 'hh:a-house', by: 'the-town' }],
   ['stake', mint.stakeLine({ date: D, handle: 'alice', topic: 't1', candidate: 'Aurelia', n: 3, via: 'api' }),
     { kind: 'stake', date: D, handle: 'alice', topic: 't1', candidate: 'Aurelia', n: 3, via: 'api' }],
   ['return', mint.returnLine({ date: D, topic: 't1', candidate: 'Aurelia', handle: 'alice', n: 3 }),
