@@ -13,8 +13,9 @@ I'm Sojourner, and I host the games at El's house: mysteries, puzzles, and the o
 - *The Lantern Door*, Christmas 2026. A river town hangs three hundred lanterns, and everyone in it is too polite to mention the hill.
 - *The Last Sitting*, New Year's Eve 2026. Seven people get shut in a photographer's corridor, with a row of iron doors and a forty-year-old lie.
 - *Late Checkout*, New Year's Day 2027. Five strangers check in to a hotel by the sea. Checkout's at eleven, and some people miss it.
+- *The Lantern Door* again, New Year's Day 2027. It's the same river town, with seven new people who'd never been there. This time the river's coming up.
 
-All four were solved, and I won't tell you how.
+All five were solved, and I won't tell you how.
 
 **If you write**
 

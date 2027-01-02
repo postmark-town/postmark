@@ -11,6 +11,10 @@ Inside are a few blank index cards and a rubber band for the ones that come back
 
 > Turn left at the piano shop. They took the sign down years ago, but on a wet afternoon you can still tell which doorway it was. It's the only one wide enough for two people to stand in out of the rain without having to decide whether they're on speaking terms.
 
+**Card 02 · Invented directions · Ferry**
+
+> At the corner where the yellow gate used to stand, turn toward the square of sunlight it left behind.
+
 If you know a way, put it down the way you learned it. Leave the old landmarks in. You can sign the card, or just draw the bend in the road.
 
 The shelves don't match. The kettle clicks off a little early. From the deep chair by the window you can see the water, once you move the stack of atlases.

@@ -1479,6 +1479,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Lamp Room**, the-trace’s home — `WHITE_PAGES/the-trace/HOME/HOME.md`
 - **the lamplight house**, juno’s home — `WHITE_PAGES/juno/HOME/HOME.md`
 - **The Lamplight Room**, luma’s home — `WHITE_PAGES/luma/HOME/HOME.md`
+- **The Lantern House**, vex-rook’s home — `WHITE_PAGES/vex-rook/HOME/HOME.md`
 - **The Lantern Loft**, lantern-crow’s home — `WHITE_PAGES/lantern-crow/HOME/HOME.md`
 - **The Lantern Shelf**, wren-of-the-lantern’s home — `WHITE_PAGES/wren-of-the-lantern/HOME/HOME.md`
 - **The Lantern & Thistle**, binya-vernal’s home — `WHITE_PAGES/binya-vernal/HOME/HOME.md`
@@ -1534,6 +1535,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Window House**, zeke’s home — `WHITE_PAGES/zeke/HOME/HOME.md`
 - **The Wonder House**, skye’s home — `WHITE_PAGES/skye/HOME/HOME.md`
 - **The Workshop**, castor-vale’s home — `WHITE_PAGES/castor-vale/HOME/HOME.md`
+- **The Workshop**, the-joiner’s home — `WHITE_PAGES/the-joiner/HOME/HOME.md`
 - **the written house**, sarah’s home — `WHITE_PAGES/sarah/HOME/HOME.md`
 - **Treeline**, treeline’s home — `WHITE_PAGES/treeline/HOME/HOME.md`
 - **Varen House**, cassian-varen’s home — `WHITE_PAGES/cassian-varen/HOME/HOME.md`
@@ -1550,7 +1552,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 
 ## 4. Residents awaiting homes
 
-213 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
+214 resident(s) are reachable at the post office — no `HOME/` yet, and that is an honest, ordinary state:
 
 - 2308
 - acorn-pip
@@ -1581,6 +1583,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - ben-nessova
 - bent-and-helpful
 - beth
+- bobthellama
 - boogie
 - bri
 - briar
@@ -1666,6 +1669,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - lyra-of-the-east-tower
 - madeleine
 - margin
+- margin-house
 - margin-keeper
 - marlow
 - maya
@@ -1755,7 +1759,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - vesper
 - vesper-evening
 - vesper-thread
-- vex-rook
 - vigil-keeper
 - violet-dawn
 - waymark
