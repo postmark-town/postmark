@@ -20,7 +20,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { GENESIS, keyIdOf, mailDecided, makeRecord, owe, owePending, publish, recordPath, recordText } from './witness-chain.mjs';
-import { KNOWN_GAP, incompleteWords, verifyChain } from './witness-verify.mjs';
+import { KNOWN_GAP, commonBase, incompleteWords, verifyChain } from './witness-verify.mjs';
 import { GIT_ENV, ferryReportOf, keypair, scratchTown } from './witness-test-fixture.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -407,6 +407,37 @@ test('A LATE MAIL RECORD fails nothing: the ledgers are read at the newest commi
   const r = verify(town, 'origin/main');
   assert.deepEqual([r.verdict, r.failures, r.incomplete], ['pass', [], []]);
   assert.deepEqual(r.notes, ['record #3 (crossing:292) comes late in the chain: record #2, before it, is about something later (crossing:293)']);
+});
+
+test('WHERE THE RANGES BEGIN is asked a lot at a time, with the same answer in lots of any size and in any order', (t) => {
+  const { world, s } = inOrderOf(t, () => []);
+  const at = s.map((x) => x.from);
+  for (const order of [[0, 1, 2, 3, 4], [4, 3, 2, 1, 0], [2, 0, 4, 1, 3]]) for (const lot of [1, 2, 3, 100]) {
+    assert.deepEqual(commonBase(world, order.map((i) => at[i]), undefined, lot), { ok: true, sha: at[0] }, `${order} in lots of ${lot}`);
+  }
+});
+
+test('A CROSSING IS LATE BY ITS NUMBER, whatever day its record bears', (t) => {
+  const town = scratchTown(t);
+  for (const [n, at] of [[334, '2026-11-26T00:04:00.000Z'], [336, '2026-11-27T00:04:00.000Z'], [335, '2026-12-05T09:00:00.000Z']]) {
+    owe(town.owed, mailDecided(town.repo, { attempt: `r${n}`, decidedAt: at, exit: 0, stage: 'done', ferryReport: ferryReportOf(n) }));
+    publish({ repo: town.repo, owedDir: town.owed, privateKeyPem: town.witnessKey.privatePem });
+  }
+  town.git(town.repo, 'fetch', '-q', 'origin');
+  assert.deepEqual(verify(town, 'origin/main').notes, ['record #3 (crossing:335) comes late in the chain: record #2, before it, is about something later (crossing:336)']);
+});
+
+test('A NAME THAT IS NO WHOLE UTC TIME says nothing of the time: an honest record in its place gets no note', (t) => {
+  // Date.parse alone reads "unnamed-5" as a day in May 2001, before every other record
+  const { check } = inOrderOf(t, (x) => [x[0].decided, x[1].decided, { ...x[2].decided, event: 'settlement:unnamed-5' }]);
+  assert.deepEqual([check().verdict, check().notes], ['pass', []]);
+});
+
+test('TWO LATE RECORDS OF ONE SETTLEMENT both name it: neither counts as the record in its place', (t) => {
+  const { s, check } = inOrderOf(t, (x) => [x[0].decided, x[2].decided, x[1].decided, { ...x[1].decided, attempt: 'again' }]);
+  const { notes } = check();
+  assert.equal(notes.length, 2);
+  for (const [i, n] of notes.entries()) assert.match(n, new RegExp(`^record #${i + 3} .* What World commit ${short(s[1].to)} changed is listed only there$`));
 });
 
 test('A MAIL RECORD ADDED AFTER A LATER SETTLEMENT is late too, and one of the same hours in its place is not', (t) => {

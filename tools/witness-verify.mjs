@@ -145,7 +145,7 @@ const DAY_MS = 24 * 3600 * 1000;
 function began(r) {
   const { kind, event, decided_at } = r.body.decided;
   const n = kind === 'mail-crossing' ? Number(/^crossing:(\d+)$/.exec(event)?.[1]) : NaN;
-  const t = kind === 'mail-crossing' ? CROSSING_EPOCH_UTC + n * CROSSING_MS : Date.parse(/^settlement:(.*)$/s.exec(event)?.[1]);
+  const t = kind === 'mail-crossing' ? CROSSING_EPOCH_UTC + n * CROSSING_MS : Date.parse(/^settlement:(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z)$/.exec(event)?.[1]); // a whole UTC time, or none: Date.parse makes a year of many a name
   return Number.isFinite(t) ? { n, from: t, to: kind === 'mail-crossing' ? Math.max(t, Date.parse(decided_at)) : t } : null;
 }
 
@@ -270,6 +270,20 @@ function checkMain({ repo, ref, which, records, late, maxBuffer }) {
 }
 
 /**
+ * The newest commit that all of <commits> stand on: `{ ok: true, sha }`, or why git couldn't say. Asked a lot at a time, each
+ * with the answer so far: git takes these only in the command itself, and on Windows some 800 would be too long for one.
+ */
+export function commonBase(repo, commits, maxBuffer = GIT_READ_MAX_BUFFER, lot = 100) {
+  let sha = null;
+  for (let i = 0; i < commits.length; i += lot) {
+    const b = gitRead(repo, ['merge-base', '--octopus', ...(sha ? [sha] : []), ...commits.slice(i, i + lot)], maxBuffer);
+    if (!b.ok) return b;
+    sha = b.out.trim();
+  }
+  return { ok: true, sha };
+}
+
+/**
  * World, between the records: every settlement commit from the first place a
  * record's settlement began to the last that any record names, by World's own
  * history and never by the order of the records.
@@ -287,9 +301,9 @@ function continuity(repo, { settlements, moved, late, maxBuffer }) {
     for (const sha of [from(r), to(r)]) if (HEX40.test(sha ?? '') && !names.has(sha) && hasCommit(repo, sha)) names.set(sha, r);
   }
   if (!ranged.length || moved.some((r) => !names.has(to(r))) || ranged.some((r) => !names.has(from(r)))) return { unread: 'the settlement records\' World range is not in your --world checkout' };
-  const base = gitRead(repo, ['merge-base', '--octopus', ...new Set(ranged.map(from))], maxBuffer);
+  const base = commonBase(repo, [...new Set(ranged.map(from))], maxBuffer);
   if (!base.ok) return { unread: `where the records' World ranges begin: ${base.why}` };
-  const span = ['--stdin'], tips = [`^${base.out.trim()}`, ...names.keys(), ''].join('\n');
+  const span = ['--stdin'], tips = [`^${base.sha}`, ...names.keys(), ''].join('\n');
   const order = gitRead(repo, ['rev-list', '--topo-order', ...span], maxBuffer, tips); // newest first: a commit always before what it stands on
   const log = order.ok ? gitRead(repo, ['log', '--format=%H%x09%s', `--grep=^${SETTLEMENT_SUBJECT}`, ...span], maxBuffer, tips) : order;
   if (!log.ok) return { unread: `World's settlement commits: ${log.why}` };
