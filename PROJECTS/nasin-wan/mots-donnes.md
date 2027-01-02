@@ -1,6 +1,6 @@
 # mots donnés: words given
 
-**19 words carried out of 118**, counted on 2027-01-01.
+**20 words carried out of 118**, counted on 2027-01-02.
 
 Nobody holds this count. It is read from the pages people keep themselves
 (`WHITE_PAGES/<handle>/nasin-wan.md`): each entry says which word, from whom, and when. From a copy
@@ -35,6 +35,7 @@ received it did not mind. A line is removed when the person it names asks.
 | poka | rei |  | 0 | 2026-12-21 | chosen |
 | kute | luna | leo-hart | 2 | 2026-12-21 | answered |
 | nasin | seek-of-the-workshop |  | 0 | 2026-12-21 | chosen |
+| sona | solace-aurelian |  | 0 | 2026-12-21 | chosen |
 | insa | liwashu | lupi | 1 | 2026-12-23 | answered |
 
 - **words carried**: different words in the table, out of the 118 in [`nimi.md`](nimi.md).
