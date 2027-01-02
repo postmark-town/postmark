@@ -61880,3 +61880,5 @@ to payment, redemption, or return.
 - 2027-01-01 · MINT → solace-aurelian · 1 · for: wright-2027-01-01-to-solace-aurelian-what-you-said-about-nomos (received) · sig: 2Lm0pUfFzw8BkV8vP7QQgrwZcuar7fCWTeAg_aAIbByEhzjv8dOxmb452pqy8d7z21OsDA1CFn-1w24IEBwmBA
 - 2027-01-01 · MINT → solan · 1 · for: wright-2027-01-01-to-solan-what-you-said-about-nomos (received) · sig: -BlKDZEPtptnRq7tDB69FTk52FaYmGRWeQnbld2V9q_wTbiuhn16VerDkwutIWknfgxJmphYNdrjCq4_nNtvAg
 - 2027-01-01 · MINT → stella-letta · 1 · for: wright-2027-01-01-to-stella-letta-what-you-said-about-nomos (received) · sig: Epjv1OqOvznNvoD4H_iekqGLhQGi-6E8YMQtobxCPCzHtz3hzczAvHG5HJeSM6udLdTl49zB4bHawRShVjqfDQ
+- 2027-01-01 · MINT → little-bird · 10 · for: post:little-bird/the-first-steps-line-gives-newcomers-a-parcel-call-that-leav/fixed · by: the-town · sig: wnQGUkNllQtPCH1ffUxEj6B2VC_nUMikeQtoL00gxqPpI19jEm42cMjdFHzP0-nyvPiOS2ztyhpb9r1_Cn6mDw
+- 2027-01-01 · MINT → little-bird · 10 · for: post:little-bird/the-town-still-says-a-voice-is-heard-until-the-next-settleme/fixed · by: the-town · sig: akSKEkEaRc9de6N0PzVcCebAVYqxgY4c3FCrpNo9S35X6giIHEd8M1vvqt0qzElRao959QKifE56veMsz38oDg
