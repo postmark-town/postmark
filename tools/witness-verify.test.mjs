@@ -15,12 +15,12 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { GENESIS, keyIdOf, mailDecided, makeRecord, owe, owePending, publish, recordPath, recordText } from './witness-chain.mjs';
-import { verifyChain } from './witness-verify.mjs';
+import { KNOWN_GAP, incompleteWords, verifyChain } from './witness-verify.mjs';
 import { GIT_ENV, ferryReportOf, keypair, scratchTown } from './witness-test-fixture.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -279,7 +279,7 @@ test('WORLD CONTINUITY: a settlement commit no record binds is incomplete; witho
   });
   const r = verify(gap, 'origin/main', { world: w.world });
   assert.deepEqual([r.verdict, r.failures], ['incomplete', []]);
-  assert.match(r.incomplete.join('\n'), new RegExp(`World commit ${w.c3.slice(0, 8)} \\("settlement: sweep 2 published"\\) is a settlement's, and no record binds it`));
+  assert.match(r.incomplete.join('\n'), new RegExp(`World commit ${w.c3.slice(0, 8)} \\("settlement: sweep 2 published"\\) is a settlement's, and no record lists what it changed`));
   assert.ok(!r.incomplete.join('\n').includes(w.c2.slice(0, 8)), 'a photograph is not a settlement');
   assert.match(verify(gap, 'origin/main').incomplete.join('\n'), /World continuity unchecked/);
 
@@ -292,6 +292,176 @@ test('WORLD CONTINUITY: a settlement commit no record binds is incomplete; witho
   });
   const ok = verify(whole, 'origin/main', { world: w2.world });
   assert.deepEqual([ok.verdict, ok.failures, ok.incomplete], ['pass', [], []], 'the control: every settlement recorded, every inventory whole');
+});
+
+// ── whatever the order the records were added in (POS-1984) ─────────────────
+//
+// LAW (Rivet on POS-1979, 28 December 2026): "coverage independent of append order, the meaning of ancestry anchors, and a
+//   permanent notice for late entries. No late entry may hide another gap."
+
+/**
+ * A World with five settlements, each after a change of somebody's: `s[i]` is { from, to, decided }, decided being its honest record.
+ * `records` are published one call each, in the order given, as a late one would be.
+ */
+function inOrderOf(t, records) {
+  const town = scratchTown(t);
+  const world = join(town.root, 'world');
+  execFileSync('git', ['init', '-q', '-b', 'main', world]);
+  const g = gitIn(world);
+  const commit = (path, subject) => {
+    mkdirSync(dirname(join(world, path)), { recursive: true });
+    writeFileSync(join(world, path), `${subject}\n`);
+    g('add', '-A'); g('commit', '-q', '-m', subject);
+    return g('rev-parse', 'HEAD');
+  };
+  const bytes = (from, to) => g('diff', '--name-only', '--no-renames', from, to).split('\n').filter(Boolean)
+    .map((path) => ({ repo: 'world', commit: to, path, sha256: sha256(execFileSync('git', ['-C', world, 'cat-file', 'blob', `${to}:${path}`])) }));
+  const s = [1, 2, 3, 4, 5].map((n) => {
+    const from = commit(`WORLD/somebody-${n}.md`, `somebody's change ${n}`);
+    const to = commit(`WORLD/s${n}.md`, `settlement: sweep ${n} published`);
+    const at = `2026-11-0${n}T06:00:00.000Z`;
+    return { from, to, decided: settled(`settlement:${at}`, at, from, to, bytes(from, to)) };
+  });
+  const add = (decided) => {
+    owe(town.owed, decided);
+    assert.equal(publish({ repo: town.repo, owedDir: town.owed, privateKeyPem: town.witnessKey.privatePem }).status, 'published');
+  };
+  for (const r of records(s, bytes)) add(r);
+  town.git(town.repo, 'fetch', '-q', 'origin');
+  return { town, world, s, add, check: (extra = {}) => verify(town, 'origin/main', { world, ...extra }) };
+}
+const short = (sha) => sha.slice(0, 8);
+
+test('A LATE RECORD PLACED LAST hides no other gap: the second unrecorded settlement is still shown, and the late one prints a note', (t) => {
+  // 2 and 4 have no record; then 2's is added, after 5's
+  const { s, check, add } = inOrderOf(t, (x) => [x[0], x[2], x[4]].map((y) => y.decided));
+  const both = check();
+  assert.deepEqual([both.verdict, both.incomplete.length, both.notes], ['incomplete', 2, []]);
+  add(s[1].decided);
+  const r = check();
+  assert.deepEqual([r.verdict, r.failures, r.incomplete.length], ['incomplete', [], 1], JSON.stringify(r.incomplete));
+  assert.match(r.incomplete[0], new RegExp(`^World commit ${short(s[3].to)} `));
+  assert.deepEqual(r.notes, [`record #4 (settlement:2026-11-02T06:00:00.000Z) comes late in the chain: record #2, before it, is about something later (settlement:2026-11-03T06:00:00.000Z). What World commit ${short(s[1].to)} changed is listed only there`]);
+  // for good: a later settlement, recorded in its place, takes neither away
+  add(s[3].decided);
+  const later = check();
+  assert.deepEqual([later.verdict, later.incomplete, later.notes.length], ['pass', [], 2], 'every gap filled: the notes stay, and a note is no gap');
+});
+
+test('THE SAME RECORDS IN ANOTHER ORDER give the same gaps, the earliest settlement placed last too', (t) => {
+  const gaps = (order) => {
+    const { s, check } = inOrderOf(t, (x) => order.map((i) => x[i].decided));
+    const r = check();
+    assert.deepEqual(r.failures, []);
+    return s.flatMap(({ to }, i) => (r.incomplete.some((l) => l.startsWith(`World commit ${short(to)} `)) ? [i] : []));
+  };
+  for (const order of [[0, 2, 4], [2, 4, 0], [4, 0, 2], [0, 4, 2]]) assert.deepEqual(gaps(order), [1, 3], `in the order ${order}`);
+});
+
+test('A LATE RECORD WITH A WIDE RANGE cannot quietly take in another gap: its note names every settlement that only it lists', (t) => {
+  const { s, check } = inOrderOf(t, (x, bytes) => [x[0].decided, x[2].decided, x[4].decided,
+    settled('settlement:2026-11-02T06:00:00.000Z', '2026-11-02T06:00:00.000Z', x[1].from, x[3].to, bytes(x[1].from, x[3].to))]);
+  const r = check();
+  assert.deepEqual(r.failures, []);
+  assert.match(r.notes.join('\n'), new RegExp(`^record #4 .* What World commits ${short(s[3].to)}, ${short(s[1].to)} changed is listed only there$`));
+});
+
+test('A LATE RECORD IS TOLD BY WORLD\'S HISTORY when its event says nothing of the time', (t) => {
+  const { check } = inOrderOf(t, (x) => [x[0].decided, x[2].decided, { ...x[1].decided, event: 'settlement:unnamed' }]);
+  assert.match(check().notes.join('\n'), /^record #3 \(settlement:unnamed\) comes late in the chain: record #2, before it, is about something later/);
+  const { check: inPlace } = inOrderOf(t, (x) => [0, 1, 2].map((i) => x[i].decided));
+  assert.deepEqual([inPlace().verdict, inPlace().notes], ['pass', []], 'the control: every record in its place, one beginning where nothing later stands');
+});
+
+test('ANCHORED IS NOT LISTED: an unlisted settlement says which record protects it, by its own id or by what stands on it', (t) => {
+  // 2, 3 and 4 have no record of their own; the next one began from 4 itself
+  const { s, check } = inOrderOf(t, (x, bytes) => [x[0].decided,
+    settled('settlement:2026-11-05T06:00:00.000Z', '2026-11-05T06:00:00.000Z', x[3].to, x[4].to, bytes(x[3].to, x[4].to))]);
+  const r = check();
+  assert.deepEqual([r.verdict, r.failures, r.incomplete.length], ['incomplete', [], 3]);
+  const line = (i) => r.incomplete.find((l) => l.startsWith(`World commit ${short(s[i].to)} `));
+  for (const i of [1, 2, 3]) assert.match(line(i), /is a settlement's, and no record lists what it changed\. It is anchored: record #2 names /);
+  assert.match(line(3), /record #2 names it by its id, so a change to it, or to anything before it, would still show$/);
+  assert.match(line(1), new RegExp(`record #2 names World commit ${short(s[3].to)}, which stands on it, so`));
+});
+
+test('AN ANCHORED SETTLEMENT THAT WAS CHANGED still fails, by the commit that stands on it', (t) => {
+  const { world, s, check } = inOrderOf(t, (x, bytes) => [x[0].decided,
+    settled('settlement:2026-11-05T06:00:00.000Z', '2026-11-05T06:00:00.000Z', x[3].to, x[4].to, bytes(x[3].to, x[4].to))]);
+  gitIn(world)('update-ref', 'refs/heads/main', split(world, s[1].to, 'WORLD/s2.md'));
+  const r = check();
+  assert.equal(r.verdict, 'fail');
+  assert.match(r.failures.join('\n'), new RegExp(`^record #2 names World commit ${short(s[3].to)} .*which is no longer part of World's main`));
+});
+
+test('A LATE MAIL RECORD fails nothing: the ledgers are read at the newest commit, not at the last record', (t) => {
+  const town = scratchTown(t);
+  const decided = Object.fromEntries([291, 292, 293].map((n) => {
+    town.crossing(n);
+    return [n, mailDecided(town.repo, { attempt: `r${n}`, decidedAt: `2026-11-0${n - 290}T00:00:30.000Z`, exit: 0, stage: 'done', ferryReport: ferryReport(n) })];
+  }));
+  for (const n of [291, 293, 292]) {
+    owe(town.owed, decided[n]);
+    assert.equal(publish({ repo: town.repo, owedDir: town.owed, privateKeyPem: town.witnessKey.privatePem }).status, 'published');
+  }
+  const r = verify(town, 'origin/main');
+  assert.deepEqual([r.verdict, r.failures, r.incomplete], ['pass', [], []]);
+  assert.deepEqual(r.notes, ['record #3 (crossing:292) comes late in the chain: record #2, before it, is about something later (crossing:293)']);
+});
+
+test('A MAIL RECORD ADDED AFTER A LATER SETTLEMENT is late too, and one of the same hours in its place is not', (t) => {
+  const quiet = (repo, n, at) => mailDecided(repo, { attempt: `r${n}`, decidedAt: at, exit: 0, stage: 'done', ferryReport: ferryReportOf(n) });
+  const town = scratchTown(t);
+  // crossing 334 was due on 26 November 2026 at 00:00 UTC
+  const late = quiet(town.repo, 334, '2026-11-26T00:04:00.000Z');
+  const settlement = { ...settled('settlement:2026-11-26T06:00:00Z', '2026-11-26T06:00:00.000Z', undefined, undefined, []), outcome: { status: 'refused', detail: 'invented' }, inputs: {}, results: {} };
+  for (const d of [settlement, late, quiet(town.repo, 335, '2026-11-26T12:04:00.000Z')]) {
+    owe(town.owed, d);
+    publish({ repo: town.repo, owedDir: town.owed, privateKeyPem: town.witnessKey.privatePem });
+  }
+  town.git(town.repo, 'fetch', '-q', 'origin');
+  assert.deepEqual(verify(town, 'origin/main').notes, ['record #2 (crossing:334) comes late in the chain: record #1, before it, is about something later (settlement:2026-11-26T06:00:00Z)']);
+});
+
+test('A LATE RECORD makes no honest older copy fail: when it was decided says nothing of where World\'s main had got to', (t) => {
+  const { town, world, s, check } = inOrderOf(t, (x) => [x[0].decided, x[2].decided, x[3].decided, { ...x[1].decided, decided_at: '2026-11-20T06:00:00.000Z' }]);
+  gitIn(world)('branch', 'back-then', s[1].to);
+  const r = check({ world: copyOf(town, world, 'old.git', '--branch', 'back-then'), worldAt: 'back-then' });
+  assert.deepEqual([r.verdict, r.failures], ['incomplete', []]);
+});
+
+// ── the one known gap, and nothing else ─────────────────────────────────────
+
+test('THE KNOWN GAP is known by its records\' own hashes and its commits\' whole ids, and only that: the last word says so, and never "pass"', (t) => {
+  const dead = (n) => ({ v: 1, kind: 'settlement', event: `settlement:2026-11-02T0${n}:00:00Z`, attempt: `a${n}`, decided_at: `2026-11-02T0${n}:00:00.000Z`,
+    outcome: { status: 'incomplete', stage: 'unknown', why: 'it was stopped' }, inputs: {}, results: {}, heads: {}, artifacts: [] });
+  const { town, s, check, add } = inOrderOf(t, (x, bytes) => [x[0].decided, dead(6), dead(7),
+    settled('settlement:2026-11-03T06:00:00.000Z', '2026-11-03T06:00:00.000Z', x[1].to, x[2].to, bytes(x[1].to, x[2].to))]);
+  const hash = (seq) => JSON.parse(town.git(town.repo, 'show', `origin/main:${recordPath(seq)}`)).hash;
+  const gap = { when: 'a day', records: [hash(2), hash(3)], commits: [s[1].to], anchor: hash(4) };
+
+  const r = check({ knownGap: gap });
+  assert.deepEqual([r.verdict, r.incomplete.length, r.known.length], ['incomplete', 3, 3]);
+  assert.equal(incompleteWords(r, gap), '? INCOMPLETE — only the 3 known lines above (a day, WITNESS.md), and nothing else. This is not a pass: what that settlement changed is still listed nowhere.');
+  assert.match(incompleteWords({ ...r, notes: ['a note'] }, gap), /and nothing else but the note\. This is not a pass/);
+
+  // the same gap, not declared; another's anchor; and a new gap beside it
+  const undeclared = check();
+  assert.deepEqual([undeclared.known, incompleteWords(undeclared)], [[], '? INCOMPLETE — 3 thing(s) above could not be checked, so this is not a pass.'], 'the real gap\'s ids are in no other chain');
+  assert.equal(check({ knownGap: { ...gap, anchor: hash(1) } }).known.length, 2, 'a commit is known only while the same record anchors it');
+  add(s[4].decided);
+  const more = check({ knownGap: gap });
+  assert.deepEqual([more.incomplete.length, more.known.length], [4, 3]);
+  assert.equal(incompleteWords(more, gap), '? INCOMPLETE — 4 thing(s) above could not be checked, so this is not a pass. 3 of them are known (a day, WITNESS.md); 1 is not.');
+});
+
+test('[pin] THE KNOWN GAP is the town\'s own: records 82, 83 and 84 as they are published', (t) => {
+  const at = (seq) => join(HERE, '..', recordPath(seq));
+  if (!existsSync(at(84))) return t.skip('this checkout has no WITNESS/records');
+  const [a, b, anchor] = [82, 83, 84].map((seq) => JSON.parse(readFileSync(at(seq), 'utf8')));
+  assert.deepEqual([KNOWN_GAP.records, KNOWN_GAP.anchor], [[a.hash, b.hash], anchor.hash]);
+  assert.deepEqual([a, b].map((r) => r.body.decided.outcome.status), ['incomplete', 'incomplete']);
+  assert.equal(anchor.body.decided.inputs.world_from, KNOWN_GAP.commits[1]);
 });
 
 // ── a git read that FAILED is not evidence (the delta review of 2026-11-07) ──
@@ -351,7 +521,7 @@ test('A CONTINUITY READ THAT FAILS (a commit between the records is missing) is 
   rmSync(objectPath(w.world, w.c2));
   const r = verify(town, 'origin/main', { world: w.world });
   assert.notEqual(r.verdict, 'pass');
-  assert.match(r.incomplete.join('\n'), /World continuity unchecked: .*git (rev-list|log) exited/);
+  assert.match(r.incomplete.join('\n'), /World continuity unchecked: .*git (merge-base|rev-list|log) exited/);
 });
 
 // ── EVERY READ: "couldn't read" is never "not there" (Wright, 2026-11-07 00:51Z) ──
