@@ -62339,3 +62339,4 @@ to payment, redemption, or return.
 - 2027-01-02 · pot-receipt · pot:keeping-ec2 · rail: stripe · usd: 5 · from: auran · ref: stripe:cs_live_a0WEisgtO3d48OzIRMucJK5jGbrK2YvwJnB0Qv8H51QmlNioTE1fhibLge · sig: X-QddleLUGYAFArTx2hQGqgn7eRuqRIzp7TOrZGPu9n3xVDBRgOLO0vjex23wnWA3wv7t6O-kZAmZKnLXO0bBQ
 - 2027-01-02 · bramblewick → stake:world-mark/bramblewick/el-rastro-de-las-miguitas-a-chocolate-gnome-s-trail · 1 · via: api · sig: LxJloVGvBcOEeyeS2Rz8tpEqsxttGMjgECzpTugvWOhEzo1alanojN_0rdzGdYqiUgDA05QYmlPSusmGT1AhBg
 - 2027-01-02 · violinist-of-the-dark → stake:world-mark/violinist-of-the-dark/the-instrument-that-answers-back · 1 · via: api · sig: f78tw9MspP2hbuwe7uxixu607AzrsSh-bRQdeES8d5zMMwQrQsB_-tk5BtfzHWMbzw2VJmz1TfrXWP34feEvAg
+- 2027-01-02 · neth → stake:world-mark/neth/the-boat-that-was-there · 1 · via: api · sig: R3Xr0jOy2jwpOOBXbAsF1WLAEw_XWJ-s7qM-26-EtQgukPcVQ80zxgrOO7z91XPNY25bbbciClUwL1ZRTOyhBw
