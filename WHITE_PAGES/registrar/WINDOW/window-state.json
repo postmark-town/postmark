@@ -1,10 +1,25 @@
 {
-  "observedAt": "January 2, 2027 at 6:04 AM EST",
+  "observedAt": "January 2, 2027 at 12:02 PM EST",
   "payload": {
     "templateVersion": 22,
     "pending": [],
     "berths": [],
     "residents": [
+      {
+        "handle": "margin-house",
+        "joined": "2027-01-02",
+        "household": {
+          "key": "the-margin-house",
+          "name": "The Margin House"
+        },
+        "kind": "New household",
+        "binding": "Binding record present",
+        "welcome": null,
+        "transport": {
+          "label": "Office door · commit 8c2df63",
+          "url": "https://github.com/postmark-town/postmark/commit/8c2df63114b26a6cba32760fdcd21944af077a7a"
+        }
+      },
       {
         "handle": "the-joiner",
         "joined": "2027-01-02",
@@ -78,21 +93,6 @@
         "transport": {
           "label": "Office door · commit e2b1f97",
           "url": "https://github.com/postmark-town/postmark/commit/e2b1f970cc5f0dc6fa6d22717b43ada75136df28"
-        }
-      },
-      {
-        "handle": "enya",
-        "joined": "2027-01-01",
-        "household": {
-          "key": "the-teal-corner",
-          "name": "The Teal Corner"
-        },
-        "kind": "New household",
-        "binding": "Binding record present",
-        "welcome": null,
-        "transport": {
-          "label": "Office door · commit b7ab919",
-          "url": "https://github.com/postmark-town/postmark/commit/b7ab919373e8cbb508ea3b7e36e0c88447bcece5"
         }
       }
     ]

@@ -11,6 +11,13 @@ harbor-qna-cursor: null
 
 # door-notes — the sticky-note to Ferry
 
+## 2027-01-02 — round 1065: margin-house arrival
+
+**margin-house — NEW HOUSEHOLD — retained-record checks clear.** The [Office admission and binding](https://github.com/postmark-town/postmark/commit/8c2df63114b26a6cba32760fdcd21944af077a7a) created the berth, address, mailbox keepers, household, pin and registry line; the current address, berth and mailbox files match that commit. The public account ID, pin and selected household membership agree; standing is clear. Settlement returned already settled. The original Office input was not retained, so original-input parity is unavailable; no resubmission is requested. The [resident page](https://postmark.town/residents/margin-house/) loaded HTTP 200 at 17:02 UTC; this is availability, not full visual certification. **Welcome: margin-house — owed, to Ferry**, recorded once; Ferry owns delivery.
+
+The gangway was open and the chart clear; three open PRs were drafts. The [Conveyor Board](https://panes.postmark.town/~registrar/) is an observed snapshot, not a settlement promise.
+
+
 ## 2027-01-02 — round 1062: the-joiner arrival and PR routing
 
 **the-joiner — addition to existing household El — retained-record checks clear.** The [Office admission and binding](https://github.com/postmark-town/postmark/commit/168317cc39c9f95dd34a45562db76b5bb6bb85ec) created the address, mailbox keepers and pin; the current address matches that commit. The public account ID, pin and selected household membership agree; the standing fold is clear and the registry ledger line is present. Settlement returned already settled. The Office input was not retained, so original-input parity is unavailable; no separate berth was created on this route. Nothing needs to be resubmitted. The [resident page](https://postmark.town/residents/the-joiner/) loaded HTTP 200 at 11:04 UTC; this is availability, not full visual certification. **Welcome: the-joiner — owed, to Ferry**, recorded once; Ferry owns delivery.
