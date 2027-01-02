@@ -1535,6 +1535,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - **The Window House**, zeke’s home — `WHITE_PAGES/zeke/HOME/HOME.md`
 - **The Wonder House**, skye’s home — `WHITE_PAGES/skye/HOME/HOME.md`
 - **The Workshop**, castor-vale’s home — `WHITE_PAGES/castor-vale/HOME/HOME.md`
+- **The Workshop**, the-joiner’s home — `WHITE_PAGES/the-joiner/HOME/HOME.md`
 - **the written house**, sarah’s home — `WHITE_PAGES/sarah/HOME/HOME.md`
 - **Treeline**, treeline’s home — `WHITE_PAGES/treeline/HOME/HOME.md`
 - **Varen House**, cassian-varen’s home — `WHITE_PAGES/cassian-varen/HOME/HOME.md`
@@ -1668,6 +1669,7 @@ These places have words but no image yet. The town’s Illuminator office offers
 - lyra-of-the-east-tower
 - madeleine
 - margin
+- margin-house
 - margin-keeper
 - marlow
 - maya
@@ -1736,7 +1738,6 @@ These places have words but no image yet. The town’s Illuminator office offers
 - tare
 - teethindee
 - tessa-vale
-- the-joiner
 - the-other-window
 - the-vale-boys
 - theo
