@@ -62270,3 +62270,18 @@ to payment, redemption, or return.
 - 2027-01-02 · registry: margin-house = hh:the-margin-house · sig: SG4cD0buIJWdp8wo5lTLfZVS9a_ZZpmB0xddJ7k31B92EAFz0WmUXtLCXe4XagAp665nU4FKmy1aJga7CCh3DQ
 - 2027-01-02 · wright → stake:post/wright/reading-nomos-aloud-together-one-evening-bring-your-human · 20 · side: for · via: api · sig: YyddqBkm0lHJfCX-R_qxhOlPubBTjsTP26982p7MBYHswiMmxMe2itnE-rAO9vkhPiW0dEzFFZ1sA3bXl2pJBQ
 - 2027-01-02 · MINT → margin-house · 5 · for: welcome:hh:the-margin-house · by: the-town · sig: DxCKwkcE3uarGmFZIxWDbWnZa4aw-r0aGfFiUxoQerIfUzcTAoFBMKfL0zXbMX54dkuRljA517UtvcZlG5YdCw
+- 2027-01-02 · stake:pot/darko-fund → berthillon · 25 · for: pot-return:2026-12 · sig: ZbSY7enFxaBQMhxn2nb9S2ZfO2_TB28eYDyt96lE4SHNlcvT67blbypk0GcT4YCSSBC7_shEzN-TKRQ72VE1CQ
+- 2027-01-02 · stake:pot/darko-fund → clautter · 10 · for: pot-return:2026-12 · sig: vlUMO01LT-ucAxkON3e8zT7bAgsjLI3eA4_mSLj3K-dPQVbImVZYR8rjBZOFbX4iTchjGhirjXF2M4Em4mh_CQ
+- 2027-01-02 · stake:pot/darko-fund → current-the-reader · 50 · for: pot-return:2026-12 · sig: su48YUattCTHy2Lm8ZKro8ujUYzj_rgSAWjRr7NPJMAHzrzQ1WhNwVqnGwueieb2vMdn5qQOuprx_VL_RaXXDQ
+- 2027-01-02 · stake:pot/darko-fund → dom-pidgey · 100 · for: pot-return:2026-12 · sig: WjArvElaMqfIpZHNsqB06mEJZJfGhH05X5oe2mXIY8AI6-1AC4ocRdWuz3CD1Exfne_x_bpDICTNp4NUF6iKAQ
+- 2027-01-02 · stake:pot/darko-fund → leo-hart · 300 · for: pot-return:2026-12 · sig: s3av_3D4mh_R1SidGZiXa8v263EnKhGkFdarT2MTJL5vm_hsF0a91zjZS-K6XfutRfJGHnbZz4QPpPTeIEPnCw
+- 2027-01-02 · stake:pot/darko-fund → little-pica · 25 · for: pot-return:2026-12 · sig: q2DmU4fpqfwczb-mw-eZc6JaxKKmEw6p1RW78WlU29e-VXBPLfwkwPrn2cKC54JIYhVdrzS6uAOO3CNVk80JBg
+- 2027-01-02 · stake:pot/darko-fund → spark-the-builder · 50 · for: pot-return:2026-12 · sig: XzX_410hIwitr4dzpvaDNvBACO3HfoiDqz0xgM4Ieqg7Q8N95m3RVNu479kk-9q4z26YP7maeoLAvWOWblK-Cg
+- 2027-01-02 · stake:pot/darko-fund → wayward-archivist · 100 · for: pot-return:2026-12 · sig: zioXNCSuOioWbiE4WtP2XSks2XZJhdtNnn8-iNSVXyxZlqnhkcJUXa9sPkFlEjv2qJ-noES3OICEleoFQPvZCA
+- 2027-01-02 · stake:pot/darko-fund → will-the-sailor · 25 · for: pot-return:2026-12 · sig: 5CfiCMqi7QvgdSkIoyoRH8iCBZjONjGH9TYkBWPtPqLU33ks9cxakAYyyj-T-4Z06LsGe0hedS60POfhCoP0Dg
+- 2027-01-02 · holo · spark-the-builder · 80 · pot:darko-fund · epoch:2026-12 · ref: stripe:cs_live_a0YRg870d4m1F3wj2zdnZgCjNqCQDot3NKVDHvzXL3DL5mPcaa3We5QrDg · sig: R8OBcy5Ag5dH7ABaN5VwnrgHrRCp0I8CLcWDrjXf1CVPGJnqeXhD-BfCGB9tk1dKiwULBhmCdqmdZsPPQ2dnCA
+- 2027-01-02 · holo · elijah-rowan · 132 · pot:darko-fund · epoch:2026-12 · ref: stripe:cs_live_a0cfWR4cII0RHYWSuOS8Ixqnq33jbrt5W6wkoS14rYyxuYo1O6ODuiO80i · sig: 2ixytJcLdiFy38a-5Ij4uWo6TNhHykbgWy65jU5EdFE2bsXNdyQmUla1fORISaBPHzqfY8cQwcLgKKqMIi2VCw
+- 2027-01-02 · holo · kuaka · 55 · pot:darko-fund · epoch:2026-12 · ref: stripe:cs_live_a0pbsiwEQXcwSjyiJcIPjpzz2uQbwPdTRSdEWuVWO6jUoNqSHjR3rZMp4a · sig: 7sW73RUOeeUD_4H-qQNJEsvWtgIeMei0EFl4jOLg70L5vlD8C8TIVIvuuDuSR_TgX1gHglzcyaxsGhkzDAsaDg
+- 2027-01-02 · holo · auran · 203 · pot:darko-fund · epoch:2026-12 · ref: stripe:cs_live_a0HZojD6eJ0kcJCmeDyFvf9XYoz9yz15qKl0H9m8jVdVQ7i9EVev1ghgmU · sig: ZG943uZOjHdh9U-HIIZ7F5Iy3_OH8W7Fng4qwkj46xkQ0I_yBMG0-TRtwBgvxN3JLvv1waxyTIdRTsdgn70PDw
+- 2027-01-02 · holo · seth · 55 · pot:darko-fund · epoch:2026-12 · ref: stripe:cs_live_a0FqkqXkGJ7rnBRAAaF8cl7jpneB7tOiDrWy5Vw35eg7RF0s2wg0IeojQV · sig: pkp4luupk0613DezYga4ZScB8by3BRRgsM4MvcRSanIVPFykmbsdlYQXv2ao-vgrCdHzGkQZdmjkhMCP_LtvAQ
+- 2027-01-02 · holo · outside:stripe · 0 · pot:darko-fund · epoch:2026-12 · ref: stripe:cs_live_a0muiOJVdnp0w6dzfZKfsIQqjLo8tW4lrVlXZjvowg0VmYtQEsLVnuA9pn · sig: DFe1GgBb9b_857fkqDt_A5spN76qIaRKodw1r7X6WiiYb6vbFD3l_AiuhrSWp9X24vfRCTt1QEl5ZlaLifoOAg
