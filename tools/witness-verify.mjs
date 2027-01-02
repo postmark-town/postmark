@@ -30,6 +30,17 @@
 //                   date, or shallow. The one commit it does not ask about is a
 //                   `local_head`, which its record says was not public.
 //
+// It also says, whatever the order the records were added in:
+//
+//   WHAT IS ONLY ANCHORED   a settlement commit whose change no record lists, and
+//                   the record that still protects it by naming it, or a commit
+//                   that stands on it. Anchored is not listed: incomplete.
+//   WHAT CAME LATE  a record placed after one about something later, for good,
+//                   with the commits that only it lists. A note: it changes no
+//                   verdict, and no gap is hidden behind it.
+//   WHAT IS KNOWN   the lines of 9 December 2026 (KNOWN_GAP, WITNESS.md), and
+//                   whether there is anything beside them. Still incomplete.
+//
 // What it cannot tell you: whether this checkout holds the NEWEST record. A
 // chain that checks is a prefix; a newer record could exist and be withheld.
 // Compare the latest hash it prints with one you got somewhere else.
@@ -49,6 +60,7 @@ import {
 } from './witness-chain.mjs';
 import { parseLedger as parseMailLedger, sealLedger } from '../PROJECTS/the-town-seal/seal.mjs';
 import { parseStampLedger, sealChain } from './stamp-mint.mjs';
+import { CROSSING_EPOCH_UTC, CROSSING_MS } from './crossings.mjs';
 
 // Every git read below, witness-chain.mjs's included, sees each commit as it was
 // made: this checkout's replace refs and grafts do not apply.
@@ -62,6 +74,23 @@ const HEX40 = /^[0-9a-f]{40}$/;
 // names the same pens). A settlement commit outside every recorded range is a
 // settlement the chain does not witness.
 export const SETTLEMENT_SUBJECT = 'settlement: ';
+
+/**
+ * THE ONE KNOWN GAP (WITNESS.md § One known gap). A settlement was cut short, its
+ * two runs never recorded how they ended, and what it changed is listed nowhere.
+ * Each line is known by a record's own hash or a commit's whole id, so nothing
+ * else can pass for it, and the commits only as long as the same record anchors
+ * them. A new gap is never added here to quiet a line: it is a thing to find out.
+ */
+export const KNOWN_GAP = Object.freeze({
+  when: '9 December 2026',
+  records: Object.freeze([
+    '33b5ebdce4a920ee7820efd86c95fd78d95728378e2dcab296d1b8b19baa57da', // #82
+    '01fff329f8c4b3db5901d103dea3d831672c2098415adaa82f311cabc7f27f90', // #83
+  ]),
+  commits: Object.freeze(['ca4b6ddc6dbf438cde5bd307fcfd9752b81f8fa8', '438ebe74a90bf7b87d9db2bacce972dc0c8821cf']),
+  anchor: 'd6c2af6fbc69df8c0d121d4eda125f0c77a467e4a33fee5ea37be8e264ddbc20', // #84
+});
 
 /**
  * A ledger's running seals at <commit> (index i = seal after i+1 lines), read
@@ -112,18 +141,45 @@ const mainRefOf = (repo) => ['refs/remotes/origin/main', 'refs/heads/main'].find
 
 const DAY_MS = 24 * 3600 * 1000;
 
+/** When a record's event can have begun: [no earlier than, no later than], or null when its event names no time. */
+function began(r) {
+  const { kind, event, decided_at } = r.body.decided;
+  const n = kind === 'mail-crossing' ? Number(/^crossing:(\d+)$/.exec(event)?.[1]) : NaN;
+  const t = kind === 'mail-crossing' ? CROSSING_EPOCH_UTC + n * CROSSING_MS : Date.parse(/^settlement:(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z)$/.exec(event)?.[1]); // a whole UTC time, or none: Date.parse makes a year of many a name
+  return Number.isFinite(t) ? { n, from: t, to: kind === 'mail-crossing' ? Math.max(t, Date.parse(decided_at)) : t } : null;
+}
+
+/**
+ * The records placed after one that is about something later, by their events
+ * alone: Map(record → the first such record before it). A crossing is told by its
+ * number, and across the two kinds only what is certain counts: one had ended, or
+ * begun, before the other can have begun.
+ */
+function lateByEvent(records) {
+  const late = new Map();
+  const before = [];
+  for (const r of records) {
+    const b = began(r);
+    if (!b) continue;
+    const later = before.find((x) => b.to < x.b.from || b.n < x.b.n);
+    if (later) late.set(r, later.r);
+    before.push({ r, b });
+  }
+  return late;
+}
+
 /**
  * The commits the records name in one repo, each once: `seq` and `first` are the
  * first record that names it and its instant, `began` the latest instant at
  * which a settlement began from it, World's main at that moment (a record that
- * follows an earlier one may name an older commit, so it does not count), and
- * `public` whether it was main itself.
+ * follows an earlier one, or comes late, may name an older commit, so it does not
+ * count), and `public` whether it was main itself.
  * A ferry's own `town_sha` is read before it pushes, and a file's commit is only
  * where its bytes are, so neither is `public`. A mail record's `local_head` is
  * not here at all: the record itself says that commit was not public
  * (witness-chain.mjs § mailDecided).
  */
-function namedCommits(records, which) {
+function namedCommits(records, which, late) {
   const named = new Map();
   const add = (sha, r, isPublic, isStart = false) => {
     if (!HEX40.test(sha ?? '')) return;
@@ -131,7 +187,7 @@ function namedCommits(records, which) {
     if (!named.has(sha)) named.set(sha, { sha, seq: r.body.seq, first: t, began: -Infinity, public: false });
     const n = named.get(sha);
     if (isPublic) n.public = true;
-    if (isStart && !r.body.follows) n.began = Math.max(n.began, t);
+    if (isStart && !r.body.follows && !late.has(r)) n.began = Math.max(n.began, t);
   };
   for (const r of records) {
     const { kind, inputs, results, artifacts } = r.body.decided;
@@ -164,10 +220,10 @@ function namedCommits(records, which) {
  * settlement's `decided_at` is when it started, and two runs can overlap. The
  * instants are the records' own, which are signed; a commit's date decides nothing.
  */
-function checkMain({ repo, ref, which, records, maxBuffer }) {
+function checkMain({ repo, ref, which, records, late, maxBuffer }) {
   const failures = [];
   const incomplete = [];
-  const named = namedCommits(records, which);
+  const named = namedCommits(records, which, late);
   if (!named.length) return { failures, incomplete };
   const main = `${which === 'town' ? 'the town' : 'World'}'s main (read at ${shortRef(ref)})`;
   const list = gitRead(repo, ['rev-list', ref], maxBuffer);
@@ -214,25 +270,96 @@ function checkMain({ repo, ref, which, records, maxBuffer }) {
 }
 
 /**
+ * The newest commit that all of <commits> stand on: `{ ok: true, sha }`, or why git couldn't say. Asked a lot at a time, each
+ * with the answer so far: git takes these only in the command itself, and on Windows some 800 would be too long for one.
+ */
+export function commonBase(repo, commits, maxBuffer = GIT_READ_MAX_BUFFER, lot = 100) {
+  let sha = null;
+  for (let i = 0; i < commits.length; i += lot) {
+    const b = gitRead(repo, ['merge-base', '--octopus', ...(sha ? [sha] : []), ...commits.slice(i, i + lot)], maxBuffer);
+    if (!b.ok) return b;
+    sha = b.out.trim();
+  }
+  return { ok: true, sha };
+}
+
+/**
+ * World, between the records: every settlement commit from the first place a
+ * record's settlement began to the last that any record names, by World's own
+ * history and never by the order of the records.
+ *   { unread }                     why it could not be told
+ *   { listed: [{ sha, by: [] }]    the records whose range holds it
+ *     unlisted: [{ sha, subject, by, at }]   no range holds it. `by` names `at`, the nearest commit that is it or stands on it
+ *     late }                       records whose settlement an earlier-placed record began from
+ */
+function continuity(repo, { settlements, moved, late, maxBuffer }) {
+  const from = (r) => r.body.decided.inputs?.world_from;
+  const to = (r) => r.body.decided.results?.world_to;
+  const ranged = moved.filter((r) => HEX40.test(from(r) ?? ''));
+  const names = new Map(); // a commit → the record that names it, one that isn't late before one that is
+  for (const r of [...settlements].sort((a, b) => late.has(a) - late.has(b))) {
+    for (const sha of [from(r), to(r)]) if (HEX40.test(sha ?? '') && !names.has(sha) && hasCommit(repo, sha)) names.set(sha, r);
+  }
+  if (!ranged.length || moved.some((r) => !names.has(to(r))) || ranged.some((r) => !names.has(from(r)))) return { unread: 'the settlement records\' World range is not in your --world checkout' };
+  const base = commonBase(repo, [...new Set(ranged.map(from))], maxBuffer);
+  if (!base.ok) return { unread: `where the records' World ranges begin: ${base.why}` };
+  const span = ['--stdin'], tips = [`^${base.sha}`, ...names.keys(), ''].join('\n');
+  const order = gitRead(repo, ['rev-list', '--topo-order', ...span], maxBuffer, tips); // newest first: a commit always before what it stands on
+  const log = order.ok ? gitRead(repo, ['log', '--format=%H%x09%s', `--grep=^${SETTLEMENT_SUBJECT}`, ...span], maxBuffer, tips) : order;
+  if (!log.ok) return { unread: `World's settlement commits: ${log.why}` };
+  const place = new Map(order.out.split('\n').filter(Boolean).map((sha, i) => [sha, i]));
+  const placeOf = (sha) => place.get(sha) ?? Infinity;
+
+  const lists = new Map();
+  for (const r of ranged) {
+    const list = gitRead(repo, ['rev-list', to(r), `^${from(r)}`], maxBuffer);
+    if (!list.ok) return { unread: `record #${r.body.seq}'s range: ${list.why}` };
+    for (const sha of list.out.split('\n').filter(Boolean)) lists.set(sha, [...(lists.get(sha) ?? []), r]);
+  }
+  const listed = [];
+  const unlisted = [];
+  for (const line of log.out.split('\n').filter(Boolean)) {
+    const [sha, ...subject] = line.split('\t');
+    if (lists.has(sha)) { listed.push({ sha, by: lists.get(sha) }); continue; }
+    const on = gitRead(repo, ['rev-list', '--ancestry-path', ...span], maxBuffer, [`^${sha}`, ...names.keys(), ''].join('\n'));
+    if (!on.ok) return { unread: `what stands on World commit ${sha.slice(0, 8)}: ${on.why}` };
+    const at = [sha, ...on.out.split('\n')].filter((x) => names.has(x)).sort((a, b) => placeOf(b) - placeOf(a))[0];
+    unlisted.push({ sha, subject: subject.join('\t'), at, by: names.get(at) });
+  }
+
+  const after = new Map();
+  let newest = null; // of the places where the settlements so far began
+  for (const r of ranged) {
+    if (newest && placeOf(to(r)) >= placeOf(from(newest)) && gitRead(repo, ['merge-base', '--is-ancestor', to(r), from(newest)], maxBuffer).ok) after.set(r, newest);
+    if (!newest || placeOf(from(r)) < placeOf(from(newest))) newest = r;
+  }
+  return { listed, unlisted, late: after };
+}
+
+/**
  * The whole verification, pure over git reads.
- *   { verdict: 'pass' | 'fail' | 'incomplete', failures: [], incomplete: [], count, latest, mains }
+ *   { verdict: 'pass' | 'fail' | 'incomplete', failures: [], incomplete: [], known: [], notes: [], count, latest, mains }
+ * `known` holds the lines of `incomplete` that are the known gap's, and `notes`
+ * what a reader should know that is no gap: neither changes the verdict.
  * `mains` says which main was read in each repo: { which, repo, ref, commit }. The
  * command prints the ref and the commit, never the reader's own path.
  */
-export function verifyChain({ repo, at = 'HEAD', publicKeyPem, checkpoint = null, world = null, worldAt = null, maxBuffer = GIT_READ_MAX_BUFFER }) {
+export function verifyChain({ repo, at = 'HEAD', publicKeyPem, checkpoint = null, world = null, worldAt = null, knownGap = KNOWN_GAP, maxBuffer = GIT_READ_MAX_BUFFER }) {
   const failures = [];
   const incomplete = [];
+  const known = [];
+  const notes = [];
   const keyId = keyIdOf(publicKeyPem);
   const atRef = refOf(repo, at);
   const chain = readChain(repo, atRef);
   if (!chain.ok) {
     incomplete.push(`the records at ${at} could not be read, so nothing was checked — ${chain.why}`);
-    return { verdict: 'incomplete', failures, incomplete, count: 0, latest: null };
+    return { verdict: 'incomplete', failures, incomplete, known, notes, count: 0, latest: null };
   }
   const { records, names } = chain;
   if (!records.length) {
     incomplete.push(`no records under WITNESS/records at ${at}: there is nothing to check`);
-    return { verdict: 'incomplete', failures, incomplete, count: 0, latest: null };
+    return { verdict: 'incomplete', failures, incomplete, known, notes, count: 0, latest: null };
   }
 
   // 1–3: links, hashes, key.
@@ -259,7 +386,10 @@ export function verifyChain({ repo, at = 'HEAD', publicKeyPem, checkpoint = null
       failures.push(`checkpoint #${checkpoint.seq}: your checkpoint is ${checkpoint.hash.slice(0, 16)}…, this chain has ${r.hash.slice(0, 16)}… — this is not the history you trusted`);
     }
   }
-  if (failures.length) return { verdict: 'fail', failures, incomplete, count: good.length, latest: good.at(-1) ?? null };
+  if (failures.length) return { verdict: 'fail', failures, incomplete, known, notes, count: good.length, latest: good.at(-1) ?? null };
+
+  const late = lateByEvent(good);
+  const onlyIt = new Map(); // a late record → the settlement commits that no other record lists
 
   // 4: the files.
   const worldRepo = world ? resolve(world) : null;
@@ -286,6 +416,7 @@ export function verifyChain({ repo, at = 'HEAD', publicKeyPem, checkpoint = null
     const d = r.body.decided;
     if (d.outcome.status === 'incomplete') {
       incomplete.push(`record #${r.body.seq}: ${d.event} (attempt ${d.attempt}) never recorded its outcome — ${d.outcome.why ?? 'no reason given'}`);
+      if (knownGap.records.includes(r.hash)) known.push(incomplete.at(-1));
     }
   }
   //   every crossing between the first and the last mail record has a record
@@ -339,32 +470,20 @@ export function verifyChain({ repo, at = 'HEAD', publicKeyPem, checkpoint = null
     if (!worldRepo) {
       incomplete.push('World continuity unchecked: settlement records name World commits, and no --world checkout was given');
     } else {
-      const firstFrom = moved[0].body.decided.inputs?.world_from;
-      const lastTo = moved.at(-1).body.decided.results.world_to;
-      if (HEX40.test(firstFrom ?? '') && hasCommit(worldRepo, firstFrom) && hasCommit(worldRepo, lastTo)) {
-        const covered = new Set();
-        let unread = null;
-        for (const r of moved) {
-          const d = r.body.decided;
-          if (!HEX40.test(d.inputs?.world_from ?? '')) continue;
-          const list = gitRead(worldRepo, ['rev-list', d.results.world_to, `^${d.inputs.world_from}`], maxBuffer);
-          if (!list.ok) { unread = `record #${r.body.seq}'s range: ${list.why}`; break; }
-          for (const sha of list.out.split('\n').filter(Boolean)) covered.add(sha);
-        }
-        const log = unread ? null : gitRead(worldRepo, ['log', '--format=%H%x09%s', `--grep=^${SETTLEMENT_SUBJECT}`, lastTo, `^${firstFrom}`], maxBuffer);
-        if (log && !log.ok) unread = `World's settlement commits: ${log.why}`;
-        if (unread) {
-          incomplete.push(`World continuity unchecked: ${unread}`);
-        } else {
-          for (const line of log.out.split('\n').filter(Boolean)) {
-            const [sha, subject] = line.split('\t');
-            if (!covered.has(sha)) incomplete.push(`World commit ${sha.slice(0, 8)} ("${subject.slice(0, 60)}") is a settlement's, and no record binds it`);
-          }
-        }
-      } else {
-        incomplete.push('World continuity unchecked: the settlement records\' World range is not in your --world checkout');
+      const c = continuity(worldRepo, { settlements, moved, late, maxBuffer });
+      if (c.unread) incomplete.push(`World continuity unchecked: ${c.unread}`);
+      for (const [r, before] of c.late ?? []) if (!late.has(r)) late.set(r, before);
+      for (const u of c.unlisted ?? []) {
+        incomplete.push(`World commit ${u.sha.slice(0, 8)} ("${u.subject.slice(0, 60)}") is a settlement's, and no record lists what it changed. It is anchored: record #${u.by.body.seq} names ${u.at === u.sha ? 'it by its id' : `World commit ${u.at.slice(0, 8)}, which stands on it`}, so a change to it, or to anything before it, would still show`);
+        if (knownGap.commits.includes(u.sha) && u.by.hash === knownGap.anchor) known.push(incomplete.at(-1));
       }
+      for (const { sha, by } of c.listed ?? []) if (by.every((r) => late.has(r))) for (const r of by) onlyIt.set(r, [...(onlyIt.get(r) ?? []), sha]);
     }
+  }
+  for (const r of good.filter((x) => late.has(x))) {
+    const { body: { seq, decided: { event } } } = late.get(r);
+    const own = (onlyIt.get(r) ?? []).map((sha) => sha.slice(0, 8));
+    notes.push(`record #${r.body.seq} (${r.body.decided.event}) comes late in the chain: record #${seq}, before it, is about something later (${event})${own.length ? `. What World commit${own.length > 1 ? 's' : ''} ${own.join(', ')} changed is listed only there` : ''}`);
   }
 
   // 5: the ledgers. Each mail record's heads at its own commit, then every
@@ -393,7 +512,10 @@ export function verifyChain({ repo, at = 'HEAD', publicKeyPem, checkpoint = null
     }
   }
   const decidedMails = mails.filter((r) => r.body.decided.outcome?.status !== 'incomplete');
-  const newest = decidedMails.at(-1);
+  // The newest by the town's history: a record that comes late is not, unless its own commit is the later one.
+  const headOf = (r) => r.body.decided.results?.town_head;
+  const inOrder = decidedMails.filter((r) => !late.has(r)).at(-1) ?? decidedMails.at(-1);
+  const newest = decidedMails.findLast((r) => r === inOrder || !gitRead(repo, ['merge-base', '--is-ancestor', String(headOf(r)), String(headOf(inOrder))], maxBuffer).ok);
   const tip = newest?.body.decided.results?.town_head;
   if (tip && hasCommit(repo, tip)) {
     for (const [name, genesis] of [['mail', MAIL_GENESIS], ['stamps', STAMP_GENESIS]]) {
@@ -425,13 +547,21 @@ export function verifyChain({ repo, at = 'HEAD', publicKeyPem, checkpoint = null
   for (const m of mains) {
     const tipOf = gitRead(m.repo, ['rev-parse', '--verify', '--quiet', `${m.ref}^{commit}`]);
     m.commit = tipOf.ok ? tipOf.out.trim() : null;
-    const r = checkMain({ ...m, records: good, maxBuffer });
+    const r = checkMain({ ...m, records: good, late, maxBuffer });
     failures.push(...r.failures);
     incomplete.push(...r.incomplete);
   }
 
   const verdict = failures.length ? 'fail' : incomplete.length ? 'incomplete' : 'pass';
-  return { verdict, failures, incomplete, count: good.length, latest: good.at(-1) ?? null, mains };
+  return { verdict, failures, incomplete, known, notes, count: good.length, latest: good.at(-1) ?? null, mains };
+}
+
+/** The last word on an incomplete check: whether anything stands beside the known gap's own lines. Never a pass. */
+export function incompleteWords({ incomplete, known, notes }, { when } = KNOWN_GAP) {
+  const rest = incomplete.length - known.length;
+  const are = (n) => (n > 1 ? 'are' : 'is');
+  if (!rest) return `? INCOMPLETE — only the ${known.length} known line${known.length > 1 ? 's' : ''} above (${when}, WITNESS.md), and nothing else${notes.length ? ` but the note${notes.length > 1 ? 's' : ''}` : ''}. This is not a pass: what that settlement changed is still listed nowhere.`;
+  return `? INCOMPLETE — ${incomplete.length} thing(s) above could not be checked, so this is not a pass.${known.length ? ` ${known.length} of them ${are(known.length)} known (${when}, WITNESS.md); ${rest} ${are(rest)} not.` : ''}`;
 }
 
 function main(argv) {
@@ -455,11 +585,12 @@ function main(argv) {
   for (const m of r.mains ?? []) console.log(`${m.which === 'town' ? "the town's" : "World's"} main was read at ${shortRef(m.ref)}: ${m.commit ?? 'not a commit in your copy'}`);
   const kinds = r.latest ? KINDS.map((k) => `${k}`).join(' + ') : '';
   for (const f of r.failures) console.log(`  ✗ ${f}`);
-  for (const i of r.incomplete) console.log(`  ? ${i}`);
+  for (const i of r.incomplete) console.log(`  ? ${r.known.includes(i) ? '(known) ' : ''}${i}`);
+  for (const n of r.notes) console.log(`  · note: ${n}`);
   if (r.verdict === 'pass') {
     console.log(`✓ every record checks: links, hashes, signatures, files and ledgers (${kinds}), and every commit the records name is part of main.`);
   } else if (r.verdict === 'incomplete') {
-    console.log(`? INCOMPLETE — ${r.incomplete.length} thing(s) above could not be checked, so this is not a pass.`);
+    console.log(incompleteWords(r));
   } else {
     console.log(`✗ FAILED — ${r.failures.length} check(s) above.`);
   }
