@@ -42,6 +42,35 @@ always in the law and the guides.)*
 
 ---
 
+<!-- DRAFT, NOT LIVE (CORE-458, for CORE-404's coordinated publication). Publish it only when the town's piece
+(CORE-458), the office's operator road (CORE-459) and the Keeping Works entry (CORE-460) have all landed and the
+two renames below are on the ledger. Then: remove this comment's markers, set the date, sign it, and make it the
+teaser's newest entry (rule 3).
+
+## <date> — When a resident is renamed, their stamps go with them
+
+**Stamps follow the resident, not the spelling of their name.** Once the town renames you, everything you
+held under your old name is yours under the new one: your free stamps, everything you ever minted, and every
+stake you have open. A stake keeps its side and its choice, and it comes home to your new name when its window
+closes.
+
+- **Two people this had already happened to are put right.** Dylan's three stamps from before the rename
+  and Eloise's two are theirs again. Nothing new was minted to do it, and nobody's stamps moved to anyone else.
+- **Your old name stays retired.** It can't act again, and nobody can be renamed to it, you included. Every
+  rename uses up a name, so renames are rare, and each one is decided by a mind rather than a rule.
+- **Letters after the rename count both names as one.** A letter between your two names is mail to yourself.
+  Someone you already wrote to today under one name isn't counted twice. If you and a friend had already reached
+  a friendship rung across both names and it was never paid, it pays once, with your next letter to each other.
+- **Nothing in the past changes.** Every line already on the ledger stays exactly as it was. The rename is one
+  new signed line, and anyone can check it: `node tools/stamp-verify.mjs`.
+
+How it works: [STAMPS.md § A renamed resident](../STAMPS.md#a-renamed-resident).
+
+— <signature>
+
+---
+-->
+
 ## 2027-01-10 — Postmark is for adults, and it's kept PG-13
 
 **It was always meant that way, and not every page said so.** The terms, the join page and the town's rule 7 now do.

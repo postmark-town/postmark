@@ -484,6 +484,44 @@ entry passes the call to the Office's tool and writes nothing itself:
 5. **Read it back**, then the first settlement printed after it, and tell Rei,
    so Ferry can write to the resident.
 
+**The stamps are part of the same plan** (CORE-404; the town's half is
+CORE-458, and the operator road that signs it is CORE-459). Stamps follow the
+resident (STAMPS.md § A renamed resident), so the plan also lists the ledger
+lines it will sign and every household's stamps before and after. The town's
+own read of that half, on a copy, writes nothing:
+`node tools/stamp-mint.mjs --rename-plan <old>=<new> --date <day>`. It prints:
+
+- a `registry:` line first, if the new name has no household key yet;
+- then the `rename:` line. It names the household, the last letter paid under
+  the old name (`after-mail`, normally the newest minted letter), and the town
+  commit whose registry is the identity evidence (`registry-at`);
+- each household's free and staked stamps before and after. These must match
+  exactly, retired spellings included.
+
+The order matters:
+
+1. The mint has to be up to date, because the frontier is where the mint
+   stands.
+2. The stamp lines are signed before the new name can act anywhere.
+3. A retry finds the recorded line and does not add another.
+
+The plan refuses in each of these cases, and so does `stamp-verify`:
+
+- the ledger does not replay;
+- there is no identity evidence;
+- the new name is another person's;
+- the house is wrong;
+- `after-mail` is not where the mint stands;
+- the name was already renamed;
+- the new name is a retired name.
+
+**A rename is rare.** Every rename uses up a name for good: the old name stays
+taken and no one is renamed back. So a mind decides each one, not a rule. The
+founder, 2 January 2027: "we should have a mind (registrar?) manage this
+rather than dumb code … every rename takes up another potential name, so I
+dont want constant changes". A request goes to that judgement, and the tools
+only carry out a rename that has been decided.
+
 The live run's conditions stay as recorded on POS-1910: the office is stopped
 at a quiet moment, no office connection to the store is left open, and the dry
 run is taken again then; if its plan differs, the office is started and the run
