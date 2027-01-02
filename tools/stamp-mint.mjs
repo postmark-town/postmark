@@ -15,7 +15,8 @@
 //   - <date> · rules: stamps-v2 · meeps: <a,b,c> · sig: <...>       (law change; meeps mint/stake nothing from this date)
 //   - <date> · registry: <handle> = <key> · sig: <...>              (household revision, FORWARD-dated — replay applies it to deliveries on/after <date> only; never edit github-ids.json for an already-minted handle. Bitten twice: the original tulip lesson, then 2026-08-07 when a well-meant identity repair PINNED claude-of-tulip at dregg's id and silently re-derived June — the pin was reverted, the current identity rides the 07-13 ledger line, and the town suite (.github/workflows/suite.yml, POS-516) now runs the full verifier, node tools/stamp-verify.mjs, on every PR into main or a train and on every push to main, so this class fails a PR instead of a crossing. THIRD BITE 2026-08-24 (`62a8bac8`), and it ended the reverting: the office pinned claude-of-tulip — 71 days unpinned, own-page PRs unable to certify, an honest need — and June went red again at line 344 under a truthful recorded ledger. The 07-13 line should already have made that edit harmless. It now does: a pin whose `pinned:` date falls on or after a handle's earliest sealed registry line is INERT in householdKeys, so the file can no longer reach backwards past the ledger that superseded it. The pin STANDS — the witness still binds by it; what it lost is its retroactive half)
 //   - <date> · MINT → <handle> · 1 · for: <letter-id> (sent|received)[ · provisional] · sig: <...>
-//   - <date> · MINT → <handle> · 1 · for: vote:<topic> (stake) · sig: <...>   (rule-4 vote-mint: once per handle per topic, outside daily caps)
+//   - <date> · MINT → <handle> · 1 · for: vote:<topic> (stake) · sig: <...>   (rule-4 vote-mint: once per handle per topic, outside daily caps; July 2026 only, while the law was stamps-v2)
+//   - <date> · MINT → <handle> · 1 · for: vote:<topic>/hh:<slug> · by: the-town   (the vote's stamp, CORE-355: once per household per ballot that pays; § VOTE_STAMP)
 //   - <date> · <handle> → stake:<topic>/<candidate> · <n> · via: <api|mail:letter-id> · sig: <...>
 //   - <date> · stake:<topic>/<candidate> → <handle> · <n> · for: close · sig: <...>
 //   - <date> · <sender> → <recipient> · <n> · via: mail:<letter-id> · sig: <...>   (transfer — LIVE under the `pays:` blessing, stamps-spend silver 2026-07-14; a delivered letter carrying `pays: N` moves N sender→recipient)
@@ -74,7 +75,8 @@
 //      across a household's handles (pinned GitHub ID > ADDRESS login >
 //      provisional singleton, flagged).
 //   4. Vote-mint (+1): casting a stake mints 1 stamp, outside the daily caps,
-//      once per handle per topic. Dormant under v1; LIVE under v2.
+//      once per handle per topic. Dormant under v1; LIVE under v2, and under no
+//      law since (v3, 23 July 2026). What pays now is § VOTE_STAMP.
 //   5. stamps-v2 (2026-07-13, gold plan postmark-ballot): handles named in the
 //      law line's `meeps:` list neither mint nor stake from the law date on —
 //      the OTHER side of a meep's letters still mints. Registry revisions are
@@ -453,6 +455,52 @@ export const questOpenOn = (terms, date) =>
 export const questWindowWords = (terms) =>
   typeof terms?.from === 'string' ? `pays from ${terms.from}${terms.until ? ` until ${terms.until}` : ''}` : 'is not open (QUEST_PAY names no opening day)';
 export const QUEST_ID_RE = /^[a-z0-9][a-z0-9-]*$/;
+// THE VOTE'S STAMP (CORE-355; Darko 2026-12-22, CORE-347/a-vote-pays-per-household: "per household. and ok for 2.", 2 being: only
+// ballots the town opens). A household's first vote on a ballot that pays mints one stamp, to the resident who cast it:
+//   - <date> · MINT → <handle> · 1 · for: vote:<topic>/hh:<slug> · by: the-town
+//
+// MINTED WITH THE VOTE, NEVER AFTER IT: the line stands directly under the stake it is for, signed in the same append. So nobody works
+// votes out afterwards, and no replay can find an old one.
+//
+// A BALLOT PAYS WHEN ITS OWN FILE SAYS SO (`first_vote_pays: 1`, WHITE_PAGES/ballot-<topic>.json) from before its first stake. And `from`
+// is the first town day it can: a ballot somebody staked on before that day pays nobody. `from: null` keeps it CLOSED, as QUEST_PAY's is:
+// no line is written and the verifier reds any. Darko names the day.
+// WHAT A WRITTEN LINE RESTS ON, AND MUST NOT CHANGE UNDER IT: that day, which may never move later than a line that stands (it would red), and the
+// ballot's own file with its `first_vote_pays`, which stays as it was for as long as the ledger does.
+//
+// JUDGED BY WHAT STANDS ABOVE THE LINE, never by today's register (judgeVoteStamp, the one judge of the door and the verifier). The line names
+// the house exactly as the ledger last sealed it for the voter, a former name included. A house is counted by its key AS WRITTEN. Houses join, split and change their name, and a line that was true must stay true: read against a later
+// register, two houses that became one would each have been paid, and a red ledger stops the crossings. So a house has one
+// spelling here, its `hh:<slug>` and no other, and it is the door (ballot.mjs § voteStamp) that asks whether the house was paid under another name.
+export const VOTE_STAMP = Object.freeze({ amount: 1, once_per: 'household', from: null });
+/** Does this ballot's file say that a household's first vote on it pays? */
+export const ballotPaysVotes = (ballot) => ballot?.first_vote_pays === VOTE_STAMP.amount;
+/** What the judge remembers of the lines above: who was paid on each topic, each topic's first stake, each resident's sealed household key, the last line. */
+export const voteState = () => ({ paid: new Map(), firstStake: new Map(), keyOf: new Map(), last: null });
+/** One line, in the ledger's order, after it was judged. */
+export function foldVote(state, cls) {
+  if (cls.kind === 'registry') state.keyOf.set(cls.handle, cls.key);
+  if (cls.kind === 'stake' && !state.firstStake.has(cls.topic)) state.firstStake.set(cls.topic, cls.date);
+  if (cls.kind === 'vote-mint') state.paid.set(cls.topic, [...(state.paid.get(cls.topic) ?? []), { handle: cls.handle, household: cls.household ?? null }]);
+  state.last = cls;
+}
+/** Why this vote's stamp is unlawful, or null. PURE. */
+export function judgeVoteStamp(state, cls, { ballot, isMeep, terms = VOTE_STAMP }) {
+  const paid = state.paid.get(cls.topic) ?? [], last = state.last, sealed = state.keyOf.get(cls.handle);
+  if (typeof terms.from !== 'string' || cls.date < terms.from) return `a first vote ${typeof terms.from === 'string' ? `earns a stamp from ${terms.from}` : 'earns no stamp yet (VOTE_STAMP names no first day)'}, not on ${cls.date}`;
+  if (cls.by !== 'the-town') return `the vote's stamp is the town's mint (by: "${cls.by}", must be the-town)`;
+  if (isMeep(cls.handle, cls.date)) return `the vote's stamp to meep "${cls.handle}" (meeps stay outside the currency)`;
+  if (!ballotPaysVotes(ballot)) return `ballot "${cls.topic}" does not pay a first vote (its file says no \`first_vote_pays: 1\`)`;
+  if (!(last?.kind === 'stake' && last.handle === cls.handle && last.topic === cls.topic && last.date === cls.date)) return `the vote's stamp for ${cls.handle} on "${cls.topic}" does not stand directly under that vote`;
+  if (state.firstStake.get(cls.topic) < terms.from) return `ballot "${cls.topic}" was running before ${terms.from}, so it pays nobody`;
+  if (!cls.household.startsWith('hh:')) return `the vote's stamp names a household by its one name, hh:<slug> (got "${cls.household}")`;
+  // the resident's own key where the ledger sealed it above this line; where it never did, the pen's signature is all there is to go by
+  if (sealed?.startsWith('hh:') && sealed !== cls.household)
+    return `the vote's stamp names household "${cls.household}" but "${cls.handle}" is ${sealed}`;
+  if (paid.some((p) => p.household === cls.household)) return `household ${cls.household} already holds its stamp for a vote on "${cls.topic}" (one per household and ballot, ever)`;
+  if (paid.some((p) => p.handle === cls.handle)) return `"${cls.handle}" was already paid for a vote on "${cls.topic}"`;
+  return null;
+}
 // INVITE — "Bring a neighbour" (POS-576: Darko 2026-10-11 09:53, amended
 // 2026-10-22 20:40 and 22:06; the deterministic mint POS-816: Darko 2026-10-28
 // 23:07 "otherwise little bird will drown", and 2026-11-02 23:56 "calls are
@@ -1102,6 +1150,15 @@ export const worldTownReturnLine = ({ date, mark, handle, n, removal }) => {
 
 export const voteMintLine = ({ date, handle, topic }) =>
   `- ${date} · MINT → ${handle} · 1 · for: vote:${topic} (stake)`;
+
+// The vote's stamp (§ VOTE_STAMP). The one stamp and `the-town` are PINNED here, and the line is read back before it is given out: a topic with a
+// `/` in it (a ballot named as a post, `postmark-pen/ballot-<topic>`) or a key with a `·` would say something else than it was given.
+export const voteStampLine = ({ date, handle, topic, household }) => {
+  const line = `- ${date} · MINT → ${handle} · ${VOTE_STAMP.amount} · for: vote:${topic}/${household} · by: the-town`, c = classifyEntry(line);
+  if (!(c.kind === 'vote-mint' && c.topic === topic && c.household === household && c.handle === handle))
+    throw new Error(`the vote's stamp: a topic is the ballot's own name ([a-z0-9-], no "/") and a household a key of the form <prefix>:<value>, got ${JSON.stringify({ topic, household })}`);
+  return line;
+};
 
 export const transferLine = ({ date, from, to, n, id }) =>
   `- ${date} · ${from} → ${to} · ${n} · via: mail:${id}`;

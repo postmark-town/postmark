@@ -23,7 +23,8 @@
 //                  topic + candidate and respect the per-household per-candidate
 //                  cap, meeps neither mint nor stake after the v2 marker, and
 //                  vote-mints are once-per-handle-per-topic with a stake behind
-//                  them. You can't overdraw a stake without breaking the fold.
+//                  them (July 2026's), or once per household and ballot, directly
+//                  under the vote (CORE-355, VOTE_STAMP). You can't overdraw a stake without breaking the fold.
 //
 // Usage: node tools/stamp-verify.mjs [--repo PATH] [--registry <file|url>]
 //                                    [--handoff-pubkey <pem file> --handoff-after-seal <seal>]
@@ -63,7 +64,7 @@ import {
   AWARD_MAX, AWARD_HANDS, QUEST_PAY, questOpenOn, questWindowWords, RECREDIT_STAGES, SKIPPED_CREDIT_STAGES, CORRECTION_HANDS,
   PARCEL_PRICE, PARCEL_SETTLED_BY_DAY, PARCEL_ROOM_FROM,
   houseCanonOf, invitationOf, inviteState, judgeInviteLine, foldInviteLine,
-  liveResidentRefusal, registryPins,
+  liveResidentRefusal, registryPins, voteState, foldVote, judgeVoteStamp, VOTE_STAMP,
 } from './stamp-mint.mjs';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
@@ -172,7 +173,7 @@ const fingerprint = (der) => `sha256:${createHash('sha256').update(der).digest('
 // `handoff` (POS-1213): UAT's { pubkeyPem, afterSeal }, § THE HANDOFF above.
 // Without it (null or absent, as in production) the signature check is the one
 // it always was.
-export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = null } = {}) {
+export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = null, voteTerms = VOTE_STAMP } = {}) {
   const problems = [];
   // Checks the verifier could not run. A skipped check must be VISIBLE — silence
   // would read as a pass.
@@ -267,7 +268,8 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
       for (const l of laws) if (l.date <= date) active = l;
       return active;
     };
-    const voteMinted = new Set();       // `${handle}|${topic}`
+    const voteMinted = new Set();       // `${handle}|${topic}`, July 2026's
+    const votes = voteState();          // what stands above a vote's stamp (CORE-355)
     const stakedByTopic = new Map();    // `${topic}|${candidate}|${householdKey}` -> total staked
     const markPosition = new Map();     // `${mark}|${handle}` -> currently open escrow
     const hasStake = new Set();         // `${handle}|${topic}`
@@ -996,7 +998,14 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
         }
       }
 
-      if (cls.kind === 'vote-mint') {
+      if (cls.kind === 'vote-mint' && cls.household) {
+        if (!ballots.has(cls.topic)) ballots.set(cls.topic, ballotFile(repo, cls.topic));
+        const wrong = judgeVoteStamp(votes, cls, { ballot: ballots.get(cls.topic), isMeep, terms: voteTerms });   // never today's register
+        if (wrong) { problems.push(`line ${lineNo}: LAWFUL fails — ${wrong}`); break; }
+      } else if (cls.kind === 'vote-mint') {
+        if (!['stamps-v1', 'stamps-v2'].includes(lawAt(cls.date).rules)) {
+          problems.push(`line ${lineNo}: LAWFUL fails — a vote-mint of July 2026's form (${cls.handle} on "${cls.topic}") while the law is ${lawAt(cls.date).rules}: it ended with stamps-v2`); break;
+        }
         if (lawAt(cls.date).meeps.has(cls.handle)) {
           problems.push(`line ${lineNo}: LAWFUL fails — meep "${cls.handle}" cannot vote-mint`); break;
         }
@@ -1005,6 +1014,7 @@ export function verifyStampLedger(repo, { pubkeyPem, registry = null, handoff = 
         if (!hasStake.has(k)) { problems.push(`line ${lineNo}: LAWFUL fails — vote-mint for ${k} with no stake behind it`); break; }
         voteMinted.add(k);
       }
+      foldVote(votes, cls);
 
       // settlement decision, checked in LEDGER ORDER (the order-aware fold):
       // `running` holds the sender's balance from every prior line — including
